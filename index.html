@@ -479,7 +479,7 @@ h3{font-size:18px;font-weight:700}
 </div>
 <div class="modal tour" id="tour"><div class="mbox"><div class="dots" id="tr-dots"></div><div id="tr-ico"></div><h3 id="tr-t"></h3><p id="tr-p"></p><div class="row" style="justify-content:center"><button class="btn line" id="tr-skip" style="color:var(--mute)">Pular</button><button class="btn hot" id="tr-next">Próximo</button></div></div></div>
 <div class="modal" id="vsm"><div class="mbox" style="text-align:left;max-width:440px"><b id="vsm-r" style="color:var(--hot)"></b><p id="vsm-t" style="font:17px/1.55 Literata,Georgia,serif;color:var(--ink);margin:8px 0 14px;max-height:30vh;overflow:auto"></p><div class="lbl" style="text-align:center;margin-bottom:6px">Grifar com uma cor</div><div class="sw"><button data-hc="y" aria-label="Grifar de amarelo" style="background:#ffc83a"></button><button data-hc="g" aria-label="Grifar de verde" style="background:#3fd49a"></button><button data-hc="b" aria-label="Grifar de azul" style="background:#5096ff"></button><button data-hc="" aria-label="Remover grifo" style="background:transparent;font-size:22px">×</button></div><div class="acts"><button class="btn hot" id="vsm-card">Criar card para os stories</button><button class="btn line" id="vsm-life" style="color:var(--hot)">Definir como meu versículo de vida</button><button class="btn line" id="vsm-copy" style="color:var(--hot)">Copiar versículo</button><button class="btn line" id="vsm-ch" style="color:var(--hot)">Ler o capítulo</button><button class="btn" id="vsm-x" style="background:transparent;color:var(--mute)">Fechar</button></div></div></div>
-<div class="modal" id="cm"><div class="mbox" style="max-width:440px;padding:18px"><img id="cm-img" alt="Card para compartilhar" style="width:100%;max-height:62vh;object-fit:contain;border-radius:16px;display:block;margin:0 auto 12px;background:var(--soft)"><p id="cm-p" style="margin:0 0 14px">Toque e segure a imagem para salvar ou compartilhar no Instagram e no WhatsApp.</p><div class="row" style="justify-content:center"><button class="btn hot" id="cm-dl">Salvar imagem</button></div><div class="row" style="justify-content:center;margin-top:8px"><button class="btn line" id="cm-copy" style="color:var(--hot)">Copiar texto</button><button class="btn" id="cm-x" style="background:transparent;color:var(--mute)">Fechar</button></div></div></div>
+<div class="modal" id="cm"><div class="mbox" style="max-width:440px;padding:18px"><img id="cm-img" alt="Card para compartilhar" style="width:100%;max-height:62vh;object-fit:contain;border-radius:16px;display:block;margin:0 auto 12px;background:var(--soft)"><p id="cm-p" style="margin:0 0 14px">Toque e segure a imagem para salvar ou compartilhar no Instagram e no WhatsApp.</p><div class="row" style="justify-content:center;gap:8px"><button class="btn hot" id="cm-sh" hidden>Compartilhar</button><button class="btn hot" id="cm-dl">Salvar imagem</button></div><div class="row" style="justify-content:center;margin-top:8px"><button class="btn line" id="cm-copy" style="color:var(--hot)">Copiar texto</button><button class="btn" id="cm-x" style="background:transparent;color:var(--mute)">Fechar</button></div></div></div>
 <div class="modal" id="modal"><div class="mbox"><div id="m-ico"></div><h3 id="m-t"></h3><p id="m-p"></p><div id="m-names" hidden style="text-align:left;margin-bottom:14px"><label style="display:block;margin-bottom:10px">Nome completo<input id="m-full" placeholder="Ex.: Maria da Silva Souza" maxlength="60" autocomplete="name"></label><label style="display:block">Como quer ser chamado no app<input id="m-in" placeholder="Ex.: Maria, Mari, Souza" maxlength="30" autocomplete="nickname"></label></div><div class="row" style="justify-content:center"><button class="btn line" id="m-no" style="color:var(--mute)" hidden>Cancelar</button><button class="btn hot" id="m-ok">Vamos lá</button></div></div></div>
 <div class="an" id="an" role="dialog" aria-modal="true" aria-label="Anúncio"><div class="an-box"><button class="an-x" id="an-x" aria-label="Fechar anúncio">×</button><img id="an-img" alt="Anúncio de culto"></div></div>
 <div class="toast" id="toast" role="status"></div>
@@ -914,7 +914,7 @@ async function drawCard(fn){
   fn(x);return c.toDataURL('image/png');
 }
 let cardText='';
-async function showCard(url,txt){cardText=txt;CF=toFile(url);$('cm-img').src=url;$('cm-copy').hidden=!txt;$('cm').classList.add('on')}
+async function showCard(url,txt){cardText=txt;CF=toFile(url);CU=url;$('cm-img').src=url;$('cm-copy').hidden=!txt;const sh=canNative(CF);$('cm-sh').hidden=!sh;$('cm-p').textContent=sh?'Toque em Compartilhar para enviar no WhatsApp, no Instagram ou salvar a imagem no celular.':'Toque e segure a imagem para salvar ou compartilhar no Instagram e no WhatsApp.';$('cm').classList.add('on')}
 async function verseCard(text,ref){
   const url=await drawCard(x=>{
     let fs=72,lines;for(;fs>=40;fs-=4){x.font=`600 ${fs}px Literata, Georgia, serif`;lines=wrap(x,text,900);if(lines.length*fs*1.35<900)break}
@@ -931,7 +931,7 @@ $('sh-text').addEventListener('click',e=>{const sp=e.target.closest('.vs');if(!s
 $('sh-text').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.classList.contains('vs'))e.target.click()});
 $('cm-x').onclick=()=>$('cm').classList.remove('on');
 const APPURL='https://claude.ai/artifact/VuJTTbn6Krj6kpFre5t75D';
-let CF=null;
+let CF=null,CU='';
 function toFile(url){try{const b=atob(url.split(',')[1]),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return new File([u],'connect-in-god.png',{type:'image/png'})}catch(e){return null}}
 async function cardFile(){return CF}
 let DL=null;
@@ -943,9 +943,15 @@ async function dlSave(f){
     return false}
 }
 
+$('cm-sh').onclick=async()=>{
+  if(!canNative(CF))return toast('Toque e segure a imagem para compartilhar.');
+  try{await navigator.share({files:[CF]})}catch(e){if(e&&e.name==='AbortError')return;toast('Toque e segure a imagem para compartilhar.')}
+};
 $('cm-dl').onclick=async()=>{
   const f=CF;
   if(DL&&f&&await dlSave(f))return;
+  if(canNative(f)){try{await navigator.share({files:[f]});return}catch(e){if(e&&e.name==='AbortError')return}}
+  try{if(CU&&!/iPhone|iPad/.test(navigator.userAgent)){const a=document.createElement('a');a.href=CU;a.download='connect-in-god.png';document.body.appendChild(a);a.click();a.remove();toast('Imagem salva');return}}catch(e){}
   toast('Toque e segure a imagem para salvar no celular.');
 };
 $('cm-copy').onclick=async()=>{try{await navigator.clipboard.writeText(cardText);toast('Texto copiado')}catch(e){toast('Não foi possível copiar neste aparelho')}};
