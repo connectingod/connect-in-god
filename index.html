@@ -615,7 +615,9 @@ function fbStart(){const F=FB();if(!F||fbStart.ok)return;fbStart.ok=1;
     pushMem();if($('v-adm').classList.contains('on'))loadAdm();
   });
 }
-window.addEventListener('fbx',fbStart);
+window.addEventListener('fbx',()=>{fbStart();if($('v-adm').classList.contains('on'))loadAdm()});
+const isPainel=()=>/painel/i.test(location.hash);
+window.addEventListener('hashchange',()=>{if(isPainel()){$('modal').classList.remove('on');show('adm')}});
 function memData(){const x=xpTot(),ua=navigator.userAgent;return {nome:String(S.prof.name||'').slice(0,60),ultimo:Date.now(),leituras:S.read.length,dias:S.days.length,seq:streak(),xp:x,nivel:lvOf(x)+1,aparelho:/iPhone|iPad/.test(ua)?'iPhone':/Android/.test(ua)?'Android':'Computador'}}
 async function pushMem(){const F=FB();if(!F||!fbUser||!memIni||!booted)return;try{await F.setDoc(F.doc(F.fs,'members',fbUser.uid),{...memData(),inicio:memIni})}catch(e){}}
 async function admLogin(){const F=FB();if(!F)return toast('Sem conexão com o servidor. Tente de novo.');try{await F.signInWithPopup(F.auth,new F.GoogleAuthProvider())}catch(e){toast('Não foi possível entrar com o Google.')}}
@@ -623,7 +625,7 @@ async function admSair(){const F=FB();if(!F)return;try{await F.signOut(F.auth)}c
 const quando=t=>{if(!t)return '–';const d=new Date(t),h=d.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});const k=x=>new Date(x).toDateString();if(k(t)===k(Date.now()))return 'hoje às '+h;if(k(t)===k(Date.now()-864e5))return 'ontem às '+h;return d.toLocaleDateString('pt-BR')+' às '+h};
 async function loadAdm(){
   const L=$('ad-list'),F=FB();$('ad-out').hidden=!isAdm;
-  if(!F){L.innerHTML='<div class="card lbl">Sem conexão com o servidor. Verifique a internet e toque em Atualizar lista.</div>';return}
+  if(!F){L.innerHTML='<div class="card lbl">Conectando ao servidor… Se demorar, verifique a internet e toque em Atualizar lista.</div>';return}
   if(!isAdm){L.innerHTML='<div class="card"><p class="lbl" style="margin:0 0 12px">Área restrita ao criador do app. Entre com a conta Google autorizada.</p><button class="btn hot" id="ad-in" style="width:100%">Entrar com Google</button></div>';$('ad-in').onclick=admLogin;return}
   L.innerHTML='<div class="card lbl">Carregando…</div>';
   try{
@@ -1161,7 +1163,8 @@ async function boot(){
   }catch(e){cloud=false}
   try{if(window.claude&&window.claude.use)DL=await wt(window.claude.use('downloads'),8000)}catch(e){DL=null}
   const zerou=reset27();
-  booted=true;setMode();render();fbStart();pushMem();if(location.hash==='#painel')show('adm');
+  booted=true;setMode();render();fbStart();pushMem();
+  if(isPainel()){$('modal').classList.remove('on');show('adm');return}
   if(zerou){try{localStorage.setItem('cig-msg-'+todayS,'1')}catch(e){}const N=nm();modal('inicio',`O plano de 2027 começou${N?', '+N:''}!`,'As leituras marcadas no período de teste foram zeradas. Agora é para valer: um encontro diário com Deus, de uns 15 minutos. Toque em "Ler agora" para começar.','Começar minha jornada',()=>{if(!tourVisto())startTour()})}
   else greet();
   if(!$('modal').classList.contains('on'))retroPrompt();
