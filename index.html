@@ -328,10 +328,11 @@ h3{font-size:18px;font-weight:700}
   <section class="view" id="v-lembrete">
     <h2>Lembrete diário</h2>
     <div class="card fm">
-      <p style="margin:0">Escolha o horário e toque no botão. O Google Agenda vai abrir com um lembrete diário já pronto, de 1º de janeiro a 31 de dezembro de 2027. É só salvar.</p>
+      <p style="margin:0">Escolha o horário e toque em um dos botões. O lembrete diário já vem pronto, de 1º de janeiro a 31 de dezembro de 2027. É só confirmar.</p>
       <label>Horário do lembrete<input type="time" id="cal-h" value="07:00"></label>
-      <a class="btn hot" id="cal-go" href="https://calendar.google.com/" target="_blank" rel="noopener" style="display:grid;place-items:center;text-decoration:none">Criar lembrete no Google Agenda</a>
-      <p class="lbl" style="margin:0">Funciona com qualquer conta Google, no Android e no iPhone.</p>
+      <button class="btn hot" id="cal-ics" type="button">Adicionar à agenda do celular</button>
+      <a class="btn line" id="cal-go" href="https://calendar.google.com/" target="_blank" rel="noopener" style="display:grid;place-items:center;text-decoration:none;color:var(--hot)">Criar no Google Agenda</a>
+      <p class="lbl" style="margin:0">"Agenda do celular" usa o app Calendário do iPhone ou a agenda do Android, sem precisar de conta. "Google Agenda" funciona com qualquer conta Google.</p>
     </div>
     <div class="card"><h3>Prefere o app Lembretes do iPhone?</h3><ol style="margin:8px 0 0;padding-left:20px;line-height:1.7"><li>Abra o app <b>Lembretes</b> e toque em <b>Novo lembrete</b>.</li><li>Escreva "Leitura bíblica · Connect in God".</li><li>Toque no <b>i</b>, ative <b>Data</b> e <b>Hora</b> e escolha o horário.</li><li>Em <b>Repetir</b>, escolha <b>Diariamente</b> e toque em <b>OK</b>.</li></ol></div>
   </section>
@@ -1020,6 +1021,21 @@ function calUrl(){
 }
 const syncCal=()=>{$('cal-go').href=calUrl()};
 $('cal-h').addEventListener('input',syncCal);
+function calIcs(){
+  const [h,m]=($('cal-h').value||'07:00').split(':').map(Number),hh=pad(h||0),mm=pad(m||0),em=(h*60+m+15),eh=pad(Math.floor(em/60)%24),emm=pad(em%60);
+  const L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Connect in God//PT-BR','CALSCALE:GREGORIAN','METHOD:PUBLISH',
+  'BEGIN:VTIMEZONE','TZID:America/Sao_Paulo','BEGIN:STANDARD','DTSTART:19700101T000000','TZOFFSETFROM:-0300','TZOFFSETTO:-0300','TZNAME:BRT','END:STANDARD','END:VTIMEZONE',
+  'BEGIN:VEVENT','UID:leitura-2027-'+hh+mm+'@connectingod.github.io','DTSTAMP:'+new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d+/,''),
+  'DTSTART;TZID=America/Sao_Paulo:20270101T'+hh+mm+'00','DTEND;TZID=America/Sao_Paulo:20270101T'+eh+emm+'00','RRULE:FREQ=DAILY;UNTIL=20280101T025959Z',
+  'SUMMARY:Leitura bíblica · Connect in God','DESCRIPTION:Seu encontro diário com Deus. Abra o app: https://connectingod.github.io/connect-in-god/','URL:https://connectingod.github.io/connect-in-god/',
+  'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:Hora da leitura bíblica','TRIGGER:PT0M','END:VALARM','END:VEVENT','END:VCALENDAR'];
+  return L.join('\r\n')+'\r\n';
+}
+$('cal-ics').onclick=()=>{
+  const ics=calIcs();try{localStorage.setItem('cig-cal','1')}catch(e){}$('cal-card').hidden=true;
+  if(/iPhone|iPad|iPod/.test(navigator.userAgent)){location.href='data:text/calendar;charset=utf-8,'+encodeURIComponent(ics);return}
+  try{const u=URL.createObjectURL(new Blob([ics],{type:'text/calendar'})),a=document.createElement('a');a.href=u;a.download='lembrete-connect-in-god.ics';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);toast('Abra o arquivo baixado para adicionar à agenda')}catch(e){toast('Use o botão do Google Agenda')}
+};
 $('cal-go').addEventListener('click',()=>{syncCal();try{localStorage.setItem('cig-cal','1')}catch(e){}$('cal-card').hidden=true});
 $('cal-no').onclick=()=>{try{localStorage.setItem('cig-cal','1')}catch(e){}$('cal-card').hidden=true};
 syncCal();
