@@ -286,6 +286,12 @@ h3{font-size:18px;font-weight:700}
     </div>
     <div class="card"><h3>Tamanho da letra da leitura</h3><p class="lbl" style="margin:4px 0 12px">Ajuste o texto bíblico para ler com conforto.</p>
       <div class="row" style="justify-content:space-between"><button class="btn line" id="fs-m" style="color:var(--hot);min-width:64px" aria-label="Diminuir letra">A−</button><span id="fs-prev" style="font-family:Literata,Georgia,serif;flex:1;text-align:center">No princípio criou Deus os céus e a terra.</span><button class="btn line" id="fs-p" style="color:var(--hot);min-width:64px;font-size:20px" aria-label="Aumentar letra">A+</button></div></div>
+    <div class="card fm" id="cl-card"><h3>Backup automático com Google</h3>
+      <p style="margin:0" id="cl-txt">Entre com sua conta Google e seus dados ficam guardados na nuvem. Se trocar de celular ou apagar o ícone, é só entrar de novo com o Google para recuperar tudo.</p>
+      <button class="btn hot" id="cl-on">Ativar backup automático</button>
+      <button class="btn line" id="cl-now" style="color:var(--hot)" hidden>Fazer backup agora</button>
+      <button class="btn" id="cl-off" style="background:transparent;color:var(--mute)" hidden>Desativar e apagar o backup da nuvem</button>
+    </div>
     <div class="card fm"><h3>Cópia de segurança</h3>
       <p style="margin:0">Guarde uma cópia dos seus dados para não perder nada se trocar de celular ou apagar o ícone. O jeito mais seguro é salvar em arquivo, no app Arquivos ou no Google Drive.</p>
       <button class="btn hot" id="bk-file">Salvar cópia em arquivo</button>
@@ -483,7 +489,7 @@ h3{font-size:18px;font-weight:700}
 <div class="modal tour" id="tour"><div class="mbox"><div class="dots" id="tr-dots"></div><div id="tr-ico"></div><h3 id="tr-t"></h3><p id="tr-p"></p><div class="row" style="justify-content:center"><button class="btn line" id="tr-skip" style="color:var(--mute)">Pular</button><button class="btn hot" id="tr-next">Próximo</button></div></div></div>
 <div class="modal" id="vsm"><div class="mbox" style="text-align:left;max-width:440px"><b id="vsm-r" style="color:var(--hot)"></b><p id="vsm-t" style="font:17px/1.55 Literata,Georgia,serif;color:var(--ink);margin:8px 0 14px;max-height:30vh;overflow:auto"></p><div class="lbl" style="text-align:center;margin-bottom:6px">Grifar com uma cor</div><div class="sw"><button data-hc="y" aria-label="Grifar de amarelo" style="background:#ffc83a"></button><button data-hc="g" aria-label="Grifar de verde" style="background:#3fd49a"></button><button data-hc="b" aria-label="Grifar de azul" style="background:#5096ff"></button><button data-hc="" aria-label="Remover grifo" style="background:transparent;font-size:22px">×</button></div><div class="acts"><button class="btn hot" id="vsm-card">Criar card para os stories</button><button class="btn line" id="vsm-life" style="color:var(--hot)">Definir como meu versículo de vida</button><button class="btn line" id="vsm-copy" style="color:var(--hot)">Copiar versículo</button><button class="btn line" id="vsm-ch" style="color:var(--hot)">Ler o capítulo</button><button class="btn" id="vsm-x" style="background:transparent;color:var(--mute)">Fechar</button></div></div></div>
 <div class="modal" id="cm"><div class="mbox" style="max-width:440px;padding:18px"><img id="cm-img" alt="Card para compartilhar" style="width:100%;max-height:62vh;object-fit:contain;border-radius:16px;display:block;margin:0 auto 12px;background:var(--soft)"><p id="cm-p" style="margin:0 0 14px">Toque e segure a imagem para salvar ou compartilhar no Instagram e no WhatsApp.</p><div class="row" style="justify-content:center;gap:8px"><button class="btn hot" id="cm-sh" hidden>Compartilhar</button><button class="btn hot" id="cm-dl">Salvar imagem</button></div><div class="row" style="justify-content:center;margin-top:8px"><button class="btn line" id="cm-copy" style="color:var(--hot)">Copiar texto</button><button class="btn" id="cm-x" style="background:transparent;color:var(--mute)">Fechar</button></div></div></div>
-<div class="modal" id="modal"><div class="mbox"><div id="m-ico"></div><h3 id="m-t"></h3><p id="m-p"></p><div id="m-names" hidden style="text-align:left;margin-bottom:14px"><label style="display:block;margin-bottom:10px">Nome completo<input id="m-full" placeholder="Ex.: Maria da Silva Souza" maxlength="60" autocomplete="name"></label><label style="display:block">Como quer ser chamado no app<input id="m-in" placeholder="Ex.: Maria, Mari, Souza" maxlength="30" autocomplete="nickname"></label></div><div class="row" style="justify-content:center"><button class="btn line" id="m-no" style="color:var(--mute)" hidden>Cancelar</button><button class="btn hot" id="m-ok">Vamos lá</button></div></div></div>
+<div class="modal" id="modal"><div class="mbox"><div id="m-ico"></div><h3 id="m-t"></h3><p id="m-p"></p><div id="m-names" hidden style="text-align:left;margin-bottom:14px"><label style="display:block;margin-bottom:10px">Nome completo<input id="m-full" placeholder="Ex.: Maria da Silva Souza" maxlength="60" autocomplete="name"></label><label style="display:block">Como quer ser chamado no app<input id="m-in" placeholder="Ex.: Maria, Mari, Souza" maxlength="30" autocomplete="nickname"></label><button type="button" id="m-rest" style="margin-top:12px;background:none;border:0;padding:6px 0;color:var(--hot);font:inherit;font-weight:700;text-decoration:underline;cursor:pointer">Já usava o app? Recuperar meus dados com Google</button></div><div class="row" style="justify-content:center"><button class="btn line" id="m-no" style="color:var(--mute)" hidden>Cancelar</button><button class="btn hot" id="m-ok">Vamos lá</button></div></div></div>
 <div class="an" id="an" role="dialog" aria-modal="true" aria-label="Anúncio"><div class="an-box"><button class="an-x" id="an-x" aria-label="Fechar anúncio">×</button><img id="an-img" alt="Anúncio"></div></div>
 <div class="toast" id="toast" role="status"></div>
 
@@ -615,7 +621,7 @@ const FB=()=>window.FBX||null;
 function fbStart(){const F=FB();if(!F||fbStart.ok)return;fbStart.ok=1;
   F.onAuthStateChanged(F.auth,async u=>{
     if(!u){if(!fbTried){fbTried=true;try{await F.signInAnonymously(F.auth)}catch(e){}}return}
-    fbUser=u;isAdm=!u.isAnonymous&&(u.email||'').toLowerCase()===ADMIN_EMAIL;$('adm-btn').hidden=!isAdm;
+    fbUser=u;isAdm=!u.isAnonymous&&(u.email||'').toLowerCase()===ADMIN_EMAIL;$('adm-btn').hidden=!isAdm;rCloud();
     memIni=null;try{const ms=await wt(F.getDoc(F.doc(F.fs,'members',u.uid)),8000);if(ms)memIni=ms.exists()?(ms.data().inicio||Date.now()):Date.now()}catch(e){}
     pushMem();if($('v-adm').classList.contains('on'))loadAdm();
   });
@@ -625,7 +631,7 @@ const isPainel=()=>/painel/i.test(location.hash);
 window.addEventListener('hashchange',()=>{if(isPainel()){$('modal').classList.remove('on');show('adm')}});
 function memMeses(){const out={},hoje=now0();for(let m=0;m<12;m++){const r=retroData(m);const ids=[];for(let i=0;i<DAYS;i++)if(dayDate(i).getMonth()===m)ids.push(i);const e=ids.filter(i=>dayDate(i)<=hoje).length;const d=[...new Set(S.days)].filter(x=>x.startsWith(`2027-${pad(m+1)}`)).length;if(r.lid||d)out[String(m+1)]={l:r.lid,f:ids.length,e,c:r.caps,d,s:r.best}}return out}
 function memData(){const x=xpTot(),ua=navigator.userAgent;return {meses:memMeses(),nome:String(S.prof.full||S.prof.name||'').slice(0,60),apelido:String(S.prof.full?(S.prof.name||''):'').slice(0,30),ultimo:Date.now(),leituras:S.read.length,dias:S.days.length,seq:streak(),xp:x,nivel:lvOf(x)+1,aparelho:/iPhone|iPad/.test(ua)?'iPhone':/Android/.test(ua)?'Android':'Computador'}}
-async function pushMem(){const F=FB();if(!F||!fbUser||!fbUser.isAnonymous||!memIni||!booted)return;if(String(S.prof.full||'').trim().split(/\s+/).length<2)return;try{await F.setDoc(F.doc(F.fs,'members',fbUser.uid),{...memData(),inicio:memIni})}catch(e){}}
+async function pushMem(){const F=FB();if(!F||!fbUser||isAdm||!memIni||!booted)return;if(String(S.prof.full||'').trim().split(/\s+/).length<2)return;try{await F.setDoc(F.doc(F.fs,'members',fbUser.uid),{...memData(),inicio:memIni})}catch(e){}}
 async function admLogin(){const F=FB();if(!F)return toast('Sem conexão com o servidor. Tente de novo.');try{await F.signInWithPopup(F.auth,new F.GoogleAuthProvider())}catch(e){toast('Não foi possível entrar com o Google.')}}
 async function admSair(){const F=FB();if(!F)return;try{await F.signOut(F.auth)}catch(e){}isAdm=false;$('adm-btn').hidden=true;fbTried=false;loadAdm()}
 let admM=null;
@@ -651,7 +657,41 @@ async function loadAdm(){
     L.querySelectorAll('[data-adrm]').forEach(b=>b.onclick=()=>modal('falta','Remover este registro?',`O registro de ${b.dataset.nm} sai do painel. Os dados no celular da pessoa não são apagados. Se ela abrir o app de novo, volta a aparecer.`,'Remover',async()=>{try{await F.deleteDoc(F.doc(F.fs,'members',b.dataset.adrm));toast('Registro removido')}catch(e){toast('Não foi possível remover.')}loadAdm()},true));
   }catch(e){L.innerHTML='<div class="card lbl">Não foi possível carregar a lista agora. Tente de novo em instantes.</div>'}
 }
-function save(name,wait=500){saveLocal();if(name==='progress'||name==='perfil'){clearTimeout(memT);memT=setTimeout(pushMem,3000)}clearTimeout(q[name]);q[name]=setTimeout(()=>push(name),wait)}
+/* ---------- backup automático (Google) ---------- */
+const clOn=()=>{try{return localStorage.getItem('cig-cloud')==='1'}catch(e){return false}};
+const clSet=v=>{try{v?localStorage.setItem('cig-cloud','1'):localStorage.removeItem('cig-cloud')}catch(e){}};
+let clT=0,clLast=0,clBusy=false;
+const clUser=()=>fbUser&&!fbUser.isAnonymous?fbUser:null;
+async function clPush(){const F=FB(),u=clUser();if(!F||!u||!clOn()||clBusy)return false;clBusy=true;
+  try{let code=await bkMake();if(code.length>900000){const S0=S;S={...S,prof:{...S.prof,photo:''}};code=await bkMake();S=S0}
+    const at=Date.now();await F.setDoc(F.doc(F.fs,'backups',u.uid),{data:code,at,v:1});clLast=at;try{localStorage.setItem('cig-cloud-at',String(at))}catch(e){}rCloud();return true}
+  catch(e){return false}finally{clBusy=false}}
+const clLater=()=>{if(!clOn())return;clearTimeout(clT);clT=setTimeout(clPush,4000)};
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&clOn()){clearTimeout(clT);clPush()}});
+function rCloud(){const on=clOn()&&clUser();$('cl-on').hidden=!!on;$('cl-now').hidden=!on;$('cl-off').hidden=!on;
+  let at=clLast;try{at=at||+localStorage.getItem('cig-cloud-at')||0}catch(e){}
+  $('cl-txt').textContent=on?`Backup ativo na conta ${clUser().email||'Google'}. ${at?'Último backup: '+quando(at)+'.':'O primeiro backup será feito em instantes.'} Tudo o que você faz no app é salvo automaticamente.`:'Entre com sua conta Google e seus dados ficam guardados na nuvem. Se trocar de celular ou apagar o ícone, é só entrar de novo com o Google para recuperar tudo.'}
+async function clLogin(){const F=FB();if(!F)throw 'off';const pv=new F.GoogleAuthProvider();
+  const cur=F.auth.currentUser;
+  if(cur&&!cur.isAnonymous)return cur;
+  if(cur&&cur.isAnonymous){try{const r=await F.linkWithPopup(cur,pv);return r.user}catch(e){const c=e&&e.code;
+      if(c==='auth/credential-already-in-use'||c==='auth/email-already-in-use'){const cr=F.GoogleAuthProvider.credentialFromError(e);if(cr){const r=await F.signInWithCredential(F.auth,cr);return r.user}}
+      throw e}}
+  const r=await F.signInWithPopup(F.auth,pv);return r.user}
+async function clRestore(u,quiet){const F=FB();let snap=null;try{snap=await wt(F.getDoc(F.doc(F.fs,'backups',u.uid)),10000)}catch(e){}
+  if(!snap||!snap.exists())return false;const x=snap.data();let d=null;try{d=await bkRead(x.data)}catch(e){return false}
+  return new Promise(res=>{modal('inicio','Encontramos seu backup',`Backup salvo ${quando(x.at)}. Seus dados deste aparelho serão substituídos por ele.`,'Restaurar',()=>{S=Object.assign({read:[],days:[],best:0,notes:{},books:[],sermons:[],preg:[],jej:[],live:null,goals:[],prof:{name:'',photo:''},hl:{}},d);saveLocal();clLast=x.at;try{localStorage.setItem('cig-cloud-at',String(x.at))}catch(e){}render();rCloud();toast('Dados recuperados');res(true)},true);$('m-no').onclick=()=>{$('modal').classList.remove('on');res('nao')}})}
+function clConsent(go,no){setTimeout(()=>{$('m-no').onclick=()=>{$('modal').classList.remove('on');no&&no()}},0);modal('inicio','Ativar backup automático?','Seus dados do app (leituras, anotações, jejuns, livros e perfil) serão guardados no servidor do Connect in God, no Google Firebase. Só o criador do app tem acesso a esse servidor, e ele se compromete a não abrir seus dados. Você pode desativar e apagar o backup quando quiser.','Concordo e quero ativar',go,true)}
+async function clAtivar(fromWelcome){
+  try{const u=await clLogin();clSet(true);fbUser=u;
+    const ok=await clRestore(u);
+    if(ok==='nao'){if(fromWelcome){clSet(false);return false}await clPush();toast('Backup automático ativado');rCloud();return true}
+    if(!ok){if(fromWelcome){toast('Nenhum backup encontrado nesta conta.');clSet(false);return false}await clPush();toast('Backup automático ativado')}
+    else await clPush();
+    rCloud();return true}
+  catch(e){const c=e&&e.code;if(c==='auth/popup-closed-by-user'||c==='auth/cancelled-popup-request')return false;
+    toast(c==='auth/popup-blocked'?'Permita a janela do Google e tente de novo.':'Não foi possível entrar com o Google agora.');return false}}
+function save(name,wait=500){saveLocal();clLater();if(name==='progress'||name==='perfil'){clearTimeout(memT);memT=setTimeout(pushMem,3000)}clearTimeout(q[name]);q[name]=setTimeout(()=>push(name),wait)}
 const setMode=()=>{$('mode').textContent=cloud?'Salvo na sua conta':'Salvo neste aparelho'};
 
 /* ---------- sequência ---------- */
@@ -1074,7 +1114,7 @@ function greet(){
   if(!tourVisto())return startTour(()=>greet2());
   greet2();
 }
-function askName(next,completar){
+function askName(next,completar){window.__askNext=next;$('m-rest').hidden=!!completar;
   $('m-names').hidden=false;$('m-full').value=S.prof.full||(/\s/.test((S.prof.name||'').trim())?S.prof.name.trim():'');$('m-in').value=S.prof.full?(S.prof.name||''):(nm()||acName||'');
   const t=completar?'Complete seu cadastro':'Bem-vindo ao Connect in God 2027';
   const p=completar?'Agora o app pede também o seu nome completo. Escreva abaixo e confirme como quer ser chamado.':'Um encontro diário com Deus, de uns 15 minutos, para ler a Bíblia inteira em 2027. Um projeto de Roger Oliveira. Seu nome, nível e leituras concluídas podem ser vistos pelo criador do app; anotações e demais dados ficam só com você.';
@@ -1128,6 +1168,10 @@ $('bk-file').onclick=async()=>{const code=await bkMake();try{localStorage.setIte
   if(canNative(f)){try{await navigator.share({files:[f]});toast('Escolha "Salvar em Arquivos" para guardar a cópia');return}catch(e){if(e&&e.name==='AbortError')return}}
   try{const u=URL.createObjectURL(f),a=document.createElement('a');a.href=u;a.download=nome;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);toast('Cópia salva nos downloads')}catch(e){toast('Use o botão Copiar código')}};
 $('bk-fin').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{bkApply(await bkRead(await f.text()))}catch(x){toast('Este arquivo não é uma cópia do Connect in God.')}};
+$('cl-on').onclick=()=>clConsent(()=>clAtivar(false));
+$('cl-now').onclick=async()=>{toast((await clPush())?'Backup feito':'Não foi possível fazer o backup agora')};
+$('cl-off').onclick=()=>modal('falta','Desativar o backup?','A cópia guardada na nuvem será apagada. Seus dados continuam neste celular.','Desativar e apagar',async()=>{const F=FB(),u=clUser();clSet(false);try{if(F&&u)await F.deleteDoc(F.doc(F.fs,'backups',u.uid))}catch(e){}rCloud();toast('Backup desativado')},true);
+$('m-rest').onclick=()=>{const nx=window.__askNext;$('m-names').hidden=true;$('modal').classList.remove('on');clConsent(async()=>{const ok=await clAtivar(true);if(ok&&S.prof.full){render();nx&&nx(true)}else askName(nx)},()=>askName(nx))};
 $('bk-copy').onclick=async()=>{const code=await bkMake();try{localStorage.setItem(mesK(),'1')}catch(e){}try{await navigator.clipboard.writeText(code);toast('Código copiado. Guarde-o em um lugar seguro.')}catch(e){$('bk-in').value=code;$('bk-in').select();toast('Selecione e copie o código no campo abaixo')}};
 $('bk-rest').onclick=async()=>{const raw=$('bk-in').value;if(!raw.trim())return toast('Cole o código no campo acima.');let d=null;try{d=await bkRead(raw)}catch(e){toast(e==='pref'?'Código inválido: ele deve começar com CIG.':'O código está incompleto. Copie de novo o código inteiro.');return}bkApply(d)};
 $('pf-rm').onclick=()=>{S.prof={...S.prof,photo:''};save('perfil',100);render()};
@@ -1150,13 +1194,14 @@ $('h-test').hidden=TI>=0;
 const ANUNCIOS=[{id:'periodo-de-teste',img:'anuncios/periodo-de-teste.jpg',de:'2026-12-14T00:00:00-03:00',ate:'2026-12-30T10:00:00-03:00'}];
 function anuncio(){
   if(isPainel())return;
+  if($('modal').classList.contains('on')||$('tour')&&$('tour').classList.contains('on'))return setTimeout(anuncio,1500);
   const t=Date.now(),a=ANUNCIOS.find(x=>t>=Date.parse(x.de)&&t<Date.parse(x.ate));if(!a)return;
   const k='cig-an-'+a.id+'-'+todayS;try{if(localStorage.getItem(k))return;localStorage.setItem(k,'1')}catch(e){}
   const im=$('an-img');im.onload=()=>$('an').classList.add('on');im.src=a.img;
 }
 const anClose=()=>$('an').classList.remove('on');
 $('an-x').onclick=anClose;$('an').addEventListener('click',e=>{if(e.target.id==='an')anClose()});
-anuncio();
+setTimeout(anuncio,2500);
 /* ---------- palavra da semana (vídeo) ---------- */
 const PALAVRAS=[];
 let pvAtual=null;
@@ -1233,7 +1278,7 @@ const V='10.12.2',B='https://www.gstatic.com/firebasejs/'+V+'/';
 try{
 const [{initializeApp},A,S]=await Promise.all([import(B+'firebase-app.js'),import(B+'firebase-auth.js'),import(B+'firebase-firestore.js')]);
 const app=initializeApp({apiKey:"AIzaSyAr4qfb-Owmao72N8SqOMleUtSluBtsHOM",authDomain:"connect-in-god.firebaseapp.com",projectId:"connect-in-god",storageBucket:"connect-in-god.firebasestorage.app",messagingSenderId:"8444770813",appId:"1:8444770813:web:48a2e592076ba9ed05c194"});
-window.FBX={auth:A.getAuth(app),fs:S.getFirestore(app),onAuthStateChanged:A.onAuthStateChanged,signInAnonymously:A.signInAnonymously,signInWithPopup:A.signInWithPopup,signOut:A.signOut,GoogleAuthProvider:A.GoogleAuthProvider,doc:S.doc,getDoc:S.getDoc,setDoc:S.setDoc,deleteDoc:S.deleteDoc,getDocs:S.getDocs,collection:S.collection};
+window.FBX={auth:A.getAuth(app),fs:S.getFirestore(app),onAuthStateChanged:A.onAuthStateChanged,signInAnonymously:A.signInAnonymously,signInWithPopup:A.signInWithPopup,linkWithPopup:A.linkWithPopup,signInWithCredential:A.signInWithCredential,signOut:A.signOut,GoogleAuthProvider:A.GoogleAuthProvider,doc:S.doc,getDoc:S.getDoc,setDoc:S.setDoc,deleteDoc:S.deleteDoc,getDocs:S.getDocs,collection:S.collection};
 window.dispatchEvent(new Event('fbx'));
 }catch(e){console.warn('firebase',e)}
 </script>
