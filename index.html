@@ -844,7 +844,15 @@ function render(){rGrifos();rProf();rObj();rHoje();rPlano();rLivros();rSerm();rP
 
 /* ---------- leitura ---------- */
 const cache={};
-const book=b=>cache[b]||(cache[b]=fetch(`books/${b+1}.json`).then(r=>{if(!r.ok)throw 0;return r.json()}).catch(e=>{delete cache[b];throw e}));
+const BOOK_CACHE='cig-livros-v1';/* mude o nome se os arquivos books/ mudarem */
+const book=b=>cache[b]||(cache[b]=(async()=>{
+  const url=`books/${b+1}.json`;let store=null;
+  if(typeof caches!=='undefined'){try{store=await caches.open(BOOK_CACHE)}catch(e){store=null}}
+  if(store){const hit=await store.match(url);if(hit)return hit.json()}
+  const r=await fetch(url);if(!r.ok)throw 0;
+  if(store)store.put(url,r.clone()).catch(()=>{});
+  return r.json();
+})().catch(e=>{delete cache[b];throw e}));
 let shDay=null;
 const vsHTML=(b,c,n,v)=>{const h=S.hl[`${b}-${c}-${n}`];return `<span class="vs${h?' hl-'+h.c:''}" tabindex="0" data-vb="${b}" data-vc="${c}" data-vn="${n}"><sup>${n}</sup>${fmtV(v)}</span> `};
 const fmtV=v=>esc(v).replace(/\[([^\]]*)\]/g,'<i>$1</i>');
@@ -1076,19 +1084,37 @@ $('gr-list').addEventListener('click',e=>{const b=e.target.closest('button[data-
 const norm=t=>String(t).normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
 let bt='all',BUQ='',BURES=[];
 $('f-bu').querySelectorAll('[data-bt]').forEach(x=>x.onclick=()=>{bt=x.dataset.bt;$('f-bu').querySelectorAll('[data-bt]').forEach(y=>y.classList.toggle('on',y===x))});
+/* Marca todas as ocorrências de q (já sem acento e minúscula) em t, mapeando as posições
+   do texto sem acento de volta para o texto original, para o destaque não sair deslocado. */
+function marcar(t,q){
+  let nt='';const map=[];
+  for(let i=0;i<t.length;i++){const n=norm(t[i]);for(let k=0;k<n.length;k++){nt+=n[k];map.push(i)}}
+  let html='',pos=0,from=0;
+  if(!q)return esc(t);
+  for(let i=nt.indexOf(q);i>=0;i=nt.indexOf(q,from)){
+    const s=map[i],e=map[i+q.length-1]+1;
+    html+=esc(t.slice(pos,s))+'<mark>'+esc(t.slice(s,e))+'</mark>';
+    pos=e;from=i+q.length;
+  }
+  return html+esc(t.slice(pos));
+}
 function rBusca(){
   if(!BUQ){$('bu-list').innerHTML='';return}
   const q=norm(BUQ),show=BURES.slice(0,150);
-  $('bu-list').innerHTML=show.map(([b,c,n,t])=>{const nt=norm(t),i=nt.indexOf(q);const h=S.hl[`${b}-${c}-${n}`];const txt=i<0?esc(t):esc(t.slice(0,i))+'<mark>'+esc(t.slice(i,i+BUQ.length))+'</mark>'+esc(t.slice(i+BUQ.length));return `<button class="res${h?' hl-'+h.c:''}" data-bv="${b}-${c}-${n}"><b>${NAMES[b]} ${c}:${n}</b><span>${txt}</span></button>`}).join('');
+  $('bu-list').innerHTML=show.map(([b,c,n,t])=>{const h=S.hl[`${b}-${c}-${n}`];return `<button class="res${h?' hl-'+h.c:''}" data-bv="${b}-${c}-${n}"><b>${NAMES[b]} ${c}:${n}</b><span>${marcar(t,q)}</span></button>`}).join('');
 }
 $('f-bu').addEventListener('submit',async e=>{
   e.preventDefault();const raw=$('bu-q').value.trim();if(raw.length<2){toast('Digite pelo menos 2 letras');return}
   const q=norm(raw),from=bt==='nt'?39:0,to=bt==='at'?39:66;BUQ=raw;BURES=[];$('bu-list').innerHTML='';
   let done=0;$('bu-st').textContent='Pesquisando…';
   try{
-    const books=await Promise.all(Array.from({length:to-from},(_,k)=>book(from+k).then(bk=>{done++;$('bu-st').textContent=`Pesquisando… ${done} de ${to-from} livros`;return bk})));
-    books.forEach((bk,k)=>bk.forEach((ch,ci)=>ch.forEach((v,vi)=>{const t=clean(v);if(norm(t).includes(q))BURES.push([from+k,ci+1,vi+1,t])})));
-    $('bu-st').textContent=BURES.length?`${BURES.length.toLocaleString('pt-BR')} versículo${BURES.length===1?'':'s'} encontrado${BURES.length===1?'':'s'} para "${raw}"${BURES.length>150?'. Mostrando os 150 primeiros.':'.'} Toque em um para grifar, criar card ou ler o capítulo.`:`Nenhum versículo encontrado para "${raw}". Tente outra palavra.`;
+    const total=to-from;
+    const res=await Promise.allSettled(Array.from({length:total},(_,k)=>book(from+k).finally(()=>{done++;$('bu-st').textContent=`Pesquisando… ${done} de ${total} livros`})));
+    const falhas=res.filter(r=>r.status==='rejected').length;
+    if(falhas===total)throw new Error('sem livros');
+    res.forEach((r,k)=>{if(r.status!=='fulfilled')return;r.value.forEach((ch,ci)=>ch.forEach((v,vi)=>{const t=clean(v);if(norm(t).includes(q))BURES.push([from+k,ci+1,vi+1,t])}))});
+    const aviso=falhas?` Atenção: ${falhas} livro${falhas===1?'':'s'} não pôde${falhas===1?'':'ram'} ser carregado${falhas===1?'':'s'}, então o resultado pode estar incompleto. Tente de novo.`:'';
+    $('bu-st').textContent=(BURES.length?`${BURES.length.toLocaleString('pt-BR')} versículo${BURES.length===1?'':'s'} encontrado${BURES.length===1?'':'s'} para "${raw}"${BURES.length>150?'. Mostrando os 150 primeiros.':'.'} Toque em um para grifar, criar card ou ler o capítulo.`:`Nenhum versículo encontrado para "${raw}". Tente outra palavra.`)+aviso;
     rBusca();
   }catch(er){$('bu-st').textContent='Não foi possível pesquisar agora. Verifique sua conexão e tente de novo.'}
 });
@@ -1273,7 +1299,7 @@ $('o-list').addEventListener('click',e=>{const b=e.target.closest('button');if(!
 /* ---------- modo de teste e cópia de segurança ---------- */
 $('h-test').hidden=TI>=0;
 /* ---------- atualização automática ---------- */
-const APP_V='20261214180240';
+const APP_V='20261214183911';
 async function checkUpd(){
   if(APP_V==='dev'||!/^https?:/.test(location.protocol))return;
   try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const {v}=await r.json();
