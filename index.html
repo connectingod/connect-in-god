@@ -347,7 +347,7 @@ h3{font-size:18px;font-weight:700}
     <button class="srm" data-go="perfil"><b>Meu perfil</b><span>Nome, foto, versículo de vida, batismo e cópia de segurança.</span></button>
     <button class="srm" id="tour-again"><b>Como usar o app</b><span>Veja de novo o passo a passo de boas-vindas.</span></button>
     <button class="srm" data-go="adm" id="adm-btn" hidden><b>Painel de usuários</b><span>Quem está usando o app. Só você vê esta opção.</span></button>
-      <div class="card" style="text-align:center;margin-top:18px"><img src="icon.png" alt="Ícone do Connect in God" width="88" height="88" style="border-radius:22px"><h3 style="margin-top:10px">Connect in God 2027</h3><p class="lbl" style="margin:4px 0 0">Criado por Roger Oliveira</p></div>
+      <div class="card" style="text-align:center;margin-top:18px"><img src="icon.png" alt="Ícone do Connect in God" width="88" height="88" style="border-radius:22px"><h3 style="margin-top:10px">Connect in God 2027</h3><p class="lbl" style="margin:4px 0 0" id="criador">Criado por Roger Oliveira</p></div>
   </section>
 
   <style>
@@ -1141,7 +1141,7 @@ function modeInfo(){
   if(cloud)return modal('estrela','Salvo na sua conta','Seus dados ficam guardados na sua conta do Claude e aparecem em qualquer aparelho em que você entrar com ela. O criador do app vê apenas seu nome no app, seu nível, quantas leituras você concluiu e a data do último acesso, para acompanhar quem está participando. Suas anotações, grifos, jejuns e demais dados continuam privados.','Entendi');
   modal('falta','Salvo neste aparelho','Seus dados ficam guardados só neste celular e neste navegador. Se você trocar de aparelho, usar outro navegador ou limpar os dados do navegador, eles se perdem. Para não perder nada, faça uma cópia de segurança no seu perfil.','Fazer cópia agora',bkGo,'Agora não');
 }
-$('ad-up').onclick=loadAdm;$('ad-out').onclick=admSair;
+$('ad-up').onclick=loadAdm;{let n=0,t=0;$('criador').onclick=()=>{clearTimeout(t);t=setTimeout(()=>n=0,1500);if(++n>=5){n=0;show('adm')}}}$('ad-out').onclick=admSair;
 $('mode').onclick=modeInfo;$('mode').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();modeInfo()}};
 
 /* ---------- conta ---------- */
