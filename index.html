@@ -1,0 +1,1163 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Connect in God</title>
+<link rel="artifact-thumbnail" href="thumb.png">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon.png">
+<meta name="claude:search" content="Aplicativo de leitura bíblica anual com plano de 365 dias para 2027, texto da Bíblia dentro de cada dia, anotações por dia, lista de livros por mês e sequência de dias seguidos com ícones de conquista. Visual jovem em laranja-coral e amarelo, com cartões arredondados e barra de abas inferior, no estilo de um app de hábitos. Cada pessoa tem seu próprio progresso salvo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Literata:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff8f3,#16111a);--card:light-dark(#ffffff,#221b27);--ink:light-dark(#1d1724,#f7f1f5);--mute:light-dark(#6c6270,#b9abba);--line:light-dark(#f2e4dc,#352a3a);--hot:#ff5a3c;--sun:#ffc83a;--ok:light-dark(#0f9f68,#3fd49a);--soft:light-dark(color-mix(in srgb,var(--hot) 13%,#fff),color-mix(in srgb,var(--hot) 22%,#16111a));--late:#e5484d}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Outfit,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;line-height:1.1}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.app{max-width:640px;margin:0 auto;padding:0 16px 120px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:18px 0 12px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:21px;letter-spacing:-.02em}
+.logo svg{width:34px;height:34px}
+.logo{white-space:nowrap}.read .lbl{font:500 14px/1.5 Outfit,sans-serif}
+@media(max-width:420px){.logo{font-size:17px;gap:8px}.logo svg{width:30px;height:30px}.yr{font-size:13px}.mode{font-size:12px;padding:3px 8px}}
+.av{width:44px;height:44px;border-radius:50%;border:2px solid var(--hot);padding:0;background:var(--soft);overflow:hidden;flex:none}
+.av span,.pf span{display:grid;place-items:center;width:100%;height:100%;font-weight:800;color:var(--hot);font-size:18px}
+.av img,.pf img{width:100%;height:100%;object-fit:cover;display:block}
+.hi{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-weight:600;color:var(--ink)}
+.yr{background:var(--sun);color:#241a04;border-radius:10px;padding:1px 8px;font-size:15px;font-weight:800}
+.mode{font-size:13px;color:var(--mute);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px 11px;white-space:nowrap}
+.hi{font-size:15px;color:var(--mute);margin:0 0 12px}
+.view{display:none}.view.on{display:block;animation:in .25s ease}
+@keyframes in{from{opacity:0;transform:translateY(6px)}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:20px;margin-bottom:14px}
+.btn{border:0;border-radius:16px;min-height:48px;padding:0 20px;font-weight:700;font-size:16px;background:var(--ink);color:var(--bg)}
+.btn.hot{background:var(--hot);color:#fff}.btn.w{background:#fff;color:var(--hot)}.btn.line{background:transparent;border:2px solid currentColor}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.lbl{font-size:14px;color:var(--mute);font-weight:500}
+.big{font-size:36px;font-weight:800;letter-spacing:-.03em;line-height:1}
+h2{font-size:27px;font-weight:800;letter-spacing:-.02em;margin:6px 0 14px}
+h3{font-size:18px;font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:14px}.grid.g3{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.g3 .card{padding:14px}.g3 .big{font-size:28px}.grid .card{margin:0}
+.bar{height:12px;background:var(--soft);border-radius:999px;overflow:hidden;margin-top:10px}.bar i{display:block;height:100%;background:var(--hot);border-radius:999px;transition:width .4s}
+</style>
+<div class="scr" id="scr"><div class="app">
+  <header class="top">
+    <div class="logo"><svg aria-hidden="true" viewBox="0 0 512 512">
+<defs><clipPath id="k"><rect width="512" height="512" rx="116"/></clipPath></defs>
+<g clip-path="url(#k)"><rect width="512" height="512" fill="#ff5a3c"/><circle cx="452" cy="58" r="132" fill="#ffc83a"/><circle cx="60" cy="520" r="150" fill="#ffffff" opacity=".12"/></g>
+<g transform="translate(0 46)"><path d="M235.9 154.7A86 86 0 1 0 235.9 265.3" fill="none" stroke="#fff" stroke-width="44" stroke-linecap="round"/>
+<path d="M407.9 154.7A86 86 0 1 0 428 210H360" fill="none" stroke="#fff" stroke-width="44" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M170 170V250M146 196H194" stroke="#ffc83a" stroke-width="20" stroke-linecap="round"/>
+
+</g></svg>Connect in God <span class="yr">2027</span></div>
+    <button class="av" id="av" aria-label="Meu perfil"><span id="av-i"></span></button>
+  </header>
+
+  <style>
+  .hero{background:var(--hot);color:#fff;border:0;position:relative;overflow:hidden;padding:22px}
+  .hero::before{content:"";position:absolute;right:-70px;top:-70px;width:230px;height:230px;border-radius:50%;background:var(--sun)}
+  .hero::after{content:"";position:absolute;right:40px;bottom:-90px;width:160px;height:160px;border-radius:50%;background:rgba(255,255,255,.14)}
+  .hero>*{position:relative;z-index:1}
+  .hero .nd{display:flex;align-items:center;gap:8px}
+  .nav-day{width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.22);color:#fff;font-size:24px;line-height:1}
+  .hero small{font-weight:600;opacity:.95;font-size:14px}
+  .hero h1{font-size:clamp(30px,7.5vw,44px);font-weight:800;letter-spacing:-.03em;margin:10px 0 4px}
+  .hero .sub{font-size:15px;opacity:.95;margin-bottom:16px}
+  .streak{display:flex;align-items:center;gap:16px}
+  .streak .ico{width:72px;height:72px;flex:none;border-radius:22px;background:var(--soft);display:grid;place-items:center}
+  .streak .ico svg{width:52px;height:52px}
+  .streak .big{font-size:44px}
+  .verse{background:var(--sun);color:#241a04;border:0}
+  .verse p{font:500 20px/1.4 Literata,Georgia,serif;margin:8px 0 10px}
+  .verse small{font-weight:600;font-size:14px;opacity:.85}
+  .it{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:10px 12px;min-height:62px;margin-bottom:8px}
+  .it .n{width:44px;height:44px;flex:none;border-radius:14px;display:grid;place-items:center;font-weight:800;background:var(--soft);color:var(--hot);font-size:14px}
+  .it .t{flex:1;background:none;border:0;text-align:left;padding:4px 0;min-height:44px}
+  .it .t b{display:block;font-weight:700;line-height:1.25}.it .t span{font-size:14px;color:var(--mute)}
+  .it.done .n{background:var(--ok);color:#fff}.it.late .n{background:var(--late);color:#fff}.it.today{border:2px solid var(--sun)}
+  .chk{width:44px;height:44px;flex:none;border-radius:14px;border:2px solid var(--line);background:transparent;font-weight:800;font-size:18px}
+  .it.done .chk{background:var(--ok);border-color:var(--ok);color:#fff}
+  .note-dot{display:inline-block;margin-left:6px;font-size:12px;font-weight:700;color:var(--hot)}
+  </style>
+  <!-- HOJE -->
+  <section class="view on" id="v-hoje">
+    <p class="hi"><span id="hello"></span> <span class="mode" id="mode" role="button" tabindex="0">Carregando…</span></p>
+    <div class="testb" id="h-test" hidden><b>Modo de teste até 31/12.</b> Suas leituras marcadas serão zeradas em 1º de janeiro, quando o plano começa para valer.</div>
+    <div class="card ora" id="h-ora" hidden></div>
+    <div class="card hero">
+      <div class="nd"><button class="nav-day" id="prev" aria-label="Dia anterior">‹</button><small id="h-date"></small><button class="nav-day" id="next" aria-label="Próximo dia">›</button></div>
+      <h1 id="h-read"></h1>
+      <div class="sub" id="h-sub"></div>
+      <div class="row"><button class="btn w" id="h-open">Ler agora</button><button class="btn line" id="h-done" style="color:#fff"></button></div>
+    </div>
+    <div class="card hj" id="h-jej" hidden></div>
+    <div class="card pv" id="h-pv" hidden></div>
+    <button class="card lvl" id="lvl" data-go="conq"></button>
+    <div class="card streak"><div class="ico" id="s-ico"></div><div><div class="lbl">Sequência de dias lendo</div><div class="big" id="s-num"></div><div class="lbl" id="s-next"></div></div></div>
+    <div class="q" id="qd"></div>
+    <div class="card verse"><small>Versículo do dia</small><p id="vv"></p><small id="vr"></small><div class="row" style="margin-top:14px"><button class="btn" id="vv-card">Criar card para os stories</button></div></div>
+    <div class="card"><div class="row" style="justify-content:space-between"><div><div class="lbl">Bíblia em 2027</div><div class="big" id="k-pct"></div></div><div class="lbl" id="k-ch" style="text-align:right"></div></div><div class="bar"><i id="k-bar"></i></div><div id="k-book" style="margin-top:10px;font-size:15px"></div></div>
+    <button class="srm" data-go="obj" id="h-obj"></button>
+    <div id="pend"></div>
+    <div class="card" id="cal-card" hidden><h3>Quer um lembrete todo dia?</h3><p class="lbl" style="margin:6px 0 12px">Coloque a leitura no calendário do seu celular e receba o aviso no horário que escolher.</p><div class="row"><button class="btn hot" data-go="lembrete">Criar lembrete</button><button class="btn line" id="cal-no" style="color:var(--mute)">Agora não</button></div></div>
+  </section>
+
+  <style>
+  .months{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px;margin-bottom:10px;scroll-snap-type:x mandatory}
+  .months button{flex:none;scroll-snap-align:start;border:2px solid var(--line);background:var(--card);border-radius:999px;min-height:44px;padding:0 16px;font-weight:600}
+  .months button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+  </style>
+  <!-- PLANO -->
+  <section class="view" id="v-plano">
+    <h2>Plano anual</h2>
+    <p class="lbl" style="margin-top:-6px">365 dias, de 1º de janeiro a 31 de dezembro de 2027. Toque no dia para ler e anotar.</p>
+    <div class="months" id="p-months"></div>
+    <div id="p-list"></div>
+  </section>
+
+  <style>
+  .mcard summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:10px;cursor:pointer;min-height:44px}
+  .mcard summary::-webkit-details-marker{display:none}
+  .mcard summary::after{content:"+";font-size:24px;font-weight:700;color:var(--hot)}
+  .mcard[open] summary::after{content:"–"}
+  .cnt{background:var(--soft);color:var(--hot);border-radius:999px;padding:2px 10px;font-size:13px;font-weight:700;margin-left:8px}
+  .bk{display:grid;grid-template-columns:minmax(0,1fr) auto 44px;gap:8px;align-items:center;border-top:1px solid var(--line);padding:10px 0}
+  .bk b{display:block}.bk span{font-size:14px;color:var(--mute)}
+  .bk select{min-height:44px;border-radius:12px;border:2px solid var(--line);background:var(--bg);padding:0 8px;font-size:15px;font-weight:600}
+  .bk.lido b{text-decoration:line-through;opacity:.65}
+  .del{border:0;background:transparent;color:var(--mute);font-size:22px;min-height:44px}
+  form.add{display:grid;gap:8px;border-top:1px solid var(--line);padding-top:12px;margin-top:6px}
+  input,textarea{font-size:16px;border:2px solid var(--line);background:var(--bg);border-radius:14px;padding:10px 12px;min-height:46px;width:100%}
+  .two{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:8px}
+  .empty{color:var(--mute);font-size:15px;padding:6px 0}
+  </style>
+  <!-- LIVROS -->
+  <section class="view" id="v-livros">
+    <h2>Meus livros</h2>
+    <div class="grid g3"><div class="card"><div class="lbl">Planejados</div><div class="big" id="l-n"></div></div><div class="card"><div class="lbl">Lidos</div><div class="big" id="l-r" style="color:var(--ok)"></div></div><div class="card"><div class="lbl">Páginas lidas</div><div class="big" id="l-p"></div></div></div>
+    <div id="l-months"></div>
+  </section>
+
+  <style>
+  .badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px}
+  .badge{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:16px;text-align:center}
+  .badge svg{width:64px;height:64px}
+  .badge b{display:block;margin-top:6px}.badge span{font-size:14px;color:var(--mute)}
+  .badge.off svg{opacity:.25;filter:grayscale(1)}
+  .badge{position:relative;overflow:hidden}
+  .badge.on{border-color:var(--sun);box-shadow:0 0 0 2px rgba(255,200,58,.35),0 6px 18px rgba(255,170,40,.25)}
+  .badge.on::after{content:"";position:absolute;inset:-40%;background:radial-gradient(circle,rgba(255,220,120,.55),transparent 55%);animation:shine 2.4s ease-in-out infinite alternate;pointer-events:none}
+  @keyframes shine{from{opacity:.15}to{opacity:.75}}
+  .badge.off b,.badge.off span{opacity:.55}
+  .seals{display:grid;grid-template-columns:repeat(auto-fill,minmax(74px,1fr));gap:10px}
+  .seal{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:8px 4px;text-align:center;position:relative;overflow:hidden}
+  .seal svg{width:52px;height:52px;display:block;margin:0 auto}
+  .seal small{display:block;font-size:11.5px;font-weight:600;line-height:1.2;margin-top:4px}
+  .seal.off svg{opacity:.22;filter:grayscale(1)}.seal.off small{opacity:.5}
+  .seal.on{border-color:var(--sun)}
+  .seal.part svg{opacity:.55;filter:grayscale(.6)}.seal.part{border-color:var(--hot)}
+  .seal .pc{display:block;font-style:normal;font-weight:800;font-size:12px;color:var(--hot);margin-top:2px}
+  .seal .pb{display:block;height:5px;margin:3px 6px 0;background:var(--soft);border-radius:9px;overflow:hidden}.seal .pb i{display:block;height:100%;background:var(--hot)}
+  .seal.on::after{content:"";position:absolute;inset:-40%;background:radial-gradient(circle,rgba(255,220,120,.5),transparent 55%);animation:shine 2.4s ease-in-out infinite alternate;pointer-events:none}
+  .sec{display:flex;align-items:baseline;justify-content:space-between;margin:24px 0 10px}.sec h3{font-size:22px}
+  </style>
+  <style>
+  .srm{display:block;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;margin-bottom:10px;min-height:44px}
+  .srm b{display:block;font-size:18px;line-height:1.25}.srm span{font-size:14px;color:var(--mute)}
+  .srm .base{display:inline-block;margin:6px 0 4px;background:var(--soft);color:var(--hot);border-radius:999px;padding:2px 10px;font-size:13px;font-weight:700}
+  .search{margin-bottom:12px}
+  .seg{display:flex;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:4px;margin-bottom:14px}
+  .seg button{flex:1;border:0;background:transparent;border-radius:12px;min-height:44px;font-weight:700}
+  .seg button.on{background:var(--hot);color:#fff}
+  .fm{display:grid;gap:10px}.fm label{display:grid;gap:4px;font-size:14px;color:var(--mute);font-weight:500}
+  .fm select{font-size:16px;border:2px solid var(--line);background:var(--bg);border-radius:14px;padding:10px 12px;min-height:46px;width:100%}
+  .half{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .rec{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px 14px;margin-bottom:8px;display:grid;grid-template-columns:52px minmax(0,1fr) 44px;gap:12px;align-items:center}
+  .rec .n{height:52px;border-radius:14px;display:grid;place-items:center;font-weight:800;background:var(--ok);color:#fff;text-align:center;line-height:1.05;font-size:15px}
+  .rec .n small{display:block;font-size:10px;font-weight:600}
+  .rec b{display:block;line-height:1.25}.rec span{font-size:14px;color:var(--mute)}
+  .rec a{color:var(--hot);font-weight:700}
+  </style>
+  <!-- SERMÕES -->
+  <section class="view" id="v-pulpito">
+    <h2>Púlpito</h2>
+    <div class="seg"><button id="sg-s" class="on">Sermões</button><button id="sg-p">Pregações</button></div>
+    <div id="a-serm">
+    <div class="card hero" style="padding:20px"><small>Preparar uma nova mensagem</small><h3 style="font-size:24px;margin:6px 0 14px">Título, texto base, tópicos e anotações em um só lugar.</h3><button class="btn w" id="s-new">Iniciar sermão</button></div>
+    <input class="search" id="s-q" type="search" placeholder="Buscar nos meus sermões" aria-label="Buscar nos meus sermões">
+    <div id="s-list"></div>
+    </div>
+    <div id="a-preg" hidden>
+      <div class="grid g3"><div class="card"><div class="lbl">Pregações</div><div class="big" id="pr-n"></div></div><div class="card"><div class="lbl">Aceitaram Jesus</div><div class="big" id="pr-j" style="color:var(--ok)"></div></div><div class="card"><div class="lbl">Igrejas</div><div class="big" id="pr-i"></div></div></div>
+      <form class="card fm" id="f-pr">
+        <h3>Registrar pregação</h3>
+        <div class="half"><label>Data<input type="date" id="pr-data" required></label><label>Culto<input id="pr-culto" placeholder="Culto da Vitória" required></label></div>
+        <label>Igreja<input id="pr-igreja" required></label>
+        <label>Mensagem<input id="pr-msg" list="pr-sl" required placeholder="Título da mensagem"></label><datalist id="pr-sl"></datalist>
+        <div class="half"><label>Texto bíblico<input id="pr-txt" placeholder="João 3:16"></label><label>Gravação (link)<input id="pr-link" type="url" placeholder="https://"></label></div>
+        <div class="half"><label>Público<input id="pr-pub" type="number" min="0" inputmode="numeric"></label><label>Aceitaram Jesus<input id="pr-ac" type="number" min="0" inputmode="numeric"></label></div>
+        <button class="btn hot">Salvar pregação</button>
+      </form>
+      <div id="pr-list"></div>
+    </div>
+  </section>
+
+  <style>
+  .live{background:var(--ink);color:var(--bg);border:0;text-align:center;padding:26px 20px}
+  .live .clock{font-size:clamp(44px,12vw,64px);font-weight:800;letter-spacing:-.03em;line-height:1;margin:10px 0}
+  .live .lbl{color:inherit;opacity:.75}
+  .hj{border:2px solid var(--hot)}
+  .ora{border:2px solid #25a35a;display:flex;gap:14px;align-items:center;padding:16px 18px}
+  .ora .oi{flex:0 0 52px;height:52px;border-radius:16px;background:#25a35a;display:grid;place-items:center}
+  .ora .oi svg{width:28px;height:28px}
+  .ora b{display:block;font-size:17px;line-height:1.25}
+  .ora span{color:var(--mute);font-size:14.5px;line-height:1.4;display:block;margin-top:3px}
+  .pv{padding:16px}
+  .pv small{display:block;color:var(--hot);font-weight:700;font-size:13px;letter-spacing:.06em;text-transform:uppercase}
+  .pv h3{font-size:21px;margin:4px 0 4px}
+  .pv p{color:var(--mute);font-size:14.5px;margin:0 0 12px}
+  .pv video{display:block;width:100%;aspect-ratio:16/9;border-radius:16px;background:#000}
+  .testb{border:2px dashed var(--hot);border-radius:16px;padding:10px 14px;margin:0 0 12px;font-size:14px;line-height:1.4;color:var(--mute)}
+  .testb b{color:var(--hot)}
+  #mode{cursor:pointer;text-decoration:underline dotted;text-underline-offset:3px}
+  .hj .clock{font-size:44px;font-weight:800;letter-spacing:-.03em;line-height:1;margin:8px 0 4px}
+  .hj p{font:italic 15px/1.5 Literata,Georgia,serif;color:var(--mute);margin:12px 0 14px}
+  </style>
+  <!-- JEJUM -->
+  <section class="view" id="v-jejum">
+    <h2>Jejum</h2>
+    <div class="card live" id="j-live"></div>
+    <div class="grid g3"><div class="card"><div class="lbl">Concluídos</div><div class="big" id="j-n"></div></div><div class="card"><div class="lbl">Horas</div><div class="big" id="j-h"></div></div><div class="card"><div class="lbl">Maior jejum</div><div class="big" id="j-m"></div></div></div>
+    <form class="card fm" id="f-j">
+      <h3>Registrar jejum já feito</h3>
+      <div class="half"><label>Data de início<input type="date" id="j-di" required></label><label>Hora de início<input type="time" id="j-hi" required></label></div>
+      <div class="half"><label>Data de término<input type="date" id="j-df" required></label><label>Hora de término<input type="time" id="j-hf" required></label></div>
+      <div class="half"><label>Tipo<select id="j-tipo"><option>Total</option><option>Parcial</option></select></label><label>Motivo<input id="j-mot" placeholder="Opcional"></label></div>
+      <button class="btn hot">Salvar jejum</button>
+    </form>
+    <div id="j-list"></div>
+  </section>
+
+  <style>
+  .goal{display:grid;grid-template-columns:minmax(0,1fr) auto 44px;gap:8px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px 12px 12px 16px;margin-bottom:8px}
+  .goal b{font-weight:600;line-height:1.3}
+  .goal .st2{display:flex;gap:6px}
+  .goal .st2 button{min-height:40px;border-radius:12px;border:2px solid var(--line);background:transparent;font-weight:700;font-size:13px;padding:0 10px}
+  .goal .st2 button.y.on{background:var(--ok);border-color:var(--ok);color:#fff}
+  .goal .st2 button.n.on{background:var(--late);border-color:var(--late);color:#fff}
+  .goal.ok b{text-decoration:line-through;opacity:.65}
+  @media(max-width:420px){.goal{grid-template-columns:minmax(0,1fr) 44px}.goal .st2{grid-column:1/-1;order:3}}
+  .pf{width:132px;height:132px;border-radius:50%;margin:6px auto 12px;border:4px solid var(--sun);overflow:hidden;background:var(--soft)}
+  .pf span{font-size:48px}
+  .life{background:var(--soft);border-radius:18px;padding:14px 16px;text-align:left}
+  .life small{font-weight:700;color:var(--hot)}.life p{font:italic 17px/1.5 Literata,Georgia,serif;margin:6px 0 4px}
+  </style>
+  <!-- OBJETIVOS -->
+  <section class="view" id="v-obj">
+    <h2>Objetivos para 2027</h2>
+    <div class="card"><div class="row" style="justify-content:space-between"><div><div class="lbl">Alcançados</div><div class="big" id="o-n"></div></div><div class="lbl" id="o-s" style="text-align:right"></div></div><div class="bar"><i id="o-bar" style="background:var(--ok)"></i></div></div>
+    <form class="card fm" id="f-o"><label>Novo objetivo<input id="o-t" placeholder="Ex.: Ler a Bíblia inteira" required></label><button class="btn hot">Adicionar objetivo</button></form>
+    <div id="o-list"></div>
+  </section>
+
+  <!-- PERFIL -->
+  <section class="view" id="v-perfil">
+    <h2>Meu perfil</h2>
+    <div class="card fm" style="text-align:center">
+      <div class="pf" id="pf"></div>
+      <div class="row" style="justify-content:center"><label class="btn hot" for="pf-file" style="display:inline-grid;place-items:center;color:#fff;cursor:pointer;font-size:16px;font-weight:700">Escolher foto</label><button class="btn line" id="pf-rm" style="color:var(--mute)">Remover foto</button></div>
+      <input type="file" id="pf-file" accept="image/*" hidden>
+      <div id="pf-life"></div>
+      <label style="text-align:left">Seu nome<input id="pf-name" placeholder="Como você quer ser chamado?" maxlength="40"></label>
+      <label style="text-align:left">Data do seu batismo<input id="pf-bat" type="date"></label>
+      <button class="btn" id="pf-save">Salvar perfil</button>
+      <p class="lbl" style="margin:0">No dia do aniversário do seu batismo, o app vai celebrar com você. Seus dados ficam guardados só para você.</p>
+    </div>
+    <div class="card"><h3>Tamanho da letra da leitura</h3><p class="lbl" style="margin:4px 0 12px">Ajuste o texto bíblico para ler com conforto.</p>
+      <div class="row" style="justify-content:space-between"><button class="btn line" id="fs-m" style="color:var(--hot);min-width:64px" aria-label="Diminuir letra">A−</button><span id="fs-prev" style="font-family:Literata,Georgia,serif;flex:1;text-align:center">No princípio criou Deus os céus e a terra.</span><button class="btn line" id="fs-p" style="color:var(--hot);min-width:64px;font-size:20px" aria-label="Aumentar letra">A+</button></div></div>
+    <div class="card fm"><h3>Cópia de segurança</h3>
+      <p style="margin:0">Guarde uma cópia dos seus dados para não perder nada se trocar de celular ou limpar o navegador. Toque em "Copiar meus dados" e envie o código para você mesmo, por exemplo no WhatsApp.</p>
+      <button class="btn hot" id="bk-copy">Copiar meus dados</button>
+      <label>Restaurar a partir de um código<textarea id="bk-in" placeholder="Cole aqui o código da sua cópia de segurança"></textarea></label>
+      <button class="btn line" id="bk-rest" style="color:var(--hot)">Restaurar dados</button>
+      <p class="lbl" style="margin:0">Restaurar substitui os dados atuais deste aparelho pelos da cópia.</p>
+    </div>
+  </section>
+
+  <style>
+  .hl-y{background:rgba(255,200,58,.45)}.hl-g{background:rgba(63,212,154,.35)}.hl-b{background:rgba(80,150,255,.32)}
+  .res{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin-bottom:8px;width:100%;text-align:left;display:block;min-height:44px}
+  .res b{display:block;color:var(--hot);font-size:14px;margin-bottom:2px}.res span{font:16px/1.55 Literata,Georgia,serif}
+  .res mark{background:var(--sun);color:#241a04;border-radius:4px;padding:0 2px}
+  .res .dot{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+  .sw{display:flex;gap:10px;justify-content:center;margin:4px 0 14px}
+  .sw button{width:52px;height:52px;border-radius:50%;border:3px solid var(--line)}
+  .sw button.on{border-color:var(--ink)}
+  .acts{display:grid;gap:8px}
+  </style>
+  <!-- PESQUISA -->
+  <section class="view" id="v-busca">
+    <h2>Pesquisar na Bíblia</h2>
+    <form class="card fm" id="f-bu"><label>Palavra ou expressão<input id="bu-q" type="search" placeholder="Ex.: graça, não temas, Espírito Santo" required></label>
+      <div class="seg" style="margin:0"><button type="button" class="on" data-bt="all">Tudo</button><button type="button" data-bt="at">Antigo T.</button><button type="button" data-bt="nt">Novo T.</button></div>
+      <button class="btn hot">Pesquisar</button></form>
+    <p class="lbl" id="bu-st"></p>
+    <div id="bu-list"></div>
+  </section>
+
+  <!-- GRIFOS -->
+  <section class="view" id="v-grifos">
+    <h2>Meus grifos</h2>
+    <div class="seg" id="gr-f"><button class="on" data-gf="">Todos</button><button data-gf="y">Amarelo</button><button data-gf="g">Verde</button><button data-gf="b">Azul</button></div>
+    <p class="lbl">Na leitura, toque em um versículo e escolha uma cor para grifar.</p>
+    <div id="gr-list"></div>
+  </section>
+
+  <!-- LEMBRETE -->
+  <section class="view" id="v-lembrete">
+    <h2>Lembrete diário</h2>
+    <div class="card fm">
+      <p style="margin:0">Escolha o horário e toque no botão. O Google Agenda vai abrir com um lembrete diário já pronto, de 1º de janeiro a 31 de dezembro de 2027. É só salvar.</p>
+      <label>Horário do lembrete<input type="time" id="cal-h" value="07:00"></label>
+      <a class="btn hot" id="cal-go" href="https://calendar.google.com/" target="_blank" rel="noopener" style="display:grid;place-items:center;text-decoration:none">Criar lembrete no Google Agenda</a>
+      <p class="lbl" style="margin:0">Funciona com qualquer conta Google, no Android e no iPhone.</p>
+    </div>
+    <div class="card"><h3>Prefere o app Lembretes do iPhone?</h3><ol style="margin:8px 0 0;padding-left:20px;line-height:1.7"><li>Abra o app <b>Lembretes</b> e toque em <b>Novo lembrete</b>.</li><li>Escreva "Leitura bíblica · Connect in God".</li><li>Toque no <b>i</b>, ative <b>Data</b> e <b>Hora</b> e escolha o horário.</li><li>Em <b>Repetir</b>, escolha <b>Diariamente</b> e toque em <b>OK</b>.</li></ol></div>
+  </section>
+
+  <!-- MAIS -->
+  <section class="view" id="v-mais">
+    <h2>Mais</h2>
+    <button class="srm" data-go="livros"><b>Meus livros</b><span>Sua meta de leitura do ano, mês a mês.</span></button>
+    <button class="srm" data-go="pulpito"><b>Púlpito</b><span>Sermões em preparo e pregações registradas.</span></button>
+    <button class="srm" data-go="busca"><b>Pesquisar na Bíblia</b><span>Encontre qualquer palavra ou expressão nos 66 livros.</span></button>
+    <button class="srm" data-go="grifos"><b>Meus grifos</b><span>Os versículos que você marcou com cores.</span></button>
+    <button class="srm" data-go="lembrete"><b>Lembrete diário</b><span>Coloque a leitura no calendário do celular.</span></button>
+    <button class="srm" data-go="obj"><b>Objetivos para 2027</b><span>Seus alvos do ano e o que já foi alcançado.</span></button>
+    <button class="srm" data-go="perfil"><b>Meu perfil</b><span>Nome, foto, versículo de vida, batismo e cópia de segurança.</span></button>
+    <button class="srm" id="tour-again"><b>Como usar o app</b><span>Veja de novo o passo a passo de boas-vindas.</span></button>
+    <button class="srm" data-go="adm" id="adm-btn" hidden><b>Painel de usuários</b><span>Quem está usando o app. Só você vê esta opção.</span></button>
+      <div class="card" style="text-align:center;margin-top:18px"><img src="icon.png" alt="Ícone do Connect in God" width="88" height="88" style="border-radius:22px"><h3 style="margin-top:10px">Connect in God 2027</h3><p class="lbl" style="margin:4px 0 0">Criado por Roger Oliveira</p></div>
+  </section>
+
+  <style>
+  .chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+  .chips button{border:2px solid var(--line);background:var(--card);border-radius:999px;min-height:44px;padding:6px 14px;font-weight:600;font-size:14px;text-align:left}
+  .msg{border-radius:20px;padding:14px 16px;margin-bottom:10px;line-height:1.6}
+  .msg.u{background:var(--ink);color:var(--bg);margin-left:12%}
+  .msg.a{background:var(--card);border:1px solid var(--line);margin-right:4%}
+  .msg.a .tools{display:flex;gap:8px;margin-top:10px}
+  .msg.a .tools button{border:0;background:var(--soft);color:var(--hot);border-radius:12px;min-height:40px;padding:0 12px;font-weight:700;font-size:14px}
+  .ask{position:sticky;bottom:84px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;background:var(--bg);padding:8px 0}
+  .ask textarea{min-height:52px;max-height:160px;resize:vertical}
+  </style>
+  <!-- CONQUISTAS -->
+  <section class="view" id="v-adm">
+    <h2>Painel de usuários</h2>
+    <div class="card"><div class="row" style="justify-content:space-between"><div><div class="lbl">Pessoas registradas</div><div class="big" id="ad-n">–</div></div><div class="lbl" id="ad-s" style="text-align:right"></div></div></div>
+    <p class="lbl" style="margin:0 4px 12px">Aparecem aqui só as pessoas que usam o app com a conta do Claude. Quem usa sem conta guarda tudo no próprio celular e não aparece.</p>
+    <div id="ad-list"></div>
+    <button class="btn" id="ad-up" style="width:100%;margin-top:6px">Atualizar lista</button>
+  </section>
+
+  <section class="view" id="v-conq">
+    <h2>Conquistas</h2>
+    <div class="card" id="c-lvl"></div>
+    <div class="grid" id="c-kpi"></div>
+    <div class="sec"><h3>Sequência de dias</h3></div>
+    <div class="badges" id="c-badges"></div>
+    <div class="sec"><h3>Meus livros lidos no ano</h3><span class="lbl" id="c-bn"></span></div>
+    <div class="badges" id="c-mil"></div>
+    <div class="sec"><h3>Selos dos livros da Bíblia</h3><span class="lbl" id="c-sn"></span></div>
+    <p class="lbl" style="margin-top:-4px">Antigo Testamento</p>
+    <div class="seals" id="c-at"></div>
+    <p class="lbl">Novo Testamento</p>
+    <div class="seals" id="c-nt"></div>
+    <h3 style="margin:24px 0 10px;font-size:22px">Retrospectiva do mês</h3>
+    <div class="months" id="r-months"></div>
+    <div class="card" id="r-box"></div>
+    <p class="lbl" style="margin-top:18px">Texto bíblico: Bíblia Livre (BLIVRE), revisão de 2018 da tradução de João Ferreira de Almeida de 1819, © Diego Santos, Mario Sérgio e Marco Teles, licença Creative Commons Atribuição 4.0 Brasil.</p>
+  </section>
+</div></div>
+
+<style>
+.tabs{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);padding:6px 8px max(20px,calc(6px + env(safe-area-inset-bottom,0px)));z-index:5}
+.tabs div{max-width:640px;margin:0 auto;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
+.tabs button{border:0;background:transparent;display:grid;justify-items:center;gap:2px;min-height:56px;font-size:12.5px;font-weight:600;color:var(--mute);border-radius:14px;padding:0 2px}
+.tabs button svg{width:24px;height:24px}.tabs button.on{color:var(--hot);background:var(--soft)}
+.sheet{position:fixed;inset:0;background:var(--bg);z-index:20;overflow-y:auto;display:none}
+.sheet.on{display:block;animation:up .25s ease}
+@keyframes up{from{transform:translateY(24px);opacity:0}}
+.sh-top{position:sticky;top:0;background:var(--hot);color:#fff;padding:14px 16px;display:flex;align-items:center;gap:10px;z-index:2}
+.sh-top div{flex:1}.sh-top small{opacity:.9;font-weight:600}.sh-top h3{font-size:20px}
+.x{width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.22);color:#fff;font-size:22px}
+.read{max-width:680px;margin:0 auto;padding:18px 18px 40px}
+.read h4{font:800 22px/1.2 Outfit,sans-serif;margin:26px 0 10px;color:var(--hot)}
+.read p{font:400 var(--rfs,18px)/1.75 Literata,Georgia,serif;margin:0}
+.read sup{font:700 11px Outfit,sans-serif;color:var(--hot);margin-right:3px}
+.read i{color:var(--mute)}
+.notes{margin-top:28px}.notes textarea{min-height:150px;font:16px/1.5 Outfit,sans-serif}
+.saved{font-size:13px;color:var(--mute);height:18px}
+.modal{position:fixed;inset:0;background:rgba(20,10,20,.55);display:none;place-items:center;z-index:30;padding:16px}
+.modal.on{display:grid}
+.mbox{background:var(--card);border-radius:28px;padding:28px 22px;max-width:400px;width:100%;text-align:center;animation:pop .35s ease}
+@keyframes pop{from{transform:scale(.9);opacity:0}}
+.mbox svg{width:96px;height:96px}.mbox h3{font-size:24px;margin:10px 0 8px}.mbox p{color:var(--mute);margin:0 0 18px}
+.an{position:fixed;inset:0;background:rgba(10,5,10,.78);display:none;place-items:center;z-index:50;padding:20px}
+.an.on{display:grid;animation:in .25s ease}
+.an-box{position:relative;width:100%;max-width:440px}
+.an-box img{display:block;width:100%;max-height:80vh;object-fit:contain;border-radius:20px;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.an-x{position:absolute;top:-14px;right:-8px;width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:#1d1724;font-size:28px;line-height:1;box-shadow:0 4px 14px rgba(0,0,0,.35)}
+.toast{position:fixed;left:50%;bottom:92px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:16px;font-weight:600;z-index:60;display:none;max-width:90vw;text-align:center}
+.toast.on{display:block;animation:in .25s ease}
+.tour .mbox{max-width:420px}
+.tour .dots{display:flex;gap:6px;justify-content:center;margin:0 0 16px}.tour .dots i{width:8px;height:8px;border-radius:50%;background:var(--line)}.tour .dots i.on{background:var(--hot);width:22px;border-radius:999px}
+.q{background:var(--card);border:2px dashed var(--sun);border-radius:20px;padding:16px 18px;margin-bottom:14px}
+.q small{font-weight:800;color:var(--hot)}.q p{font:500 18px/1.45 Literata,Georgia,serif;margin:6px 0 12px}
+.catch .it{margin-bottom:6px}
+.lvl{display:block;width:100%;text-align:left;cursor:pointer}
+.lvl .top2{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.lvl .chip{background:var(--ink);color:var(--bg);border-radius:999px;padding:3px 12px;font-size:13px;font-weight:800}
+.lvl b{font-size:22px;font-weight:800}
+.vs{cursor:pointer;border-radius:6px;transition:background .2s}.vs:hover,.vs:focus{background:var(--soft);outline:none}
+.hint{margin:0 0 6px}
+.intro{background:var(--ink);color:var(--bg);border-radius:24px;padding:20px;margin:26px 0 8px}
+.intro .nl{display:inline-block;background:var(--sun);color:#241a04;border-radius:999px;padding:3px 12px;font:800 13px Outfit,sans-serif}
+.intro h5{font:800 28px/1.1 Outfit,sans-serif;margin:10px 0 12px;color:var(--sun)}
+.intro dl{margin:0;display:grid;gap:10px}.intro dt{font:700 13px Outfit,sans-serif;opacity:.7}.intro dd{margin:0;font:400 16px/1.5 Outfit,sans-serif}
+.intro .kv{font:italic 400 17px/1.55 Literata,Georgia,serif;border-left:3px solid var(--sun);padding-left:12px}
+.newb{display:inline-block;margin-left:6px;background:var(--sun);color:#241a04;border-radius:999px;padding:0 8px;font-size:12px;font-weight:800}
+.rgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:6px 0 14px}
+.rgrid div{background:var(--soft);border-radius:16px;padding:12px}.rgrid b{display:block;font-size:26px;font-weight:800;color:var(--hot);line-height:1.1}.rgrid span{font-size:13px;color:var(--mute)}
+.fl{transform-origin:50% 90%;animation:flick 1.1s ease-in-out infinite alternate}
+.fl2{transform-origin:50% 90%;animation:flick 1.4s ease-in-out infinite alternate-reverse}
+@keyframes flick{0%{transform:scale(1,1) rotate(-2deg)}50%{transform:scale(1.05,.94) rotate(2deg)}100%{transform:scale(.96,1.07) rotate(-1deg)}}
+.glow{animation:glow 1.6s ease-in-out infinite alternate}@keyframes glow{to{opacity:.45}}
+.fly{animation:fly 2s ease-in-out infinite alternate}@keyframes fly{to{transform:translateY(-4px)}}
+</style>
+<nav class="tabs" aria-label="Seções"><div id="tabs"></div></nav>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sh-t">
+  <div class="sh-top"><div><small id="sh-d"></small><h3 id="sh-t"></h3></div><button class="x" id="sh-x" aria-label="Fechar">×</button></div>
+  <div class="read"><p class="lbl hint">Toque em um versículo para grifar, criar um card para os stories ou copiar.</p><div id="sh-text"></div>
+    <div class="row" id="sh-chnav" style="margin-top:26px;justify-content:space-between" hidden><button class="btn line" id="ch-prev" style="color:var(--hot)">‹ Anterior</button><button class="btn line" id="ch-next" style="color:var(--hot)">Próximo ›</button></div>
+    <div id="sh-day"><div class="row" style="margin-top:26px"><button class="btn hot" id="sh-done"></button></div>
+    <div class="q" id="sh-q" style="margin-top:22px"></div><div class="notes card"><h3>Minhas anotações do dia</h3><p class="lbl">O que Deus falou com você nesta leitura? Fica salvo automaticamente.</p><textarea id="sh-note" aria-label="Anotações do dia"></textarea><div class="saved" id="sh-saved"></div></div></div>
+    <p class="lbl">Bíblia Livre (BLIVRE), revisão de 2018 da Almeida de 1819. Licença CC BY 4.0 Brasil.</p>
+  </div>
+</div>
+<style>
+.ed label{display:grid;gap:6px;font-weight:700;margin-bottom:16px}
+.ed label span{font-weight:500;font-size:14px;color:var(--mute)}
+.ed .tt{font-size:22px;font-weight:800}
+.ed textarea{min-height:140px;font:16px/1.55 Outfit,sans-serif}
+.tp{display:grid;grid-template-columns:36px minmax(0,1fr) 44px;gap:8px;align-items:start;margin-bottom:10px}
+.tp .num{width:36px;height:46px;display:grid;place-items:center;font-weight:800;color:#fff;background:var(--hot);border-radius:12px}
+.tp textarea{min-height:46px;height:auto}
+</style>
+<div class="sheet" id="ser" role="dialog" aria-modal="true" aria-label="Editar sermão">
+  <div class="sh-top"><div><small id="ser-st">Sermão</small><h3>Preparando a mensagem</h3></div><button class="x" id="ser-x" aria-label="Fechar e salvar">×</button></div>
+  <div class="read ed">
+    <label>Título da mensagem<input class="tt" id="se-t" placeholder="Ex.: A fé que vence o mundo"></label>
+    <label>Texto base<input id="se-b" placeholder="Ex.: 1 João 5:4-5"></label>
+    <div class="card"><h3>Tópicos</h3><p class="lbl">Os pontos principais da mensagem, na ordem em que você vai pregar.</p><div id="se-tps"></div><button class="btn line" id="se-addtp" style="color:var(--hot);min-height:44px">Adicionar tópico</button></div>
+    <label>Anotações<span>Introdução, ilustrações, aplicações, apelo e o que mais quiser.</span><textarea id="se-n"></textarea></label>
+    <div class="row"><button class="btn hot" id="se-copy">Copiar sermão</button><button class="btn line" id="se-del" style="color:var(--hot)">Excluir sermão</button></div>
+  </div>
+</div>
+<div class="modal tour" id="tour"><div class="mbox"><div class="dots" id="tr-dots"></div><div id="tr-ico"></div><h3 id="tr-t"></h3><p id="tr-p"></p><div class="row" style="justify-content:center"><button class="btn line" id="tr-skip" style="color:var(--mute)">Pular</button><button class="btn hot" id="tr-next">Próximo</button></div></div></div>
+<div class="modal" id="vsm"><div class="mbox" style="text-align:left;max-width:440px"><b id="vsm-r" style="color:var(--hot)"></b><p id="vsm-t" style="font:17px/1.55 Literata,Georgia,serif;color:var(--ink);margin:8px 0 14px;max-height:30vh;overflow:auto"></p><div class="lbl" style="text-align:center;margin-bottom:6px">Grifar com uma cor</div><div class="sw"><button data-hc="y" aria-label="Grifar de amarelo" style="background:#ffc83a"></button><button data-hc="g" aria-label="Grifar de verde" style="background:#3fd49a"></button><button data-hc="b" aria-label="Grifar de azul" style="background:#5096ff"></button><button data-hc="" aria-label="Remover grifo" style="background:transparent;font-size:22px">×</button></div><div class="acts"><button class="btn hot" id="vsm-card">Criar card para os stories</button><button class="btn line" id="vsm-life" style="color:var(--hot)">Definir como meu versículo de vida</button><button class="btn line" id="vsm-copy" style="color:var(--hot)">Copiar versículo</button><button class="btn line" id="vsm-ch" style="color:var(--hot)">Ler o capítulo</button><button class="btn" id="vsm-x" style="background:transparent;color:var(--mute)">Fechar</button></div></div></div>
+<div class="modal" id="cm"><div class="mbox" style="max-width:440px;padding:18px"><img id="cm-img" alt="Card para compartilhar" style="width:100%;max-height:62vh;object-fit:contain;border-radius:16px;display:block;margin:0 auto 12px;background:var(--soft)"><p id="cm-p" style="margin:0 0 14px">Toque e segure a imagem para salvar ou compartilhar no Instagram e no WhatsApp.</p><div class="row" style="justify-content:center"><button class="btn hot" id="cm-dl">Salvar imagem</button></div><div class="row" style="justify-content:center;margin-top:8px"><button class="btn line" id="cm-copy" style="color:var(--hot)">Copiar texto</button><button class="btn" id="cm-x" style="background:transparent;color:var(--mute)">Fechar</button></div></div></div>
+<div class="modal" id="modal"><div class="mbox"><div id="m-ico"></div><h3 id="m-t"></h3><p id="m-p"></p><input id="m-in" hidden placeholder="Seu nome" maxlength="40" style="margin-bottom:14px;text-align:center"><div class="row" style="justify-content:center"><button class="btn line" id="m-no" style="color:var(--mute)" hidden>Cancelar</button><button class="btn hot" id="m-ok">Vamos lá</button></div></div></div>
+<div class="an" id="an" role="dialog" aria-modal="true" aria-label="Anúncio"><div class="an-box"><button class="an-x" id="an-x" aria-label="Fechar anúncio">×</button><img id="an-img" alt="Anúncio de culto"></div></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const NAMES=["Gênesis","Êxodo","Levítico","Números","Deuteronômio","Josué","Juízes","Rute","1 Samuel","2 Samuel","1 Reis","2 Reis","1 Crônicas","2 Crônicas","Esdras","Neemias","Ester","Jó","Salmos","Provérbios","Eclesiastes","Cantares","Isaías","Jeremias","Lamentações","Ezequiel","Daniel","Oseias","Joel","Amós","Obadias","Jonas","Miqueias","Naum","Habacuque","Sofonias","Ageu","Zacarias","Malaquias","Mateus","Marcos","Lucas","João","Atos","Romanos","1 Coríntios","2 Coríntios","Gálatas","Efésios","Filipenses","Colossenses","1 Tessalonicenses","2 Tessalonicenses","1 Timóteo","2 Timóteo","Tito","Filemom","Hebreus","Tiago","1 Pedro","2 Pedro","1 João","2 João","3 João","Judas","Apocalipse"];
+const CH=[50,40,27,36,34,24,21,4,31,24,22,25,29,36,10,13,10,42,150,31,12,8,66,52,5,48,12,14,3,9,1,4,7,3,3,3,2,14,4,28,16,24,21,28,16,16,13,6,6,4,4,5,3,6,4,3,1,13,5,5,3,5,1,1,1,22];
+const ALL=[];CH.forEach((n,b)=>{for(let c=1;c<=n;c++)ALL.push([b,c])});
+const DAYS=365,TOT=ALL.length;
+const PLAN=Array.from({length:DAYS},(_,i)=>ALL.slice(Math.floor(i*TOT/DAYS),Math.floor((i+1)*TOT/DAYS)));
+const label=i=>{const g=[];for(const [b,c] of PLAN[i]){const l=g.at(-1);if(l&&l.b===b)l.e=c;else g.push({b,s:c,e:c})}return g.map(x=>NAMES[x.b]+' '+(x.s===x.e?x.s:x.s+'–'+x.e)).join(' · ')};
+const VERSES=[["Elas são novas a cada manhã; grande é a tua fidelidade.","Lamentações 3:23"],["Esperei com esperança no SENHOR, e ele se inclinou a mim, e ouviu o meu clamor.","Salmos 40:1"],["Mantenhamos firme a esperança que declararmos ter, sem abalo algum, pois aquele que prometeu é fiel.","Hebreus 10:23"],["O nome do SENHOR é uma torre forte; o justo correrá até ele, e ficará seguro.","Provérbios 18:10"],["O Senhor não é tardio em sua promessa (como alguns a consideram tardia); mas ele é paciente para conosco, não querendo que alguns pereçam, mas sim que todos venham ao arrependimento.","2 Pedro 3:9"],["Entrai pelas portas dele com agradecimento, por seus pátios com canto de louvor; agradecei a ele, e bendizei o seu nome.","Salmos 100:4"],["Pois, para mim, o viver é Cristo, e o morrer é lucro.","Filipenses 1:21"],["Ensina-nos a contar nossos dias de tal maneira que alcancemos um coração sábio.","Salmos 90:12"],["A ele convém crescer, porém a mim diminuir.","João 3:30"],["E como vós quereis que as pessoas vos façam, fazei-lhes vós também da mesma maneira.","Lucas 6:31"],["Procurai ao SENHOR e à sua força; buscai a sua face continuamente.","1 Crônicas 16:11"],["E Jesus lhe respondeu: Amarás ao Senhor teu Deus com todo o teu coração, com toda a tua alma, e com todo o teu entendimento.","Mateus 22:37"],["E conhecereis a verdade, e a verdade vos libertará.","João 8:32"],["No princípio criou Deus os céus e a terra.","Gênesis 1:1"],["E Jesus lhe disse: Se podes crer, tudo é possível ao que crê.","Marcos 9:23"],["Benditos são os pacíficos, porque eles serão chamados filhos de Deus.","Mateus 5:9"],["Tu guardarás em completa paz aquele que tem firme entendimento, pois ele confia em ti.","Isaías 26:3"],["Digo-vos, que assim haverá mais alegria no céu por um pecador que se arrepende, do que por noventa e nove justos que não precisam de arrependimento.","Lucas 15:7"],["Já estou crucificado com Cristo. Estou vivendo não mais eu, mas Cristo vive em mim; e vivo a minha vida na carne por meio da fé no Filho de Deus, que me amou, e entregou a si mesmo por mim.","Gálatas 2:20"],["Meu socorro vem do SENHOR, que fez os céus e a terra.","Salmos 121:2"],["Pois considero que as aflições deste tempo presente nem se comparam com a glória que nos será revelada.","Romanos 8:18"],["Benditos são os limpos de coração, porque eles verão a Deus.","Mateus 5:8"],["A beleza é enganosa, e a formosura é passageira; mas a mulher que teme ao SENHOR, essa será louvada.","Provérbios 31:30"],["Porém não cansemos de fazer o bem, pois no tempo devido colheremos, se não desistirmos.","Gálatas 6:9"],["Portanto, ao comer, ou ao beber, ou ao fazer qualquer coisa, fazei tudo para a glória de Deus.","1 Coríntios 10:31"],["E Rute respondeu: Não me rogues que te deixe, e que me aparte de ti: porque de onde quer que tu fores, irei eu; e de onde quer que viveres, viverei. Teu povo será meu povo, e teu Deus meu Deus.","Rute 1:16"],["Tu me fazes conhecer os teus caminhos; ensina-me teus lugares onde se deve andar.","Salmos 25:4"],["Portanto nós também, posto que estamos rodeados por uma tão grande nuvem de testemunhas, deixemos toda sobrecarga, e o pecado que facilmente nos envolve, e corramos com perseverança a corrida que nos está proposta.","Hebreus 12:1"],["Ponho ao SENHOR continuamente diante de mim; porque ele está à minha direita; nunca serei abalado.","Salmos 16:8"],["E aquela Palavra se fez carne, e habitou entre nós; (e vimos sua glória, como glória do unigênito do Pai) cheio de graça e de verdade.","João 1:14"],["Porém, olhando Jesus para eles, disse: Para os seres humanos, é impossível; mas para Deus, não; porque para Deus tudo é possível.","Marcos 10:27"],["Confia tuas obras ao SENHOR, e teus pensamentos serão firmados.","Provérbios 16:3"],["Guardei a tua palavra em meu coração, para eu não pecar contra ti.","Salmos 119:11"],["E a paz de Deus, que excede todo entendimento, guardará os vossos corações e as vossas mentes em Cristo Jesus.","Filipenses 4:7"],["Amarás, pois, ao Senhor teu Deus com todo o teu coração, com toda a tua alma, com todo o teu entendimento, e com todas as tuas forças. Este é o primeiro mandamento.","Marcos 12:30"],["Tu me farás conhecer o caminho da vida; fartura de alegrias há em tua presença; agrados estão em tua mão direita para sempre.","Salmos 16:11"],["Procura apresentar-te aprovado a Deus como um trabalhador que não tem de que se envergonhar, que usa bem a palavra da verdade.","2 Timóteo 2:15"],["Mas o fruto do Espírito é: amor, alegria, paz, paciência, benignidade, bondade, fidelidade, mansidão, domínio próprio. Contra essas coisas não há lei.","Gálatas 5:22-23"],["Porque eu sei os pensamentos que penso quanto a vós, diz o SENHOR, pensamentos de paz, e não de mal, para vos dar um futuro com esperança.","Jeremias 29:11"],["Quem é Deus como tu, que perdoa a maldade, e ignora a transgressão do restante de sua herança? Ele não retém para sempre sua ira, porque ele tem prazer na bondade.","Miqueias 7:18"],["Estai, pois, firmes na liberdade com que Cristo nos libertou, e não volteis a vos prender com o jugo da escravidão.","Gálatas 5:1"],["Em vez disso, sede benignos uns com os outros, misericordiosos, perdoando-vos uns aos outros, como também Deus vos perdoou em Cristo.","Efésios 4:32"],["Vinde, cantemos alegres ao SENHOR; gritemos de alegria à rocha de nossa salvação.","Salmos 95:1"],["No amor não há medo; pelo contrário, o perfeito amor expulsa o medo; pois o medo está relacionado ao castigo; e o que teme não está aperfeiçoado em amor.","1 João 4:18"],["Meus irmãos, tende toda alegria quando vos encontrardes em várias provações.","Tiago 1:2"],["E ele falou comigo, dizendo: Esta é palavra do SENHOR a Zorobabel, que diz: Não se fará por força, nem por violência, mas sim por meu espírito, diz o SENHOR dos exércitos.","Zacarias 4:6"],["Por fim, meus irmãos, fortalecei-vos no Senhor e na força do seu poder.","Efésios 6:10"],["Confessai as vossas culpas uns aos outros, e orai uns pelos outros, para que sejais curados. A oração de um justo muito pode efetuar.","Tiago 5:16"],["Ficai quietos, e sabei que eu sou Deus; eu serei exaltado entre as nações; serei exaltado sobre a terra.","Salmos 46:10"],["Não sejas vencido pelo mal, mas vence o mal com o bem.","Romanos 12:21"],["E eis que eu estou contigo, e te guardarei por onde quer que fores, e te farei voltar a esta terra; porque não te deixarei, até que eu tenha feito o que te disse.","Gênesis 28:15"],["Porque sua ira dura por um momento; mas seu favor dura por toda a vida; o choro fica pela noite, mas a alegria vem pela manhã.","Salmos 30:5"],["“Eu sou o Alfa e o Ômega, o princípio e o fim”, diz o Senhor, que é, e que era, e que virá, o Todo-Poderoso.","Apocalipse 1:8"],["Tu és meu refúgio e meu escudo; eu espero em tua palavra.","Salmos 119:114"],["E disse-lhes mais: Ide, comei gorduras, e bebei doçuras, e enviai porções aos que não têm preparado; porque este é um dia consagrado ao nosso Senhor; portanto não vos entristeçais, porque a alegria do SENHOR é vossa força.","Neemias 8:10"],["Lançando sobre ele toda a vossa ansiedade; porque ele tem cuidado de vós.","1 Pedro 5:7"],["Eis que eu te tenho escrito nas minhas palmas de ambas as mãos; teus muros estão continuamente perante mim.","Isaías 49:16"],["Vede como é bom e agradável que irmãos convivam em união!","Salmos 133:1"],["Portanto, agora, nenhuma condenação há para os que estão em Cristo Jesus, que não andam segundo a carne, mas sim segundo o Espírito.","Romanos 8:1"],["O homem que tem amigos pode ser prejudicado por eles; porém há um amigo mais chegado que um irmão.","Provérbios 18:24"],["O SENHOR lutará por vós, e vós ficai quietos.","Êxodo 14:14"],["Mas fiel é o Senhor, que vos fortalecerá e vos guardará do maligno.","2 Tessalonicenses 3:3"],["Certamente minha alma se aquieta por causa de Deus; dele vem minha salvação.","Salmos 62:1"],["Pois para Deus nada será impossível.","Lucas 1:37"],["Pois tu, Senhor, és bom, perdoador, e grande em bondade para todos os que clamam a ti.","Salmos 86:5"],["Porém ele foi ferido por nossas transgressões, e esmagado por nossas perversidades; o castigo que nos traz a paz estava sobre ele, e por suas feridas fomos curados.","Isaías 53:5"],["A ninguém devais coisa alguma, a não ser o amor uns aos outros, pois quem ama o outro tem cumprido a Lei.","Romanos 13:8"],["Firme está meu coração, ó Deus; meu coração está firme; eu cantarei, e louvarei com músicas.","Salmos 57:7"],["É pelas bondades do SENHOR que não somos consumidos, porque suas misericórdias não têm fim.","Lamentações 3:22"],["E sede praticantes da palavra, e não somente ouvintes, enganando a vós mesmos.","Tiago 1:22"],["Este é o dia em que o SENHOR agiu; alegremos e enchamos de alegria nele.","Salmos 118:24"],["De tudo o que foi ouvido, a conclusão é: teme a Deus, e guarda os mandamentos dele; porque isto é o dever de todo homem.","Eclesiastes 12:13"],["Porque o salário do pecado é a morte, mas o dom gratuito de Deus é a vida eterna em Cristo Jesus nosso Senhor.","Romanos 6:23"],["Ele sara aos de coração partido, e os cura de suas dores.","Salmos 147:3"],["Portanto, acheguemo-nos com confiança ao trono da graça, para que possamos receber misericórdia e encontrar graça para sermos socorridos no tempo adequado.","Hebreus 4:16"],["Buscai ao SENHOR enquanto se pode achar; invocai-o enquanto ele está perto.","Isaías 55:6"],["Se confessarmos nossos pecados, ele é fiel e justo para nos perdoar os pecados e nos purificar de toda injustiça.","1 João 1:9"],["Entrega o teu caminho ao SENHOR; confia nele, e ele agirá.","Salmos 37:5"],["E criou Deus o ser humano à sua imagem, à imagem de Deus o criou; macho e fêmea os criou.","Gênesis 1:27"],["Porém ele se retirava para os desertos, e ali orava.","Lucas 5:16"],["Eis que eu sou o SENHOR, Deus de toda carne: Existe, por acaso, algo difícil demais para mim?","Jeremias 32:27"],["O temor ao SENHOR é o princípio da sabedoria; e o conhecimento dos santos é a prudência.","Provérbios 9:10"],["Ensinando-lhes a guardar todas as coisas que eu vos tenho mandado. E eis que eu estou convosco todos os dias, até o fim dos tempos. Amém.","Mateus 28:20"],["Experimentai, e vede que o SENHOR é bom; bem-aventurado é o homem que confia nele.","Salmos 34:8"],["Nem desde os tempos antigos se ouviu, nem com os ouvidos se percebeu, nem olho viu outro Deus além de ti, que age em favor daquele que nele espera.","Isaías 64:4"],["Disse-lhe Jesus: Eu sou a ressurreição, e a vida; quem crê em mim, ainda que esteja morto, viverá.","João 11:25"],["Não te vingarás, nem guardarás rancor aos filhos de teu povo: mas amarás a teu próximo como a ti mesmo: Eu sou o SENHOR.","Levítico 19:18"],["E ele disse: Meu rosto irá contigo, e te farei descansar.","Êxodo 33:14"],["Porém, assim como está escrito: “As coisas que o olho não viu, nem subiram ao coração humano, são as que Deus preparou para os que o amam”.","1 Coríntios 2:9"],["Confia no SENHOR com todo o teu coração; e não te apoies em teu próprio entendimento.","Provérbios 3:5"],["Bendito seja o Senhor; dia após dia ele nos carrega; Deus é nossa salvação.","Salmos 68:19"],["Irmãos, não considero como se já a tivesse obtido; mas uma coisa faço: esqueço as coisas que ficam para trás, e avanço para as que estão adiante.","Filipenses 3:13"],["O SENHOR guardará tua saída e tua entrada, desde agora e para sempre.","Salmos 121:8"],["E prossigo para o alvo, ao prêmio do chamado de cima, de Deus em Cristo Jesus.","Filipenses 3:14"],["Os passos do homem justo são preparados pelo SENHOR; e ele tem prazer em seu caminho.","Salmos 37:23"],["Porque os olhos do SENHOR contemplam toda a terra, para corroborar aos que têm coração íntegro com ele.","2 Crônicas 16:9"],["Suportai-vos uns aos outros, e perdoai-vos uns aos outros, se alguém tiver queixa contra outro. Como Cristo vos perdoou, assim também fazei.","Colossenses 3:13"],["O SENHOR apareceu a mim já há muito tempo, dizendo: Com amor eterno eu tenho te amado; por isso com bondade te sustento.","Jeremias 31:3"],["Porque onde estiver o vosso tesouro, ali estará também o vosso coração.","Mateus 6:21"],["Vede quão grande amor o Pai tem nos dado, que fôssemos chamados filhos de Deus. Por isso o mundo não nos conhece, pois não conhece a ele.","1 João 3:1"],["Deus é nosso refúgio e força; socorro oportuno nas angústias.","Salmos 46:1"],["Orai sem cessar.","1 Tessalonicenses 5:17"],["E o que estava sentado sobre o trono disse: “Eis que eu faço novas todas as coisas.” E ele me disse: “Escreve, porque estas palavras são verdadeiras e fiéis.”","Apocalipse 21:5"],["O SENHOR é bom para com todos; e suas misericórdias estão sobre todas as obras que ele fez.","Salmos 145:9"],["Pedi, e vos será dado; buscai, e achareis; batei, e vos será aberto.","Mateus 7:7"],["E disto tenho certeza: aquele que começou a boa obra em vós irá completá-la até o dia de Jesus Cristo.","Filipenses 1:6"],["Toda palavra de Deus é pura; é escudo para os que nele confiam.","Provérbios 30:5"],["Mas vós sois a geração escolhida, o sacerdócio real, a nação santa, o povo adquirido; a fim de que anuncieis as virtudes daquele que vos chamou das trevas para a sua maravilhosa luz.","1 Pedro 2:9"],["E esta é a confiança que temos diante dele: que se pedirmos alguma coisa conforme a sua vontade, ele nos ouve.","1 João 5:14"],["Porque eu, o SENHOR teu Deus, te seguro pela tua mão direita, e te digo: Não temas; eu te ajudo.","Isaías 41:13"],["Por que estás abatida, minha alma? E por que te inquietas em mim? Espera em Deus; porque eu ainda o louvarei; ele é a minha salvação e o meu Deus.","Salmos 42:11"],["Ora, a fé é a certeza das coisas que se esperam, e a prova das coisas que não se veem.","Hebreus 11:1"],["Pois assim diz o Senhor DEUS, o Santo de Israel: Com arrependimento e descanso, ficaríeis livres; com calma e confiança teríeis força; mas vós não quisestes.","Isaías 30:15"],["Ele não temerá o mau rumor; o seu coração está firme, confiante no SENHOR.","Salmos 112:7"],["Filhinhos, vós sois de Deus, e tendes vencido esses; pois maior é o que está em vós do que o que está no mundo.","1 João 4:4"],["E vos darei um novo coração, e porei um novo espírito dentro de vós; e tirarei de vossa carne o coração de pedra, e vos darei um coração de carne.","Ezequiel 36:26"],["Esforçai-vos e tende ânimo; não temais, nem tenhais medo deles: que o SENHOR teu Deus é o que vai contigo: não te deixará nem te desamparará.","Deuteronômio 31:6"],["Ninguém despreze a tua juventude, mas sê exemplo aos crentes, na palavra, no comportamento, no amor, em espírito, na fé, e na pureza.","1 Timóteo 4:12"],["O SENHOR te abençoe, e te guarde.","Números 6:24"],["A ansiedade no coração do homem o abate; mas uma boa palavra o alegra.","Provérbios 12:25"],["Benditos são os que choram, porque eles serão consolados.","Mateus 5:4"],["Por isso nós não prestamos atenção para as coisas visíveis, mas sim para as invisíveis; porque as coisas visíveis são temporárias, mas as invisíveis são eternas.","2 Coríntios 4:18"],["Bendito seja Deus, que não ignorou minha oração, nem sua bondade se desviou de mim.","Salmos 66:20"],["No restante, meus irmãos, tudo o que é verdadeiro, tudo o que é respeitável, tudo o que é justo, tudo o que é puro, tudo o que é amável, tudo o que é de boa fama, se há alguma virtude, e se há algo digno de elogio, nisto pensai.","Filipenses 4:8"],["E tudo quanto fizerdes, fazei de coração, como para o Senhor, e não para as pessoas.","Colossenses 3:23"],["O amigo ama em todo tempo, e o irmão nasce para ajudar na angústia.","Provérbios 17:17"],["Ele dá força ao cansado, e multiplica as forças daquele que não tem vigor.","Isaías 40:29"],["A vossa maneira de viver seja sem ganância, contentando-vos com as coisas que tendes. Pois ele disse: Não te deixarei, nem te desampararei.","Hebreus 13:5"],["Conhece, pois, que o SENHOR teu Deus é Deus, Deus fiel, que guarda o pacto e a misericórdia aos que lhe amam e guardam seus mandamentos, até as mil gerações.","Deuteronômio 7:9"],["O temor do homem arma ciladas; mas o que confia no SENHOR ficará em segurança.","Provérbios 29:25"],["O ladrão não vem, senão para roubar, matar, e destruir; eu vim para que tenham vida, e a tenham em abundância.","João 10:10"],["Tudo ele fez belo ao seu tempo; também pôs a sensação de eternidade no coração deles, sem que o homem consiga entender a obra que Deus fez, desde o princípio até o fim.","Eclesiastes 3:11"],["Sede fortes, e ele fortalecerá vosso coração, todos vós que esperais no SENHOR.","Salmos 31:24"],["Não fostes vós que me escolhestes, porém eu vos escolhi, e tenho vos posto para que vades, e deis fruto, e vosso fruto permaneça; para que tudo quanto pedirdes ao Pai em meu nome, ele vos dê.","João 15:16"],["E será depois que derramarei meu Espírito sobre toda carne; e vossos filhos e vossas filhas profetizarão; vossos velhos terão sonhos, e vossos jovens terão visões.","Joel 2:28"],["Quem encobre suas transgressões nunca prosperará, mas aquele que as confessa e as abandona alcançará misericórdia.","Provérbios 28:13"],["Aquele que não ama não conhece a Deus, porque Deus é amor.","1 João 4:8"],["Porque o SENHOR Deus é sol e escudo; o SENHOR concederá graça e honra; ele não negará o bem aos que andam em integridade.","Salmos 84:11"],["Deus não é homem, para que minta; nem filho de homem para que se arrependa: ele disse, e não fará? Falou, e não o executará?","Números 23:19"],["Mas em todas estas coisas somos mais que vencedores, por meio daquele que nos amou.","Romanos 8:37"],["O SENHOR dará força a seu povo; o SENHOR abençoará a seu povo com paz.","Salmos 29:11"],["Porém, se andamos na luz, como ele está na luz, temos comunhão uns com os outros, e o sangue de Jesus Cristo, seu Filho, nos purifica de todo pecado.","1 João 1:7"],["Toda a Escritura é divinamente inspirada e proveitosa para ensinar, para mostrar erros, para corrigir, e para instruir na justiça.","2 Timóteo 3:16"],["Louva ao SENHOR, ó minha alma; e não te esqueças de nenhum dos benefícios dele.","Salmos 103:2"],["Ele já declarou a ti, ó ser humano, o que é bom; e que mais o SENHOR pede de ti, a não ser fazer o que é justo, amar a bondade, e andar humildemente com teu Deus?","Miqueias 6:8"],["Ora, sem fé é impossível agradar a Deus. Pois é necessário que aquele que se aproxima de Deus creia que ele existe, e que ele é recompensador dos que o buscam.","Hebreus 11:6"],["Porque montes se removerão e morros se retirarão, porém minha bondade não se removerá de ti, nem o pacto de minha paz se retirará, diz o SENHOR, que tem compaixão de ti.","Isaías 54:10"],["Pois onde dois ou três estiverem reunidos em meu nome, ali eu estou no meio deles.","Mateus 18:20"],["Há muitos pensamentos no coração do homem; porém o conselho do SENHOR prevalecerá.","Provérbios 19:21"],["Eu sei que tudo podes, e nenhum de teus pensamentos pode ser impedido.","Jó 42:2"],["Ou não sabeis que vosso corpo é templo do Espírito Santo, o qual está em vós, o qual tendes de Deus, e que não sois de vós mesmos?","1 Coríntios 6:19"],["Mesmo assim eu me alegrarei no SENHOR, terei prazer no Deus de minha salvação.","Habacuque 3:18"],["Clama a mim, e eu te responderei; e te direi coisas grandes e difíceis que tu não conheces.","Jeremias 33:3"],["Porque Deus amou ao mundo de tal maneira, que deu o seu Filho unigênito; para que todo aquele que nele crê não pereça, mas tenha a vida eterna.","João 3:16"],["Confia no SENHOR, e faze o bem; habita a terra, e te alimentarás em segurança.","Salmos 37:3"],["Trazei todos os dízimos à casa do tesouro, para que haja alimento em minha casa; e provai-me nisto, diz o SENHOR dos exércitos, se não vos abrir as janelas do céu, e derramar sobre vós bênção transbordante.","Malaquias 3:10"],["Não se perturbe vosso coração; credes em Deus, crede também em mim.","João 14:1"],["Deus, tu és meu Deus. Eu te busco ao amanhecer; minha alma tem sede de ti, minha carne muito te deseja, em terra seca, cansativa, sem águas.","Salmos 63:1"],["E os sábios brilharão como o resplendor do céu; e os que conduzem muitos à justiça brilharão como as estrelas, para todo o sempre.","Daniel 12:3"],["Humilhai-vos, pois, debaixo da poderosa mão de Deus, para que ele vos exalte no tempo adequado.","1 Pedro 5:6"],["O SENHOR está comigo, não temerei; o que poderá me fazer o homem?","Salmos 118:6"],["Acima de tudo o que se deve guardar, guarda o teu coração; porque dele procedem as saídas da vida.","Provérbios 4:23"],["O amor é paciente, é bondoso; o amor não é invejoso; o amor não é orgulhoso, não é arrogante.","1 Coríntios 13:4"],["Os que semeiam em lágrimas colherão com alegria.","Salmos 126:5"],["DEUS, o Senhor, é minha fortaleza; ele fará meus pés como os das corças, e me fará andar sobre meus lugares altos.","Habacuque 3:19"],["Olhando para Jesus, Autor e aperfeiçoador da fé. Ele, pela alegria que lhe estava proposta, suportou a cruz, desprezando a humilhação, e assentou-se à direita do trono de Deus.","Hebreus 12:2"],["A erva se seca, as flores caem; porém a palavra do nosso Deus continua firme para sempre.","Isaías 40:8"],["Louvarei ao SENHOR em todo tempo; haverá louvor a ele continuamente em minha boca.","Salmos 34:1"],["E agora continuam a fé, a esperança, e o amor, estes três; porém o maior destes é o amor.","1 Coríntios 13:13"],["Mas os que confiam no SENHOR renovarão as forças, subirão com asas como águias; correrão, e não se cansarão; caminharão, e não se fatigarão.","Isaías 40:31"],["O SENHOR é meu pastor, nada me faltará.","Salmos 23:1"],["Portanto eu vos digo que tudo o que pedirdes orando, crede que recebereis, e vós o tereis.","Marcos 11:24"],["Se se humilhar meu povo, sobre os quais meu nome é invocado, e orarem, e buscarem meu rosto, e se converterem de seus maus caminhos; então eu ouvirei desde os céus, e perdoarei seus pecados, e sararei sua terra.","2 Crônicas 7:14"],["Dá reconhecimento a ele em todos os teus caminhos; e ele endireitará tuas veredas.","Provérbios 3:6"],["Pois andamos pela fé, e não pela vista.","2 Coríntios 5:7"],["Vós pensastes mal sobre mim, mas Deus o encaminhou para o bem, para fazer o que vemos hoje, para manter em vida muito povo.","Gênesis 50:20"],["Bendito o homem que confia no SENHOR, cuja confiança é o SENHOR.","Jeremias 17:7"],["Alegrai-vos sempre.","1 Tessalonicenses 5:16"],["Pois meus pensamentos não são vossos pensamentos, nem vossos caminhos são meus caminhos, diz o SENHOR.","Isaías 55:8"],["Mantenho esperança no SENHOR, a minha alma espera; e persisto em sua palavra.","Salmos 130:5"],["O céu e a terra passarão, mas minhas palavras de maneira nenhuma passarão.","Mateus 24:35"],["Jesus lhe disse: Eu sou o caminho, e a verdade, e a vida. Ninguém vem ao Pai, a não ser por mim.","João 14:6"],["Espera no SENHOR, esforça-te, e ele fortalecerá o teu coração; espera pois ao SENHOR.","Salmos 27:14"],["Vinde a mim todos vós que estais cansados e sobrecarregados, e eu vos farei descansar.","Mateus 11:28"],["O Deus da esperança vos encha de toda alegria e paz na fé, para que abundeis em esperança no poder do Espírito Santo.","Romanos 15:13"],["Eis que Deus é minha salvação; nele confiarei, e não terei medo; porque minha força e minha canção é o SENHOR DEUS; e ele tem sido minha salvação.","Isaías 12:2"],["Mas grande lucro é a devoção divina acompanhada de contentamento.","1 Timóteo 6:6"],["Portanto, se alguém está em Cristo, uma nova criatura é; as coisas velhas já passaram, eis que tudo se fez novo.","2 Coríntios 5:17"],["Assim como a corça geme de desejo pelas correntes de águas, assim também minha alma geme de desejo por ti, Deus.","Salmos 42:1"],["Para todas as coisas há um tempo determinado, e todo propósito abaixo do céu tem seu tempo.","Eclesiastes 3:1"],["Um novo mandamento vos dou: que vos ameis uns aos outros; tal como eu vos amei, também ameis vós uns aos outros.","João 13:34"],["Mas buscai primeiramente o Reino de Deus e a sua justiça, e todas estas coisas vos serão acrescentadas.","Mateus 6:33"],["Porque se te calares agora, haverá alívio e libertação para os judeus de outra parte; porém tu e a casa de teu pai perecereis. E quem sabe se foi para tempo como este que chegaste a ser rainha?","Ester 4:14"],["Deus é Espírito, e os que o adoram devem adorá-lo em espírito e em verdade.","João 4:24"],["No dia em que eu tiver medo, eu confiarei em ti.","Salmos 56:3"],["Toda boa dádiva e todo dom perfeito vem do alto, e desce do Pai das luzes, em quem não há mudança nem sombra de variação.","Tiago 1:17"],["E agrada-te no SENHOR; e ele te dará os pedidos de teu coração.","Salmos 37:4"],["A glória desta última casa será maior que a da primeira, diz o SENHOR dos exércitos; e neste lugar darei paz, diz o SENHOR dos exércitos.","Ageu 2:9"],["E disse-lhes: Ide por todo o mundo, pregai o Evangelho a toda criatura.","Marcos 16:15"],["Porque ele ordenou aos anjos quanto a ti, para que guardem todos os teus caminhos.","Salmos 91:11"],["Jesus Cristo é o mesmo ontem, hoje, e eternamente.","Hebreus 13:8"],["Bem-aventurado o homem que não anda no conselho dos maus, nem fica parado no caminho dos pecadores, nem se senta junto dos escarnecedores.","Salmos 1:1"],["O temor ao SENHOR é o princípio do conhecimento; os tolos desprezam a sabedoria e a instrução.","Provérbios 1:7"],["Portanto ide, fazei discípulos a todas as nações, batizando-os em nome do Pai, do Filho, e do Espírito Santo.","Mateus 28:19"],["Agradecei ao SENHOR, porque ele é bom; porque sua bondade dura para sempre.","Salmos 107:1"],["O SENHOR é bom, é fortaleza no dia da angústia; ele conhece os que nele confiam.","Naum 1:7"],["E em nenhum outro há salvação; porque nenhum outro nome há abaixo do céu, dado entre os seres humanos, em quem devemos ser salvos.","Atos 4:12"],["Cria em mim um coração puro, ó Deus; e renova um espírito firme em meu interior.","Salmos 51:10"],["Portanto, se o Filho vos libertar, verdadeiramente sereis livres.","João 8:36"],["Pois tu és minha esperança, ó Senhor DEUS; tu és minha confiança desde minha juventude.","Salmos 71:5"],["O livro desta lei nunca se apartará de tua boca: antes de dia e de noite meditarás nele, para que guardes e faças conforme tudo o que nele está escrito: porque então farás prosperar teu caminho, e tudo te sairá bem.","Josué 1:8"],["Mas santificai a Deus como Senhor em vossos corações; e estai sempre preparados para responder com mansidão e respeito a todo aquele que vos pedir a razão da esperança que há em vós.","1 Pedro 3:15"],["Minha carne e meu coração desfalecem; porém Deus será a rocha do meu coração e minha porção para sempre.","Salmos 73:26"],["E Deus limpará toda lágrima dos olhos deles; e não haverá mais morte, nem pranto, nem clamor, nem mais haverá dor; porque as primeiras coisas já passaram.","Apocalipse 21:4"],["Confiai no SENHOR para sempre, pois no SENHOR DEUS está a rocha eterna.","Isaías 26:4"],["Somente temei ao SENHOR, e servi-o de verdade com todo vosso coração, porque considerai quão grandes coisas fez convosco.","1 Samuel 12:24"],["Se me amais, guardai meus mandamentos.","João 14:15"],["Eis que farei uma coisa nova, agora surgirá; por acaso não a reconhecereis? Pois porei um caminho no deserto, e rios na terra vazia.","Isaías 43:19"],["Mas a todos quantos o receberam, deu-lhes poder de serem feitos filhos de Deus: aos que creem em seu nome.","João 1:12"],["Agradecei em tudo, pois essa é a vontade de Deus em Cristo Jesus para vós mesmos.","1 Tessalonicenses 5:18"],["Levanta-te! Brilha! Porque já chegou a tua luz; e a glória do SENHOR já está raiando sobre ti.","Isaías 60:1"],["A paz vos deixo, minha paz vos dou; vou dá-la a vós, não como o mundo a dá. Não se perturbe vosso coração, nem se atemorize.","João 14:27"],["O ódio desperta brigas; mas o amor cobre todas as transgressões.","Provérbios 10:12"],["O Espírito do Senhor DEUS está sobre mim; pois o SENHOR me ungiu, para dar boas novas aos mansos; ele me enviou para sarar aos feridos de coração, para anunciar liberdade aos cativos, e libertação aos prisioneiros.","Isaías 61:1"],["E Jesus lhes disse: Eu sou o pão da vida; quem vem a mim de maneira nenhuma terá fome, e quem crê em mim nunca terá sede.","João 6:35"],["O SENHOR está perto de todos os que o chamam; de todos os que clamam a ele sinceramente.","Salmos 145:18"],["E amarás ao SENHOR teu Deus de todo teu coração, e de toda tua alma, e com todo teu poder.","Deuteronômio 6:5"],["E meu Deus suprirá todas as vossas necessidades segundo as suas riquezas em glória em Cristo Jesus.","Filipenses 4:19"],["O caminho de Deus é perfeito; a palavra do SENHOR é purificada, é escudo de todos os que nele confiam.","2 Samuel 22:31"],["Benditos são os que têm fome e sede de justiça, porque eles serão saciados.","Mateus 5:6"],["Mas Deus prova o seu amor por nós através de Cristo haver morrido por nós, quando ainda éramos pecadores.","Romanos 5:8"],["Confiai, povo, nele em todo o tempo; derramai vosso coração diante dele; Deus é nosso refúgio.","Salmos 62:8"],["O SENHOR está no meio de ti, guerreiro que salva; ele terá prazer em ti com alegria; ele te aquietará em seu amor, se encherá de alegria por causa de ti com júbilo.","Sofonias 3:17"],["Mas ele me disse: “Minha graça te basta, porque meu poder se aperfeiçoa na fraqueza”. Por isso, com muito prazer, eu me orgulharei nas minhas fraquezas, para que o poder de Cristo habite em mim.","2 Coríntios 12:9"],["O ferro é afiado com ferro; assim também o homem afia o rosto de seu amigo.","Provérbios 27:17"],["O SENHOR fará por completo o que ele tem para mim; ó SENHOR, tua bondade dura para sempre; não abandones as obras de tuas mãos.","Salmos 138:8"],["Eu sou a videira, vós sois os ramos; quem está em mim, e eu nele, esse dá muito fruto; porque sem mim nada podeis fazer.","João 15:5"],["E o SENHOR te guiará continuamente, fartará a tua alma mesmo em grandes secas, e fortalecerá teus ossos; e tu serás como um jardim regado, como um manancial de águas, cujas águas nunca faltam.","Isaías 58:11"],["Não estejais ansiosos por coisa alguma; mas em tudo, por meio de orações e súplicas com ações de gratidão, sejam os vossos pedidos conhecidos por Deus.","Filipenses 4:6"],["Estas coisas tenho vos dito para que tenhais paz em mim; no mundo tereis aflição; mas tende bom ânimo; eu venci o mundo.","João 16:33"],["Honra ao SENHOR com teus bens, e com a primeira parte de toda a tua renda.","Provérbios 3:9"],["Tudo aguenta, tudo crê, tudo espera, tudo suporta.","1 Coríntios 13:7"],["O coração do homem planeja seu caminho, mas é o SENHOR que dirige seus passos.","Provérbios 16:9"],["Falou-lhes pois Jesus outra vez, dizendo: Eu sou a luz do mundo; quem me seguir não andará em trevas, mas terá luz de vida.","João 8:12"],["E confiarão em ti os que conhecem o teu nome; porque tu, SENHOR, nunca desamparaste aos que te buscam.","Salmos 9:10"],["Se algum de vós tem falta de sabedoria, peça a Deus, que concede generosamente a todos sem repreender, e lhe será dada.","Tiago 1:5"],["Muita paz têm aqueles que amam a tua lei; e para eles não há tropeço.","Salmos 119:165"],["Eu amo os que me amam; e os que me buscam intensamente me acharão.","Provérbios 8:17"],["Porque também não veio o Filho do homem para ser servido, mas para servir, e dar sua vida em resgate por muitos.","Marcos 10:45"],["Examina-me, Deus, e conhece meu coração; prova-me, e conhece meus pensamentos.","Salmos 139:23"],["Bom é o SENHOR para os que nele esperam, para a alma que o busca.","Lamentações 3:25"],["E quanto àquele que é poderoso para fazer tudo muito mais abundantemente do que pedimos ou pensamos, segundo o poder que opera em nós, a ele seja a glória na Igreja, em Cristo Jesus, por todas as gerações para todo o sempre, Amém!","Efésios 3:20-21"],["Sejam agradáveis as palavras de minha boca, e o pensamento do meu coração, diante de ti, ó SENHOR, minha rocha e meu Libertador.","Salmos 19:14"],["Depois disso ouvi a voz do Senhor, que dizia: A quem enviarei? E quem irá por nós? Então eu disse: Eis-me aqui! Envia-me!","Isaías 6:8"],["Posso todas as coisas em Cristo que me fortalece.","Filipenses 4:13"],["Louva ao SENHOR, ó minha alma; e que todo o meu interior louve ao seu santo nome.","Salmos 103:1"],["E vós me buscareis e achareis, quando me buscardes de todo o vosso coração.","Jeremias 29:13"],["Levai as cargas uns dos outros, e assim cumprireis a lei de Cristo.","Gálatas 6:2"],["Eu te instruirei, e te ensinarei o caminho que deves seguir; eu te aconselharei, e porei meus olhos em ti.","Salmos 32:8"],["E o SENHOR é o que vai diante de ti; ele será contigo, não te deixará, nem te desamparará; não temas, nem te intimides.","Deuteronômio 31:8"],["Pois tenho certeza que nem a morte, nem a vida, nem anjos, nem principados, nem poderes, nem o presente, nem o futuro, nem altura, nem profundeza, nem qualquer outra criatura poderá nos separar do amor de Deus, que está em Cristo Jesus, nosso Senhor.","Romanos 8:38-39"],["Levanto meus olhos aos montes. De onde virá meu socorro?","Salmos 121:1"],["Conheçamos, e prossigamos em conhecer ao SENHOR; sua vinda está preparada como o nascer do sol; ele virá a nós como a chuva, como a chuva da primavera, que rega a terra.","Oseias 6:3"],["Revesti-vos de toda a armadura de Deus, para que possais estar firmes contra as ciladas do diabo.","Efésios 6:11"],["Buscai ao SENHOR e à sua força; buscai a presença dele continuamente.","Salmos 105:4"],["A resposta suave desvia o furor, mas a palavra pesada faz a ira aumentar.","Provérbios 15:1"],["Porque a graça salvadora de Deus se manifestou a todos os homens.","Tito 2:11"],["Se o SENHOR não estiver edificando a casa, em vão trabalham nela seus construtores; se o SENHOR não estiver guardando a cidade, em vão o guarda vigia.","Salmos 127:1"],["E sabemos que todas as coisas juntamente contribuem para o bem daqueles que amam a Deus, dos que são chamados segundo o seu propósito.","Romanos 8:28"],["Cantai ao SENHOR uma nova canção; cantai ao SENHOR toda a terra.","Salmos 96:1"],["Porém eu vos digo: amai vossos inimigos, bendizei os que vos maldizem, fazei bem aos que vos odeiam, e orai pelos que vos maltratam e vos perseguem.","Mateus 5:44"],["Desde o limite da terra eu clamo a ti, pelo sofrimento do meu coração; leva-me para uma rocha alta para mim.","Salmos 61:2"],["E eles perseveravam na doutrina dos apóstolos, na comunhão, no partir do pão, e nas orações.","Atos 2:42"],["Eu deitarei, e dormirei em paz; porque só tu, SENHOR, me fazes descansar seguro.","Salmos 4:8"],["Santifica-os em tua verdade; tua palavra é a verdade.","João 17:17"],["O SENHOR é minha rocha, e minha fortaleza, e meu libertador, meu Deus, meu rochedo, em quem confio; é meu escudo, e a força da minha salvação, meu alto refúgio.","Salmos 18:2"],["Se vós estiverdes em mim, e minhas palavras estiverem em vós, tudo o que quiserdes pedireis, e será feito para vós.","João 15:7"],["Bom é louvar ao SENHOR, e cantar louvores ao teu nome, ó Altíssimo.","Salmos 92:1"],["Então Jesus disse a seus discípulos: Se alguém quiser vir após mim, negue-se a si mesmo, tome sobre si a sua cruz, e siga-me.","Mateus 16:24"],["Descansa no SENHOR, e espera nele; não te irrites contra aquele cujo caminho prospera, nem com o homem que planeja maldades.","Salmos 37:7"],["Não temas, porque eu estou contigo; não te assombres, porque eu sou teu Deus. Eu te fortaleço, te ajudo, e te sustento com a minha mão direita de justiça.","Isaías 41:10"],["Tomai sobre vós o meu jugo e aprendei de mim, porque sou manso e humilde de coração; e encontrareis descanso para as vossas almas.","Mateus 11:29"],["Instrui ao menino em seu caminho, e até quando envelhecer, não se desviará dele.","Provérbios 22:6"],["E não vos conformeis com a presente era; mas transformai-vos pela renovação da vossa mentalidade, para que experimenteis qual seja a boa, agradável, e perfeita vontade de Deus.","Romanos 12:2"],["Eu te louvarei porque de um jeito assombroso e maravilhoso eu fui feito; maravilhosas são tuas obras; e minha alma sabe muito bem.","Salmos 139:14"],["Todas as vossas coisas sejam feitas em amor.","1 Coríntios 16:14"],["Agradecei ao SENHOR, porque ele é bom, porque sua bondade dura para sempre.","Salmos 136:1"],["Olha que te mando que te esforces e sejas valente: não temas nem desmaies, porque o SENHOR teu Deus será contigo onde quer que fores.","Josué 1:9"],["Vós sois o sal da terra; mas se o sal perder seu sabor, com que se salgará? Para nada mais presta, a não ser para se lançar fora, e ser pisado pelas pessoas.","Mateus 5:13"],["Bem-aventurada é a nação em que seu Deus é o SENHOR; o povo que ele escolheu para si por herança.","Salmos 33:12"],["O SENHOR é minha força, e minha canção, e foi-me por salvação: Este é meu Deus, e a este engrandecerei; Deus de meu pai, e a este exaltarei.","Êxodo 15:2"],["Porque todos pecaram, e estão destituídos da glória de Deus.","Romanos 3:23"],["Os céus declaram a glória de Deus; e o firmamento anuncia a obra de suas mãos.","Salmos 19:1"],["Nós o amamos, porque ele nos amou primeiro.","1 João 4:19"],["Porém tu, quando orares, entra em teu quarto, fecha tua porta, e ora a teu Pai, que está em segredo; e teu Pai, que vê em segredo, ele te recompensará em público.","Mateus 6:6"],["A alma generosa prosperará, e aquele que saciar também será saciado.","Provérbios 11:25"],["Jesus olhou para eles, e lhes respondeu: Para os seres humanos, isto é impossível; mas para Deus tudo é possível.","Mateus 19:26"],["Porque pela graça sois salvos, por meio da fé; e isto não vem de vós; é dom de Deus.","Efésios 2:8"],["O SENHOR é a minha força e meu escudo; meu coração confiou nele, e foi socorrido; por isso meu coração salta de alegria; e com meu canto eu o louvarei.","Salmos 28:7"],["Alegrai-vos na esperança. Sede pacientes na aflição. Perseverai na oração.","Romanos 12:12"],["Eu sou o bom Pastor; o bom Pastor dá sua vida pelas ovelhas.","João 10:11"],["Porque o SENHOR é bom, sua bondade dura para sempre; e a fidelidade dele continua de geração após geração.","Salmos 100:5"],["Pois, se com a tua boca declarares que Jesus é Senhor, e em teu coração creres que Deus o ressuscitou dos mortos, serás salvo.","Romanos 10:9"],["Nisto todos conhecerão que sois meus discípulos: se vós tiverdes amor uns aos outros.","João 13:35"],["Tudo quanto tem fôlego, louve ao SENHOR! Aleluia!","Salmos 150:6"],["Amado, eu desejo que estejas bem em todas as coisas, e que tenhas saúde, assim como bem está a tua alma.","3 João 1:2"],["E para aquele que é poderoso para vos guardar de tropeçar, e vos apresentar irrepreensíveis com alegria diante de sua glória, ao único sábio Deus, nosso Salvador, seja a glória e majestade, poder e autoridade, agora, e para todo o sempre, Amém!","Judas 1:24-25"],["No temor ao SENHOR há forte confiança; e será refúgio para seus filhos.","Provérbios 14:26"],["Por isso não desfalecemos; mas ainda que nosso ser exterior se destrua, todavia o interior se renova a cada dia.","2 Coríntios 4:16"],["Mas vós recebereis poder do Espírito Santo, que virá sobre vós; e vós sereis minhas testemunhas, tanto em Jerusalém como em toda a Judeia, e Samaria, e até ao último lugar da terra.","Atos 1:8"],["Amo o SENHOR, porque ele escuta minha voz e minhas súplicas.","Salmos 116:1"],["Então, que diremos acerca dessas coisas? Se Deus é por nós, quem será contra nós?","Romanos 8:31"],["Ninguém tem maior amor que este: que alguém ponha sua vida por seus amigos.","João 15:13"],["Muitas águas não poderiam apagar este amor, nem os rios afogá-lo; ainda que alguém desse todos os bens de sua casa por este amor, certamente o desprezariam.","Cantares 8:7"],["No princípio era a Palavra, e a Palavra estava junto de Deus, e a Palavra era Deus.","João 1:1"],["E este é o amor: que andemos segundo seus mandamentos. E este é o mandamento, como já ouvistes desde o princípio: que nele andeis.","2 João 1:6"],["De madrugada faze com que eu ouça tua bondade, porque em ti confio; faze-me saber o caminho que devo seguir, porque a ti levanto minha alma.","Salmos 143:8"],["Disse-lhe Jesus: Porque me viste, Tomé, creste; bem-aventurados aqueles que não virem, e crerem.","João 20:29"],["SENHOR, pela manhã ouvirás minha voz; pela manhã apresentarei meu clamor a ti, e ficarei esperando.","Salmos 5:3"],["Aproximai-vos de Deus, e ele se aproximará de vós. Limpai as vossas mãos, pecadores, e vós de dupla mentalidade, purificai os vossos corações.","Tiago 4:8"],["Assim brilhe vossa luz diante das pessoas, para que vejam vossas boas obras, e glorifiquem ao vosso Pai, que está nos céus.","Mateus 5:16"],["O SENHOR é minha luz e minha salvação; a quem temerei? O SENHOR é a força da minha vida; de quem terei medo?","Salmos 27:1"],["Alegrai-vos sempre no Senhor. Volto a dizer: alegrai-vos.","Filipenses 4:4"],["Eis que eu estou à porta, e bato; se alguém ouvir a minha voz, e abrir a porta, entrarei até ele, e cearei com ele, e ele comigo.","Apocalipse 3:20"],["Direi ao SENHOR: Tu és meu refúgio e minha fortaleza; Deus meu, em quem confio.","Salmos 91:2"],["Nada façais por rivalidade egoísta ou por vanglória; ao contrário, por humildade cada um considere o outro superior a si mesmo.","Filipenses 2:3"],["E eles lhe disseram: Crê no Senhor Jesus Cristo, e serás salvo, tu e a tua casa.","Atos 16:31"],["Assim como o oriente está longe do ocidente, assim também ele tira para longe de nós nossas transgressões.","Salmos 103:12"],["Pois Deus não nos deu espírito de medo; mas sim de força, de amor, e de moderação.","2 Timóteo 1:7"],["Em tudo eu vos tenho mostrado que trabalhando assim, é necessário dar suporte aos enfermos; e lembrar-se das palavras do Senhor Jesus, que disse: Mais bem-aventurado é dar do que receber.","Atos 20:35"],["Quando passares pelas águas, estarei contigo; e ao passares pelos rios, eles não te submergirão; quando passares pelo fogo, não te queimarás, nem as chamas arderão em ti.","Isaías 43:2"],["Portanto, a fé vem pelo ouvir, e o ouvir pela palavra de Deus.","Romanos 10:17"],["Que a bondade e a fidelidade não te desamparem; amarra-as junto ao teu pescoço; escreve-as na tábua de teu coração.","Provérbios 3:3"],["Abre meus olhos, para que eu veja as maravilhas de tua lei.","Salmos 119:18"],["Cada qual faça como propõe em seu coração, não com tristeza, ou por obrigação; porque Deus ama ao que dá com alegria.","2 Coríntios 9:7"],["Rogo-vos, pois, irmãos, pelas misericórdias de Deus, que apresenteis os vossos corpos como sacrifício vivo, santo e agradável a Deus, que é o vosso culto racional.","Romanos 12:1"],["Aquele que mora no esconderijo do Altíssimo, à sombra do Todo-Poderoso habitará.","Salmos 91:1"],["Bendito é o homem que suporta a provação; pois, quando for aprovado, receberá a coroa da vida, que o Senhor prometeu aos que o amam.","Tiago 1:12"],["Ainda que eu venha a andar pelo vale da sombra da morte, não temerei mal algum, porque tu estás comigo; tua vara e teu cajado me consolam.","Salmos 23:4"],["Porque o Filho do homem veio para buscar, e para salvar o que tinha se perdido.","Lucas 19:10"],["Tua palavra é lâmpada para meus pés e luz para meu caminho.","Salmos 119:105"],["Portanto, agora que somos justificados pela fé, temos paz com Deus por meio do nosso Senhor Jesus Cristo.","Romanos 5:1"],["Porque ele será como uma árvore, plantada junto a ribeiros de águas, que dá fruto a seu devido tempo, e suas folhas não caem; e tudo quanto fizer prosperará.","Salmos 1:3"],["Pensai nas coisas de cima, não nas que estão na terra.","Colossenses 3:2"],["Com toda humildade e mansidão; com paciência, tolerando uns aos outros em amor.","Efésios 4:2"],["Porque melhor é um dia nos teus pátios, do que mil fora. Prefiro estar à porta da casa do meu Deus, a morar nas tendas dos perversos.","Salmos 84:10"],["Benditos são os humildes de espírito, porque deles é o Reino dos céus.","Mateus 5:3"],["Pois nós fomos feitos por ele, criados em Cristo Jesus para as boas obras, que Deus preparou para que nelas andássemos.","Efésios 2:10"],["Pois eu sei que meu Redentor vive, e ao fim se levantará sobre a terra.","Jó 19:25"],["Sujeitai-vos, pois, a Deus; resisti ao diabo, e ele fugirá de vós.","Tiago 4:7"],["Porque não me envergonho do Evangelho de Cristo, pois é o poder de Deus para a salvação de todo aquele que crê, primeiramente do judeu, e também do grego.","Romanos 1:16"],["Com que um rapaz purificará o seu caminho? Sendo obediente conforme a tua palavra.","Salmos 119:9"],["Assim também será minha palavra, que não voltará a mim vazia; ao contrário, ela fará o que me agrada, e cumprirá aquilo para que a enviei.","Isaías 55:11"],["Não andeis, pois, ansiosos pelo dia de amanhã, porque o amanhã cuidará de si mesmo. Basta a cada dia o seu mal.","Mateus 6:34"],["O SENHOR está perto daqueles que estão com o coração partido, e salva os aflitos de espírito.","Salmos 34:18"],["Portanto tudo o que quiserdes que os outros vos façam, fazei-lhes vós também assim; porque esta é a Lei e os Profetas.","Mateus 7:12"],["Tua é, ó SENHOR, a magnificência, e o poder, e a glória, a vitória, e a honra; porque todas as coisas que estão nos céus e na terra são tuas. Teu, ó SENHOR, é o reino, e a altura sobre todos os que estão por cabeça.","1 Crônicas 29:11"],["Dai, e será vos dado; medida boa, comprimida, sacudida e transbordante vos darão no vosso colo; pois com a mesma medida que medirdes vos medirão de volta.","Lucas 6:38"],["Porque um menino nos nasceu, um filho nos foi dado; e o governo está sobre seus ombros; e seu nome se chama Maravilhoso, Conselheiro, Deus Forte, Pai da Eternidade, Príncipe da Paz.","Isaías 9:6"],["Portanto, meus amados irmãos, sede firmes, imóveis e sempre abundantes na obra do Senhor, sabendo que o vosso trabalho não é vão no Senhor.","1 Coríntios 15:58"],["Mas Jesus respondeu: Está escrito: Não só de pão viverá o ser humano, mas de toda palavra que sai da boca de Deus.","Mateus 4:4"],["Entrega tuas preocupações ao SENHOR, e ele te sustentará; ele não permitirá que o justo fique caído para sempre.","Salmos 55:22"],["Nenhuma tentação vos veio, que não fosse humana; porém Deus é fiel; que não vos deixará tentar mais do que o que podeis, antes com a tentação também dará a saída, para que a possais suportar.","1 Coríntios 10:13"],["Vós sois a luz do mundo; não se pode esconder uma cidade fundada sobre o monte.","Mateus 5:14"],["Lutei a boa luta, terminei a carreira, guardei a fé.","2 Timóteo 4:7"]];
+const INTRO=[
+["Moisés, segundo a tradição judaica e cristã","O livro das origens: a criação, a queda, o dilúvio e a história dos patriarcas Abraão, Isaque, Jacó e José. Mostra a promessa de Deus de abençoar todas as nações por meio da descendência de Abraão.","1:1"],
+["Moisés, segundo a tradição","A libertação de Israel da escravidão no Egito, a travessia do mar, a entrega da Lei no Sinai e a construção do tabernáculo, onde Deus habitaria no meio do seu povo.","3:14"],
+["Moisés, segundo a tradição","Instruções sobre sacrifícios, sacerdócio, pureza e festas. O tema central é a santidade: como um povo imperfeito pode se aproximar de um Deus santo.","19:2"],
+["Moisés, segundo a tradição","Os quarenta anos de Israel no deserto: recenseamentos, murmurações, rebeldia e, mesmo assim, a fidelidade de Deus em conduzir o povo até a porta da terra prometida.","6:24"],
+["Moisés, segundo a tradição","Discursos de despedida de Moisés antes da entrada em Canaã. Ele relembra a história do povo e renova a aliança, chamando Israel a amar a Deus de todo o coração.","6:5"],
+["Tradicionalmente atribuído a Josué","A conquista e a divisão da terra prometida sob a liderança de Josué. Mostra Deus cumprindo suas promessas e chamando o povo à coragem e à obediência.","1:9"],
+["Autor desconhecido; a tradição judaica cita Samuel","Ciclos de pecado, opressão, clamor e livramento por meio de juízes como Débora, Gideão e Sansão, num tempo em que cada um fazia o que achava certo.","21:25"],
+["Autor desconhecido","A história de lealdade de Rute, uma estrangeira que abraça o Deus de Israel, e de Boaz, que a resgata. Termina apontando para a linhagem do rei Davi.","1:16"],
+["Autor desconhecido; a tradição cita Samuel e profetas","A transição do tempo dos juízes para a monarquia: o ministério de Samuel, o reinado de Saul e a unção do jovem Davi.","16:7"],
+["Autor desconhecido","O reinado de Davi: suas vitórias, a aliança de Deus com sua casa, seu pecado com Bate-Seba e as consequências que vieram depois.","7:16"],
+["Autor desconhecido; a tradição judaica cita Jeremias","O reinado de Salomão e a construção do templo, a divisão do reino em Israel e Judá e o ministério corajoso do profeta Elias.","18:21"],
+["Autor desconhecido","O ministério de Eliseu e a sequência de reis até a queda de Israel diante da Assíria e de Judá diante da Babilônia, por causa da infidelidade do povo.","17:13"],
+["Tradicionalmente atribuído a Esdras","Genealogias desde Adão e o reinado de Davi, contados com foco na adoração, no templo e na aliança de Deus com a casa de Davi.","29:11"],
+["Tradicionalmente atribuído a Esdras","O reinado de Salomão e dos reis de Judá até o exílio, com destaque para as reformas espirituais e para a importância de buscar a Deus.","7:14"],
+["Esdras","O retorno dos exilados da Babilônia, a reconstrução do templo e a reforma espiritual liderada por Esdras, um escriba dedicado à Palavra.","7:10"],
+["Neemias","A reconstrução dos muros de Jerusalém em meio a oposição e a renovação da aliança do povo com Deus por meio da leitura da Lei.","8:10"],
+["Autor desconhecido","Deus preserva o seu povo no Império Persa por meio da coragem de Ester e de Mardoqueu. O nome de Deus não aparece, mas sua providência está em toda a história.","4:14"],
+["Autor desconhecido","O sofrimento de um homem justo e o diálogo com seus amigos sobre a dor. No fim, Deus fala, e Jó descobre a grandeza e a soberania do Criador.","19:25"],
+["Vários autores: Davi, Asafe, os filhos de Corá, Moisés, Salomão e outros","Cânticos e orações de louvor, lamento, confiança, gratidão e arrependimento. É o livro de oração e adoração do povo de Deus.","23:1"],
+["Principalmente Salomão, com textos de Agur e de Lemuel","Sabedoria prática para a vida: palavras, trabalho, amizades, dinheiro e família, tudo a partir do temor do Senhor.","1:7"],
+["Tradicionalmente atribuído a Salomão, chamado de \"o Pregador\"","Uma reflexão honesta sobre o sentido da vida \"debaixo do sol\". Sem Deus, tudo é passageiro; o propósito está em temê-lo e guardar seus mandamentos.","12:13"],
+["Atribuído a Salomão","Um poema de amor entre o noivo e a noiva. É lido como celebração do amor no casamento e, por muitos, também como imagem do amor de Deus pelo seu povo.","8:6"],
+["O profeta Isaías; alguns estudiosos defendem mais de um autor","Juízo e consolação. Traz algumas das profecias mais conhecidas sobre o Messias, incluindo o Servo Sofredor que carrega as nossas dores.","53:5"],
+["O profeta Jeremias, com seu secretário Baruque","O chamado ao arrependimento antes da queda de Jerusalém. Jeremias sofre por sua mensagem, mas anuncia a promessa de uma nova aliança.","29:11"],
+["Tradicionalmente atribuído a Jeremias","Cinco poemas de lamento pela destruição de Jerusalém. No meio da dor, surge a esperança nas misericórdias de Deus que se renovam.","3:22"],
+["O profeta Ezequiel","Profecias entregues no exílio sobre a glória de Deus, o juízo e a restauração, como a visão do vale de ossos secos que voltam à vida.","36:26"],
+["Daniel; a data de escrita é debatida por estudiosos","A fidelidade de jovens judeus na corte da Babilônia e visões sobre os impérios do mundo e o reino eterno de Deus.","3:17"],
+["O profeta Oseias","O casamento de Oseias com uma esposa infiel se torna retrato do amor fiel de Deus por um povo que o abandonou.","6:6"],
+["O profeta Joel","Uma praga de gafanhotos serve de alerta sobre o Dia do Senhor e de chamado ao arrependimento, com a promessa do derramamento do Espírito.","2:28"],
+["O profeta Amós, um pastor de Tecoa","Uma mensagem forte contra a injustiça social e a religião de aparência. Deus quer justiça e retidão correndo como um rio.","5:24"],
+["O profeta Obadias","O livro mais curto do Antigo Testamento anuncia o juízo sobre Edom, que se alegrou com a queda de Jerusalém.","1:15"],
+["Tradicionalmente atribuído a Jonas","Um profeta que foge do chamado de Deus e aprende que a misericórdia divina alcança até os inimigos, como a cidade de Nínive.","4:2"],
+["O profeta Miqueias","Juízo contra a corrupção e esperança de restauração, incluindo a profecia do nascimento do Messias em Belém.","6:8"],
+["O profeta Naum","A queda de Nínive, capital da Assíria. Deus é paciente, mas também justo, e é refúgio para quem confia nele.","1:7"],
+["O profeta Habacuque","Um diálogo sincero com Deus sobre o mal e a injustiça. A resposta: o justo viverá pela sua fé.","2:4"],
+["O profeta Sofonias","O anúncio do Dia do Senhor e a promessa de restauração de um povo humilde, com o qual Deus se alegra.","3:17"],
+["O profeta Ageu","Depois do exílio, o povo cuidava das próprias casas e deixava o templo em ruínas. Ageu chama todos a colocar Deus em primeiro lugar.","2:9"],
+["O profeta Zacarias","Visões de esperança para o povo que voltou do exílio e profecias sobre o Messias, como o rei humilde montado num jumento.","4:6"],
+["O profeta Malaquias","A última voz profética do Antigo Testamento chama o povo de volta à fidelidade e anuncia o mensageiro que prepararia o caminho do Senhor.","3:10"],
+["Mateus, segundo a tradição","Jesus como o Messias prometido e o Rei esperado por Israel. Reúne grandes ensinos, como o Sermão do Monte, e termina com a Grande Comissão.","28:19"],
+["João Marcos, segundo a tradição","O evangelho mais curto e cheio de ação. Mostra Jesus como o Servo que veio para servir e dar a sua vida.","10:45"],
+["Lucas, médico e companheiro de Paulo","Um relato organizado da vida de Jesus, com atenção especial aos pobres, às mulheres e aos excluídos. Jesus veio buscar e salvar o perdido.","19:10"],
+["O apóstolo João, segundo a tradição","Escrito para que o leitor creia que Jesus é o Filho de Deus. Traz os sinais de Jesus e as declarações \"Eu sou\".","3:16"],
+["Lucas","A continuação do Evangelho de Lucas: o derramamento do Espírito Santo e a expansão da igreja de Jerusalém até Roma.","1:8"],
+["O apóstolo Paulo","A explicação mais completa do evangelho: todos pecaram, e somos justificados pela fé em Cristo para uma nova vida no Espírito.","1:16"],
+["O apóstolo Paulo","Uma carta a uma igreja dividida e cheia de problemas. Trata de unidade, santidade, dons espirituais, do amor e da ressurreição.","13:13"],
+["O apóstolo Paulo","Paulo abre o coração sobre seu ministério e mostra que o poder de Deus se aperfeiçoa na fraqueza.","12:9"],
+["O apóstolo Paulo","Uma defesa apaixonada da graça: somos salvos pela fé em Cristo, e não pelas obras da lei. Em Cristo há verdadeira liberdade.","2:20"],
+["O apóstolo Paulo","Quem somos em Cristo e como viver isso: salvos pela graça, unidos como igreja e revestidos da armadura de Deus.","2:8"],
+["O apóstolo Paulo, escrevendo da prisão","A carta da alegria. Mesmo preso, Paulo ensina a alegria e o contentamento em Cristo em qualquer situação.","4:13"],
+["O apóstolo Paulo","A supremacia de Cristo sobre tudo, contra falsos ensinos, e o chamado a viver com o coração voltado para as coisas do alto.","3:2"],
+["O apóstolo Paulo","Encorajamento a uma igreja nova e perseguida, com ensino sobre santidade e sobre a volta de Cristo.","5:16"],
+["O apóstolo Paulo","Corrige enganos sobre o Dia do Senhor e encoraja a igreja a perseverar e trabalhar com fidelidade.","3:3"],
+["O apóstolo Paulo; alguns estudiosos discutem a autoria","Orientações a Timóteo, jovem líder, sobre a vida da igreja, a liderança e o cuidado com a sã doutrina.","4:12"],
+["O apóstolo Paulo, em sua última carta","Paulo, perto do fim da vida, encoraja Timóteo a permanecer firme, pregar a Palavra e terminar bem a carreira.","3:16"],
+["O apóstolo Paulo","Orientações a Tito para organizar as igrejas em Creta, com ênfase numa fé que se mostra em boas obras.","2:11"],
+["O apóstolo Paulo","Um pedido pessoal para que Filemom receba de volta Onésimo, agora como irmão em Cristo. Uma aula sobre perdão e reconciliação.","1:16"],
+["Autor desconhecido","Jesus é superior a tudo: aos anjos, a Moisés e ao antigo sacerdócio. Traz a famosa galeria dos heróis da fé.","11:1"],
+["Tiago, irmão de Jesus, segundo a tradição","Uma fé verdadeira aparece na prática: no controle da língua, no cuidado com os pobres e na perseverança nas provas.","1:22"],
+["O apóstolo Pedro","Esperança viva para cristãos que sofriam perseguição, com o chamado a uma vida santa no meio do mundo.","5:7"],
+["O apóstolo Pedro; alguns estudiosos discutem a autoria","Um chamado a crescer na graça e no conhecimento de Cristo e um alerta contra falsos mestres.","3:9"],
+["O apóstolo João, segundo a tradição","Amor, verdade e a certeza da salvação. Quem conhece a Deus ama o seu irmão.","1:9"],
+["João, que se apresenta como \"o presbítero\"","Uma carta curta que une amor e verdade e alerta contra quem nega que Jesus veio em carne.","1:6"],
+["João, que se apresenta como \"o presbítero\"","Elogio à hospitalidade de Gaio e alerta contra a atitude orgulhosa de Diótrefes.","1:4"],
+["Judas, irmão de Tiago","Um chamado urgente a batalhar pela fé e permanecer no amor de Deus diante de falsos ensinos.","1:24"],
+["O apóstolo João, segundo a tradição","Visões do Cristo glorificado, cartas às igrejas, o juízo sobre o mal e a promessa de novos céus e nova terra.","21:4"]];
+
+const MESES=["Janeiro","Fevereiro","Março","Abril","Maio","Junho","Julho","Agosto","Setembro","Outubro","Novembro","Dezembro"];
+const SEM=["domingo","segunda","terça","quarta","quinta","sexta","sábado"];
+const STS=["A ler","Lido","Não lido"];
+const ICON={
+ chama:'<svg viewBox="0 0 64 64"><g class="fl"><path d="M32 6c4 10 16 16 16 32a16 16 0 0 1-32 0c0-8 4-13 8-17 0 6 3 9 6 10-2-9 0-17 2-25z" fill="#ff5a3c"/><path d="M32 30c3 5 8 8 8 15a8 8 0 0 1-16 0c0-5 4-8 8-15z" fill="#ffc83a"/></g></svg>',
+ lampada:'<svg viewBox="0 0 64 64"><ellipse class="glow" cx="40" cy="16" rx="10" ry="12" fill="#ffc83a" opacity=".35"/><path d="M40 8c3 5 5 8 5 11a5 5 0 0 1-10 0c0-3 2-6 5-11z" fill="#ff5a3c"/><path d="M8 34h40c6 0 10-4 10-8l-10 2c-3-4-8-6-14-6H22c-8 0-14 5-14 12z" fill="#c9821f"/><path d="M14 40h30l-4 8H18z" fill="#a96613"/><path d="M8 34h40" stroke="#ffc83a" stroke-width="2"/></svg>',
+ pomba:'<svg viewBox="0 0 64 64"><g class="fly"><path d="M10 34c8 0 14-4 18-10 2 8 8 12 16 12l10-6-2 6 6 2-12 4c-6 10-22 12-34 4 6 0 10-2 12-4-6 0-10-4-14-8z" fill="#ffffff" stroke="#8aa0b8" stroke-width="2" stroke-linejoin="round"/><path d="M28 24c-6-8-4-16 0-20 4 6 8 14 6 22z" fill="#eef3f8" stroke="#8aa0b8" stroke-width="2" stroke-linejoin="round"/><circle cx="50" cy="31" r="1.6" fill="#1d1724"/><path d="M42 40c3 2 6 3 10 2" stroke="#0f9f68" stroke-width="3" stroke-linecap="round"/></g></svg>',
+ duas:'<svg viewBox="0 0 64 64"><g class="fl2"><path d="M20 14c3 8 11 12 11 24a11 11 0 0 1-22 0c0-7 4-11 6-13 0 4 2 6 4 7-1-7 0-12 1-18z" fill="#ff7a3c"/></g><g class="fl"><path d="M40 6c4 10 15 15 15 30a14 14 0 0 1-28 0c0-8 4-12 7-16 0 5 2 8 5 9-2-8 0-15 1-23z" fill="#ff5a3c"/><path d="M41 30c3 5 7 8 7 14a7 7 0 0 1-14 0c0-5 4-8 7-14z" fill="#ffc83a"/></g></svg>',
+ coroa:'<svg viewBox="0 0 64 64"><path d="M8 22l12 10 12-18 12 18 12-10-4 28H12z" fill="#ffc83a" stroke="#c9821f" stroke-width="2" stroke-linejoin="round"/><rect x="12" y="48" width="40" height="7" rx="3" fill="#c9821f"/><circle cx="32" cy="38" r="4" fill="#ff5a3c"/><circle cx="20" cy="40" r="3" fill="#0f9f68"/><circle cx="44" cy="40" r="3" fill="#0f9f68"/></svg>',
+ estrela:'<svg viewBox="0 0 64 64"><path class="glow" d="M32 2l3 10 10-3-6 8 9 6-11 1 1 11-6-9-6 9 1-11-11-1 9-6-6-8 10 3z" fill="#ffc83a" opacity=".5" transform="translate(0 6)"/><path d="M32 8l7 15 16 2-12 11 3 16-14-8-14 8 3-16L9 25l16-2z" fill="#ffc83a" stroke="#c9821f" stroke-width="2" stroke-linejoin="round"/></svg>',
+ trofeu:'<svg viewBox="0 0 64 64"><path d="M18 8h28v12a14 14 0 0 1-28 0z" fill="#ffc83a" stroke="#c9821f" stroke-width="2"/><path d="M18 12H8c0 10 6 14 12 14M46 12h10c0 10-6 14-12 14" fill="none" stroke="#c9821f" stroke-width="3"/><rect x="28" y="34" width="8" height="10" fill="#c9821f"/><rect x="18" y="44" width="28" height="10" rx="3" fill="#ff5a3c"/><path d="M27 18h10M32 13v12" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/></svg>',
+ inicio:'<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="22" fill="none" stroke="#ffc83a" stroke-width="5" stroke-dasharray="6 8" stroke-linecap="round"/><path d="M32 22v20M22 32h20" stroke="#ff5a3c" stroke-width="5" stroke-linecap="round"/></svg>',
+ falta:'<svg viewBox="0 0 64 64"><path d="M32 54S8 40 8 24a12 12 0 0 1 24-4 12 12 0 0 1 24 4c0 16-24 30-24 30z" fill="#ff5a3c"/><path d="M22 26c2-4 6-5 9-3" stroke="#fff" stroke-width="3" stroke-linecap="round" fill="none"/></svg>'};
+const MARCOS=[[5,'chama','Chama acesa','5 dias seguidos'],[15,'lampada','Lâmpada para os pés','15 dias seguidos · Salmos 119:105'],[30,'pomba','Pomba','30 dias seguidos'],[50,'duas','Fogo dobrado','50 dias seguidos'],[100,'coroa','Coroa','100 dias seguidos'],[200,'estrela','Estrela','200 dias seguidos'],[365,'trofeu','Bíblia completa','365 dias seguidos']];
+
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+const ds=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const dayDate=i=>new Date(2027,0,1+i);
+const now0=()=>{const n=new Date();return new Date(n.getFullYear(),n.getMonth(),n.getDate())};
+const TI=Math.round((now0()-new Date(2027,0,1))/864e5);
+const todayS=ds(now0()),yestS=ds(new Date(now0().getTime()-864e5));
+
+/* ---------- estado e armazenamento ---------- */
+const MARK_SVG="<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 512 512\"><defs><clipPath id=\"k\"><rect width=\"512\" height=\"512\" rx=\"116\"/></clipPath></defs><g clip-path=\"url(#k)\"><rect width=\"512\" height=\"512\" fill=\"#ff5a3c\"/><circle cx=\"452\" cy=\"58\" r=\"132\" fill=\"#ffc83a\"/><circle cx=\"60\" cy=\"520\" r=\"150\" fill=\"#ffffff\" opacity=\".12\"/></g><g transform=\"translate(0 46)\"><path d=\"M235.9 154.7A86 86 0 1 0 235.9 265.3\" fill=\"none\" stroke=\"#fff\" stroke-width=\"44\" stroke-linecap=\"round\"/><path d=\"M407.9 154.7A86 86 0 1 0 428 210H360\" fill=\"none\" stroke=\"#fff\" stroke-width=\"44\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M170 170V250M146 196H194\" stroke=\"#ffc83a\" stroke-width=\"20\" stroke-linecap=\"round\"/></g></svg>";
+const CORES=['#ff5a3c','#e0457b','#2f6bff','#7b4bd6','#0e8f8a','#f07818','#4a54d6','#c2338f','#1f7fc2','#d9541e','#8a3ea3','#c8283f'];
+const ACC=(()=>{const n=new Date();return n.getFullYear()===2027?CORES[n.getMonth()]:CORES[0]})();
+document.documentElement.style.setProperty('--hot',ACC);
+const LK='cig-v1';
+let S={read:[],days:[],best:0,catchN:0,skip:0,notes:{},books:[],sermons:[],preg:[],jej:[],live:null,goals:[],prof:{name:'',photo:''},hl:{}};
+try{const l=JSON.parse(localStorage.getItem(LK));if(l)S=Object.assign(S,l)}catch(e){}
+let db=null,uid=null,cloud=false,acName='';
+const DOCS={progress:()=>({read:S.read,days:S.days,best:S.best,catchN:S.catchN||0,skip:S.skip||0,r27:!!S.r27}),notes:()=>({n:S.notes}),books:()=>({list:S.books}),pulpito:()=>({list:S.preg}),jejum:()=>({list:S.jej,live:S.live}),objetivos:()=>({list:S.goals}),perfil:()=>({name:S.prof.name,photo:S.prof.photo,life:S.prof.life||null,bat:S.prof.bat||'',fs:S.prof.fs||18}),grifos:()=>({m:S.hl})};
+const q={},busy={},again={};
+const saveLocal=()=>{try{localStorage.setItem(LK,JSON.stringify(S))}catch(e){}};
+async function push(name){
+  if(!cloud)return;
+  if(busy[name]){again[name]=true;return}
+  busy[name]=true;
+  try{await db.doc(`data/users/${uid}/${name}`).set(DOCS[name]())}catch(e){if(e&&e.code==='invalid_argument'){cloud=false;setMode()}}
+  busy[name]=false;
+  if(name==='progress'||name==='perfil'){clearTimeout(memT);memT=setTimeout(pushMem,3000)}
+  if(again[name]){again[name]=false;push(name)}
+}
+/* ---------- registro de usuários (painel do criador) ---------- */
+let memT=0,memIni=null,isAdm=false;
+function memData(){const x=xpTot(),ua=navigator.userAgent;return {nome:String(S.prof.name||'').slice(0,60),ultimo:Date.now(),leituras:S.read.length,dias:S.days.length,seq:streak(),xp:x,nivel:lvOf(x)+1,aparelho:/iPhone|iPad/.test(ua)?'iPhone':/Android/.test(ua)?'Android':'Computador'}}
+async function pushMem(){if(!cloud||!uid||!memIni)return;try{await db.doc('members/'+uid).set({...memData(),inicio:memIni})}catch(e){}}
+const quando=t=>{if(!t)return '–';const d=new Date(t),h=d.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});const k=x=>new Date(x).toDateString();if(k(t)===k(Date.now()))return 'hoje às '+h;if(k(t)===k(Date.now()-864e5))return 'ontem às '+h;return d.toLocaleDateString('pt-BR')+' às '+h};
+async function loadAdm(){
+  const L=$('ad-list');if(!isAdm||!db){L.innerHTML='<div class="card lbl">Painel indisponível neste acesso.</div>';return}
+  L.innerHTML='<div class="card lbl">Carregando…</div>';
+  try{
+    const ss=await wt(db.collection('members').get(),10000);if(!ss)throw 0;
+    const rows=ss.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.ultimo||0)-(a.ultimo||0));
+    let names={};try{const u=await window.claude.use('user');if(u){const ps=await wt(u.profiles(rows.map(r=>r.id)),6000);if(ps)names=ps}}catch(e){}
+    const hoje=rows.filter(r=>new Date(r.ultimo).toDateString()===new Date().toDateString()).length,sem=rows.filter(r=>Date.now()-(r.ultimo||0)<7*864e5).length;
+    $('ad-n').textContent=rows.length;$('ad-s').textContent=`${hoje} hoje · ${sem} nos últimos 7 dias`;
+    if(!rows.length){L.innerHTML='<div class="card lbl">Ninguém registrado ainda. As pessoas aparecem aqui quando abrirem o app com a conta do Claude.</div>';return}
+    L.innerHTML=rows.map(r=>{const cn=(names[r.id]&&names[r.id].name)||'';const nome=r.nome||cn||'Sem nome';const lv=LEVELS[Math.max(0,(r.nivel||1)-1)];return `<div class="card"><div class="top2"><div><b>${esc(nome)}</b>${cn&&cn!==nome?`<div class="lbl">Conta: ${esc(cn)}</div>`:''}</div><span class="chip">Nível ${esc(r.nivel||1)}${lv?' · '+esc(lv[1]):''}</span></div><div class="lbl" style="margin-top:8px;line-height:1.6">Último acesso: ${esc(quando(r.ultimo))}<br>Leituras concluídas: ${esc(r.leituras||0)} · Sequência: ${esc(r.seq||0)} dia(s)<br>XP: ${esc((r.xp||0).toLocaleString('pt-BR'))} · Aparelho: ${esc(r.aparelho||'–')}<br>Começou em: ${esc(r.inicio?new Date(r.inicio).toLocaleDateString('pt-BR'):'–')}</div></div>`}).join('');
+  }catch(e){L.innerHTML='<div class="card lbl">Não foi possível carregar a lista agora. Tente de novo em instantes.</div>'}
+}
+function save(name,wait=500){saveLocal();clearTimeout(q[name]);q[name]=setTimeout(()=>push(name),wait)}
+const setMode=()=>{$('mode').textContent=cloud?'Salvo na sua conta':'Salvo neste aparelho'};
+
+/* ---------- sequência ---------- */
+function streak(){
+  const set=new Set(S.days);let d=set.has(todayS)?now0():set.has(yestS)?new Date(now0().getTime()-864e5):null;
+  if(!d)return 0;let n=0;while(set.has(ds(d))){n++;d=new Date(d.getFullYear(),d.getMonth(),d.getDate()-1)}return n;
+}
+const marco=n=>[...MARCOS].reverse().find(m=>n>=m[0]);
+const prox=n=>MARCOS.find(m=>n<m[0]);
+const isRead=i=>S.read.includes(i);
+
+function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),3200)}
+function modal(ico,t,p,btn='Vamos lá',fn=null,cancel=false){$('m-no').hidden=!cancel;$('m-no').textContent=typeof cancel==='string'?cancel:'Cancelar';$('m-no').onclick=()=>$('modal').classList.remove('on');$('m-ico').innerHTML=ICON[ico]||'';$('m-t').textContent=t;$('m-p').textContent=p;$('m-ok').textContent=btn;$('modal').classList.add('on');$('m-ok').onclick=()=>{$('modal').classList.remove('on');fn&&fn()}}
+
+function setRead(i,v){
+  const was=isRead(i);if(v===was)return;
+  const before=doneBooks();
+  S.read=v?[...S.read,i]:S.read.filter(x=>x!==i);
+  const Q=[];
+  if(v){const after=doneBooks();after.forEach((d,b)=>{if(d&&!before[b])Q.push([sealSVG(b,true),`Você concluiu ${NAMES[b]}!`,`${nm()?nm()+', você':'Você'} leu os ${CH[b]} ${CH[b]===1?'capítulo':'capítulos'} de ${NAMES[b]}. O selo deste livro agora brilha nas suas conquistas.`,'Glória a Deus']);});
+  }
+  if(v&&!S.days.includes(todayS)){
+    S.days=[...S.days,todayS];const n=streak();if(n>S.best)S.best=n;
+    const m=MARCOS.find(x=>x[0]===n);
+    if(m)Q.unshift([ICON[m[1]],`${m[2]}!`,`${nm()?nm()+', você':'Você'} chegou a ${n} dias seguidos lendo a Palavra. Este ícone fica com você até a próxima conquista.`,'Glória a Deus']);
+    else if(n>=2)toast(`Parabéns${nm()?', '+nm():''}! ${n}º dia seguido lendo a Palavra.`);
+    else toast('Leitura marcada. Sua sequência começou!');
+  }
+  save('progress');render();
+  if(Q.length)setTimeout(()=>celebrate(Q),350);
+}
+const CQ=[];let cqOn=false;
+function nextC(){const x=CQ.shift();if(!x){cqOn=false;return}cqOn=true;modalSvg(x[0],x[1],x[2],x[3],()=>setTimeout(nextC,250))}
+function celebrate(Q){Q.forEach(x=>CQ.push(x));if(!cqOn)nextC()}
+function modalSvg(svg,t,p,btn,fn){modal('',t,p,btn,fn);$('m-ico').innerHTML=svg}
+
+/* ---------- livros concluídos e selos ---------- */
+const ABR=['Gn','Êx','Lv','Nm','Dt','Js','Jz','Rt','1Sm','2Sm','1Rs','2Rs','1Cr','2Cr','Ed','Ne','Et','Jó','Sl','Pv','Ec','Ct','Is','Jr','Lm','Ez','Dn','Os','Jl','Am','Ob','Jn','Mq','Na','Hc','Sf','Ag','Zc','Ml','Mt','Mc','Lc','Jo','At','Rm','1Co','2Co','Gl','Ef','Fp','Cl','1Ts','2Ts','1Tm','2Tm','Tt','Fm','Hb','Tg','1Pe','2Pe','1Jo','2Jo','3Jo','Jd','Ap'];
+const MIL=[[1,'Primeiro livro lido','#c47a3a'],[5,'Leitor constante','#8c99a8'],[10,'Amante da leitura','#e0a412'],[15,'Biblioteca em construção','#d8344f'],[20,'Leitor voraz','#2f6bff'],[25,'Grande leitor','#0e8f8a']];
+const lidosP=()=>S.books.filter(b=>b.s==='Lido').length;
+function chProg(){const s=new Set();S.read.forEach(i=>PLAN[i]&&PLAN[i].forEach(([b,c])=>s.add(b*1000+c)));return CH.map((n,b)=>{let k=0;for(let c=1;c<=n;c++)if(s.has(b*1000+c))k++;return k})}
+function doneBooks(){const s=new Set();S.read.forEach(i=>PLAN[i]&&PLAN[i].forEach(([b,c])=>s.add(b*1000+c)));return CH.map((n,b)=>{for(let c=1;c<=n;c++)if(!s.has(b*1000+c))return false;return true})}
+function sealSVG(b){const nt=b>=39,c1=nt?'#2f6bff':'#c9821f',c2=nt?'#7aa2ff':'#ffc83a';const a=ABR[b],fs=a.length>2?19:24;return `<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 3l6 5 8-1 3 7 7 3-1 8 5 6-5 6 1 8-7 3-3 7-8-1-6 5-6-5-8 1-3-7-7-3 1-8-5-6 5-6-1-8 7-3 3-7 8 1z" fill="${c1}"/><circle cx="32" cy="32" r="19" fill="${c2}"/><circle cx="32" cy="32" r="19" fill="none" stroke="#fff" stroke-width="2" opacity=".7"/><text x="32" y="${32+fs*0.36}" text-anchor="middle" font-family="Outfit,sans-serif" font-weight="800" font-size="${fs}" fill="#1d1724">${a}</text></svg>`}
+function medalSVG(m){return `<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M20 4h10l4 16h-10zM34 4h10l-4 16h-10z" fill="#ff5a3c"/><path d="M24 4h4l4 14h-4zM36 4h4l-4 14h-4z" fill="#ffc83a"/><circle cx="32" cy="40" r="20" fill="${m[2]}"/><circle cx="32" cy="40" r="15" fill="none" stroke="#fff" stroke-width="2.5" opacity=".75"/><path d="M24 33h7v14h-7zM33 33h7v14h-7z" fill="#fff" opacity=".9"/><text x="32" y="62" text-anchor="middle" font-family="Outfit,sans-serif" font-weight="800" font-size="11" fill="${m[2]}">${m[0]}</text></svg>`}
+
+/* ---------- pergunta do dia ---------- */
+const PERG=['O que esta leitura mostra sobre quem Deus é?','Qual versículo de hoje mais falou ao seu coração? Por quê?','Existe algum exemplo nesta leitura que você quer seguir, ou evitar?','O que estes capítulos ensinam sobre fidelidade?','Há alguma promessa de Deus nesta leitura? Como ela se aplica à sua vida?','Que atitude você pode mudar hoje a partir do que leu?','Como esta leitura aponta para Jesus?','O que você aprendeu sobre oração nesta leitura?','Qual personagem chamou mais sua atenção hoje? O que ele te ensina?','Existe algum pecado ou erro nesta leitura que serve de alerta para você?','Pelo que esta leitura te leva a agradecer a Deus hoje?','Que pergunta você gostaria de fazer a Deus sobre o que leu?','Como você pode compartilhar algo desta leitura com alguém hoje?','O que esta leitura mostra sobre o amor de Deus?','Onde você vê a mão de Deus agindo nesta história?','Que palavra ou frase você quer guardar na memória hoje?','O que esta leitura ensina sobre obediência?','Há alguma situação da sua vida parecida com o que você leu hoje?','O que você entendeu de novo hoje que ainda não sabia?','Como esta leitura pode mudar a forma como você trata as pessoas?','O que estes capítulos ensinam sobre confiar em Deus nos momentos difíceis?','Qual é a principal mensagem desta leitura em uma frase?','O que Deus pede do seu povo nesta leitura?','Que tipo de oração esta leitura te inspira a fazer agora?','O que esta leitura ensina sobre o perdão?','Como você pode viver hoje o que leu?','O que esta leitura revela sobre o coração humano?','Que esperança esta leitura traz para você?','Se você tivesse que explicar esta leitura a um amigo, o que diria?','Qual o maior desafio que esta leitura deixa para a sua semana?','O que esta leitura ensina sobre o propósito de Deus para a sua vida?'];
+const pergunta=i=>PERG[i%PERG.length];
+function qHTML(i){return `<small>Pergunta do dia</small><p>${esc(pergunta(i))}</p><button class="btn line" data-qa="${i}" style="color:var(--hot);min-height:42px">Responder nas anotações</button>`}
+document.addEventListener('click',e=>{const b=e.target.closest('button[data-qa]');if(!b)return;const i=+b.dataset.qa;if(shDay!==i)openDay(i);setTimeout(()=>{const ta=$('sh-note');if(!ta.value.includes(pergunta(i))){ta.value=(ta.value?ta.value+'\n\n':'')+pergunta(i)+'\n';ta.dispatchEvent(new Event('input'))}ta.focus();ta.scrollIntoView({block:'center'})},450)});
+
+/* ---------- colocar em dia ---------- */
+const lateList=()=>{const L=[];for(let i=Math.max(0,S.skip||0);i<Math.min(TI,DAYS);i++)if(!isRead(i))L.push(i);return L};
+function catchHTML(late){
+  if(S.catchN>0){const n=S.catchN,hoje=late.slice(0,n);return `<div class="card catch"><h3>Colocando em dia <span class="cnt">${late.length}</span></h3><p class="lbl">Além da leitura de hoje, leia também ${n===1?'esta leitura atrasada':'estas leituras atrasadas'}. No ritmo de ${n} por dia, você fica em dia em cerca de ${Math.ceil(late.length/n)} ${Math.ceil(late.length/n)===1?'dia':'dias'}.</p>${hoje.map(item).join('')}<div class="row" style="margin-top:8px"><button class="btn line" data-cn="0" style="color:var(--mute);min-height:42px">Parar o modo colocar em dia</button></div></div>`}
+  if(late.length>5)return `<div class="card catch"><h3>Você tem ${late.length} leituras atrasadas</h3><p class="lbl" style="margin:6px 0 12px">Acontece com todo mundo. Escolha como quer seguir, sem culpa:</p><div style="display:grid;gap:8px"><button class="btn hot" data-cn="1">Aos poucos: 1 extra por dia</button><button class="btn line" data-cn="2" style="color:var(--hot)">Mais rápido: 2 extras por dia</button><button class="btn line" data-sk="1" style="color:var(--mute)">Recomeçar a partir de hoje</button></div></div>`;
+  return late.length?`<div class="card"><h3>Leituras pendentes <span class="cnt">${late.length}</span></h3><p class="lbl">Toque para ler. Colocar em dia também conta para a sequência.</p>${late.slice(0,4).map(item).join('')}</div>`:'';
+}
+document.addEventListener('click',e=>{const b=e.target.closest('button[data-cn],button[data-sk]');if(!b)return;
+  if(b.dataset.cn!==undefined){S.catchN=+b.dataset.cn;save('progress');render();toast(S.catchN?'Modo colocar em dia ativado':'Modo colocar em dia desativado')}
+  else modal('inicio','Recomeçar a partir de hoje?','As leituras atrasadas deixam de aparecer como pendentes, e você segue o plano a partir de hoje. Elas continuam no Plano, e você pode lê-las quando quiser.','Recomeçar',()=>{S.skip=Math.max(0,TI);S.catchN=0;save('progress');render();toast('Tudo certo! Vamos seguir a partir de hoje.')},true)});
+
+/* ---------- tour de boas-vindas ---------- */
+const TOUR=[['inicio','Sua leitura do dia','Na tela Hoje aparece a leitura do dia, de uns 15 minutos. Toque em "Ler agora" para abrir o texto e em "Marcar como lido" quando terminar.'],['lampada','Toque nos versículos','Durante a leitura, toque em um versículo para grifar com cores, criar um card para os stories ou definir seu versículo de vida.'],['chama','Sequência, nível e selos','Cada dia seguido aumenta sua sequência. Suas atividades somam pontos, e cada livro da Bíblia concluído acende um selo em Conquistas.'],['pomba','Sua vida com Deus em um só lugar','Na barra de baixo ficam Conquistas e Jejum. Na aba Mais você encontra Meus livros, Púlpito, Objetivos, a pesquisa na Bíblia, seus grifos e seu perfil.'],['coroa','Não perca nenhum dia','Crie um lembrete diário no calendário do celular e, no seu perfil, guarde uma cópia de segurança dos seus dados.']];
+let tStep=0,tDone=null;
+function tourDraw(){const t=TOUR[tStep];$('tr-dots').innerHTML=TOUR.map((_,k)=>`<i class="${k===tStep?'on':''}"></i>`).join('');$('tr-ico').innerHTML=ICON[t[0]];$('tr-t').textContent=t[1];$('tr-p').textContent=t[2];$('tr-next').textContent=tStep===TOUR.length-1?'Começar':'Próximo';$('tr-skip').hidden=tStep===TOUR.length-1}
+function startTour(done){tStep=0;tDone=done||null;tourDraw();$('tour').classList.add('on')}
+const TOURK=TI>=0?'cig-tour27':'cig-tour';
+const tourVisto=()=>{try{return !!localStorage.getItem(TOURK)}catch(e){return true}};
+function endTour(){$('tour').classList.remove('on');try{localStorage.setItem('cig-tour','1');localStorage.setItem(TOURK,'1')}catch(e){}const f=tDone;tDone=null;f&&f()}
+$('tr-next').onclick=()=>{if(tStep<TOUR.length-1){tStep++;tourDraw()}else endTour()};
+$('tr-skip').onclick=endTour;
+$('tour-again').onclick=()=>startTour();
+
+/* ---------- telas ---------- */
+let cur=Math.min(DAYS-1,Math.max(0,TI)),pm=dayDate(cur).getMonth();
+const nextUnread=()=>{for(let i=0;i<DAYS;i++)if(!isRead(i))return i;return DAYS-1};
+function rHoje(){
+  const d=dayDate(cur),r=isRead(cur);
+  $('h-date').textContent=`Dia ${cur+1} de 365 · ${SEM[d.getDay()]}, ${pad(d.getDate())}/${pad(d.getMonth()+1)}`;
+  $('h-read').textContent=label(cur);
+  $('h-sub').textContent=`${PLAN[cur].length} capítulos · `+(TI<0?`O plano começa em ${-TI} dia${TI===-1?'':'s'}`:cur===TI?'Leitura de hoje':cur<TI?'Leitura de um dia anterior':'Leitura de um próximo dia')+(S.notes[cur]?' · com anotação':'')+(newBooks(cur).length?` · Começa hoje: ${newBooks(cur).join(', ')}`:'');
+  $('h-done').textContent=r?'Lido ✓':'Marcar como lido';
+  const n=streak(),m=marco(n),p=prox(n);
+  $('s-ico').innerHTML=m?ICON[m[1]]:ICON.inicio;$('s-num').textContent=`${n} ${n===1?'dia':'dias'}`;
+  $('s-next').textContent=p?`Faltam ${p[0]-n} para: ${p[2]}`:'Todas as conquistas alcançadas';
+  const v=VERSES[(Math.max(0,TI)+VERSES.length*100)%VERSES.length];$('vv').textContent=v[0];$('vr').textContent=`${v[1]} · Bíblia Livre`;
+  const pct=Math.round(S.read.length/DAYS*100),chs=S.read.reduce((a,i)=>a+PLAN[i].length,0);
+  $('k-pct').textContent=pct+'%';$('k-bar').style.width=pct+'%';{const pr=chProg();let cb=-1;for(let b=0;b<66;b++)if(pr[b]>0&&pr[b]<CH[b]){cb=b;break}if(cb<0)cb=pr.findIndex((p,b)=>p<CH[b]);$('k-book').innerHTML=cb>=0?`<span class="lbl">Livro atual:</span> <b>${NAMES[cb]}</b> · ${Math.floor(pr[cb]/CH[cb]*100)}% · faltam ${CH[cb]-pr[cb]} ${CH[cb]-pr[cb]===1?'capítulo':'capítulos'} para o selo`:'Todos os livros concluídos. Glória a Deus!'}$('k-ch').textContent=`${S.read.length} de 365 dias\n${chs} de ${TOT} capítulos`;$('k-ch').style.whiteSpace='pre-line';
+  const late=lateList();if(S.catchN>0&&!late.length){S.catchN=0;save('progress');toast('Você colocou tudo em dia. Glória a Deus!')}
+  $('pend').innerHTML=catchHTML(late);
+  $('qd').innerHTML=qHTML(cur);
+}
+const newBooks=i=>PLAN[i].filter(([b,c])=>c===1).map(([b])=>NAMES[b]);
+const item=i=>{const d=dayDate(i),r=isRead(i);const cl=r?'done':(i<TI&&i>=(S.skip||0))?'late':i===TI?'today':'';return `<div class="it ${cl}"><div class="n">${i+1}</div><button class="t" data-o="${i}"><b>${esc(label(i))}</b><span>${SEM[d.getDay()]}, ${pad(d.getDate())}/${pad(d.getMonth()+1)}${i===TI?' · hoje':''}${S.notes[i]?'<span class="note-dot">· anotação</span>':''}${newBooks(i).length?'<span class="newb">Novo livro</span>':''}</span></button><button class="chk" data-c="${i}" aria-label="${r?'Desmarcar':'Marcar'} dia ${i+1}">${r?'✓':''}</button></div>`};
+function rPlano(){
+  $('p-months').innerHTML=MESES.map((m,i)=>`<button class="${i===pm?'on':''}" data-m="${i}">${m}</button>`).join('');
+  const ids=[];for(let i=0;i<DAYS;i++)if(dayDate(i).getMonth()===pm)ids.push(i);
+  $('p-list').innerHTML=ids.map(item).join('');
+}
+let openM=new Set([Math.max(0,Math.min(11,now0().getFullYear()===2027?now0().getMonth():0))]);
+function rLivros(){
+  $('l-n').textContent=S.books.length;$('l-r').textContent=S.books.filter(b=>b.s==='Lido').length;$('l-p').textContent=S.books.filter(b=>b.s==='Lido').reduce((a,b)=>a+(+b.p||0),0).toLocaleString('pt-BR');
+  $('l-months').innerHTML=MESES.map((m,mi)=>{const bs=S.books.filter(b=>b.m===mi);return `<details class="card mcard" data-mi="${mi}" ${openM.has(mi)?'open':''}><summary><h3>${m}${bs.length?`<span class="cnt">${bs.length}</span>`:''}</h3></summary>${bs.length?bs.map(b=>`<div class="bk ${b.s==='Lido'?'lido':''}"><div><b>${esc(b.t)}</b><span>${esc(b.a||'Autor não informado')}${b.p?' · '+esc(b.p)+' páginas':''}</span></div><select data-s="${esc(b.id)}" aria-label="Status de ${esc(b.t)}">${STS.map(s=>`<option ${s===b.s?'selected':''}>${s}</option>`).join('')}</select><button class="del" data-d="${esc(b.id)}" aria-label="Excluir ${esc(b.t)}">×</button></div>`).join(''):'<div class="empty">Nenhum livro neste mês ainda.</div>'}<form class="add" data-f="${mi}"><input name="t" placeholder="Nome do livro" required aria-label="Nome do livro"><div class="two"><input name="a" placeholder="Autor" aria-label="Autor"><input name="p" type="number" min="1" inputmode="numeric" placeholder="Páginas" aria-label="Páginas"></div><button class="btn hot">Adicionar livro</button></form></details>`}).join('');
+}
+function rConq(){
+  const n=streak(),best=Math.max(S.best,n),notes=Object.values(S.notes).filter(x=>x&&x.trim()).length;
+  $('c-kpi').innerHTML=[["Sequência atual",n],["Melhor sequência",best],["Dias lidos",S.read.length],["Anotações",notes],["Sermões",S.sermons.length],["Pregações",S.preg.length],["Jejuns",S.jej.length],["Objetivos alcançados",S.goals.filter(g=>g.st==='y').length]].filter(([l,v])=>v>0||!/^(Sermões|Pregações)$/.test(l)).map(([l,v])=>`<div class="card"><div class="lbl">${l}</div><div class="big">${v}</div></div>`).join('');
+  $('c-badges').innerHTML=MARCOS.map(m=>`<div class="badge ${best>=m[0]?'on':'off'}">${ICON[m[1]]}<b>${m[2]}</b><span>${m[3]}</span></div>`).join('');
+  const db=doneBooks(),nb=db.filter(Boolean).length,lp=lidosP(),pr=chProg();
+  $('c-bn').textContent=`${Math.min(lp,25)} de 25 livros`;$('c-sn').textContent=`${nb} de 66 selos`;
+  $('c-mil').innerHTML=MIL.map(m=>`<div class="badge ${lp>=m[0]?'on':'off'}">${medalSVG(m)}<b>${m[1]}</b><span>${m[0]} ${m[0]===1?'livro lido':'livros lidos'} no ano</span></div>`).join('');
+  const seal=b=>{const p=pr[b],part=!db[b]&&p>0,pc=Math.floor(p/CH[b]*100);return `<div class="seal ${db[b]?'on':part?'part':'off'}" title="${NAMES[b]}">${sealSVG(b)}<small>${NAMES[b]}</small>${part?`<em class="pc">${pc}%</em><span class="pb"><i style="width:${pc}%"></i></span>`:''}</div>`};
+  $('c-at').innerHTML=NAMES.slice(0,39).map((_,b)=>seal(b)).join('');$('c-nt').innerHTML=NAMES.slice(39).map((_,k)=>seal(39+k)).join('');
+}
+function render(){rGrifos();rProf();rObj();rHoje();rPlano();rLivros();rSerm();rPreg();rJej();rConq();rLvl();rRetro();lvCheck()}
+
+/* ---------- leitura ---------- */
+const cache={};
+const book=b=>cache[b]||(cache[b]=fetch(`books/${b+1}.json`).then(r=>{if(!r.ok)throw 0;return r.json()}).catch(e=>{delete cache[b];throw e}));
+let shDay=null;
+const vsHTML=(b,c,n,v)=>{const h=S.hl[`${b}-${c}-${n}`];return `<span class="vs${h?' hl-'+h.c:''}" tabindex="0" data-vb="${b}" data-vc="${c}" data-vn="${n}"><sup>${n}</sup>${fmtV(v)}</span> `};
+const fmtV=v=>esc(v).replace(/\[([^\]]*)\]/g,'<i>$1</i>');
+const clean=v=>String(v).replace(/[\[\]]/g,'').replace(/^[“”"]+|[“”"]+$/g,'').trim();
+function introHTML(b,bk){const [a,t,r]=INTRO[b];const [c,v]=r.split(':').map(Number);const kv=bk[c-1]&&bk[c-1][v-1];return `<section class="intro" aria-label="Introdução ao livro de ${NAMES[b]}"><span class="nl">Começando um novo livro</span><h5>${NAMES[b]}</h5><dl><dt>Quem escreveu</dt><dd>${esc(a)}</dd><dt>Do que trata</dt><dd>${esc(t)}</dd>${kv?`<dt>Versículo-chave · ${NAMES[b]} ${r}</dt><dd class="kv">${fmtV(clean(kv))}</dd>`:''}</dl></section>`}
+async function openDay(i){
+  shDay=i;chB=null;$('sh-q').innerHTML=qHTML(i).replace(/<button[^>]*>.*?<\/button>/,'');$('sh-day').hidden=false;$('sh-chnav').hidden=true;$('sheet').querySelector('.hint').hidden=false;const d=dayDate(i);
+  $('sh-d').textContent=`Dia ${i+1} · ${SEM[d.getDay()]}, ${pad(d.getDate())}/${pad(d.getMonth()+1)}/2027`;
+  $('sh-t').textContent=label(i);$('sh-note').value=S.notes[i]||'';$('sh-saved').textContent='';
+  $('sh-done').textContent=isRead(i)?'Lido ✓ · Desmarcar':'Concluí esta leitura';
+  $('sh-text').innerHTML='<p class="lbl">Abrindo os capítulos…</p>';
+  $('sheet').classList.add('on');$('sheet').scrollTop=0;document.body.style.overflow='hidden';
+  try{
+    const parts=await Promise.all(PLAN[i].map(async([b,c])=>{const bk=await book(b);return (c===1?introHTML(b,bk):'')+`<h4>${NAMES[b]} ${c}</h4><p>${bk[c-1].map((v,k)=>vsHTML(b,c,k+1,v)).join('')}</p>`}));
+    if(shDay===i)$('sh-text').innerHTML=parts.join('');
+  }catch(e){if(shDay===i)$('sh-text').innerHTML='<p class="lbl">Não foi possível abrir o texto agora. Verifique sua conexão e tente de novo.</p>'}
+}
+function closeDay(){chB=null;flushNote();$('sheet').classList.remove('on');document.body.style.overflow='';shDay=null;render()}
+let nt;
+function flushNote(){if(shDay===null)return;clearTimeout(nt);const v=$('sh-note').value;if((S.notes[shDay]||'')!==v){if(v.trim())S.notes[shDay]=v;else delete S.notes[shDay];save('notes',100)}}
+$('sh-note').addEventListener('input',()=>{$('sh-saved').textContent='Salvando…';clearTimeout(nt);nt=setTimeout(()=>{flushNote();$('sh-saved').textContent='Anotação salva'},800)});
+$('sh-x').onclick=closeDay;
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(shDay!==null)closeDay();else if(serId!==null)closeSer()}});
+$('sh-done').onclick=()=>{const i=shDay;setRead(i,!isRead(i));$('sh-done').textContent=isRead(i)?'Lido ✓ · Desmarcar':'Concluí esta leitura'};
+
+/* ---------- navegação e eventos ---------- */
+const TABS=[["hoje","Hoje",'<path d="M12 3v2M12 19v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M3 12h2M19 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/><circle cx="12" cy="12" r="4"/>'],["plano","Plano",'<path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M12 8v6M9.5 10.5h5"/>'],["conq","Conquistas",'<path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8 21h8M9 17h6v4H9z"/>'],["jejum","Jejum",'<circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M10 2h4"/>'],["mais","Mais",'<circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/>']];
+$('tabs').innerHTML=TABS.map(([k,n,p])=>`<button data-v="${k}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${p}</svg>${n}</button>`).join('');
+const show=k=>{if(k==='adm')loadAdm();const tk=['livros','pulpito','obj','perfil','busca','grifos','lembrete','adm'].includes(k)?'mais':k;document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+k));document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.v===tk));window.scrollTo(0,0)};
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(b.dataset.v)});
+document.addEventListener('click',e=>{
+  const t=e.target.closest('button');if(!t)return;
+  if(t.dataset.o!==undefined)return openDay(+t.dataset.o);
+  if(t.dataset.sr!==undefined)return openSer(t.dataset.sr);
+  if(t.dataset.go!==undefined)return show(t.dataset.go);
+  if(t.dataset.dpr!==undefined){const id=t.dataset.dpr;return modal('falta','Excluir esta pregação?','O registro será apagado.','Excluir',()=>{S.preg=S.preg.filter(p=>p.id!==id);save('pulpito');render()},true)}
+  if(t.dataset.dj!==undefined){const id=t.dataset.dj;return modal('falta','Excluir este jejum?','O registro será apagado.','Excluir',()=>{S.jej=S.jej.filter(p=>p.id!==id);save('jejum');render()},true)}
+  if(t.dataset.js!==undefined){S.live={ini:Date.now(),tipo:t.dataset.js};save('jejum',100);rJej();return toast('Jejum iniciado. Deus abençoe seu tempo de consagração.')}
+  if(t.id==='j-stop'){S.jej=[...S.jej,{id:'j'+Date.now().toString(36),ini:S.live.ini,fim:Date.now(),tipo:S.live.tipo,mot:''}];S.live=null;save('jejum',100);render();return toast('Jejum concluído e registrado')}
+  if(t.dataset.c!==undefined)return setRead(+t.dataset.c,!isRead(+t.dataset.c));
+  if(t.dataset.m!==undefined){pm=+t.dataset.m;return rPlano()}
+  if(t.dataset.d!==undefined){S.books=S.books.filter(b=>b.id!==t.dataset.d);save('books');return render()}
+});
+document.addEventListener('change',e=>{const s=e.target.closest('select[data-s]');if(!s)return;const b=S.books.find(x=>x.id===s.dataset.s);if(b){const c0=lidosP();b.s=s.value;save('books');render();const c1=lidosP();const Q=[];MIL.forEach(m=>{if(c0<m[0]&&c1>=m[0])Q.push([medalSVG(m),`${m[1]}!`,`${nm()?nm()+', você':'Você'} já leu ${m[0]} ${m[0]===1?'livro':'livros'} neste ano. Uma nova medalha foi acesa nas suas conquistas.`,'Glória a Deus'])});if(Q.length)setTimeout(()=>celebrate(Q),300);else if(c1>c0)toast(`Parabéns pela leitura de "${b.t}"!`)}});
+document.addEventListener('toggle',e=>{const d=e.target;if(d.dataset&&d.dataset.mi!==undefined){d.open?openM.add(+d.dataset.mi):openM.delete(+d.dataset.mi)}},true);
+document.addEventListener('submit',e=>{const f=e.target.closest('form[data-f]');if(!f)return;e.preventDefault();const t=f.t.value.trim();if(!t)return;S.books=[...S.books,{id:'b'+Date.now().toString(36),t,a:f.a.value.trim(),p:f.p.value?+f.p.value:'',m:+f.dataset.f,s:'A ler'}];openM.add(+f.dataset.f);save('books');render();toast('Livro adicionado')});
+$('prev').onclick=()=>{cur=Math.max(0,cur-1);rHoje()};
+$('next').onclick=()=>{cur=Math.min(DAYS-1,cur+1);rHoje()};
+$('h-open').onclick=()=>openDay(cur);
+$('h-done').onclick=()=>setRead(cur,!isRead(cur));
+
+/* ---------- sermões ---------- */
+const serCol=()=>db.doc(`data/users/${uid}/sermons`).collection('items');
+const sb={},sa={};
+async function pushSer(id){
+  if(!cloud)return;if(sb[id]){sa[id]=true;return}sb[id]=true;
+  const x=S.sermons.find(z=>z.id===id);
+  try{if(x){const {id:_,...body}=x;await serCol().doc(id).set(body)}else await serCol().doc(id).delete()}catch(e){if(e&&e.code==='invalid_argument'){cloud=false;setMode()}}
+  sb[id]=false;if(sa[id]){sa[id]=false;pushSer(id)}
+}
+const sq={};const saveSer=id=>{saveLocal();clearTimeout(sq[id]);sq[id]=setTimeout(()=>pushSer(id),700)};
+const fmtD=t=>{const d=new Date(t);return `${pad(d.getDate())}/${pad(d.getMonth()+1)}/${d.getFullYear()}`};
+function rSerm(){
+  const f=$('s-q').value.trim().toLowerCase();
+  const L=[...S.sermons].sort((a,b)=>(b.up||0)-(a.up||0)).filter(x=>!f||[x.t,x.b,x.n,...(x.tp||[])].join(' ').toLowerCase().includes(f));
+  $('s-list').innerHTML=L.length?L.map(x=>`<button class="srm" data-sr="${esc(x.id)}"><b>${esc(x.t||'Sermão sem título')}</b>${x.b?`<span class="base">${esc(x.b)}</span>`:''}<span style="display:block">${(x.tp||[]).filter(Boolean).length} tópico(s) · atualizado em ${fmtD(x.up||Date.now())}</span></button>`).join(''):`<div class="card"><p class="lbl" style="margin:0">${S.sermons.length?'Nenhum sermão encontrado nessa busca.':'Você ainda não criou nenhum sermão. Toque em "Iniciar sermão" para começar.'}</p></div>`;
+}
+let serId=null;
+function tpRow(v,k){return `<div class="tp"><div class="num">${k+1}</div><textarea data-tp="${k}" rows="1" aria-label="Tópico ${k+1}" placeholder="Escreva o tópico">${esc(v)}</textarea><button class="del" data-rt="${k}" aria-label="Remover tópico ${k+1}">×</button></div>`}
+function drawTps(){const x=S.sermons.find(z=>z.id===serId);$('se-tps').innerHTML=(x.tp||[]).map(tpRow).join('')}
+function openSer(id){
+  serId=id;const x=S.sermons.find(z=>z.id===id);
+  $('se-t').value=x.t||'';$('se-b').value=x.b||'';$('se-n').value=x.n||'';drawTps();$('ser-st').textContent='Salvo automaticamente';
+  $('ser').classList.add('on');$('ser').scrollTop=0;document.body.style.overflow='hidden';
+}
+function touch(){const x=S.sermons.find(z=>z.id===serId);if(!x)return;x.up=Date.now();$('ser-st').textContent='Salvando…';saveSer(serId);clearTimeout(touch.t);touch.t=setTimeout(()=>$('ser-st').textContent='Salvo automaticamente',900)}
+function closeSer(){$('ser').classList.remove('on');document.body.style.overflow='';serId=null;rSerm();rConq()}
+$('s-new').onclick=()=>{const id='s'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);S.sermons=[...S.sermons,{id,t:'',b:'',n:'',tp:[''],up:Date.now()}];saveSer(id);openSer(id);$('se-t').focus()};
+$('s-q').oninput=rSerm;
+[['se-t','t'],['se-b','b'],['se-n','n']].forEach(([el,k])=>$(el).addEventListener('input',()=>{const x=S.sermons.find(z=>z.id===serId);if(x){x[k]=$(el).value;touch()}}));
+$('se-tps').addEventListener('input',e=>{const t=e.target.closest('textarea[data-tp]');if(!t)return;const x=S.sermons.find(z=>z.id===serId);x.tp=[...(x.tp||[])];x.tp[+t.dataset.tp]=t.value;touch()});
+$('se-tps').addEventListener('click',e=>{const b=e.target.closest('button[data-rt]');if(!b)return;const x=S.sermons.find(z=>z.id===serId);x.tp=(x.tp||[]).filter((_,k)=>k!==+b.dataset.rt);drawTps();touch()});
+$('se-addtp').onclick=()=>{const x=S.sermons.find(z=>z.id===serId);x.tp=[...(x.tp||[]),''];drawTps();touch();const all=$('se-tps').querySelectorAll('textarea');all[all.length-1].focus()};
+$('ser-x').onclick=closeSer;
+$('se-del').onclick=()=>{const id=serId;modal('falta','Excluir este sermão?','Ele será apagado e não poderá ser recuperado.','Excluir',()=>{S.sermons=S.sermons.filter(z=>z.id!==id);saveLocal();pushSer(id);closeSer();toast('Sermão excluído')},true)};
+$('se-copy').onclick=async()=>{const x=S.sermons.find(z=>z.id===serId);const txt=`${x.t||'Sermão'}\nTexto base: ${x.b||'-'}\n\nTópicos:\n${(x.tp||[]).filter(Boolean).map((t,k)=>`${k+1}. ${t}`).join('\n')}\n\nAnotações:\n${x.n||''}`;try{await navigator.clipboard.writeText(txt);toast('Sermão copiado')}catch(e){toast('Não foi possível copiar neste aparelho')}};
+
+/* ---------- púlpito: pregações ---------- */
+const seg=k=>{$('a-serm').hidden=k!=='s';$('a-preg').hidden=k!=='p';$('sg-s').classList.toggle('on',k==='s');$('sg-p').classList.toggle('on',k==='p')};
+$('sg-s').onclick=()=>seg('s');$('sg-p').onclick=()=>seg('p');
+const dBR=d=>d?d.split('-').reverse().join('/'):'';
+function rPreg(){
+  $('pr-n').textContent=S.preg.length;$('pr-j').textContent=S.preg.reduce((a,p)=>a+(+p.ac||0),0);
+  $('pr-i').textContent=new Set(S.preg.map(p=>(p.igreja||'').trim().toLowerCase()).filter(Boolean)).size;
+  $('pr-sl').innerHTML=S.sermons.filter(x=>x.t).map(x=>`<option value="${esc(x.t)}">`).join('');
+  $('pr-list').innerHTML=S.preg.length?[...S.preg].sort((a,b)=>(b.data||'').localeCompare(a.data||'')).map(p=>`<div class="rec"><div class="n">${+p.ac||0}<small>decisões</small></div><div><b>${esc(p.msg)}</b><span>${esc(dBR(p.data))} · ${esc(p.culto)} · ${esc(p.igreja)}${p.txt?' · '+esc(p.txt):''}${p.pub?' · '+esc(p.pub)+' pessoas':''}</span>${/^https:\/\//.test(p.link||'')?` <a href="${esc(p.link)}" target="_blank" rel="noopener">Gravação</a>`:''}</div><button class="del" data-dpr="${esc(p.id)}" aria-label="Excluir pregação">×</button></div>`).join(''):'<div class="card"><p class="lbl" style="margin:0">Nenhuma pregação registrada ainda.</p></div>';
+}
+const fv=id=>$(id).value.trim();
+$('f-pr').addEventListener('submit',e=>{e.preventDefault();S.preg=[...S.preg,{id:'p'+Date.now().toString(36),data:fv('pr-data'),culto:fv('pr-culto'),igreja:fv('pr-igreja'),msg:fv('pr-msg'),txt:fv('pr-txt'),link:fv('pr-link'),pub:fv('pr-pub'),ac:fv('pr-ac')}];save('pulpito');e.target.reset();render();toast('Pregação registrada. Glória a Deus!')});
+
+/* ---------- jejum ---------- */
+const hm=ms=>{const m=Math.max(0,Math.round(ms/6e4));return `${Math.floor(m/60)}h ${pad(m%60)}min`};
+const dt=t=>{const d=new Date(t);return `${pad(d.getDate())}/${pad(d.getMonth()+1)} ${pad(d.getHours())}:${pad(d.getMinutes())}`};
+const DS=['domingo','segunda','terça','quarta','quinta','sexta','sábado'];
+function rJej(){
+  const L=S.live,hj=$('h-jej');
+  hj.hidden=!L;
+  if(L){const d=new Date(L.ini);hj.innerHTML=`<div class="lbl" style="color:var(--hot);font-weight:700">Jejum ${esc(String(L.tipo).toLowerCase())} em andamento</div><div class="clock jclk">${hm(Date.now()-L.ini)}</div><div class="lbl">desde ${DS[d.getDay()]}, ${pad(d.getDate())}/${pad(d.getMonth()+1)}, às ${pad(d.getHours())}h${pad(d.getMinutes())}</div><p>"...e teu Pai, que vê em secreto, te recompensará." Mateus 6.18</p><div class="row"><button class="btn hot" id="j-stop">Encerrar jejum</button><button class="btn line" style="color:var(--hot)" data-go="jejum">Ver detalhes</button></div>`}else hj.innerHTML='';
+  $('j-live').innerHTML=L?`<div class="lbl">Jejum ${esc(String(L.tipo).toLowerCase())} em andamento</div><div class="clock jclk">${hm(Date.now()-L.ini)}</div><div class="lbl">desde ${dt(L.ini)}</div><div class="row" style="justify-content:center;margin-top:16px"><button class="btn hot" id="j-stop">Encerrar jejum</button></div>`:`<div class="lbl">Pronto para se consagrar?</div><div class="clock">0h 00min</div><div class="row" style="justify-content:center;margin-top:10px"><button class="btn hot" data-js="Total">Iniciar jejum total</button><button class="btn line" style="color:inherit" data-js="Parcial">Iniciar parcial</button></div>`;
+  const tot=S.jej.reduce((a,j)=>a+(j.fim-j.ini),0),mx=S.jej.reduce((a,j)=>Math.max(a,j.fim-j.ini),0);
+  $('j-n').textContent=S.jej.length;$('j-h').textContent=Math.round(tot/36e5)+'h';$('j-m').textContent=S.jej.length?Math.round(mx/36e5)+'h':'0h';
+  $('j-list').innerHTML=S.jej.length?[...S.jej].sort((a,b)=>b.ini-a.ini).map(j=>`<div class="rec"><div class="n" style="background:var(--hot)">${Math.round((j.fim-j.ini)/36e5)}h</div><div><b>Jejum ${esc(String(j.tipo).toLowerCase())}${j.mot?' · '+esc(j.mot):''}</b><span>${dt(j.ini)} até ${dt(j.fim)} · ${hm(j.fim-j.ini)}</span></div><button class="del" data-dj="${esc(j.id)}" aria-label="Excluir jejum">×</button></div>`).join(''):'<div class="card"><p class="lbl" style="margin:0">Nenhum jejum registrado ainda.</p></div>';
+}
+$('f-j').addEventListener('submit',e=>{e.preventDefault();const a=new Date(fv('j-di')+'T'+fv('j-hi')).getTime(),b=new Date(fv('j-df')+'T'+fv('j-hf')).getTime();if(!(b>a)){toast('O término precisa ser depois do início');return}S.jej=[...S.jej,{id:'j'+Date.now().toString(36),ini:a,fim:b,tipo:fv('j-tipo'),mot:fv('j-mot')}];save('jejum');e.target.reset();render();toast('Jejum registrado')});
+const clk=setInterval(()=>{if(S.live)document.querySelectorAll('.jclk').forEach(c=>c.textContent=hm(Date.now()-S.live.ini))},30000);
+
+/* ---------- níveis ---------- */
+const LEVELS=[[0,'Semeador'],[150,'Aprendiz'],[400,'Discípulo'],[800,'Servo fiel'],[1300,'Atalaia'],[2000,'Mensageiro'],[3000,'Embaixador'],[4200,'Coluna da fé']];
+function xpParts(){const notes=Object.values(S.notes).filter(t=>t&&t.trim()).length,best=Math.max(S.best,streak());return [['Leituras concluídas',S.read.length,10],['Anotações',notes,5],['Livros lidos',S.books.filter(b=>b.s==='Lido').length,30],['Sermões criados',S.sermons.filter(x=>(x.t||'').trim()).length,15],['Pregações registradas',S.preg.length,20],['Jejuns concluídos',S.jej.length,25],['Objetivos alcançados',S.goals.filter(g=>g.st==='y').length,30],['Conquistas de sequência',MARCOS.filter(m=>best>=m[0]).length,50],['Livros da Bíblia concluídos',doneBooks().filter(Boolean).length,40]]}
+const xpTot=()=>xpParts().reduce((a,[,n,p])=>a+n*p,0);
+const lvOf=x=>{let k=0;LEVELS.forEach((l,i)=>{if(x>=l[0])k=i});return k};
+function rLvl(){
+  const x=xpTot(),k=lvOf(x),nx=LEVELS[k+1],pct=nx?Math.round((x-LEVELS[k][0])/(nx[0]-LEVELS[k][0])*100):100;
+  const body=`<div class="top2"><div><div class="lbl">Seu nível</div><b>${LEVELS[k][1]}</b></div><span class="chip">Nível ${k+1} · ${x.toLocaleString('pt-BR')} XP</span></div><div class="bar"><i style="width:${pct}%;background:var(--sun)"></i></div><div class="lbl" style="margin-top:8px">${nx?`Faltam ${(nx[0]-x).toLocaleString('pt-BR')} XP para ${nx[1]}`:'Você alcançou o nível máximo. Glória a Deus!'}</div>`;
+  $('lvl').innerHTML=body;
+  $('c-lvl').innerHTML=body+`<div style="margin-top:14px;display:grid;gap:6px">${xpParts().filter(([l,n])=>n>0||!/^(Sermões|Pregações)/.test(l)).map(([l,n,p])=>`<div class="row" style="justify-content:space-between;font-size:15px"><span>${l} <span class="lbl">(${n} × ${p} XP)</span></span><b style="font-size:15px">${(n*p).toLocaleString('pt-BR')} XP</b></div>`).join('')}</div>`;
+}
+let booted=false;
+function lvCheck(){if(!booted)return;const k=lvOf(xpTot());let prev=null;try{prev=localStorage.getItem('cig-lv')}catch(e){}try{localStorage.setItem('cig-lv',k)}catch(e){}if(prev!==null&&k>+prev)setTimeout(()=>celebrate([[ICON.coroa,`Você subiu de nível${nm()?', '+nm():''}!`,`Agora você é ${LEVELS[k][1]} (nível ${k+1}). Continue firme na caminhada.`,'Glória a Deus']]),500)}
+
+/* ---------- cards para compartilhar ---------- */
+const MARKURL='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(MARK_SVG);
+function wrap(x,t,w){const out=[];for(const para of String(t).split('\n')){let line='';for(const word of para.split(/\s+/)){const tr=line?line+' '+word:word;if(x.measureText(tr).width>w&&line){out.push(line);line=word}else line=tr}out.push(line)}return out}
+async function drawCard(fn){
+  try{await Promise.all(['600 60px Literata','italic 400 60px Literata','800 60px Outfit','600 40px Outfit'].map(f=>document.fonts.load(f)))}catch(e){}
+  const c=document.createElement('canvas');c.width=1080;c.height=1920;const x=c.getContext('2d');
+  x.fillStyle=ACC;x.fillRect(0,0,1080,1920);x.fillStyle='#ffc83a';x.beginPath();x.arc(1000,160,380,0,7);x.fill();
+  x.fillStyle='rgba(255,255,255,.12)';x.beginPath();x.arc(60,1900,420,0,7);x.fill();
+  const im=new Image();await new Promise(r=>{im.onload=r;im.onerror=r;im.src=MARKURL});
+  try{x.save();x.beginPath();x.roundRect?x.roundRect(80,1672,128,128,30):x.rect(80,1672,128,128);x.clip();x.drawImage(im,80,1672,128,128);x.restore()}catch(e){}
+  x.fillStyle='#fff';x.font='800 54px Outfit, sans-serif';x.textBaseline='alphabetic';x.fillText('Connect in God',236,1752);
+  x.fillStyle='#ffc83a';const w=x.measureText('Connect in God').width;x.fillRect(236+w+18,1704,120,64);x.fillStyle='#241a04';x.font='800 40px Outfit, sans-serif';x.fillText('2027',236+w+32,1750);
+  fn(x);return c.toDataURL('image/png');
+}
+let cardText='';
+async function showCard(url,txt){cardText=txt;CF=toFile(url);$('cm-img').src=url;$('cm-copy').hidden=!txt;$('cm').classList.add('on')}
+async function verseCard(text,ref){
+  const url=await drawCard(x=>{
+    let fs=72,lines;for(;fs>=40;fs-=4){x.font=`600 ${fs}px Literata, Georgia, serif`;lines=wrap(x,text,900);if(lines.length*fs*1.35<900)break}
+    const bh=180+lines.length*fs*1.35+170;let y=Math.max(560,(1640-bh)/2+180);
+    x.fillStyle='#ffffff';x.font='800 220px Literata, Georgia, serif';x.fillText('“',80,y-80);x.font=`600 ${fs}px Literata, Georgia, serif`;
+    lines.forEach(l=>{x.fillText(l,90,y);y+=fs*1.35});
+    x.font='800 44px Outfit, sans-serif';const rw=x.measureText(ref).width;x.fillStyle='#ffc83a';x.fillRect(90,y+20,rw+56,80);x.fillStyle='#241a04';x.fillText(ref,118,y+76);
+    x.fillStyle='rgba(255,255,255,.85)';x.font='600 30px Outfit, sans-serif';x.fillText('Bíblia Livre',90,y+150);
+  });
+  showCard(url,`"${text}" (${ref})`);
+}
+$('vv-card').onclick=()=>{const v=VERSES[(Math.max(0,TI)+VERSES.length*100)%VERSES.length];verseCard(v[0],v[1])};
+$('sh-text').addEventListener('click',e=>{const sp=e.target.closest('.vs');if(!sp)return;openVs(+sp.dataset.vb,+sp.dataset.vc,+sp.dataset.vn,false)});
+$('sh-text').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.classList.contains('vs'))e.target.click()});
+$('cm-x').onclick=()=>$('cm').classList.remove('on');
+const APPURL='https://claude.ai/artifact/VuJTTbn6Krj6kpFre5t75D';
+let CF=null;
+function toFile(url){try{const b=atob(url.split(',')[1]),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return new File([u],'connect-in-god.png',{type:'image/png'})}catch(e){return null}}
+async function cardFile(){return CF}
+let DL=null;
+const canNative=f=>{try{return !!(f&&navigator.canShare&&navigator.canShare({files:[f]}))}catch(e){return false}};
+async function dlSave(f){
+  try{await DL.save({filename:'connect-in-god.png',data:f});return true}
+  catch(e){const c=e&&e.code;if(c==='declined')return true;if(c==='rate_limited'){toast('Aguarde um instante e tente de novo');return true}
+    if(c==='host_unavailable'||c==='unavailable'||c==='not_granted'||c==='capability_disabled'||c==='capability_removed')DL=null;
+    return false}
+}
+
+$('cm-dl').onclick=async()=>{
+  const f=CF;
+  if(DL&&f&&await dlSave(f))return;
+  toast('Toque e segure a imagem para salvar no celular.');
+};
+$('cm-copy').onclick=async()=>{try{await navigator.clipboard.writeText(cardText);toast('Texto copiado')}catch(e){toast('Não foi possível copiar neste aparelho')}};
+
+/* ---------- versículo: grifar, card, copiar ---------- */
+let VS=null;
+async function openVs(b,c,n,fromList){const bk=await book(b);const t=clean(bk[c-1][n-1]);VS={b,c,n,t};const h=S.hl[`${b}-${c}-${n}`];$('vsm-r').textContent=`${NAMES[b]} ${c}:${n}`;$('vsm-t').textContent=t;document.querySelectorAll('#vsm .sw button').forEach(x=>x.classList.toggle('on',!!h&&x.dataset.hc===h.c));$('vsm-ch').hidden=!fromList;$('vsm').classList.add('on')}
+const closeVs=()=>$('vsm').classList.remove('on');
+$('vsm-x').onclick=closeVs;
+document.querySelectorAll('#vsm .sw button').forEach(x=>x.onclick=()=>{if(!VS)return;const k=`${VS.b}-${VS.c}-${VS.n}`;if(x.dataset.hc){S.hl={...S.hl,[k]:{c:x.dataset.hc,t:VS.t,at:Date.now()}};toast('Versículo grifado')}else{const {[k]:_,...rest}=S.hl;S.hl=rest;toast('Grifo removido')}save('grifos');closeVs();const sp=document.querySelector(`.vs[data-vb="${VS.b}"][data-vc="${VS.c}"][data-vn="${VS.n}"]`);if(sp){sp.classList.remove('hl-y','hl-g','hl-b');if(S.hl[k])sp.classList.add('hl-'+S.hl[k].c)}rGrifos();rBusca()});
+$('vsm-card').onclick=()=>{if(!VS)return;closeVs();verseCard(VS.t,`${NAMES[VS.b]} ${VS.c}:${VS.n}`)};
+$('vsm-copy').onclick=async()=>{if(!VS)return;try{await navigator.clipboard.writeText(`"${VS.t}" (${NAMES[VS.b]} ${VS.c}:${VS.n})`);toast('Versículo copiado')}catch(e){toast('Não foi possível copiar neste aparelho')}};
+$('vsm-ch').onclick=()=>{if(!VS)return;closeVs();openChap(VS.b,VS.c,VS.n)};
+
+/* ---------- ler um capítulo avulso ---------- */
+let chB=null,chC=null;
+async function openChap(b,c,n){
+  shDay=null;chB=b;chC=c;$('sh-day').hidden=true;$('sh-chnav').hidden=false;$('sheet').querySelector('.hint').hidden=false;
+  $('sh-d').textContent='Leitura livre';$('sh-t').textContent=`${NAMES[b]} ${c}`;$('sh-text').innerHTML='<p class="lbl">Abrindo o capítulo…</p>';
+  $('ch-prev').disabled=b===0&&c===1;$('ch-next').disabled=b===65&&c===CH[65];
+  $('sheet').classList.add('on');$('sheet').scrollTop=0;document.body.style.overflow='hidden';
+  try{const bk=await book(b);if(chB!==b||chC!==c)return;$('sh-text').innerHTML=(c===1?introHTML(b,bk):'')+`<h4>${NAMES[b]} ${c}</h4><p>${bk[c-1].map((v,k)=>vsHTML(b,c,k+1,v)).join('')}</p>`;if(n){const el=document.querySelector(`.vs[data-vn="${n}"]`);if(el){el.scrollIntoView({block:'center'});el.focus()}}}catch(e){$('sh-text').innerHTML='<p class="lbl">Não foi possível abrir o texto agora.</p>'}
+}
+$('ch-prev').onclick=()=>{let b=chB,c=chC-1;if(c<1){b--;c=CH[b]}if(b>=0)openChap(b,c)};
+$('ch-next').onclick=()=>{let b=chB,c=chC+1;if(c>CH[b]){b++;c=1}if(b<=65)openChap(b,c)};
+
+/* ---------- grifos ---------- */
+let gf='';
+function rGrifos(){
+  const L=Object.entries(S.hl).map(([k,v])=>{const [b,ch,n]=k.split('-').map(Number);return {b,ch,n,col:v.c,t:v.t}}).filter(x=>!gf||x.col===gf).sort((a,b)=>a.b-b.b||a.ch-b.ch||a.n-b.n);
+  const col={y:'#ffc83a',g:'#3fd49a',b:'#5096ff'};
+  $('gr-list').innerHTML=L.length?L.map(x=>`<button class="res" data-gv="${x.b}-${x.ch}-${x.n}"><b><span class="dot" style="background:${col[x.col]}"></span>${NAMES[x.b]} ${x.ch}:${x.n}</b><span>${esc(x.t)}</span></button>`).join(''):`<div class="card"><p class="lbl" style="margin:0">${Object.keys(S.hl).length?'Nenhum versículo grifado com essa cor.':'Você ainda não grifou nenhum versículo.'}</p></div>`;
+}
+$('gr-f').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;gf=b.dataset.gf;$('gr-f').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));rGrifos()});
+$('gr-list').addEventListener('click',e=>{const b=e.target.closest('button[data-gv]');if(!b)return;const [x,c,n]=b.dataset.gv.split('-').map(Number);openVs(x,c,n,true)});
+
+/* ---------- pesquisa ---------- */
+const norm=t=>String(t).normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+let bt='all',BUQ='',BURES=[];
+$('f-bu').querySelectorAll('[data-bt]').forEach(x=>x.onclick=()=>{bt=x.dataset.bt;$('f-bu').querySelectorAll('[data-bt]').forEach(y=>y.classList.toggle('on',y===x))});
+function rBusca(){
+  if(!BUQ){$('bu-list').innerHTML='';return}
+  const q=norm(BUQ),show=BURES.slice(0,150);
+  $('bu-list').innerHTML=show.map(([b,c,n,t])=>{const nt=norm(t),i=nt.indexOf(q);const h=S.hl[`${b}-${c}-${n}`];const txt=i<0?esc(t):esc(t.slice(0,i))+'<mark>'+esc(t.slice(i,i+BUQ.length))+'</mark>'+esc(t.slice(i+BUQ.length));return `<button class="res${h?' hl-'+h.c:''}" data-bv="${b}-${c}-${n}"><b>${NAMES[b]} ${c}:${n}</b><span>${txt}</span></button>`}).join('');
+}
+$('f-bu').addEventListener('submit',async e=>{
+  e.preventDefault();const raw=$('bu-q').value.trim();if(raw.length<2){toast('Digite pelo menos 2 letras');return}
+  const q=norm(raw),from=bt==='nt'?39:0,to=bt==='at'?39:66;BUQ=raw;BURES=[];$('bu-list').innerHTML='';
+  let done=0;$('bu-st').textContent='Pesquisando…';
+  try{
+    const books=await Promise.all(Array.from({length:to-from},(_,k)=>book(from+k).then(bk=>{done++;$('bu-st').textContent=`Pesquisando… ${done} de ${to-from} livros`;return bk})));
+    books.forEach((bk,k)=>bk.forEach((ch,ci)=>ch.forEach((v,vi)=>{const t=clean(v);if(norm(t).includes(q))BURES.push([from+k,ci+1,vi+1,t])})));
+    $('bu-st').textContent=BURES.length?`${BURES.length.toLocaleString('pt-BR')} versículo${BURES.length===1?'':'s'} encontrado${BURES.length===1?'':'s'} para "${raw}"${BURES.length>150?'. Mostrando os 150 primeiros.':'.'} Toque em um para grifar, criar card ou ler o capítulo.`:`Nenhum versículo encontrado para "${raw}". Tente outra palavra.`;
+    rBusca();
+  }catch(er){$('bu-st').textContent='Não foi possível pesquisar agora. Verifique sua conexão e tente de novo.'}
+});
+$('bu-list').addEventListener('click',e=>{const b=e.target.closest('button[data-bv]');if(!b)return;const [x,c,n]=b.dataset.bv.split('-').map(Number);openVs(x,c,n,true)});
+
+/* ---------- lembrete no calendário ---------- */
+function calUrl(){
+  const [h,m]=($('cal-h').value||'07:00').split(':').map(Number);const n=now0(),st=n>new Date(2027,0,1)?n:new Date(2027,0,1);
+  const d=`${st.getFullYear()}${pad(st.getMonth()+1)}${pad(st.getDate())}`,t1=`${pad(h)}${pad(m)}00`,e=new Date(2000,0,1,h,m+15),t2=`${pad(e.getHours())}${pad(e.getMinutes())}00`;
+  let tz='America/Sao_Paulo';try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||tz}catch(er){}
+  const p=new URLSearchParams({action:'TEMPLATE',text:'Leitura bíblica · Connect in God',details:'Hora da leitura do dia no Connect in God: https://claude.ai/artifact/VuJTTbn6Krj6kpFre5t75D',dates:`${d}T${t1}/${d}T${t2}`,ctz:tz,recur:'RRULE:FREQ=DAILY;UNTIL=20271231T235959Z'});
+  return 'https://calendar.google.com/calendar/render?'+p.toString();
+}
+const syncCal=()=>{$('cal-go').href=calUrl()};
+$('cal-h').addEventListener('input',syncCal);
+$('cal-go').addEventListener('click',()=>{syncCal();try{localStorage.setItem('cig-cal','1')}catch(e){}$('cal-card').hidden=true});
+$('cal-no').onclick=()=>{try{localStorage.setItem('cig-cal','1')}catch(e){}$('cal-card').hidden=true};
+syncCal();
+try{$('cal-card').hidden=!!localStorage.getItem('cig-cal')}catch(e){$('cal-card').hidden=false}
+
+/* ---------- retrospectiva ---------- */
+let rm=Math.max(0,Math.min(11,now0().getFullYear()===2027?now0().getMonth():0));
+function retroData(m){
+  const ids=[];for(let i=0;i<DAYS;i++)if(dayDate(i).getMonth()===m)ids.push(i);
+  const lid=ids.filter(isRead),caps=lid.reduce((a,i)=>a+PLAN[i].length,0),notas=ids.filter(i=>(S.notes[i]||'').trim()).length;
+  const ds=[...new Set(S.days)].filter(d=>d.startsWith(`2027-${pad(m+1)}`)).sort();let best=0,run=0,prev=null;ds.forEach(d=>{const t=new Date(d+'T12:00').getTime();run=prev&&t-prev<1.5*864e5?run+1:1;best=Math.max(best,run);prev=t});
+  const jj=S.jej.filter(j=>{const d=new Date(j.ini);return d.getFullYear()===2027&&d.getMonth()===m});
+  const pr=S.preg.filter(p=>(p.data||'').startsWith(`2027-${pad(m+1)}`));
+  return {lid:lid.length,tot:ids.length,caps,notas,best,livros:S.books.filter(b=>b.m===m&&b.s==='Lido').length,jej:jj.length,horas:Math.round(jj.reduce((a,j)=>a+(j.fim-j.ini),0)/36e5),preg:pr.length,dec:pr.reduce((a,p)=>a+(+p.ac||0),0)};
+}
+const retroStats=d=>[['Dias de leitura',`${d.lid}/${d.tot}`],['Capítulos lidos',d.caps],['Maior sequência',d.best],['Anotações',d.notas],['Livros lidos',d.livros],['Jejuns',d.jej+(d.horas?` (${d.horas}h)`:'')],...(S.preg.length?[['Pregações',d.preg],['Aceitaram Jesus',d.dec]]:[])];
+function rRetro(){
+  $('r-months').innerHTML=MESES.map((m,i)=>`<button class="${i===rm?'on':''}" data-rm="${i}">${m}</button>`).join('');
+  const d=retroData(rm);
+  $('r-box').innerHTML=`<h3>Meu ${MESES[rm].toLowerCase()} com Deus</h3><div class="rgrid">${retroStats(d).map(([l,v])=>`<div><b>${v}</b><span>${l}</span></div>`).join('')}</div><button class="btn hot" id="r-card">Criar imagem da retrospectiva</button>`;
+}
+document.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.rm!==undefined){rm=+b.dataset.rm;rRetro()}if(b.id==='r-card'){const d=retroData(rm),st=retroStats(d);const url=await drawCard(x=>{x.fillStyle='#fff';x.font='600 44px Outfit, sans-serif';x.fillText(nm()?`${nm()}, este foi`:'Este foi',90,330);x.font='800 104px Outfit, sans-serif';x.fillText(`Meu ${MESES[rm].toLowerCase()}`,90,450);x.fillText('com Deus',90,560);st.forEach(([l,v],k)=>{const col=k%2,row=Math.floor(k/2),px=90+col*470,py=720+row*190;x.fillStyle='rgba(255,255,255,.16)';x.fillRect(px,py,440,160);x.fillStyle='#ffc83a';x.font='800 72px Outfit, sans-serif';x.fillText(String(v),px+28,py+86);x.fillStyle='#fff';x.font='600 32px Outfit, sans-serif';x.fillText(l,px+28,py+134)})});showCard(url,'')}});
+function retroPrompt(){
+  const n=now0();if(n.getFullYear()!==2027||n.getMonth()===0||n.getDate()>7)return;const m=n.getMonth()-1,k='cig-retro-'+m;
+  try{if(localStorage.getItem(k))return;localStorage.setItem(k,'1')}catch(e){return}
+  const d=retroData(m);if(!(d.lid||d.jej||d.preg||d.livros))return;
+  modal('estrela',`Sua retrospectiva de ${MESES[m].toLowerCase()} está pronta!`,`Veja tudo o que você viveu com Deus em ${MESES[m].toLowerCase()} e compartilhe com seus amigos.`,'Ver retrospectiva',()=>{rm=m;rRetro();show('conq')});
+}
+
+/* ---------- mensagem ao abrir ---------- */
+function greet(){
+  if(!S.prof.name)return askName(greet2);
+  if(!tourVisto())return startTour(()=>greet2());
+  greet2();
+}
+function askName(next){
+  $('m-in').hidden=false;$('m-in').value=acName||'';
+  modal('inicio','Bem-vindo ao Connect in God 2027','Um encontro diário com Deus, de uns 15 minutos, para ler a Bíblia inteira em 2027. Um projeto de Roger Oliveira. Seu nome, nível e leituras concluídas podem ser vistos pelo criador do app; anotações e demais dados ficam só com você. Como você quer ser chamado?','Começar',()=>{const v=$('m-in').value.trim();$('m-in').hidden=true;if(v){S.prof={...S.prof,name:v};save('perfil',100);render()}startTour(()=>next&&next(true))});
+  setTimeout(()=>$('m-in').focus(),50);
+}
+function batGreet(){
+  const b=S.prof.bat;if(!/^\d{4}-\d{2}-\d{2}$/.test(b||''))return false;const [y,m,d]=b.split('-').map(Number),n=now0();
+  const md=(m===2&&d===29&&!(n.getFullYear()%4===0&&(n.getFullYear()%100!==0||n.getFullYear()%400===0)))?[2,28]:[m,d];
+  if(n.getMonth()+1!==md[0]||n.getDate()!==md[1])return false;const anos=n.getFullYear()-y;if(anos<0)return false;
+  const k='cig-bat-'+todayS;try{if(localStorage.getItem(k))return false;localStorage.setItem(k,'1')}catch(e){return false}
+  const N=nm();modal('coroa',anos?`Feliz aniversário de batismo${N?', '+N:''}!`:`Que dia especial${N?', '+N:''}!`,anos?`Hoje faz ${anos} ${anos===1?'ano':'anos'} que você desceu às águas e declarou publicamente sua fé em Jesus. Que Deus continue firmando seus passos!`:'Hoje é o dia do seu batismo. Que Deus abençoe esse novo começo!','Glória a Deus');return true;
+}
+function greet2(skipWelcome){
+  if(batGreet())return;
+  const k='cig-msg-'+todayS;try{if(localStorage.getItem(k))return;localStorage.setItem(k,'1')}catch(e){}
+  const n=streak(),ontem=S.days.includes(yestS),hoje=S.days.includes(todayS),N=nm();
+  if(!S.days.length){if(skipWelcome===true)return;return modal('inicio',`Bem-vindo${N?', '+N:''}!`,'Um encontro diário com Deus, de uns 15 minutos. No fim de 2027, você terá lido a Bíblia inteira. Toque em "Ler agora" para começar.','Começar minha jornada')}
+  if(hoje)return;
+  if(ontem&&n>=1)return modal(marco(n)?marco(n)[1]:'chama',`Parabéns${N?', '+N+',':''} pelo ${n+1}º dia seguido!`,`Que alegria ter você aqui de novo. Faça a leitura de hoje para manter sua sequência de ${n} ${n===1?'dia':'dias'} viva.`,'Ler agora',()=>openDay(cur));
+  const nu=nextUnread();
+  modal('falta',`Sentimos sua falta${N?', '+N:''}!`,'Sua sequência recomeçou, mas está tudo bem. Organize-se de novo e retome de onde parou. Deus está esperando por você.','Recomeçar agora',()=>{cur=nu;rHoje();openDay(nu)});
+}
+
+/* ---------- perfil ---------- */
+const nm=()=>(S.prof.name||'').trim().split(/\s+/)[0]||'';
+function avatar(el,big){el.innerHTML='';const p=S.prof.photo;if(p&&/^data:image\/(jpeg|png|webp);base64,/.test(p)){const im=document.createElement('img');im.src=p;im.alt=S.prof.name?`Foto de ${S.prof.name}`:'Foto de perfil';el.appendChild(im)}else{const sp=document.createElement('span');sp.textContent=(nm()[0]||'+').toUpperCase();el.appendChild(sp)}}
+function rProf(){document.documentElement.style.setProperty('--rfs',(S.prof.fs||18)+'px');$('fs-prev').style.fontSize=(S.prof.fs||18)+'px';if(document.activeElement!==$('pf-bat'))$('pf-bat').value=S.prof.bat||'';const L=S.prof.life;$('pf-life').innerHTML=L?`<div class="life"><small>Meu versículo de vida · ${NAMES[L.b]} ${L.c}:${L.n}</small><p>${esc(L.t)}</p><button class="btn line" id="life-card" style="color:var(--hot);min-height:40px">Criar card</button></div>`:`<div class="life"><small>Meu versículo de vida</small><p style="font-style:normal;font-family:Outfit,sans-serif;font-size:15px">Na leitura, na pesquisa ou nos seus grifos, toque em um versículo e escolha "Definir como meu versículo de vida".</p></div>`;avatar($('av'));avatar($('pf'));const n=nm()||acName;$('hello').textContent=n?`Olá, ${n}!`:'Olá!';if(document.activeElement!==$('pf-name'))$('pf-name').value=S.prof.name||''}
+$('av').onclick=()=>show('perfil');
+$('pf-save').onclick=()=>{S.prof={...S.prof,name:$('pf-name').value.trim(),bat:$('pf-bat').value};save('perfil',100);render();toast('Perfil salvo')};
+$('fs-m').onclick=()=>{S.prof={...S.prof,fs:Math.max(14,(S.prof.fs||18)-2)};save('perfil',300);rProf()};
+$('fs-p').onclick=()=>{S.prof={...S.prof,fs:Math.min(28,(S.prof.fs||18)+2)};save('perfil',300);rProf()};
+document.addEventListener('click',e=>{if(e.target.id==='life-card'&&S.prof.life){const L=S.prof.life;verseCard(L.t,`${NAMES[L.b]} ${L.c}:${L.n}`)}});
+$('vsm-life').onclick=()=>{if(!VS)return;S.prof={...S.prof,life:{b:VS.b,c:VS.c,n:VS.n,t:VS.t}};save('perfil',100);closeVs();rProf();toast('Versículo de vida definido')};
+const b64e=t=>btoa(unescape(encodeURIComponent(t))),b64d=t=>decodeURIComponent(escape(atob(t)));
+$('bk-copy').onclick=async()=>{const code='CIG1:'+b64e(JSON.stringify(S));try{localStorage.setItem(mesK(),'1')}catch(e){}try{await navigator.clipboard.writeText(code);toast('Código copiado. Guarde-o em um lugar seguro.')}catch(e){$('bk-in').value=code;$('bk-in').select();toast('Selecione e copie o código no campo abaixo')}};
+$('bk-rest').onclick=()=>{const raw=$('bk-in').value.trim();let d=null;try{if(!raw.startsWith('CIG1:'))throw 0;d=JSON.parse(b64d(raw.slice(5)));if(!d||!Array.isArray(d.read))throw 0}catch(e){toast('Código inválido. Confira se copiou o código inteiro.');return}
+  modal('falta','Restaurar seus dados?','Os dados atuais deste aparelho serão substituídos pelos da cópia de segurança.','Restaurar',()=>{S=Object.assign({read:[],days:[],best:0,notes:{},books:[],sermons:[],preg:[],jej:[],live:null,goals:[],prof:{name:'',photo:''},hl:{}},d);saveLocal();Object.keys(DOCS).forEach(n=>push(n));S.sermons.forEach(x=>pushSer(x.id));$('bk-in').value='';render();toast('Dados restaurados')},true)};
+$('pf-rm').onclick=()=>{S.prof={...S.prof,photo:''};save('perfil',100);render()};
+$('pf-file').onchange=e=>{const f=e.target.files[0];e.target.value='';if(!f)return;const url=URL.createObjectURL(f),im=new Image();im.onload=()=>{const z=240,c=document.createElement('canvas');c.width=c.height=z;const k=Math.min(im.width,im.height),x=c.getContext('2d');x.drawImage(im,(im.width-k)/2,(im.height-k)/2,k,k,0,0,z,z);URL.revokeObjectURL(url);S.prof={...S.prof,photo:c.toDataURL('image/jpeg',.82)};save('perfil',100);render();toast('Foto atualizada')};im.onerror=()=>{URL.revokeObjectURL(url);toast('Não foi possível abrir essa imagem')};im.src=url};
+
+/* ---------- objetivos ---------- */
+function rObj(){
+  const t=S.goals.length,ok=S.goals.filter(g=>g.st==='y').length,no=S.goals.filter(g=>g.st==='n').length;
+  $('o-n').textContent=`${ok} de ${t}`;$('o-s').textContent=`${t-ok-no} em andamento\n${no} não alcançado${no===1?'':'s'}`;$('o-s').style.whiteSpace='pre-line';$('o-bar').style.width=(t?ok/t*100:0)+'%';
+  $('h-obj').innerHTML=`<b>Objetivos para 2027</b><span>${t?`${ok} de ${t} alcançados. Toque para ver.`:'Toque para adicionar seus objetivos do ano.'}</span>`;
+  $('o-list').innerHTML=t?S.goals.map(g=>`<div class="goal ${g.st==='y'?'ok':''}"><b>${esc(g.t)}</b><div class="st2"><button class="y ${g.st==='y'?'on':''}" data-gy="${esc(g.id)}" aria-pressed="${g.st==='y'}">Alcançado</button><button class="n ${g.st==='n'?'on':''}" data-gn="${esc(g.id)}" aria-pressed="${g.st==='n'}">Não alcançado</button></div><button class="del" data-gd="${esc(g.id)}" aria-label="Excluir objetivo">×</button></div>`).join(''):'<div class="card"><p class="lbl" style="margin:0">Nenhum objetivo ainda. O que você quer alcançar em 2027?</p></div>';
+}
+$('f-o').addEventListener('submit',e=>{e.preventDefault();const t=$('o-t').value.trim();if(!t)return;S.goals=[...S.goals,{id:'g'+Date.now().toString(36),t,st:''}];$('o-t').value='';save('objetivos');render()});
+$('o-list').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const id=b.dataset.gy||b.dataset.gn||b.dataset.gd;if(!id)return;if(b.dataset.gd){return modal('falta','Excluir este objetivo?','Ele será removido da sua lista.','Excluir',()=>{S.goals=S.goals.filter(g=>g.id!==id);save('objetivos');render()},true)}const v=b.dataset.gy?'y':'n';S.goals=S.goals.map(g=>g.id===id?{...g,st:g.st===v?'':v}:g);save('objetivos');render();if(v==='y'&&S.goals.find(g=>g.id===id).st==='y')toast(`Objetivo alcançado${nm()?', '+nm():''}! Glória a Deus.`)});
+
+
+/* ---------- modo de teste e cópia de segurança ---------- */
+$('h-test').hidden=TI>=0;
+/* ---------- anúncios de cultos ---------- */
+const ANUNCIOS=[];
+function anuncio(){
+  const t=Date.now(),a=ANUNCIOS.find(x=>t>=Date.parse(x.de)&&t<Date.parse(x.ate));if(!a)return;
+  const k='cig-an-'+a.id+'-'+todayS;try{if(localStorage.getItem(k))return;localStorage.setItem(k,'1')}catch(e){}
+  const im=$('an-img');im.onload=()=>$('an').classList.add('on');im.src=a.img;
+}
+const anClose=()=>$('an').classList.remove('on');
+$('an-x').onclick=anClose;$('an').addEventListener('click',e=>{if(e.target.id==='an')anClose()});
+anuncio();
+/* ---------- palavra da semana (vídeo) ---------- */
+const PALAVRAS=[];
+let pvAtual=null;
+function rPalavra(){
+  const t=Date.now(),p=PALAVRAS.find(x=>t>=Date.parse(x.de)&&t<Date.parse(x.ate)),el=$('h-pv');
+  if(!p){if(pvAtual){el.innerHTML='';pvAtual=null}el.hidden=true;return}
+  if(pvAtual===p.id)return;pvAtual=p.id;
+  el.innerHTML=`<small>${esc(p.titulo)}</small><h3>${esc(p.sub)}</h3><p>Assista e medite na Palavra antes da leitura de hoje.</p><video controls playsinline preload="metadata" poster="${esc(p.poster)}" src="${esc(p.src)}"></video>`;
+  el.hidden=false;
+}
+rPalavra();setInterval(rPalavra,60000);
+function rOra(){
+  const n=new Date(),el=$('h-ora');
+  if(n.getDay()!==3){el.hidden=true;return}
+  const m=n.getHours()*60+n.getMinutes();
+  if(m>=22*60+50){el.hidden=true;return}
+  const agora=m>=22*60+30,N=nm();
+  el.innerHTML=`<div class="oi"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.6-7 10-7 10z"/></svg></div><div><b>${agora?'A oração em grupo está acontecendo agora!':`Hoje é dia de oração${N?', '+esc(N):''}!`}</b><span>${agora?'Entre no grupo do Connect no WhatsApp e ore com a gente.':'Das 22h30 às 22h50 tem oração em grupo no grupo do Connect no WhatsApp. Não fique de fora.'}</span></div>`;
+  el.hidden=false;
+}
+rOra();setInterval(rOra,60000);
+function reset27(){
+  if(TI<0||S.r27)return false;
+  const pre=S.days.some(d=>d<'2027-01-01');S.r27=true;
+  if(pre){S.read=[];S.days=S.days.filter(d=>d>='2027-01-01');S.best=0;S.catchN=0;S.skip=0;try{localStorage.removeItem('cig-lv')}catch(e){}}
+  save('progress',100);return pre;
+}
+const temDados=()=>S.read.length+S.books.length+S.sermons.length+S.preg.length+S.jej.length+S.goals.length+Object.keys(S.notes).length>0;
+const mesK=()=>'cig-bk-'+todayS.slice(0,7);
+function bkGo(){show('perfil');setTimeout(()=>{const b=$('bk-copy');b.scrollIntoView({block:'center'});b.focus()},150)}
+function bkPrompt(){
+  if(cloud||!temDados())return;
+  try{let f=localStorage.getItem('cig-first');if(!f){localStorage.setItem('cig-first',todayS);return}if((now0()-new Date(f+'T00:00'))/864e5<7)return;if(localStorage.getItem(mesK()))return;localStorage.setItem(mesK(),'1')}catch(e){return}
+  modal('coroa','Guarde uma cópia dos seus dados','Seus dados ficam salvos só neste aparelho. Uma vez por mês, copie o código de segurança e guarde em um lugar seguro, como as notas do celular. Assim, se trocar de aparelho, você recupera tudo.','Fazer cópia agora',bkGo,'Agora não');
+}
+function modeInfo(){
+  if(cloud)return modal('estrela','Salvo na sua conta','Seus dados ficam guardados na sua conta do Claude e aparecem em qualquer aparelho em que você entrar com ela. O criador do app vê apenas seu nome no app, seu nível, quantas leituras você concluiu e a data do último acesso, para acompanhar quem está participando. Suas anotações, grifos, jejuns e demais dados continuam privados.','Entendi');
+  modal('falta','Salvo neste aparelho','Seus dados ficam guardados só neste celular e neste navegador. Se você trocar de aparelho, usar outro navegador ou limpar os dados do navegador, eles se perdem. Para não perder nada, faça uma cópia de segurança no seu perfil.','Fazer cópia agora',bkGo,'Agora não');
+}
+$('ad-up').onclick=loadAdm;
+$('mode').onclick=modeInfo;$('mode').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();modeInfo()}};
+
+/* ---------- conta ---------- */
+render();setMode();
+const wt=(p,ms)=>Promise.race([p,new Promise(r=>setTimeout(()=>r(null),ms))]);
+async function boot(){
+  try{
+    if(!window.claude||!window.claude.use)throw 0;
+    const user=await wt(window.claude.use('user'),12000);
+    if(user){try{const me=await wt(user.me(),5000);if(me&&me.name)acName=me.name.split(' ')[0]}catch(e){}}
+    db=await wt(window.claude.use('db'),12000);uid=user?await wt(user.id(),5000):null;
+    if(!db||!uid)throw 0;
+    const names=Object.keys(DOCS);
+    const snaps=await Promise.race([Promise.all(names.map(n=>db.doc(`data/users/${uid}/${n}`).get())),new Promise((_,r)=>setTimeout(()=>r(0),10000))]);
+    cloud=true;
+    snaps.forEach((s,k)=>{const n=names[k];if(s.exists){const d=s.data();if(n==='progress'){S.read=[...(d.read||[])];S.days=[...(d.days||[])];S.best=d.best||0;S.catchN=d.catchN||0;S.skip=d.skip||0;S.r27=!!d.r27}if(n==='notes')S.notes={...(d.n||{})};if(n==='books')S.books=(d.list||[]).map(b=>({...b}));if(n==='pulpito')S.preg=(d.list||[]).map(b=>({...b}));if(n==='jejum'){S.jej=(d.list||[]).map(b=>({...b}));S.live=d.live?{...d.live}:null}if(n==='objetivos')S.goals=(d.list||[]).map(b=>({...b}));if(n==='perfil')S.prof={name:d.name||'',photo:d.photo||'',life:d.life?{...d.life}:null,bat:d.bat||'',fs:d.fs||18};if(n==='grifos')S.hl={...(d.m||{})}}else if(!s.metadata.fromCache){const l=DOCS[n]();const has=n==='progress'?l.read.length||l.days.length:n==='notes'?Object.keys(l.n).length:n==='grifos'?Object.keys(l.m).length:n==='perfil'?l.name||l.photo:l.list.length||l.live;if(has)push(n)}});
+    try{const ss=await wt(serCol().get(),10000);if(ss){if(ss.docs.length){S.sermons=ss.docs.map(d=>({...d.data(),id:d.id}))}else if(!ss.metadata.fromCache){S.sermons.forEach(x=>pushSer(x.id))}}}catch(e){}
+    saveLocal();
+    try{const ms=await wt(db.doc('members/'+uid).get(),8000);if(ms){if(ms.exists)memIni=ms.data().inicio||Date.now();else if(!ms.metadata.fromCache)memIni=Date.now()}}catch(e){}
+    try{isAdm=!!(user&&await wt(user.isOwner(),5000))}catch(e){isAdm=false}
+    $('adm-btn').hidden=!isAdm;
+    pushMem();
+  }catch(e){cloud=false}
+  try{if(window.claude&&window.claude.use)DL=await wt(window.claude.use('downloads'),8000)}catch(e){DL=null}
+  const zerou=reset27();
+  booted=true;setMode();render();
+  if(zerou){try{localStorage.setItem('cig-msg-'+todayS,'1')}catch(e){}const N=nm();modal('inicio',`O plano de 2027 começou${N?', '+N:''}!`,'As leituras marcadas no período de teste foram zeradas. Agora é para valer: um encontro diário com Deus, de uns 15 minutos. Toque em "Ler agora" para começar.','Começar minha jornada',()=>{if(!tourVisto())startTour()})}
+  else greet();
+  if(!$('modal').classList.contains('on'))retroPrompt();
+  if(!$('modal').classList.contains('on'))bkPrompt();
+}
+boot();
+}
+</script>
+</body>
+</html>
