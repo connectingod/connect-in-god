@@ -342,7 +342,7 @@ h3{font-size:18px;font-weight:700}
     <h2>Lembrete diário</h2>
     <div class="card fm">
       <p style="margin:0">Escolha o horário e toque em um dos botões. O lembrete diário já vem pronto, de 1º de janeiro a 31 de dezembro de 2027. É só confirmar.</p>
-      <label>Horário do lembrete<input type="time" id="cal-h" value="07:00"></label>
+      <label>Horário do lembrete<input type="time" id="cal-h" value="07:00" step="900"></label>
       <button class="btn hot" id="cal-ics" type="button">Adicionar à agenda do celular</button>
       <a class="btn line" id="cal-go" href="https://calendar.google.com/" target="_blank" rel="noopener" style="display:grid;place-items:center;text-decoration:none;color:var(--hot)">Criar no Google Agenda</a>
       <p class="lbl" style="margin:0">"Agenda do celular" usa o app Calendário do iPhone ou a agenda do Android, sem precisar de conta. "Google Agenda" funciona com qualquer conta Google.</p>
@@ -989,7 +989,7 @@ $('vv-card').onclick=()=>{const v=VERSES[(Math.max(0,TI)+VERSES.length*100)%VERS
 $('sh-text').addEventListener('click',e=>{const sp=e.target.closest('.vs');if(!sp)return;openVs(+sp.dataset.vb,+sp.dataset.vc,+sp.dataset.vn,false)});
 $('sh-text').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.classList.contains('vs'))e.target.click()});
 $('cm-x').onclick=()=>$('cm').classList.remove('on');
-const APPURL='https://claude.ai/artifact/VuJTTbn6Krj6kpFre5t75D';
+const APPURL='https://connectingod.github.io/connect-in-god/';
 let CF=null,CU='';
 function toFile(url){try{const b=atob(url.split(',')[1]),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return new File([u],'connect-in-god.png',{type:'image/png'})}catch(e){return null}}
 async function cardFile(){return CF}
@@ -1074,7 +1074,7 @@ function calUrl(){
   const [h,m]=($('cal-h').value||'07:00').split(':').map(Number);const n=now0(),st=n>new Date(2027,0,1)?n:new Date(2027,0,1);
   const d=`${st.getFullYear()}${pad(st.getMonth()+1)}${pad(st.getDate())}`,t1=`${pad(h)}${pad(m)}00`,e=new Date(2000,0,1,h,m+15),t2=`${pad(e.getHours())}${pad(e.getMinutes())}00`;
   let tz='America/Sao_Paulo';try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||tz}catch(er){}
-  const p=new URLSearchParams({action:'TEMPLATE',text:'Leitura bíblica · Connect in God',details:'Hora da leitura do dia no Connect in God: https://claude.ai/artifact/VuJTTbn6Krj6kpFre5t75D',dates:`${d}T${t1}/${d}T${t2}`,ctz:tz,recur:'RRULE:FREQ=DAILY;UNTIL=20271231T235959Z'});
+  const p=new URLSearchParams({action:'TEMPLATE',text:'Leitura bíblica · Connect in God',details:'Hora da leitura do dia no Connect in God: https://connectingod.github.io/connect-in-god/',dates:`${d}T${t1}/${d}T${t2}`,ctz:tz,recur:'RRULE:FREQ=DAILY;UNTIL=20271231T235959Z'});
   return 'https://calendar.google.com/calendar/render?'+p.toString();
 }
 const syncCal=()=>{$('cal-go').href=calUrl()};
@@ -1091,7 +1091,8 @@ function calIcs(){
 }
 $('cal-ics').onclick=()=>{
   const ics=calIcs();try{localStorage.setItem('cig-cal','1')}catch(e){}$('cal-card').hidden=true;
-  if(/iPhone|iPad|iPod/.test(navigator.userAgent)){location.href='data:text/calendar;charset=utf-8,'+encodeURIComponent(ics);return}
+  if(/iPhone|iPad|iPod/.test(navigator.userAgent)){const [h,m]=($('cal-h').value||'07:00').split(':').map(Number),q=Math.round(((h||0)*60+(m||0))/15)*15%1440,f=`${pad(Math.floor(q/60))}${pad(q%60)}`;
+    const u=new URL(`lembretes/${f}.ics`,location.href).href;if(q!==(h*60+m))toast(`Horário ajustado para ${pad(Math.floor(q/60))}:${pad(q%60)}`);location.href=u;return}
   try{const u=URL.createObjectURL(new Blob([ics],{type:'text/calendar'})),a=document.createElement('a');a.href=u;a.download='lembrete-connect-in-god.ics';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);toast('Abra o arquivo baixado para adicionar à agenda')}catch(e){toast('Use o botão do Google Agenda')}
 };
 $('cal-go').addEventListener('click',()=>{syncCal();try{localStorage.setItem('cig-cal','1')}catch(e){}$('cal-card').hidden=true});
@@ -1246,7 +1247,7 @@ $('o-list').addEventListener('click',e=>{const b=e.target.closest('button');if(!
 /* ---------- modo de teste e cópia de segurança ---------- */
 $('h-test').hidden=TI>=0;
 /* ---------- atualização automática ---------- */
-const APP_V='20261214130401';
+const APP_V='20261214140733';
 async function checkUpd(){
   if(APP_V==='dev'||!/^https?:/.test(location.protocol))return;
   try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const {v}=await r.json();
