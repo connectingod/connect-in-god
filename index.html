@@ -287,8 +287,10 @@ h3{font-size:18px;font-weight:700}
     <div class="card"><h3>Tamanho da letra da leitura</h3><p class="lbl" style="margin:4px 0 12px">Ajuste o texto bíblico para ler com conforto.</p>
       <div class="row" style="justify-content:space-between"><button class="btn line" id="fs-m" style="color:var(--hot);min-width:64px" aria-label="Diminuir letra">A−</button><span id="fs-prev" style="font-family:Literata,Georgia,serif;flex:1;text-align:center">No princípio criou Deus os céus e a terra.</span><button class="btn line" id="fs-p" style="color:var(--hot);min-width:64px;font-size:20px" aria-label="Aumentar letra">A+</button></div></div>
     <div class="card fm"><h3>Cópia de segurança</h3>
-      <p style="margin:0">Guarde uma cópia dos seus dados para não perder nada se trocar de celular ou limpar o navegador. Toque em "Copiar meus dados" e envie o código para você mesmo, por exemplo no WhatsApp.</p>
-      <button class="btn hot" id="bk-copy">Copiar meus dados</button>
+      <p style="margin:0">Guarde uma cópia dos seus dados para não perder nada se trocar de celular ou apagar o ícone. O jeito mais seguro é salvar em arquivo, no app Arquivos ou no Google Drive.</p>
+      <button class="btn hot" id="bk-file">Salvar cópia em arquivo</button>
+      <button class="btn line" id="bk-copy" style="color:var(--hot)">Copiar código</button>
+      <label class="btn line" style="color:var(--hot);display:grid;place-items:center;cursor:pointer">Restaurar de um arquivo<input type="file" id="bk-fin" accept=".txt,.json,text/plain,application/json" hidden></label>
       <label>Restaurar a partir de um código<textarea id="bk-in" placeholder="Cole aqui o código da sua cópia de segurança"></textarea></label>
       <button class="btn line" id="bk-rest" style="color:var(--hot)">Restaurar dados</button>
       <p class="lbl" style="margin:0">Restaurar substitui os dados atuais deste aparelho pelos da cópia.</p>
@@ -1113,9 +1115,21 @@ $('fs-p').onclick=()=>{S.prof={...S.prof,fs:Math.min(28,(S.prof.fs||18)+2)};save
 document.addEventListener('click',e=>{if(e.target.id==='life-card'&&S.prof.life){const L=S.prof.life;verseCard(L.t,`${NAMES[L.b]} ${L.c}:${L.n}`)}});
 $('vsm-life').onclick=()=>{if(!VS)return;S.prof={...S.prof,life:{b:VS.b,c:VS.c,n:VS.n,t:VS.t}};save('perfil',100);closeVs();rProf();toast('Versículo de vida definido')};
 const b64e=t=>btoa(unescape(encodeURIComponent(t))),b64d=t=>decodeURIComponent(escape(atob(t)));
-$('bk-copy').onclick=async()=>{const code='CIG1:'+b64e(JSON.stringify(S));try{localStorage.setItem(mesK(),'1')}catch(e){}try{await navigator.clipboard.writeText(code);toast('Código copiado. Guarde-o em um lugar seguro.')}catch(e){$('bk-in').value=code;$('bk-in').select();toast('Selecione e copie o código no campo abaixo')}};
-$('bk-rest').onclick=()=>{const raw=$('bk-in').value.trim();let d=null;try{if(!raw.startsWith('CIG1:'))throw 0;d=JSON.parse(b64d(raw.slice(5)));if(!d||!Array.isArray(d.read))throw 0}catch(e){toast('Código inválido. Confira se copiou o código inteiro.');return}
-  modal('falta','Restaurar seus dados?','Os dados atuais deste aparelho serão substituídos pelos da cópia de segurança.','Restaurar',()=>{S=Object.assign({read:[],days:[],best:0,notes:{},books:[],sermons:[],preg:[],jej:[],live:null,goals:[],prof:{name:'',photo:''},hl:{}},d);saveLocal();Object.keys(DOCS).forEach(n=>push(n));S.sermons.forEach(x=>pushSer(x.id));$('bk-in').value='';render();toast('Dados restaurados')},true)};
+async function bkMake(){const j=JSON.stringify(S);try{if(window.CompressionStream){const st=new Blob([j]).stream().pipeThrough(new CompressionStream('deflate-raw'));const u=new Uint8Array(await new Response(st).arrayBuffer());let b='';for(let i=0;i<u.length;i+=8192)b+=String.fromCharCode.apply(null,u.subarray(i,i+8192));return 'CIG2:'+btoa(b)}}catch(e){}return 'CIG1:'+b64e(j)}
+async function bkRead(raw){
+  let t=String(raw||'').replace(/[\u200b-\u200d\ufeff]/g,'');const i=t.search(/CIG[12]:/i);if(i<0)throw 'pref';t=t.slice(i);
+  const v=t[3],body=t.slice(5).replace(/ /g,'+').replace(/\s/g,'').replace(/-/g,'+').replace(/_/g,'/').replace(/[^A-Za-z0-9+/=]/g,'');
+  const pb=body.replace(/=+$/,'');const b=pb+'='.repeat((4-pb.length%4)%4);
+  let j;if(v==='2'){const s2=atob(b),u=new Uint8Array(s2.length);for(let k=0;k<s2.length;k++)u[k]=s2.charCodeAt(k);j=await new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).text()}else j=b64d(b);
+  const d=JSON.parse(j);if(!d||!Array.isArray(d.read))throw 'dados';return d}
+function bkApply(d){modal('falta','Restaurar seus dados?','Os dados atuais deste aparelho serão substituídos pelos da cópia de segurança.','Restaurar',()=>{S=Object.assign({read:[],days:[],best:0,notes:{},books:[],sermons:[],preg:[],jej:[],live:null,goals:[],prof:{name:'',photo:''},hl:{}},d);saveLocal();Object.keys(DOCS).forEach(n=>push(n));S.sermons.forEach(x=>pushSer(x.id));$('bk-in').value='';render();save('perfil',100);toast('Dados restaurados')},true)}
+$('bk-file').onclick=async()=>{const code=await bkMake();try{localStorage.setItem(mesK(),'1')}catch(e){}
+  const nome='copia-connect-in-god-'+todayS+'.txt',f=new File([code],nome,{type:'text/plain'});
+  if(canNative(f)){try{await navigator.share({files:[f]});toast('Escolha "Salvar em Arquivos" para guardar a cópia');return}catch(e){if(e&&e.name==='AbortError')return}}
+  try{const u=URL.createObjectURL(f),a=document.createElement('a');a.href=u;a.download=nome;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);toast('Cópia salva nos downloads')}catch(e){toast('Use o botão Copiar código')}};
+$('bk-fin').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{bkApply(await bkRead(await f.text()))}catch(x){toast('Este arquivo não é uma cópia do Connect in God.')}};
+$('bk-copy').onclick=async()=>{const code=await bkMake();try{localStorage.setItem(mesK(),'1')}catch(e){}try{await navigator.clipboard.writeText(code);toast('Código copiado. Guarde-o em um lugar seguro.')}catch(e){$('bk-in').value=code;$('bk-in').select();toast('Selecione e copie o código no campo abaixo')}};
+$('bk-rest').onclick=async()=>{const raw=$('bk-in').value;if(!raw.trim())return toast('Cole o código no campo acima.');let d=null;try{d=await bkRead(raw)}catch(e){toast(e==='pref'?'Código inválido: ele deve começar com CIG.':'O código está incompleto. Copie de novo o código inteiro.');return}bkApply(d)};
 $('pf-rm').onclick=()=>{S.prof={...S.prof,photo:''};save('perfil',100);render()};
 $('pf-file').onchange=e=>{const f=e.target.files[0];e.target.value='';if(!f)return;const url=URL.createObjectURL(f),im=new Image();im.onload=()=>{const z=240,c=document.createElement('canvas');c.width=c.height=z;const k=Math.min(im.width,im.height),x=c.getContext('2d');x.drawImage(im,(im.width-k)/2,(im.height-k)/2,k,k,0,0,z,z);URL.revokeObjectURL(url);S.prof={...S.prof,photo:c.toDataURL('image/jpeg',.82)};save('perfil',100);render();toast('Foto atualizada')};im.onerror=()=>{URL.revokeObjectURL(url);toast('Não foi possível abrir essa imagem')};im.src=url};
 
