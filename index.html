@@ -1101,7 +1101,9 @@ function marcar(t,q){
 function rBusca(){
   if(!BUQ){$('bu-list').innerHTML='';return}
   const q=norm(BUQ),show=BURES.slice(0,150);
-  $('bu-list').innerHTML=show.map(([b,c,n,t])=>{const h=S.hl[`${b}-${c}-${n}`];return `<button class="res${h?' hl-'+h.c:''}" data-bv="${b}-${c}-${n}"><b>${NAMES[b]} ${c}:${n}</b><span>${marcar(t,q)}</span></button>`}).join('');
+  const temasOk=TEMAS.map((x,i)=>[x[0],i]).filter(([t])=>norm(t).includes(q))
+    .map(([t,i])=>`<button class="res tema" data-tm="${i}"><b>Tema: ${esc(t)}</b></button>`).join('');
+  $('bu-list').innerHTML=temasOk+show.map(([b,c,n,t])=>{const h=S.hl[`${b}-${c}-${n}`];return `<button class="res${h?' hl-'+h.c:''}" data-bv="${b}-${c}-${n}"><b>${NAMES[b]} ${c}:${n}</b><span>${marcar(t,q)}</span></button>`}).join('');
 }
 $('f-bu').addEventListener('submit',async e=>{
   e.preventDefault();const raw=$('bu-q').value.trim();if(raw.length<2){toast('Digite pelo menos 2 letras');return}
@@ -1118,7 +1120,58 @@ $('f-bu').addEventListener('submit',async e=>{
     rBusca();
   }catch(er){$('bu-st').textContent='Não foi possível pesquisar agora. Verifique sua conexão e tente de novo.'}
 });
-$('bu-list').addEventListener('click',e=>{const b=e.target.closest('button[data-bv]');if(!b)return;const [x,c,n]=b.dataset.bv.split('-').map(Number);openVs(x,c,n,true)});
+/* Temas prontos: cada versículo é lido do mesmo arquivo de livro, então o texto segue a Bíblia Livre do app */
+const TEMAS=[["Ansiedade",[[49,3,5],[59,4,6],[39,5,33]]],
+["Medo",[[22,40,9],[54,0,6],[18,55,2]]],
+["Perdão",[[48,3,31],[50,2,12],[39,5,13]]],
+["Amor",[[61,3,7],[45,12,3],[61,3,18]]],
+["Fé",[[57,10,0],[44,9,16],[40,8,22]]],
+["Oração",[[51,4,16],[39,6,6],[58,4,15]]],
+["Esperança",[[44,14,12],[23,28,10],[24,2,21]]],
+["Paz",[[42,13,26],[22,25,2],[49,3,6]]],
+["Alegria",[[15,7,9],[18,15,10],[49,3,3]]],
+["Gratidão",[[51,4,17],[18,106,0],[50,2,16]]],
+["Luto e consolo",[[39,4,3],[18,33,17],[65,20,3]]],
+["Força",[[22,39,30],[49,3,12],[46,11,8]]],
+["Sabedoria",[[58,0,4],[19,8,9],[19,2,4]]],
+["Salvação",[[48,1,7],[44,9,8],[43,3,11]]],
+["Graça",[[44,2,23],[44,4,7],[55,1,10]]],
+["Tentação",[[45,9,12],[58,0,12],[39,25,40]]],
+["Arrependimento",[[61,0,8],[43,2,18],[19,27,12]]],
+["Casamento",[[0,1,23],[48,4,24],[19,17,21]]],
+["Família",[[5,23,14],[19,21,5],[18,126,2]]],
+["Amizade",[[19,16,16],[19,17,23],[42,14,12]]],
+["Trabalho",[[50,2,22],[19,15,2],[20,8,9]]],
+["Provisão e dinheiro",[[49,3,18],[39,5,32],[53,5,9]]],
+["Humildade",[[58,3,5],[49,1,2],[32,5,7]]],
+["Perseverança",[[47,5,8],[44,4,2],[58,0,11]]],
+["Solidão",[[4,30,5],[18,67,5],[39,27,19]]],
+["Espírito Santo",[[42,13,25],[43,0,7],[44,7,25]]],
+["Identidade em Cristo",[[46,4,16],[47,1,19],[61,2,0]]],
+["Propósito",[[48,1,9],[44,7,27],[19,18,20]]],
+["Ira",[[19,14,0],[58,0,18],[48,3,25]]],
+["Juventude",[[20,11,0],[53,3,11],[54,1,21]]],
+["Serviço",[[40,9,44],[47,4,12],[50,2,23]]],
+["Evangelismo",[[39,27,18],[40,15,14],[59,2,14]]],
+["Cura",[[18,102,2],[23,16,13],[22,52,4]]]];
+function rTemas(){
+  $('bu-st').textContent='Temas prontos. Toque em um tema para ver os versículos, ou pesquise uma palavra.';
+  $('bu-list').innerHTML=TEMAS.map(([t],i)=>`<button class="res tema" data-tm="${i}"><b>${esc(t)}</b></button>`).join('');
+}
+async function abrirTema(i){
+  const [t,refs]=TEMAS[i];
+  $('bu-st').textContent=t;
+  $('bu-list').innerHTML='<p class="lbl">Carregando…</p>';
+  try{
+    const lidos=await Promise.all(refs.map(([b,c,n])=>book(b).then(bk=>`<button class="res" data-bv="${b}-${c+1}-${n+1}"><b>${NAMES[b]} ${c+1}:${n+1}</b><span>${esc(clean(bk[c][n]))}</span></button>`)));
+    $('bu-list').innerHTML=`<button class="res tema" data-tm="-1"><b>← Todos os temas</b></button>`+lidos.join('');
+  }catch(er){$('bu-st').textContent='Não foi possível abrir o tema agora. Verifique sua conexão e tente de novo.';$('bu-list').innerHTML=''}
+}
+$('bu-list').addEventListener('click',e=>{
+  const tm=e.target.closest('button[data-tm]');
+  if(tm){const i=+tm.dataset.tm;if(i<0){BUQ='';rTemas()}else abrirTema(i);return}
+  const b=e.target.closest('button[data-bv]');if(!b)return;const [x,c,n]=b.dataset.bv.split('-').map(Number);openVs(x,c,n,true)});
+rTemas();
 
 /* ---------- lembrete no calendário ---------- */
 function calUrl(){
@@ -1299,7 +1352,7 @@ $('o-list').addEventListener('click',e=>{const b=e.target.closest('button');if(!
 /* ---------- modo de teste e cópia de segurança ---------- */
 $('h-test').hidden=TI>=0;
 /* ---------- atualização automática ---------- */
-const APP_V='20261214183911';
+const APP_V='20261214185058';
 async function checkUpd(){
   if(APP_V==='dev'||!/^https?:/.test(location.protocol))return;
   try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const {v}=await r.json();
