@@ -164,8 +164,12 @@ h3{font-size:18px;font-weight:700}
   .seal svg{width:52px;height:52px;display:block;margin:0 auto}
   .seal small{display:block;font-size:11.5px;font-weight:600;line-height:1.2;margin-top:4px}
   .seal.off svg{opacity:.22;filter:grayscale(1)}.seal.off small{opacity:.5}
+  .seal.off,.seal.part{box-shadow:inset 0 3px 0 var(--g,transparent)}
+  .tst{font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin:18px 0 4px}
+  .gh{display:flex;align-items:center;gap:8px;margin:14px 0 8px}.gh i{width:12px;height:12px;border-radius:50%;background:var(--g);flex:none}.gh b{font-size:16px}.gh span{margin-left:auto;font-size:13px;font-weight:700;color:var(--mute)}.gh.full span{color:var(--g)}
+  .gfull{display:flex;align-items:center;gap:12px;background:var(--card);border:2px solid var(--g);border-radius:18px;padding:10px 14px;margin-bottom:10px;box-shadow:0 4px 16px color-mix(in srgb,var(--g) 30%,transparent)}.gfull svg{width:52px;height:52px;flex:none}.gfull b{display:block}.gfull small{color:var(--mute);font-size:13px}
   .seal.on{border-color:var(--sun)}
-  .seal.part svg{opacity:.55;filter:grayscale(.6)}.seal.part{border-color:var(--hot)}
+  .seal.part svg{opacity:.6}.seal.part{border-color:var(--hot)}
   .seal .pc{display:block;font-style:normal;font-weight:800;font-size:12px;color:var(--hot);margin-top:2px}
   .seal .pb{display:block;height:5px;margin:3px 6px 0;background:var(--soft);border-radius:9px;overflow:hidden}.seal .pb i{display:block;height:100%;background:var(--hot)}
   .seal.on::after{content:"";position:absolute;inset:-40%;background:radial-gradient(circle,rgba(255,220,120,.5),transparent 55%);animation:shine 2.4s ease-in-out infinite alternate;pointer-events:none}
@@ -396,10 +400,7 @@ h3{font-size:18px;font-weight:700}
     <div class="sec"><h3>Meus livros lidos no ano</h3><span class="lbl" id="c-bn"></span></div>
     <div class="badges" id="c-mil"></div>
     <div class="sec"><h3>Selos dos livros da Bíblia</h3><span class="lbl" id="c-sn"></span></div>
-    <p class="lbl" style="margin-top:-4px">Antigo Testamento</p>
-    <div class="seals" id="c-at"></div>
-    <p class="lbl">Novo Testamento</p>
-    <div class="seals" id="c-nt"></div>
+    <div id="c-grp"></div>
     <h3 style="margin:24px 0 10px;font-size:22px">Retrospectiva do mês</h3>
     <div class="months" id="r-months"></div>
     <div class="card" id="r-box"></div>
@@ -750,7 +751,7 @@ function setRead(i,v){
   const before=doneBooks();
   S.read=v?[...S.read,i]:S.read.filter(x=>x!==i);
   const Q=[];
-  if(v){const after=doneBooks();after.forEach((d,b)=>{if(d&&!before[b])Q.push([sealSVG(b,true),`Você concluiu ${NAMES[b]}!`,`${nm()?nm()+', você':'Você'} leu os ${CH[b]} ${CH[b]===1?'capítulo':'capítulos'} de ${NAMES[b]}. O selo deste livro agora brilha nas suas conquistas.`,'Glória a Deus']);});
+  if(v){const after=doneBooks();GRUPOS.forEach(g=>{let a1=true,b1=true;for(let b=g[1];b<=g[2];b++){a1=a1&&after[b];b1=b1&&before[b]}if(a1&&!b1)Q.push([grupoSVG(g),`${g[0]} completo!`,`${nm()?nm()+', você':'Você'} concluiu ${g[1]===g[2]?'o livro':'todos os livros'} desta divisão da Bíblia. Um selo especial agora brilha nas suas conquistas.`,'Glória a Deus'])});after.forEach((d,b)=>{if(d&&!before[b])Q.push([sealSVG(b,true),`Você concluiu ${NAMES[b]}!`,`${nm()?nm()+', você':'Você'} leu os ${CH[b]} ${CH[b]===1?'capítulo':'capítulos'} de ${NAMES[b]}. O selo deste livro agora brilha nas suas conquistas.`,'Glória a Deus']);});
   }
   if(v&&!S.days.includes(todayS)){
     S.days=[...S.days,todayS];const n=streak();if(n>S.best)S.best=n;
@@ -773,7 +774,10 @@ const MIL=[[1,'Primeiro livro lido','#c47a3a'],[5,'Leitor constante','#8c99a8'],
 const lidosP=()=>S.books.filter(b=>b.s==='Lido').length;
 function chProg(){const s=new Set();S.read.forEach(i=>PLAN[i]&&PLAN[i].forEach(([b,c])=>s.add(b*1000+c)));return CH.map((n,b)=>{let k=0;for(let c=1;c<=n;c++)if(s.has(b*1000+c))k++;return k})}
 function doneBooks(){const s=new Set();S.read.forEach(i=>PLAN[i]&&PLAN[i].forEach(([b,c])=>s.add(b*1000+c)));return CH.map((n,b)=>{for(let c=1;c<=n;c++)if(!s.has(b*1000+c))return false;return true})}
-function sealSVG(b){const nt=b>=39,c1=nt?'#2f6bff':'#c9821f',c2=nt?'#7aa2ff':'#ffc83a';const a=ABR[b],fs=a.length>2?19:24;return `<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 3l6 5 8-1 3 7 7 3-1 8 5 6-5 6 1 8-7 3-3 7-8-1-6 5-6-5-8 1-3-7-7-3 1-8-5-6 5-6-1-8 7-3 3-7 8 1z" fill="${c1}"/><circle cx="32" cy="32" r="19" fill="${c2}"/><circle cx="32" cy="32" r="19" fill="none" stroke="#fff" stroke-width="2" opacity=".7"/><text x="32" y="${32+fs*0.36}" text-anchor="middle" font-family="Outfit,sans-serif" font-weight="800" font-size="${fs}" fill="#1d1724">${a}</text></svg>`}
+const GRUPOS=[['Pentateuco',0,4,'#c9821f','#ffc83a'],['Livros históricos',5,16,'#5f7d2e','#b5cf78'],['Livros poéticos',17,21,'#7b4fc9','#c9b0f7'],['Profetas maiores',22,26,'#c62f45','#f59aa7'],['Profetas menores',27,38,'#e0604f','#ffbcb0'],['Evangelhos',39,42,'#b8890a','#ffe07a'],['Histórico do Novo Testamento',43,43,'#e85d1c','#ffb98a'],['Epístolas paulinas',44,56,'#2f6bff','#a8c1ff'],['Epístolas gerais',57,64,'#0e8f8a','#8adbd5'],['Profético do Novo Testamento',65,65,'#3f3a9e','#b0abf3']];
+const grupoDe=b=>GRUPOS.find(g=>b>=g[1]&&b<=g[2]);
+function sealSVG(b){const g=grupoDe(b),c1=g[3],c2=g[4];const a=ABR[b],fs=a.length>2?19:24;return `<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 3l6 5 8-1 3 7 7 3-1 8 5 6-5 6 1 8-7 3-3 7-8-1-6 5-6-5-8 1-3-7-7-3 1-8-5-6 5-6-1-8 7-3 3-7 8 1z" fill="${c1}"/><circle cx="32" cy="32" r="19" fill="${c2}"/><circle cx="32" cy="32" r="19" fill="none" stroke="#fff" stroke-width="2" opacity=".7"/><text x="32" y="${32+fs*0.36}" text-anchor="middle" font-family="Outfit,sans-serif" font-weight="800" font-size="${fs}" fill="#1d1724">${a}</text></svg>`}
+function grupoSVG(g){return `<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 3l6 5 8-1 3 7 7 3-1 8 5 6-5 6 1 8-7 3-3 7-8-1-6 5-6-5-8 1-3-7-7-3 1-8-5-6 5-6-1-8 7-3 3-7 8 1z" fill="${g[3]}"/><circle cx="32" cy="32" r="19" fill="${g[4]}"/><path d="M20 38l4-12 8 7 8-7 4 12z" fill="#ffc83a" stroke="#1d1724" stroke-width="2" stroke-linejoin="round"/><path d="M20 42h24" stroke="#1d1724" stroke-width="3" stroke-linecap="round"/></svg>`}
 const MICO={
  1:'<g class="pulse"><path d="M20 30c4-2 8-2 12 1v13c-4-3-8-3-12-1z" fill="#fff"/><path d="M44 30c-4-2-8-2-12 1v13c4-3 8-3 12-1z" fill="#fff" opacity=".85"/></g>',
  5:'<g class="fly"><rect x="21" y="40" width="22" height="5" rx="1.5" fill="#fff"/><rect x="23" y="34" width="19" height="5" rx="1.5" fill="#fff" opacity=".85"/><rect x="21" y="28" width="20" height="5" rx="1.5" fill="#fff"/></g>',
@@ -859,7 +863,8 @@ function rConq(){
   const nx=MIL.find(m=>lp<m[0]);
   $('c-mil').innerHTML=MIL.map(m=>`<div class="badge ${lp>=m[0]?'on':'off'}${m===nx?' next':''}">${medalSVG(m)}<b>${m[1]}</b><span>${m[0]} ${m[0]===1?'livro lido':'livros lidos'} no ano</span>${m===nx?`<div class="mprog"><i style="width:${Math.round(lp/m[0]*100)}%"></i></div><small class="mpt">${lp} de ${m[0]}</small>`:''}</div>`).join('');
   const seal=b=>{const p=pr[b],part=!db[b]&&p>0,pc=Math.floor(p/CH[b]*100);return `<div class="seal ${db[b]?'on':part?'part':'off'}" title="${NAMES[b]}">${sealSVG(b)}<small>${NAMES[b]}</small>${part?`<em class="pc">${pc}%</em><span class="pb"><i style="width:${pc}%"></i></span>`:''}</div>`};
-  $('c-at').innerHTML=NAMES.slice(0,39).map((_,b)=>seal(b)).join('');$('c-nt').innerHTML=NAMES.slice(39).map((_,k)=>seal(39+k)).join('');
+  $('c-grp').innerHTML=GRUPOS.map((g,gi)=>{const ids=[];for(let b=g[1];b<=g[2];b++)ids.push(b);const ok=ids.filter(b=>db[b]).length,full=ok===ids.length;
+    return `${gi===0?'<p class="tst">Antigo Testamento</p>':gi===5?'<p class="tst">Novo Testamento</p>':''}<div class="gh${full?' full':''}" style="--g:${g[3]};--g2:${g[4]}"><i></i><b>${g[0]}</b><span>${full?'Completo':ok+' de '+ids.length}</span></div>${full?`<div class="gfull" style="--g:${g[3]}">${grupoSVG(g)}<div><b>${g[0]} completo</b><small>Você leu ${ids.length===1?'este livro':'os '+ids.length+' livros'} desta divisão.</small></div></div>`:''}<div class="seals">${ids.map(b=>seal(b).replace('class="seal ',`style="--g:${g[3]}" class="seal `)).join('')}</div>`}).join('');
 }
 function render(){rGrifos();rProf();rObj();rHoje();rPlano();rLivros();rSerm();rPreg();rJej();rConq();rLvl();rRetro();lvCheck()}
 
@@ -1374,7 +1379,7 @@ $('o-list').addEventListener('click',e=>{const b=e.target.closest('button');if(!
 /* ---------- modo de teste e cópia de segurança ---------- */
 $('h-test').hidden=TI>=0;
 /* ---------- atualização automática ---------- */
-const APP_V='20261214223358';
+const APP_V='20261214224209';
 async function checkUpd(){
   if(APP_V==='dev'||!/^https?:/.test(location.protocol))return;
   try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const {v}=await r.json();
