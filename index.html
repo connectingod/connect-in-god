@@ -101,6 +101,7 @@ h3{font-size:18px;font-weight:700}
       <div class="row"><button class="btn w" id="h-open">Ler agora</button><button class="btn line" id="h-done" style="color:#fff"></button></div>
     </div>
     <div class="card hj" id="h-jej" hidden></div>
+    <button class="card hretro" id="h-retro" hidden></button>
     <div class="card pv" id="h-pv" hidden></div>
     <button class="card lvl" id="lvl" data-go="conq"></button>
     <div class="card streak"><div class="ico" id="s-ico"></div><div><div class="lbl">Sequência de dias lendo</div><div class="big" id="s-num"></div><div class="lbl" id="s-next"></div></div></div>
@@ -122,6 +123,7 @@ h3{font-size:18px;font-weight:700}
     <h2>Plano anual</h2>
     <p class="lbl" style="margin-top:-6px">365 dias, de 1º de janeiro a 31 de dezembro de 2027. Toque no dia para ler e anotar.</p>
     <div class="months" id="p-months"></div>
+    <div class="card" id="r-box" hidden></div>
     <div id="p-list"></div>
   </section>
 
@@ -263,6 +265,7 @@ h3{font-size:18px;font-weight:700}
   @media(max-width:420px){.goal{grid-template-columns:minmax(0,1fr) 44px}.goal .st2{grid-column:1/-1;order:3}}
   .pf{width:132px;height:132px;border-radius:50%;margin:6px auto 12px;border:4px solid var(--sun);overflow:hidden;background:var(--soft)}
   .pf span{font-size:48px}
+  .hretro{display:flex;align-items:center;gap:14px;width:100%;text-align:left;border:2px solid var(--sun);font:inherit;color:inherit;cursor:pointer}.hretro .hr-ico svg{width:48px;height:48px;display:block}.hretro b{display:block;font-size:17px}.hretro small{display:block;color:var(--mute);font-size:14px;margin-top:2px}
   .pfrow{display:flex;align-items:flex-end;justify-content:center;gap:4px}.pfrow .pf{margin:6px 0 12px}
   .pfp{width:92px;text-align:center;margin-bottom:6px}.pfp svg{width:92px;height:105px;display:block}.pfp small{display:block;font-size:12px;font-weight:700;color:var(--hot);line-height:1.2}
   .pfpw{font-family:Literata,Georgia,serif;font-style:italic;font-size:15px;margin:-4px 0 10px;color:var(--mute)}
@@ -406,9 +409,6 @@ h3{font-size:18px;font-weight:700}
     <div class="badges" id="c-mil"></div>
     <div class="sec"><h3>Selos dos livros da Bíblia</h3><span class="lbl" id="c-sn"></span></div>
     <div id="c-grp"></div>
-    <h3 style="margin:24px 0 10px;font-size:22px">Retrospectiva do mês</h3>
-    <div class="months" id="r-months"></div>
-    <div class="card" id="r-box"></div>
     <p class="lbl" style="margin-top:18px">Texto bíblico: Bíblia Livre (BLIVRE), revisão de 2018 da tradução de João Ferreira de Almeida de 1819, © Diego Santos, Mario Sérgio e Marco Teles, licença Creative Commons Atribuição 4.0 Brasil.</p>
   </section>
 </div></div>
@@ -871,7 +871,7 @@ function rConq(){
   $('c-grp').innerHTML=GRUPOS.map((g,gi)=>{const ids=[];for(let b=g[1];b<=g[2];b++)ids.push(b);const ok=ids.filter(b=>db[b]).length,full=ok===ids.length;
     return `${gi===0?'<p class="tst">Antigo Testamento</p>':gi===5?'<p class="tst">Novo Testamento</p>':''}<div class="gh${full?' full':''}" style="--g:${g[3]};--g2:${g[4]}"><i></i><b>${g[0]}</b><span>${full?'Completo':ok+' de '+ids.length}</span></div>${full?`<div class="gfull" style="--g:${g[3]}">${grupoSVG(g)}<div><b>${g[0]} completo</b><small>Você leu ${ids.length===1?'este livro':'os '+ids.length+' livros'} desta divisão.</small></div></div>`:''}<div class="seals">${ids.map(b=>seal(b).replace('class="seal ',`style="--g:${g[3]}" class="seal `)).join('')}</div>`}).join('');
 }
-function render(){rGrifos();rProf();rObj();rHoje();rPlano();rLivros();rSerm();rPreg();rJej();rConq();rLvl();rRetro();lvCheck()}
+function render(){rGrifos();rProf();rObj();rHoje();rPlano();rLivros();rSerm();rPreg();rJej();rConq();rLvl();rRetro();rRetroHoje();lvCheck()}
 
 /* ---------- leitura ---------- */
 const cache={};
@@ -924,7 +924,7 @@ document.addEventListener('click',e=>{
   if(t.dataset.js!==undefined){S.live={ini:Date.now(),tipo:t.dataset.js};save('jejum',100);rJej();return toast('Jejum iniciado. Deus abençoe seu tempo de consagração.')}
   if(t.id==='j-stop'){S.jej=[...S.jej,{id:'j'+Date.now().toString(36),ini:S.live.ini,fim:Date.now(),tipo:S.live.tipo,mot:''}];S.live=null;save('jejum',100);render();return toast('Jejum concluído e registrado')}
   if(t.dataset.c!==undefined)return setRead(+t.dataset.c,!isRead(+t.dataset.c));
-  if(t.dataset.m!==undefined){pm=+t.dataset.m;return rPlano()}
+  if(t.dataset.m!==undefined){pm=+t.dataset.m;rRetro();return rPlano()}
   if(t.dataset.d!==undefined){S.books=S.books.filter(b=>b.id!==t.dataset.d);save('books');return render()}
 });
 document.addEventListener('change',e=>{const s=e.target.closest('select[data-s]');if(!s)return;const b=S.books.find(x=>x.id===s.dataset.s);if(b){const c0=lidosP();b.s=s.value;save('books');render();const c1=lidosP();const Q=[];MIL.forEach(m=>{if(c0<m[0]&&c1>=m[0])Q.push([medalSVG(m),`${m[1]}!`,`${nm()?nm()+', você':'Você'} já leu ${m[0]} ${m[0]===1?'livro':'livros'} neste ano. Uma nova medalha foi acesa nas suas conquistas.`,'Glória a Deus'])});if(Q.length)setTimeout(()=>celebrate(Q),300);else if(c1>c0)toast(`Parabéns pela leitura de "${b.t}"!`)}});
@@ -1248,16 +1248,27 @@ function retroData(m){
 }
 const retroStats=d=>[['Dias de leitura',`${d.lid}/${d.tot}`],['Capítulos lidos',d.caps],['Maior sequência',d.best],['Anotações',d.notas],['Livros lidos',d.livros],['Jejuns',d.jej+(d.horas?` (${d.horas}h)`:'')],...(S.preg.length?[['Pregações',d.preg],['Aceitaram Jesus',d.dec]]:[])];
 function rRetro(){
-  $('r-months').innerHTML=MESES.map((m,i)=>`<button class="${i===rm?'on':''}" data-rm="${i}">${m}</button>`).join('');
-  const d=retroData(rm);
-  $('r-box').innerHTML=`<h3>Meu ${MESES[rm].toLowerCase()} com Deus</h3><div class="rgrid">${retroStats(d).map(([l,v])=>`<div><b>${v}</b><span>${l}</span></div>`).join('')}</div><button class="btn hot" id="r-card">Criar imagem da retrospectiva</button>`;
+  const n=now0(),e=$('r-box');rm=pm;
+  const aberto=n.getFullYear()>2027||(n.getFullYear()===2027&&n.getMonth()>=rm);
+  if(!aberto){e.hidden=true;e.innerHTML='';return}
+  const d=retroData(rm),emCurso=n.getFullYear()===2027&&n.getMonth()===rm;
+  e.hidden=false;
+  e.innerHTML=`<h3>Meu ${MESES[rm].toLowerCase()} com Deus</h3>${emCurso?'<p class="lbl" style="margin:2px 0 0">Mês em andamento: os números vão crescendo até o fim do mês.</p>':''}<div class="rgrid">${retroStats(d).map(([l,v])=>`<div><b>${v}</b><span>${l}</span></div>`).join('')}</div><button class="btn hot" id="r-card">Criar imagem da retrospectiva</button>`;
 }
-document.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.rm!==undefined){rm=+b.dataset.rm;rRetro()}if(b.id==='r-card'){const d=retroData(rm),st=retroStats(d);const url=await drawCard(x=>{x.fillStyle='#fff';x.font='600 44px Outfit, sans-serif';x.fillText(nm()?`${nm()}, este foi`:'Este foi',90,330);x.font='800 104px Outfit, sans-serif';x.fillText(`Meu ${MESES[rm].toLowerCase()}`,90,450);x.fillText('com Deus',90,560);st.forEach(([l,v],k)=>{const col=k%2,row=Math.floor(k/2),px=90+col*470,py=720+row*190;x.fillStyle='rgba(255,255,255,.16)';x.fillRect(px,py,440,160);x.fillStyle='#ffc83a';x.font='800 72px Outfit, sans-serif';x.fillText(String(v),px+28,py+86);x.fillStyle='#fff';x.font='600 32px Outfit, sans-serif';x.fillText(l,px+28,py+134)})});showCard(url,'')}});
+function rRetroHoje(){
+  const n=now0(),e=$('h-retro');
+  if(n.getFullYear()!==2027||n.getMonth()===0||n.getDate()>3){e.hidden=true;return}
+  const m=n.getMonth()-1;e.hidden=false;
+  e.innerHTML=`<span class="hr-ico">${ICON.estrela}</span><span><b>Sua retrospectiva de ${MESES[m].toLowerCase()} está pronta</b><small>Veja tudo o que você viveu com Deus no mês e compartilhe.</small></span>`;
+  e.onclick=()=>abrirRetro(m);
+}
+function abrirRetro(m){pm=m;rPlano();rRetro();show('plano');setTimeout(()=>$('r-box').scrollIntoView({behavior:'smooth',block:'start'}),250)}
+document.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='r-card'){const d=retroData(rm),st=retroStats(d);const url=await drawCard(x=>{x.fillStyle='#fff';x.font='600 44px Outfit, sans-serif';x.fillText(nm()?`${nm()}, este foi`:'Este foi',90,330);x.font='800 104px Outfit, sans-serif';x.fillText(`Meu ${MESES[rm].toLowerCase()}`,90,450);x.fillText('com Deus',90,560);st.forEach(([l,v],k)=>{const col=k%2,row=Math.floor(k/2),px=90+col*470,py=720+row*190;x.fillStyle='rgba(255,255,255,.16)';x.fillRect(px,py,440,160);x.fillStyle='#ffc83a';x.font='800 72px Outfit, sans-serif';x.fillText(String(v),px+28,py+86);x.fillStyle='#fff';x.font='600 32px Outfit, sans-serif';x.fillText(l,px+28,py+134)})});showCard(url,'')}});
 function retroPrompt(){
   const n=now0();if(n.getFullYear()!==2027||n.getMonth()===0||n.getDate()>7)return;const m=n.getMonth()-1,k='cig-retro-'+m;
   try{if(localStorage.getItem(k))return;localStorage.setItem(k,'1')}catch(e){return}
   const d=retroData(m);if(!(d.lid||d.jej||d.preg||d.livros))return;
-  modal('estrela',`Sua retrospectiva de ${MESES[m].toLowerCase()} está pronta!`,`Veja tudo o que você viveu com Deus em ${MESES[m].toLowerCase()} e compartilhe com seus amigos.`,'Ver retrospectiva',()=>{rm=m;rRetro();show('conq')});
+  modal('estrela',`Sua retrospectiva de ${MESES[m].toLowerCase()} está pronta!`,`Veja tudo o que você viveu com Deus em ${MESES[m].toLowerCase()} e compartilhe com seus amigos.`,'Ver retrospectiva',()=>abrirRetro(m));
 }
 
 /* ---------- mensagem ao abrir ---------- */
@@ -1447,7 +1458,7 @@ $('o-list').addEventListener('click',e=>{const b=e.target.closest('button');if(!
 /* ---------- modo de teste e cópia de segurança ---------- */
 $('h-test').hidden=TI>=0;
 /* ---------- atualização automática ---------- */
-const APP_V='20261214225722';
+const APP_V='20261214235006';
 async function checkUpd(){
   if(APP_V==='dev'||!/^https?:/.test(location.protocol))return;
   try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const {v}=await r.json();
@@ -1538,7 +1549,7 @@ async function boot(){
   if(isPainel()){$('modal').classList.remove('on');show('adm');return}
   if(zerou){try{localStorage.setItem('cig-msg-'+todayS,'1')}catch(e){}const N=nm();modal('inicio',`O plano de 2027 começou${N?', '+N:''}!`,'As leituras marcadas no período de teste foram zeradas. Agora é para valer: um encontro diário com Deus, de uns 15 minutos. Toque em "Ler agora" para começar.','Começar minha jornada',()=>{if(!tourVisto())boasVindas();else if(!vidVisto())playVid()})}
   else greet();
-  if(!$('modal').classList.contains('on'))retroPrompt();
+  /* aviso da retrospectiva agora é o card na tela Hoje (dias 1 a 3) */
   if(!$('modal').classList.contains('on'))bkPrompt();
 }
 boot();
