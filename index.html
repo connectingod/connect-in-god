@@ -365,9 +365,10 @@ h3{font-size:18px;font-weight:700}
   <section class="view" id="v-adm">
     <h2>Painel de usuários</h2>
     <div class="card"><div class="row" style="justify-content:space-between"><div><div class="lbl">Pessoas registradas</div><div class="big" id="ad-n">–</div></div><div class="lbl" id="ad-s" style="text-align:right"></div></div></div>
-    <p class="lbl" style="margin:0 4px 12px">Aparecem aqui só as pessoas que usam o app com a conta do Claude. Quem usa sem conta guarda tudo no próprio celular e não aparece.</p>
+    <p class="lbl" style="margin:0 4px 12px">Aparece aqui cada aparelho que abriu o app. Se alguém trocar de celular ou apagar os dados do navegador, aparece de novo como uma nova pessoa.</p>
     <div id="ad-list"></div>
     <button class="btn" id="ad-up" style="width:100%;margin-top:6px">Atualizar lista</button>
+    <button class="btn" id="ad-out" style="width:100%;margin-top:8px" hidden>Sair da conta Google</button>
   </section>
 
   <section class="view" id="v-conq">
@@ -600,28 +601,42 @@ async function push(name){
   busy[name]=true;
   try{await db.doc(`data/users/${uid}/${name}`).set(DOCS[name]())}catch(e){if(e&&e.code==='invalid_argument'){cloud=false;setMode()}}
   busy[name]=false;
-  if(name==='progress'||name==='perfil'){clearTimeout(memT);memT=setTimeout(pushMem,3000)}
   if(again[name]){again[name]=false;push(name)}
 }
 /* ---------- registro de usuários (painel do criador) ---------- */
-let memT=0,memIni=null,isAdm=false;
+const ADMIN_EMAIL='__ADMIN__';
+let memT=0,memIni=null,isAdm=false,fbUser=null,fbTried=false;
+const FB=()=>window.FBX||null;
+function fbStart(){const F=FB();if(!F||fbStart.ok)return;fbStart.ok=1;
+  F.onAuthStateChanged(F.auth,async u=>{
+    if(!u){if(!fbTried){fbTried=true;try{await F.signInAnonymously(F.auth)}catch(e){}}return}
+    fbUser=u;isAdm=!u.isAnonymous&&(u.email||'').toLowerCase()===ADMIN_EMAIL;$('adm-btn').hidden=!isAdm;
+    memIni=null;try{const ms=await wt(F.getDoc(F.doc(F.fs,'members',u.uid)),8000);if(ms)memIni=ms.exists()?(ms.data().inicio||Date.now()):Date.now()}catch(e){}
+    pushMem();if($('v-adm').classList.contains('on'))loadAdm();
+  });
+}
+window.addEventListener('fbx',fbStart);
 function memData(){const x=xpTot(),ua=navigator.userAgent;return {nome:String(S.prof.name||'').slice(0,60),ultimo:Date.now(),leituras:S.read.length,dias:S.days.length,seq:streak(),xp:x,nivel:lvOf(x)+1,aparelho:/iPhone|iPad/.test(ua)?'iPhone':/Android/.test(ua)?'Android':'Computador'}}
-async function pushMem(){if(!cloud||!uid||!memIni)return;try{await db.doc('members/'+uid).set({...memData(),inicio:memIni})}catch(e){}}
+async function pushMem(){const F=FB();if(!F||!fbUser||!memIni||!booted)return;try{await F.setDoc(F.doc(F.fs,'members',fbUser.uid),{...memData(),inicio:memIni})}catch(e){}}
+async function admLogin(){const F=FB();if(!F)return toast('Sem conexão com o servidor. Tente de novo.');try{await F.signInWithPopup(F.auth,new F.GoogleAuthProvider())}catch(e){toast('Não foi possível entrar com o Google.')}}
+async function admSair(){const F=FB();if(!F)return;try{await F.signOut(F.auth)}catch(e){}isAdm=false;$('adm-btn').hidden=true;fbTried=false;loadAdm()}
 const quando=t=>{if(!t)return '–';const d=new Date(t),h=d.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});const k=x=>new Date(x).toDateString();if(k(t)===k(Date.now()))return 'hoje às '+h;if(k(t)===k(Date.now()-864e5))return 'ontem às '+h;return d.toLocaleDateString('pt-BR')+' às '+h};
 async function loadAdm(){
-  const L=$('ad-list');if(!isAdm||!db){L.innerHTML='<div class="card lbl">Painel indisponível neste acesso.</div>';return}
+  const L=$('ad-list'),F=FB();$('ad-out').hidden=!isAdm;
+  if(!F){L.innerHTML='<div class="card lbl">Sem conexão com o servidor. Verifique a internet e toque em Atualizar lista.</div>';return}
+  if(!isAdm){L.innerHTML='<div class="card"><p class="lbl" style="margin:0 0 12px">Área restrita ao criador do app. Entre com a conta Google autorizada.</p><button class="btn hot" id="ad-in" style="width:100%">Entrar com Google</button></div>';$('ad-in').onclick=admLogin;return}
   L.innerHTML='<div class="card lbl">Carregando…</div>';
   try{
-    const ss=await wt(db.collection('members').get(),10000);if(!ss)throw 0;
+    const ss=await wt(F.getDocs(F.collection(F.fs,'members')),10000);if(!ss)throw 0;
     const rows=ss.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.ultimo||0)-(a.ultimo||0));
-    let names={};try{const u=await window.claude.use('user');if(u){const ps=await wt(u.profiles(rows.map(r=>r.id)),6000);if(ps)names=ps}}catch(e){}
+    const names={};
     const hoje=rows.filter(r=>new Date(r.ultimo).toDateString()===new Date().toDateString()).length,sem=rows.filter(r=>Date.now()-(r.ultimo||0)<7*864e5).length;
     $('ad-n').textContent=rows.length;$('ad-s').textContent=`${hoje} hoje · ${sem} nos últimos 7 dias`;
     if(!rows.length){L.innerHTML='<div class="card lbl">Ninguém registrado ainda. As pessoas aparecem aqui quando abrirem o app com a conta do Claude.</div>';return}
     L.innerHTML=rows.map(r=>{const cn=(names[r.id]&&names[r.id].name)||'';const nome=r.nome||cn||'Sem nome';const lv=LEVELS[Math.max(0,(r.nivel||1)-1)];return `<div class="card"><div class="top2"><div><b>${esc(nome)}</b>${cn&&cn!==nome?`<div class="lbl">Conta: ${esc(cn)}</div>`:''}</div><span class="chip">Nível ${esc(r.nivel||1)}${lv?' · '+esc(lv[1]):''}</span></div><div class="lbl" style="margin-top:8px;line-height:1.6">Último acesso: ${esc(quando(r.ultimo))}<br>Leituras concluídas: ${esc(r.leituras||0)} · Sequência: ${esc(r.seq||0)} dia(s)<br>XP: ${esc((r.xp||0).toLocaleString('pt-BR'))} · Aparelho: ${esc(r.aparelho||'–')}<br>Começou em: ${esc(r.inicio?new Date(r.inicio).toLocaleDateString('pt-BR'):'–')}</div></div>`}).join('');
   }catch(e){L.innerHTML='<div class="card lbl">Não foi possível carregar a lista agora. Tente de novo em instantes.</div>'}
 }
-function save(name,wait=500){saveLocal();clearTimeout(q[name]);q[name]=setTimeout(()=>push(name),wait)}
+function save(name,wait=500){saveLocal();if(name==='progress'||name==='perfil'){clearTimeout(memT);memT=setTimeout(pushMem,3000)}clearTimeout(q[name]);q[name]=setTimeout(()=>push(name),wait)}
 const setMode=()=>{$('mode').textContent=cloud?'Salvo na sua conta':'Salvo neste aparelho'};
 
 /* ---------- sequência ---------- */
@@ -1124,7 +1139,7 @@ function modeInfo(){
   if(cloud)return modal('estrela','Salvo na sua conta','Seus dados ficam guardados na sua conta do Claude e aparecem em qualquer aparelho em que você entrar com ela. O criador do app vê apenas seu nome no app, seu nível, quantas leituras você concluiu e a data do último acesso, para acompanhar quem está participando. Suas anotações, grifos, jejuns e demais dados continuam privados.','Entendi');
   modal('falta','Salvo neste aparelho','Seus dados ficam guardados só neste celular e neste navegador. Se você trocar de aparelho, usar outro navegador ou limpar os dados do navegador, eles se perdem. Para não perder nada, faça uma cópia de segurança no seu perfil.','Fazer cópia agora',bkGo,'Agora não');
 }
-$('ad-up').onclick=loadAdm;
+$('ad-up').onclick=loadAdm;$('ad-out').onclick=admSair;
 $('mode').onclick=modeInfo;$('mode').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();modeInfo()}};
 
 /* ---------- conta ---------- */
@@ -1143,14 +1158,10 @@ async function boot(){
     snaps.forEach((s,k)=>{const n=names[k];if(s.exists){const d=s.data();if(n==='progress'){S.read=[...(d.read||[])];S.days=[...(d.days||[])];S.best=d.best||0;S.catchN=d.catchN||0;S.skip=d.skip||0;S.r27=!!d.r27}if(n==='notes')S.notes={...(d.n||{})};if(n==='books')S.books=(d.list||[]).map(b=>({...b}));if(n==='pulpito')S.preg=(d.list||[]).map(b=>({...b}));if(n==='jejum'){S.jej=(d.list||[]).map(b=>({...b}));S.live=d.live?{...d.live}:null}if(n==='objetivos')S.goals=(d.list||[]).map(b=>({...b}));if(n==='perfil')S.prof={name:d.name||'',photo:d.photo||'',life:d.life?{...d.life}:null,bat:d.bat||'',fs:d.fs||18};if(n==='grifos')S.hl={...(d.m||{})}}else if(!s.metadata.fromCache){const l=DOCS[n]();const has=n==='progress'?l.read.length||l.days.length:n==='notes'?Object.keys(l.n).length:n==='grifos'?Object.keys(l.m).length:n==='perfil'?l.name||l.photo:l.list.length||l.live;if(has)push(n)}});
     try{const ss=await wt(serCol().get(),10000);if(ss){if(ss.docs.length){S.sermons=ss.docs.map(d=>({...d.data(),id:d.id}))}else if(!ss.metadata.fromCache){S.sermons.forEach(x=>pushSer(x.id))}}}catch(e){}
     saveLocal();
-    try{const ms=await wt(db.doc('members/'+uid).get(),8000);if(ms){if(ms.exists)memIni=ms.data().inicio||Date.now();else if(!ms.metadata.fromCache)memIni=Date.now()}}catch(e){}
-    try{isAdm=!!(user&&await wt(user.isOwner(),5000))}catch(e){isAdm=false}
-    $('adm-btn').hidden=!isAdm;
-    pushMem();
   }catch(e){cloud=false}
   try{if(window.claude&&window.claude.use)DL=await wt(window.claude.use('downloads'),8000)}catch(e){DL=null}
   const zerou=reset27();
-  booted=true;setMode();render();
+  booted=true;setMode();render();fbStart();pushMem();if(location.hash==='#painel')show('adm');
   if(zerou){try{localStorage.setItem('cig-msg-'+todayS,'1')}catch(e){}const N=nm();modal('inicio',`O plano de 2027 começou${N?', '+N:''}!`,'As leituras marcadas no período de teste foram zeradas. Agora é para valer: um encontro diário com Deus, de uns 15 minutos. Toque em "Ler agora" para começar.','Começar minha jornada',()=>{if(!tourVisto())startTour()})}
   else greet();
   if(!$('modal').classList.contains('on'))retroPrompt();
@@ -1158,6 +1169,15 @@ async function boot(){
 }
 boot();
 }
+</script>
+<script type="module">
+const V='10.12.2',B='https://www.gstatic.com/firebasejs/'+V+'/';
+try{
+const [{initializeApp},A,S]=await Promise.all([import(B+'firebase-app.js'),import(B+'firebase-auth.js'),import(B+'firebase-firestore.js')]);
+const app=initializeApp({apiKey:"AIzaSyAr4qfb-Owmao72N8SqOMleUtSluBtsHOM",authDomain:"connect-in-god.firebaseapp.com",projectId:"connect-in-god",storageBucket:"connect-in-god.firebasestorage.app",messagingSenderId:"8444770813",appId:"1:8444770813:web:48a2e592076ba9ed05c194"});
+window.FBX={auth:A.getAuth(app),fs:S.getFirestore(app),onAuthStateChanged:A.onAuthStateChanged,signInAnonymously:A.signInAnonymously,signInWithPopup:A.signInWithPopup,signOut:A.signOut,GoogleAuthProvider:A.GoogleAuthProvider,doc:S.doc,getDoc:S.getDoc,setDoc:S.setDoc,getDocs:S.getDocs,collection:S.collection};
+window.dispatchEvent(new Event('fbx'));
+}catch(e){console.warn('firebase',e)}
 </script>
 </body>
 </html>
