@@ -1154,6 +1154,7 @@ const TEMAS=[["Ansiedade",[[49,3,5],[59,4,6],[39,5,33]]],
 ["Serviço",[[40,9,44],[47,4,12],[50,2,23]]],
 ["Evangelismo",[[39,27,18],[40,15,14],[59,2,14]]],
 ["Cura",[[18,102,2],[23,16,13],[22,52,4]]]];
+TEMAS.sort((a,b)=>a[0].localeCompare(b[0],'pt-BR'));/* ordem alfabética */
 function rTemas(){
   $('bu-st').textContent='Temas prontos. Toque em um tema para ver os versículos, ou pesquise uma palavra.';
   $('bu-list').innerHTML=TEMAS.map(([t],i)=>`<button class="res tema" data-tm="${i}"><b>${esc(t)}</b></button>`).join('');
@@ -1352,7 +1353,7 @@ $('o-list').addEventListener('click',e=>{const b=e.target.closest('button');if(!
 /* ---------- modo de teste e cópia de segurança ---------- */
 $('h-test').hidden=TI>=0;
 /* ---------- atualização automática ---------- */
-const APP_V='20261214185058';
+const APP_V='20261214185437';
 async function checkUpd(){
   if(APP_V==='dev'||!/^https?:/.test(location.protocol))return;
   try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const {v}=await r.json();
