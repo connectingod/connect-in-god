@@ -11,11 +11,13 @@ service cloud.firestore {
         || (request.auth != null && request.auth.uid == uid);
       allow create, update: if request.auth != null
         && request.auth.uid == uid
-        && request.resource.data.keys().hasOnly(['nome','apelido','ultimo','leituras','dias','seq','xp','nivel','aparelho','inicio','meses'])
+        && request.resource.data.keys().hasOnly(['nome','apelido','ultimo','leituras','dias','seq','xp','nivel','aparelho','inicio','meses','personagem'])
         && request.resource.data.nome is string
         && request.resource.data.nome.size() <= 60
         && request.resource.data.get('apelido', '') is string
         && request.resource.data.get('apelido', '').size() <= 30
+        && request.resource.data.get('personagem', '') is string
+        && request.resource.data.get('personagem', '').size() <= 30
         && request.resource.data.get('meses', {}) is map
         && request.resource.data.get('meses', {}).size() <= 12;
       allow delete: if isAdmin();

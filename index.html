@@ -263,6 +263,9 @@ h3{font-size:18px;font-weight:700}
   @media(max-width:420px){.goal{grid-template-columns:minmax(0,1fr) 44px}.goal .st2{grid-column:1/-1;order:3}}
   .pf{width:132px;height:132px;border-radius:50%;margin:6px auto 12px;border:4px solid var(--sun);overflow:hidden;background:var(--soft)}
   .pf span{font-size:48px}
+  .pfrow{display:flex;align-items:flex-end;justify-content:center;gap:4px}.pfrow .pf{margin:6px 0 12px}
+  .pfp{width:92px;text-align:center;margin-bottom:6px}.pfp svg{width:92px;height:105px;display:block}.pfp small{display:block;font-size:12px;font-weight:700;color:var(--hot);line-height:1.2}
+  .pfpw{font-family:Literata,Georgia,serif;font-style:italic;font-size:15px;margin:-4px 0 10px;color:var(--mute)}
   .lpg{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.lpg.n{grid-template-columns:repeat(5,1fr)}
   .lpb{min-height:46px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:600 15px Outfit,sans-serif;padding:6px 8px;cursor:pointer}
   .lpb:active,.lpb.on{background:var(--hot);color:#fff;border-color:var(--hot)}
@@ -282,15 +285,17 @@ h3{font-size:18px;font-weight:700}
   <section class="view" id="v-perfil">
     <h2>Meu perfil</h2>
     <div class="card fm" style="text-align:center">
-      <div class="pf" id="pf"></div>
+      <div class="pfrow"><div class="pf" id="pf"></div><div class="pfp" id="pf-pers" hidden></div></div>
       <div class="row" style="justify-content:center"><label class="btn hot" for="pf-file" style="display:inline-grid;place-items:center;color:#fff;cursor:pointer;font-size:16px;font-weight:700">Escolher foto</label><button class="btn line" id="pf-rm" style="color:var(--mute)">Remover foto</button></div>
       <input type="file" id="pf-file" accept="image/*" hidden>
       <div id="pf-life"></div>
       <label style="text-align:left">Nome completo<input id="pf-full" placeholder="Seu nome completo" maxlength="60" autocomplete="name"></label>
       <label style="text-align:left">Como quer ser chamado<input id="pf-name" placeholder="Ex.: Maria, Mari, Souza" maxlength="30" autocomplete="nickname"></label>
       <label style="text-align:left">Data do seu batismo<input id="pf-bat" type="date"></label>
+      <label style="text-align:left">Meu personagem favorito da Bíblia<select id="pf-pers-sel"><option value="">Escolher personagem</option></select></label>
+      <label style="text-align:left">Por que esse personagem?<textarea id="pf-pers-w" rows="3" maxlength="300" placeholder="Conte o que esse personagem ensina a você"></textarea></label>
       <button class="btn" id="pf-save">Salvar perfil</button>
-      <p class="lbl" style="margin:0">No dia do aniversário do seu batismo, o app vai celebrar com você. Seus dados ficam guardados só para você.</p>
+      <p class="lbl" style="margin:0">No dia do aniversário do seu batismo, o app vai celebrar com você. Seu nome, nível, leituras e o personagem escolhido aparecem no painel do líder do grupo. O motivo e os demais dados ficam só com você.</p>
     </div>
     <div class="card"><h3>Tamanho da letra da leitura</h3><p class="lbl" style="margin:4px 0 12px">Ajuste o texto bíblico para ler com conforto.</p>
       <div class="row" style="justify-content:space-between"><button class="btn line" id="fs-m" style="color:var(--hot);min-width:64px" aria-label="Diminuir letra">A−</button><span id="fs-prev" style="font-family:Literata,Georgia,serif;flex:1;text-align:center">No princípio criou Deus os céus e a terra.</span><button class="btn line" id="fs-p" style="color:var(--hot);min-width:64px;font-size:20px" aria-label="Aumentar letra">A+</button></div></div>
@@ -643,7 +648,7 @@ const LK='cig-v1';
 let S={read:[],days:[],best:0,catchN:0,skip:0,notes:{},books:[],sermons:[],preg:[],jej:[],live:null,goals:[],prof:{name:'',photo:''},hl:{}};
 try{const l=JSON.parse(localStorage.getItem(LK));if(l)S=Object.assign(S,l)}catch(e){}
 let db=null,uid=null,cloud=false,acName='';
-const DOCS={progress:()=>({read:S.read,days:S.days,best:S.best,catchN:S.catchN||0,skip:S.skip||0,r27:!!S.r27}),notes:()=>({n:S.notes}),books:()=>({list:S.books}),pulpito:()=>({list:S.preg}),jejum:()=>({list:S.jej,live:S.live}),objetivos:()=>({list:S.goals}),perfil:()=>({name:S.prof.name,full:S.prof.full||'',photo:S.prof.photo,life:S.prof.life||null,bat:S.prof.bat||'',fs:S.prof.fs||18}),grifos:()=>({m:S.hl})};
+const DOCS={progress:()=>({read:S.read,days:S.days,best:S.best,catchN:S.catchN||0,skip:S.skip||0,r27:!!S.r27}),notes:()=>({n:S.notes}),books:()=>({list:S.books}),pulpito:()=>({list:S.preg}),jejum:()=>({list:S.jej,live:S.live}),objetivos:()=>({list:S.goals}),perfil:()=>({name:S.prof.name,full:S.prof.full||'',photo:S.prof.photo,life:S.prof.life||null,bat:S.prof.bat||'',fs:S.prof.fs||18,pers:S.prof.pers||'',persW:S.prof.persW||''}),grifos:()=>({m:S.hl})};
 const q={},busy={},again={};
 const saveLocal=()=>{try{localStorage.setItem(LK,JSON.stringify(S))}catch(e){}};
 async function push(name){
@@ -670,7 +675,7 @@ window.addEventListener('fbx',()=>{fbStart();if($('v-adm').classList.contains('o
 const isPainel=()=>/painel/i.test(location.hash);
 window.addEventListener('hashchange',()=>{if(isPainel()){$('modal').classList.remove('on');show('adm')}});
 function memMeses(){const out={},hoje=now0();for(let m=0;m<12;m++){const r=retroData(m);const ids=[];for(let i=0;i<DAYS;i++)if(dayDate(i).getMonth()===m)ids.push(i);const e=ids.filter(i=>dayDate(i)<=hoje).length;const d=[...new Set(S.days)].filter(x=>x.startsWith(`2027-${pad(m+1)}`)).length;if(r.lid||d)out[String(m+1)]={l:r.lid,f:ids.length,e,c:r.caps,d,s:r.best}}return out}
-function memData(){const x=xpTot(),ua=navigator.userAgent;return {meses:memMeses(),nome:String(S.prof.full||S.prof.name||'').slice(0,60),apelido:String(S.prof.full?(S.prof.name||''):'').slice(0,30),ultimo:Date.now(),leituras:S.read.length,dias:S.days.length,seq:streak(),xp:x,nivel:lvOf(x)+1,aparelho:/iPhone|iPad/.test(ua)?'iPhone':/Android/.test(ua)?'Android':'Computador'}}
+function memData(){const x=xpTot(),ua=navigator.userAgent;return {meses:memMeses(),nome:String(S.prof.full||S.prof.name||'').slice(0,60),apelido:String(S.prof.full?(S.prof.name||''):'').slice(0,30),ultimo:Date.now(),leituras:S.read.length,dias:S.days.length,seq:streak(),xp:x,nivel:lvOf(x)+1,aparelho:/iPhone|iPad/.test(ua)?'iPhone':/Android/.test(ua)?'Android':'Computador',...(persNome(S.prof.pers)?{personagem:persNome(S.prof.pers).slice(0,30)}:{})}}
 async function pushMem(){const F=FB();if(!F||!fbUser||isAdm||!memIni||!booted)return;if(String(S.prof.full||'').trim().split(/\s+/).length<2)return;try{await F.setDoc(F.doc(F.fs,'members',fbUser.uid),{...memData(),inicio:memIni})}catch(e){}}
 async function admLogin(){const F=FB();if(!F)return toast('Sem conexão com o servidor. Tente de novo.');try{await F.signInWithPopup(F.auth,new F.GoogleAuthProvider())}catch(e){toast('Não foi possível entrar com o Google.')}}
 async function admSair(){const F=FB();if(!F)return;try{await F.signOut(F.auth)}catch(e){}isAdm=false;$('adm-btn').hidden=true;fbTried=false;loadAdm()}
@@ -693,7 +698,7 @@ async function loadAdm(){
     const at=MR.filter(x=>x&&x.l>0),comp=at.filter(x=>x.l>=x.f).length,med=at.length?Math.round(at.reduce((a,x)=>a+pct(x.l,x.e||x.f),0)/at.length):0;
     $('ad-g').textContent='';[`Pessoas que leram no mês: ${at.length}`,`Média das leituras feitas: ${med}%`,`Completaram o mês: ${comp}`].forEach(t=>{const d=document.createElement('div');d.textContent=t;$('ad-g').appendChild(d)});
     if(!rows.length){L.innerHTML='<div class="card lbl">Ninguém registrado ainda. As pessoas aparecem aqui quando abrirem o app com a conta do Claude.</div>';return}
-    L.innerHTML=rows.map(r=>{const cn=(names[r.id]&&names[r.id].name)||'';const nome=r.nome||cn||'Sem nome';const lv=LEVELS[Math.max(0,(r.nivel||1)-1)];return `<div class="card"><div class="top2"><div><b>${esc(nome)}</b>${r.apelido?`<div class="lbl">Chamado de: ${esc(r.apelido)}</div>`:''}</div><span class="chip">Nível ${esc(r.nivel||1)}${lv?' · '+esc(lv[1]):''}</span></div><div class="lbl" style="margin-top:8px;line-height:1.6">Último acesso: ${esc(quando(r.ultimo))}<br>Leituras concluídas: ${esc(r.leituras||0)} · Sequência: ${esc(r.seq||0)} dia(s)<br>XP: ${esc((r.xp||0).toLocaleString('pt-BR'))} · Aparelho: ${esc(r.aparelho||'–')}<br>Começou em: ${esc(r.inicio?new Date(r.inicio).toLocaleDateString('pt-BR'):'–')}</div>${(()=>{const x=r.meses&&r.meses[mk];const nm=MESES[M-1];if(!x)return `<div class="lbl" style="margin-top:10px;padding-top:10px;border-top:1px solid rgba(127,127,127,.25)"><b>${nm}:</b> nenhuma leitura registrada.</div>`;const base=x.e||x.f;return `<div class="lbl" style="margin-top:10px;padding-top:10px;border-top:1px solid rgba(127,127,127,.25);line-height:1.6"><b>${nm}:</b><br>Leituras: ${esc(x.l)} de ${esc(base)}${x.e&&x.e<x.f?' até hoje':''} (${pct(x.l,base)}%) · ${esc(x.c)} capítulos<br>Dias em que leu: ${esc(x.d)} · Maior sequência: ${esc(x.s)} dia(s)</div>`})()}<button class="btn" data-adrm="${esc(r.id)}" data-nm="${esc(nome)}" style="width:100%;margin-top:12px">Remover registro</button></div>`}).join('');
+    L.innerHTML=rows.map(r=>{const cn=(names[r.id]&&names[r.id].name)||'';const nome=r.nome||cn||'Sem nome';const lv=LEVELS[Math.max(0,(r.nivel||1)-1)];return `<div class="card"><div class="top2"><div><b>${esc(nome)}</b>${r.apelido?`<div class="lbl">Chamado de: ${esc(r.apelido)}</div>`:''}</div><span class="chip">Nível ${esc(r.nivel||1)}${lv?' · '+esc(lv[1]):''}</span></div><div class="lbl" style="margin-top:8px;line-height:1.6">Último acesso: ${esc(quando(r.ultimo))}<br>Leituras concluídas: ${esc(r.leituras||0)} · Sequência: ${esc(r.seq||0)} dia(s)<br>XP: ${esc((r.xp||0).toLocaleString('pt-BR'))} · Aparelho: ${esc(r.aparelho||'–')}${r.personagem?'<br>Personagem favorito: '+esc(r.personagem):''}<br>Começou em: ${esc(r.inicio?new Date(r.inicio).toLocaleDateString('pt-BR'):'–')}</div>${(()=>{const x=r.meses&&r.meses[mk];const nm=MESES[M-1];if(!x)return `<div class="lbl" style="margin-top:10px;padding-top:10px;border-top:1px solid rgba(127,127,127,.25)"><b>${nm}:</b> nenhuma leitura registrada.</div>`;const base=x.e||x.f;return `<div class="lbl" style="margin-top:10px;padding-top:10px;border-top:1px solid rgba(127,127,127,.25);line-height:1.6"><b>${nm}:</b><br>Leituras: ${esc(x.l)} de ${esc(base)}${x.e&&x.e<x.f?' até hoje':''} (${pct(x.l,base)}%) · ${esc(x.c)} capítulos<br>Dias em que leu: ${esc(x.d)} · Maior sequência: ${esc(x.s)} dia(s)</div>`})()}<button class="btn" data-adrm="${esc(r.id)}" data-nm="${esc(nome)}" style="width:100%;margin-top:12px">Remover registro</button></div>`}).join('');
     L.querySelectorAll('[data-adrm]').forEach(b=>b.onclick=()=>modal('falta','Remover este registro?',`O registro de ${b.dataset.nm} sai do painel. Os dados no celular da pessoa não são apagados. Se ela abrir o app de novo, volta a aparecer.`,'Remover',async()=>{try{await F.deleteDoc(F.doc(F.fs,'members',b.dataset.adrm));toast('Registro removido')}catch(e){toast('Não foi possível remover.')}loadAdm()},true));
   }catch(e){L.innerHTML='<div class="card lbl">Não foi possível carregar a lista agora. Tente de novo em instantes.</div>'}
 }
@@ -1295,9 +1300,72 @@ function greet2(skipWelcome){
 /* ---------- perfil ---------- */
 const nm=()=>{const n=(S.prof.name||'').trim();return S.prof.full?n:(n.split(/\s+/)[0]||'')};
 function avatar(el,big){el.innerHTML='';const p=S.prof.photo;if(p&&/^data:image\/(jpeg|png|webp);base64,/.test(p)){const im=document.createElement('img');im.src=p;im.alt=S.prof.name?`Foto de ${S.prof.name}`:'Foto de perfil';el.appendChild(im)}else{const sp=document.createElement('span');sp.textContent=(nm()[0]||'+').toUpperCase();el.appendChild(sp)}}
-function rProf(){document.documentElement.style.setProperty('--rfs',(S.prof.fs||18)+'px');$('fs-prev').style.fontSize=(S.prof.fs||18)+'px';if(document.activeElement!==$('pf-bat'))$('pf-bat').value=S.prof.bat||'';const L=S.prof.life;$('pf-life').innerHTML=L?`<div class="life"><small>Meu versículo de vida · ${NAMES[L.b]} ${L.c}:${L.n}</small><p>${esc(L.t)}</p><div class="row" style="gap:8px"><button class="btn line" id="life-card" style="color:var(--hot);min-height:40px">Criar card</button><button class="btn line" data-lp="1" style="color:var(--hot);min-height:40px">Trocar versículo</button></div></div>`:`<div class="life"><small>Meu versículo de vida</small><p style="font-style:normal;font-family:Outfit,sans-serif;font-size:15px">Escolha o versículo que marca a sua vida com Deus.</p><button class="btn hot" data-lp="1" style="min-height:42px">Escolher versículo</button></div>`;avatar($('av'));avatar($('pf'));const n=nm()||acName;$('hello').textContent=n?`Olá, ${n}!`:'Olá!';if(document.activeElement!==$('pf-name'))$('pf-name').value=S.prof.name||'';if(document.activeElement!==$('pf-full'))$('pf-full').value=S.prof.full||''}
+/* Personagens favoritos: boneco simples + objeto que identifica */
+const PERS_IT={
+ arca:'<path d="M54 76h26l-4 8H58z" fill="#8a5a2b"/><rect x="60" y="68" width="12" height="8" fill="#c9821f"/><path d="M58 68l8-6 8 6z" fill="#a96613"/>',
+ estrelas:'<g fill="#ffc83a"><path d="M62 8l2 4 4 1-3 3 1 4-4-2-4 2 1-4-3-3 4-1z"/><path d="M74 20l1.5 3 3 .5-2 2 .5 3-3-1.5-3 1.5.5-3-2-2 3-.5z"/><path d="M8 14l1.5 3 3 .5-2 2 .5 3-3-1.5-3 1.5.5-3-2-2 3-.5z"/></g>',
+ cajado:'<path d="M70 40v52" stroke="#8a5a2b" stroke-width="3.5" stroke-linecap="round"/><path d="M70 40c0-6 8-6 8 0" fill="none" stroke="#8a5a2b" stroke-width="3.5" stroke-linecap="round"/><path d="M4 66a5 5 0 0 1 10 0v16H4zM14 66a5 5 0 0 1 10 0v16H14z" fill="#d8d2c4" stroke="#8a8170" stroke-width="1.5"/>',
+ trombeta:'<path d="M56 72c8 2 16-2 20-12 1-3 2-6 2-9l5 1c0 4-1 8-3 12-5 10-14 14-24 12z" fill="#e8d3a8" stroke="#8a5a2b" stroke-width="1.5" stroke-linejoin="round"/><path d="M78 51l5 1" stroke="#8a5a2b" stroke-width="2.5" stroke-linecap="round"/><path d="M62 72l1-4M68 70l1-4M73 66l2-3" stroke="#8a5a2b" stroke-width="1.2"/>',
+ tocha:'<path d="M62 70h14l-2 18H64z" fill="#c9821f" stroke="#a96613" stroke-width="1.5"/><path d="M69 52c3 5 6 8 6 12a6 6 0 0 1-12 0c0-3 3-6 6-12z" fill="#ff5a3c"/><path d="M69 60c2 3 3 4 3 6a3 3 0 0 1-6 0c0-2 1-3 3-6z" fill="#ffc83a"/>',
+ funda:'<path d="M60 46c4 10 8 20 16 26" fill="none" stroke="#8a5a2b" stroke-width="2"/><ellipse cx="76" cy="74" rx="4" ry="3" fill="#9aa3ad"/>',
+ fogo:'<circle cx="70" cy="80" r="8" fill="none" stroke="#a96613" stroke-width="2.5"/><path d="M70 72v16M62 80h16" stroke="#a96613" stroke-width="1.5"/><path d="M58 70c2-8 6-10 6-16 4 4 4 8 3 12 2-2 3-5 3-8 4 5 5 10 2 14z" fill="#ff5a3c"/>',
+ leao:'<path d="M68 64l3 4 4-2 1 4 4 1-2 4 3 3-3 3 2 4-4 1-1 4-4-2-3 4-3-4-4 2-1-4-4-1 2-4-3-3 3-3-2-4 4-1 1-4 4 2z" fill="#c9821f"/><circle cx="68" cy="79" r="7" fill="#ffc83a"/><circle cx="65.5" cy="78" r="1" fill="#1d1724"/><circle cx="70.5" cy="78" r="1" fill="#1d1724"/><path d="M66.5 81.5l1.5 1.5 1.5-1.5" fill="none" stroke="#1d1724" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>',
+ peixe:'<path d="M54 78c6-8 16-8 22 0-6 8-16 8-22 0z" fill="#2f6fd6"/><path d="M76 78l6-6v12z" fill="#2f6fd6"/><circle cx="59" cy="77" r="1.3" fill="#fff"/>',
+ rede:'<path d="M56 64h22l-4 26H60z" fill="none" stroke="#a96613" stroke-width="1.5"/><path d="M58 72h18M59 80h16M60 88h14M62 64l2 26M67 64v26M72 64l-2 26" stroke="#a96613" stroke-width="1.2"/>',
+ pergaminho:'<rect x="60" y="62" width="14" height="24" fill="#f3e6c4" stroke="#a96613" stroke-width="1.5"/><rect x="57" y="59" width="20" height="5" rx="2.5" fill="#c9821f"/><rect x="57" y="84" width="20" height="5" rx="2.5" fill="#c9821f"/><path d="M63 70h8M63 74h8M63 78h6" stroke="#a96613" stroke-width="1"/>',
+ cartas:'<rect x="58" y="66" width="18" height="22" rx="1" fill="#f3e6c4" stroke="#a96613" stroke-width="1.5" transform="rotate(-8 67 77)"/><rect x="60" y="64" width="18" height="22" rx="1" fill="#fffaf0" stroke="#a96613" stroke-width="1.5"/><path d="M63 70h12M63 74h12M63 78h8" stroke="#a96613" stroke-width="1"/>',
+ tenda:'<path d="M54 90l14-26 14 26z" fill="#c9821f" stroke="#a96613" stroke-width="1.5"/><path d="M68 64v26" stroke="#a96613" stroke-width="1.5"/><path d="M64 90l4-10 4 10z" fill="#5a3a1a"/>',
+ tamborim:'<circle cx="68" cy="76" r="10" fill="#f3e6c4" stroke="#c9821f" stroke-width="3"/><circle cx="58" cy="76" r="2" fill="#ffc83a"/><circle cx="78" cy="76" r="2" fill="#ffc83a"/><circle cx="68" cy="66" r="2" fill="#ffc83a"/><circle cx="68" cy="86" r="2" fill="#ffc83a"/>',
+ palmeira:'<path d="M70 92V62" stroke="#8a5a2b" stroke-width="3.5"/><path d="M70 62c-8-4-14-2-16 2M70 62c8-4 14-2 16 2M70 62c-4-8-10-10-14-8M70 62c4-8 10-10 14-8" fill="none" stroke="#0f9f68" stroke-width="3.5" stroke-linecap="round"/>',
+ espigas:'<g stroke="#c9821f" stroke-width="2" fill="#ffc83a"><path d="M64 92V60M70 92V56M76 92V62" fill="none"/><ellipse cx="64" cy="62" rx="2.5" ry="5"/><ellipse cx="70" cy="58" rx="2.5" ry="5"/><ellipse cx="76" cy="64" rx="2.5" ry="5"/></g>',
+ bebe:'<ellipse cx="40" cy="74" rx="12" ry="7" fill="#fffaf0" stroke="#d8d2c4" stroke-width="1.5"/><circle cx="31" cy="72" r="5" fill="#e8b48a"/>',
+ lirio:'<path d="M70 92V66" stroke="#0f9f68" stroke-width="2.5"/><path d="M70 66c-6-2-8-8-6-12 3 2 5 5 6 8 1-3 3-6 6-8 2 4 0 10-6 12z" fill="#fff" stroke="#d8d2c4" stroke-width="1.2"/><circle cx="70" cy="62" r="1.5" fill="#ffc83a"/>',
+ jarro:'<path d="M62 66h12l-1 4c4 3 5 8 4 12-1 6-5 8-9 8s-8-2-9-8c-1-4 0-9 4-12z" fill="#c9821f" stroke="#a96613" stroke-width="1.5"/><path d="M74 72c4 0 5 6 2 8" fill="none" stroke="#a96613" stroke-width="2"/>',
+ perfume:'<rect x="64" y="64" width="8" height="5" rx="1" fill="#a96613"/><path d="M62 70h12c3 6 3 14 0 18H62c-3-4-3-12 0-18z" fill="#f2c8e0" stroke="#b5679a" stroke-width="1.5"/>',
+ tecido:'<path d="M56 64h24l-3 26H59z" fill="#7b2fa0"/><path d="M56 64c4 4 8 4 12 0s8-4 12 0" fill="none" stroke="#c9a0e0" stroke-width="1.5"/><path d="M59 76h18" stroke="#c9a0e0" stroke-width="1.2"/>',
+ tendap:'<path d="M52 90l11-20 11 20z" fill="#0e8f8a" stroke="#0a5f5c" stroke-width="1.5"/><path d="M60 90l3-7 3 7z" fill="#0a3a38"/><rect x="70" y="60" width="9" height="16" fill="#f3e6c4" stroke="#a96613" stroke-width="1.2"/><rect x="68" y="58" width="13" height="3.5" rx="1.7" fill="#c9821f"/><rect x="68" y="74" width="13" height="3.5" rx="1.7" fill="#c9821f"/>',
+ coroa:''};
+/* [chave, nome, sexo, pele, cabelo, barba, cor da roupa, faixa, objeto, coroa] */
+const PERS=[
+ ['noe','Noé','m','#c98d62','#e8e8e8',1,'#5b7fa6','#c9821f','arca'],
+ ['abraao','Abraão','m','#b97a50','#d9d9d9',1,'#8a5a2b','#ffc83a','estrelas'],
+ ['moises','Moisés','m','#c98d62','#bfbfbf',1,'#7b4fc9','#ffc83a','cajado'],
+ ['josue','Josué','m','#a86c43','#3a2414',1,'#c62f45','#9aa3ad','trombeta'],
+ ['gideao','Gideão','m','#b97a50','#2b1a10',1,'#5f7d2e','#c9821f','tocha'],
+ ['davi','Davi','m','#e0a878','#a8521e',0,'#2f6bff','#ffc83a','funda'],
+ ['salomao','Salomão','m','#c98d62','#2b1a10',1,'#7b2fa0','#ffc83a','',1],
+ ['elias','Elias','m','#a86c43','#5a3a1a',1,'#8a5a2b','#3a2414','fogo'],
+ ['daniel','Daniel','m','#b97a50','#2b1a10',1,'#0e8f8a','#ffc83a','leao'],
+ ['jonas','Jonas','m','#c98d62','#3a2414',1,'#5b7fa6','#e0e0e0','peixe'],
+ ['pedro','Pedro','m','#a86c43','#6b6b6b',1,'#c96a2b','#3a2414','rede'],
+ ['joao','João','m','#e0a878','#5a3a1a',0,'#e0604f','#fff3e0','pergaminho'],
+ ['paulo','Paulo','m','#b97a50','#3a2414',1,'#3f3a9e','#c9821f','cartas'],
+ ['sara','Sara','f','#c98d62','#d9d9d9',0,'#c9821f','#fff3e0','tenda'],
+ ['miria','Miriã','f','#b97a50','#2b1a10',0,'#e85d1c','#ffc83a','tamborim'],
+ ['debora','Débora','f','#a86c43','#2b1a10',0,'#5f7d2e','#ffc83a','palmeira'],
+ ['rute','Rute','f','#e0a878','#7a3d14',0,'#c9821f','#fff3e0','espigas'],
+ ['ana','Ana','f','#c98d62','#3a2414',0,'#5b7fa6','#fff3e0','bebe'],
+ ['ester','Ester','f','#e0a878','#1d1724',0,'#7b2fa0','#ffc83a','',1],
+ ['maria','Maria','f','#c98d62','#3a2414',0,'#2f6bff','#fff3e0','lirio'],
+ ['marta','Marta','f','#b97a50','#5a3a1a',0,'#c62f45','#fff3e0','jarro'],
+ ['madalena','Maria Madalena','f','#e0a878','#7a3d14',0,'#b5679a','#fff3e0','perfume'],
+ ['lidia','Lídia','f','#c98d62','#2b1a10',0,'#7b2fa0','#c9a0e0','tecido'],
+ ['priscila','Priscila','f','#a86c43','#3a2414',0,'#0e8f8a','#fff3e0','tendap']];
+function persSVG(k){const c=PERS.find(x=>x[0]===k);if(!c)return '';const[,,sx,sk,hc,bd,rb,sh,it,cr]=c;const f=sx==='f';
+ const hairBack=f?`<path d="M22 30c0-14 8-22 18-22s18 8 18 22v26c-4 4-8 4-10 2V34H32v24c-2 2-6 2-10-2z" fill="${hc}"/>`:'';
+ const veil=f?`<path d="M20 30c0-15 9-24 20-24s20 9 20 24l2 30c-6 4-12 2-14 0l-2-26H34l-2 26c-2 2-8 4-14 0z" fill="${sh}" opacity=".95"/>`:'';
+ const hairTop=f?`<path d="M28 26c2-8 6-11 12-11s10 3 12 11c-4-3-8-4-12-4s-8 1-12 4z" fill="${hc}"/>`:`<path d="M26 28c0-10 6-16 14-16s14 6 14 16c-2-4-6-6-14-6s-12 2-14 6z" fill="${hc}"/>`;
+ const beard=bd?`<path d="M28 32c0 10 5 16 12 16s12-6 12-16c-2 4-6 6-12 6s-10-2-12-6z" fill="${hc}"/>`:'';
+ const crown=cr?`<path d="M28 16l4 6 4-8 4 8 4-8 4 8 4-6-2 10H30z" fill="#ffc83a" stroke="#c9821f" stroke-width="1.5" stroke-linejoin="round"/>`:'';
+ return `<svg viewBox="0 0 84 96" aria-hidden="true"><path d="M12 96c0-22 12-38 28-38s28 16 28 38z" fill="${rb}"/><path d="M30 60l10 14 10-14" fill="none" stroke="${sh}" stroke-width="4" stroke-linejoin="round"/>${veil}${hairBack}<circle cx="40" cy="31" r="14" fill="${sk}"/>${hairTop}${beard}<circle cx="35" cy="31" r="1.7" fill="#1d1724"/><circle cx="45" cy="31" r="1.7" fill="#1d1724"/><path d="M36 37c2 2 6 2 8 0" fill="none" stroke="#1d1724" stroke-width="1.4" stroke-linecap="round"/>${crown}${PERS_IT[it]||''}</svg>`}
+
+$('pf-pers-sel').innerHTML+=[['m','Homens'],['f','Mulheres']].map(([g,l])=>`<optgroup label="${l}">${PERS.filter(c=>c[2]===g).map(c=>`<option value="${c[0]}">${c[1]}</option>`).join('')}</optgroup>`).join('');
+function persNome(k){const c=PERS.find(x=>x[0]===k);return c?c[1]:''}
+function rPers(){const k=S.prof.pers,e=$('pf-pers');if(!k||!persNome(k)){e.hidden=true;e.innerHTML='';return}e.hidden=false;e.innerHTML=persSVG(k)+`<small>${esc(persNome(k))}</small>`}
+function rProf(){document.documentElement.style.setProperty('--rfs',(S.prof.fs||18)+'px');$('fs-prev').style.fontSize=(S.prof.fs||18)+'px';if(document.activeElement!==$('pf-bat'))$('pf-bat').value=S.prof.bat||'';const L=S.prof.life;$('pf-life').innerHTML=L?`<div class="life"><small>Meu versículo de vida · ${NAMES[L.b]} ${L.c}:${L.n}</small><p>${esc(L.t)}</p><div class="row" style="gap:8px"><button class="btn line" id="life-card" style="color:var(--hot);min-height:40px">Criar card</button><button class="btn line" data-lp="1" style="color:var(--hot);min-height:40px">Trocar versículo</button></div></div>`:`<div class="life"><small>Meu versículo de vida</small><p style="font-style:normal;font-family:Outfit,sans-serif;font-size:15px">Escolha o versículo que marca a sua vida com Deus.</p><button class="btn hot" data-lp="1" style="min-height:42px">Escolher versículo</button></div>`;avatar($('av'));avatar($('pf'));const n=nm()||acName;$('hello').textContent=n?`Olá, ${n}!`:'Olá!';if(document.activeElement!==$('pf-name'))$('pf-name').value=S.prof.name||'';if(document.activeElement!==$('pf-full'))$('pf-full').value=S.prof.full||'';if(document.activeElement!==$('pf-pers-sel'))$('pf-pers-sel').value=S.prof.pers||'';if(document.activeElement!==$('pf-pers-w'))$('pf-pers-w').value=S.prof.persW||'';rPers()}
 $('av').onclick=()=>show('perfil');
-$('pf-save').onclick=()=>{S.prof={...S.prof,full:$('pf-full').value.trim().replace(/\s+/g,' ')||S.prof.full||'',name:$('pf-name').value.trim()||S.prof.name||'',bat:$('pf-bat').value};save('perfil',100);render();toast('Perfil salvo')};
+$('pf-pers-sel').onchange=()=>{const k=$('pf-pers-sel').value,e=$('pf-pers');if(!k){e.hidden=true;return}e.hidden=false;e.innerHTML=persSVG(k)+`<small>${esc(persNome(k))}</small>`};
+$('pf-save').onclick=()=>{S.prof={...S.prof,full:$('pf-full').value.trim().replace(/\s+/g,' ')||S.prof.full||'',name:$('pf-name').value.trim()||S.prof.name||'',bat:$('pf-bat').value,pers:$('pf-pers-sel').value,persW:$('pf-pers-w').value.trim().slice(0,300)};save('perfil',100);pushMem();render();toast('Perfil salvo')};
 $('fs-m').onclick=()=>{S.prof={...S.prof,fs:Math.max(14,(S.prof.fs||18)-2)};save('perfil',300);rProf()};
 $('fs-p').onclick=()=>{S.prof={...S.prof,fs:Math.min(28,(S.prof.fs||18)+2)};save('perfil',300);rProf()};
 document.addEventListener('click',e=>{if(e.target.id==='life-card'&&S.prof.life){const L=S.prof.life;verseCard(L.t,`${NAMES[L.b]} ${L.c}:${L.n}`)}});
@@ -1379,7 +1447,7 @@ $('o-list').addEventListener('click',e=>{const b=e.target.closest('button');if(!
 /* ---------- modo de teste e cópia de segurança ---------- */
 $('h-test').hidden=TI>=0;
 /* ---------- atualização automática ---------- */
-const APP_V='20261214224209';
+const APP_V='20261214225722';
 async function checkUpd(){
   if(APP_V==='dev'||!/^https?:/.test(location.protocol))return;
   try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const {v}=await r.json();
@@ -1460,7 +1528,7 @@ async function boot(){
     const names=Object.keys(DOCS);
     const snaps=await Promise.race([Promise.all(names.map(n=>db.doc(`data/users/${uid}/${n}`).get())),new Promise((_,r)=>setTimeout(()=>r(0),10000))]);
     cloud=true;
-    snaps.forEach((s,k)=>{const n=names[k];if(s.exists){const d=s.data();if(n==='progress'){S.read=[...(d.read||[])];S.days=[...(d.days||[])];S.best=d.best||0;S.catchN=d.catchN||0;S.skip=d.skip||0;S.r27=!!d.r27}if(n==='notes')S.notes={...(d.n||{})};if(n==='books')S.books=(d.list||[]).map(b=>({...b}));if(n==='pulpito')S.preg=(d.list||[]).map(b=>({...b}));if(n==='jejum'){S.jej=(d.list||[]).map(b=>({...b}));S.live=d.live?{...d.live}:null}if(n==='objetivos')S.goals=(d.list||[]).map(b=>({...b}));if(n==='perfil')S.prof={name:d.name||'',full:d.full||'',photo:d.photo||'',life:d.life?{...d.life}:null,bat:d.bat||'',fs:d.fs||18};if(n==='grifos')S.hl={...(d.m||{})}}else if(!s.metadata.fromCache){const l=DOCS[n]();const has=n==='progress'?l.read.length||l.days.length:n==='notes'?Object.keys(l.n).length:n==='grifos'?Object.keys(l.m).length:n==='perfil'?l.name||l.photo:l.list.length||l.live;if(has)push(n)}});
+    snaps.forEach((s,k)=>{const n=names[k];if(s.exists){const d=s.data();if(n==='progress'){S.read=[...(d.read||[])];S.days=[...(d.days||[])];S.best=d.best||0;S.catchN=d.catchN||0;S.skip=d.skip||0;S.r27=!!d.r27}if(n==='notes')S.notes={...(d.n||{})};if(n==='books')S.books=(d.list||[]).map(b=>({...b}));if(n==='pulpito')S.preg=(d.list||[]).map(b=>({...b}));if(n==='jejum'){S.jej=(d.list||[]).map(b=>({...b}));S.live=d.live?{...d.live}:null}if(n==='objetivos')S.goals=(d.list||[]).map(b=>({...b}));if(n==='perfil')S.prof={name:d.name||'',full:d.full||'',photo:d.photo||'',life:d.life?{...d.life}:null,bat:d.bat||'',fs:d.fs||18,pers:d.pers||'',persW:d.persW||''};if(n==='grifos')S.hl={...(d.m||{})}}else if(!s.metadata.fromCache){const l=DOCS[n]();const has=n==='progress'?l.read.length||l.days.length:n==='notes'?Object.keys(l.n).length:n==='grifos'?Object.keys(l.m).length:n==='perfil'?l.name||l.photo:l.list.length||l.live;if(has)push(n)}});
     try{const ss=await wt(serCol().get(),10000);if(ss){if(ss.docs.length){S.sermons=ss.docs.map(d=>({...d.data(),id:d.id}))}else if(!ss.metadata.fromCache){S.sermons.forEach(x=>pushSer(x.id))}}}catch(e){}
     saveLocal();
   }catch(e){cloud=false}
