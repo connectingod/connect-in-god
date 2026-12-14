@@ -623,7 +623,7 @@ const isPainel=()=>/painel/i.test(location.hash);
 window.addEventListener('hashchange',()=>{if(isPainel()){$('modal').classList.remove('on');show('adm')}});
 function memMeses(){const out={},hoje=now0();for(let m=0;m<12;m++){const r=retroData(m);const ids=[];for(let i=0;i<DAYS;i++)if(dayDate(i).getMonth()===m)ids.push(i);const e=ids.filter(i=>dayDate(i)<=hoje).length;const d=[...new Set(S.days)].filter(x=>x.startsWith(`2027-${pad(m+1)}`)).length;if(r.lid||d)out[String(m+1)]={l:r.lid,f:ids.length,e,c:r.caps,d,s:r.best}}return out}
 function memData(){const x=xpTot(),ua=navigator.userAgent;return {meses:memMeses(),nome:String(S.prof.full||S.prof.name||'').slice(0,60),apelido:String(S.prof.full?(S.prof.name||''):'').slice(0,30),ultimo:Date.now(),leituras:S.read.length,dias:S.days.length,seq:streak(),xp:x,nivel:lvOf(x)+1,aparelho:/iPhone|iPad/.test(ua)?'iPhone':/Android/.test(ua)?'Android':'Computador'}}
-async function pushMem(){const F=FB();if(!F||!fbUser||!fbUser.isAnonymous||!memIni||!booted)return;try{await F.setDoc(F.doc(F.fs,'members',fbUser.uid),{...memData(),inicio:memIni})}catch(e){}}
+async function pushMem(){const F=FB();if(!F||!fbUser||!fbUser.isAnonymous||!memIni||!booted)return;if(String(S.prof.full||'').trim().split(/\s+/).length<2)return;try{await F.setDoc(F.doc(F.fs,'members',fbUser.uid),{...memData(),inicio:memIni})}catch(e){}}
 async function admLogin(){const F=FB();if(!F)return toast('Sem conexão com o servidor. Tente de novo.');try{await F.signInWithPopup(F.auth,new F.GoogleAuthProvider())}catch(e){toast('Não foi possível entrar com o Google.')}}
 async function admSair(){const F=FB();if(!F)return;try{await F.signOut(F.auth)}catch(e){}isAdm=false;$('adm-btn').hidden=true;fbTried=false;loadAdm()}
 let admM=null;
