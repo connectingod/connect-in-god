@@ -1353,7 +1353,7 @@ $('o-list').addEventListener('click',e=>{const b=e.target.closest('button');if(!
 /* ---------- modo de teste e cópia de segurança ---------- */
 $('h-test').hidden=TI>=0;
 /* ---------- atualização automática ---------- */
-const APP_V='20261214185437';
+const APP_V='20261214201235';
 async function checkUpd(){
   if(APP_V==='dev'||!/^https?:/.test(location.protocol))return;
   try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const {v}=await r.json();
@@ -1380,7 +1380,7 @@ const anClose=()=>$('an').classList.remove('on');
 $('an-x').onclick=anClose;$('an').addEventListener('click',e=>{if(e.target.id==='an')anClose()});
 setTimeout(anuncio,2500);
 /* ---------- palavra da semana (vídeo) ---------- */
-const PALAVRAS=[];
+const PALAVRAS=[{id:'palavra-2026-12-14',src:'videos/palavra-2026-12-14.mp4',poster:'videos/palavra-2026-12-14.jpg',titulo:'Palavra da semana',sub:'Uma palavra para começar a semana',de:'2026-12-14T00:00:00-03:00',ate:'2026-12-31T22:00:00-03:00'}];
 let pvAtual=null;
 function rPalavra(){
   const t=Date.now(),p=PALAVRAS.find(x=>t>=Date.parse(x.de)&&t<Date.parse(x.ate)),el=$('h-pv');
