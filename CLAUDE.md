@@ -1,0 +1,57 @@
+# Connect in God 2027 – guia técnico para continuar o trabalho
+
+Leia este guia inteiro antes de mexer no app.
+
+## Sobre o projeto e o dono
+
+- App web de leitura bíblica anual, o "Connect in God 2027", criado por **Roger Oliveira**, líder de jovens. Começou para o grupo de jovens da igreja dele.
+- Plano de 365 dias, de 1º jan a 31 dez de 2027. Dezembro de 2026 é o **período de teste**: em 1º de janeiro as leituras marcadas zeram (função `reset27`). Os outros dados ficam.
+- **Responder sempre em português, sem emojis e sem frases introdutórias.** Roger usa o app no iPhone, pelo ícone da tela inicial.
+- Roger alimenta o app sozinho. A planilha "Cuidando da vida espiritual em 2027" (artefato do Claude) só é atualizada quando ele pedir.
+- Antes de qualquer mudança que mexa no banco (Firestore), avise que ele precisa colar regras novas e mande o texto completo pronto.
+
+## Onde o app está
+
+- Site: **https://connectingod.github.io/connect-in-god/**. É o link oficial para divulgar.
+- Painel do dono: o mesmo link com `#painel` no fim, aberto no Safari. Também abre tocando 5 vezes em "Criado por Roger Oliveira", no fim de **Mais**. Login com o Google `rogeroliveira1243@gmail.com`.
+- Repositório: `connectingod/connect-in-god` (GitHub Pages, branch `main`, raiz). O app do Claude no GitHub está instalado com acesso a todos os repositórios dessa conta.
+- O link antigo, um artefato do Claude (claude.ai/artifact/VuJTTbn6Krj6kpFre5t75D, slug `ea0d50f7-60d3-4fab-a13a-d53bbe682064`), **está abandonado**. Ele não salva dados no iPhone para quem é de fora. Não use.
+
+## Estrutura
+
+- `index.html`: o app inteiro, em um arquivo (HTML, CSS e JS puro). Fontes Outfit e Literata.
+- `books/1.json` a `66.json`: texto da Bíblia Livre (BLIVRE, CC BY 4.0 Brasil), carregado sob demanda.
+- `anuncios/`: imagens de anúncio. Lista `ANUNCIOS` no index.html: `{id, img, de, ate}`. O anúncio aparece uma vez por dia por aparelho, depois das telas de boas-vindas.
+- `videos/`: `apresentacao.mp4`, a versão leve (720p) do vídeo de apresentação, e `apresentacao.jpg`. Lista `PALAVRAS` para o vídeo da "Palavra da semana" na tela Hoje: `{id, src, poster, de, ate}`. A lista "Palavras anteriores" ainda não existe: criar quando chegar o primeiro vídeo oficial.
+- `lembretes/HHMM.ics`: 96 arquivos de agenda (de 15 em 15 min) para o botão "Adicionar à agenda do celular" no iPhone.
+- `version.json` e `const APP_V` no index.html: atualização automática. O app compara as duas versões ao abrir e recarrega se houver nova.
+- `tools/publicar.sh`: **sempre publique por ele**. Ele carimba a versão, confere a sintaxe do JS, faz commit e push.
+- `tools/firestore.rules`: as regras atuais do Firestore, as mesmas publicadas no console.
+- `tools/video/`: roteiro de filmagem (`film3.py`, `w3.html`, `state.py`), trilha (`music.py`) e legendas do vídeo de apresentação. Os caminhos dentro deles apontam para `/tmp/vid` e precisam de ajuste.
+
+## Como publicar
+
+1. Clone o repositório e edite `index.html` (e as pastas de mídia) no próprio clone.
+2. Teste localmente com `python3 -m http.server` e Playwright. O Firebase (gstatic.com) fica bloqueado no ambiente: use stubs de `window.FBX` nos testes.
+3. Rode `tools/publicar.sh "mensagem"`. A atualização chega aos usuários na próxima abertura do app.
+
+## Firebase (projeto `connect-in-god`, plano Spark gratuito, conta do Roger)
+
+- Auth: Anonymous (sem limpeza automática) e Google. Domínio autorizado: `connectingod.github.io`.
+- Firestore (southamerica-east1):
+  - `members/{uid}`: registro para o painel. Campos `nome, apelido, ultimo, leituras, dias, seq, xp, nivel, aparelho, inicio, meses`. Só é gravado depois que a pessoa informa o **nome completo**. A conta Google do admin não é registrada.
+  - `backups/{uid}`: backup automático opcional com Google, com consentimento (LGPD, dados religiosos). Campo `data` com o código `CIG2:` compactado (deflate-raw + base64), mais `at` e `v`.
+- Se mudar os campos enviados, **atualize `tools/firestore.rules`** e mande ao Roger o texto completo para colar em: https://console.firebase.google.com/project/connect-in-god/firestore/databases/-default-/rules
+
+## Funções principais já prontas
+
+Tela Hoje (leitura do dia, versículo do dia com 365 versículos, sequência, nível com "Ver todos os níveis", lembrete de oração às quartas das 22h30 às 22h50), Plano, Conquistas (8 níveis por XP, selos dos 66 livros, medalhas), Jejum, Mais (Meus livros, Púlpito, Pesquisar, Grifos, Lembrete diário, Objetivos, Meu perfil, Como usar o app). Perfil: nome completo e apelido, foto com ajuste de enquadramento, versículo de vida por livro → capítulo → versículo, backup com Google, cópia em arquivo ou código. Cards para compartilhar (Compartilhar ou Salvar imagem). Painel com relatório mensal por pessoa e resumo geral.
+
+Níveis: Semeador 0, Aprendiz 150, Discípulo 400, Servo fiel 800, Atalaia 1.300, Mensageiro 2.000, Embaixador 3.000, Coluna da fé 4.200 XP.
+
+## Pendências e combinados
+
+- Anúncio "período de teste" (`anuncios/periodo-de-teste.jpg`) vai até 30/12/2026 às 10h. Depois disso, esvaziar `ANUNCIOS` e apagar a imagem.
+- Ideia em discussão: **tribos** (3 tribos, escolha travada, troca liberada pelo painel, placar por média ou % do plano, sem ranking individual). Faltam as decisões do Roger: nomes e cores, forma de pontuar, escolha livre ou distribuída, e placar anual ou mensal.
+- Sugestões ainda não feitas: página de privacidade (LGPD) em Mais; aviso no link antigo do Claude.
+- Versão da Bíblia: só a Bíblia Livre. Versões como KJA e ARA têm direitos autorais. Roger decidiu não mexer nisso.

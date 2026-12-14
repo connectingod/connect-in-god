@@ -1,0 +1,40 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 0
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: C,Outfit,50,&H00FFFFFF,&H00FFFFFF,&H00241D16,&H00241D16,-1,0,0,0,100,100,0,0,3,18,0,2,80,80,48,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:01.29,0:00:02.56,C,,0,0,0,,Em 2027,
+Dialogue: 0,0:00:02.56,0:00:04.11,C,,0,0,0,,que tal ler a Bíblia inteira?
+Dialogue: 0,0:00:04.11,0:00:07.45,C,,0,0,0,,O Connect in God é o seu encontro diário com Deus.
+Dialogue: 0,0:00:07.45,0:00:09.90,C,,0,0,0,,Cerca de 15 minutos por dia,
+Dialogue: 0,0:00:09.90,0:00:13.46,C,,0,0,0,,e, no fim do ano, você terá lido as Escrituras de Gênesis a Apocalipse.
+Dialogue: 0,0:00:13.46,0:00:14.87,C,,0,0,0,,Na tela Hoje
+Dialogue: 0,0:00:14.87,0:00:16.64,C,,0,0,0,,está a leitura do dia.
+Dialogue: 0,0:00:16.64,0:00:20.65,C,,0,0,0,,Toque em Ler agora, leia com calma e marque como lido.
+Dialogue: 0,0:00:20.65,0:00:22.24,C,,0,0,0,,Cada passo conta.
+Dialogue: 0,0:00:22.24,0:00:26.43,C,,0,0,0,,Leituras, anotações, jejuns e objetivos rendem XP
+Dialogue: 0,0:00:26.43,0:00:28.11,C,,0,0,0,,e você sobe de nível:
+Dialogue: 0,0:00:28.11,0:00:30.65,C,,0,0,0,,de Semeador até Coluna da fé.
+Dialogue: 0,0:00:30.65,0:00:32.10,C,,0,0,0,,Na aba Conquistas,
+Dialogue: 0,0:00:32.10,0:00:34.99,C,,0,0,0,,você acompanha os selos dos livros da Bíblia,
+Dialogue: 0,0:00:34.99,0:00:38.89,C,,0,0,0,,as medalhas de sequência e tudo o que já alcançou.
+Dialogue: 0,0:00:38.89,0:00:41.77,C,,0,0,0,,Mas o Connect in God não é sobre pontos.
+Dialogue: 0,0:00:41.77,0:00:43.70,C,,0,0,0,,É sobre constância.
+Dialogue: 0,0:00:43.70,0:00:45.93,C,,0,0,0,,A sequência de dias e o plano mostram
+Dialogue: 0,0:00:45.93,0:00:49.89,C,,0,0,0,,onde você tem sido fiel e onde precisa recomeçar.
+Dialogue: 0,0:00:49.89,0:00:51.14,C,,0,0,0,,Ficou para trás?
+Dialogue: 0,0:00:51.14,0:00:54.35,C,,0,0,0,,Coloque as leituras em dia e siga em frente.
+Dialogue: 0,0:00:54.35,0:00:56.03,C,,0,0,0,,Registre seus jejuns,
+Dialogue: 0,0:00:56.03,0:00:58.03,C,,0,0,0,,escreva o que Deus falou com você,
+Dialogue: 0,0:00:58.03,0:01:02.89,C,,0,0,0,,defina seus alvos para o ano e escolha o versículo de vida.
+Dialogue: 0,0:01:02.89,0:01:04.92,C,,0,0,0,,Com o backup automático,
+Dialogue: 0,0:01:04.92,0:01:07.95,C,,0,0,0,,seu progresso fica guardado o ano todo.
+Dialogue: 0,0:01:07.95,0:01:11.52,C,,0,0,0,,Coloque o Connect in God na sua tela inicial do celular
+Dialogue: 0,0:01:11.52,0:01:14.43,C,,0,0,0,,e comece no dia 1º de janeiro.

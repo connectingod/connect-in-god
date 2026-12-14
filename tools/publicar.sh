@@ -1,0 +1,21 @@
+#!/bin/bash
+# Publica o app: carimba a versão (atualização automática), gera version.json, confere o script e faz push.
+# Uso (dentro do clone do repositório): tools/publicar.sh "Mensagem do commit"
+set -e
+cd "$(dirname "$0")/.."
+MSG="${1:-Atualização}"
+V=$(date -u +%Y%m%d%H%M%S)
+python3 - "$V" <<'PY'
+import re,sys
+v=sys.argv[1];s=open('index.html',encoding='utf-8').read()
+s2,n=re.subn(r"const APP_V='[^']*';",f"const APP_V='{v}';",s)
+assert n==1,'APP_V não encontrado';open('index.html','w',encoding='utf-8').write(s2)
+PY
+python3 -c "
+import re;s=open('index.html',encoding='utf-8').read();open('/tmp/_cig.js','w').write(re.findall(r'<script>(.*?)</script>',s,re.S)[-1])"
+node --check /tmp/_cig.js
+printf '{"v":"%s"}\n' "$V" > version.json
+git add -A
+git -c user.name="Connect in God" -c user.email="connectingod@users.noreply.github.com" commit -qm "$MSG"
+git -c push.negotiate=true push origin HEAD 2>&1 | tail -1
+echo "Publicado: versão $V"
