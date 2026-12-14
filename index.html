@@ -292,7 +292,8 @@ h3{font-size:18px;font-weight:700}
       <button class="btn line" id="cl-now" style="color:var(--hot)" hidden>Fazer backup agora</button>
       <button class="btn" id="cl-off" style="background:transparent;color:var(--mute)" hidden>Desativar e apagar o backup da nuvem</button>
     </div>
-    <div class="card fm"><h3>Cópia de segurança</h3>
+    <button type="button" id="bk-show" hidden style="background:none;border:0;color:var(--mute);font:inherit;font-weight:600;text-decoration:underline;padding:4px 4px 14px;cursor:pointer;display:block;margin:0 auto">Cópia manual (sem Google)</button>
+    <div class="card fm" id="bk-card"><h3>Cópia de segurança</h3>
       <p style="margin:0">Guarde uma cópia dos seus dados para não perder nada se trocar de celular ou apagar o ícone. O jeito mais seguro é salvar em arquivo, no app Arquivos ou no Google Drive.</p>
       <button class="btn hot" id="bk-file">Salvar cópia em arquivo</button>
       <button class="btn line" id="bk-copy" style="color:var(--hot)">Copiar código</button>
@@ -660,7 +661,7 @@ async function loadAdm(){
 /* ---------- backup automático (Google) ---------- */
 const clOn=()=>{try{return localStorage.getItem('cig-cloud')==='1'}catch(e){return false}};
 const clSet=v=>{try{v?localStorage.setItem('cig-cloud','1'):localStorage.removeItem('cig-cloud')}catch(e){}};
-let clT=0,clLast=0,clBusy=false;
+let clT=0,clLast=0,clBusy=false,bkOpen=false;
 const clUser=()=>fbUser&&!fbUser.isAnonymous?fbUser:null;
 async function clPush(){const F=FB(),u=clUser();if(!F||!u||!clOn()||clBusy)return false;clBusy=true;
   try{let code=await bkMake();if(code.length>900000){const S0=S;S={...S,prof:{...S.prof,photo:''}};code=await bkMake();S=S0}
@@ -668,7 +669,7 @@ async function clPush(){const F=FB(),u=clUser();if(!F||!u||!clOn()||clBusy)retur
   catch(e){return false}finally{clBusy=false}}
 const clLater=()=>{if(!clOn())return;clearTimeout(clT);clT=setTimeout(clPush,4000)};
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&clOn()){clearTimeout(clT);clPush()}});
-function rCloud(){const on=clOn()&&clUser();$('cl-on').hidden=!!on;$('cl-now').hidden=!on;$('cl-off').hidden=!on;
+function rCloud(){const on=clOn()&&clUser();if(!on)bkOpen=false;$('bk-show').hidden=!on||bkOpen;$('bk-card').hidden=!!on&&!bkOpen;$('cl-on').hidden=!!on;$('cl-now').hidden=!on;$('cl-off').hidden=!on;
   let at=clLast;try{at=at||+localStorage.getItem('cig-cloud-at')||0}catch(e){}
   $('cl-txt').textContent=on?`Backup ativo na conta ${clUser().email||'Google'}. ${at?'Último backup: '+quando(at)+'.':'O primeiro backup será feito em instantes.'} Tudo o que você faz no app é salvo automaticamente.`:'Entre com sua conta Google e seus dados ficam guardados na nuvem. Se trocar de celular ou apagar o ícone, é só entrar de novo com o Google para recuperar tudo.'}
 async function clLogin(){const F=FB();if(!F)throw 'off';const pv=new F.GoogleAuthProvider();
@@ -1168,6 +1169,7 @@ $('bk-file').onclick=async()=>{const code=await bkMake();try{localStorage.setIte
   if(canNative(f)){try{await navigator.share({files:[f]});toast('Escolha "Salvar em Arquivos" para guardar a cópia');return}catch(e){if(e&&e.name==='AbortError')return}}
   try{const u=URL.createObjectURL(f),a=document.createElement('a');a.href=u;a.download=nome;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);toast('Cópia salva nos downloads')}catch(e){toast('Use o botão Copiar código')}};
 $('bk-fin').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{bkApply(await bkRead(await f.text()))}catch(x){toast('Este arquivo não é uma cópia do Connect in God.')}};
+$('bk-show').onclick=()=>{bkOpen=true;rCloud();$('bk-card').scrollIntoView({block:'start',behavior:'smooth'})};
 $('cl-on').onclick=()=>clConsent(()=>clAtivar(false));
 $('cl-now').onclick=async()=>{toast((await clPush())?'Backup feito':'Não foi possível fazer o backup agora')};
 $('cl-off').onclick=()=>modal('falta','Desativar o backup?','A cópia guardada na nuvem será apagada. Seus dados continuam neste celular.','Desativar e apagar',async()=>{const F=FB(),u=clUser();clSet(false);try{if(F&&u)await F.deleteDoc(F.doc(F.fs,'backups',u.uid))}catch(e){}rCloud();toast('Backup desativado')},true);
@@ -1232,7 +1234,7 @@ function reset27(){
 const temDados=()=>S.read.length+S.books.length+S.sermons.length+S.preg.length+S.jej.length+S.goals.length+Object.keys(S.notes).length>0;
 const mesK=()=>'cig-bk-'+todayS.slice(0,7);
 function bkGo(){show('perfil');setTimeout(()=>{const b=$('bk-copy');b.scrollIntoView({block:'center'});b.focus()},150)}
-function bkPrompt(){
+function bkPrompt(){if(clOn())return;
   if(cloud||!temDados())return;
   try{let f=localStorage.getItem('cig-first');if(!f){localStorage.setItem('cig-first',todayS);return}if((now0()-new Date(f+'T00:00'))/864e5<7)return;if(localStorage.getItem(mesK()))return;localStorage.setItem(mesK(),'1')}catch(e){return}
   modal('coroa','Guarde uma cópia dos seus dados','Seus dados ficam salvos só neste aparelho. Uma vez por mês, copie o código de segurança e guarde em um lugar seguro, como as notas do celular. Assim, se trocar de aparelho, você recupera tudo.','Fazer cópia agora',bkGo,'Agora não');
