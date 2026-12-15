@@ -57,7 +57,7 @@ Bíblia ilustrada (desde 15/12/2026): Mais › Bíblia › "Bíblia ilustrada" (
 
 Palavra da semana: quando a pessoa assiste a 90% do vídeo, o aparelho guarda `cig-pv-<id>` no localStorage e o card vira uma linha "Você já assistiu · Rever" (`pvAberto` reabre o vídeo).
 
-Níveis: Semeador 0, Aprendiz 150, Discípulo 400, Servo fiel 800, Atalaia 1.300, Mensageiro 2.000, Embaixador 3.000, Coluna da fé 4.200 XP.
+Níveis: Semeador 0, Aprendiz 150, Discípulo 400, Servo fiel 800, Atalaia 1.300, Mensageiro 2.000, Embaixador 3.000, Coluna da fé 4.200 XP. Cores (`LVS`, desde 15/12/2026): verde, azul-céu, magenta, azul, roxo, laranja, vermelho e dourado.
 
 ## Atualizações de 14/12/2026 (já publicadas)
 
