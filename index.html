@@ -369,7 +369,7 @@ h3{font-size:18px;font-weight:700}
   .res .dot{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px}
   .sw{display:grid;grid-template-columns:repeat(4,48px);gap:12px 16px;justify-content:center;margin:4px 0 14px}
   .sw button{width:48px;height:48px;border-radius:50%;border:3px solid var(--line)}
-  #gr-f{flex-wrap:wrap;gap:2px}#gr-f button{flex:1 1 22%;font-size:13.5px;min-height:40px;padding:0 4px;white-space:nowrap}
+  #gr-f{flex-wrap:wrap;gap:6px;padding:6px}#gr-f button{flex:1 1 22%;font-size:13.5px;min-height:40px;padding:0 4px;white-space:nowrap;display:flex;align-items:center;justify-content:center;gap:5px;border:2px solid transparent;background:var(--t,transparent)}#gr-f button i{width:9px;height:9px;border-radius:50%;background:var(--c);flex:none}#gr-f button.on{background:var(--c);color:#1a1420;border-color:#fff}#gr-f button.on i{background:#1a1420}#gr-f button[data-gf=""]{border-color:var(--line)}#gr-f button[data-gf=""].on{background:var(--ink);color:var(--bg);border-color:var(--ink)}@media(max-width:350px){#gr-f button i{display:none}#gr-f button{font-size:12.5px;padding:0 2px}}
   .sw button.on{border-color:var(--ink)}
   .acts{display:grid;gap:8px}
   </style>
@@ -387,7 +387,7 @@ h3{font-size:18px;font-weight:700}
   <!-- GRIFOS -->
   <section class="view" id="v-grifos">
     <h2>Meus grifos</h2>
-    <div class="seg" id="gr-f"><button class="on" data-gf="">Todos</button><button data-gf="y">Amarelo</button><button data-gf="g">Verde</button><button data-gf="b">Azul</button><button data-gf="p">Roxo</button><button data-gf="k">Rosa</button><button data-gf="r">Vermelho</button><button data-gf="o">Laranja</button></div>
+    <div class="seg" id="gr-f"><button class="on" data-gf="">Todos</button><button data-gf="y" style="--c:#ffc83a;--t:rgba(255,200,58,.20)"><i></i>Amarelo</button><button data-gf="g" style="--c:#3fd49a;--t:rgba(63,212,154,.18)"><i></i>Verde</button><button data-gf="b" style="--c:#5096ff;--t:rgba(80,150,255,.20)"><i></i>Azul</button><button data-gf="p" style="--c:#a678ff;--t:rgba(166,120,255,.22)"><i></i>Roxo</button><button data-gf="k" style="--c:#ff6fb5;--t:rgba(255,111,181,.20)"><i></i>Rosa</button><button data-gf="r" style="--c:#ff4d4d;--t:rgba(255,77,77,.20)"><i></i>Vermelho</button><button data-gf="o" style="--c:#ff9a3d;--t:rgba(255,154,61,.22)"><i></i>Laranja</button></div>
     <p class="lbl">Na leitura, toque em um versículo e escolha uma cor para grifar.</p>
     <div id="gr-list"></div>
   </section>
@@ -1603,7 +1603,7 @@ $('o-list').addEventListener('click',e=>{const b=e.target.closest('button');if(!
 /* ---------- modo de teste e cópia de segurança ---------- */
 $('h-test').hidden=TI>=0;
 /* ---------- atualização automática ---------- */
-const APP_V='20261215133126';
+const APP_V='20261215133731';
 async function checkUpd(){
   if(APP_V==='dev'||!/^https?:/.test(location.protocol))return;
   try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const {v}=await r.json();
