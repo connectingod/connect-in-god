@@ -487,6 +487,7 @@ h3{font-size:18px;font-weight:700}
 .saved{font-size:13px;color:var(--mute);height:18px}
 .modal{position:fixed;inset:0;background:rgba(20,10,20,.55);display:none;place-items:center;z-index:30;padding:16px}
 .modal.on{display:grid}
+.modal,.mbox,.sheet{overscroll-behavior:contain}
 .mbox{background:var(--card);border-radius:28px;padding:28px 22px;max-width:400px;width:100%;text-align:center;animation:pop .35s ease}
 @keyframes pop{from{transform:scale(.9);opacity:0}}
 .mbox svg{width:96px;height:96px}.mbox h3{font-size:24px;margin:10px 0 8px}.mbox p{color:var(--mute);margin:0 0 18px}
@@ -2144,6 +2145,12 @@ $('lp-g').addEventListener('click',async e=>{const t=e.target.closest('button');
   else if(t.dataset.ln){LP.n=+t.dataset.ln;LP.st=3;lpShow()}});
 $('lp-back').onclick=()=>{if(LP.st>0){LP.st--;lpShow()}};
 $('lvs-x').onclick=()=>$('lvs').classList.remove('on');
+/* trava a página de trás enquanto uma janela ou folha está aberta */
+const OVL='.modal.on,.sheet.on,#an.on,#cm.on,#crp.on,#il-sh.on,#iv.on,#lp.on,#prg-sh.on,#ser.on';let lockY=null;
+function syncLock(){const o=!!document.querySelector(OVL),b=document.body.style;
+  if(o&&lockY===null){lockY=window.scrollY;b.position='fixed';b.top=(-lockY)+'px';b.left='0';b.right='0';b.width='100%'}
+  else if(!o&&lockY!==null){const y=lockY;lockY=null;b.position=b.top=b.left=b.right=b.width='';window.scrollTo(0,y)}}
+new MutationObserver(syncLock).observe(document.body,{subtree:true,attributes:true,attributeFilter:['class']});
 $('lp-x').onclick=()=>$('lp').classList.remove('on');
 $('lp-ok').onclick=()=>{const t=clean(LP.bk[LP.c-1][LP.n-1]);S.prof={...S.prof,life:{b:LP.b,c:LP.c,n:LP.n,t}};save('perfil',100);$('lp').classList.remove('on');rProf();toast('Versículo de vida salvo')};
 document.addEventListener('click',e=>{if(e.target.closest('[data-lp]'))lpOpen()});
@@ -2162,7 +2169,7 @@ $('o-list').addEventListener('click',e=>{const b=e.target.closest('button');if(!
 /* ---------- modo de teste e cópia de segurança ---------- */
 $('h-test').hidden=TI>=0;
 /* ---------- atualização automática ---------- */
-const APP_V='20261215194951';
+const APP_V='20261215202705';
 async function checkUpd(){
   if(APP_V==='dev'||!/^https?:/.test(location.protocol))return;
   try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const {v}=await r.json();
