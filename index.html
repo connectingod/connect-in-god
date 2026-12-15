@@ -324,9 +324,6 @@ h3{font-size:18px;font-weight:700}
       <button class="btn" id="pf-save">Salvar perfil</button>
       <p class="lbl" style="margin:0">No dia do aniversário do seu batismo, o app vai celebrar com você. Seu nome, nível, leituras e o personagem escolhido aparecem no painel do líder do grupo. O motivo e os demais dados ficam só com você.</p>
     </div>
-    <div class="card"><label class="row" style="justify-content:space-between;cursor:pointer"><span><h3 style="margin:0">Sons do app</h3><span class="lbl" style="display:block;margin-top:4px">Toque ao marcar a leitura, ao ganhar conquistas, ao subir de nível e na Carta para mim. Com o iPhone no silencioso, o som pode não tocar.</span></span><input type="checkbox" id="pf-som" style="width:26px;height:26px;flex:none;accent-color:var(--hot)"></label></div>
-    <div class="card"><h3>Tamanho da letra da leitura</h3><p class="lbl" style="margin:4px 0 12px">Ajuste o texto bíblico para ler com conforto.</p>
-      <div class="row" style="justify-content:space-between"><button class="btn line" id="fs-m" style="color:var(--hot);min-width:64px" aria-label="Diminuir letra">A−</button><span id="fs-prev" style="font-family:Literata,Georgia,serif;flex:1;text-align:center">No princípio criou Deus os céus e a terra.</span><button class="btn line" id="fs-p" style="color:var(--hot);min-width:64px;font-size:20px" aria-label="Aumentar letra">A+</button></div></div>
     <div class="card fm" id="cl-card"><h3>Backup automático com Google</h3>
       <p style="margin:0" id="cl-txt">Entre com sua conta Google e seus dados ficam guardados na nuvem. Se trocar de celular ou apagar o ícone, é só entrar de novo com o Google para recuperar tudo.</p>
       <p class="lbl" id="cl-warn" style="margin:0">Sem o backup, seus dados ficam só neste celular. Se trocar de aparelho, apagar o ícone ou limpar os dados do navegador, eles se perdem.</p>
@@ -344,6 +341,9 @@ h3{font-size:18px;font-weight:700}
       <button class="btn line" id="bk-rest" style="color:var(--hot)">Restaurar dados</button>
       <p class="lbl" style="margin:0">Restaurar substitui os dados atuais deste aparelho pelos da cópia.</p>
     </div>
+      <div class="card"><label class="row" style="justify-content:space-between;cursor:pointer;flex-wrap:nowrap;gap:14px"><span><h3 style="margin:0">Sons do app</h3><span class="lbl" style="display:block;margin-top:4px">Toque ao marcar a leitura, ao ganhar conquistas, ao subir de nível e na Carta para mim. Com o iPhone no silencioso, o som pode não tocar.</span></span><input type="checkbox" id="pf-som" style="width:26px;height:26px;flex:none;accent-color:var(--hot)"></label></div>
+    <div class="card"><h3>Tamanho da letra da leitura</h3><p class="lbl" style="margin:4px 0 12px">Ajuste o texto bíblico para ler com conforto.</p>
+      <div class="row" style="justify-content:space-between"><button class="btn line" id="fs-m" style="color:var(--hot);min-width:64px" aria-label="Diminuir letra">A−</button><span id="fs-prev" style="font-family:Literata,Georgia,serif;flex:1;text-align:center">No princípio criou Deus os céus e a terra.</span><button class="btn line" id="fs-p" style="color:var(--hot);min-width:64px;font-size:20px" aria-label="Aumentar letra">A+</button></div></div>
   </section>
 
   <style>
@@ -1577,7 +1577,7 @@ $('o-list').addEventListener('click',e=>{const b=e.target.closest('button');if(!
 /* ---------- modo de teste e cópia de segurança ---------- */
 $('h-test').hidden=TI>=0;
 /* ---------- atualização automática ---------- */
-const APP_V='20261215012709';
+const APP_V='20261215012856';
 async function checkUpd(){
   if(APP_V==='dev'||!/^https?:/.test(location.protocol))return;
   try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const {v}=await r.json();
