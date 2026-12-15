@@ -101,16 +101,14 @@ h3{font-size:18px;font-weight:700}
       <div class="row"><button class="btn w" id="h-open">Ler agora</button><button class="btn line" id="h-done" style="color:#fff"></button></div>
     </div>
     <div class="card hj" id="h-jej" hidden></div>
-    <button class="card hretro" id="h-retro" hidden></button>
-    <div class="card carta" id="h-carta"></div>
-    <div class="card pv" id="h-pv" hidden></div>
-    <button class="card lvl" id="lvl" data-go="conq"></button>
-    <div class="card streak"><div class="ico" id="s-ico"></div><div><div class="lbl">Sequência de dias lendo</div><div class="big" id="s-num"></div><div class="lbl" id="s-next"></div></div></div>
-    <div class="q" id="qd"></div>
-    <div class="card verse"><small>Versículo do dia</small><p id="vv"></p><small id="vr"></small><div class="row" style="margin-top:14px"><button class="btn" id="vv-card">Criar card para os stories</button></div></div>
-    <div class="card"><div class="row" style="justify-content:space-between"><div><div class="lbl">Bíblia em 2027</div><div class="big" id="k-pct"></div></div><div class="lbl" id="k-ch" style="text-align:right"></div></div><div class="bar"><i id="k-bar"></i></div><div id="k-book" style="margin-top:10px;font-size:15px"></div></div>
-    <button class="srm" data-go="obj" id="h-obj"></button>
     <div id="pend"></div>
+    <button class="card hretro" id="h-retro" hidden></button>
+    <div id="ct-slot-a"><div class="card carta" id="h-carta"></div></div>
+    <div class="card pv" id="h-pv" hidden></div>
+    <div class="card verse"><small>Versículo do dia</small><p id="vv"></p><small id="vr"></small><div class="row" style="margin-top:14px"><button class="btn" id="vv-card">Criar card para os stories</button></div></div>
+    <button class="card hmini" data-go="conq" aria-label="Ver conquistas"><div class="hm-s"><span class="hm-ic" id="s-ico"></span><span><b id="s-num"></b><small id="s-next"></small></span></div><div class="hm-l" id="lvl"></div></button>
+    <div class="card m27"><div class="row" style="justify-content:space-between;align-items:flex-end"><div><div class="lbl">Meu 2027</div><div class="big" id="k-pct"></div></div><div class="lbl" id="k-ch" style="text-align:right"></div></div><div class="bar"><i id="k-bar"></i></div><div id="k-book" style="margin-top:10px;font-size:15px"></div><button class="hobj" data-go="obj" id="h-obj"></button></div>
+    <div id="ct-slot-b"></div>
     <div class="card" id="cal-card" hidden><h3>Quer um lembrete todo dia?</h3><p class="lbl" style="margin:6px 0 12px">Coloque a leitura no calendário do seu celular e receba o aviso no horário que escolher.</p><div class="row"><button class="btn hot" data-go="lembrete">Criar lembrete</button><button class="btn line" id="cal-no" style="color:var(--mute)">Agora não</button></div></div>
   </section>
 
@@ -266,6 +264,12 @@ h3{font-size:18px;font-weight:700}
   @media(max-width:420px){.goal{grid-template-columns:minmax(0,1fr) 44px}.goal .st2{grid-column:1/-1;order:3}}
   .pf{width:132px;height:132px;border-radius:50%;margin:6px auto 12px;border:4px solid var(--sun);overflow:hidden;background:var(--soft)}
   .pf span{font-size:48px}
+  .hmini{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;text-align:left;font:inherit;color:inherit;cursor:pointer;padding:14px 16px}
+  .hm-s,.hm-l{display:flex;align-items:center;gap:10px;min-width:0}.hm-l{justify-content:flex-end;text-align:right}
+  .hm-ic{display:block;width:40px;height:40px;flex:none}.hm-ic svg{width:40px;height:40px;display:block}
+  .hmini b{display:block;font-size:16px;line-height:1.2}.hmini small{display:block;font-size:12.5px;color:var(--mute);line-height:1.25}
+  .m27 .hobj{display:block;width:100%;text-align:left;margin-top:12px;padding:10px 0 0;border:0;border-top:1px solid var(--line);background:none;color:var(--hot);font:inherit;font-size:15px;cursor:pointer}.m27 .hobj b{color:var(--ink)}
+  .carta.mini{padding:12px 16px}.carta.perto{border:2px solid var(--sun)}.ct-mini{display:flex;align-items:center;gap:12px}.ct-mini svg{width:34px;height:34px;flex:none}.ct-mini b{display:block;font-size:15px}.ct-mini small{display:block;font-size:12.5px;color:var(--mute)}.ct-mini .ct-cnt{margin:0 0 0 auto;font-size:12.5px;white-space:nowrap}
   .carta .ct-top{display:flex;align-items:center;gap:12px}.carta .ct-top svg{width:52px;height:52px;flex:none}.carta h3{font-size:18px;margin:0}.carta .lbl{margin:2px 0 0}
   .carta textarea{width:100%;min-height:150px;border-radius:14px;border:1px solid var(--line);background:var(--bg);padding:12px;font:16px/1.5 Literata,Georgia,serif;margin-top:6px}
   .carta label{display:block;font-size:14px;color:var(--mute);margin-top:10px}.carta input[type=date]{width:100%;margin-top:4px;border-radius:12px;border:1px solid var(--line);background:var(--bg);padding:10px}
@@ -873,14 +877,13 @@ function rHoje(){
   $('h-sub').textContent=`${PLAN[cur].length} capítulos · `+(TI<0?`O plano começa em ${-TI} dia${TI===-1?'':'s'}`:cur===TI?'Leitura de hoje':cur<TI?'Leitura de um dia anterior':'Leitura de um próximo dia')+(S.notes[cur]?' · com anotação':'')+(newBooks(cur).length?` · Começa hoje: ${newBooks(cur).join(', ')}`:'');
   $('h-done').textContent=r?'Lido ✓':'Marcar como lido';
   const n=streak(),m=marco(n),p=prox(n);
-  $('s-ico').innerHTML=m?ICON[m[1]]:ICON.inicio;$('s-num').textContent=`${n} ${n===1?'dia':'dias'}`;
-  $('s-next').textContent=p?`Faltam ${p[0]-n} para: ${p[2]}`:'Todas as conquistas alcançadas';
+  $('s-ico').innerHTML=m?ICON[m[1]]:ICON.inicio;$('s-num').textContent=`${n} ${n===1?'dia seguido':'dias seguidos'}`;
+  $('s-next').textContent=p?(p[0]-n===1?`Falta 1 dia para ${p[2]}`:`Faltam ${p[0]-n} dias para ${p[2]}`):'Todas as conquistas alcançadas';
   const v=VERSES[(Math.max(0,TI)+VERSES.length*100)%VERSES.length];$('vv').textContent=v[0];$('vr').textContent=`${v[1]} · Bíblia Livre`;
   const pct=Math.round(S.read.length/DAYS*100),chs=S.read.reduce((a,i)=>a+PLAN[i].length,0);
   $('k-pct').textContent=pct+'%';$('k-bar').style.width=pct+'%';{const pr=chProg();let cb=-1;for(let b=0;b<66;b++)if(pr[b]>0&&pr[b]<CH[b]){cb=b;break}if(cb<0)cb=pr.findIndex((p,b)=>p<CH[b]);$('k-book').innerHTML=cb>=0?`<span class="lbl">Livro atual:</span> <b>${NAMES[cb]}</b> · ${Math.floor(pr[cb]/CH[cb]*100)}% · faltam ${CH[cb]-pr[cb]} ${CH[cb]-pr[cb]===1?'capítulo':'capítulos'} para o selo`:'Todos os livros concluídos. Glória a Deus!'}$('k-ch').textContent=`${S.read.length} de 365 dias\n${chs} de ${TOT} capítulos`;$('k-ch').style.whiteSpace='pre-line';
   const late=lateList();if(S.catchN>0&&!late.length){S.catchN=0;save('progress');toast('Você colocou tudo em dia. Glória a Deus!')}
   $('pend').innerHTML=catchHTML(late);
-  $('qd').innerHTML=qHTML(cur);
 }
 const newBooks=i=>PLAN[i].filter(([b,c])=>c===1).map(([b])=>NAMES[b]);
 const item=i=>{const d=dayDate(i),r=isRead(i);const cl=r?'done':(i<TI&&i>=(S.skip||0))?'late':i===TI?'today':'';return `<div class="it ${cl}"><div class="n">${i+1}</div><button class="t" data-o="${i}"><b>${esc(label(i))}</b><span>${SEM[d.getDay()]}, ${pad(d.getDate())}/${pad(d.getMonth()+1)}${i===TI?' · hoje':''}${S.notes[i]?'<span class="note-dot">· anotação</span>':''}${newBooks(i).length?'<span class="newb">Novo livro</span>':''}</span></button><button class="chk" data-c="${i}" aria-label="${r?'Desmarcar':'Marcar'} dia ${i+1}">${r?'✓':''}</button></div>`};
@@ -1055,7 +1058,7 @@ function rLvl(){
   const cl=LVS[k][0];
   const body=`<div class="lvhead"><span class="lvic">${lvIcon(k,true)}</span><div><div class="lbl">Seu nível</div><b class="lvname">${LEVELS[k][1]}</b><span class="lvchip" style="background:${cl}">Nível ${k+1} · ${x.toLocaleString('pt-BR')} XP</span></div></div><div class="bar"><i style="width:${pct}%;background:linear-gradient(90deg,color-mix(in srgb,${cl} 55%,#fff),color-mix(in srgb,${cl} 75%,#ffc83a))"></i></div><div class="lbl" style="margin-top:8px">${nx?`Faltam ${(nx[0]-x).toLocaleString('pt-BR')} XP para ${nx[1]}`:'Você alcançou o nível máximo. Glória a Deus!'}</div>`;
   const lk=`<span role="button" tabindex="0" data-lvls="1" style="display:inline-block;margin-top:12px;padding:4px 0;color:var(--hot);font-weight:700;cursor:pointer">Ver todos os níveis ›</span>`;
-  $('lvl').innerHTML=body+lk;
+  $('lvl').innerHTML=`<span class="hm-ic">${lvIcon(k)}</span><span><b>${LEVELS[k][1]}</b><small>Nível ${k+1} · ${x.toLocaleString('pt-BR')} XP</small></span>`;
   $('c-lvl').innerHTML=body+`<div style="margin-top:14px;display:grid;gap:6px">${xpParts().filter(([l,n])=>n>0||!/^(Sermões|Pregações)/.test(l)).map(([l,n,p])=>`<div class="row" style="justify-content:space-between;font-size:15px"><span>${l} <span class="lbl">(${n} × ${p} XP)</span></span><b style="font-size:15px">${(n*p).toLocaleString('pt-BR')} XP</b></div>`).join('')}</div>`+lk;
 }
 function lvlsOpen(){const x=xpTot(),k=lvOf(x);
@@ -1314,9 +1317,10 @@ function abreEm(d){let [y,m,dd]=d.split('-').map(Number);m++;if(m>12){m=1;y++}co
 const diasAte=d=>Math.round((new Date(d+'T12:00')-new Date(todayS+'T12:00'))/864e5);
 let ctEd=false,ctLida=null;
 function rCarta(){
-  const e=$('h-carta');if(!S.cartas)S.cartas=[];const at=S.cartas.find(c=>!c.lida);e.classList.remove('pronta');
+  const e=$('h-carta');if(!S.cartas)S.cartas=[];const at=S.cartas.find(c=>!c.lida);e.classList.remove('pronta','mini','perto');
+  const slot=(!ctEd&&at&&at.abre>todayS&&diasAte(at.abre)>3)?$('ct-slot-b'):$('ct-slot-a');if(e.parentNode!==slot)slot.appendChild(e);
   if(ctEd){e.innerHTML=`<div class="ct-top">${ENV(true)}<div><h3>Carta para mim</h3><p class="lbl">Escreva para você ler daqui a um mês.</p></div></div><label>Data da carta<input type="date" id="ct-d" value="${todayS}" max="${todayS}" min="2026-12-01"></label><label>Sua carta<textarea id="ct-t" maxlength="5000" placeholder="Querido eu, hoje..."></textarea></label><div class="row" style="margin-top:12px"><button class="btn hot" id="ct-ok">Selar carta</button><button class="btn line" id="ct-x" style="color:var(--hot)">Cancelar</button></div>`;return}
-  if(at&&at.abre>todayS){const n=diasAte(at.abre);e.innerHTML=`<div class="ct-top">${ENV(false)}<div><h3>Carta para mim · selada</h3><p class="lbl">Escrita em ${dBR(at.escrita)}. Abre em ${dBR(at.abre)}.</p><span class="ct-cnt">${n===1?'Falta 1 dia':'Faltam '+n+' dias'}</span></div></div>`;return}
+  if(at&&at.abre>todayS){const n=diasAte(at.abre);e.classList.add('mini');if(n<=3)e.classList.add('perto');e.innerHTML=`<div class="ct-mini">${ENV(false)}<span><b>${n<=3?'Sua carta está quase pronta':'Carta selada'}</b><small>Abre em ${dBR(at.abre)}</small></span><span class="ct-cnt">${n===1?'Falta 1 dia':'Faltam '+n+' dias'}</span></div>`;return}
   if(at){e.classList.add('pronta');e.innerHTML=`<div class="ct-top"><span class="pulse" style="display:block">${ENV(false)}</span><div><h3>Você tem uma carta de você mesmo</h3><p class="lbl">Escrita em ${dBR(at.escrita)}.</p></div></div><button class="btn hot" id="ct-open" style="margin-top:12px">Abrir carta</button>`;return}
   const L=ctLida&&S.cartas.find(c=>c.id===ctLida);
   const fim=todayS>=FIM_ANO;
@@ -1520,7 +1524,7 @@ document.addEventListener('click',e=>{if(e.target.closest('[data-lp]'))lpOpen()}
 function rObj(){
   const t=S.goals.length,ok=S.goals.filter(g=>g.st==='y').length,no=S.goals.filter(g=>g.st==='n').length;
   $('o-n').textContent=`${ok} de ${t}`;$('o-s').textContent=`${t-ok-no} em andamento\n${no} não alcançado${no===1?'':'s'}`;$('o-s').style.whiteSpace='pre-line';$('o-bar').style.width=(t?ok/t*100:0)+'%';
-  $('h-obj').innerHTML=`<b>Objetivos para 2027</b><span>${t?`${ok} de ${t} alcançados. Toque para ver.`:'Toque para adicionar seus objetivos do ano.'}</span>`;
+  $('h-obj').innerHTML=t?`Objetivos: <b>${ok} de ${t}</b> alcançados ›`:'Adicionar meus objetivos do ano ›';
   $('o-list').innerHTML=t?S.goals.map(g=>`<div class="goal ${g.st==='y'?'ok':''}"><b>${esc(g.t)}</b><div class="st2"><button class="y ${g.st==='y'?'on':''}" data-gy="${esc(g.id)}" aria-pressed="${g.st==='y'}">Alcançado</button><button class="n ${g.st==='n'?'on':''}" data-gn="${esc(g.id)}" aria-pressed="${g.st==='n'}">Não alcançado</button></div><button class="del" data-gd="${esc(g.id)}" aria-label="Excluir objetivo">×</button></div>`).join(''):'<div class="card"><p class="lbl" style="margin:0">Nenhum objetivo ainda. O que você quer alcançar em 2027?</p></div>';
 }
 $('f-o').addEventListener('submit',e=>{e.preventDefault();const t=$('o-t').value.trim();if(!t)return;S.goals=[...S.goals,{id:'g'+Date.now().toString(36),t,st:''}];$('o-t').value='';save('objetivos');render()});
@@ -1530,7 +1534,7 @@ $('o-list').addEventListener('click',e=>{const b=e.target.closest('button');if(!
 /* ---------- modo de teste e cópia de segurança ---------- */
 $('h-test').hidden=TI>=0;
 /* ---------- atualização automática ---------- */
-const APP_V='20261215004311';
+const APP_V='20261215005710';
 async function checkUpd(){
   if(APP_V==='dev'||!/^https?:/.test(location.protocol))return;
   try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const {v}=await r.json();
