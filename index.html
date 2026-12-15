@@ -318,6 +318,7 @@ h3{font-size:18px;font-weight:700}
       <button class="btn" id="pf-save">Salvar perfil</button>
       <p class="lbl" style="margin:0">No dia do aniversário do seu batismo, o app vai celebrar com você. Seu nome, nível, leituras e o personagem escolhido aparecem no painel do líder do grupo. O motivo e os demais dados ficam só com você.</p>
     </div>
+    <div class="card"><label class="row" style="justify-content:space-between;cursor:pointer"><span><h3 style="margin:0">Sons do app</h3><span class="lbl" style="display:block;margin-top:4px">Toque ao marcar a leitura, ao ganhar conquistas, ao subir de nível e na Carta para mim. Com o iPhone no silencioso, o som pode não tocar.</span></span><input type="checkbox" id="pf-som" style="width:26px;height:26px;flex:none;accent-color:var(--hot)"></label></div>
     <div class="card"><h3>Tamanho da letra da leitura</h3><p class="lbl" style="margin:4px 0 12px">Ajuste o texto bíblico para ler com conforto.</p>
       <div class="row" style="justify-content:space-between"><button class="btn line" id="fs-m" style="color:var(--hot);min-width:64px" aria-label="Diminuir letra">A−</button><span id="fs-prev" style="font-family:Literata,Georgia,serif;flex:1;text-align:center">No princípio criou Deus os céus e a terra.</span><button class="btn line" id="fs-p" style="color:var(--hot);min-width:64px;font-size:20px" aria-label="Aumentar letra">A+</button></div></div>
     <div class="card fm" id="cl-card"><h3>Backup automático com Google</h3>
@@ -667,7 +668,7 @@ const LK='cig-v1';
 let S={read:[],days:[],best:0,catchN:0,skip:0,notes:{},books:[],sermons:[],preg:[],jej:[],live:null,goals:[],cartas:[],prof:{name:'',photo:''},hl:{}};
 try{const l=JSON.parse(localStorage.getItem(LK));if(l)S=Object.assign(S,l)}catch(e){}
 let db=null,uid=null,cloud=false,acName='';
-const DOCS={progress:()=>({read:S.read,days:S.days,best:S.best,catchN:S.catchN||0,skip:S.skip||0,r27:!!S.r27}),notes:()=>({n:S.notes}),books:()=>({list:S.books}),pulpito:()=>({list:S.preg}),jejum:()=>({list:S.jej,live:S.live}),objetivos:()=>({list:S.goals}),perfil:()=>({name:S.prof.name,full:S.prof.full||'',photo:S.prof.photo,life:S.prof.life||null,bat:S.prof.bat||'',fs:S.prof.fs||18,pers:S.prof.pers||'',persW:S.prof.persW||''}),grifos:()=>({m:S.hl}),cartas:()=>({list:S.cartas||[]})};
+const DOCS={progress:()=>({read:S.read,days:S.days,best:S.best,catchN:S.catchN||0,skip:S.skip||0,r27:!!S.r27}),notes:()=>({n:S.notes}),books:()=>({list:S.books}),pulpito:()=>({list:S.preg}),jejum:()=>({list:S.jej,live:S.live}),objetivos:()=>({list:S.goals}),perfil:()=>({name:S.prof.name,full:S.prof.full||'',photo:S.prof.photo,life:S.prof.life||null,bat:S.prof.bat||'',fs:S.prof.fs||18,pers:S.prof.pers||'',persW:S.prof.persW||'',som:S.prof.som!==false}),grifos:()=>({m:S.hl}),cartas:()=>({list:S.cartas||[]})};
 const q={},busy={},again={};
 const saveLocal=()=>{try{localStorage.setItem(LK,JSON.stringify(S))}catch(e){}};
 async function push(name){
@@ -773,7 +774,7 @@ function modal(ico,t,p,btn='Vamos lá',fn=null,cancel=false){if(!/cadastro|Bem-v
 function setRead(i,v){
   const was=isRead(i);if(v===was)return;
   const before=doneBooks();
-  S.read=v?[...S.read,i]:S.read.filter(x=>x!==i);
+  S.read=v?[...S.read,i]:S.read.filter(x=>x!==i);if(v)SOM.play('leitura');
   const Q=[];
   if(v){const after=doneBooks();GRUPOS.forEach(g=>{let a1=true,b1=true;for(let b=g[1];b<=g[2];b++){a1=a1&&after[b];b1=b1&&before[b]}if(a1&&!b1)Q.push([grupoSVG(g),`${g[0]} completo!`,`${nm()?nm()+', você':'Você'} concluiu ${g[1]===g[2]?'o livro':'todos os livros'} desta divisão da Bíblia. Um selo especial agora brilha nas suas conquistas.`,'Glória a Deus'])});after.forEach((d,b)=>{if(d&&!before[b])Q.push([sealSVG(b,true),`Você concluiu ${NAMES[b]}!`,`${nm()?nm()+', você':'Você'} leu os ${CH[b]} ${CH[b]===1?'capítulo':'capítulos'} de ${NAMES[b]}. O selo deste livro agora brilha nas suas conquistas.`,'Glória a Deus']);});
   }
@@ -788,7 +789,22 @@ function setRead(i,v){
   if(Q.length)setTimeout(()=>celebrate(Q),350);
 }
 const CQ=[];let cqOn=false;
-function nextC(){const x=CQ.shift();if(!x){cqOn=false;return}cqOn=true;modalSvg(x[0],x[1],x[2],x[3],()=>setTimeout(nextC,250))}
+/* ---------- sons (gerados no próprio app, sem arquivos) ---------- */
+const SOM=(()=>{let ac=null;
+  const ctx=()=>{if(!ac){const A=window.AudioContext||window.webkitAudioContext;if(!A)return null;ac=new A()}if(ac.state==='suspended')ac.resume().catch(()=>{});return ac};
+  const on=()=>S.prof.som!==false;
+  const tone=(c,f,t,d,type='sine',g=.18,f2=null)=>{const o=c.createOscillator(),v=c.createGain();o.type=type;o.frequency.setValueAtTime(f,c.currentTime+t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,c.currentTime+t+d);v.gain.setValueAtTime(0,c.currentTime+t);v.gain.linearRampToValueAtTime(g,c.currentTime+t+.012);v.gain.exponentialRampToValueAtTime(.0008,c.currentTime+t+d);o.connect(v).connect(c.destination);o.start(c.currentTime+t);o.stop(c.currentTime+t+d+.05)};
+  const sw=(c,t,d,g=.06)=>{const n=c.createBuffer(1,Math.floor(c.sampleRate*d),c.sampleRate),a=n.getChannelData(0);for(let i=0;i<a.length;i++)a[i]=(Math.random()*2-1)*(1-i/a.length);const b=c.createBufferSource(),fl=c.createBiquadFilter(),v=c.createGain();b.buffer=n;fl.type='bandpass';fl.frequency.setValueAtTime(900,c.currentTime+t);fl.frequency.linearRampToValueAtTime(3200,c.currentTime+t+d);v.gain.value=g;b.connect(fl).connect(v).connect(c.destination);b.start(c.currentTime+t)};
+  const P={
+    leitura:c=>{tone(c,880,0,.09,'sine',.12);tone(c,1320,.07,.14,'sine',.1)},
+    conquista:c=>{[1046.5,1318.5,1568,2093].forEach((f,i)=>{tone(c,f,i*.09,.45-i*.05,'triangle',.13);tone(c,f*2,i*.09,.25,'sine',.03)})},
+    nivel:c=>{[[784,0,.14],[1046.5,.13,.14],[1318.5,.26,.14],[1568,.39,.2]].forEach(([f,t,d])=>tone(c,f,t,d,'triangle',.14));[1046.5,1318.5,1568,2093].forEach(f=>tone(c,f,.6,1,'sine',.07));tone(c,523.25,.6,1,'triangle',.08)},
+    carta:c=>{sw(c,0,.35);tone(c,784,.28,.6,'sine',.09);tone(c,1174.7,.42,.7,'sine',.07)}
+  };
+  const unlock=()=>{if(on())ctx()};['touchstart','pointerdown','keydown'].forEach(e=>document.addEventListener(e,unlock,{passive:true}));
+  return {play:k=>{try{if(!on())return;const c=ctx();if(c&&P[k])P[k](c)}catch(e){}},P};
+})();
+function nextC(){const x=CQ.shift();if(!x){cqOn=false;return}cqOn=true;SOM.play(/subiu de nível/.test(x[1])?'nivel':'conquista');modalSvg(x[0],x[1],x[2],x[3],()=>setTimeout(nextC,250))}
 function celebrate(Q){Q.forEach(x=>CQ.push(x));if(!cqOn)nextC()}
 function modalSvg(svg,t,p,btn,fn){modal('',t,p,btn,fn);$('m-ico').innerHTML=svg}
 
@@ -1314,8 +1330,8 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
   if(b.id==='ct-new'){ctEd=true;ctLida=null;rCarta();setTimeout(()=>$('ct-t')&&$('ct-t').focus(),50)}
   else if(b.id==='ct-x'){ctEd=false;rCarta()}
   else if(b.id==='ct-ok'){const t=$('ct-t').value.trim(),d=$('ct-d').value;if(!t){toast('Escreva sua carta antes de selar');return}if(!/^\d{4}-\d{2}-\d{2}$/.test(d)||d>todayS){toast('Escolha uma data até hoje');return}
-    S.cartas=[...(S.cartas||[]),{id:'c'+Date.now(),escrita:d,abre:abreEm(d),txt:t.slice(0,5000),lida:0}];ctEd=false;save('cartas',100);rCarta();toast('Carta selada')}
-  else if(b.id==='ct-open'){const at=S.cartas.find(c=>!c.lida&&c.abre<=todayS);if(!at)return;at.lida=Date.now();ctLida=at.id;save('cartas',100);rCarta();rCartas()}
+    S.cartas=[...(S.cartas||[]),{id:'c'+Date.now(),escrita:d,abre:abreEm(d),txt:t.slice(0,5000),lida:0}];ctEd=false;save('cartas',100);rCarta();SOM.play('carta');toast('Carta selada')}
+  else if(b.id==='ct-open'){const at=S.cartas.find(c=>!c.lida&&c.abre<=todayS);if(!at)return;SOM.play('carta');at.lida=Date.now();ctLida=at.id;save('cartas',100);rCarta();rCartas()}
 });
 function abrirRetro(m){pm=m;rPlano();rRetro();show('plano');setTimeout(()=>$('r-box').scrollIntoView({behavior:'smooth',block:'start'}),250)}
 document.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='r-card'){const d=retroData(rm),st=retroStats(d);const url=await drawCard(x=>{x.fillStyle='#fff';x.font='600 44px Outfit, sans-serif';x.fillText(nm()?`${nm()}, este foi`:'Este foi',90,330);x.font='800 104px Outfit, sans-serif';x.fillText(`Meu ${MESES[rm].toLowerCase()}`,90,450);x.fillText('com Deus',90,560);st.forEach(([l,v],k)=>{const col=k%2,row=Math.floor(k/2),px=90+col*470,py=720+row*190;x.fillStyle='rgba(255,255,255,.16)';x.fillRect(px,py,440,160);x.fillStyle='#ffc83a';x.font='800 72px Outfit, sans-serif';x.fillText(String(v),px+28,py+86);x.fillStyle='#fff';x.font='600 32px Outfit, sans-serif';x.fillText(l,px+28,py+134)})});showCard(url,'')}});
@@ -1428,8 +1444,9 @@ function persSVG(k){const c=PERS.find(x=>x[0]===k);if(!c)return '';const[,,sx,sk
 $('pf-pers-sel').innerHTML+=[['m','Homens'],['f','Mulheres']].map(([g,l])=>`<optgroup label="${l}">${PERS.filter(c=>c[2]===g).map(c=>`<option value="${c[0]}">${c[1]}</option>`).join('')}</optgroup>`).join('');
 function persNome(k){const c=PERS.find(x=>x[0]===k);return c?c[1]:''}
 function rPers(){const k=S.prof.pers,e=$('pf-pers');if(!k||!persNome(k)){e.hidden=true;e.innerHTML='';return}e.hidden=false;e.innerHTML=persSVG(k)+`<small>${esc(persNome(k))}</small>`}
-function rProf(){document.documentElement.style.setProperty('--rfs',(S.prof.fs||18)+'px');$('fs-prev').style.fontSize=(S.prof.fs||18)+'px';if(document.activeElement!==$('pf-bat'))$('pf-bat').value=S.prof.bat||'';const L=S.prof.life;$('pf-life').innerHTML=L?`<div class="life"><small>Meu versículo de vida · ${NAMES[L.b]} ${L.c}:${L.n}</small><p>${esc(L.t)}</p><div class="row" style="gap:8px"><button class="btn line" id="life-card" style="color:var(--hot);min-height:40px">Criar card</button><button class="btn line" data-lp="1" style="color:var(--hot);min-height:40px">Trocar versículo</button></div></div>`:`<div class="life"><small>Meu versículo de vida</small><p style="font-style:normal;font-family:Outfit,sans-serif;font-size:15px">Escolha o versículo que marca a sua vida com Deus.</p><button class="btn hot" data-lp="1" style="min-height:42px">Escolher versículo</button></div>`;avatar($('av'));avatar($('pf'));const n=nm()||acName;$('hello').textContent=n?`Olá, ${n}!`:'Olá!';if(document.activeElement!==$('pf-name'))$('pf-name').value=S.prof.name||'';if(document.activeElement!==$('pf-full'))$('pf-full').value=S.prof.full||'';if(document.activeElement!==$('pf-pers-sel'))$('pf-pers-sel').value=S.prof.pers||'';if(document.activeElement!==$('pf-pers-w'))$('pf-pers-w').value=S.prof.persW||'';rPers()}
+function rProf(){document.documentElement.style.setProperty('--rfs',(S.prof.fs||18)+'px');$('fs-prev').style.fontSize=(S.prof.fs||18)+'px';if(document.activeElement!==$('pf-bat'))$('pf-bat').value=S.prof.bat||'';const L=S.prof.life;$('pf-life').innerHTML=L?`<div class="life"><small>Meu versículo de vida · ${NAMES[L.b]} ${L.c}:${L.n}</small><p>${esc(L.t)}</p><div class="row" style="gap:8px"><button class="btn line" id="life-card" style="color:var(--hot);min-height:40px">Criar card</button><button class="btn line" data-lp="1" style="color:var(--hot);min-height:40px">Trocar versículo</button></div></div>`:`<div class="life"><small>Meu versículo de vida</small><p style="font-style:normal;font-family:Outfit,sans-serif;font-size:15px">Escolha o versículo que marca a sua vida com Deus.</p><button class="btn hot" data-lp="1" style="min-height:42px">Escolher versículo</button></div>`;avatar($('av'));avatar($('pf'));const n=nm()||acName;$('hello').textContent=n?`Olá, ${n}!`:'Olá!';if(document.activeElement!==$('pf-name'))$('pf-name').value=S.prof.name||'';if(document.activeElement!==$('pf-full'))$('pf-full').value=S.prof.full||'';if(document.activeElement!==$('pf-pers-sel'))$('pf-pers-sel').value=S.prof.pers||'';if(document.activeElement!==$('pf-pers-w'))$('pf-pers-w').value=S.prof.persW||'';$('pf-som').checked=S.prof.som!==false;rPers()}
 $('av').onclick=()=>show('perfil');
+$('pf-som').onchange=()=>{S.prof={...S.prof,som:$('pf-som').checked};save('perfil',300);if(S.prof.som)SOM.play('conquista')};
 $('pf-pers-sel').onchange=()=>{const k=$('pf-pers-sel').value,e=$('pf-pers');if(!k){e.hidden=true;return}e.hidden=false;e.innerHTML=persSVG(k)+`<small>${esc(persNome(k))}</small>`};
 $('pf-save').onclick=()=>{S.prof={...S.prof,full:$('pf-full').value.trim().replace(/\s+/g,' ')||S.prof.full||'',name:$('pf-name').value.trim()||S.prof.name||'',bat:$('pf-bat').value,pers:$('pf-pers-sel').value,persW:$('pf-pers-w').value.trim().slice(0,300)};save('perfil',100);pushMem();render();toast('Perfil salvo')};
 $('fs-m').onclick=()=>{S.prof={...S.prof,fs:Math.max(14,(S.prof.fs||18)-2)};save('perfil',300);rProf()};
@@ -1513,7 +1530,7 @@ $('o-list').addEventListener('click',e=>{const b=e.target.closest('button');if(!
 /* ---------- modo de teste e cópia de segurança ---------- */
 $('h-test').hidden=TI>=0;
 /* ---------- atualização automática ---------- */
-const APP_V='20261215003645';
+const APP_V='20261215004311';
 async function checkUpd(){
   if(APP_V==='dev'||!/^https?:/.test(location.protocol))return;
   try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const {v}=await r.json();
@@ -1595,7 +1612,7 @@ async function boot(){
     const names=Object.keys(DOCS);
     const snaps=await Promise.race([Promise.all(names.map(n=>db.doc(`data/users/${uid}/${n}`).get())),new Promise((_,r)=>setTimeout(()=>r(0),10000))]);
     cloud=true;
-    snaps.forEach((s,k)=>{const n=names[k];if(s.exists){const d=s.data();if(n==='progress'){S.read=[...(d.read||[])];S.days=[...(d.days||[])];S.best=d.best||0;S.catchN=d.catchN||0;S.skip=d.skip||0;S.r27=!!d.r27}if(n==='notes')S.notes={...(d.n||{})};if(n==='books')S.books=(d.list||[]).map(b=>({...b}));if(n==='pulpito')S.preg=(d.list||[]).map(b=>({...b}));if(n==='jejum'){S.jej=(d.list||[]).map(b=>({...b}));S.live=d.live?{...d.live}:null}if(n==='objetivos')S.goals=(d.list||[]).map(b=>({...b}));if(n==='perfil')S.prof={name:d.name||'',full:d.full||'',photo:d.photo||'',life:d.life?{...d.life}:null,bat:d.bat||'',fs:d.fs||18,pers:d.pers||'',persW:d.persW||''};if(n==='grifos')S.hl={...(d.m||{})};if(n==='cartas')S.cartas=(d.list||[]).map(c=>({...c}))}else if(!s.metadata.fromCache){const l=DOCS[n]();const has=n==='progress'?l.read.length||l.days.length:n==='notes'?Object.keys(l.n).length:n==='grifos'?Object.keys(l.m).length:n==='perfil'?l.name||l.photo:(l.list||[]).length||l.live;if(has)push(n)}});
+    snaps.forEach((s,k)=>{const n=names[k];if(s.exists){const d=s.data();if(n==='progress'){S.read=[...(d.read||[])];S.days=[...(d.days||[])];S.best=d.best||0;S.catchN=d.catchN||0;S.skip=d.skip||0;S.r27=!!d.r27}if(n==='notes')S.notes={...(d.n||{})};if(n==='books')S.books=(d.list||[]).map(b=>({...b}));if(n==='pulpito')S.preg=(d.list||[]).map(b=>({...b}));if(n==='jejum'){S.jej=(d.list||[]).map(b=>({...b}));S.live=d.live?{...d.live}:null}if(n==='objetivos')S.goals=(d.list||[]).map(b=>({...b}));if(n==='perfil')S.prof={name:d.name||'',full:d.full||'',photo:d.photo||'',life:d.life?{...d.life}:null,bat:d.bat||'',fs:d.fs||18,pers:d.pers||'',persW:d.persW||'',som:d.som!==false};if(n==='grifos')S.hl={...(d.m||{})};if(n==='cartas')S.cartas=(d.list||[]).map(c=>({...c}))}else if(!s.metadata.fromCache){const l=DOCS[n]();const has=n==='progress'?l.read.length||l.days.length:n==='notes'?Object.keys(l.n).length:n==='grifos'?Object.keys(l.m).length:n==='perfil'?l.name||l.photo:(l.list||[]).length||l.live;if(has)push(n)}});
     try{const ss=await wt(serCol().get(),10000);if(ss){if(ss.docs.length){S.sermons=ss.docs.map(d=>({...d.data(),id:d.id}))}else if(!ss.metadata.fromCache){S.sermons.forEach(x=>pushSer(x.id))}}}catch(e){}
     saveLocal();
   }catch(e){cloud=false}
