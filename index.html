@@ -1381,7 +1381,7 @@ const diasAte=d=>Math.round((new Date(d+'T12:00')-new Date(todayS+'T12:00'))/864
 let ctEd=false,ctLida=null;
 function rCarta(){
   const e=$('h-carta');if(!S.cartas)S.cartas=[];const at=S.cartas.find(c=>!c.lida);e.classList.remove('pronta','mini','perto');
-  const slot=(!ctEd&&at&&at.abre>todayS&&diasAte(at.abre)>3)?$('ct-slot-b'):$('ct-slot-a');if(e.parentNode!==slot)slot.appendChild(e);
+  const slot=(!ctEd&&ctAnim!=='selar'&&at&&at.abre>todayS&&diasAte(at.abre)>3)?$('ct-slot-b'):$('ct-slot-a');if(e.parentNode!==slot)slot.appendChild(e);
   if(ctEd){e.innerHTML=`<div class="ct-top">${ENV(true)}<div><h3>Carta para mim</h3><p class="lbl">Escreva para você ler daqui a um mês.</p></div></div><label>Data da carta<input type="date" id="ct-d" value="${todayS}" max="${todayS}" min="2026-12-01"></label><label>Sua carta<textarea id="ct-t" maxlength="5000" placeholder="Querido eu, hoje..."></textarea></label><div class="row" style="margin-top:12px"><button class="btn hot" id="ct-ok">Selar carta</button><button class="btn line" id="ct-x" style="color:var(--hot)">Cancelar</button></div>`;return}
   if(at&&at.abre>todayS){const n=diasAte(at.abre);e.classList.add('mini');if(n<=3)e.classList.add('perto');const an=ctAnim;ctAnim='';e.innerHTML=`<div class="ct-mini">${ENVL(an==='selar'?'stamp':'')}<span><b>${n<=3?'Sua carta está quase pronta':'Carta selada'}</b><small>Abre em ${dBR(at.abre)}</small></span><span class="ct-cnt">${n===1?'Falta 1 dia':'Faltam '+n+' dias'}</span></div>`;return}
   if(at){e.classList.add('pronta');e.innerHTML=`<div class="ct-top"><span class="pulse" style="display:block">${ENVL('')}</span><div><h3>Você tem uma carta de você mesmo</h3><p class="lbl">Escrita em ${dBR(at.escrita)}.</p></div></div><button class="btn hot" id="ct-open" style="margin-top:12px">Abrir carta</button>`;return}
@@ -1397,7 +1397,8 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
   if(b.id==='ct-new'){ctEd=true;ctLida=null;rCarta();setTimeout(()=>$('ct-t')&&$('ct-t').focus(),50)}
   else if(b.id==='ct-x'){ctEd=false;rCarta()}
   else if(b.id==='ct-ok'){const t=$('ct-t').value.trim(),d=$('ct-d').value;if(!t){toast('Escreva sua carta antes de selar');return}if(!/^\d{4}-\d{2}-\d{2}$/.test(d)||d>todayS){toast('Escolha uma data até hoje');return}
-    S.cartas=[...(S.cartas||[]),{id:'c'+Date.now(),escrita:d,abre:abreEm(d),txt:t.slice(0,5000),lida:0}];ctEd=false;save('cartas',100);ctAnim='selar';rCarta();SOM.play('carta');toast('Carta selada')}
+    S.cartas=[...(S.cartas||[]),{id:'c'+Date.now(),escrita:d,abre:abreEm(d),txt:t.slice(0,5000),lida:0}];ctEd=false;save('cartas',100);ctAnim='selar';rCarta();SOM.play('carta');toast('Carta selada');
+    setTimeout(()=>{const e=$('h-carta');if(e.parentNode===$('ct-slot-b'))return;e.style.transition='opacity .35s';e.style.opacity='0';setTimeout(()=>{rCarta();e.style.opacity='';setTimeout(()=>{e.style.transition=''},400)},380)},1700)}
   else if(b.id==='ct-open'){const at=S.cartas.find(c=>!c.lida&&c.abre<=todayS);if(!at||b.disabled)return;b.disabled=true;SOM.play('carta');
     const l=document.querySelector('#h-carta .lacre'),pu=document.querySelector('#h-carta .pulse');if(pu)pu.classList.remove('pulse');
     if(l){l.innerHTML=`<span class="lh a">${LACRE}</span><span class="lh b">${LACRE}</span>`;void l.offsetWidth;l.classList.add('quebra')}
@@ -1600,7 +1601,7 @@ $('o-list').addEventListener('click',e=>{const b=e.target.closest('button');if(!
 /* ---------- modo de teste e cópia de segurança ---------- */
 $('h-test').hidden=TI>=0;
 /* ---------- atualização automática ---------- */
-const APP_V='20261215115339';
+const APP_V='20261215120224';
 async function checkUpd(){
   if(APP_V==='dev'||!/^https?:/.test(location.protocol))return;
   try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const {v}=await r.json();
