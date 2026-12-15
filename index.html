@@ -849,7 +849,7 @@ function setRead(i,v){
 const CQ=[];let cqOn=false;
 /* ---------- sons (gerados no próprio app, sem arquivos) ---------- */
 const SOM=(()=>{let ac=null;
-  const ctx=()=>{if(!ac){const A=window.AudioContext||window.webkitAudioContext;if(!A)return null;ac=new A()}if(ac.state==='suspended')ac.resume().catch(()=>{});return ac};
+  const ctx=()=>{if(!ac){const A=window.AudioContext||window.webkitAudioContext;if(!A)return null;ac=new A()}if(ac.state!=='running')ac.resume().catch(()=>{});return ac};
   const on=()=>S.prof.som!==false;
   const tone=(c,f,t,d,type='sine',g=.18,f2=null)=>{const o=c.createOscillator(),v=c.createGain();o.type=type;o.frequency.setValueAtTime(f,c.currentTime+t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,c.currentTime+t+d);v.gain.setValueAtTime(0,c.currentTime+t);v.gain.linearRampToValueAtTime(g,c.currentTime+t+.012);v.gain.exponentialRampToValueAtTime(.0008,c.currentTime+t+d);o.connect(v).connect(c.destination);o.start(c.currentTime+t);o.stop(c.currentTime+t+d+.05)};
   const sw=(c,t,d,g=.06)=>{const n=c.createBuffer(1,Math.floor(c.sampleRate*d),c.sampleRate),a=n.getChannelData(0);for(let i=0;i<a.length;i++)a[i]=(Math.random()*2-1)*(1-i/a.length);const b=c.createBufferSource(),fl=c.createBiquadFilter(),v=c.createGain();b.buffer=n;fl.type='bandpass';fl.frequency.setValueAtTime(900,c.currentTime+t);fl.frequency.linearRampToValueAtTime(3200,c.currentTime+t+d);v.gain.value=g;b.connect(fl).connect(v).connect(c.destination);b.start(c.currentTime+t)};
@@ -859,7 +859,7 @@ const SOM=(()=>{let ac=null;
     nivel:c=>{[[784,0,.14],[1046.5,.13,.14],[1318.5,.26,.14],[1568,.39,.2]].forEach(([f,t,d])=>tone(c,f,t,d,'triangle',.14));[1046.5,1318.5,1568,2093].forEach(f=>tone(c,f,.6,1,'sine',.07));tone(c,523.25,.6,1,'triangle',.08)},
     carta:c=>{sw(c,0,.35);tone(c,784,.28,.6,'sine',.09);tone(c,1174.7,.42,.7,'sine',.07)}
   };
-  const unlock=()=>{if(on())ctx()};['touchstart','pointerdown','keydown'].forEach(e=>document.addEventListener(e,unlock,{passive:true}));
+  let mudo=false;const unlock=()=>{if(!on())return;const c=ctx();if(c&&!mudo){try{const b=c.createBuffer(1,1,22050),s=c.createBufferSource();s.buffer=b;s.connect(c.destination);s.start(0);mudo=true}catch(e){}}};['touchstart','touchend','pointerdown','pointerup','click','keydown'].forEach(e=>document.addEventListener(e,unlock,{passive:true}));document.addEventListener('visibilitychange',()=>{if(!document.hidden&&ac&&ac.state!=='running')ac.resume().catch(()=>{})});
   return {play:k=>{try{if(!on())return;const c=ctx();if(c&&P[k])P[k](c)}catch(e){}},P};
 })();
 function nextC(){const x=CQ.shift();if(!x){cqOn=false;return}cqOn=true;SOM.play(/subiu de nível/.test(x[1])?'nivel':'conquista');modalSvg(x[0],x[1],x[2],x[3],()=>setTimeout(nextC,250))}
@@ -2156,7 +2156,7 @@ $('o-list').addEventListener('click',e=>{const b=e.target.closest('button');if(!
 /* ---------- modo de teste e cópia de segurança ---------- */
 $('h-test').hidden=TI>=0;
 /* ---------- atualização automática ---------- */
-const APP_V='20261215152153';
+const APP_V='20261215161809';
 async function checkUpd(){
   if(APP_V==='dev'||!/^https?:/.test(location.protocol))return;
   try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const {v}=await r.json();
