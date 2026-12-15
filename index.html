@@ -329,12 +329,13 @@ h3{font-size:18px;font-weight:700}
       <div class="row" style="justify-content:space-between"><button class="btn line" id="fs-m" style="color:var(--hot);min-width:64px" aria-label="Diminuir letra">A−</button><span id="fs-prev" style="font-family:Literata,Georgia,serif;flex:1;text-align:center">No princípio criou Deus os céus e a terra.</span><button class="btn line" id="fs-p" style="color:var(--hot);min-width:64px;font-size:20px" aria-label="Aumentar letra">A+</button></div></div>
     <div class="card fm" id="cl-card"><h3>Backup automático com Google</h3>
       <p style="margin:0" id="cl-txt">Entre com sua conta Google e seus dados ficam guardados na nuvem. Se trocar de celular ou apagar o ícone, é só entrar de novo com o Google para recuperar tudo.</p>
+      <p class="lbl" id="cl-warn" style="margin:0">Sem o backup, seus dados ficam só neste celular. Se trocar de aparelho, apagar o ícone ou limpar os dados do navegador, eles se perdem.</p>
       <button class="btn hot" id="cl-on">Ativar backup automático</button>
       <button class="btn line" id="cl-now" style="color:var(--hot)" hidden>Fazer backup agora</button>
       <button class="btn" id="cl-off" style="background:transparent;color:var(--mute)" hidden>Desativar e apagar o backup da nuvem</button>
     </div>
     <button type="button" id="bk-show" hidden style="background:none;border:0;color:var(--mute);font:inherit;font-weight:600;text-decoration:underline;padding:4px 4px 14px;cursor:pointer;display:block;margin:0 auto">Cópia manual (sem Google)</button>
-    <div class="card fm" id="bk-card"><h3>Cópia de segurança</h3>
+    <div class="card fm" id="bk-card" hidden><h3>Cópia de segurança</h3>
       <p style="margin:0">Guarde uma cópia dos seus dados para não perder nada se trocar de celular ou apagar o ícone. O jeito mais seguro é salvar em arquivo, no app Arquivos ou no Google Drive.</p>
       <button class="btn hot" id="bk-file">Salvar cópia em arquivo</button>
       <button class="btn line" id="bk-copy" style="color:var(--hot)">Copiar código</button>
@@ -391,7 +392,7 @@ h3{font-size:18px;font-weight:700}
   <!-- MAIS -->
   <section class="view" id="v-mais">
     <h2>Mais</h2>
-    <button class="srm" data-go="perfil"><b>Meu perfil</b><span>Nome, foto, personagem favorito, versículo de vida, sons e cópia de segurança.</span></button>
+    <button class="srm" data-go="perfil"><b>Meu perfil</b><span>Nome, foto, personagem favorito, versículo de vida, sons e backup com Google.</span></button>
     <p class="msec">Minha vida com Deus</p>
     <button class="srm" data-go="obj"><b>Objetivos para 2027</b><span>Seus alvos do ano e o que já foi alcançado.</span></button>
     <button class="srm" data-go="cartas"><b>Minhas cartas</b><span>As cartas que você escreveu para você mesmo e já abriu.</span></button>
@@ -743,7 +744,7 @@ async function clPush(){const F=FB(),u=clUser();if(!F||!u||!clOn()||clBusy)retur
   catch(e){return false}finally{clBusy=false}}
 const clLater=()=>{if(!clOn())return;clearTimeout(clT);clT=setTimeout(clPush,4000)};
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&clOn()){clearTimeout(clT);clPush()}});
-function rCloud(){const on=clOn()&&clUser();if(!on)bkOpen=false;$('bk-show').hidden=!on||bkOpen;$('bk-card').hidden=!!on&&!bkOpen;$('cl-on').hidden=!!on;$('cl-now').hidden=!on;$('cl-off').hidden=!on;
+function rCloud(){const on=clOn()&&clUser();bkOpen=false;$('bk-show').hidden=true;$('bk-card').hidden=true;$('cl-warn').hidden=!!on;$('cl-on').hidden=!!on;$('cl-now').hidden=!on;$('cl-off').hidden=!on;
   let at=clLast;try{at=at||+localStorage.getItem('cig-cloud-at')||0}catch(e){}
   $('cl-txt').textContent=on?`Backup ativo na conta ${clUser().email||'Google'}. ${at?'Último backup: '+quando(at)+'.':'O primeiro backup será feito em instantes.'} Tudo o que você faz no app é salvo automaticamente.`:'Entre com sua conta Google e seus dados ficam guardados na nuvem. Se trocar de celular ou apagar o ícone, é só entrar de novo com o Google para recuperar tudo.'}
 async function clLogin(){const F=FB();if(!F)throw 'off';const pv=new F.GoogleAuthProvider();
@@ -1576,7 +1577,7 @@ $('o-list').addEventListener('click',e=>{const b=e.target.closest('button');if(!
 /* ---------- modo de teste e cópia de segurança ---------- */
 $('h-test').hidden=TI>=0;
 /* ---------- atualização automática ---------- */
-const APP_V='20261215012217';
+const APP_V='20261215012709';
 async function checkUpd(){
   if(APP_V==='dev'||!/^https?:/.test(location.protocol))return;
   try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const {v}=await r.json();
@@ -1632,15 +1633,15 @@ function reset27(){
 }
 const temDados=()=>S.read.length+S.books.length+S.sermons.length+S.preg.length+S.jej.length+S.goals.length+Object.keys(S.notes).length>0;
 const mesK=()=>'cig-bk-'+todayS.slice(0,7);
-function bkGo(){show('perfil');setTimeout(()=>{const b=$('bk-copy');b.scrollIntoView({block:'center'});b.focus()},150)}
+function bkGo(){show('perfil');setTimeout(()=>{const b=$('cl-card');b.scrollIntoView({block:'center',behavior:'smooth'})},150)}
 function bkPrompt(){if(clOn())return;
   if(cloud||!temDados())return;
   try{let f=localStorage.getItem('cig-first');if(!f){localStorage.setItem('cig-first',todayS);return}if((now0()-new Date(f+'T00:00'))/864e5<7)return;if(localStorage.getItem(mesK()))return;localStorage.setItem(mesK(),'1')}catch(e){return}
-  modal('coroa','Guarde uma cópia dos seus dados','Seus dados ficam salvos só neste aparelho. Uma vez por mês, copie o código de segurança e guarde em um lugar seguro, como as notas do celular. Assim, se trocar de aparelho, você recupera tudo.','Fazer cópia agora',bkGo,'Agora não');
+  modal('coroa','Proteja seus dados','Seus dados estão salvos só neste celular. Ative o backup automático com sua conta Google e, se trocar de aparelho ou apagar o ícone, é só entrar de novo para recuperar tudo.','Ativar backup',bkGo,'Agora não');
 }
 function modeInfo(){
   if(cloud)return modal('estrela','Salvo na sua conta','Seus dados ficam guardados na sua conta do Claude e aparecem em qualquer aparelho em que você entrar com ela. O criador do app vê apenas seu nome no app, seu nível, quantas leituras você concluiu e a data do último acesso, para acompanhar quem está participando. Suas anotações, grifos, jejuns e demais dados continuam privados.','Entendi');
-  modal('falta','Salvo neste aparelho','Seus dados ficam guardados só neste celular e neste navegador. Se você trocar de aparelho, usar outro navegador ou limpar os dados do navegador, eles se perdem. Para não perder nada, faça uma cópia de segurança no seu perfil.','Fazer cópia agora',bkGo,'Agora não');
+  modal('falta','Salvo neste aparelho','Seus dados ficam guardados só neste celular e neste navegador. Se você trocar de aparelho, usar outro navegador ou limpar os dados do navegador, eles se perdem. Para não perder nada, ative o backup automático com sua conta Google no seu perfil.','Ativar backup',bkGo,'Agora não');
 }
 $('ad-up').onclick=loadAdm;{let n=0,t=0;$('criador').onclick=()=>{clearTimeout(t);t=setTimeout(()=>n=0,1500);if(++n>=5){n=0;show('adm')}}}$('ad-out').onclick=admSair;
 $('mode').onclick=modeInfo;$('mode').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();modeInfo()}};
