@@ -590,9 +590,9 @@ h3{font-size:18px;font-weight:700}
   <div style="display:flex;gap:10px;justify-content:center;padding:14px"><button class="btn line" id="iv-skip" style="color:#fff;border-color:rgba(255,255,255,.5)">Pular</button><button class="btn hot" id="iv-next" hidden>Continuar</button></div>
 </div></div>
 <div class="modal" id="lvs"><div class="mbox" style="text-align:left;max-width:440px;max-height:88vh;overflow:auto">
-  <h3 style="margin:0 0 4px">Os níveis do Connect in God</h3><p class="lbl" style="margin:0 0 14px">Você sobe de nível ganhando XP com leituras, anotações, livros, jejuns, objetivos e sequências de dias.</p>
+  <h3 style="margin:0 0 4px">Os níveis do Connect in God</h3><p class="lbl" style="margin:0 0 14px">Você sobe de nível ganhando XP com leituras, anotações, livros, jejuns, objetivos, sequências de dias e a Palavra da semana.</p>
   <div id="lvs-l"></div>
-  <details style="margin:6px 0 14px"><summary style="cursor:pointer;font-weight:700;color:var(--hot)">Como ganhar XP</summary><div class="lbl" style="line-height:1.8;margin-top:8px">Leitura concluída: 10 XP<br>Anotação: 5 XP<br>Livro lido: 30 XP<br>Sermão criado: 15 XP<br>Pregação registrada: 20 XP<br>Jejum concluído: 25 XP<br>Objetivo alcançado: 30 XP<br>Conquista de sequência: 50 XP<br>Livro da Bíblia concluído: 40 XP</div></details>
+  <details style="margin:6px 0 14px"><summary style="cursor:pointer;font-weight:700;color:var(--hot)">Como ganhar XP</summary><div class="lbl" style="line-height:1.8;margin-top:8px">Leitura concluída: 10 XP<br>Anotação: 5 XP<br>Livro lido: 30 XP<br>Sermão criado: 15 XP<br>Pregação registrada: 20 XP<br>Jejum concluído: 25 XP<br>Objetivo alcançado: 30 XP<br>Conquista de sequência: 50 XP<br>Livro da Bíblia concluído: 40 XP<br>Palavra da semana assistida: 5 XP</div></details>
   <button class="btn hot" id="lvs-x" style="width:100%">Fechar</button>
 </div></div>
 <div class="modal" id="lp"><div class="mbox" style="text-align:left;max-width:460px;max-height:88vh;display:flex;flex-direction:column;padding:18px">
@@ -724,10 +724,10 @@ const CORES=['#ff5a3c','#e0457b','#2f6bff','#7b4bd6','#0e8f8a','#f07818','#4a54d
 const ACC=(()=>{const n=new Date();return n.getFullYear()===2027?CORES[n.getMonth()]:CORES[0]})();
 document.documentElement.style.setProperty('--hot',ACC);
 const LK='cig-v1';
-let S={read:[],days:[],best:0,catchN:0,skip:0,notes:{},books:[],sermons:[],preg:[],jej:[],live:null,goals:[],cartas:[],prof:{name:'',photo:''},hl:{}};
+let S={read:[],days:[],best:0,catchN:0,skip:0,notes:{},books:[],sermons:[],preg:[],jej:[],live:null,goals:[],cartas:[],pv:[],prof:{name:'',photo:''},hl:{}};
 try{const l=JSON.parse(localStorage.getItem(LK));if(l)S=Object.assign(S,l)}catch(e){}
 let db=null,uid=null,cloud=false,acName='';
-const DOCS={progress:()=>({read:S.read,days:S.days,best:S.best,catchN:S.catchN||0,skip:S.skip||0,r27:!!S.r27}),notes:()=>({n:S.notes}),books:()=>({list:S.books}),pulpito:()=>({list:S.preg}),jejum:()=>({list:S.jej,live:S.live}),objetivos:()=>({list:S.goals}),perfil:()=>({name:S.prof.name,full:S.prof.full||'',photo:S.prof.photo,life:S.prof.life||null,bat:S.prof.bat||'',fs:S.prof.fs||18,pers:S.prof.pers||'',persW:S.prof.persW||'',som:S.prof.som!==false}),grifos:()=>({m:S.hl}),cartas:()=>({list:S.cartas||[]})};
+const DOCS={progress:()=>({read:S.read,days:S.days,best:S.best,catchN:S.catchN||0,skip:S.skip||0,r27:!!S.r27,pv:S.pv||[]}),notes:()=>({n:S.notes}),books:()=>({list:S.books}),pulpito:()=>({list:S.preg}),jejum:()=>({list:S.jej,live:S.live}),objetivos:()=>({list:S.goals}),perfil:()=>({name:S.prof.name,full:S.prof.full||'',photo:S.prof.photo,life:S.prof.life||null,bat:S.prof.bat||'',fs:S.prof.fs||18,pers:S.prof.pers||'',persW:S.prof.persW||'',som:S.prof.som!==false}),grifos:()=>({m:S.hl}),cartas:()=>({list:S.cartas||[]})};
 const q={},busy={},again={};
 const saveLocal=()=>{try{localStorage.setItem(LK,JSON.stringify(S))}catch(e){}};
 async function push(name){
@@ -1122,7 +1122,7 @@ const clk=setInterval(()=>{if(S.live)document.querySelectorAll('.jclk').forEach(
 
 /* ---------- níveis ---------- */
 const LEVELS=[[0,'Semeador'],[150,'Aprendiz'],[400,'Discípulo'],[800,'Servo fiel'],[1300,'Testemunha'],[2000,'Luz do mundo'],[3000,'Atalaia'],[4200,'Mensageiro'],[5000,'Embaixador'],[5800,'Bom soldado'],[6700,'Coluna da fé'],[8000,'Coroa da vida']];
-function xpParts(){const notes=Object.values(S.notes).filter(t=>t&&t.trim()).length,best=Math.max(S.best,streak());return [['Leituras concluídas',S.read.length,10],['Anotações',notes,5],['Livros lidos',S.books.filter(b=>b.s==='Lido').length,30],['Sermões criados',S.sermons.filter(x=>(x.t||'').trim()).length,15],['Pregações registradas',S.preg.length,20],['Jejuns concluídos',S.jej.length,25],['Objetivos alcançados',S.goals.filter(g=>g.st==='y').length,30],['Conquistas de sequência',MARCOS.filter(m=>best>=m[0]).length,50],['Livros da Bíblia concluídos',doneBooks().filter(Boolean).length,40]]}
+function xpParts(){const notes=Object.values(S.notes).filter(t=>t&&t.trim()).length,best=Math.max(S.best,streak());return [['Leituras concluídas',S.read.length,10],['Anotações',notes,5],['Livros lidos',S.books.filter(b=>b.s==='Lido').length,30],['Sermões criados',S.sermons.filter(x=>(x.t||'').trim()).length,15],['Pregações registradas',S.preg.length,20],['Jejuns concluídos',S.jej.length,25],['Objetivos alcançados',S.goals.filter(g=>g.st==='y').length,30],['Conquistas de sequência',MARCOS.filter(m=>best>=m[0]).length,50],['Livros da Bíblia concluídos',doneBooks().filter(Boolean).length,40],['Palavras da semana assistidas',(S.pv||[]).length,5]]}
 const xpTot=()=>xpParts().reduce((a,[,n,p])=>a+n*p,0);
 const LVS=[
  ['#3fbf6f','<path d="M14 46h36" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/><ellipse cx="32" cy="42" rx="7" ry="4.5" fill="#fff"/><path d="M32 38V26" stroke="#fff" stroke-width="3" stroke-linecap="round"/><path d="M32 28c0-7 5-10 11-10-1 7-5 10-11 10zM32 31c0-6-4-9-9-9 1 6 4 9 9 9z" fill="#fff"/>'],
@@ -2173,7 +2173,7 @@ $('o-list').addEventListener('click',e=>{const b=e.target.closest('button');if(!
 /* ---------- modo de teste e cópia de segurança ---------- */
 $('h-test').hidden=TI>=0;
 /* ---------- atualização automática ---------- */
-const APP_V='20261215202852';
+const APP_V='20261215205950';
 async function checkUpd(){
   if(APP_V==='dev'||!/^https?:/.test(location.protocol))return;
   try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const {v}=await r.json();
@@ -2211,8 +2211,14 @@ function rPalavra(){
   if(mini){el.innerHTML=`<button class="pv-mini" id="pv-rever"><span class="pv-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="var(--hot)"/><path d="M10 8l6 4-6 4z" fill="#fff"/></svg></span><span><small>${esc(p.titulo)}</small><b>Você já assistiu</b></span><span class="pv-rv">Rever</span></button>`;el.hidden=false;return}
   el.innerHTML=`<small>${esc(p.titulo)}</small><h3>${esc(p.sub)}</h3><p>Assista e medite na Palavra antes da leitura de hoje.</p><video controls playsinline preload="metadata" poster="${esc(p.poster)}" src="${esc(p.src)}"></video>`;
   el.hidden=false;
-  const v=el.querySelector('video'),marca=()=>{try{localStorage.setItem('cig-pv-'+p.id,'1')}catch(e){}};
-  v.addEventListener('ended',marca);v.addEventListener('timeupdate',()=>{if(v.duration&&v.currentTime/v.duration>=.9)marca()});
+  const v=el.querySelector('video');let visto=0,ult=null,deu=false;
+  const marca=()=>{try{localStorage.setItem('cig-pv-'+p.id,'1')}catch(e){}
+    if(deu)return;deu=true;S.pv=S.pv||[];if(S.pv.some(x=>x.id===p.id))return;
+    S.pv=[...S.pv,{id:p.id,at:todayS}];save('progress',100);toast('+5 XP · Palavra da semana');rLvl();lvCheck()};
+  /* só conta o tempo realmente assistido: pular para o fim não vale */
+  v.addEventListener('seeking',()=>{ult=null});
+  v.addEventListener('timeupdate',()=>{const c=v.currentTime;if(ult!==null&&!v.seeking){const d=c-ult;if(d>0&&d<1.5)visto+=d}ult=c;
+    if(v.duration&&visto>=v.duration*.9)marca()});
   if(pvAberto)setTimeout(()=>{const r=v.play();if(r&&r.catch)r.catch(()=>{})},50);
 }
 let pvAberto=false;
@@ -2232,7 +2238,7 @@ function reset27(){
   if(TI<0||S.r27)return false;
   const pre=S.days.some(d=>d<'2027-01-01');S.r27=true;
   if(pre){S.read=[];S.days=S.days.filter(d=>d>='2027-01-01');S.best=0;S.catchN=0;S.skip=0;try{localStorage.removeItem('cig-lv')}catch(e){}}
-  const nc=(S.cartas||[]).length;S.cartas=(S.cartas||[]).filter(c=>c.escrita>='2027-01-01');if(S.cartas.length!==nc)save('cartas',100);
+  S.pv=(S.pv||[]).filter(x=>x.at>='2027-01-01');const nc=(S.cartas||[]).length;S.cartas=(S.cartas||[]).filter(c=>c.escrita>='2027-01-01');if(S.cartas.length!==nc)save('cartas',100);
   save('progress',100);return pre;
 }
 const temDados=()=>S.read.length+S.books.length+S.sermons.length+S.preg.length+S.jej.length+S.goals.length+Object.keys(S.notes).length>0;
@@ -2263,7 +2269,7 @@ async function boot(){
     const names=Object.keys(DOCS);
     const snaps=await Promise.race([Promise.all(names.map(n=>db.doc(`data/users/${uid}/${n}`).get())),new Promise((_,r)=>setTimeout(()=>r(0),10000))]);
     cloud=true;
-    snaps.forEach((s,k)=>{const n=names[k];if(s.exists){const d=s.data();if(n==='progress'){S.read=[...(d.read||[])];S.days=[...(d.days||[])];S.best=d.best||0;S.catchN=d.catchN||0;S.skip=d.skip||0;S.r27=!!d.r27}if(n==='notes')S.notes={...(d.n||{})};if(n==='books')S.books=(d.list||[]).map(b=>({...b}));if(n==='pulpito')S.preg=(d.list||[]).map(b=>({...b}));if(n==='jejum'){S.jej=(d.list||[]).map(b=>({...b}));S.live=d.live?{...d.live}:null}if(n==='objetivos')S.goals=(d.list||[]).map(b=>({...b}));if(n==='perfil')S.prof={name:d.name||'',full:d.full||'',photo:d.photo||'',life:d.life?{...d.life}:null,bat:d.bat||'',fs:d.fs||18,pers:d.pers||'',persW:d.persW||'',som:d.som!==false};if(n==='grifos')S.hl={...(d.m||{})};if(n==='cartas')S.cartas=(d.list||[]).map(c=>({...c}))}else if(!s.metadata.fromCache){const l=DOCS[n]();const has=n==='progress'?l.read.length||l.days.length:n==='notes'?Object.keys(l.n).length:n==='grifos'?Object.keys(l.m).length:n==='perfil'?l.name||l.photo:(l.list||[]).length||l.live;if(has)push(n)}});
+    snaps.forEach((s,k)=>{const n=names[k];if(s.exists){const d=s.data();if(n==='progress'){S.read=[...(d.read||[])];S.days=[...(d.days||[])];S.best=d.best||0;S.catchN=d.catchN||0;S.skip=d.skip||0;S.r27=!!d.r27;S.pv=(d.pv||[]).map(x=>({...x}))}if(n==='notes')S.notes={...(d.n||{})};if(n==='books')S.books=(d.list||[]).map(b=>({...b}));if(n==='pulpito')S.preg=(d.list||[]).map(b=>({...b}));if(n==='jejum'){S.jej=(d.list||[]).map(b=>({...b}));S.live=d.live?{...d.live}:null}if(n==='objetivos')S.goals=(d.list||[]).map(b=>({...b}));if(n==='perfil')S.prof={name:d.name||'',full:d.full||'',photo:d.photo||'',life:d.life?{...d.life}:null,bat:d.bat||'',fs:d.fs||18,pers:d.pers||'',persW:d.persW||'',som:d.som!==false};if(n==='grifos')S.hl={...(d.m||{})};if(n==='cartas')S.cartas=(d.list||[]).map(c=>({...c}))}else if(!s.metadata.fromCache){const l=DOCS[n]();const has=n==='progress'?l.read.length||l.days.length:n==='notes'?Object.keys(l.n).length:n==='grifos'?Object.keys(l.m).length:n==='perfil'?l.name||l.photo:(l.list||[]).length||l.live;if(has)push(n)}});
     try{const ss=await wt(serCol().get(),10000);if(ss){if(ss.docs.length){S.sermons=ss.docs.map(d=>({...d.data(),id:d.id}))}else if(!ss.metadata.fromCache){S.sermons.forEach(x=>pushSer(x.id))}}}catch(e){}
     saveLocal();
   }catch(e){cloud=false}
