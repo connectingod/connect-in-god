@@ -39,7 +39,7 @@ Leia este guia inteiro antes de mexer no app.
 
 - Auth: Anonymous (sem limpeza automática) e Google. Domínio autorizado: `connectingod.github.io`.
 - Firestore (southamerica-east1):
-  - `members/{uid}`: registro para o painel. Campos `nome, apelido, ultimo, leituras, dias, seq, xp, nivel, aparelho, inicio, meses`. Só é gravado depois que a pessoa informa o **nome completo**. A conta Google do admin não é registrada.
+  - `members/{uid}`: registro para o painel. Campos `nome, apelido, personagem, ultimo, leituras, dias, seq, xp, nivel, aparelho, inicio, meses`. O campo `personagem` (nome do personagem favorito da Bíblia) foi incluído em 14/12/2026; as regras já estão atualizadas. Só é gravado depois que a pessoa informa o **nome completo**. A conta Google do admin não é registrada.
   - `backups/{uid}`: backup automático opcional com Google, com consentimento (LGPD, dados religiosos). Campo `data` com o código `CIG2:` compactado (deflate-raw + base64), mais `at` e `v`.
 - Se mudar os campos enviados, **atualize `tools/firestore.rules`** e mande ao Roger o texto completo para colar em: https://console.firebase.google.com/project/connect-in-god/firestore/databases/-default-/rules
 
@@ -50,6 +50,20 @@ Tela Hoje (leitura do dia, versículo do dia com 365 versículos, sequência, n�
 Carta para mim (tela Hoje): a pessoa escreve uma carta com data (padrão hoje), ela fica selada no card com contagem de dias e abre um mês depois (`abreEm`); cartas de dezembro de 2027 abrem em 31/12. Lidas ficam em Mais › Minhas cartas (`S.cartas`). Só no aparelho e no backup Google, não vai ao painel. Cartas de 2026 são apagadas pelo `reset27`.
 
 Níveis: Semeador 0, Aprendiz 150, Discípulo 400, Servo fiel 800, Atalaia 1.300, Mensageiro 2.000, Embaixador 3.000, Coluna da fé 4.200 XP.
+
+## Atualizações de 14/12/2026 (já publicadas)
+
+- Pesquisa: cache dos livros no aparelho, falha parcial tratada, destaque corrigido, 33 temas prontos em ordem alfabética, busca por referência (ex.: "João 3:16", "Sl 23"), opção "Só a palavra inteira" e botão "Mostrar mais".
+- Conquistas: 12 conquistas de sequência (3 a 365 dias, "Ano inteiro" no fim), ícones animados só quando ganhos, medalhas de livros redesenhadas (máximo 25), selos organizados em 10 divisões da Bíblia, atalhos fixos no topo (Nível, Sequência, Livros, Selos).
+- Níveis: cada um com cor e símbolo; barra de XP em degradê; emblema do nível na foto de perfil.
+- Perfil: personagem favorito (24 opções, sem Deus, Jesus e Espírito Santo); o motivo fica só no aparelho. Seção "Ajustes" no fim, com sons do app e tamanho da letra.
+- Sons gerados no app: leitura, conquista, subir de nível e Carta para mim, com opção de desligar.
+- Carta para mim (tela Hoje): selada por um mês com contagem; sobe ao topo quando faltam 3 dias; cartas lidas em Mais › Minhas cartas; cartas de 2026 zeram em 1º/1.
+- Tela Hoje reorganizada: leitura, sequência e nível, avisos, Palavra da semana, versículo do dia, card "Meu 2027", carta selada. A pergunta do dia saiu da Hoje e continua dentro da leitura.
+- Retrospectiva do mês foi para a tela Plano; aviso na Hoje nos dias 1 a 3 de cada mês.
+- Aba Mais em seções: Meu perfil; Minha vida com Deus; Bíblia; Configurações. Passo a passo "Como usar o app" com 7 telas.
+- Versículo do dia revisado: trechos que dependiam do contexto viraram faixas.
+- Palavra da semana: vídeo de 14/12 no ar até 31/12/2026 às 22h.
 
 ## Pendências e combinados
 
