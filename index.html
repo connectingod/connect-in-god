@@ -105,11 +105,11 @@ h3{font-size:18px;font-weight:700}
     <div class="card hj" id="h-jej" hidden></div>
     <div id="pend"></div>
     <button class="card hretro" id="h-retro" hidden></button>
-    <div id="ct-slot-a"><div class="card carta" id="h-carta"></div></div>
+    <div id="ct-slot-a"></div>
     <div class="card pv" id="h-pv" hidden></div>
     <div class="card verse"><small>Versículo do dia</small><p id="vv"></p><small id="vr"></small><div class="row" style="margin-top:14px"><button class="btn" id="vv-card">Criar card para os stories</button></div></div>
     <div class="card m27"><div class="row" style="justify-content:space-between;align-items:flex-end"><div><div class="lbl">Meu 2027</div><div class="big" id="k-pct"></div></div><div class="lbl" id="k-ch" style="text-align:right"></div></div><div class="bar"><i id="k-bar"></i></div><div id="k-book" style="margin-top:10px;font-size:15px"></div><button class="hobj" data-go="obj" id="h-obj"></button></div>
-    <div id="ct-slot-b"></div>
+    <div id="ct-slot-b"><div class="card carta" id="h-carta"></div></div>
     <div class="card" id="cal-card" hidden><h3>Quer um lembrete todo dia?</h3><p class="lbl" style="margin:6px 0 12px">Coloque a leitura no calendário do seu celular e receba o aviso no horário que escolher.</p><div class="row"><button class="btn hot" data-go="lembrete">Criar lembrete</button><button class="btn line" id="cal-no" style="color:var(--mute)">Agora não</button></div></div>
   </section>
 
@@ -238,6 +238,7 @@ h3{font-size:18px;font-weight:700}
   .pv h3{font-size:21px;margin:4px 0 4px}
   .pv p{color:var(--mute);font-size:14.5px;margin:0 0 12px}
   .pv video{display:block;width:100%;aspect-ratio:16/9;border-radius:16px;background:#000}
+  .pv.mini{padding:0}.pv-mini{display:flex;align-items:center;gap:12px;width:100%;padding:12px 16px;background:none;border:0;color:inherit;font:inherit;text-align:left;cursor:pointer}.pv-ic svg{width:34px;height:34px;display:block}.pv-mini small{margin:0}.pv-mini b{display:block;font-size:15px}.pv-rv{margin-left:auto;color:var(--hot);font-weight:700;font-size:14.5px}
   .testb{border:2px dashed var(--hot);border-radius:16px;padding:10px 14px;margin:0 0 12px;font-size:14px;line-height:1.4;color:var(--mute)}
   .testb b{color:var(--hot)}
   #mode{cursor:pointer;text-decoration:underline dotted;text-underline-offset:3px}
@@ -283,7 +284,7 @@ h3{font-size:18px;font-weight:700}
   .ct-cnt{display:inline-block;background:var(--hot);color:#fff;font-weight:800;border-radius:999px;padding:3px 12px;font-size:14px;margin-top:8px}
   .carta.pronta{border:2px solid var(--sun)}
   .lacre-env{position:relative;display:block;flex:none;width:52px;height:52px}.lacre-env>svg{width:100%!important;height:100%!important;display:block}
-  .ct-mini .lacre-env{width:58px;height:58px}
+  .ct-mini .lacre-env{width:52px;height:52px}.ct-mini>span:nth-child(2){flex:1 1 auto;min-width:0}.ct-mini .ct-cnt{flex:none}
   .lacre{position:absolute;left:50%;top:56%;width:54%;height:54%;transform:translate(-50%,-50%);display:block;filter:drop-shadow(0 1px 1.5px rgba(0,0,0,.35))}
   .lacre svg{width:100%!important;height:100%!important;display:block}
   .lacre.stamp{animation:stamp .7s cubic-bezier(.2,.9,.3,1.2) both}
@@ -1381,7 +1382,7 @@ const diasAte=d=>Math.round((new Date(d+'T12:00')-new Date(todayS+'T12:00'))/864
 let ctEd=false,ctLida=null;
 function rCarta(){
   const e=$('h-carta');if(!S.cartas)S.cartas=[];const at=S.cartas.find(c=>!c.lida);e.classList.remove('pronta','mini','perto');
-  const slot=(!ctEd&&ctAnim!=='selar'&&at&&at.abre>todayS&&diasAte(at.abre)>3)?$('ct-slot-b'):$('ct-slot-a');if(e.parentNode!==slot)slot.appendChild(e);
+  if(!ctEd&&ctAnim!=='selar'){const topo=at?(at.abre<=todayS||diasAte(at.abre)<=3):!!(ctLida&&S.cartas.find(c=>c.id===ctLida));const slot=topo?$('ct-slot-a'):$('ct-slot-b');if(e.parentNode!==slot)slot.appendChild(e)}
   if(ctEd){e.innerHTML=`<div class="ct-top">${ENV(true)}<div><h3>Carta para mim</h3><p class="lbl">Escreva para você ler daqui a um mês.</p></div></div><label>Data da carta<input type="date" id="ct-d" value="${todayS}" max="${todayS}" min="2026-12-01"></label><label>Sua carta<textarea id="ct-t" maxlength="5000" placeholder="Querido eu, hoje..."></textarea></label><div class="row" style="margin-top:12px"><button class="btn hot" id="ct-ok">Selar carta</button><button class="btn line" id="ct-x" style="color:var(--hot)">Cancelar</button></div>`;return}
   if(at&&at.abre>todayS){const n=diasAte(at.abre);e.classList.add('mini');if(n<=3)e.classList.add('perto');const an=ctAnim;ctAnim='';e.innerHTML=`<div class="ct-mini">${ENVL(an==='selar'?'stamp':'')}<span><b>${n<=3?'Sua carta está quase pronta':'Carta selada'}</b><small>Abre em ${dBR(at.abre)}</small></span><span class="ct-cnt">${n===1?'Falta 1 dia':'Faltam '+n+' dias'}</span></div>`;return}
   if(at){e.classList.add('pronta');e.innerHTML=`<div class="ct-top"><span class="pulse" style="display:block">${ENVL('')}</span><div><h3>Você tem uma carta de você mesmo</h3><p class="lbl">Escrita em ${dBR(at.escrita)}.</p></div></div><button class="btn hot" id="ct-open" style="margin-top:12px">Abrir carta</button>`;return}
@@ -1601,7 +1602,7 @@ $('o-list').addEventListener('click',e=>{const b=e.target.closest('button');if(!
 /* ---------- modo de teste e cópia de segurança ---------- */
 $('h-test').hidden=TI>=0;
 /* ---------- atualização automática ---------- */
-const APP_V='20261215120224';
+const APP_V='20261215122802';
 async function checkUpd(){
   if(APP_V==='dev'||!/^https?:/.test(location.protocol))return;
   try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const {v}=await r.json();
@@ -1633,10 +1634,18 @@ let pvAtual=null;
 function rPalavra(){
   const t=Date.now(),p=PALAVRAS.find(x=>t>=Date.parse(x.de)&&t<Date.parse(x.ate)),el=$('h-pv');
   if(!p){if(pvAtual){el.innerHTML='';pvAtual=null}el.hidden=true;return}
-  if(pvAtual===p.id)return;pvAtual=p.id;
+  let vista=false;try{vista=localStorage.getItem('cig-pv-'+p.id)==='1'}catch(e){}
+  const mini=vista&&!pvAberto,k=p.id+(mini?':m':':f');if(pvAtual===k)return;pvAtual=k;
+  el.classList.toggle('mini',mini);
+  if(mini){el.innerHTML=`<button class="pv-mini" id="pv-rever"><span class="pv-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="var(--hot)"/><path d="M10 8l6 4-6 4z" fill="#fff"/></svg></span><span><small>${esc(p.titulo)}</small><b>Você já assistiu</b></span><span class="pv-rv">Rever</span></button>`;el.hidden=false;return}
   el.innerHTML=`<small>${esc(p.titulo)}</small><h3>${esc(p.sub)}</h3><p>Assista e medite na Palavra antes da leitura de hoje.</p><video controls playsinline preload="metadata" poster="${esc(p.poster)}" src="${esc(p.src)}"></video>`;
   el.hidden=false;
+  const v=el.querySelector('video'),marca=()=>{try{localStorage.setItem('cig-pv-'+p.id,'1')}catch(e){}};
+  v.addEventListener('ended',marca);v.addEventListener('timeupdate',()=>{if(v.duration&&v.currentTime/v.duration>=.9)marca()});
+  if(pvAberto)setTimeout(()=>{const r=v.play();if(r&&r.catch)r.catch(()=>{})},50);
 }
+let pvAberto=false;
+document.addEventListener('click',e=>{if(e.target.closest('#pv-rever')){pvAberto=true;rPalavra()}});
 rPalavra();setInterval(rPalavra,60000);
 function rOra(){
   const n=new Date(),el=$('h-ora');
