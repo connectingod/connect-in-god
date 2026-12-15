@@ -69,7 +69,7 @@ Níveis: Semeador 0, Aprendiz 150, Discípulo 400, Servo fiel 800, Atalaia 1.300
 - Carta para mim (tela Hoje): selada por um mês com contagem; sobe ao topo quando faltam 3 dias; cartas lidas em Mais › Minhas cartas; cartas de 2026 zeram em 1º/1.
 - Tela Hoje reorganizada: leitura, sequência e nível, avisos, Palavra da semana, versículo do dia, card "Meu 2027", carta selada. A pergunta do dia saiu da Hoje e continua dentro da leitura.
 - Retrospectiva do mês foi para a tela Plano; aviso na Hoje nos dias 1 a 3 de cada mês.
-- Aba Mais em seções: Meu perfil; Minha vida com Deus; Bíblia; Configurações. Passo a passo "Como usar o app" com 7 telas.
+- Aba Mais em seções: Meu perfil; Minha vida com Deus; Bíblia; Configurações. Passo a passo "Como usar o app" com 7 telas (atualizado em 15/12/2026: leitura; versículos e 7 cores; Bíblia ilustrada; conquistas e retrospectiva; carta com lacre; Jejum, Púlpito e mais; lembrete e backup).
 - Versículo do dia revisado: trechos que dependiam do contexto viraram faixas.
 - Palavra da semana: vídeo de 14/12 no ar até 31/12/2026 às 22h.
 
