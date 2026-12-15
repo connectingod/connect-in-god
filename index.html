@@ -177,6 +177,7 @@ h3{font-size:18px;font-weight:700}
   .sec{display:flex;align-items:baseline;justify-content:space-between;margin:24px 0 10px}.sec h3{font-size:22px}
   </style>
   <style>
+  .msec{font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin:20px 0 8px}
   .srm{display:block;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;margin-bottom:10px;min-height:44px}
   .srm b{display:block;font-size:18px;line-height:1.25}.srm span{font-size:14px;color:var(--mute)}
   .srm .base{display:inline-block;margin:6px 0 4px;background:var(--soft);color:var(--hot);border-radius:999px;padding:2px 10px;font-size:13px;font-weight:700}
@@ -388,14 +389,17 @@ h3{font-size:18px;font-weight:700}
   <!-- MAIS -->
   <section class="view" id="v-mais">
     <h2>Mais</h2>
-    <button class="srm" data-go="livros"><b>Meus livros</b><span>Sua meta de leitura do ano, mês a mês.</span></button>
-    <button class="srm" data-go="pulpito"><b>Púlpito</b><span>Sermões em preparo e pregações registradas.</span></button>
-    <button class="srm" data-go="busca"><b>Pesquisar na Bíblia</b><span>Encontre qualquer palavra ou expressão nos 66 livros.</span></button>
-    <button class="srm" data-go="grifos"><b>Meus grifos</b><span>Os versículos que você marcou com cores.</span></button>
-    <button class="srm" data-go="lembrete"><b>Lembrete diário</b><span>Coloque a leitura no calendário do celular.</span></button>
+    <button class="srm" data-go="perfil"><b>Meu perfil</b><span>Nome, foto, personagem favorito, versículo de vida, sons e cópia de segurança.</span></button>
+    <p class="msec">Minha vida com Deus</p>
     <button class="srm" data-go="obj"><b>Objetivos para 2027</b><span>Seus alvos do ano e o que já foi alcançado.</span></button>
     <button class="srm" data-go="cartas"><b>Minhas cartas</b><span>As cartas que você escreveu para você mesmo e já abriu.</span></button>
-    <button class="srm" data-go="perfil"><b>Meu perfil</b><span>Nome, foto, versículo de vida, batismo e cópia de segurança.</span></button>
+    <button class="srm" data-go="livros"><b>Meus livros</b><span>Sua meta de leitura do ano, mês a mês.</span></button>
+    <button class="srm" data-go="pulpito"><b>Púlpito</b><span>Sermões em preparo e pregações registradas.</span></button>
+    <p class="msec">Bíblia</p>
+    <button class="srm" data-go="busca"><b>Pesquisar na Bíblia</b><span>Temas prontos ou qualquer palavra nos 66 livros.</span></button>
+    <button class="srm" data-go="grifos"><b>Meus grifos</b><span>Os versículos que você marcou com cores.</span></button>
+    <p class="msec">Configurações</p>
+    <button class="srm" data-go="lembrete"><b>Lembrete diário</b><span>Coloque a leitura no calendário do celular.</span></button>
     <button class="srm" id="tour-again"><b>Como usar o app</b><span>Vídeo de apresentação e passo a passo das telas.</span></button>
     <button class="srm" data-go="adm" id="adm-btn" hidden><b>Painel de usuários</b><span>Quem está usando o app. Só você vê esta opção.</span></button>
       <div class="card" style="text-align:center;margin-top:18px"><img src="icon.png" alt="Ícone do Connect in God" width="88" height="88" style="border-radius:22px"><h3 style="margin-top:10px">Connect in God 2027</h3><p class="lbl" style="margin:4px 0 0" id="criador">Criado por Roger Oliveira</p></div>
@@ -849,7 +853,8 @@ document.addEventListener('click',e=>{const b=e.target.closest('button[data-cn],
   else modal('inicio','Recomeçar a partir de hoje?','As leituras atrasadas deixam de aparecer como pendentes, e você segue o plano a partir de hoje. Elas continuam no Plano, e você pode lê-las quando quiser.','Recomeçar',()=>{S.skip=Math.max(0,TI);S.catchN=0;save('progress');render();toast('Tudo certo! Vamos seguir a partir de hoje.')},true)});
 
 /* ---------- tour de boas-vindas ---------- */
-const TOUR=[['inicio','Sua leitura do dia','Na tela Hoje aparece a leitura do dia, de uns 15 minutos. Toque em "Ler agora" para abrir o texto e em "Marcar como lido" quando terminar.'],['lampada','Toque nos versículos','Durante a leitura, toque em um versículo para grifar com cores, criar um card para os stories ou definir seu versículo de vida.'],['chama','Sequência, nível e selos','Cada dia seguido aumenta sua sequência. Suas atividades somam pontos, e cada livro da Bíblia concluído acende um selo em Conquistas.'],['pomba','Sua vida com Deus em um só lugar','Na barra de baixo ficam Conquistas e Jejum. Na aba Mais você encontra Meus livros, Púlpito, Objetivos, a pesquisa na Bíblia, seus grifos e seu perfil.'],['coroa','Não perca nenhum dia','Crie um lembrete diário no calendário do celular e, no seu perfil, guarde uma cópia de segurança dos seus dados.']];
+const TOUR=[['inicio','Sua leitura do dia','Na tela Hoje aparece a leitura do dia, de uns 15 minutos. Toque em "Ler agora" para abrir o texto e em "Marcar como lido" quando terminar. Logo abaixo ficam sua sequência de dias e seu nível.'],['lampada','Toque nos versículos','Durante a leitura, toque em um versículo para grifar com cores, criar um card para os stories ou definir seu versículo de vida. No fim de cada leitura há uma pergunta para refletir e um espaço para anotar.'],['chama','Conquistas e níveis','Cada dia seguido aumenta sua sequência. Suas atividades somam XP para subir de nível, e cada livro concluído acende um selo, organizado pelas divisões da Bíblia. Tudo isso fica em Conquistas.'],['estrela','Retrospectiva do mês','Na tela Plano, escolha um mês para ver sua retrospectiva: dias lidos, capítulos, anotações e jejuns. No início de cada mês, um aviso na tela Hoje lembra você de ver e compartilhar.'],['carta','Carta para mim','Na tela Hoje, escreva uma carta para você mesmo. Ela fica selada por um mês, com a contagem de dias, e depois abre para você ler e escrever a próxima. As cartas lidas ficam em Mais › Minhas cartas.'],['pomba','A aba Mais','Lá ficam seu perfil, com foto, personagem favorito da Bíblia e sons do app; seus objetivos, cartas, livros e o Púlpito; a pesquisa na Bíblia, com temas prontos; e seus grifos.'],['coroa','Não perca nenhum dia','Crie um lembrete diário no calendário do celular e, no seu perfil, ative o backup com Google para não perder seus dados se trocar de celular.']];
+
 let tStep=0,tDone=null;
 function tourDraw(){const t=TOUR[tStep];$('tr-dots').innerHTML=TOUR.map((_,k)=>`<i class="${k===tStep?'on':''}"></i>`).join('');$('tr-ico').innerHTML=ICON[t[0]];$('tr-t').textContent=t[1];$('tr-p').textContent=t[2];$('tr-next').textContent=tStep===TOUR.length-1?'Começar':'Próximo';$('tr-skip').hidden=tStep===TOUR.length-1}
 const VIDK='cig-vid27';
@@ -1312,7 +1317,7 @@ function rRetroHoje(){
   e.onclick=()=>abrirRetro(m);
 }
 const ENV=(open)=>`<svg viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="16" width="48" height="34" rx="5" fill="#fff3e0" stroke="#c9821f" stroke-width="2"/>${open?'<path d="M8 20l24-14 24 14" fill="#ffe0b0" stroke="#c9821f" stroke-width="2" stroke-linejoin="round"/><rect x="16" y="10" width="32" height="22" rx="2" fill="#fff" stroke="#d8d2c4"/><path d="M21 17h22M21 22h22M21 27h14" stroke="#c9821f" stroke-width="1.6"/>':''}<path d="M8 ${open?20:18}l24 17 24-17" fill="none" stroke="#c9821f" stroke-width="2" stroke-linejoin="round"/>${open?'':'<circle cx="32" cy="34" r="6" fill="#ff5a3c"/><path d="M30 34h4M32 32v4" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/>'}</svg>`;
-const FIM_ANO='2027-12-31';
+const FIM_ANO='2027-12-31';ICON.carta=ENV(false);
 function abreEm(d){let [y,m,dd]=d.split('-').map(Number);m++;if(m>12){m=1;y++}const ult=new Date(y,m,0).getDate();const r=`${y}-${pad(m)}-${pad(Math.min(dd,ult))}`;return r>FIM_ANO?FIM_ANO:r}
 const diasAte=d=>Math.round((new Date(d+'T12:00')-new Date(todayS+'T12:00'))/864e5);
 let ctEd=false,ctLida=null;
@@ -1534,7 +1539,7 @@ $('o-list').addEventListener('click',e=>{const b=e.target.closest('button');if(!
 /* ---------- modo de teste e cópia de segurança ---------- */
 $('h-test').hidden=TI>=0;
 /* ---------- atualização automática ---------- */
-const APP_V='20261215011212';
+const APP_V='20261215011925';
 async function checkUpd(){
   if(APP_V==='dev'||!/^https?:/.test(location.protocol))return;
   try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const {v}=await r.json();
