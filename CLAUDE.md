@@ -47,6 +47,8 @@ Leia este guia inteiro antes de mexer no app.
 
 Tela Hoje (leitura do dia, versículo do dia com 365 versículos, sequência, nível com "Ver todos os níveis", lembrete de oração às quartas das 22h30 às 22h50), Plano, Conquistas (8 níveis por XP, selos dos 66 livros, medalhas), Jejum, Mais (Meus livros, Púlpito, Pesquisar, Grifos, Lembrete diário, Objetivos, Meu perfil, Como usar o app). Perfil: nome completo e apelido, foto com ajuste de enquadramento, versículo de vida por livro → capítulo → versículo, backup com Google, cópia em arquivo ou código. Cards para compartilhar (Compartilhar ou Salvar imagem). Painel com relatório mensal por pessoa e resumo geral.
 
+Carta para mim (tela Hoje): a pessoa escreve uma carta com data (padrão hoje), ela fica selada no card com contagem de dias e abre um mês depois (`abreEm`); cartas de dezembro de 2027 abrem em 31/12. Lidas ficam em Mais › Minhas cartas (`S.cartas`). Só no aparelho e no backup Google, não vai ao painel. Cartas de 2026 são apagadas pelo `reset27`.
+
 Níveis: Semeador 0, Aprendiz 150, Discípulo 400, Servo fiel 800, Atalaia 1.300, Mensageiro 2.000, Embaixador 3.000, Coluna da fé 4.200 XP.
 
 ## Pendências e combinados
