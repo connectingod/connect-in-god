@@ -1313,7 +1313,73 @@ const ILUS=[
  <rect x="20" y="78" width="154" height="16" rx="3" fill="#e8b83a"/>${ILT(20,108,'Lado da cidade: cerca de 2.220 km','class="xs"')}
  <rect x="20" y="120" width="300" height="16" rx="3" fill="#3fd49a" opacity=".85"/>${ILT(20,150,'Brasil de leste a oeste: cerca de 4.320 km','class="xs"')}
  <rect x="20" y="162" width="28" height="16" rx="3" fill="#5096ff"/>${ILT(20,192,'Órbita da Estação Espacial: cerca de 400 km','class="xs"')}
- ${ILT(20,218,'Estádio ≈ 185 m · 12.000 estádios ≈ 2.220 km','class="xs mu"')}`)}
+ ${ILT(20,218,'Estádio ≈ 185 m · 12.000 estádios ≈ 2.220 km','class="xs mu"')}`)},
+{id:'censo',b:3,ch:[1],t:'O censo das tribos',ref:'Números 1:20-46',sub:'Quantos homens cada tribo tinha ao sair do Egito.',
+ txt:[['Números 1:27','Os contados deles, da tribo de Judá, setenta e quatro mil e seiscentos.'],['Números 1:46','Foram todos os contados seiscentos três mil quinhentos e cinquenta.'],['Números 1:47','Porém os levitas não foram contados entre eles segundo a tribo de seus pais.']],
+ med:[['Judá (a maior)','74.600','',''],['Dã','62.700','',''],['Simeão','59.300','',''],['Manassés (a menor)','32.200','',''],['Total','603.550','','']],
+ cmp:['O total é quase 8 vezes o público do Maracanã lotado (cerca de 78 mil pessoas).','Contando mulheres, crianças, idosos e levitas, o povo inteiro passaria de 2 milhões, segundo a estimativa mais comum.','Judá, a tribo de onde viriam Davi e Jesus, era a maior.'],
+ nota:'A conta inclui só os homens de 20 anos ou mais, aptos para a guerra. Os levitas ficaram de fora (Números 1:47). Alguns estudiosos propõem que a palavra hebraica traduzida por "mil" (elef) poderia indicar grupos ou clãs, o que daria números menores; outros entendem os números de forma literal.',
+ svg:()=>{const T=[['Rúben',46500],['Simeão',59300],['Gade',45650],['Judá',74600],['Issacar',54400],['Zebulom',57400],['Efraim',40500],['Manassés',32200],['Benjamim',35400],['Dã',62700],['Aser',41500],['Naftali',53400]];
+  return ILSVG(ILT(8,14,'Homens de 20 anos ou mais, por tribo','class="sm"')+T.map(([n,v],k)=>{const y=24+k*15.5,w=v/74600*214;return `${ILT(70,y+10,n,'text-anchor="end" class="xs"')}<rect x="76" y="${y}" width="${w}" height="11" rx="2" fill="${n==='Judá'?'#ff9a3d':'#5096ff'}"/>${ILT(80+w,y+10,v.toLocaleString('pt-BR'),'class="xs mu"')}`}).join('')+ILT(8,222,'Total: 603.550 homens · sem contar os levitas','class="xs"'))}},
+{id:'cama-ogue',b:4,ch:[3],t:'A cama de Ogue',ref:'Deuteronômio 3:11',sub:'O rei de Basã, um dos últimos gigantes.',
+ txt:[['Deuteronômio 3:11','Porque somente Ogue rei de Basã havia restado dos gigantes que restaram. Eis que sua cama, uma cama de ferro, não está em Rabá dos filhos de Amom?; o comprimento dela de nove côvados, e sua largura de quatro côvados, ao côvado de um homem.']],
+ med:[['Comprimento','9','4,0 m','4,7 m'],['Largura','4','1,8 m','2,1 m']],
+ cmp:['Quase o dobro do comprimento de uma cama king size (2,03 x 1,93 m), com largura parecida.','Uma pessoa de 1,70 m deitada ocupa menos da metade do comprimento.','O texto diz "ao côvado de um homem", isto é, a medida comum, não uma medida especial.'],
+ nota:'O texto não diz a altura de Ogue. Alguns estudiosos entendem que a "cama de ferro" pode ter sido um leito cerimonial ou até um sarcófago, e não uma cama do dia a dia. De qualquer forma, ela era guardada como algo notável em Rabá.',
+ svg:()=>ILSVG(`<rect x="30" y="50" width="240" height="107" rx="6" fill="#8f8aa0" stroke="#6d687e" stroke-width="3"/><rect x="36" y="56" width="40" height="95" rx="6" fill="#efe7d6" opacity=".55"/>
+ <g transform="translate(-12 0) rotate(-90 140 103)">${ILPES(140,154,102,'#ff9a3d')}</g>
+ <rect x="30" y="50" width="122" height="116" fill="none" stroke="#3fd49a" stroke-width="1.6" stroke-dasharray="5 4"/>
+ <path d="M30 36h240M30 32v8M270 32v8" class="ln"/>${ILT(150,28,'4,0 m · 9 côvados','text-anchor="middle" class="sm"')}
+ <path d="M282 50v107" class="ln"/>${ILT(288,108,'1,8 m','class="sm"')}
+ <path d="M30 190h20" stroke="#3fd49a" stroke-width="1.6" stroke-dasharray="5 4"/>${ILT(56,194,'Cama king size (2,03 x 1,93 m)','class="xs"')}
+ <rect x="30" y="204" width="20" height="8" rx="2" fill="#ff9a3d"/>${ILT(56,212,'Pessoa de 1,70 m deitada','class="xs"')}`)},
+{id:'gideao',b:6,ch:[7],t:'Os 300 de Gideão',ref:'Juízes 7:2-7',sub:'De 32 mil para 300 soldados.',
+ txt:[['Juízes 7:2','E o SENHOR disse a Gideão: O povo que está contigo é muito para que eu dê aos midianitas em sua mão: para que não se glorie Israel contra mim, dizendo: Minha mão me salvou.'],['Juízes 7:3','Agora, pois, proclama aos ouvidos do povo, dizendo: Aquele que teme e se estremece, volte e retire-se do monte de Gileade. E do povo voltaram vinte e dois mil; e restaram dez mil.'],['Juízes 7:7','Então o SENHOR disse a Gideão: Com estes trezentos homens que lamberam o água vos salvarei, e entregarei aos midianitas em tuas mãos; e vá-se todo o resto do povo cada um a seu lugar.']],
+ med:[['No começo','32.000','',''],['Voltaram por medo','22.000','',''],['Mandados embora na prova da água','9.700','',''],['Ficaram com Gideão','300','','']],
+ cmp:['Os 300 eram menos de 1% do exército inicial: de cada 100 soldados, ficou menos de 1.','Do outro lado, os midianitas estavam "como gafanhotos em multidão" (Juízes 7:12).','Juízes 8:10 fala em 120 mil mortos do lado inimigo e 15 mil que restaram.'],
+ nota:'No desenho, cada quadradinho vale 100 homens. A redução foi decidida por Deus para que Israel não dissesse que se salvou com a própria força (Juízes 7:2).',
+ svg:()=>{let q='';for(let k=0;k<320;k++){const c=k%32,r=Math.floor(k/32),x=24+c*9.8,y=40+r*9.8;const f=k<3?'#ff5a3c':k<100?'#ff9a3d':'#8f8aa0';q+=`<rect x="${x}" y="${y}" width="7.6" height="7.6" rx="1.5" fill="${f}"${k>=100?' opacity=".55"':''}/>`}
+  return ILSVG(ILT(24,26,'Cada quadradinho = 100 homens','class="sm"')+q+`<rect x="24" y="152" width="10" height="10" rx="2" fill="#8f8aa0" opacity=".55"/>${ILT(40,161,'22.000 voltaram por medo','class="xs"')}<rect x="24" y="170" width="10" height="10" rx="2" fill="#ff9a3d"/>${ILT(40,179,'9.700 mandados embora depois da prova da água','class="xs"')}<rect x="24" y="188" width="10" height="10" rx="2" fill="#ff5a3c"/>${ILT(40,197,'300 ficaram com Gideão','class="xs"')}${ILT(24,220,'Total no começo: 32.000','class="xs mu"')}`)}},
+{id:'mar-fundicao',b:13,ch:[4],t:'O mar de fundição',ref:'2 Crônicas 4:2-5 e 1 Reis 7:23-26',sub:'O grande tanque de bronze do templo.',
+ txt:[['2 Crônicas 4:2','Também fez um mar de fundição, o qual tinha dez côvados do uma borda à outra, inteiramente redondo: sua altura era de cinco côvados, e uma linha de trinta côvados o contornava.'],['2 Crônicas 4:4','E estava assentado sobre doze bois, três dos quais estavam voltados ao norte, e três ao ocidente, e três ao sul, e três ao oriente: e o mar assentava sobre eles, e todas suas traseiras estavam à parte de dentro.'],['2 Crônicas 4:5','E tinha de espessura um palmo, e a borda era da feitura da borda de um cálice, ou flor de lírio. E fazia três mil batos.'],['1 Reis 7:26','A espessura do mar era de um palmo, e sua borda era lavrada como a borda de um cálice, ou de flor de lírio: e cabiam nele dois mil batos.']],
+ med:[['Diâmetro','10','4,45 m','5,2 m'],['Altura','5','2,2 m','2,6 m'],['Contorno','30','13,4 m','15,6 m'],['Espessura','1 palmo','cerca de 8 cm',''],['Capacidade (1 Reis)','2.000 batos','cerca de 44 mil litros',''],['Capacidade (2 Crônicas)','3.000 batos','cerca de 66 mil litros','']],
+ cmp:['Na medida de 1 Reis, caberia a água de 44 caixas-d\'água de 1.000 litros.','O diâmetro é mais ou menos o de uma piscina redonda grande de quintal, mas com mais de 2 m de profundidade.','Ficava sobre 12 bois de bronze, três virados para cada direção.'],
+ nota:'As duas passagens dão capacidades diferentes (2.000 e 3.000 batos). Entre as explicações propostas estão um erro de cópia ou medidas diferentes (até a borda ou o volume de uso). O contorno de 30 côvados para 10 de diâmetro também é discutido: pode ser medida arredondada ou o contorno interno, abaixo da borda em forma de lírio. O bato é estimado em cerca de 22 litros; aqui o palmo da espessura é o palmo menor, de cerca de 8 cm.',
+ svg:()=>{let bois='';[70,120,180,230].forEach(x=>{bois+=`<rect x="${x-18}" y="178" width="36" height="22" rx="5" fill="#b07a45"/><rect x="${x-14}" y="198" width="6" height="16" fill="#8a5a2b"/><rect x="${x+8}" y="198" width="6" height="16" fill="#8a5a2b"/>`});
+  return ILSVG(`<path d="M20 214h330" class="ln"/>${bois}<path d="M38 66h226l-8 4c-6 70-36 104-105 108-69-4-99-38-105-108z" fill="#c98a3c"/><path d="M34 62h234v8H34z" fill="#e0a85a"/><ellipse cx="151" cy="66" rx="113" ry="6" fill="#5096ff" opacity=".55"/>
+  <path d="M38 48h226M38 44v8M264 44v8" class="ln"/>${ILT(151,40,'4,45 m de diâmetro · 10 côvados','text-anchor="middle" class="sm"')}
+  <path d="M272 66v112" class="ln"/>${ILT(276,126,'2,2 m','class="xs"')}
+  ${ILPES(332,214,85,'#8f8aa0')}${ILT(332,120,'1,70 m','text-anchor="middle" class="xs mu"')}
+  ${ILT(151,228,'Sobre 12 bois de bronze (altura não informada)','text-anchor="middle" class="xs mu"')}`)}},
+{id:'rio-ezequiel',b:25,ch:[47],t:'O rio que saía do templo',ref:'Ezequiel 47:3-5',sub:'A água que vai ficando cada vez mais funda.',
+ txt:[['Ezequiel 47:3','E quando aquele homem saiu para o oriente, tinha em sua mão um cordel de medir; ele mediu mil côvados, e me fez passar pelas águas, que [chegavam] aos tornozelos.'],['Ezequiel 47:4','E mediu mil [côvados] , e me fez passar pelas águas, que [chegavam] aos joelhos. Mediu [mais] mil, e me fez passar pelas águas, que [chegavam] à cintura.'],['Ezequiel 47:5','E mediu [mais] mil, e já era um rio que eu não podia passar, porque as águas eram tão profundas que o rio não se podia atravessar a pé, somente a nado.']],
+ med:[['Primeira medição','1.000','445 m','520 m'],['Segunda','2.000 no total','890 m','1,04 km'],['Terceira','3.000 no total','1,3 km','1,6 km'],['Quarta','4.000 no total','1,8 km','2,1 km']],
+ cmp:['Em menos de 2 km, a água vai do tornozelo até um rio que só se atravessa a nado.','É mais ou menos a distância de uma caminhada de 20 minutos.','O rio desce até o mar Morto e torna suas águas saudáveis (Ezequiel 47:8-9).'],
+ nota:'A visão de Ezequiel é profética e simbólica: muitos a leem como imagem da vida que flui da presença de Deus e cresce cada vez mais. As distâncias aqui apenas ajudam a visualizar a cena; as alturas da água no corpo são as descritas no texto.',
+ svg:()=>{const P=[[50,'Tornozelos','445 m',12],[135,'Joelhos','890 m',48],[220,'Cintura','1,3 km',90],[305,'A nado','1,8 km',150]];
+  return ILSVG(`<path d="M10 200h340" class="ln"/>`+P.map(([x,a,d,h],k)=>`${k<3?ILPES(x,200,150,'#8f8aa0'):`<circle cx="${x}" cy="${200-h-4}" r="9" fill="#8f8aa0"/><rect x="${x-26}" y="${200-h-1}" width="52" height="7" rx="3.5" fill="#8f8aa0"/>`}<rect x="${x-38}" y="${200-h}" width="76" height="${h}" fill="#5096ff" opacity=".55"/>${ILT(x,14,a,'text-anchor="middle" class="sm"')}${ILT(x,27,d,'text-anchor="middle" class="xs mu"')}`).join('')+ILT(180,222,'Distância medida a partir do templo, para o leste','text-anchor="middle" class="xs mu"'))}},
+{id:'estatua',b:26,ch:[3],t:'A estátua de Nabucodonosor',ref:'Daniel 3:1',sub:'A imagem de ouro que os três amigos não adoraram.',
+ txt:[['Daniel 3:1','O rei Nabucodonosor fez uma estátua de ouro, cuja altura era de sessenta côvados, sua largura de seis côvados; ergueu-a no campo de Dura, na província da Babilônia.']],
+ med:[['Altura','60','26,7 m','31,2 m'],['Largura','6','2,7 m','3,1 m']],
+ cmp:['A altura equivale a um prédio de 9 andares.','A proporção é de 10 para 1: muito mais fina que um corpo humano.','Do campo aberto de Dura, podia ser vista de longe pela multidão reunida.'],
+ nota:'A proporção estreita leva muitos estudiosos a pensar que a medida incluía um pedestal alto, ou que a imagem tinha forma de coluna ou obelisco com uma figura no alto. O texto não descreve a forma. É provável que fosse de outro material revestido de ouro.',
+ svg:()=>ILSVG(`<path d="M20 214h330" class="ln"/>
+ <rect x="84" y="80" width="18" height="134" fill="#e8b83a"/><rect x="80" y="74" width="26" height="8" fill="#f2cc5a"/><circle cx="93" cy="63" r="9" fill="#e8b83a"/><rect x="85" y="70" width="16" height="6" fill="#e8b83a"/>
+ <path d="M70 54v160M66 54h8M66 214h8" class="ln"/>${ILT(62,140,'26,7 m','text-anchor="end" class="sm"')}${ILT(93,48,'Estátua','text-anchor="middle" class="xs mu"')}
+ <rect x="160" y="52" width="60" height="162" fill="#8f8aa0" opacity=".8"/>${Array.from({length:8},(_,k)=>`<path d="M160 ${52+18*(k+1)}h60" stroke="#6d687e"/>`).join('')}${ILT(190,44,'Prédio de 9 andares','text-anchor="middle" class="xs mu"')}
+ ${ILPES(262,214,10,'#ff9a3d')}${ILT(262,196,'Pessoa','text-anchor="middle" class="xs mu"')}
+ ${ILT(20,228,'Medidas com o côvado de 44,5 cm · largura da estátua: 2,7 m','class="xs mu"')}`)},
+{id:'emaus',b:41,ch:[24],t:'O caminho de Emaús',ref:'Lucas 24:13',sub:'A caminhada em que Jesus acompanhou dois discípulos.',
+ txt:[['Lucas 24:13','E eis que dois deles iam naquele mesmo dia a uma aldeia, cujo nome era Emaús, que estava a sessenta estádios [de distância] de Jerusalém.']],
+ med:[['Distância','60 estádios','cerca de 11 km',''],['Tempo a pé','','cerca de 2h15, a 5 km/h','']],
+ cmp:['É um pouco mais que uma corrida de 10 km.','Os dois fizeram o caminho de ida e, depois de reconhecer Jesus, voltaram a Jerusalém "na mesma hora" (Lucas 24:33), mesmo já sendo tarde.','Ida e volta no mesmo dia somam cerca de 22 km.'],
+ nota:'O estádio tinha cerca de 185 m. Alguns manuscritos antigos trazem 160 estádios (cerca de 30 km) em vez de 60. A localização exata de Emaús é incerta: há pelo menos três lugares propostos.',
+ svg:()=>ILSVG(`${ILT(20,26,'Na mesma escala','class="sm"')}
+ <circle cx="30" cy="62" r="7" fill="#ff5a3c"/><path d="M30 62h110" stroke="#e8b83a" stroke-width="5" stroke-linecap="round"/><circle cx="140" cy="62" r="7" fill="#3fd49a"/>
+ ${ILT(30,86,'Jerusalém','text-anchor="middle" class="xs"')}${ILT(140,86,'Emaús','text-anchor="middle" class="xs"')}${ILT(85,50,'11 km · 60 estádios','text-anchor="middle" class="xs"')}
+ <path d="M30 118h100" stroke="#5096ff" stroke-width="5" stroke-linecap="round"/>${ILT(30,138,'Corrida de 10 km','class="xs mu"')}
+ <path d="M30 164h296" stroke="#8f8aa0" stroke-width="5" stroke-linecap="round" stroke-dasharray="8 6"/>${ILT(30,184,'160 estádios (cerca de 30 km), em alguns manuscritos','class="xs mu"')}
+ ${ILT(30,214,'A pé, 11 km levam cerca de 2h15','class="xs"')}`)}
 ];
 const ILORD=[...ILUS].sort((a,c)=>a.b-c.b||a.ch[0]-c.ch[0]);
 const ilDia=il=>{const i=PLAN.findIndex(d=>d.some(([b,c])=>b===il.b&&c===il.ch[0]));return i<0?null:i};
@@ -1322,14 +1388,14 @@ function rIlus(){let last=-1;$('il-list').innerHTML=ILORD.map(il=>{const h=il.b!
 const ilLink=(b,c,vis)=>{const il=ILUS.find(x=>x.b===b&&x.ch.includes(c));if(il&&vis){if(vis.has(il.id))return '';vis.add(il.id)}return il?`<button class="il-link" data-il="${il.id}"><span class="il-lk-ic">${ICON.lampada||''}</span><span><b>Bíblia ilustrada: ${esc(il.t)}</b><small>Veja as medidas e comparações</small></span></button>`:''};
 let ilAtual=null;
 function openIl(id){const il=ILUS.find(x=>x.id===id);if(!il)return;ilAtual=il;
-  const temLongo=il.med.some(m=>m[3]);
+  const temLongo=il.med.some(m=>m[3]),temHoje=il.med.some(m=>m[2]);
   $('il-b').innerHTML=`<h2 class="il-h">${esc(il.t)}</h2><span class="il-ref">${esc(il.ref)}</span><div class="il-fig">${il.svg()}</div>
   <h4>O que o texto diz</h4>${il.txt.map(([r,t])=>`<blockquote class="il-q">${esc(t)}<cite>${esc(r)} · Bíblia Livre</cite></blockquote>`).join('')}
-  <h4>Em medidas de hoje</h4><div class="il-tb"><table><thead><tr><th></th><th>No texto</th><th>${temLongo?'Côvado comum':'Hoje'}</th>${temLongo?'<th>Côvado longo</th>':''}</tr></thead><tbody>${il.med.map(m=>`<tr><td>${esc(m[0])}</td><td>${esc(m[1])}</td><td>${esc(m[2])}</td>${temLongo?`<td>${esc(m[3]||'–')}</td>`:''}</tr>`).join('')}</tbody></table></div>
+  <h4>Em medidas de hoje</h4><div class="il-tb"><table><thead><tr><th></th><th>No texto</th>${temHoje?`<th>${temLongo?'Côvado comum':'Hoje'}</th>`:''}${temLongo?'<th>Côvado longo</th>':''}</tr></thead><tbody>${il.med.map(m=>`<tr><td>${esc(m[0])}</td><td>${esc(m[1]||'–')}</td>${temHoje?`<td>${esc(m[2]||'–')}</td>`:''}${temLongo?`<td>${esc(m[3]||'–')}</td>`:''}</tr>`).join('')}</tbody></table></div>
   <h4>Para comparar</h4><ul class="il-ul">${il.cmp.map(c=>`<li>${esc(c)}</li>`).join('')}</ul>
   <h4>Bom saber</h4><p class="il-nota">${esc(il.nota)}</p>
   <div class="row" style="margin-top:18px"><button class="btn hot" id="il-ler">Ler ${esc(NAMES[il.b])} ${il.ch[0]}</button></div>
-  <p class="lbl" style="margin-top:18px">Valores aproximados. Côvado comum: cerca de 44,5 cm; côvado longo: cerca de 52 cm; palmo: cerca de 22 cm; siclo: cerca de 11,4 g; estádio: cerca de 185 m. Desenhos ilustrativos, em escala.</p>`;
+  <p class="lbl" style="margin-top:18px">Valores aproximados. Côvado comum: cerca de 44,5 cm; côvado longo: cerca de 52 cm; palmo: de 7 a 22 cm, conforme o tipo; siclo: cerca de 11,4 g; estádio: cerca de 185 m. Desenhos ilustrativos, em escala.</p>`;
   $('il-sh').classList.add('on');$('il-sh').scrollTop=0;document.body.style.overflow='hidden'}
 function closeIl(){$('il-sh').classList.remove('on');if(!$('sheet').classList.contains('on')&&!$('ser').classList.contains('on'))document.body.style.overflow=''}
 $('il-x').onclick=closeIl;
@@ -1764,7 +1830,7 @@ $('o-list').addEventListener('click',e=>{const b=e.target.closest('button');if(!
 /* ---------- modo de teste e cópia de segurança ---------- */
 $('h-test').hidden=TI>=0;
 /* ---------- atualização automática ---------- */
-const APP_V='20261215140700';
+const APP_V='20261215141510';
 async function checkUpd(){
   if(APP_V==='dev'||!/^https?:/.test(location.protocol))return;
   try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const {v}=await r.json();
