@@ -177,6 +177,7 @@ h3{font-size:18px;font-weight:700}
   .sec{display:flex;align-items:baseline;justify-content:space-between;margin:24px 0 10px}.sec h3{font-size:22px}
   </style>
   <style>
+  .bu-w{display:flex;align-items:center;gap:8px;font-size:15px;cursor:pointer}.bu-w input{width:22px;height:22px;accent-color:var(--hot);flex:none}.bu-w .lbl{font-size:13px}
   .msec{font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin:20px 0 8px}
   .srm{display:block;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;margin-bottom:10px;min-height:44px}
   .srm b{display:block;font-size:18px;line-height:1.25}.srm span{font-size:14px;color:var(--mute)}
@@ -358,8 +359,9 @@ h3{font-size:18px;font-weight:700}
   <!-- PESQUISA -->
   <section class="view" id="v-busca">
     <h2>Pesquisar na Bíblia</h2>
-    <form class="card fm" id="f-bu"><label>Palavra ou expressão<input id="bu-q" type="search" placeholder="Ex.: graça, não temas, Espírito Santo" required></label>
+    <form class="card fm" id="f-bu"><label>Palavra, expressão ou referência<input id="bu-q" type="search" placeholder="Ex.: graça, não temas, João 3:16, Sl 23" required></label>
       <div class="seg" style="margin:0"><button type="button" class="on" data-bt="all">Tudo</button><button type="button" data-bt="at">Antigo T.</button><button type="button" data-bt="nt">Novo T.</button></div>
+      <label class="bu-w"><input type="checkbox" id="bu-w"> Só a palavra inteira <span class="lbl">(ex.: "Deus" sem "Deuses")</span></label>
       <button class="btn hot">Pesquisar</button></form>
     <p class="lbl" id="bu-st"></p>
     <div id="bu-list"></div>
@@ -1167,16 +1169,18 @@ $('gr-list').addEventListener('click',e=>{const b=e.target.closest('button[data-
 
 /* ---------- pesquisa ---------- */
 const norm=t=>String(t).normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
-let bt='all',BUQ='',BURES=[];
+let bt='all',BUQ='',BURES=[],BUW=false,BULIM=150,BUREF=null;
 $('f-bu').querySelectorAll('[data-bt]').forEach(x=>x.onclick=()=>{bt=x.dataset.bt;$('f-bu').querySelectorAll('[data-bt]').forEach(y=>y.classList.toggle('on',y===x))});
 /* Marca todas as ocorrências de q (já sem acento e minúscula) em t, mapeando as posições
    do texto sem acento de volta para o texto original, para o destaque não sair deslocado. */
-function marcar(t,q){
+function marcar(t,q,whole){
   let nt='';const map=[];
   for(let i=0;i<t.length;i++){const n=norm(t[i]);for(let k=0;k<n.length;k++){nt+=n[k];map.push(i)}}
   let html='',pos=0,from=0;
   if(!q)return esc(t);
+  const al=ch=>/[a-z0-9]/.test(ch||'');
   for(let i=nt.indexOf(q);i>=0;i=nt.indexOf(q,from)){
+    if(whole&&(al(nt[i-1])||al(nt[i+q.length]))){from=i+1;continue}
     const s=map[i],e=map[i+q.length-1]+1;
     html+=esc(t.slice(pos,s))+'<mark>'+esc(t.slice(s,e))+'</mark>';
     pos=e;from=i+q.length;
@@ -1185,23 +1189,56 @@ function marcar(t,q){
 }
 function rBusca(){
   if(!BUQ){$('bu-list').innerHTML='';return}
-  const q=norm(BUQ),show=BURES.slice(0,150);
-  const temasOk=TEMAS.map((x,i)=>[x[0],i]).filter(([t])=>norm(t).includes(q))
+  const q=BUREF?'':norm(BUQ),show=BURES.slice(0,BULIM);
+  const temasOk=BUREF?'':TEMAS.map((x,i)=>[x[0],i]).filter(([t])=>norm(t).includes(q))
     .map(([t,i])=>`<button class="res tema" data-tm="${i}"><b>Tema: ${esc(t)}</b></button>`).join('');
-  $('bu-list').innerHTML=temasOk+show.map(([b,c,n,t])=>{const h=S.hl[`${b}-${c}-${n}`];return `<button class="res${h?' hl-'+h.c:''}" data-bv="${b}-${c}-${n}"><b>${NAMES[b]} ${c}:${n}</b><span>${marcar(t,q)}</span></button>`}).join('');
+  const cap=BUREF?`<button class="btn hot" data-och="${BUREF.b}-${BUREF.c}-${BUREF.n||1}" style="margin-bottom:10px">Abrir ${NAMES[BUREF.b]} ${BUREF.c} completo</button>`:'';
+  const resto=BURES.length-BULIM;
+  $('bu-list').innerHTML=cap+temasOk+show.map(([b,c,n,t])=>{const h=S.hl[`${b}-${c}-${n}`];return `<button class="res${h?' hl-'+h.c:''}" data-bv="${b}-${c}-${n}"><b>${NAMES[b]} ${c}:${n}</b><span>${marcar(t,q,BUW)}</span></button>`}).join('')
+    +(resto>0?`<button class="btn line" id="bu-more" style="color:var(--hot);width:100%;margin-top:6px">Mostrar mais ${Math.min(150,resto)} (restam ${resto.toLocaleString('pt-BR')})</button>`:'');
 }
+/* Referência bíblica: "João 3:16", "jo 3 16", "Sl 23", "1 Co 13:4-7" */
+const REF_ALIAS={salmo:18,sal:18,apocalipse:65,apoc:65,cantico:21,canticos:21,'cantico dos canticos':21};
+function parseRef(raw){
+  const m=String(raw).trim().toLowerCase().match(/^([1-3]?\s*[a-zà-ú]+(?:\s+[a-zà-ú]+)*?)\.?\s*(\d{1,3})(?:\s*[:.,\s]\s*(\d{1,3})(?:\s*[-–]\s*(\d{1,3}))?)?\s*$/);
+  if(!m)return null;
+  const bk=m[1].replace(/\s+/g,' ').trim(),bk0=bk.replace(/\s/g,''),bkn=norm(bk0);
+  let b=-1;
+  const nm=NAMES.map(x=>x.toLowerCase().replace(/\s/g,'')),ab=ABR.map(x=>x.toLowerCase());
+  b=nm.indexOf(bk0);if(b<0)b=ab.indexOf(bk0);
+  if(b<0){b=nm.map(norm).indexOf(bkn);if(b<0)b=ab.map(norm).indexOf(bkn)}
+  if(b<0&&REF_ALIAS[norm(bk)]!==undefined)b=REF_ALIAS[norm(bk)];
+  if(b<0&&bkn.length>=3){const c=nm.map((x,i)=>[norm(x),i]).filter(([x])=>x.startsWith(bkn));if(c.length===1)b=c[0][1]}
+  if(b<0)return null;
+  const c=+m[2];if(c<1||c>CH[b])return null;
+  const n=m[3]?+m[3]:0,n2=m[4]?+m[4]:n;
+  return {b,c,n,n2:Math.max(n,n2)};
+}
+document.addEventListener('click',e=>{
+  if(e.target.closest('#bu-more')){BULIM+=150;rBusca();return}
+  const oc=e.target.closest('[data-och]');if(oc){const [b,c,n]=oc.dataset.och.split('-').map(Number);openChap(b,c,n)}
+});
 $('f-bu').addEventListener('submit',async e=>{
   e.preventDefault();const raw=$('bu-q').value.trim();if(raw.length<2){toast('Digite pelo menos 2 letras');return}
+  BULIM=150;BUW=$('bu-w').checked;BUREF=null;
+  const rf=parseRef(raw);
+  if(rf){BUQ=raw;BURES=[];$('bu-st').textContent='Abrindo a referência…';
+    try{const bk=await book(rf.b),chv=bk[rf.c-1];const a=rf.n?Math.min(rf.n,chv.length):1,z=rf.n?Math.min(rf.n2,chv.length):chv.length;
+      for(let v=a;v<=z;v++)BURES.push([rf.b,rf.c,v,clean(chv[v-1])]);BUREF=rf;
+      const rt=`${NAMES[rf.b]} ${rf.c}${rf.n?':'+a+(z>a?'-'+z:''):''}`;
+      $('bu-st').textContent=`Referência: ${rt}. Toque em um versículo para grifar ou criar card, ou abra o capítulo completo.`;rBusca();return}
+    catch(er){$('bu-st').textContent='Não foi possível abrir a referência agora. Verifique sua conexão e tente de novo.';return}}
   const q=norm(raw),from=bt==='nt'?39:0,to=bt==='at'?39:66;BUQ=raw;BURES=[];$('bu-list').innerHTML='';
+  const al=ch=>/[a-z0-9]/.test(ch||'');const tem=nt=>{if(!BUW)return nt.includes(q);for(let i=nt.indexOf(q);i>=0;i=nt.indexOf(q,i+1))if(!al(nt[i-1])&&!al(nt[i+q.length]))return true;return false};
   let done=0;$('bu-st').textContent='Pesquisando…';
   try{
     const total=to-from;
     const res=await Promise.allSettled(Array.from({length:total},(_,k)=>book(from+k).finally(()=>{done++;$('bu-st').textContent=`Pesquisando… ${done} de ${total} livros`})));
     const falhas=res.filter(r=>r.status==='rejected').length;
     if(falhas===total)throw new Error('sem livros');
-    res.forEach((r,k)=>{if(r.status!=='fulfilled')return;r.value.forEach((ch,ci)=>ch.forEach((v,vi)=>{const t=clean(v);if(norm(t).includes(q))BURES.push([from+k,ci+1,vi+1,t])}))});
+    res.forEach((r,k)=>{if(r.status!=='fulfilled')return;r.value.forEach((ch,ci)=>ch.forEach((v,vi)=>{const t=clean(v);if(tem(norm(t)))BURES.push([from+k,ci+1,vi+1,t])}))});
     const aviso=falhas?` Atenção: ${falhas} livro${falhas===1?'':'s'} não pôde${falhas===1?'':'ram'} ser carregado${falhas===1?'':'s'}, então o resultado pode estar incompleto. Tente de novo.`:'';
-    $('bu-st').textContent=(BURES.length?`${BURES.length.toLocaleString('pt-BR')} versículo${BURES.length===1?'':'s'} encontrado${BURES.length===1?'':'s'} para "${raw}"${BURES.length>150?'. Mostrando os 150 primeiros.':'.'} Toque em um para grifar, criar card ou ler o capítulo.`:`Nenhum versículo encontrado para "${raw}". Tente outra palavra.`)+aviso;
+    $('bu-st').textContent=(BURES.length?`${BURES.length.toLocaleString('pt-BR')} versículo${BURES.length===1?'':'s'} encontrado${BURES.length===1?'':'s'} para "${raw}"${BUW?' (palavra inteira)':''}. Toque em um para grifar, criar card ou ler o capítulo.`:`Nenhum versículo encontrado para "${raw}". Tente outra palavra.`)+aviso;
     rBusca();
   }catch(er){$('bu-st').textContent='Não foi possível pesquisar agora. Verifique sua conexão e tente de novo.'}
 });
@@ -1539,7 +1576,7 @@ $('o-list').addEventListener('click',e=>{const b=e.target.closest('button');if(!
 /* ---------- modo de teste e cópia de segurança ---------- */
 $('h-test').hidden=TI>=0;
 /* ---------- atualização automática ---------- */
-const APP_V='20261215011925';
+const APP_V='20261215012217';
 async function checkUpd(){
   if(APP_V==='dev'||!/^https?:/.test(location.protocol))return;
   try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const {v}=await r.json();
