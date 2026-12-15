@@ -54,4 +54,5 @@ Níveis: Semeador 0, Aprendiz 150, Discípulo 400, Servo fiel 800, Atalaia 1.300
 - Anúncio "período de teste" (`anuncios/periodo-de-teste.jpg`) vai até 30/12/2026 às 10h. Depois disso, esvaziar `ANUNCIOS` e apagar a imagem.
 - Ideia em discussão: **tribos** (3 tribos, escolha travada, troca liberada pelo painel, placar por média ou % do plano, sem ranking individual). Faltam as decisões do Roger: nomes e cores, forma de pontuar, escolha livre ou distribuída, e placar anual ou mensal.
 - Sugestões ainda não feitas: página de privacidade (LGPD) em Mais; aviso no link antigo do Claude.
+- Versículo do dia (lista `VERSES`, 365 itens): cada item tem de fazer sentido sozinho. Se a frase depende do versículo anterior ou seguinte (começa com "E", "Elas", "Mesmo assim", "Assim também", particípio como "Lançando", "Ensinando-lhes"), use o trecho completo (ex.: "Lamentações 3:22-23") com o texto da Bíblia Livre do app. Não repetir versículos. Revisão completa feita em 14/12/2026.
 - Versão da Bíblia: só a Bíblia Livre. Versões como KJA e ARA têm direitos autorais. Roger decidiu não mexer nisso.
