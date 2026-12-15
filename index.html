@@ -100,13 +100,13 @@ h3{font-size:18px;font-weight:700}
       <div class="sub" id="h-sub"></div>
       <div class="row"><button class="btn w" id="h-open">Ler agora</button><button class="btn line" id="h-done" style="color:#fff"></button></div>
     </div>
+    <button class="card hmini" data-go="conq" aria-label="Ver conquistas"><div class="hm-s"><span class="hm-ic" id="s-ico"></span><span><b id="s-num"></b><small id="s-next"></small></span></div><div class="hm-l" id="lvl"></div></button>
     <div class="card hj" id="h-jej" hidden></div>
     <div id="pend"></div>
     <button class="card hretro" id="h-retro" hidden></button>
     <div id="ct-slot-a"><div class="card carta" id="h-carta"></div></div>
     <div class="card pv" id="h-pv" hidden></div>
     <div class="card verse"><small>Versículo do dia</small><p id="vv"></p><small id="vr"></small><div class="row" style="margin-top:14px"><button class="btn" id="vv-card">Criar card para os stories</button></div></div>
-    <button class="card hmini" data-go="conq" aria-label="Ver conquistas"><div class="hm-s"><span class="hm-ic" id="s-ico"></span><span><b id="s-num"></b><small id="s-next"></small></span></div><div class="hm-l" id="lvl"></div></button>
     <div class="card m27"><div class="row" style="justify-content:space-between;align-items:flex-end"><div><div class="lbl">Meu 2027</div><div class="big" id="k-pct"></div></div><div class="lbl" id="k-ch" style="text-align:right"></div></div><div class="bar"><i id="k-bar"></i></div><div id="k-book" style="margin-top:10px;font-size:15px"></div><button class="hobj" data-go="obj" id="h-obj"></button></div>
     <div id="ct-slot-b"></div>
     <div class="card" id="cal-card" hidden><h3>Quer um lembrete todo dia?</h3><p class="lbl" style="margin:6px 0 12px">Coloque a leitura no calendário do seu celular e receba o aviso no horário que escolher.</p><div class="row"><button class="btn hot" data-go="lembrete">Criar lembrete</button><button class="btn line" id="cal-no" style="color:var(--mute)">Agora não</button></div></div>
@@ -1534,7 +1534,7 @@ $('o-list').addEventListener('click',e=>{const b=e.target.closest('button');if(!
 /* ---------- modo de teste e cópia de segurança ---------- */
 $('h-test').hidden=TI>=0;
 /* ---------- atualização automática ---------- */
-const APP_V='20261215005710';
+const APP_V='20261215011212';
 async function checkUpd(){
   if(APP_V==='dev'||!/^https?:/.test(location.protocol))return;
   try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const {v}=await r.json();
