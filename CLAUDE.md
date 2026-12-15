@@ -51,6 +51,8 @@ Carta para mim (tela Hoje): a pessoa escreve uma carta com data (padrão hoje), 
 
 Grifos: 7 cores desde 15/12/2026, com códigos y amarelo, g verde, b azul, p roxo, k rosa, r vermelho, o laranja (classes `hl-*`, botões em `#vsm .sw`, filtro `#gr-f` em duas linhas, cada botão com fundo suave da cor (`--t`), bolinha da cor (`--c`) e cor cheia quando selecionado; "Todos" selecionado fica claro (`--ink`), não laranja e mapa `col` em `rGrifos`). Ficam em `S.hl`, só no aparelho e no backup; não passam pelas regras do Firestore.
 
+Púlpito (desde 15/12/2026): cada tópico pode ter cor (toque no número; `x.tc`, lista paralela a `x.tp`, apagada junto ao remover tópico). Botão "Pregar" abre o modo pregação (`#prg-sh`, `rPrg`): leitura com letra grande (A-/A+, `cig-prg-fs` no localStorage), tela sem apagar (Wake Lock) e frases destacáveis por toque (`x.hs`, chave `p|frase` para tópicos e `n|frase` para anotações; `prgPrune` remove destaques de frases que não existem mais). Esses destaques ficam só no sermão, não vão para Meus grifos. Tudo dentro de `S.sermons`, sem mudança no Firestore.
+
 Palavra da semana: quando a pessoa assiste a 90% do vídeo, o aparelho guarda `cig-pv-<id>` no localStorage e o card vira uma linha "Você já assistiu · Rever" (`pvAberto` reabre o vídeo).
 
 Níveis: Semeador 0, Aprendiz 150, Discípulo 400, Servo fiel 800, Atalaia 1.300, Mensageiro 2.000, Embaixador 3.000, Coluna da fé 4.200 XP.
