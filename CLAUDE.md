@@ -64,7 +64,7 @@ Níveis: Semeador 0, Aprendiz 150, Discípulo 400, Servo fiel 800, Atalaia 1.300
 - Pesquisa: cache dos livros no aparelho, falha parcial tratada, destaque corrigido, 33 temas prontos em ordem alfabética, busca por referência (ex.: "João 3:16", "Sl 23"), opção "Só a palavra inteira" e botão "Mostrar mais".
 - Conquistas: 12 conquistas de sequência (3 a 365 dias, "Ano inteiro" no fim), ícones animados só quando ganhos, medalhas de livros redesenhadas (máximo 25), selos organizados em 10 divisões da Bíblia, atalhos fixos no topo (Nível, Sequência, Livros, Selos).
 - Níveis: cada um com cor e símbolo; barra de XP em degradê; emblema do nível na foto de perfil.
-- Perfil: personagem favorito (24 opções, sem Deus, Jesus e Espírito Santo); o motivo fica só no aparelho. Seção "Ajustes" no fim, com sons do app e tamanho da letra.
+- Perfil: personagem favorito (25 opções desde 15/12/2026, com Abigail entre as mulheres, carregando uma cesta de pães e figos de 1 Samuel 25:18; sem Deus, Jesus e Espírito Santo); o motivo fica só no aparelho. Seção "Ajustes" no fim, com sons do app e tamanho da letra.
 - Sons gerados no app: leitura, conquista, subir de nível e Carta para mim, com opção de desligar.
 - Carta para mim (tela Hoje): selada por um mês com contagem; sobe ao topo quando faltam 3 dias; cartas lidas em Mais › Minhas cartas; cartas de 2026 zeram em 1º/1.
 - Tela Hoje reorganizada: leitura, sequência e nível, avisos, Palavra da semana, versículo do dia, card "Meu 2027", carta selada. A pergunta do dia saiu da Hoje e continua dentro da leitura.

@@ -1888,6 +1888,7 @@ const PERS_IT={
  perfume:'<rect x="64" y="64" width="8" height="5" rx="1" fill="#a96613"/><path d="M62 70h12c3 6 3 14 0 18H62c-3-4-3-12 0-18z" fill="#f2c8e0" stroke="#b5679a" stroke-width="1.5"/>',
  tecido:'<path d="M56 64h24l-3 26H59z" fill="#7b2fa0"/><path d="M56 64c4 4 8 4 12 0s8-4 12 0" fill="none" stroke="#c9a0e0" stroke-width="1.5"/><path d="M59 76h18" stroke="#c9a0e0" stroke-width="1.2"/>',
  tendap:'<path d="M52 90l11-20 11 20z" fill="#0e8f8a" stroke="#0a5f5c" stroke-width="1.5"/><path d="M60 90l3-7 3 7z" fill="#0a3a38"/><rect x="70" y="60" width="9" height="16" fill="#f3e6c4" stroke="#a96613" stroke-width="1.2"/><rect x="68" y="58" width="13" height="3.5" rx="1.7" fill="#c9821f"/><rect x="68" y="74" width="13" height="3.5" rx="1.7" fill="#c9821f"/>',
+ cesta:'<ellipse cx="62" cy="72" rx="6" ry="4" fill="#d9a05b" stroke="#a96613" stroke-width="1.2"/><ellipse cx="73" cy="71" rx="6" ry="4" fill="#e0b06a" stroke="#a96613" stroke-width="1.2"/><circle cx="68" cy="68" r="3" fill="#7b2fa0"/><path d="M54 74h28l-4 16H58z" fill="#c9821f" stroke="#a96613" stroke-width="1.5" stroke-linejoin="round"/><path d="M56 80h24M57 85h22M62 74l1 16M68 74v16M74 74l-1 16" stroke="#a96613" stroke-width="1"/>',
  coroa:''};
 /* [chave, nome, sexo, pele, cabelo, barba, cor da roupa, faixa, objeto, coroa] */
 const PERS=[
@@ -1909,6 +1910,7 @@ const PERS=[
  ['debora','Débora','f','#a86c43','#2b1a10',0,'#5f7d2e','#ffc83a','palmeira'],
  ['rute','Rute','f','#e0a878','#7a3d14',0,'#c9821f','#fff3e0','espigas'],
  ['ana','Ana','f','#c98d62','#3a2414',0,'#5b7fa6','#fff3e0','bebe'],
+ ['abigail','Abigail','f','#e0a878','#5a3a1a',0,'#0f9f68','#fff3e0','cesta'],
  ['ester','Ester','f','#e0a878','#1d1724',0,'#7b2fa0','#ffc83a','',1],
  ['maria','Maria','f','#c98d62','#3a2414',0,'#2f6bff','#fff3e0','lirio'],
  ['marta','Marta','f','#b97a50','#5a3a1a',0,'#c62f45','#fff3e0','jarro'],
@@ -2012,7 +2014,7 @@ $('o-list').addEventListener('click',e=>{const b=e.target.closest('button');if(!
 /* ---------- modo de teste e cópia de segurança ---------- */
 $('h-test').hidden=TI>=0;
 /* ---------- atualização automática ---------- */
-const APP_V='20261215144736';
+const APP_V='20261215145145';
 async function checkUpd(){
   if(APP_V==='dev'||!/^https?:/.test(location.protocol))return;
   try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const {v}=await r.json();
