@@ -185,6 +185,7 @@ h3{font-size:18px;font-weight:700}
   .sgk{display:inline-block;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:800;color:#fff;margin-right:6px}.sgk.sugestao{background:#2f6fd6}.sgk.problema{background:#d8432a}.sgk.elogio{background:#0f9f68}.sgn{display:inline-grid;place-items:center;min-width:24px;height:24px;border-radius:999px;background:var(--hot);color:#fff;font-size:13px;font-weight:800;padding:0 7px;margin-left:6px;vertical-align:middle}.mgc{white-space:pre-wrap;margin:10px 0 0;line-height:1.55}.mgc+.row{margin-top:12px}.mgnova{border-left:4px solid var(--hot)}
   .adm-c{padding-bottom:6px}.adm-n{font-size:17px;line-height:1.3;display:block}.adm-r{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-top:8px}.adm-lv{display:inline-block;border-radius:999px;padding:3px 10px;font-size:13px;font-weight:700;color:#fff}.adm-x{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:44px;margin-top:6px;padding:0;background:none;border:0;border-top:1px solid rgba(127,127,127,.2);color:var(--hot);font:inherit;font-weight:700;font-size:14px;cursor:pointer}.adm-x svg{transition:transform .2s}.adm-c.open .adm-x svg{transform:rotate(180deg)}.adm-d{padding:4px 0 10px}.adm-sep{margin-top:10px;padding-top:10px;border-top:1px solid rgba(127,127,127,.25);line-height:1.6;color:var(--mute);font-size:14px}
   .lr-t{font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin:18px 0 8px}.lr-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:8px}.lr-g.lr-c{grid-template-columns:repeat(auto-fill,minmax(52px,1fr))}.lr-g button{min-height:48px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 14px/1.2 Outfit,sans-serif;padding:6px 4px;cursor:pointer;overflow-wrap:anywhere;hyphens:manual;-webkit-hyphens:manual}.lr-g button.lido{border-color:var(--hot);color:var(--hot)}.lr-back{background:none;border:0;padding:8px 0;min-height:44px;color:var(--hot);font:700 15px Outfit,sans-serif;cursor:pointer}
+  .pv-c h3{margin:0 0 6px;font-size:16px}.pv-c p{margin:0;color:var(--mute);font-size:14.5px;line-height:1.55}
   .msec{font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin:20px 0 8px}
   .srm{display:block;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;margin-bottom:10px;min-height:44px}
   .srm b{display:block;font-size:18px;line-height:1.25}.srm span{font-size:14px;color:var(--mute)}
@@ -430,6 +431,7 @@ h3{font-size:18px;font-weight:700}
     <p class="msec">Configurações</p>
     <button class="srm" data-go="lembrete"><b>Lembrete diário</b><span>Coloque a leitura no calendário do celular.</span></button>
     <button class="srm" id="tour-again"><b>Como usar o app</b><span>Vídeo de apresentação e passo a passo das telas.</span></button>
+    <button class="srm" data-go="priv"><b>Privacidade e dados</b><span>O que o app guarda, quem vê e como pedir para apagar.</span></button>
     <button class="srm" data-go="sug"><b>Enviar sugestão</b><span>Mande uma ideia, avise sobre um problema ou deixe um elogio para o criador do app.</span></button>
     <button class="srm" data-go="adm" id="adm-btn" hidden><b>Painel de usuários</b><span>Quem está usando o app. Só você vê esta opção.</span></button>
       <div class="card" style="text-align:center;margin-top:18px"><img src="icon.png" alt="Ícone do Connect in God" width="88" height="88" style="border-radius:22px"><h3 style="margin-top:10px">Connect in God 2027</h3><p class="lbl" style="margin:4px 0 0" id="criador">Criado por Roger Oliveira</p></div>
@@ -457,6 +459,19 @@ h3{font-size:18px;font-weight:700}
       <p class="lbl" id="lr-bs" style="margin:0 0 12px"></p>
       <div class="lr-g lr-c" id="lr-cg"></div>
     </div>
+  </section>
+
+  <section class="view" id="v-priv">
+    <h2>Privacidade e dados</h2>
+    <p class="lbl" style="margin:-4px 0 14px">Como o Connect in God cuida das suas informações. Atualizado em dezembro de 2026.</p>
+    <div class="card pv-c"><h3>Quem é o responsável</h3><p>O app foi criado e é mantido por Roger Oliveira, líder de jovens, para o grupo de leitura bíblica de 2027. Não tem fins lucrativos e não mostra propaganda.</p></div>
+    <div class="card pv-c"><h3>O que fica só no seu celular</h3><p>Anotações, grifos, cartas, jejuns, sermões do Púlpito, objetivos, livros, sua foto e o motivo do personagem favorito. Ninguém mais vê esses dados.</p></div>
+    <div class="card pv-c"><h3>O que o líder vê no painel</h3><p>Nome completo, como você quer ser chamado, nível, XP, leituras concluídas, sequência, personagem favorito, tipo de aparelho, data de início e último acesso. Serve para acompanhar o grupo e incentivar a leitura.</p></div>
+    <div class="card pv-c"><h3>Backup com Google (opcional)</h3><p>Se você ativar, uma cópia dos seus dados fica guardada no servidor do app, ligada à sua conta Google, para recuperar ao trocar de celular. Ela não aparece no painel do líder. Você pode desativar e apagar a cópia quando quiser em Meu perfil.</p></div>
+    <div class="card pv-c"><h3>Sugestões</h3><p>Quando você envia uma sugestão, o líder recebe a mensagem com o seu nome.</p></div>
+    <div class="card pv-c"><h3>Onde os dados ficam</h3><p>No Firebase, serviço do Google, com servidores em São Paulo. Só o administrador do app tem acesso ao banco de dados. Nada é vendido ou repassado a outras pessoas ou empresas.</p></div>
+    <div class="card pv-c"><h3>Menores de idade</h3><p>Quem tem menos de 18 anos deve usar o app com o conhecimento dos pais ou responsáveis.</p></div>
+    <div class="card pv-c"><h3>Seus direitos</h3><p>Você pode pedir para ver, corrigir ou apagar seus dados do painel a qualquer momento. É só mandar uma mensagem pelo botão abaixo.</p><button class="btn hot" data-go="sug" type="button" style="width:100%;margin-top:10px">Pedir pelo app</button></div>
   </section>
 
   <section class="view" id="v-sug">
@@ -1091,7 +1106,7 @@ $('sh-done').onclick=()=>{const i=shDay;setRead(i,!isRead(i));$('sh-done').textC
 /* ---------- navegação e eventos ---------- */
 const TABS=[["hoje","Hoje",'<path d="M12 3v2M12 19v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M3 12h2M19 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/><circle cx="12" cy="12" r="4"/>'],["plano","Plano",'<path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M12 8v6M9.5 10.5h5"/>'],["conq","Conquistas",'<path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8 21h8M9 17h6v4H9z"/>'],["jejum","Jejum",'<circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M10 2h4"/>'],["mais","Mais",'<circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/>']];
 $('tabs').innerHTML=TABS.map(([k,n,p])=>`<button data-v="${k}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${p}</svg>${n}</button>`).join('');
-const show=k=>{if(k==='ler')rLer();if(k==='sug')rSug();if(k==='admsg')loadMsg();if(k==='adm')loadAdm();else if(/painel/i.test(location.hash)){try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}const tk=['livros','pulpito','obj','perfil','busca','grifos','ilus','lembrete','adm','cartas','sug','admsg','ler'].includes(k)?'mais':k;document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+k));document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.v===tk));window.scrollTo(0,0)};
+const show=k=>{if(k==='ler')rLer();if(k==='sug')rSug();if(k==='admsg')loadMsg();if(k==='adm')loadAdm();else if(/painel/i.test(location.hash)){try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}const tk=['livros','pulpito','obj','perfil','busca','grifos','ilus','lembrete','adm','cartas','sug','admsg','ler','priv'].includes(k)?'mais':k;document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+k));document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.v===tk));window.scrollTo(0,0)};
 $('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(b.dataset.v)});
 document.addEventListener('click',e=>{
   const t=e.target.closest('button');if(!t)return;
@@ -2701,7 +2716,7 @@ $('o-list').addEventListener('click',e=>{const b=e.target.closest('button');if(!
 /* ---------- modo de teste e cópia de segurança ---------- */
 $('h-test').hidden=TI>=0;
 /* ---------- atualização automática ---------- */
-const APP_V='20261216105700';
+const APP_V='20261216110414';
 async function checkUpd(){
   if(APP_V==='dev'||!/^https?:/.test(location.protocol))return;
   try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const {v}=await r.json();
