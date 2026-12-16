@@ -33,5 +33,30 @@ service cloud.firestore {
         && request.resource.data.data is string
         && request.resource.data.data.size() < 1000000;
     }
+    match /feedback/{id} {
+      allow read, delete: if isAdmin();
+      allow create: if request.auth != null
+        && request.resource.data.keys().hasOnly(['uid','nome','apelido','tipo','texto','at','aparelho','versao','status'])
+        && request.resource.data.keys().hasAll(['uid','nome','tipo','texto','at','status'])
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.status == 'nova'
+        && request.resource.data.tipo in ['sugestao','problema','elogio']
+        && request.resource.data.texto is string
+        && request.resource.data.texto.size() >= 3
+        && request.resource.data.texto.size() <= 1500
+        && request.resource.data.nome is string
+        && request.resource.data.nome.size() >= 3
+        && request.resource.data.nome.size() <= 60
+        && request.resource.data.get('apelido', '') is string
+        && request.resource.data.get('apelido', '').size() <= 30
+        && request.resource.data.get('aparelho', '') is string
+        && request.resource.data.get('aparelho', '').size() <= 20
+        && request.resource.data.get('versao', '') is string
+        && request.resource.data.get('versao', '').size() <= 20
+        && request.resource.data.at is int;
+      allow update: if isAdmin()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status'])
+        && request.resource.data.status in ['nova','lida','arquivada'];
+    }
   }
 }

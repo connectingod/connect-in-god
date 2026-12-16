@@ -182,6 +182,7 @@ h3{font-size:18px;font-weight:700}
   </style>
   <style>
   .fm label.bu-w{display:flex;align-items:center;gap:10px;font-size:15px;color:var(--ink);cursor:pointer;flex-wrap:wrap}.fm .bu-w input{width:22px;height:22px;min-height:0;padding:0;margin:0;accent-color:var(--hot);flex:none}.bu-w .lbl{font-size:13px;color:var(--mute);flex-basis:100%;margin-left:32px;margin-top:-6px}
+  .sgk{display:inline-block;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:800;color:#fff;margin-right:6px}.sgk.sugestao{background:#2f6fd6}.sgk.problema{background:#d8432a}.sgk.elogio{background:#0f9f68}.sgn{display:inline-grid;place-items:center;min-width:24px;height:24px;border-radius:999px;background:var(--hot);color:#fff;font-size:13px;font-weight:800;padding:0 7px;margin-left:6px;vertical-align:middle}.mgc{white-space:pre-wrap;margin:10px 0 0;line-height:1.55}.mgc+.row{margin-top:12px}.mgnova{border-left:4px solid var(--hot)}
   .msec{font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin:20px 0 8px}
   .srm{display:block;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;margin-bottom:10px;min-height:44px}
   .srm b{display:block;font-size:18px;line-height:1.25}.srm span{font-size:14px;color:var(--mute)}
@@ -426,6 +427,7 @@ h3{font-size:18px;font-weight:700}
     <p class="msec">Configurações</p>
     <button class="srm" data-go="lembrete"><b>Lembrete diário</b><span>Coloque a leitura no calendário do celular.</span></button>
     <button class="srm" id="tour-again"><b>Como usar o app</b><span>Vídeo de apresentação e passo a passo das telas.</span></button>
+    <button class="srm" data-go="sug"><b>Enviar sugestão</b><span>Mande uma ideia, avise sobre um problema ou deixe um elogio para o criador do app.</span></button>
     <button class="srm" data-go="adm" id="adm-btn" hidden><b>Painel de usuários</b><span>Quem está usando o app. Só você vê esta opção.</span></button>
       <div class="card" style="text-align:center;margin-top:18px"><img src="icon.png" alt="Ícone do Connect in God" width="88" height="88" style="border-radius:22px"><h3 style="margin-top:10px">Connect in God 2027</h3><p class="lbl" style="margin:4px 0 0" id="criador">Criado por Roger Oliveira</p></div>
   </section>
@@ -442,8 +444,30 @@ h3{font-size:18px;font-weight:700}
   .ask textarea{min-height:52px;max-height:160px;resize:vertical}
   </style>
   <!-- CONQUISTAS -->
+  <section class="view" id="v-sug">
+    <h2>Enviar sugestão</h2>
+    <div class="card fm" id="sg-form">
+      <p style="margin:0">Conte o que achou do app, o que pode melhorar ou se alguma coisa não funcionou. Sua mensagem chega para o Roger, que criou o app.</p>
+      <div class="seg" id="sg-t" style="margin:4px 0 0"><button class="on" data-st="sugestao" type="button">Sugestão</button><button data-st="problema" type="button">Problema</button><button data-st="elogio" type="button">Elogio</button></div>
+      <label>Sua mensagem<textarea id="sg-x" maxlength="1500" rows="6" placeholder="Escreva aqui" style="min-height:140px;resize:vertical"></textarea></label>
+      <p class="lbl" id="sg-who" style="margin:0"></p>
+      <button class="btn hot" id="sg-go" type="button">Enviar</button>
+    </div>
+    <div class="card" id="sg-need" hidden><p style="margin:0 0 12px">Para enviar uma mensagem, preencha primeiro seu nome completo em Meu perfil. Assim o Roger sabe quem escreveu.</p><button class="btn hot" data-go="perfil" style="width:100%">Ir para Meu perfil</button></div>
+    <div id="sg-hist"></div>
+  </section>
+
+  <section class="view" id="v-admsg">
+    <h2>Caixa de mensagens</h2>
+    <div class="seg" id="mg-f"><button class="on" data-mf="nova" type="button">Novas</button><button data-mf="lida" type="button">Lidas</button><button data-mf="arquivada" type="button">Arquivadas</button></div>
+    <div id="mg-list"></div>
+    <button class="btn" id="mg-up" style="width:100%;margin-top:6px">Atualizar mensagens</button>
+    <button class="btn line" data-go="adm" style="width:100%;margin-top:8px;color:var(--hot)">Voltar ao painel</button>
+  </section>
+
   <section class="view" id="v-adm">
     <h2>Painel de usuários</h2>
+    <button class="srm" data-go="admsg" id="ad-mg" hidden><b>Caixa de mensagens<span class="sgn" id="ad-mg-n" hidden></span></b><span>Sugestões, problemas e elogios enviados pelo app.</span></button>
     <div class="card"><div class="row" style="justify-content:space-between"><div><div class="lbl">Pessoas registradas</div><div class="big" id="ad-n">–</div></div><div class="lbl" id="ad-s" style="text-align:right"></div></div></div>
     <div class="card"><label class="lbl" for="ad-m" style="display:block;margin-bottom:8px">Relatório do mês</label><select id="ad-m" style="width:100%;padding:12px;border-radius:12px;font:inherit;font-size:16px;background:transparent;color:inherit;border:1.5px solid rgba(127,127,127,.4);-webkit-appearance:none;appearance:none"></select><div id="ad-g" class="lbl" style="margin-top:12px;line-height:1.7"></div></div>
     <p class="lbl" style="margin:0 4px 12px">Aparece aqui cada aparelho que abriu o app. Se alguém trocar de celular ou apagar os dados do navegador, aparece de novo como uma nova pessoa.</p>
@@ -765,6 +789,7 @@ const quando=t=>{if(!t)return '–';const d=new Date(t),h=d.toLocaleTimeString('
 async function loadAdm(){
   const L=$('ad-list'),F=FB();$('ad-out').hidden=!isAdm;
   if(!F){L.innerHTML='<div class="card lbl">Conectando ao servidor… Se demorar, verifique a internet e toque em Atualizar lista.</div>';return}
+  $('ad-mg').hidden=!isAdm;if(isAdm)msgBadge();
   if(!isAdm){L.innerHTML='<div class="card"><p class="lbl" style="margin:0 0 12px">Área restrita ao criador do app. Entre com a conta Google autorizada.</p><button class="btn hot" id="ad-in" style="width:100%">Entrar com Google</button></div>';$('ad-in').onclick=admLogin;return}
   L.innerHTML='<div class="card lbl">Carregando…</div>';
   try{
@@ -776,11 +801,52 @@ async function loadAdm(){
     const M=admMes(),mk=String(M),MR=rows.map(r=>(r.meses&&r.meses[mk])||null);
     const at=MR.filter(x=>x&&x.l>0),comp=at.filter(x=>x.l>=x.f).length,med=at.length?Math.round(at.reduce((a,x)=>a+pct(x.l,x.e||x.f),0)/at.length):0;
     $('ad-g').textContent='';[`Pessoas que leram no mês: ${at.length}`,`Média das leituras feitas: ${med}%`,`Completaram o mês: ${comp}`].forEach(t=>{const d=document.createElement('div');d.textContent=t;$('ad-g').appendChild(d)});
-    if(!rows.length){L.innerHTML='<div class="card lbl">Ninguém registrado ainda. As pessoas aparecem aqui quando abrirem o app com a conta do Claude.</div>';return}
+    if(!rows.length){L.innerHTML='<div class="card lbl">Ninguém registrado ainda. As pessoas aparecem aqui quando abrirem o app e informarem o nome completo.</div>';return}
     L.innerHTML=rows.map(r=>{const cn=(names[r.id]&&names[r.id].name)||'';const nome=r.nome||cn||'Sem nome';const lv=LEVELS[Math.max(0,(r.nivel||1)-1)];return `<div class="card"><div class="top2"><div><b>${esc(nome)}</b>${r.apelido?`<div class="lbl">Chamado de: ${esc(r.apelido)}</div>`:''}</div><span class="chip" style="background:${(LVS[Math.max(0,(r.nivel||1)-1)]||LVS[0])[0]};color:#fff">Nível ${esc(r.nivel||1)}${lv?' · '+esc(lv[1]):''}</span></div><div class="lbl" style="margin-top:8px;line-height:1.6">Último acesso: ${esc(quando(r.ultimo))}<br>Leituras concluídas: ${esc(r.leituras||0)} · Sequência: ${esc(r.seq||0)} dia(s)<br>XP: ${esc((r.xp||0).toLocaleString('pt-BR'))} · Aparelho: ${esc(r.aparelho||'–')}${r.personagem?'<br>Personagem favorito: '+esc(r.personagem):''}<br>Começou em: ${esc(r.inicio?new Date(r.inicio).toLocaleDateString('pt-BR'):'–')}</div>${(()=>{const x=r.meses&&r.meses[mk];const nm=MESES[M-1];if(!x)return `<div class="lbl" style="margin-top:10px;padding-top:10px;border-top:1px solid rgba(127,127,127,.25)"><b>${nm}:</b> nenhuma leitura registrada.</div>`;const base=x.e||x.f;return `<div class="lbl" style="margin-top:10px;padding-top:10px;border-top:1px solid rgba(127,127,127,.25);line-height:1.6"><b>${nm}:</b><br>Leituras: ${esc(x.l)} de ${esc(base)}${x.e&&x.e<x.f?' até hoje':''} (${pct(x.l,base)}%) · ${esc(x.c)} capítulos<br>Dias em que leu: ${esc(x.d)} · Maior sequência: ${esc(x.s)} dia(s)</div>`})()}<button class="btn" data-adrm="${esc(r.id)}" data-nm="${esc(nome)}" style="width:100%;margin-top:12px">Remover registro</button></div>`}).join('');
     L.querySelectorAll('[data-adrm]').forEach(b=>b.onclick=()=>modal('falta','Remover este registro?',`O registro de ${b.dataset.nm} sai do painel. Os dados no celular da pessoa não são apagados. Se ela abrir o app de novo, volta a aparecer.`,'Remover',async()=>{try{await F.deleteDoc(F.doc(F.fs,'members',b.dataset.adrm));toast('Registro removido')}catch(e){toast('Não foi possível remover.')}loadAdm()},true));
   }catch(e){L.innerHTML='<div class="card lbl">Não foi possível carregar a lista agora. Tente de novo em instantes.</div>'}
 }
+/* ---------- sugestões e caixa de mensagens ---------- */
+const SG_T={sugestao:'Sugestão',problema:'Problema',elogio:'Elogio'};
+let sgTipo='sugestao',sgBusy=false;
+const sgHist=()=>{try{const h=JSON.parse(localStorage.getItem('cig-sug')||'[]');return Array.isArray(h)?h:[]}catch(e){return []}};
+const sgFull=()=>{const f=String(S.prof.full||'').trim();return f.split(/\s+/).length>=2?f:''};
+const aparelhoNm=()=>{const ua=navigator.userAgent;return /iPhone|iPad/.test(ua)?'iPhone':/Android/.test(ua)?'Android':'Computador'};
+function rSug(){const full=sgFull();$('sg-form').hidden=!full;$('sg-need').hidden=!!full;
+  $('sg-who').textContent=full?`A mensagem vai com o seu nome: ${full}. Só o Roger vê as mensagens.`:'';
+  document.querySelectorAll('#sg-t button').forEach(b=>b.classList.toggle('on',b.dataset.st===sgTipo));
+  const h=sgHist();$('sg-hist').innerHTML=h.length?'<p class="msec">Mensagens que você enviou</p>'+h.slice().reverse().map(x=>`<div class="card"><div class="lbl"><span class="sgk ${esc(x.t)}">${esc(SG_T[x.t]||'Mensagem')}</span>${esc(quando(x.at))}</div><p class="mgc">${esc(x.x)}</p></div>`).join(''):''}
+$('sg-t').onclick=e=>{const b=e.target.closest('button');if(b&&b.dataset.st){sgTipo=b.dataset.st;rSug()}};
+$('sg-go').onclick=async()=>{if(sgBusy)return;const x=$('sg-x').value.trim(),full=sgFull();
+  if(!full)return rSug();if(x.length<3)return toast('Escreva sua mensagem antes de enviar.');
+  const F=FB();if(!F||!fbUser)return toast('Sem conexão com o servidor. Verifique a internet e tente de novo.');
+  sgBusy=true;const b=$('sg-go');b.disabled=true;b.textContent='Enviando…';
+  const d={uid:fbUser.uid,nome:full.slice(0,60),apelido:String(S.prof.name||'').trim().slice(0,30),tipo:sgTipo,texto:x.slice(0,1500),at:Date.now(),aparelho:aparelhoNm(),versao:String(APP_V).slice(0,20),status:'nova'};
+  let ok=false;try{ok=await Promise.race([F.setDoc(F.doc(F.collection(F.fs,'feedback')),d).then(()=>true),new Promise(r=>setTimeout(()=>r(false),12000))])}catch(e){ok=false}
+  sgBusy=false;b.disabled=false;b.textContent='Enviar';
+  if(!ok)return toast('Não foi possível enviar agora. Verifique a internet e tente de novo.');
+  const h=sgHist();h.push({t:sgTipo,x:d.texto,at:d.at});try{localStorage.setItem('cig-sug',JSON.stringify(h.slice(-30)))}catch(e){}
+  $('sg-x').value='';sgTipo='sugestao';rSug();toast('Mensagem enviada. Obrigado por ajudar a melhorar o app!')};
+let mgF='nova',mgRows=[];
+async function mgFetch(){const F=FB();if(!F||!isAdm)return null;const ss=await wt(F.getDocs(F.collection(F.fs,'feedback')),10000);if(!ss)throw 0;return ss.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.at||0)-(a.at||0))}
+function mgBadgeSet(){const n=mgRows.filter(r=>(r.status||'nova')==='nova').length;$('ad-mg-n').hidden=!n;$('ad-mg-n').textContent=n}
+async function msgBadge(){try{const r=await mgFetch();if(r){mgRows=r;mgBadgeSet()}}catch(e){}}
+async function loadMsg(){const L=$('mg-list');
+  if(!FB()||!isAdm){L.innerHTML='<div class="card lbl">Entre no painel com a conta Google autorizada para ver as mensagens.</div>';return}
+  L.innerHTML='<div class="card lbl">Carregando…</div>';
+  try{mgRows=await mgFetch()||[];rMsg()}catch(e){L.innerHTML='<div class="card lbl">Não foi possível carregar as mensagens agora. Tente de novo em instantes.</div>'}}
+function rMsg(){const L=$('mg-list'),st=r=>r.status||'nova',cnt=k=>mgRows.filter(r=>st(r)===k).length;mgBadgeSet();
+  const lab={nova:'Novas',lida:'Lidas',arquivada:'Arquivadas'};document.querySelectorAll('#mg-f button').forEach(b=>{const n=cnt(b.dataset.mf);b.classList.toggle('on',b.dataset.mf===mgF);b.textContent=lab[b.dataset.mf]+(n?` (${n})`:'')});
+  const rows=mgRows.filter(r=>st(r)===mgF);
+  if(!rows.length){L.innerHTML=`<div class="card lbl">${mgF==='nova'?'Nenhuma mensagem nova.':mgF==='lida'?'Nenhuma mensagem lida.':'Nenhuma mensagem arquivada.'}</div>`;return}
+  L.innerHTML=rows.map(r=>{const s=st(r);const t=SG_T[r.tipo]?r.tipo:'sugestao';
+    const bts=(s==='nova'?[['lida','Já li'],['arquivada','Arquivar']]:s==='lida'?[['nova','Voltar para novas'],['arquivada','Arquivar']]:[['lida','Desarquivar']]).map(([a,l])=>`<button class="btn line" data-mga="${a}" data-mgi="${esc(r.id)}" style="flex:1;min-height:44px;font-size:14px;color:var(--hot)">${l}</button>`).join('');
+    return `<div class="card${s==='nova'?' mgnova':''}"><div class="top2"><div><b>${esc(r.nome||'Sem nome')}</b>${r.apelido?`<div class="lbl">Chamado de: ${esc(r.apelido)}</div>`:''}</div><span class="sgk ${t}">${esc(SG_T[t])}</span></div><div class="lbl" style="margin-top:6px">${esc(quando(r.at))} · ${esc(r.aparelho||'–')}</div><p class="mgc">${esc(r.texto||'')}</p><div class="row" style="gap:8px">${bts}</div>${s==='arquivada'?`<button class="btn line" data-mgx="${esc(r.id)}" style="width:100%;margin-top:8px;min-height:44px;font-size:14px;color:var(--mute)">Apagar mensagem</button>`:''}</div>`}).join('');
+  L.querySelectorAll('[data-mga]').forEach(b=>b.onclick=async()=>{const F=FB(),id=b.dataset.mgi,a=b.dataset.mga;b.disabled=true;
+    try{const ok=await Promise.race([F.setDoc(F.doc(F.fs,'feedback',id),{status:a},{merge:true}).then(()=>true),new Promise(r=>setTimeout(()=>r(false),10000))]);if(!ok)throw 0;const r=mgRows.find(x=>x.id===id);if(r)r.status=a;rMsg()}catch(e){b.disabled=false;toast('Não foi possível atualizar a mensagem.')}});
+  L.querySelectorAll('[data-mgx]').forEach(b=>b.onclick=()=>modal('falta','Apagar esta mensagem?','A mensagem será apagada para sempre.','Apagar',async()=>{const F=FB(),id=b.dataset.mgx;try{await F.deleteDoc(F.doc(F.fs,'feedback',id));mgRows=mgRows.filter(x=>x.id!==id);rMsg();toast('Mensagem apagada')}catch(e){toast('Não foi possível apagar.')}},true));}
+$('mg-f').onclick=e=>{const b=e.target.closest('button');if(b&&b.dataset.mf){mgF=b.dataset.mf;rMsg()}};
+$('mg-up').onclick=loadMsg;
 /* ---------- backup automático (Google) ---------- */
 const clOn=()=>{try{return localStorage.getItem('cig-cloud')==='1'}catch(e){return false}};
 const clSet=v=>{try{v?localStorage.setItem('cig-cloud','1'):localStorage.removeItem('cig-cloud')}catch(e){}};
@@ -1006,7 +1072,7 @@ $('sh-done').onclick=()=>{const i=shDay;setRead(i,!isRead(i));$('sh-done').textC
 /* ---------- navegação e eventos ---------- */
 const TABS=[["hoje","Hoje",'<path d="M12 3v2M12 19v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M3 12h2M19 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/><circle cx="12" cy="12" r="4"/>'],["plano","Plano",'<path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M12 8v6M9.5 10.5h5"/>'],["conq","Conquistas",'<path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8 21h8M9 17h6v4H9z"/>'],["jejum","Jejum",'<circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M10 2h4"/>'],["mais","Mais",'<circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/>']];
 $('tabs').innerHTML=TABS.map(([k,n,p])=>`<button data-v="${k}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${p}</svg>${n}</button>`).join('');
-const show=k=>{if(k==='adm')loadAdm();else if(/painel/i.test(location.hash)){try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}const tk=['livros','pulpito','obj','perfil','busca','grifos','ilus','lembrete','adm','cartas'].includes(k)?'mais':k;document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+k));document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.v===tk));window.scrollTo(0,0)};
+const show=k=>{if(k==='sug')rSug();if(k==='admsg')loadMsg();if(k==='adm')loadAdm();else if(/painel/i.test(location.hash)){try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}const tk=['livros','pulpito','obj','perfil','busca','grifos','ilus','lembrete','adm','cartas','sug','admsg'].includes(k)?'mais':k;document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+k));document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.v===tk));window.scrollTo(0,0)};
 $('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(b.dataset.v)});
 document.addEventListener('click',e=>{
   const t=e.target.closest('button');if(!t)return;
@@ -2600,7 +2666,7 @@ $('o-list').addEventListener('click',e=>{const b=e.target.closest('button');if(!
 /* ---------- modo de teste e cópia de segurança ---------- */
 $('h-test').hidden=TI>=0;
 /* ---------- atualização automática ---------- */
-const APP_V='20261215223915';
+const APP_V='20261216002719';
 async function checkUpd(){
   if(APP_V==='dev'||!/^https?:/.test(location.protocol))return;
   try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const {v}=await r.json();
