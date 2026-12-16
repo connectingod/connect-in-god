@@ -40,6 +40,7 @@ Leia este guia inteiro antes de mexer no app.
 - Auth: Anonymous (sem limpeza automática) e Google. Domínio autorizado: `connectingod.github.io`.
 - Firestore (southamerica-east1):
   - `members/{uid}`: registro para o painel. Campos `nome, apelido, personagem, ultimo, leituras, dias, seq, xp, nivel, aparelho, inicio, meses`. O campo `personagem` (nome do personagem favorito da Bíblia) foi incluído em 14/12/2026; as regras já estão atualizadas. Só é gravado depois que a pessoa informa o **nome completo**. A conta Google do admin não é registrada.
+  - `feedback/{id}` (desde 15/12/2026): mensagens de Mais › Enviar sugestão. Campos `uid, nome, apelido, tipo (sugestao|problema|elogio), texto (3 a 1.500), at, aparelho, versao, status (nova|lida|arquivada)`. Qualquer usuário logado cria (só com o próprio uid e status 'nova'); só o admin lê, apaga e muda o `status`. Só envia quem tem nome completo no perfil. Histórico do que a pessoa enviou fica só no aparelho (`cig-sug`). No painel: botão "Caixa de mensagens" com contador de novas, abas Novas, Lidas e Arquivadas (`v-admsg`, `loadMsg`, `rMsg`). Não há aviso por e-mail (plano Spark).
   - `backups/{uid}`: backup automático opcional com Google, com consentimento (LGPD, dados religiosos). Campo `data` com o código `CIG2:` compactado (deflate-raw + base64), mais `at` e `v`.
 - Se mudar os campos enviados, **atualize `tools/firestore.rules`** e mande ao Roger o texto completo para colar em: https://console.firebase.google.com/project/connect-in-god/firestore/databases/-default-/rules
 
