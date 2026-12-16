@@ -167,7 +167,7 @@ h3{font-size:18px;font-weight:700}
   .seals{display:grid;grid-template-columns:repeat(auto-fill,minmax(74px,1fr));gap:10px}
   .seal{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:8px 4px;text-align:center;position:relative;overflow:hidden}
   .seal svg{width:52px;height:52px;display:block;margin:0 auto}
-  .seal small{display:block;font-size:11.5px;font-weight:600;line-height:1.2;margin-top:4px}
+  .seal small{display:block;font-size:11.5px;font-weight:600;line-height:1.2;margin-top:4px;hyphens:manual;-webkit-hyphens:manual;overflow-wrap:anywhere}
   .seal.off svg{opacity:.22;filter:grayscale(1)}.seal.off small{opacity:.5}
   .seal.off,.seal.part{box-shadow:inset 0 3px 0 var(--g,transparent)}
   .tst{font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin:18px 0 4px}
@@ -184,6 +184,7 @@ h3{font-size:18px;font-weight:700}
   .fm label.bu-w{display:flex;align-items:center;gap:10px;font-size:15px;color:var(--ink);cursor:pointer;flex-wrap:wrap}.fm .bu-w input{width:22px;height:22px;min-height:0;padding:0;margin:0;accent-color:var(--hot);flex:none}.bu-w .lbl{font-size:13px;color:var(--mute);flex-basis:100%;margin-left:32px;margin-top:-6px}
   .sgk{display:inline-block;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:800;color:#fff;margin-right:6px}.sgk.sugestao{background:#2f6fd6}.sgk.problema{background:#d8432a}.sgk.elogio{background:#0f9f68}.sgn{display:inline-grid;place-items:center;min-width:24px;height:24px;border-radius:999px;background:var(--hot);color:#fff;font-size:13px;font-weight:800;padding:0 7px;margin-left:6px;vertical-align:middle}.mgc{white-space:pre-wrap;margin:10px 0 0;line-height:1.55}.mgc+.row{margin-top:12px}.mgnova{border-left:4px solid var(--hot)}
   .adm-c{padding-bottom:6px}.adm-n{font-size:17px;line-height:1.3;display:block}.adm-r{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-top:8px}.adm-lv{display:inline-block;border-radius:999px;padding:3px 10px;font-size:13px;font-weight:700;color:#fff}.adm-x{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:44px;margin-top:6px;padding:0;background:none;border:0;border-top:1px solid rgba(127,127,127,.2);color:var(--hot);font:inherit;font-weight:700;font-size:14px;cursor:pointer}.adm-x svg{transition:transform .2s}.adm-c.open .adm-x svg{transform:rotate(180deg)}.adm-d{padding:4px 0 10px}.adm-sep{margin-top:10px;padding-top:10px;border-top:1px solid rgba(127,127,127,.25);line-height:1.6;color:var(--mute);font-size:14px}
+  .lr-t{font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin:18px 0 8px}.lr-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:8px}.lr-g.lr-c{grid-template-columns:repeat(auto-fill,minmax(52px,1fr))}.lr-g button{min-height:48px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 14px/1.2 Outfit,sans-serif;padding:6px 4px;cursor:pointer;overflow-wrap:anywhere;hyphens:manual;-webkit-hyphens:manual}.lr-g button.lido{border-color:var(--hot);color:var(--hot)}.lr-back{background:none;border:0;padding:8px 0;min-height:44px;color:var(--hot);font:700 15px Outfit,sans-serif;cursor:pointer}
   .msec{font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin:20px 0 8px}
   .srm{display:block;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;margin-bottom:10px;min-height:44px}
   .srm b{display:block;font-size:18px;line-height:1.25}.srm span{font-size:14px;color:var(--mute)}
@@ -422,9 +423,10 @@ h3{font-size:18px;font-weight:700}
     <button class="srm" data-go="livros"><b>Meus livros</b><span>Sua meta de leitura do ano, mês a mês.</span></button>
     <button class="srm" data-go="pulpito"><b>Púlpito</b><span>Sermões em preparo e pregações registradas.</span></button>
     <p class="msec">Bíblia</p>
+    <button class="srm" data-go="ler"><b>Ler a Bíblia</b><span>Escolha o livro e o capítulo e leia quando quiser, fora do plano.</span></button>
+    <button class="srm" data-go="ilus"><b>Bíblia ilustrada</b><span>Medidas e detalhes de pontos marcantes da Bíblia, desenhados em escala.</span></button>
     <button class="srm" data-go="busca"><b>Pesquisar na Bíblia</b><span>Temas prontos ou qualquer palavra nos 66 livros.</span></button>
     <button class="srm" data-go="grifos"><b>Meus grifos</b><span>Os versículos que você marcou com cores.</span></button>
-    <button class="srm" data-go="ilus"><b>Bíblia ilustrada</b><span>Medidas e detalhes de pontos marcantes da Bíblia, desenhados em escala.</span></button>
     <p class="msec">Configurações</p>
     <button class="srm" data-go="lembrete"><b>Lembrete diário</b><span>Coloque a leitura no calendário do celular.</span></button>
     <button class="srm" id="tour-again"><b>Como usar o app</b><span>Vídeo de apresentação e passo a passo das telas.</span></button>
@@ -445,6 +447,18 @@ h3{font-size:18px;font-weight:700}
   .ask textarea{min-height:52px;max-height:160px;resize:vertical}
   </style>
   <!-- CONQUISTAS -->
+  <section class="view" id="v-ler">
+    <h2>Ler a Bíblia</h2>
+    <button class="srm" id="lr-cont" hidden><b id="lr-cont-t"></b><span>Continuar de onde você parou.</span></button>
+    <div id="lr-books"></div>
+    <div id="lr-chs" hidden>
+      <button class="lr-back" id="lr-back" type="button">‹ Todos os livros</button>
+      <h3 id="lr-bt" style="margin:6px 0 4px"></h3>
+      <p class="lbl" id="lr-bs" style="margin:0 0 12px"></p>
+      <div class="lr-g lr-c" id="lr-cg"></div>
+    </div>
+  </section>
+
   <section class="view" id="v-sug">
     <h2>Enviar sugestão</h2>
     <div class="card fm" id="sg-form">
@@ -1001,7 +1015,7 @@ function rHoje(){
   const d=dayDate(cur),r=isRead(cur);
   $('h-date').textContent=`Dia ${cur+1} de 365 · ${SEM[d.getDay()]}, ${pad(d.getDate())}/${pad(d.getMonth()+1)}`;
   $('h-read').textContent=label(cur);
-  $('h-sub').textContent=`${PLAN[cur].length} capítulos · `+(TI<0?`O plano começa em ${-TI} dia${TI===-1?'':'s'}`:cur===TI?'Leitura de hoje':cur<TI?'Leitura de um dia anterior':'Leitura de um próximo dia')+(S.notes[cur]?' · com anotação':'')+(newBooks(cur).length?` · Começa hoje: ${newBooks(cur).join(', ')}`:'');
+  $('h-sub').textContent=`${PLAN[cur].length} capítulos · `+(TI<0?`O plano começa em ${-TI} dia${TI===-1?'':'s'}`:cur===TI?'Leitura de hoje':cur<TI?'Leitura de um dia anterior':'Leitura de um próximo dia')+(S.notes[cur]?' · com anotação':'')+(newBooks(cur).length?` · Novo livro: ${newBooks(cur).join(', ')}`:'');
   $('h-done').textContent=r?'Lido ✓':'Marcar como lido';
   const n=streak(),m=marco(n),p=prox(n);
   $('s-ico').innerHTML=m?ICON[m[1]]:ICON.inicio;$('s-num').textContent=`${n} ${n===1?'dia seguido':'dias seguidos'}`;
@@ -1032,7 +1046,7 @@ function rConq(){
   $('c-bn').textContent=`${Math.min(lp,25)} de 25 livros`;$('c-sn').textContent=`${nb} de 66 selos`;
   const nx=MIL.find(m=>lp<m[0]);
   $('c-mil').innerHTML=MIL.map(m=>`<div class="badge ${lp>=m[0]?'on':'off'}${m===nx?' next':''}">${medalSVG(m)}<b>${m[1]}</b><span>${m[0]} ${m[0]===1?'livro lido':'livros lidos'} no ano</span>${m===nx?`<div class="mprog"><i style="width:${Math.round(lp/m[0]*100)}%"></i></div><small class="mpt">${lp} de ${m[0]}</small>`:''}</div>`).join('');
-  const seal=b=>{const p=pr[b],part=!db[b]&&p>0,pc=Math.floor(p/CH[b]*100);return `<div class="seal ${db[b]?'on':part?'part':'off'}" title="${NAMES[b]}">${sealSVG(b)}<small>${NAMES[b]}</small>${part?`<em class="pc">${pc}%</em><span class="pb"><i style="width:${pc}%"></i></span>`:''}</div>`};
+  const seal=b=>{const p=pr[b],part=!db[b]&&p>0,pc=Math.floor(p/CH[b]*100);return `<div class="seal ${db[b]?'on':part?'part':'off'}" title="${NAMES[b]}">${sealSVG(b)}<small>${NAMES[b].replace('Tessalonicenses','Tessaloni&shy;censes')}</small>${part?`<em class="pc">${pc}%</em><span class="pb"><i style="width:${pc}%"></i></span>`:''}</div>`};
   $('c-grp').innerHTML=GRUPOS.map((g,gi)=>{const ids=[];for(let b=g[1];b<=g[2];b++)ids.push(b);const ok=ids.filter(b=>db[b]).length,full=ok===ids.length;
     return `${gi===0?'<p class="tst">Antigo Testamento</p>':gi===5?'<p class="tst">Novo Testamento</p>':''}<div class="gh${full?' full':''}" style="--g:${g[3]};--g2:${g[4]}"><i></i><b>${g[0]}</b><span>${full?'Completo':ok+' de '+ids.length}</span></div>${full?`<div class="gfull" style="--g:${g[3]}">${grupoSVG(g)}<div><b>${g[0]} completo</b><small>Você leu ${ids.length===1?'este livro':'os '+ids.length+' livros'} desta divisão.</small></div></div>`:''}<div class="seals">${ids.map(b=>seal(b).replace('class="seal ',`style="--g:${g[3]}" class="seal `)).join('')}</div>`}).join('');
 }
@@ -1077,7 +1091,7 @@ $('sh-done').onclick=()=>{const i=shDay;setRead(i,!isRead(i));$('sh-done').textC
 /* ---------- navegação e eventos ---------- */
 const TABS=[["hoje","Hoje",'<path d="M12 3v2M12 19v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M3 12h2M19 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/><circle cx="12" cy="12" r="4"/>'],["plano","Plano",'<path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M12 8v6M9.5 10.5h5"/>'],["conq","Conquistas",'<path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8 21h8M9 17h6v4H9z"/>'],["jejum","Jejum",'<circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M10 2h4"/>'],["mais","Mais",'<circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/>']];
 $('tabs').innerHTML=TABS.map(([k,n,p])=>`<button data-v="${k}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${p}</svg>${n}</button>`).join('');
-const show=k=>{if(k==='sug')rSug();if(k==='admsg')loadMsg();if(k==='adm')loadAdm();else if(/painel/i.test(location.hash)){try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}const tk=['livros','pulpito','obj','perfil','busca','grifos','ilus','lembrete','adm','cartas','sug','admsg'].includes(k)?'mais':k;document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+k));document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.v===tk));window.scrollTo(0,0)};
+const show=k=>{if(k==='ler')rLer();if(k==='sug')rSug();if(k==='admsg')loadMsg();if(k==='adm')loadAdm();else if(/painel/i.test(location.hash)){try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}const tk=['livros','pulpito','obj','perfil','busca','grifos','ilus','lembrete','adm','cartas','sug','admsg','ler'].includes(k)?'mais':k;document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+k));document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.v===tk));window.scrollTo(0,0)};
 $('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(b.dataset.v)});
 document.addEventListener('click',e=>{
   const t=e.target.closest('button');if(!t)return;
@@ -1298,7 +1312,7 @@ $('vsm-ch').onclick=()=>{if(!VS)return;closeVs();openChap(VS.b,VS.c,VS.n)};
 /* ---------- ler um capítulo avulso ---------- */
 let chB=null,chC=null;
 async function openChap(b,c,n){
-  shDay=null;chB=b;chC=c;$('sh-day').hidden=true;$('sh-chnav').hidden=false;$('sheet').querySelector('.hint').hidden=false;
+  shDay=null;chB=b;chC=c;try{localStorage.setItem('cig-ler-ult',JSON.stringify({b,c}))}catch(e){};$('sh-day').hidden=true;$('sh-chnav').hidden=false;$('sheet').querySelector('.hint').hidden=false;
   $('sh-d').textContent='Leitura livre';$('sh-t').textContent=`${NAMES[b]} ${c}`;$('sh-text').innerHTML='<p class="lbl">Abrindo o capítulo…</p>';
   $('ch-prev').disabled=b===0&&c===1;$('ch-next').disabled=b===65&&c===CH[65];
   $('sheet').classList.add('on');$('sheet').scrollTop=0;document.body.style.overflow='hidden';
@@ -1307,6 +1321,22 @@ async function openChap(b,c,n){
 $('ch-prev').onclick=()=>{let b=chB,c=chC-1;if(c<1){b--;c=CH[b]}if(b>=0)openChap(b,c)};
 $('ch-next').onclick=()=>{let b=chB,c=chC+1;if(c>CH[b]){b++;c=1}if(b<=65)openChap(b,c)};
 
+/* ---------- ler a bíblia (livro e capítulo) ---------- */
+const LR_G=[['Antigo Testamento',0,38],['Novo Testamento',39,65]];
+const lrUlt=()=>{try{const x=JSON.parse(localStorage.getItem('cig-ler-ult')||'null');return x&&NAMES[x.b]&&x.c>=1&&x.c<=CH[x.b]?x:null}catch(e){return null}};
+const lrNm=b=>esc(NAMES[b]).replace('Tessalonicenses','Tessaloni&shy;censes');
+function rLer(){$('lr-chs').hidden=true;$('lr-books').hidden=false;
+  const u=lrUlt();$('lr-cont').hidden=!u;if(u)$('lr-cont-t').textContent=`${NAMES[u.b]} ${u.c}`;
+  $('lr-books').innerHTML=LR_G.map(([t,a,z])=>{let h='';for(let b=a;b<=z;b++)h+=`<button type="button" data-lrb="${b}">${lrNm(b)}</button>`;return `<p class="lr-t">${t}</p><div class="lr-g">${h}</div>`}).join('')}
+function lrBook(b){const u=lrUlt();$('lr-books').hidden=true;$('lr-cont').hidden=true;$('lr-chs').hidden=false;
+  $('lr-bt').textContent=NAMES[b];$('lr-bs').textContent=`${CH[b]} ${CH[b]===1?'capítulo':'capítulos'}. Toque no capítulo para ler.`;
+  let h='';for(let c=1;c<=CH[b];c++)h+=`<button type="button" data-lrc="${c}"${u&&u.b===b&&u.c===c?' class="lido" aria-label="Capítulo '+c+', último lido"':''}>${c}</button>`;
+  $('lr-cg').innerHTML=h;$('lr-cg').dataset.b=b;window.scrollTo(0,0)}
+function lrOpen(b,c){openChap(b,c)}
+$('lr-books').onclick=e=>{const t=e.target.closest('[data-lrb]');if(t)lrBook(+t.dataset.lrb)};
+$('lr-cg').onclick=e=>{const t=e.target.closest('[data-lrc]');if(t)lrOpen(+$('lr-cg').dataset.b,+t.dataset.lrc)};
+$('lr-back').onclick=()=>{rLer();window.scrollTo(0,0)};
+$('lr-cont').onclick=()=>{const u=lrUlt();if(u)lrOpen(u.b,u.c)};
 /* ---------- bíblia ilustrada ---------- */
 const ILT=(x,y,t,o='')=>`<text x="${x}" y="${y}" ${o}>${t}</text>`;
 const ILPES=(x,g,h,c)=>{const r=h*.068,top=g-h,sh=top+2*r+h*.02,hip=g-h*.47,bw=h*.27,lw=h*.095;
@@ -2671,7 +2701,7 @@ $('o-list').addEventListener('click',e=>{const b=e.target.closest('button');if(!
 /* ---------- modo de teste e cópia de segurança ---------- */
 $('h-test').hidden=TI>=0;
 /* ---------- atualização automática ---------- */
-const APP_V='20261216103243';
+const APP_V='20261216105700';
 async function checkUpd(){
   if(APP_V==='dev'||!/^https?:/.test(location.protocol))return;
   try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const {v}=await r.json();
