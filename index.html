@@ -34,7 +34,7 @@ button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}[h
 .hb,.ib{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);display:grid;place-items:center;padding:0;flex:none}.hb svg{width:24px;height:24px}.ib svg{width:22px;height:22px}.hb.on{background:var(--soft);color:var(--hot);border-color:var(--hot)}
 .vbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 14px}.vbar h2{margin:0}
 .tav{width:26px;height:26px;margin:-1px 0;border-radius:50%;border:2px solid var(--lvc,var(--hot));background:var(--soft);overflow:hidden;display:block;box-sizing:border-box}.tav img{width:100%;height:100%;object-fit:cover;display:block}.tav span{display:grid;place-items:center;width:100%;height:100%;font-weight:800;color:var(--hot);font-size:13px}.tabs button.on .tav{box-shadow:0 0 0 2px var(--soft),0 0 0 3.5px var(--hot)}
-.pfhd{text-align:center}.pfhd .pfn{margin-top:10px}.pfhd .pfn b{display:block;font-size:20px;line-height:1.25}.pfhd .pfn span{display:block;font-size:14px;font-weight:700;margin-top:2px}.pfst{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}.pfst div{background:var(--soft);border-radius:14px;padding:10px 4px}.pfst b{display:block;font-size:22px;line-height:1.2}.pfst span{display:block;font-size:12.5px;color:var(--mute);line-height:1.3}
+.pfhd{text-align:center;position:relative;overflow:hidden;padding-top:78px}.pfhd>*{position:relative}.pfhd>.pfcv{position:absolute;left:0;right:0;top:0;height:150px;background:var(--cvg);overflow:hidden}.pfcv svg{position:absolute;inset:0;width:100%;height:100%}.pfcv::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:46px;background:linear-gradient(to bottom,transparent,var(--card))}.pfhd .pf{box-shadow:0 8px 24px rgba(0,0,0,.25)}.pfhd .pfp small{color:var(--ink)}.capas{display:flex;gap:10px;flex-wrap:wrap}.capas button{width:46px;height:46px;border-radius:50%;border:3px solid transparent;padding:0;background:var(--cvg);box-shadow:inset 0 0 0 1px rgba(255,255,255,.25);cursor:pointer}.capas button.on{border-color:var(--ink);box-shadow:0 0 0 2px var(--card),0 0 0 4px var(--ink)}.capas-w{text-align:left}.pfhd .pfn{margin-top:10px}.pfhd .pfn b{display:block;font-size:20px;line-height:1.25}.pfhd .pfn span{display:block;font-size:14px;font-weight:700;margin-top:2px}.pfst{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}.pfst div{background:var(--soft);border-radius:14px;padding:10px 4px}.pfst b{display:block;font-size:22px;line-height:1.2}.pfst span{display:block;font-size:12.5px;color:var(--mute);line-height:1.3}
 .av span,.pf span{display:grid;place-items:center;width:100%;height:100%;font-weight:800;color:var(--hot);font-size:18px}
 .av img,.pf img{width:100%;height:100%;object-fit:cover;display:block}
 .hi{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-weight:600;color:var(--ink)}
@@ -64,8 +64,44 @@ h3{font-size:18px;font-weight:700}
 <path d="M170 170V250M146 196H194" stroke="#ffc83a" stroke-width="20" stroke-linecap="round"/>
 
 </g></svg>Connect in God <span class="yr">2027</span></div>
-    <button class="hb" id="mn" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <div class="hdr-r"><button class="hb" id="nv" aria-label="Novidades"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/></svg><i class="nvb" id="nv-b" hidden></i></button><button class="hb" id="mn" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div>
   </header>
+  <style>
+  .hdr-r{display:flex;gap:8px;align-items:center}.hb{position:relative}
+  .nvb{position:absolute;top:-3px;right:-3px;min-width:19px;height:19px;padding:0 5px;border-radius:999px;background:var(--hot);color:#fff;font:800 11px/19px Outfit,sans-serif;font-style:normal;text-align:center;box-shadow:0 0 0 2px var(--bg)}
+  .nvb.pulse{animation:nvp 1.6s ease-in-out 2}@keyframes nvp{50%{transform:scale(1.25)}}
+  .nv-it{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;margin-bottom:10px}
+  .nv-it.new{border-color:var(--hot)}
+  .nv-tg{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:12.5px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--mute);margin-bottom:6px}
+  .nv-tg .k{padding:3px 9px;border-radius:999px;background:var(--soft);color:var(--hot)}.nv-tg .k.kav{background:color-mix(in srgb,var(--sun) 28%,transparent);color:light-dark(#8a5d00,var(--sun))}
+  .nv-tg .nw{padding:3px 9px;border-radius:999px;background:var(--hot);color:#fff}
+  .nv-it h3{margin:0 0 6px;font-size:18px;line-height:1.3}.nv-it p{margin:0;color:var(--mute);line-height:1.55;font-size:15px}
+  .nv-it ul{margin:8px 0 0;padding-left:20px;line-height:1.55;font-size:15px}.nv-it li{margin-bottom:4px}
+  /* fotos */
+  .fgal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0}
+  .fth{display:block;position:relative;padding:0;border:0;border-radius:14px;overflow:hidden;background:var(--soft);aspect-ratio:1;cursor:pointer;width:100%}
+  .fth img{width:100%;height:100%;object-fit:cover;display:block}
+  .fth.wide{aspect-ratio:16/9;margin-top:10px;max-width:420px}
+  .fadd{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 16px;border-radius:14px;border:2px dashed var(--line);color:var(--hot);font-weight:700;cursor:pointer;background:transparent}
+  .fadd svg{width:20px;height:20px;flex:none}.fm label.fadd,.ed label.fadd,label.fadd{display:inline-flex!important;flex-direction:row!important;align-items:center;gap:8px;width:auto;margin:0;font-size:15px}.flnk{flex-direction:row}
+  .flnk{display:inline-flex;align-items:center;gap:6px;color:var(--hot);font-weight:700;font-size:14px;cursor:pointer;margin-top:6px;min-height:32px}
+  .flnk svg{width:17px;height:17px}
+  .prf{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.prf .fth{width:84px;height:84px;aspect-ratio:auto}
+  .prf .rmx{border:0;background:none;color:var(--mute);font-weight:700;min-height:44px;padding:0 6px}
+  #fv{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.94);display:none;flex-direction:column;align-items:center;justify-content:center;padding:calc(env(safe-area-inset-top) + 12px) 14px calc(env(safe-area-inset-bottom) + 14px)}
+  #fv.on{display:flex}#fv img{max-width:100%;max-height:calc(100% - 80px);object-fit:contain;border-radius:10px}
+  #fv .row{margin-top:14px;justify-content:center}
+  .prg-fo{display:grid;gap:10px;margin-top:8px}.prg-fo .fth{aspect-ratio:auto}.prg-fo .fth img{height:auto}
+  /* anotações */
+  .nt-it{display:block;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--hot);border-radius:18px;padding:14px 16px;margin-bottom:10px;color:inherit;font:inherit;cursor:pointer}
+  .nt-it.s{border-left-color:var(--sun)}
+  .nt-it small{display:block;font-size:12.5px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--mute)}
+  .nt-it b{display:block;font-size:16.5px;line-height:1.3;margin:3px 0 6px}
+  .nt-it p{margin:0;font:15px/1.55 Literata,Georgia,serif;white-space:pre-wrap;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+  .nt-it mark{background:color-mix(in srgb,var(--sun) 55%,transparent);color:inherit;border-radius:3px}
+  .nt-f{display:flex;gap:8px;margin:0 0 14px}.nt-f button{flex:1;min-height:44px;border-radius:999px;border:2px solid var(--line);background:var(--card);font-weight:700;font-size:14.5px;color:var(--ink)}
+  .nt-f button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+  </style>
 
   <style>
   .hero{background:var(--hot);color:#fff;border:0;position:relative;overflow:hidden;padding:22px}
@@ -144,6 +180,10 @@ h3{font-size:18px;font-weight:700}
   .bk b{display:block}.bk span{font-size:14px;color:var(--mute)}
   .bk select{min-height:44px;border-radius:12px;border:2px solid var(--line);background:var(--bg);padding:0 8px;font-size:15px;font-weight:600}
   .bk.lido b{text-decoration:line-through;opacity:.65}
+  .bk select.st-lido{border-color:#2fa86a;background:rgba(47,168,106,.18);color:light-dark(#137a47,#45d18b)}
+  .bk select.st-nao{border-color:#e0464b;background:rgba(224,70,75,.16);color:light-dark(#b8262b,#ff6f74)}
+  .bk select.st-lido{border-color:#2fa86a;background:rgba(47,168,106,.16);color:#3fcf85}
+  .bk select.st-nao{border-color:#e0464b;background:rgba(224,70,75,.15);color:#ff6b70}
   .del{border:0;background:transparent;color:var(--mute);font-size:22px;min-height:44px}
   form.add{display:grid;gap:8px;border-top:1px solid var(--line);padding-top:12px;margin-top:6px}
   input,textarea{font-size:16px;border:2px solid var(--line);background:var(--bg);border-radius:14px;padding:10px 12px;min-height:46px;width:100%}
@@ -226,6 +266,7 @@ h3{font-size:18px;font-weight:700}
         <label>Mensagem<input id="pr-msg" list="pr-sl" required placeholder="Título da mensagem"></label><datalist id="pr-sl"></datalist>
         <div class="half"><label>Texto bíblico<input id="pr-txt" placeholder="João 3:16"></label><label>Gravação (link)<input id="pr-link" type="url" placeholder="https://"></label></div>
         <div class="half"><label>Público<input id="pr-pub" type="number" min="0" inputmode="numeric"></label><label>Aceitaram Jesus<input id="pr-ac" type="number" min="0" inputmode="numeric"></label></div>
+        <label>Foto do culto (opcional)<span>Uma imagem do culto em que você pregou. Fica só neste celular.</span></label><div class="prf" id="pr-fw"><label class="fadd" for="pr-ff"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8a2 2 0 0 1 2-2h2.5l1.5-2h6l1.5 2H19a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><circle cx="12" cy="13" r="3.5"/></svg>Anexar foto</label></div><input type="file" id="pr-ff" accept="image/*" hidden>
         <button class="btn hot">Salvar pregação</button>
       </form>
       <div id="pr-list"></div>
@@ -334,7 +375,7 @@ h3{font-size:18px;font-weight:700}
   <!-- PERFIL -->
   <section class="view" id="v-perfil">
     <div class="vbar"><h2>Meu perfil</h2><button class="ib" data-go="cfg" aria-label="Configurações"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></div>
-    <div class="card pfhd">
+    <div class="card pfhd"><div class="pfcv" id="pf-cv" aria-hidden="true"></div>
       <div class="pfrow"><div class="pf" id="pf"></div><div class="pfp" id="pf-pers" hidden></div></div>
       <div class="pfn"><b id="pfh-n"></b><span id="pfh-l"></span></div>
       <div class="pfst" id="pfh-st"></div>
@@ -343,6 +384,7 @@ h3{font-size:18px;font-weight:700}
       <h3 style="margin:0">Editar perfil</h3>
       <div class="row" style="justify-content:center"><label class="btn hot" for="pf-file" style="display:inline-grid;place-items:center;color:#fff;cursor:pointer;font-size:16px;font-weight:700">Escolher foto</label><button class="btn line" id="pf-rm" style="color:var(--mute)">Remover foto</button></div>
       <input type="file" id="pf-file" accept="image/*" hidden>
+      <div class="capas-w"><p class="lbl" style="margin:0 0 8px;text-align:left;font-weight:700;color:var(--ink)">Fundo do perfil</p><div class="capas" id="pf-capas"></div></div>
       <div id="pf-life"></div>
       <label style="text-align:left">Nome completo<input id="pf-full" placeholder="Seu nome completo" maxlength="60" autocomplete="name"></label>
       <label style="text-align:left">Como quer ser chamado<input id="pf-name" placeholder="Ex.: Maria, Mari, Souza" maxlength="30" autocomplete="nickname"></label>
@@ -432,10 +474,24 @@ h3{font-size:18px;font-weight:700}
     <button class="srm" data-go="adm" id="adm-btn" hidden><b>Painel de usuários</b><span>Quem está usando o app. Só você vê esta opção.</span></button>
   </section>
 
+  <section class="view" id="v-notas">
+    <h2>Minhas anotações</h2>
+    <div class="nt-f" id="nt-f"><button data-nf="" class="on">Todas</button><button data-nf="l">Leituras</button><button data-nf="s">Sermões</button></div>
+    <input class="search" id="nt-q" type="search" placeholder="Buscar nas anotações" aria-label="Buscar nas anotações">
+    <p class="lbl" id="nt-c" style="margin:0 0 10px"></p>
+    <div id="nt-l"></div>
+  </section>
+  <section class="view" id="v-nov">
+    <div class="vbar"><h2>Novidades</h2><button class="ib" id="nv-x" aria-label="Fechar novidades"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <p class="lbl" style="margin:-6px 0 14px">Atualizações do app e avisos importantes do grupo.</p>
+    <div id="nv-l"></div>
+  </section>
+
   <!-- MAIS -->
   <section class="view" id="v-mais">
     <div class="vbar"><button class="ib" id="mn-x" aria-label="Fechar menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><button class="ib" data-go="cfg" aria-label="Configurações"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></div>
     <p class="msec">Minha vida com Deus</p>
+    <button class="srm" data-go="notas"><b>Minhas anotações</b><span>Tudo o que você anotou nas leituras e nos sermões, em um só lugar.</span></button>
     <button class="srm" data-go="obj"><b>Objetivos para 2027</b><span>Seus alvos do ano e o que já foi alcançado.</span></button>
     <button class="srm" data-go="cartas"><b>Minhas cartas</b><span>As cartas que você escreveu para você mesmo e já abriu.</span></button>
     <button class="srm" data-go="livros"><b>Meus livros</b><span>Sua meta de leitura do ano, mês a mês.</span></button>
@@ -480,9 +536,9 @@ h3{font-size:18px;font-weight:700}
     <h2>Privacidade e dados</h2>
     <p class="lbl" style="margin:-4px 0 14px">Como o Connect in God cuida das suas informações. Atualizado em dezembro de 2026.</p>
     <div class="card pv-c"><h3>Quem é o responsável</h3><p>O app foi criado e é mantido por Roger Oliveira, líder de jovens, para o grupo de leitura bíblica de 2027. Não tem fins lucrativos e não mostra propaganda.</p></div>
-    <div class="card pv-c"><h3>O que fica só no seu celular</h3><p>Anotações, grifos, cartas, jejuns, sermões do Púlpito, objetivos, livros, sua foto e o motivo do personagem favorito. Ninguém mais vê esses dados.</p></div>
+    <div class="card pv-c"><h3>O que fica só no seu celular</h3><p>Anotações, grifos, cartas, jejuns, sermões do Púlpito, fotos anexadas no Púlpito, objetivos, livros, sua foto e o motivo do personagem favorito. Ninguém mais vê esses dados.</p></div>
     <div class="card pv-c"><h3>O que o líder vê no painel</h3><p>Nome completo, como você quer ser chamado, nível, XP, leituras concluídas, sequência, personagem favorito, tipo de aparelho, data de início e último acesso. Serve para acompanhar o grupo e incentivar a leitura.</p></div>
-    <div class="card pv-c"><h3>Backup com Google (opcional)</h3><p>Se você ativar, uma cópia dos seus dados fica guardada no servidor do app, ligada à sua conta Google, para recuperar ao trocar de celular. Ela não aparece no painel do líder. Você pode desativar e apagar a cópia quando quiser em Configurações, na engrenagem do menu ou do perfil.</p></div>
+    <div class="card pv-c"><h3>Backup com Google (opcional)</h3><p>Se você ativar, uma cópia dos seus dados fica guardada no servidor do app, ligada à sua conta Google, para recuperar ao trocar de celular. Ela não aparece no painel do líder. Você pode desativar e apagar a cópia quando quiser em Configurações, na engrenagem do menu ou do perfil. As fotos anexadas no Púlpito não entram no backup e ficam só neste celular.</p></div>
     <div class="card pv-c"><h3>Sugestões</h3><p>Quando você envia uma sugestão, o líder recebe a mensagem com o seu nome.</p></div>
     <div class="card pv-c"><h3>Onde os dados ficam</h3><p>No Firebase, serviço do Google, com servidores em São Paulo. Só o administrador do app tem acesso ao banco de dados. Nada é vendido ou repassado a outras pessoas ou empresas.</p></div>
     <div class="card pv-c"><h3>Menores de idade</h3><p>Quem tem menos de 18 anos deve usar o app com o conhecimento dos pais ou responsáveis.</p></div>
@@ -648,9 +704,11 @@ h3{font-size:18px;font-weight:700}
     <label>Texto base<input id="se-b" placeholder="Ex.: 1 João 5:4-5"></label>
     <div class="card"><h3>Tópicos</h3><p class="lbl">Os pontos principais da mensagem, na ordem em que você vai pregar.</p><div id="se-tps"></div><button class="btn line" id="se-addtp" style="color:var(--hot);min-height:44px">Adicionar tópico</button></div>
     <label>Anotações<span>Introdução, ilustrações, aplicações, apelo e o que mais quiser.</span><textarea id="se-n"></textarea></label>
+    <div class="card"><h3>Fotos</h3><p class="lbl">Anexe imagens que ajudem na mensagem, como uma ilustração, um esboço no papel ou um slide. Até 10 por sermão. Ficam só neste celular.</p><div class="fgal" id="se-fo"></div><label class="fadd" for="se-ff"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8a2 2 0 0 1 2-2h2.5l1.5-2h6l1.5 2H19a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><circle cx="12" cy="13" r="3.5"/></svg>Anexar foto</label><input type="file" id="se-ff" accept="image/*" multiple hidden></div>
     <div class="row"><button class="btn hot" id="se-prg">Pregar</button><button class="btn line" id="se-copy" style="color:var(--hot)">Copiar sermão</button><button class="btn line" id="se-del" style="color:var(--hot)">Excluir sermão</button></div>
   </div>
 </div>
+<div id="fv" role="dialog" aria-modal="true" aria-label="Foto"><img id="fv-i" alt="Foto anexada"><div class="row"><button class="btn line" id="fv-rm" style="color:#fff;border-color:rgba(255,255,255,.35)">Remover foto</button><button class="btn hot" id="fv-x">Fechar</button></div></div>
 <div class="sheet" id="il-sh" role="dialog" aria-modal="true" aria-label="Bíblia ilustrada"><div class="sh-top"><div><small>Bíblia ilustrada</small><h3>Como era</h3></div><button class="x" id="il-x" aria-label="Fechar">×</button></div><div class="read"><div id="il-b"></div></div></div>
 <div class="sheet" id="prg-sh" role="dialog" aria-modal="true" aria-label="Modo pregação"><div class="sh-top"><div><small>Púlpito</small><h3>Modo pregação</h3></div><button class="x" id="prg-x" aria-label="Fechar">×</button></div><div class="read"><div id="prg-b"></div></div></div>
 <div class="modal tour" id="tour"><div class="mbox"><div class="dots" id="tr-dots"></div><div id="tr-ico"></div><h3 id="tr-t"></h3><p id="tr-p"></p><div class="row" style="justify-content:center"><button class="btn line" id="tr-skip" style="color:var(--mute)">Pular</button><button class="btn hot" id="tr-next">Próximo</button></div></div></div>
@@ -796,7 +854,7 @@ const LK='cig-v1';
 let S={read:[],days:[],best:0,catchN:0,skip:0,notes:{},books:[],sermons:[],preg:[],jej:[],live:null,goals:[],cartas:[],pv:[],prof:{name:'',photo:''},hl:{}};
 try{const l=JSON.parse(localStorage.getItem(LK));if(l)S=Object.assign(S,l)}catch(e){}
 let db=null,uid=null,cloud=false,acName='';
-const DOCS={progress:()=>({read:S.read,days:S.days,best:S.best,catchN:S.catchN||0,skip:S.skip||0,r27:!!S.r27,pv:S.pv||[]}),notes:()=>({n:S.notes}),books:()=>({list:S.books}),pulpito:()=>({list:S.preg}),jejum:()=>({list:S.jej,live:S.live}),objetivos:()=>({list:S.goals}),perfil:()=>({name:S.prof.name,full:S.prof.full||'',photo:S.prof.photo,life:S.prof.life||null,bat:S.prof.bat||'',fs:S.prof.fs||18,pers:S.prof.pers||'',persW:S.prof.persW||'',som:S.prof.som!==false}),grifos:()=>({m:S.hl}),cartas:()=>({list:S.cartas||[]})};
+const DOCS={progress:()=>({read:S.read,days:S.days,best:S.best,catchN:S.catchN||0,skip:S.skip||0,r27:!!S.r27,pv:S.pv||[]}),notes:()=>({n:S.notes}),books:()=>({list:S.books}),pulpito:()=>({list:S.preg}),jejum:()=>({list:S.jej,live:S.live}),objetivos:()=>({list:S.goals}),perfil:()=>({capa:S.prof.capa||'',name:S.prof.name,full:S.prof.full||'',photo:S.prof.photo,life:S.prof.life||null,bat:S.prof.bat||'',fs:S.prof.fs||18,pers:S.prof.pers||'',persW:S.prof.persW||'',som:S.prof.som!==false}),grifos:()=>({m:S.hl}),cartas:()=>({list:S.cartas||[]})};
 const q={},busy={},again={};
 const saveLocal=()=>{try{localStorage.setItem(LK,JSON.stringify(S))}catch(e){}};
 async function push(name){
@@ -1019,7 +1077,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button[data-cn],
   else modal('inicio','Recomeçar a partir de hoje?','As leituras atrasadas deixam de aparecer como pendentes, e você segue o plano a partir de hoje. Elas continuam no Plano, e você pode lê-las quando quiser.','Recomeçar',()=>{S.skip=Math.max(0,TI);S.catchN=0;save('progress');render();toast('Tudo certo! Vamos seguir a partir de hoje.')},true)});
 
 /* ---------- tour de boas-vindas ---------- */
-const TOUR=[['inicio','Sua leitura do dia','Na tela Hoje aparece a leitura do dia, de uns 15 minutos. Toque em "Ler agora" para abrir o texto e em "Marcar como lido" quando terminar. Logo abaixo ficam sua sequência de dias e seu nível.'],['lampada','Toque nos versículos','Durante a leitura, toque em um versículo para grifar com uma das 7 cores, criar um card para os stories ou definir seu versículo de vida. No menu das três barrinhas, no alto da tela, abra Meus grifos para filtrar os versículos por cor. No fim de cada leitura há uma pergunta para refletir e um espaço para anotar.'],['estrela','Bíblia ilustrada','Em alguns dias, logo depois do capítulo, aparece uma ilustração com medidas, mapas ou linhas do tempo, como o tamanho da arca de Noé ou as viagens de Paulo. Todas ficam reunidas no menu, em Bíblia ilustrada.'],['trofeu','Conquistas e retrospectiva','Cada dia seguido aumenta sua sequência, suas atividades somam XP para subir de nível e cada livro concluído acende um selo. Na tela Plano, escolha um mês para ver e compartilhar sua retrospectiva.'],['carta','Carta para mim','Na tela Hoje, escreva uma carta para você mesmo. Ao selar, ela recebe um lacre e fica guardada por um mês, com a contagem de dias. No dia certo, você rompe o lacre, lê e escreve a próxima. As cartas lidas ficam no menu, em Minhas cartas.'],['deserto','Jejum, Púlpito e mais','Na aba Jejum, acompanhe seu jejum com o cronômetro. No menu das três barrinhas ficam os objetivos, a leitura livre, a pesquisa na Bíblia e o Púlpito, onde você prepara sermões e prega com o modo pregação. Na aba Perfil ficam seus números e, na engrenagem, as configurações.'],['coroa','Não perca nenhum dia','Crie um lembrete diário no calendário do celular (menu › Lembrete diário) e, nas Configurações, ative o backup com Google para não perder seus dados se trocar de celular.']];
+const TOUR=[['inicio','Sua leitura do dia','Na tela Hoje aparece a leitura do dia, de uns 15 minutos. Toque em "Ler agora" para abrir o texto e em "Marcar como lido" quando terminar. Logo abaixo ficam sua sequência de dias e seu nível.'],['lampada','Toque nos versículos','Durante a leitura, toque em um versículo para grifar com uma das 7 cores, criar um card para os stories ou definir seu versículo de vida. No menu das três barrinhas, no alto da tela, abra Meus grifos para filtrar os versículos por cor. No fim de cada leitura há uma pergunta para refletir e um espaço para anotar. Todas as anotações ficam reunidas no menu, em Minhas anotações.'],['estrela','Bíblia ilustrada','Em alguns dias, logo depois do capítulo, aparece uma ilustração com medidas, mapas ou linhas do tempo, como o tamanho da arca de Noé ou as viagens de Paulo. Todas ficam reunidas no menu, em Bíblia ilustrada.'],['trofeu','Conquistas e retrospectiva','Cada dia seguido aumenta sua sequência, suas atividades somam XP para subir de nível e cada livro concluído acende um selo. Na tela Plano, escolha um mês para ver e compartilhar sua retrospectiva.'],['carta','Carta para mim','Na tela Hoje, escreva uma carta para você mesmo. Ao selar, ela recebe um lacre e fica guardada por um mês, com a contagem de dias. No dia certo, você rompe o lacre, lê e escreve a próxima. As cartas lidas ficam no menu, em Minhas cartas.'],['deserto','Jejum, Púlpito e mais','Na aba Jejum, acompanhe seu jejum com o cronômetro. No menu das três barrinhas ficam os objetivos, a leitura livre, a pesquisa na Bíblia e o Púlpito, onde você prepara sermões e prega com o modo pregação. Na aba Perfil ficam seus números e, na engrenagem, as configurações. O sininho, ao lado do menu, mostra as novidades do app e os avisos do grupo.'],['coroa','Não perca nenhum dia','Crie um lembrete diário no calendário do celular (menu › Lembrete diário) e, nas Configurações, ative o backup com Google para não perder seus dados se trocar de celular.']];
 
 let tStep=0,tDone=null;
 function tourDraw(){const t=TOUR[tStep];$('tr-dots').innerHTML=TOUR.map((_,k)=>`<i class="${k===tStep?'on':''}"></i>`).join('');$('tr-ico').innerHTML=ICON[t[0]];$('tr-t').textContent=t[1];$('tr-p').textContent=t[2];$('tr-next').textContent=tStep===TOUR.length-1?'Começar':'Próximo';$('tr-skip').hidden=tStep===TOUR.length-1}
@@ -1066,7 +1124,7 @@ function rPlano(){
 let openM=new Set([Math.max(0,Math.min(11,now0().getFullYear()===2027?now0().getMonth():0))]);
 function rLivros(){
   $('l-n').textContent=S.books.length;$('l-r').textContent=S.books.filter(b=>b.s==='Lido').length;$('l-p').textContent=S.books.filter(b=>b.s==='Lido').reduce((a,b)=>a+(+b.p||0),0).toLocaleString('pt-BR');
-  $('l-months').innerHTML=MESES.map((m,mi)=>{const bs=S.books.filter(b=>b.m===mi);return `<details class="card mcard" data-mi="${mi}" ${openM.has(mi)?'open':''}><summary><h3>${m}${bs.length?`<span class="cnt">${bs.length}</span>`:''}</h3>${bs.length?`<span class="mres">${bs.filter(b=>b.s==='Lido').length} de ${bs.length} lido${bs.length===1?'':'s'}</span>`:''}</summary>${bs.length?bs.map(b=>`<div class="bk ${b.s==='Lido'?'lido':''}"><div><b>${esc(b.t)}</b><span>${esc(b.a||'Autor não informado')}${b.p?' · '+esc(b.p)+' páginas':''}</span></div><select data-s="${esc(b.id)}" aria-label="Status de ${esc(b.t)}">${STS.map(s=>`<option ${s===b.s?'selected':''}>${s}</option>`).join('')}</select><button class="del" data-d="${esc(b.id)}" aria-label="Excluir ${esc(b.t)}">×</button></div>`).join(''):'<div class="empty">Nenhum livro neste mês ainda.</div>'}<form class="add" data-f="${mi}"><input name="t" placeholder="Nome do livro" required aria-label="Nome do livro"><div class="two"><input name="a" placeholder="Autor" aria-label="Autor"><input name="p" type="number" min="1" inputmode="numeric" placeholder="Páginas" aria-label="Páginas"></div><button class="btn hot">Adicionar livro</button></form></details>`}).join('');
+  $('l-months').innerHTML=MESES.map((m,mi)=>{const bs=S.books.filter(b=>b.m===mi);return `<details class="card mcard" data-mi="${mi}" ${openM.has(mi)?'open':''}><summary><h3>${m}${bs.length?`<span class="cnt">${bs.length}</span>`:''}</h3>${bs.length?`<span class="mres">${bs.filter(b=>b.s==='Lido').length} de ${bs.length} lido${bs.length===1?'':'s'}</span>`:''}</summary>${bs.length?bs.map(b=>`<div class="bk ${b.s==='Lido'?'lido':''}"><div><b>${esc(b.t)}</b><span>${esc(b.a||'Autor não informado')}${b.p?' · '+esc(b.p)+' páginas':''}</span></div><select data-s="${esc(b.id)}" class="${b.s==='Lido'?'st-lido':b.s==='Não lido'?'st-nao':''}" class="${b.s==='Lido'?'st-lido':b.s==='Não lido'?'st-nao':''}" aria-label="Status de ${esc(b.t)}">${STS.map(s=>`<option ${s===b.s?'selected':''}>${s}</option>`).join('')}</select><button class="del" data-d="${esc(b.id)}" aria-label="Excluir ${esc(b.t)}">×</button></div>`).join(''):'<div class="empty">Nenhum livro neste mês ainda.</div>'}<form class="add" data-f="${mi}"><input name="t" placeholder="Nome do livro" required aria-label="Nome do livro"><div class="two"><input name="a" placeholder="Autor" aria-label="Autor"><input name="p" type="number" min="1" inputmode="numeric" placeholder="Páginas" aria-label="Páginas"></div><button class="btn hot">Adicionar livro</button></form></details>`}).join('');
 }
 function rConq(){
   const n=streak(),best=Math.max(S.best,n),notes=Object.values(S.notes).filter(x=>x&&x.trim()).length;
@@ -1122,8 +1180,8 @@ $('sh-done').onclick=()=>{const i=shDay;setRead(i,!isRead(i));$('sh-done').textC
 const TABS=[["hoje","Hoje",'<path d="M12 3v2M12 19v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M3 12h2M19 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/><circle cx="12" cy="12" r="4"/>'],["plano","Plano",'<path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M12 8v6M9.5 10.5h5"/>'],["conq","Conquistas",'<path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8 21h8M9 17h6v4H9z"/>'],["jejum","Jejum",'<circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M10 2h4"/>'],["perfil","Perfil",null]];
 $('tabs').innerHTML=TABS.map(([k,n,p])=>`<button data-v="${k}">${p?`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`:'<span class="tav" id="tav"></span>'}${n}</button>`).join('');
 let curV='hoje',menuFrom='hoje',cfgFrom='mais';
-const show=k=>{if(k==='mais'&&curV!=='mais'&&curV!=='cfg')menuFrom=curV;if(k==='cfg'&&curV!=='cfg')cfgFrom=curV;curV=k;if(k==='ler')rLer();if(k==='sug')rSug();if(k==='admsg')loadMsg();if(k==='adm')loadAdm();else if(/painel/i.test(location.hash)){try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}const tk=['livros','pulpito','obj','busca','grifos','ilus','lembrete','adm','cartas','sug','admsg','ler','priv','cfg'].includes(k)?(k==='cfg'&&cfgFrom==='perfil'?'perfil':'mais'):k;$('mn').classList.toggle('on',k==='mais');document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+k));document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.v===tk));window.scrollTo(0,0)};
-const MAIS_IC={perfil:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',obj:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',cartas:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',livros:'<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/>',pulpito:'<rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4M8 22h8"/>',ler:'<path d="M2 5h6a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2z"/><path d="M22 5h-6a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h7z"/>',ilus:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 16l5-5 4 4 3-3 6 6"/><circle cx="15.5" cy="8.5" r="1.5"/>',busca:'<circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/>',grifos:'<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>',lembrete:'<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/>',tour:'<circle cx="12" cy="12" r="9"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01"/>',priv:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><rect x="9.5" y="11" width="5" height="4" rx="1"/><path d="M10.5 11V9.5a1.5 1.5 0 0 1 3 0V11"/>',sug:'<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',adm:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6.5 6.5 0 0 1 3.5 6"/>'};
+const show=k=>{if(k==='mais'&&curV!=='mais'&&curV!=='cfg')menuFrom=curV;if(k==='cfg'&&curV!=='cfg')cfgFrom=curV;if(k==='nov'&&curV!=='nov')nvFrom=curV;curV=k;if(k==='ler')rLer();if(k==='notas')rNotas();if(k==='nov')rNov();if(k==='sug')rSug();if(k==='admsg')loadMsg();if(k==='adm')loadAdm();else if(/painel/i.test(location.hash)){try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}const tk=['notas','nov','livros','pulpito','obj','busca','grifos','ilus','lembrete','adm','cartas','sug','admsg','ler','priv','cfg'].includes(k)?(k==='cfg'&&cfgFrom==='perfil'?'perfil':'mais'):k;$('mn').classList.toggle('on',k==='mais');$('nv').classList.toggle('on',k==='nov');document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+k));document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.v===tk));window.scrollTo(0,0)};
+const MAIS_IC={notas:'<path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/>',perfil:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',obj:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',cartas:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',livros:'<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/>',pulpito:'<rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4M8 22h8"/>',ler:'<path d="M2 5h6a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2z"/><path d="M22 5h-6a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h7z"/>',ilus:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 16l5-5 4 4 3-3 6 6"/><circle cx="15.5" cy="8.5" r="1.5"/>',busca:'<circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/>',grifos:'<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>',lembrete:'<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/>',tour:'<circle cx="12" cy="12" r="9"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01"/>',priv:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><rect x="9.5" y="11" width="5" height="4" rx="1"/><path d="M10.5 11V9.5a1.5 1.5 0 0 1 3 0V11"/>',sug:'<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',adm:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6.5 6.5 0 0 1 3.5 6"/>'};
 document.querySelectorAll('#v-mais .srm,#v-cfg .srm').forEach(b=>{const k=b.id==='tour-again'?'tour':b.dataset.go,p=MAIS_IC[k];if(!p)return;const sv=(c,d)=>`<svg class="${c}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;b.innerHTML=sv('mi',p)+'<span class="mt">'+b.innerHTML+'</span>'+sv('mc','<path d="M9 6l6 6-6 6"/>');b.classList.add('wi')});
 $('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(b.dataset.v)});
 document.addEventListener('click',e=>{
@@ -1131,7 +1189,7 @@ document.addEventListener('click',e=>{
   if(t.dataset.o!==undefined)return openDay(+t.dataset.o);
   if(t.dataset.sr!==undefined)return openSer(t.dataset.sr);
   if(t.dataset.go!==undefined)return show(t.dataset.go);
-  if(t.dataset.dpr!==undefined){const id=t.dataset.dpr;return modal('falta','Excluir esta pregação?','O registro será apagado.','Excluir',()=>{S.preg=S.preg.filter(p=>p.id!==id);save('pulpito');render()},true)}
+  if(t.dataset.dpr!==undefined){const id=t.dataset.dpr;return modal('falta','Excluir esta pregação?','O registro será apagado.','Excluir',()=>{const pf=(S.preg.find(p=>p.id===id)||{}).fo;S.preg=S.preg.filter(p=>p.id!==id);if(pf)fotoDel(pf);save('pulpito');render()},true)}
   if(t.dataset.dj!==undefined){const id=t.dataset.dj;return modal('falta','Excluir este jejum?','O registro será apagado.','Excluir',()=>{S.jej=S.jej.filter(p=>p.id!==id);save('jejum');render()},true)}
   if(t.dataset.js!==undefined){S.live={ini:Date.now(),tipo:t.dataset.js};save('jejum',100);rJej();return toast('Jejum iniciado. Deus abençoe seu tempo de consagração.')}
   if(t.id==='j-stop'){S.jej=[...S.jej,{id:'j'+Date.now().toString(36),ini:S.live.ini,fim:Date.now(),tipo:S.live.tipo,mot:''}];S.live=null;save('jejum',100);render();return toast('Jejum concluído e registrado')}
@@ -1170,7 +1228,7 @@ function tpRow(v,k,c){c=HLC[c]?c:'';return `<div class="tp${c?' c':''}"${c?` sty
 function drawTps(){const x=S.sermons.find(z=>z.id===serId);const tc=x.tc||[];$('se-tps').innerHTML=(x.tp||[]).map((v,k)=>tpRow(v,k,tc[k])).join('')}
 function openSer(id){
   serId=id;tcOpen=null;const x=S.sermons.find(z=>z.id===id);
-  $('se-t').value=x.t||'';$('se-b').value=x.b||'';$('se-n').value=x.n||'';drawTps();$('ser-st').textContent='Salvo automaticamente';
+  $('se-t').value=x.t||'';$('se-b').value=x.b||'';$('se-n').value=x.n||'';drawTps();drawFo();$('ser-st').textContent='Salvo automaticamente';
   $('ser').classList.add('on');$('ser').scrollTop=0;document.body.style.overflow='hidden';
 }
 function touch(){const x=S.sermons.find(z=>z.id===serId);if(!x)return;x.up=Date.now();$('ser-st').textContent='Salvando…';saveSer(serId);clearTimeout(touch.t);touch.t=setTimeout(()=>$('ser-st').textContent='Salvo automaticamente',900)}
@@ -1185,7 +1243,7 @@ $('se-tps').addEventListener('click',e=>{const x=S.sermons.find(z=>z.id===serId)
   const b=e.target.closest('button[data-rt]');if(!b)return;const r=+b.dataset.rt;x.tp=(x.tp||[]).filter((_,k)=>k!==r);if(x.tc)x.tc=x.tc.filter((_,k)=>k!==r);tcOpen=null;drawTps();touch()});
 $('se-addtp').onclick=()=>{const x=S.sermons.find(z=>z.id===serId);x.tp=[...(x.tp||[]),''];drawTps();touch();const all=$('se-tps').querySelectorAll('textarea');all[all.length-1].focus()};
 $('ser-x').onclick=closeSer;
-$('se-del').onclick=()=>{const id=serId;modal('falta','Excluir este sermão?','Ele será apagado e não poderá ser recuperado.','Excluir',()=>{S.sermons=S.sermons.filter(z=>z.id!==id);saveLocal();pushSer(id);closeSer();toast('Sermão excluído')},true)};
+$('se-del').onclick=()=>{const id=serId;modal('falta','Excluir este sermão?','Ele será apagado e não poderá ser recuperado.','Excluir',()=>{((S.sermons.find(z=>z.id===id)||{}).fo||[]).forEach(fotoDel);S.sermons=S.sermons.filter(z=>z.id!==id);saveLocal();pushSer(id);closeSer();toast('Sermão excluído')},true)};
 $('se-copy').onclick=async()=>{const x=S.sermons.find(z=>z.id===serId);const txt=`${x.t||'Sermão'}\nTexto base: ${x.b||'-'}\n\nTópicos:\n${(x.tp||[]).filter(Boolean).map((t,k)=>`${k+1}. ${t}`).join('\n')}\n\nAnotações:\n${x.n||''}`;try{await navigator.clipboard.writeText(txt);toast('Sermão copiado')}catch(e){toast('Não foi possível copiar neste aparelho')}};
 
 /* ---------- púlpito: modo pregação ---------- */
@@ -1196,10 +1254,10 @@ function rPrg(){const x=S.sermons.find(z=>z.id===serId);if(!x)return;const hs=x.
   const tps=(x.tp||[]).map((t,k)=>{if(!String(t).trim())return '';const c=HLC[tc[k]]?tc[k]:'';return `<div class="prg-tp${c?' c':''}"${c?` style="--c:${HLC[c]};background:${HLC[c]}1f"`:''}><span class="prg-n">${k+1}</span><div>${frases('p',t,hs)}</div></div>`}).join('');
   const notas=String(x.n||'').split(/\n/).map(l=>l.trim()?`<p>${frases('n',l,hs)}</p>`:'').join('');
   $('prg-b').innerHTML=`<div class="prg-bar"><small>Escolha a cor e toque numa frase para destacar. Toque de novo para tirar.</small><div class="prg-sw">${Object.keys(HLC).map(h=>`<button data-pc="${h}" class="${h===prgCor?'on':''}" style="background:${HLC[h]}" aria-label="Destacar de ${HLN[h]}"></button>`).join('')}</div><div class="prg-fs"><button data-fs="-2" aria-label="Diminuir letra">A-</button><button data-fs="2" aria-label="Aumentar letra">A+</button></div></div>
-  <div class="prg" style="--pfs:${prgFs()}px"><h2>${esc(x.t||'Sermão sem título')}</h2>${x.b?`<span class="pb">${esc(x.b)}</span>`:''}${tps?`<h4>Tópicos</h4>${tps}`:''}${notas?`<h4>Anotações</h4>${notas}`:''}${!tps&&!notas?'<p class="lbl">Escreva os tópicos e as anotações para ver o sermão aqui.</p>':''}</div>`}
+  <div class="prg" style="--pfs:${prgFs()}px"><h2>${esc(x.t||'Sermão sem título')}</h2>${x.b?`<span class="pb">${esc(x.b)}</span>`:''}${tps?`<h4>Tópicos</h4>${tps}`:''}${notas?`<h4>Anotações</h4>${notas}`:''}${(x.fo||[]).length?`<h4>Fotos</h4><div class="prg-fo">${x.fo.map(f=>`<button class="fth" data-fv="${esc(f)}" data-fk="prg" aria-label="Ampliar foto"><img data-fid="${esc(f)}" alt="Foto do sermão"></button>`).join('')}</div>`:''}${!tps&&!notas&&!(x.fo||[]).length?'<p class="lbl">Escreva os tópicos e as anotações para ver o sermão aqui.</p>':''}</div>`}
 async function prgLock(){try{if(navigator.wakeLock&&$('prg-sh').classList.contains('on'))prgWl=await navigator.wakeLock.request('screen')}catch(e){prgWl=null}}
 function prgPrune(x){if(!x.hs)return;const ok=new Set(),add=(f,t)=>(String(t).match(/[^.!?…]+[.!?…]*["”’')\]]*\s*|\s+/g)||[]).forEach(p=>{if(p.trim())ok.add(f+'|'+p.trim())});(x.tp||[]).forEach(t=>add('p',t));String(x.n||'').split(/\n/).forEach(l=>add('n',l));const hs={};let mud=false;Object.entries(x.hs).forEach(([k,v])=>{if(ok.has(k))hs[k]=v;else mud=true});if(mud){x.hs=hs;saveSer(x.id)}}
-$('se-prg').onclick=()=>{const x=S.sermons.find(z=>z.id===serId);if(x)prgPrune(x);rPrg();$('prg-sh').classList.add('on');$('prg-sh').scrollTop=0;const h=$('prg-sh').querySelector('.sh-top').offsetHeight,bar=$('prg-b').querySelector('.prg-bar');if(bar)bar.style.top=h+'px';prgLock()};
+$('se-prg').onclick=()=>{const x=S.sermons.find(z=>z.id===serId);if(x)prgPrune(x);rPrg();fotoHyd($('prg-b'));$('prg-sh').classList.add('on');$('prg-sh').scrollTop=0;const h=$('prg-sh').querySelector('.sh-top').offsetHeight,bar=$('prg-b').querySelector('.prg-bar');if(bar)bar.style.top=h+'px';prgLock()};
 $('prg-x').onclick=()=>{$('prg-sh').classList.remove('on');try{prgWl&&prgWl.release()}catch(e){}prgWl=null};
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')prgLock()});
 $('prg-b').addEventListener('click',e=>{const x=S.sermons.find(z=>z.id===serId);if(!x)return;
@@ -1217,10 +1275,11 @@ function rPreg(){
   $('pr-n').textContent=S.preg.length;$('pr-j').textContent=S.preg.reduce((a,p)=>a+(+p.ac||0),0);
   $('pr-i').textContent=new Set(S.preg.map(p=>(p.igreja||'').trim().toLowerCase()).filter(Boolean)).size;
   $('pr-sl').innerHTML=S.sermons.filter(x=>x.t).map(x=>`<option value="${esc(x.t)}">`).join('');
-  $('pr-list').innerHTML=S.preg.length?[...S.preg].sort((a,b)=>(b.data||'').localeCompare(a.data||'')).map(p=>`<div class="rec"><div class="n">${+p.ac||0}<small>decisões</small></div><div><b>${esc(p.msg)}</b><span>${esc(dBR(p.data))} · ${esc(p.culto)} · ${esc(p.igreja)}${p.txt?' · '+esc(p.txt):''}${p.pub?' · '+esc(p.pub)+' pessoas':''}</span>${/^https:\/\//.test(p.link||'')?` <a href="${esc(p.link)}" target="_blank" rel="noopener">Gravação</a>`:''}</div><button class="del" data-dpr="${esc(p.id)}" aria-label="Excluir pregação">×</button></div>`).join(''):'<div class="card"><p class="lbl" style="margin:0">Nenhuma pregação registrada ainda.</p></div>';
+  $('pr-list').innerHTML=S.preg.length?[...S.preg].sort((a,b)=>(b.data||'').localeCompare(a.data||'')).map(p=>`<div class="rec"><div class="n">${+p.ac||0}<small>decisões</small></div><div><b>${esc(p.msg)}</b><span>${esc(dBR(p.data))} · ${esc(p.culto)} · ${esc(p.igreja)}${p.txt?' · '+esc(p.txt):''}${p.pub?' · '+esc(p.pub)+' pessoas':''}</span>${/^https:\/\//.test(p.link||'')?` <a href="${esc(p.link)}" target="_blank" rel="noopener">Gravação</a>`:''}${p.fo?`<button class="fth wide" data-fv="${esc(p.fo)}" data-fk="preg" data-fo="${esc(p.id)}" aria-label="Ver foto do culto"><img data-fid="${esc(p.fo)}" alt="Foto do culto"></button>`:`<label class="flnk"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 8a2 2 0 0 1 2-2h2.5l1.5-2h6l1.5 2H19a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\"/><circle cx=\"12\" cy=\"13\" r=\"3.5\"/></svg>Anexar foto do culto<input type="file" accept="image/*" data-prf="${esc(p.id)}" hidden></label>`}</div><button class="del" data-dpr="${esc(p.id)}" aria-label="Excluir pregação">×</button></div>`).join(''):'<div class="card"><p class="lbl" style="margin:0">Nenhuma pregação registrada ainda.</p></div>';
+  fotoHyd($('pr-list'));
 }
 const fv=id=>$(id).value.trim();
-$('f-pr').addEventListener('submit',e=>{e.preventDefault();S.preg=[...S.preg,{id:'p'+Date.now().toString(36),data:fv('pr-data'),culto:fv('pr-culto'),igreja:fv('pr-igreja'),msg:fv('pr-msg'),txt:fv('pr-txt'),link:fv('pr-link'),pub:fv('pr-pub'),ac:fv('pr-ac')}];save('pulpito');e.target.reset();render();toast('Pregação registrada. Glória a Deus!')});
+$('f-pr').addEventListener('submit',e=>{e.preventDefault();S.preg=[...S.preg,{id:'p'+Date.now().toString(36),data:fv('pr-data'),culto:fv('pr-culto'),igreja:fv('pr-igreja'),msg:fv('pr-msg'),txt:fv('pr-txt'),link:fv('pr-link'),pub:fv('pr-pub'),ac:fv('pr-ac'),...(prFoto?{fo:prFoto}:{})}];prFoto=null;prFw();save('pulpito');e.target.reset();render();toast('Pregação registrada. Glória a Deus!')});
 
 /* ---------- jejum ---------- */
 const hm=ms=>{const m=Math.max(0,Math.round(ms/6e4));return `${Math.floor(m/60)}h ${pad(m%60)}min`};
@@ -2643,8 +2702,88 @@ $('pf-pers-sel').innerHTML+=[['m','Homens'],['f','Mulheres']].map(([g,l])=>`<opt
 function persNome(k){const c=PERS.find(x=>x[0]===k);return c?c[1]:''}
 function rPers(){const k=S.prof.pers,e=$('pf-pers');if(!k||!persNome(k)){e.hidden=true;e.innerHTML='';return}e.hidden=false;e.innerHTML=persSVG(k)+`<small>${esc(persNome(k))}</small>`}
 function rProf(){document.documentElement.style.setProperty('--rfs',(S.prof.fs||18)+'px');$('fs-prev').style.fontSize=(S.prof.fs||18)+'px';if(document.activeElement!==$('pf-bat'))$('pf-bat').value=S.prof.bat||'';const L=S.prof.life;$('pf-life').innerHTML=L?`<div class="life"><small>Meu versículo de vida · ${NAMES[L.b]} ${L.c}:${L.n}</small><p>${esc(L.t)}</p><div class="row" style="gap:8px"><button class="btn line" id="life-card" style="color:var(--hot);min-height:40px">Criar card</button><button class="btn line" data-lp="1" style="color:var(--hot);min-height:40px">Trocar versículo</button></div></div>`:`<div class="life"><small>Meu versículo de vida</small><p style="font-style:normal;font-family:Outfit,sans-serif;font-size:15px">Escolha o versículo que marca a sua vida com Deus.</p><button class="btn hot" data-lp="1" style="min-height:42px">Escolher versículo</button></div>`;avatar($('tav'));$('tav').style.setProperty('--lvc',(LVS[lvOf(xpTot())]||LVS[0])[0]);avatar($('pf'));rPfHd();const n=nm()||acName;$('hello').textContent=n?`Olá, ${n}!`:'Olá!';if(document.activeElement!==$('pf-name'))$('pf-name').value=S.prof.name||'';if(document.activeElement!==$('pf-full'))$('pf-full').value=S.prof.full||'';if(document.activeElement!==$('pf-pers-sel'))$('pf-pers-sel').value=S.prof.pers||'';if(document.activeElement!==$('pf-pers-w'))$('pf-pers-w').value=S.prof.persW||'';$('pf-som').checked=S.prof.som!==false;$('som-on').hidden=S.prof.som===false;$('som-off').hidden=S.prof.som!==false;rPers()}
+
+/* ---------- fotos (IndexedDB, só no aparelho) ---------- */
+const FDB={p:null,open(){if(!this.p)this.p=new Promise((res,rej)=>{if(!window.indexedDB)return rej(new Error('sem idb'));const r=indexedDB.open('cig-fotos',1);r.onupgradeneeded=()=>r.result.createObjectStore('f');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)});return this.p},
+  async run(m,fn){const d=await this.open();return new Promise((res,rej)=>{const t=d.transaction('f',m),st=t.objectStore('f');let out;const rq=fn(st);if(rq)rq.onsuccess=()=>{out=rq.result};t.oncomplete=()=>res(out);t.onerror=()=>rej(t.error);t.onabort=()=>rej(t.error)})},
+  put(id,b){return this.run('readwrite',st=>st.put(b,id))},get(id){return this.run('readonly',st=>st.get(id))},del(id){return this.run('readwrite',st=>st.delete(id))}};
+const fUrl={};
+async function fotoURL(id){if(fUrl[id])return fUrl[id];try{const b=await FDB.get(id);if(!b)return null;return fUrl[id]=URL.createObjectURL(b)}catch(e){return null}}
+function fotoDel(id){if(!id)return;try{if(fUrl[id]){URL.revokeObjectURL(fUrl[id]);delete fUrl[id]}}catch(e){}FDB.del(id).catch(()=>{})}
+function fotoHyd(root){if(!root)return;root.querySelectorAll('img[data-fid]').forEach(async im=>{const u=await fotoURL(im.dataset.fid);const b=im.closest('.fth');if(u)im.src=u;else if(b)b.hidden=true})}
+function fotoLer(file){return new Promise((res,rej)=>{const u=URL.createObjectURL(file),im=new Image();im.onload=()=>{URL.revokeObjectURL(u);res(im)};im.onerror=()=>{URL.revokeObjectURL(u);rej(new Error('img'))};im.src=u})}
+async function fotoNova(file){
+  if(!file||!/^image\//.test(file.type||'image/'))throw new Error('tipo');
+  const im=await fotoLer(file),M=1600,k=Math.min(1,M/Math.max(im.naturalWidth,im.naturalHeight));
+  const w=Math.max(1,Math.round(im.naturalWidth*k)),h=Math.max(1,Math.round(im.naturalHeight*k));
+  const cv=document.createElement('canvas');cv.width=w;cv.height=h;const g=cv.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,w,h);g.drawImage(im,0,0,w,h);
+  const blob=await new Promise(r=>cv.toBlob(r,'image/jpeg',.8));if(!blob)throw new Error('blob');
+  const id='f'+Date.now().toString(36)+Math.random().toString(36).slice(2,7);await FDB.put(id,blob);return id}
+const fotoErr=e=>toast(e&&e.message==='tipo'?'Escolha um arquivo de imagem.':e&&e.name==='QuotaExceededError'?'Sem espaço no celular para guardar a foto.':'Não foi possível anexar a foto. Tente outra imagem.');
+const FMAX=10;
+function drawFo(){const x=S.sermons.find(z=>z.id===serId);if(!x)return;const fo=x.fo||[];$('se-fo').innerHTML=fo.map(f=>`<button class="fth" data-fv="${esc(f)}" data-fk="ser" aria-label="Ver foto"><img data-fid="${esc(f)}" alt="Foto do sermão"></button>`).join('');$('se-fo').hidden=!fo.length;fotoHyd($('se-fo'));document.querySelector('label[for="se-ff"]').hidden=fo.length>=FMAX}
+$('se-ff').addEventListener('change',async e=>{const fs=[...e.target.files];e.target.value='';const x=S.sermons.find(z=>z.id===serId);if(!x||!fs.length)return;const livre=FMAX-(x.fo||[]).length;if(fs.length>livre)toast(`Cada sermão aceita até ${FMAX} fotos.`);$('ser-st').textContent='Anexando foto…';
+  for(const f of fs.slice(0,Math.max(0,livre))){try{const id=await fotoNova(f);x.fo=[...(x.fo||[]),id]}catch(er){fotoErr(er);break}}drawFo();touch()});
+let prFoto=null;
+function prFw(){const w=$('pr-fw');w.innerHTML=prFoto?`<button class="fth" type="button" data-fv="${esc(prFoto)}" data-fk="nova" aria-label="Ver foto"><img data-fid="${esc(prFoto)}" alt="Foto do culto"></button><button type="button" class="rmx" id="pr-frm">Tirar foto</button>`:`<label class="fadd" for="pr-ff">${CAMI}Anexar foto</label>`;fotoHyd(w)}
+const CAMI='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8a2 2 0 0 1 2-2h2.5l1.5-2h6l1.5 2H19a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><circle cx="12" cy="13" r="3.5"/></svg>';
+$('pr-ff').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{const id=await fotoNova(f);if(prFoto)fotoDel(prFoto);prFoto=id;prFw()}catch(er){fotoErr(er)}});
+$('pr-fw').addEventListener('click',e=>{if(e.target.id==='pr-frm'){fotoDel(prFoto);prFoto=null;prFw()}});
+$('pr-list').addEventListener('change',async e=>{const t=e.target.closest('input[data-prf]');if(!t)return;const f=t.files[0],p=S.preg.find(z=>z.id===t.dataset.prf);t.value='';if(!f||!p)return;try{const id=await fotoNova(f);p.fo=id;save('pulpito');rPreg();toast('Foto do culto anexada')}catch(er){fotoErr(er)}});
+let fvC=null;
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-fv]');if(!b)return;e.preventDefault();e.stopPropagation();const u=await fotoURL(b.dataset.fv);if(!u)return toast('Esta foto não está neste celular.');fvC={f:b.dataset.fv,k:b.dataset.fk,o:b.dataset.fo};$('fv-i').src=u;$('fv-rm').hidden=b.dataset.fk==='prg';$('fv').classList.add('on')},true);
+const fvClose=()=>{$('fv').classList.remove('on');$('fv-i').removeAttribute('src');fvC=null};
+$('fv-x').onclick=fvClose;$('fv').addEventListener('click',e=>{if(e.target.id==='fv')fvClose()});
+$('fv-rm').onclick=()=>{const c=fvC;if(!c)return;fvClose();modal('falta','Remover esta foto?','Ela será apagada deste celular.','Remover',()=>{
+  if(c.k==='ser'){const x=S.sermons.find(z=>z.id===serId);if(x){x.fo=(x.fo||[]).filter(f=>f!==c.f);drawFo();touch()}}
+  else if(c.k==='preg'){const p=S.preg.find(z=>z.id===c.o);if(p){delete p.fo;save('pulpito');rPreg()}}
+  else if(c.k==='nova'){prFoto=null;prFw()}
+  fotoDel(c.f);toast('Foto removida')},true)};
+
+/* ---------- capa do perfil ---------- */
+const CAPAS=[['nivel','Cor do nível',null],['sol','Pôr do sol',['#ff5a3c','#ff9a3d','#ffc83a']],['rosa','Rosa',['#ff4f8b','#ff8fb1','#ffb36b']],['mar','Oceano',['#0a7cff','#21c3e8','#5ce0c2']],['aurora','Aurora',['#6a3cff','#c25cff','#ff7ac8']],['floresta','Floresta',['#0c8a5f','#3fd49a','#c8f27a']],['noite','Noite estrelada',['#0f1b4d','#3b2f8f','#7a4fd6']],['vinho','Vinho',['#5c1530','#a3214a','#e0564f']]];
+const capaCores=(k,c)=>{const z=CAPAS.find(a=>a[0]===k)||CAPAS[0];if(z[2])return z[2];return [c,`color-mix(in srgb,${c} 55%,#ffc83a)`,`color-mix(in srgb,${c} 60%,#ff6fb5)`]};
+const capaG=cs=>`linear-gradient(135deg,${cs[0]} 0%,${cs[1]} 55%,${cs[2]} 100%)`;
+function capaSVG(){const sp=(x,y,r,o)=>`<path d="M${x} ${y-r}C${x+r*.18} ${y-r*.18} ${x+r*.18} ${y-r*.18} ${x+r} ${y}C${x+r*.18} ${y+r*.18} ${x+r*.18} ${y+r*.18} ${x} ${y+r}C${x-r*.18} ${y+r*.18} ${x-r*.18} ${y+r*.18} ${x-r} ${y}C${x-r*.18} ${y-r*.18} ${x-r*.18} ${y-r*.18} ${x} ${y-r}z" fill="#fff" opacity="${o}"/>`;
+  return `<svg viewBox="0 0 400 150" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"><circle cx="360" cy="10" r="78" fill="#fff" opacity=".16"/><circle cx="34" cy="150" r="70" fill="#fff" opacity=".1"/><circle cx="250" cy="120" r="34" fill="#fff" opacity=".08"/><path d="M-10 92 C 60 60, 120 120, 200 86 S 330 60, 410 96" fill="none" stroke="#fff" stroke-width="3" opacity=".22"/><path d="M-10 112 C 70 84, 130 136, 210 106 S 340 84, 410 114" fill="none" stroke="#fff" stroke-width="2" opacity=".14"/>${sp(70,34,11,.85)}${sp(300,54,8,.7)}${sp(156,22,6,.6)}${sp(340,104,6,.5)}<circle cx="110" cy="66" r="2.6" fill="#fff" opacity=".7"/><circle cx="214" cy="40" r="2" fill="#fff" opacity=".6"/><circle cx="270" cy="22" r="3" fill="#fff" opacity=".5"/><circle cx="24" cy="54" r="2" fill="#fff" opacity=".6"/><g stroke="#fff" stroke-width="3.4" stroke-linecap="round" opacity=".55"><path d="M380 120v20M372 128h16"/></g></svg>`}
+function rCapa(c){const k=S.prof.capa||'nivel',cs=capaCores(k,c);const cv=$('pf-cv');cv.style.setProperty('--cvg',capaG(cs));if(!cv.firstChild)cv.innerHTML=capaSVG();
+  $('pf-capas').innerHTML=CAPAS.map(([id,n])=>`<button type="button" data-capa="${id}" class="${id===k?'on':''}" style="--cvg:${capaG(capaCores(id,c))}" aria-label="Fundo ${n}" aria-pressed="${id===k}"></button>`).join('')}
+$('pf-capas').addEventListener('click',e=>{const b=e.target.closest('[data-capa]');if(!b)return;S.prof={...S.prof,capa:b.dataset.capa};save('perfil',300);rPfHd()});
+
+/* ---------- minhas anotações ---------- */
+let ntF='';
+function rNotas(){const q=$('nt-q').value.trim().toLowerCase();const it=[];
+  if(ntF!=='s')Object.keys(S.notes).forEach(k=>{const i=+k,t=S.notes[k];if(!t||!String(t).trim()||isNaN(i)||!PLAN[i])return;const d=dayDate(i);it.push({k:'l',i,o:i,h:`Dia ${i+1} · ${pad(d.getDate())}/${pad(d.getMonth()+1)}/2027`,b:label(i),t:String(t)})});
+  if(ntF!=='l')S.sermons.forEach(x=>{if(!String(x.n||'').trim())return;it.push({k:'s',id:x.id,o:-(x.up||0),h:'Sermão'+(x.b?' · '+x.b:''),b:x.t||'Sermão sem título',t:String(x.n)})});
+  it.sort((a,b)=>a.k===b.k?(a.k==='l'?b.i-a.i:a.o-b.o):a.k==='l'?-1:1);
+  const L=q?it.filter(x=>(x.b+' '+x.t+' '+x.h).toLowerCase().includes(q)):it;
+  const mk=v=>{let h=esc(v);if(q){const r=new RegExp(q.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'gi');h=h.replace(r,m=>`<mark>${m}</mark>`)}return h};
+  $('nt-c').textContent=it.length?`${L.length} ${L.length===1?'anotação':'anotações'}${q?' encontrada'+(L.length===1?'':'s'):''}`:'';
+  $('nt-l').innerHTML=L.length?L.map(x=>`<button class="nt-it ${x.k}" ${x.k==='l'?`data-ntd="${x.i}"`:`data-nts="${esc(x.id)}"`}><small>${esc(x.h)}</small><b>${esc(x.b)}</b><p>${mk(x.t)}</p></button>`).join(''):`<div class="card"><p class="lbl" style="margin:0">${it.length?'Nenhuma anotação encontrada nessa busca.':ntF==='s'?'Nenhum sermão com anotações ainda. Escreva no campo Anotações do Púlpito.':'Você ainda não fez anotações. No fim de cada leitura do dia há um espaço para anotar o que Deus falou com você.'}</p></div>`}
+$('nt-q').addEventListener('input',rNotas);
+$('nt-f').addEventListener('click',e=>{const b=e.target.closest('[data-nf]');if(!b)return;ntF=b.dataset.nf;$('nt-f').querySelectorAll('button').forEach(z=>z.classList.toggle('on',z===b));rNotas()});
+$('nt-l').addEventListener('click',async e=>{const b=e.target.closest('.nt-it');if(!b)return;
+  if(b.dataset.ntd!==undefined){await openDay(+b.dataset.ntd);setTimeout(()=>{const n=$('sh-note');if(n)n.scrollIntoView({block:'center'})},350)}
+  else{show('pulpito');seg('s');openSer(b.dataset.nts);setTimeout(()=>$('se-n').scrollIntoView({block:'center'}),200)}});
+
+/* ---------- novidades (sininho) ---------- */
+// Para avisar algo novo: acrescente no topo desta lista e publique. id único; tipo 'att' (atualização) ou 'aviso'.
+const NOVIDADES=[
+  {id:'n20261218b',d:'2026-12-18',tipo:'att',t:'Fotos, anotações e um perfil com a sua cara',l:['Púlpito: agora dá para anexar fotos nos sermões e a foto do culto em que você pregou.','Minhas anotações: todas as anotações das leituras e dos sermões reunidas no menu, com busca.','Perfil com fundo colorido. Escolha o seu em Editar perfil, em "Fundo do perfil".','Meus livros: "Lido" aparece em verde e "Não lido" em vermelho.','Este sininho: aqui você fica sabendo das novidades do app e dos avisos do grupo.']},
+  {id:'n20261218a',d:'2026-12-18',tipo:'att',t:'Menu novo e aba Perfil',l:['A aba Mais virou o menu das três barrinhas, no alto da tela.','A última aba agora é o seu Perfil, com seus números.','A engrenagem abre as Configurações: backup, sons, tamanho da letra e privacidade.']},
+  {id:'n20261216a',d:'2026-12-16',tipo:'att',t:'Ler a Bíblia quando quiser',l:['No menu, em Bíblia, escolha qualquer livro e capítulo para ler fora do plano.','"Continuar de onde você parou" leva ao último capítulo lido.']},
+  {id:'n20261214a',d:'2026-12-14',tipo:'aviso',t:'Dezembro é o período de teste',p:'Use o app à vontade para conhecer as funções. No dia 1º de janeiro de 2027 as leituras marcadas voltam a zero e o plano começa de verdade. Anotações, grifos, livros e o resto continuam.'}
+];
+let nvFrom='hoje';
+const nvSeen=()=>{try{return new Set(JSON.parse(localStorage.getItem('cig-nov')||'[]'))}catch(e){return new Set()}};
+const nvList=()=>{const lim=new Date(Date.now()-60*864e5).toISOString().slice(0,10);return NOVIDADES.filter(n=>n.d>=lim||n.fixo)};
+function nvBadge(){const v=nvSeen(),n=nvList().filter(x=>!v.has(x.id)).length,b=$('nv-b');b.hidden=!n;b.textContent=n>9?'9+':n;$('nv').setAttribute('aria-label',n?`Novidades, ${n} ${n===1?'nova':'novas'}`:'Novidades');if(n&&!nvBadge.p){nvBadge.p=1;b.classList.add('pulse')}}
+function rNov(){const v=nvSeen();$('nv-l').innerHTML=NOVIDADES.length?NOVIDADES.map(n=>{const nw=!v.has(n.id);return `<article class="nv-it${nw?' new':''}"><div class="nv-tg"><span class="k${n.tipo==='aviso'?' kav':''}">${n.tipo==='aviso'?'Aviso':'Atualização'}</span><span>${esc(dBR(n.d))}</span>${nw?'<span class="nw">Nova</span>':''}</div><h3>${esc(n.t)}</h3>${n.p?`<p>${esc(n.p)}</p>`:''}${n.l?`<ul>${n.l.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}</article>`}).join(''):'<div class="card"><p class="lbl" style="margin:0">Nenhuma novidade por enquanto.</p></div>';
+  try{localStorage.setItem('cig-nov',JSON.stringify([...new Set([...v,...NOVIDADES.map(n=>n.id)])]))}catch(e){}nvBadge()}
+$('nv').onclick=()=>show(curV==='nov'?nvFrom:'nov');$('nv-x').onclick=()=>show(nvFrom);
+nvBadge();
 $('mn').onclick=()=>show(curV==='mais'?menuFrom:'mais');$('mn-x').onclick=()=>show(menuFrom);$('cfg-x').onclick=()=>show(cfgFrom);
-function rPfHd(){const x=xpTot(),k=lvOf(x),c=(LVS[k]||LVS[0])[0];$('pfh-n').textContent=(S.prof.full||'').trim()||nm()||'Seu nome';const l=$('pfh-l');l.textContent=`${LEVELS[k][1]} · Nível ${k+1} · ${x.toLocaleString('pt-BR')} XP`;l.style.color=c;const sq=streak(),b=Math.max(S.best||0,sq);$('pfh-st').innerHTML=`<div><b>${sq}</b><span>${sq===1?'dia seguido':'dias seguidos'}</span></div><div><b>${b}</b><span>maior sequência</span></div><div><b>${S.read.length}</b><span>leituras de 365</span></div>`}
+function rPfHd(){const x=xpTot(),k=lvOf(x),c=(LVS[k]||LVS[0])[0];rCapa(c);$('pfh-n').textContent=(S.prof.full||'').trim()||nm()||'Seu nome';const l=$('pfh-l');l.textContent=`${LEVELS[k][1]} · Nível ${k+1} · ${x.toLocaleString('pt-BR')} XP`;l.style.color=c;const sq=streak(),b=Math.max(S.best||0,sq);$('pfh-st').innerHTML=`<div><b>${sq}</b><span>${sq===1?'dia seguido':'dias seguidos'}</span></div><div><b>${b}</b><span>maior sequência</span></div><div><b>${S.read.length}</b><span>leituras de 365</span></div>`}
 $('pf-som').onchange=()=>{S.prof={...S.prof,som:$('pf-som').checked};$('som-on').hidden=!S.prof.som;$('som-off').hidden=!!S.prof.som;save('perfil',300);if(S.prof.som)SOM.play('conquista')};
 $('pf-pers-sel').onchange=()=>{const k=$('pf-pers-sel').value,e=$('pf-pers');if(!k){e.hidden=true;return}e.hidden=false;e.innerHTML=persSVG(k)+`<small>${esc(persNome(k))}</small>`};
 $('pf-save').onclick=()=>{S.prof={...S.prof,full:$('pf-full').value.trim().replace(/\s+/g,' ')||S.prof.full||'',name:$('pf-name').value.trim()||S.prof.name||'',bat:$('pf-bat').value,pers:$('pf-pers-sel').value,persW:$('pf-pers-w').value.trim().slice(0,300)};save('perfil',100);pushMem();render();toast('Perfil salvo')};
@@ -2735,7 +2874,7 @@ $('o-list').addEventListener('click',e=>{const b=e.target.closest('button');if(!
 /* ---------- modo de teste e cópia de segurança ---------- */
 $('h-test').hidden=TI>=0;
 /* ---------- atualização automática ---------- */
-const APP_V='20261218232425';
+const APP_V='20261218234057';
 async function checkUpd(){
   if(APP_V==='dev'||!/^https?:/.test(location.protocol))return;
   try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const {v}=await r.json();
