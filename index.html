@@ -104,7 +104,8 @@ h3{font-size:18px;font-weight:700}
   .trsel{display:flex;gap:6px;padding:4px;border-radius:999px;background:var(--card);border:1px solid var(--line);width:max-content;max-width:100%}
   .trsel button{border:0;background:transparent;color:var(--mute);font:700 14px Outfit,sans-serif;min-height:38px;padding:0 14px;border-radius:999px;cursor:pointer}
   .trsel button.on{background:var(--hot);color:#fff}
-  #trsel{margin:10px auto 0;position:sticky;top:8px;z-index:2;box-shadow:0 4px 14px rgba(0,0,0,.18)}
+  #trsel{margin:14px auto 0}
+  #trsel-cfg{width:100%}#trsel-cfg button{flex:1;white-space:nowrap}
   .read h5.kt{font:800 15px/1.35 Outfit,sans-serif;color:var(--hot);margin:18px 0 6px;letter-spacing:.01em}
   .sc{font-size:.78em;letter-spacing:.04em}
   .kcr{font-size:12.5px!important;line-height:1.5;color:var(--mute)}
@@ -475,7 +476,7 @@ h3{font-size:18px;font-weight:700}
       <p class="lbl" style="margin:0">Restaurar substitui os dados atuais deste aparelho pelos da cópia.</p>
     </div>
       <p class="msec">Ajustes</p>
-    <div class="card"><h3>Tradução da Bíblia</h3><p class="lbl" style="margin:4px 0 12px">Vale para a leitura do plano, a leitura livre e a pesquisa. O versículo do dia e as ilustrações continuam na Bíblia Livre.</p><div class="trsel" id="trsel-cfg" role="group" aria-label="Tradução da Bíblia"><button data-tr="blivre">Bíblia Livre</button><button data-tr="kja">King James Atualizada (KJA)</button></div><p class="lbl kcr" style="margin:10px 0 0">Uso do texto da Bíblia King James Atualizada (c) Copyright desde 1999, sob permissão contratual da Sociedade Bíblica Ibero-Americana &amp; Abba Press - www.bibliakingjames.com.br e www.abbapress.com.br</p></div>
+    <div class="card"><h3>Tradução da Bíblia</h3><p class="lbl" style="margin:4px 0 12px">Vale para a leitura do plano, a leitura livre e a pesquisa. O versículo do dia e as ilustrações continuam na Bíblia Livre.</p><div class="trsel" id="trsel-cfg" role="group" aria-label="Tradução da Bíblia"><button data-tr="blivre">Bíblia Livre</button><button data-tr="kja">King James (KJA)</button></div><p class="lbl kcr" style="margin:10px 0 0">Uso do texto da Bíblia King James Atualizada (c) Copyright desde 1999, sob permissão contratual da Sociedade Bíblica Ibero-Americana &amp; Abba Press - www.bibliakingjames.com.br e www.abbapress.com.br</p></div>
     <div class="card"><label class="row" style="justify-content:space-between;cursor:pointer;flex-wrap:nowrap;gap:14px"><span><h3 style="margin:0;display:flex;align-items:center;gap:8px"><svg id="som-ic" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" style="flex:none"><path d="M4 9h4l5-4v14l-5-4H4z" fill="var(--hot)"/><g id="som-on" fill="none" stroke="var(--hot)" stroke-width="2" stroke-linecap="round"><path d="M16 9.5a3.5 3.5 0 0 1 0 5"/><path d="M18.5 7a7 7 0 0 1 0 10"/></g><g id="som-off" hidden stroke="var(--mute)" stroke-width="2" stroke-linecap="round"><path d="M16 9.5l5 5M21 9.5l-5 5"/></g></svg>Sons do app</h3><span class="lbl" style="display:block;margin-top:4px">Toque ao marcar a leitura, ao ganhar conquistas, ao subir de nível e na Carta para mim. Com o iPhone no silencioso, o som pode não tocar.</span></span><input type="checkbox" id="pf-som" style="width:26px;height:26px;flex:none;accent-color:var(--hot)"></label></div>
     <div class="card"><h3>Tamanho da letra da leitura</h3><p class="lbl" style="margin:4px 0 12px">Ajuste o texto bíblico para ler com conforto.</p>
       <div class="row" style="justify-content:space-between"><button class="btn line" id="fs-m" style="color:var(--hot);min-width:64px" aria-label="Diminuir letra">A−</button><span id="fs-prev" style="font-family:Literata,Georgia,serif;flex:1;text-align:center">No princípio criou Deus os céus e a terra.</span><button class="btn line" id="fs-p" style="color:var(--hot);min-width:64px;font-size:20px" aria-label="Aumentar letra">A+</button></div></div>
@@ -2937,7 +2938,7 @@ $('o-list').addEventListener('click',e=>{const b=e.target.closest('button');if(!
 /* ---------- modo de teste e cópia de segurança ---------- */
 $('h-test').hidden=TI>=0;
 /* ---------- atualização automática ---------- */
-const APP_V='20261218235841';
+const APP_V='20261218235932';
 async function checkUpd(){
   if(APP_V==='dev'||!/^https?:/.test(location.protocol))return;
   try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const {v}=await r.json();
