@@ -31,6 +31,10 @@ button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}[h
 .logo{white-space:nowrap}.read .lbl{font:500 14px/1.5 Outfit,sans-serif}
 @media(max-width:420px){.logo{font-size:17px;gap:8px}.logo svg{width:30px;height:30px}.yr{font-size:13px}.mode{font-size:12px;padding:3px 8px}}
 .av{width:44px;height:44px;border-radius:50%;border:2px solid var(--hot);padding:0;background:var(--soft);overflow:hidden;flex:none}
+.hb,.ib{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);display:grid;place-items:center;padding:0;flex:none}.hb svg{width:24px;height:24px}.ib svg{width:22px;height:22px}.hb.on{background:var(--soft);color:var(--hot);border-color:var(--hot)}
+.vbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 14px}.vbar h2{margin:0}
+.tav{width:26px;height:26px;margin:-1px 0;border-radius:50%;border:2px solid var(--lvc,var(--hot));background:var(--soft);overflow:hidden;display:block;box-sizing:border-box}.tav img{width:100%;height:100%;object-fit:cover;display:block}.tav span{display:grid;place-items:center;width:100%;height:100%;font-weight:800;color:var(--hot);font-size:13px}.tabs button.on .tav{box-shadow:0 0 0 2px var(--soft),0 0 0 3.5px var(--hot)}
+.pfhd{text-align:center}.pfhd .pfn{margin-top:10px}.pfhd .pfn b{display:block;font-size:20px;line-height:1.25}.pfhd .pfn span{display:block;font-size:14px;font-weight:700;margin-top:2px}.pfst{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}.pfst div{background:var(--soft);border-radius:14px;padding:10px 4px}.pfst b{display:block;font-size:22px;line-height:1.2}.pfst span{display:block;font-size:12.5px;color:var(--mute);line-height:1.3}
 .av span,.pf span{display:grid;place-items:center;width:100%;height:100%;font-weight:800;color:var(--hot);font-size:18px}
 .av img,.pf img{width:100%;height:100%;object-fit:cover;display:block}
 .hi{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-weight:600;color:var(--ink)}
@@ -60,7 +64,7 @@ h3{font-size:18px;font-weight:700}
 <path d="M170 170V250M146 196H194" stroke="#ffc83a" stroke-width="20" stroke-linecap="round"/>
 
 </g></svg>Connect in God <span class="yr">2027</span></div>
-    <button class="av" id="av" aria-label="Meu perfil"><span id="av-i"></span></button>
+    <button class="hb" id="mn" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   </header>
 
   <style>
@@ -329,9 +333,14 @@ h3{font-size:18px;font-weight:700}
 
   <!-- PERFIL -->
   <section class="view" id="v-perfil">
-    <h2>Meu perfil</h2>
-    <div class="card fm" style="text-align:center">
+    <div class="vbar"><h2>Meu perfil</h2><button class="ib" data-go="cfg" aria-label="Configurações"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></div>
+    <div class="card pfhd">
       <div class="pfrow"><div class="pf" id="pf"></div><div class="pfp" id="pf-pers" hidden></div></div>
+      <div class="pfn"><b id="pfh-n"></b><span id="pfh-l"></span></div>
+      <div class="pfst" id="pfh-st"></div>
+    </div>
+    <div class="card fm" style="text-align:center">
+      <h3 style="margin:0">Editar perfil</h3>
       <div class="row" style="justify-content:center"><label class="btn hot" for="pf-file" style="display:inline-grid;place-items:center;color:#fff;cursor:pointer;font-size:16px;font-weight:700">Escolher foto</label><button class="btn line" id="pf-rm" style="color:var(--mute)">Remover foto</button></div>
       <input type="file" id="pf-file" accept="image/*" hidden>
       <div id="pf-life"></div>
@@ -343,27 +352,6 @@ h3{font-size:18px;font-weight:700}
       <button class="btn" id="pf-save">Salvar perfil</button>
       <p class="lbl" style="margin:0">No dia do aniversário do seu batismo, o app vai celebrar com você. Seu nome, nível, leituras e o personagem escolhido aparecem no painel do líder do grupo. O motivo e os demais dados ficam só com você.</p>
     </div>
-    <div class="card fm" id="cl-card"><h3>Backup automático com Google</h3>
-      <p style="margin:0" id="cl-txt">Entre com sua conta Google e seus dados ficam guardados na nuvem. Se trocar de celular ou apagar o ícone, é só entrar de novo com o Google para recuperar tudo.</p>
-      <p class="lbl" id="cl-warn" style="margin:0">Sem o backup, seus dados ficam só neste celular. Se trocar de aparelho, apagar o ícone ou limpar os dados do navegador, eles se perdem.</p>
-      <button class="btn hot" id="cl-on">Ativar backup automático</button>
-      <button class="btn line" id="cl-now" style="color:var(--hot)" hidden>Fazer backup agora</button>
-      <button class="btn" id="cl-off" style="background:transparent;color:var(--mute)" hidden>Desativar e apagar o backup da nuvem</button>
-    </div>
-    <button type="button" id="bk-show" hidden style="background:none;border:0;color:var(--mute);font:inherit;font-weight:600;text-decoration:underline;padding:4px 4px 14px;cursor:pointer;display:block;margin:0 auto">Cópia manual (sem Google)</button>
-    <div class="card fm" id="bk-card" hidden><h3>Cópia de segurança</h3>
-      <p style="margin:0">Guarde uma cópia dos seus dados para não perder nada se trocar de celular ou apagar o ícone. O jeito mais seguro é salvar em arquivo, no app Arquivos ou no Google Drive.</p>
-      <button class="btn hot" id="bk-file">Salvar cópia em arquivo</button>
-      <button class="btn line" id="bk-copy" style="color:var(--hot)">Copiar código</button>
-      <label class="btn line" style="color:var(--hot);display:grid;place-items:center;cursor:pointer">Restaurar de um arquivo<input type="file" id="bk-fin" accept=".txt,.json,text/plain,application/json" hidden></label>
-      <label>Restaurar a partir de um código<textarea id="bk-in" placeholder="Cole aqui o código da sua cópia de segurança"></textarea></label>
-      <button class="btn line" id="bk-rest" style="color:var(--hot)">Restaurar dados</button>
-      <p class="lbl" style="margin:0">Restaurar substitui os dados atuais deste aparelho pelos da cópia.</p>
-    </div>
-      <p class="msec">Ajustes</p>
-    <div class="card"><label class="row" style="justify-content:space-between;cursor:pointer;flex-wrap:nowrap;gap:14px"><span><h3 style="margin:0;display:flex;align-items:center;gap:8px"><svg id="som-ic" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" style="flex:none"><path d="M4 9h4l5-4v14l-5-4H4z" fill="var(--hot)"/><g id="som-on" fill="none" stroke="var(--hot)" stroke-width="2" stroke-linecap="round"><path d="M16 9.5a3.5 3.5 0 0 1 0 5"/><path d="M18.5 7a7 7 0 0 1 0 10"/></g><g id="som-off" hidden stroke="var(--mute)" stroke-width="2" stroke-linecap="round"><path d="M16 9.5l5 5M21 9.5l-5 5"/></g></svg>Sons do app</h3><span class="lbl" style="display:block;margin-top:4px">Toque ao marcar a leitura, ao ganhar conquistas, ao subir de nível e na Carta para mim. Com o iPhone no silencioso, o som pode não tocar.</span></span><input type="checkbox" id="pf-som" style="width:26px;height:26px;flex:none;accent-color:var(--hot)"></label></div>
-    <div class="card"><h3>Tamanho da letra da leitura</h3><p class="lbl" style="margin:4px 0 12px">Ajuste o texto bíblico para ler com conforto.</p>
-      <div class="row" style="justify-content:space-between"><button class="btn line" id="fs-m" style="color:var(--hot);min-width:64px" aria-label="Diminuir letra">A−</button><span id="fs-prev" style="font-family:Literata,Georgia,serif;flex:1;text-align:center">No princípio criou Deus os céus e a terra.</span><button class="btn line" id="fs-p" style="color:var(--hot);min-width:64px;font-size:20px" aria-label="Aumentar letra">A+</button></div></div>
   </section>
 
   <style>
@@ -415,10 +403,38 @@ h3{font-size:18px;font-weight:700}
     <div class="card"><h3>Prefere o app Lembretes do iPhone?</h3><ol style="margin:8px 0 0;padding-left:20px;line-height:1.7"><li>Abra o app <b>Lembretes</b> e toque em <b>Novo lembrete</b>.</li><li>Escreva "Leitura bíblica · Connect in God".</li><li>Toque no <b>i</b>, ative <b>Data</b> e <b>Hora</b> e escolha o horário.</li><li>Em <b>Repetir</b>, escolha <b>Diariamente</b> e toque em <b>OK</b>.</li></ol></div>
   </section>
 
+  <!-- CONFIGURACOES -->
+  <section class="view" id="v-cfg">
+    <div class="vbar" style="justify-content:flex-start"><button class="ib" id="cfg-x" aria-label="Voltar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><h2>Configurações</h2></div>
+    <div class="card fm" id="cl-card"><h3>Backup automático com Google</h3>
+      <p style="margin:0" id="cl-txt">Entre com sua conta Google e seus dados ficam guardados na nuvem. Se trocar de celular ou apagar o ícone, é só entrar de novo com o Google para recuperar tudo.</p>
+      <p class="lbl" id="cl-warn" style="margin:0">Sem o backup, seus dados ficam só neste celular. Se trocar de aparelho, apagar o ícone ou limpar os dados do navegador, eles se perdem.</p>
+      <button class="btn hot" id="cl-on">Ativar backup automático</button>
+      <button class="btn line" id="cl-now" style="color:var(--hot)" hidden>Fazer backup agora</button>
+      <button class="btn" id="cl-off" style="background:transparent;color:var(--mute)" hidden>Desativar e apagar o backup da nuvem</button>
+    </div>
+    <button type="button" id="bk-show" hidden style="background:none;border:0;color:var(--mute);font:inherit;font-weight:600;text-decoration:underline;padding:4px 4px 14px;cursor:pointer;display:block;margin:0 auto">Cópia manual (sem Google)</button>
+    <div class="card fm" id="bk-card" hidden><h3>Cópia de segurança</h3>
+      <p style="margin:0">Guarde uma cópia dos seus dados para não perder nada se trocar de celular ou apagar o ícone. O jeito mais seguro é salvar em arquivo, no app Arquivos ou no Google Drive.</p>
+      <button class="btn hot" id="bk-file">Salvar cópia em arquivo</button>
+      <button class="btn line" id="bk-copy" style="color:var(--hot)">Copiar código</button>
+      <label class="btn line" style="color:var(--hot);display:grid;place-items:center;cursor:pointer">Restaurar de um arquivo<input type="file" id="bk-fin" accept=".txt,.json,text/plain,application/json" hidden></label>
+      <label>Restaurar a partir de um código<textarea id="bk-in" placeholder="Cole aqui o código da sua cópia de segurança"></textarea></label>
+      <button class="btn line" id="bk-rest" style="color:var(--hot)">Restaurar dados</button>
+      <p class="lbl" style="margin:0">Restaurar substitui os dados atuais deste aparelho pelos da cópia.</p>
+    </div>
+      <p class="msec">Ajustes</p>
+    <div class="card"><label class="row" style="justify-content:space-between;cursor:pointer;flex-wrap:nowrap;gap:14px"><span><h3 style="margin:0;display:flex;align-items:center;gap:8px"><svg id="som-ic" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" style="flex:none"><path d="M4 9h4l5-4v14l-5-4H4z" fill="var(--hot)"/><g id="som-on" fill="none" stroke="var(--hot)" stroke-width="2" stroke-linecap="round"><path d="M16 9.5a3.5 3.5 0 0 1 0 5"/><path d="M18.5 7a7 7 0 0 1 0 10"/></g><g id="som-off" hidden stroke="var(--mute)" stroke-width="2" stroke-linecap="round"><path d="M16 9.5l5 5M21 9.5l-5 5"/></g></svg>Sons do app</h3><span class="lbl" style="display:block;margin-top:4px">Toque ao marcar a leitura, ao ganhar conquistas, ao subir de nível e na Carta para mim. Com o iPhone no silencioso, o som pode não tocar.</span></span><input type="checkbox" id="pf-som" style="width:26px;height:26px;flex:none;accent-color:var(--hot)"></label></div>
+    <div class="card"><h3>Tamanho da letra da leitura</h3><p class="lbl" style="margin:4px 0 12px">Ajuste o texto bíblico para ler com conforto.</p>
+      <div class="row" style="justify-content:space-between"><button class="btn line" id="fs-m" style="color:var(--hot);min-width:64px" aria-label="Diminuir letra">A−</button><span id="fs-prev" style="font-family:Literata,Georgia,serif;flex:1;text-align:center">No princípio criou Deus os céus e a terra.</span><button class="btn line" id="fs-p" style="color:var(--hot);min-width:64px;font-size:20px" aria-label="Aumentar letra">A+</button></div></div>
+    <p class="msec">Privacidade</p>
+    <button class="srm" data-go="priv"><b>Privacidade e dados</b><span>O que o app guarda, quem vê e como pedir para apagar.</span></button>
+    <button class="srm" data-go="adm" id="adm-btn" hidden><b>Painel de usuários</b><span>Quem está usando o app. Só você vê esta opção.</span></button>
+  </section>
+
   <!-- MAIS -->
   <section class="view" id="v-mais">
-    <h2>Mais</h2>
-    <button class="srm" data-go="perfil"><b>Meu perfil</b><span>Nome, foto, personagem favorito, versículo de vida, sons e backup com Google.</span></button>
+    <div class="vbar"><button class="ib" id="mn-x" aria-label="Fechar menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><button class="ib" data-go="cfg" aria-label="Configurações"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></div>
     <p class="msec">Minha vida com Deus</p>
     <button class="srm" data-go="obj"><b>Objetivos para 2027</b><span>Seus alvos do ano e o que já foi alcançado.</span></button>
     <button class="srm" data-go="cartas"><b>Minhas cartas</b><span>As cartas que você escreveu para você mesmo e já abriu.</span></button>
@@ -429,12 +445,10 @@ h3{font-size:18px;font-weight:700}
     <button class="srm" data-go="ilus"><b>Bíblia ilustrada</b><span>Medidas e detalhes de pontos marcantes da Bíblia, desenhados em escala.</span></button>
     <button class="srm" data-go="busca"><b>Pesquisar na Bíblia</b><span>Temas prontos ou qualquer palavra nos 66 livros.</span></button>
     <button class="srm" data-go="grifos"><b>Meus grifos</b><span>Os versículos que você marcou com cores.</span></button>
-    <p class="msec">Configurações</p>
+    <p class="msec">Lembrete e ajuda</p>
     <button class="srm" data-go="lembrete"><b>Lembrete diário</b><span>Coloque a leitura no calendário do celular.</span></button>
     <button class="srm" id="tour-again"><b>Como usar o app</b><span>Vídeo de apresentação e passo a passo das telas.</span></button>
-    <button class="srm" data-go="priv"><b>Privacidade e dados</b><span>O que o app guarda, quem vê e como pedir para apagar.</span></button>
     <button class="srm" data-go="sug"><b>Enviar sugestão</b><span>Mande uma ideia, avise sobre um problema ou deixe um elogio para o criador do app.</span></button>
-    <button class="srm" data-go="adm" id="adm-btn" hidden><b>Painel de usuários</b><span>Quem está usando o app. Só você vê esta opção.</span></button>
       <div class="card" style="text-align:center;margin-top:18px"><img src="icon.png" alt="Ícone do Connect in God" width="88" height="88" style="border-radius:22px"><h3 style="margin-top:10px">Connect in God 2027</h3><p class="lbl" style="margin:4px 0 0" id="criador">Criado por Roger Oliveira</p></div>
   </section>
 
@@ -468,7 +482,7 @@ h3{font-size:18px;font-weight:700}
     <div class="card pv-c"><h3>Quem é o responsável</h3><p>O app foi criado e é mantido por Roger Oliveira, líder de jovens, para o grupo de leitura bíblica de 2027. Não tem fins lucrativos e não mostra propaganda.</p></div>
     <div class="card pv-c"><h3>O que fica só no seu celular</h3><p>Anotações, grifos, cartas, jejuns, sermões do Púlpito, objetivos, livros, sua foto e o motivo do personagem favorito. Ninguém mais vê esses dados.</p></div>
     <div class="card pv-c"><h3>O que o líder vê no painel</h3><p>Nome completo, como você quer ser chamado, nível, XP, leituras concluídas, sequência, personagem favorito, tipo de aparelho, data de início e último acesso. Serve para acompanhar o grupo e incentivar a leitura.</p></div>
-    <div class="card pv-c"><h3>Backup com Google (opcional)</h3><p>Se você ativar, uma cópia dos seus dados fica guardada no servidor do app, ligada à sua conta Google, para recuperar ao trocar de celular. Ela não aparece no painel do líder. Você pode desativar e apagar a cópia quando quiser em Meu perfil.</p></div>
+    <div class="card pv-c"><h3>Backup com Google (opcional)</h3><p>Se você ativar, uma cópia dos seus dados fica guardada no servidor do app, ligada à sua conta Google, para recuperar ao trocar de celular. Ela não aparece no painel do líder. Você pode desativar e apagar a cópia quando quiser em Configurações, na engrenagem do menu ou do perfil.</p></div>
     <div class="card pv-c"><h3>Sugestões</h3><p>Quando você envia uma sugestão, o líder recebe a mensagem com o seu nome.</p></div>
     <div class="card pv-c"><h3>Onde os dados ficam</h3><p>No Firebase, serviço do Google, com servidores em São Paulo. Só o administrador do app tem acesso ao banco de dados. Nada é vendido ou repassado a outras pessoas ou empresas.</p></div>
     <div class="card pv-c"><h3>Menores de idade</h3><p>Quem tem menos de 18 anos deve usar o app com o conhecimento dos pais ou responsáveis.</p></div>
@@ -1005,7 +1019,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button[data-cn],
   else modal('inicio','Recomeçar a partir de hoje?','As leituras atrasadas deixam de aparecer como pendentes, e você segue o plano a partir de hoje. Elas continuam no Plano, e você pode lê-las quando quiser.','Recomeçar',()=>{S.skip=Math.max(0,TI);S.catchN=0;save('progress');render();toast('Tudo certo! Vamos seguir a partir de hoje.')},true)});
 
 /* ---------- tour de boas-vindas ---------- */
-const TOUR=[['inicio','Sua leitura do dia','Na tela Hoje aparece a leitura do dia, de uns 15 minutos. Toque em "Ler agora" para abrir o texto e em "Marcar como lido" quando terminar. Logo abaixo ficam sua sequência de dias e seu nível.'],['lampada','Toque nos versículos','Durante a leitura, toque em um versículo para grifar com uma das 7 cores, criar um card para os stories ou definir seu versículo de vida. Em Mais › Meus grifos, você filtra os versículos por cor. No fim de cada leitura há uma pergunta para refletir e um espaço para anotar.'],['estrela','Bíblia ilustrada','Em alguns dias, logo depois do capítulo, aparece uma ilustração com medidas, mapas ou linhas do tempo, como o tamanho da arca de Noé ou as viagens de Paulo. Todas ficam reunidas em Mais › Bíblia ilustrada.'],['trofeu','Conquistas e retrospectiva','Cada dia seguido aumenta sua sequência, suas atividades somam XP para subir de nível e cada livro concluído acende um selo. Na tela Plano, escolha um mês para ver e compartilhar sua retrospectiva.'],['carta','Carta para mim','Na tela Hoje, escreva uma carta para você mesmo. Ao selar, ela recebe um lacre e fica guardada por um mês, com a contagem de dias. No dia certo, você rompe o lacre, lê e escreve a próxima. As cartas lidas ficam em Mais › Minhas cartas.'],['deserto','Jejum, Púlpito e mais','Na aba Jejum, acompanhe seu jejum com o cronômetro. Na aba Mais ficam seu perfil, objetivos, a pesquisa na Bíblia e o Púlpito, onde você prepara sermões e prega com o modo pregação.'],['coroa','Não perca nenhum dia','Crie um lembrete diário no calendário do celular e, no seu perfil, ative o backup com Google para não perder seus dados se trocar de celular.']];
+const TOUR=[['inicio','Sua leitura do dia','Na tela Hoje aparece a leitura do dia, de uns 15 minutos. Toque em "Ler agora" para abrir o texto e em "Marcar como lido" quando terminar. Logo abaixo ficam sua sequência de dias e seu nível.'],['lampada','Toque nos versículos','Durante a leitura, toque em um versículo para grifar com uma das 7 cores, criar um card para os stories ou definir seu versículo de vida. No menu das três barrinhas, no alto da tela, abra Meus grifos para filtrar os versículos por cor. No fim de cada leitura há uma pergunta para refletir e um espaço para anotar.'],['estrela','Bíblia ilustrada','Em alguns dias, logo depois do capítulo, aparece uma ilustração com medidas, mapas ou linhas do tempo, como o tamanho da arca de Noé ou as viagens de Paulo. Todas ficam reunidas no menu, em Bíblia ilustrada.'],['trofeu','Conquistas e retrospectiva','Cada dia seguido aumenta sua sequência, suas atividades somam XP para subir de nível e cada livro concluído acende um selo. Na tela Plano, escolha um mês para ver e compartilhar sua retrospectiva.'],['carta','Carta para mim','Na tela Hoje, escreva uma carta para você mesmo. Ao selar, ela recebe um lacre e fica guardada por um mês, com a contagem de dias. No dia certo, você rompe o lacre, lê e escreve a próxima. As cartas lidas ficam no menu, em Minhas cartas.'],['deserto','Jejum, Púlpito e mais','Na aba Jejum, acompanhe seu jejum com o cronômetro. No menu das três barrinhas ficam os objetivos, a leitura livre, a pesquisa na Bíblia e o Púlpito, onde você prepara sermões e prega com o modo pregação. Na aba Perfil ficam seus números e, na engrenagem, as configurações.'],['coroa','Não perca nenhum dia','Crie um lembrete diário no calendário do celular (menu › Lembrete diário) e, nas Configurações, ative o backup com Google para não perder seus dados se trocar de celular.']];
 
 let tStep=0,tDone=null;
 function tourDraw(){const t=TOUR[tStep];$('tr-dots').innerHTML=TOUR.map((_,k)=>`<i class="${k===tStep?'on':''}"></i>`).join('');$('tr-ico').innerHTML=ICON[t[0]];$('tr-t').textContent=t[1];$('tr-p').textContent=t[2];$('tr-next').textContent=tStep===TOUR.length-1?'Começar':'Próximo';$('tr-skip').hidden=tStep===TOUR.length-1}
@@ -1105,11 +1119,12 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(shDay!==null)clo
 $('sh-done').onclick=()=>{const i=shDay;setRead(i,!isRead(i));$('sh-done').textContent=isRead(i)?'Lido ✓ · Desmarcar':'Concluí esta leitura'};
 
 /* ---------- navegação e eventos ---------- */
-const TABS=[["hoje","Hoje",'<path d="M12 3v2M12 19v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M3 12h2M19 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/><circle cx="12" cy="12" r="4"/>'],["plano","Plano",'<path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M12 8v6M9.5 10.5h5"/>'],["conq","Conquistas",'<path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8 21h8M9 17h6v4H9z"/>'],["jejum","Jejum",'<circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M10 2h4"/>'],["mais","Mais",'<circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/>']];
-$('tabs').innerHTML=TABS.map(([k,n,p])=>`<button data-v="${k}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${p}</svg>${n}</button>`).join('');
-const show=k=>{if(k==='ler')rLer();if(k==='sug')rSug();if(k==='admsg')loadMsg();if(k==='adm')loadAdm();else if(/painel/i.test(location.hash)){try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}const tk=['livros','pulpito','obj','perfil','busca','grifos','ilus','lembrete','adm','cartas','sug','admsg','ler','priv'].includes(k)?'mais':k;document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+k));document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.v===tk));window.scrollTo(0,0)};
+const TABS=[["hoje","Hoje",'<path d="M12 3v2M12 19v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M3 12h2M19 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/><circle cx="12" cy="12" r="4"/>'],["plano","Plano",'<path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M12 8v6M9.5 10.5h5"/>'],["conq","Conquistas",'<path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8 21h8M9 17h6v4H9z"/>'],["jejum","Jejum",'<circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M10 2h4"/>'],["perfil","Perfil",null]];
+$('tabs').innerHTML=TABS.map(([k,n,p])=>`<button data-v="${k}">${p?`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`:'<span class="tav" id="tav"></span>'}${n}</button>`).join('');
+let curV='hoje',menuFrom='hoje',cfgFrom='mais';
+const show=k=>{if(k==='mais'&&curV!=='mais'&&curV!=='cfg')menuFrom=curV;if(k==='cfg'&&curV!=='cfg')cfgFrom=curV;curV=k;if(k==='ler')rLer();if(k==='sug')rSug();if(k==='admsg')loadMsg();if(k==='adm')loadAdm();else if(/painel/i.test(location.hash)){try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}const tk=['livros','pulpito','obj','busca','grifos','ilus','lembrete','adm','cartas','sug','admsg','ler','priv','cfg'].includes(k)?(k==='cfg'&&cfgFrom==='perfil'?'perfil':'mais'):k;$('mn').classList.toggle('on',k==='mais');document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+k));document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.v===tk));window.scrollTo(0,0)};
 const MAIS_IC={perfil:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',obj:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',cartas:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',livros:'<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/>',pulpito:'<rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4M8 22h8"/>',ler:'<path d="M2 5h6a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2z"/><path d="M22 5h-6a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h7z"/>',ilus:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 16l5-5 4 4 3-3 6 6"/><circle cx="15.5" cy="8.5" r="1.5"/>',busca:'<circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/>',grifos:'<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>',lembrete:'<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/>',tour:'<circle cx="12" cy="12" r="9"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01"/>',priv:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><rect x="9.5" y="11" width="5" height="4" rx="1"/><path d="M10.5 11V9.5a1.5 1.5 0 0 1 3 0V11"/>',sug:'<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',adm:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6.5 6.5 0 0 1 3.5 6"/>'};
-document.querySelectorAll('#v-mais .srm').forEach(b=>{const k=b.id==='tour-again'?'tour':b.dataset.go,p=MAIS_IC[k];if(!p)return;const sv=(c,d)=>`<svg class="${c}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;b.innerHTML=sv('mi',p)+'<span class="mt">'+b.innerHTML+'</span>'+sv('mc','<path d="M9 6l6 6-6 6"/>');b.classList.add('wi')});
+document.querySelectorAll('#v-mais .srm,#v-cfg .srm').forEach(b=>{const k=b.id==='tour-again'?'tour':b.dataset.go,p=MAIS_IC[k];if(!p)return;const sv=(c,d)=>`<svg class="${c}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;b.innerHTML=sv('mi',p)+'<span class="mt">'+b.innerHTML+'</span>'+sv('mc','<path d="M9 6l6 6-6 6"/>');b.classList.add('wi')});
 $('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(b.dataset.v)});
 document.addEventListener('click',e=>{
   const t=e.target.closest('button');if(!t)return;
@@ -2477,7 +2492,7 @@ function rCarta(){
   if(at){e.classList.add('pronta');e.innerHTML=`<div class="ct-top"><span class="pulse" style="display:block">${ENVL('')}</span><div><h3>Você tem uma carta de você mesmo</h3><p class="lbl">Escrita em ${dBR(at.escrita)}.</p></div></div><button class="btn hot" id="ct-open" style="margin-top:12px">Abrir carta</button>`;return}
   const L=ctLida&&S.cartas.find(c=>c.id===ctLida);
   const fim=todayS>=FIM_ANO;
-  const novo=fim?`<p class="lbl" style="margin-top:10px">Esta foi a última carta de 2027. Releia todas em Mais › Minhas cartas.</p>`:`<button class="btn hot" id="ct-new" style="margin-top:4px">${L?'Escrever a carta do próximo mês':'Escrever minha carta'}</button>`;
+  const novo=fim?`<p class="lbl" style="margin-top:10px">Esta foi a última carta de 2027. Releia todas no menu, em Minhas cartas.</p>`:`<button class="btn hot" id="ct-new" style="margin-top:4px">${L?'Escrever a carta do próximo mês':'Escrever minha carta'}</button>`;
   if(L){e.innerHTML=`<div class="ct-top">${ENV(true)}<div><h3>Sua carta de ${dBR(L.escrita)}</h3><p class="lbl">Aberta hoje. Ela fica guardada em Minhas cartas.</p></div></div><div class="ct-txt">${esc(L.txt)}</div>${novo}`;return}
   e.innerHTML=`<div class="ct-top">${ENV(false)}<div><h3>Carta para mim</h3><p class="lbl">${fim?'O ano está terminando.':'Escreva uma carta para você mesmo. Ela fica selada e só abre daqui a um mês.'}</p></div></div>${novo}`;
 }
@@ -2627,8 +2642,9 @@ function persSVG(k){const c=PERS.find(x=>x[0]===k);if(!c)return '';const[,,sx,sk
 $('pf-pers-sel').innerHTML+=[['m','Homens'],['f','Mulheres']].map(([g,l])=>`<optgroup label="${l}">${PERS.filter(c=>c[2]===g).map(c=>`<option value="${c[0]}">${c[1]}</option>`).join('')}</optgroup>`).join('');
 function persNome(k){const c=PERS.find(x=>x[0]===k);return c?c[1]:''}
 function rPers(){const k=S.prof.pers,e=$('pf-pers');if(!k||!persNome(k)){e.hidden=true;e.innerHTML='';return}e.hidden=false;e.innerHTML=persSVG(k)+`<small>${esc(persNome(k))}</small>`}
-function rProf(){document.documentElement.style.setProperty('--rfs',(S.prof.fs||18)+'px');$('fs-prev').style.fontSize=(S.prof.fs||18)+'px';if(document.activeElement!==$('pf-bat'))$('pf-bat').value=S.prof.bat||'';const L=S.prof.life;$('pf-life').innerHTML=L?`<div class="life"><small>Meu versículo de vida · ${NAMES[L.b]} ${L.c}:${L.n}</small><p>${esc(L.t)}</p><div class="row" style="gap:8px"><button class="btn line" id="life-card" style="color:var(--hot);min-height:40px">Criar card</button><button class="btn line" data-lp="1" style="color:var(--hot);min-height:40px">Trocar versículo</button></div></div>`:`<div class="life"><small>Meu versículo de vida</small><p style="font-style:normal;font-family:Outfit,sans-serif;font-size:15px">Escolha o versículo que marca a sua vida com Deus.</p><button class="btn hot" data-lp="1" style="min-height:42px">Escolher versículo</button></div>`;avatar($('av'));avatar($('pf'));const n=nm()||acName;$('hello').textContent=n?`Olá, ${n}!`:'Olá!';if(document.activeElement!==$('pf-name'))$('pf-name').value=S.prof.name||'';if(document.activeElement!==$('pf-full'))$('pf-full').value=S.prof.full||'';if(document.activeElement!==$('pf-pers-sel'))$('pf-pers-sel').value=S.prof.pers||'';if(document.activeElement!==$('pf-pers-w'))$('pf-pers-w').value=S.prof.persW||'';$('pf-som').checked=S.prof.som!==false;$('som-on').hidden=S.prof.som===false;$('som-off').hidden=S.prof.som!==false;rPers()}
-$('av').onclick=()=>show('perfil');
+function rProf(){document.documentElement.style.setProperty('--rfs',(S.prof.fs||18)+'px');$('fs-prev').style.fontSize=(S.prof.fs||18)+'px';if(document.activeElement!==$('pf-bat'))$('pf-bat').value=S.prof.bat||'';const L=S.prof.life;$('pf-life').innerHTML=L?`<div class="life"><small>Meu versículo de vida · ${NAMES[L.b]} ${L.c}:${L.n}</small><p>${esc(L.t)}</p><div class="row" style="gap:8px"><button class="btn line" id="life-card" style="color:var(--hot);min-height:40px">Criar card</button><button class="btn line" data-lp="1" style="color:var(--hot);min-height:40px">Trocar versículo</button></div></div>`:`<div class="life"><small>Meu versículo de vida</small><p style="font-style:normal;font-family:Outfit,sans-serif;font-size:15px">Escolha o versículo que marca a sua vida com Deus.</p><button class="btn hot" data-lp="1" style="min-height:42px">Escolher versículo</button></div>`;avatar($('tav'));$('tav').style.setProperty('--lvc',(LVS[lvOf(xpTot())]||LVS[0])[0]);avatar($('pf'));rPfHd();const n=nm()||acName;$('hello').textContent=n?`Olá, ${n}!`:'Olá!';if(document.activeElement!==$('pf-name'))$('pf-name').value=S.prof.name||'';if(document.activeElement!==$('pf-full'))$('pf-full').value=S.prof.full||'';if(document.activeElement!==$('pf-pers-sel'))$('pf-pers-sel').value=S.prof.pers||'';if(document.activeElement!==$('pf-pers-w'))$('pf-pers-w').value=S.prof.persW||'';$('pf-som').checked=S.prof.som!==false;$('som-on').hidden=S.prof.som===false;$('som-off').hidden=S.prof.som!==false;rPers()}
+$('mn').onclick=()=>show(curV==='mais'?menuFrom:'mais');$('mn-x').onclick=()=>show(menuFrom);$('cfg-x').onclick=()=>show(cfgFrom);
+function rPfHd(){const x=xpTot(),k=lvOf(x),c=(LVS[k]||LVS[0])[0];$('pfh-n').textContent=(S.prof.full||'').trim()||nm()||'Seu nome';const l=$('pfh-l');l.textContent=`${LEVELS[k][1]} · Nível ${k+1} · ${x.toLocaleString('pt-BR')} XP`;l.style.color=c;const sq=streak(),b=Math.max(S.best||0,sq);$('pfh-st').innerHTML=`<div><b>${sq}</b><span>${sq===1?'dia seguido':'dias seguidos'}</span></div><div><b>${b}</b><span>maior sequência</span></div><div><b>${S.read.length}</b><span>leituras de 365</span></div>`}
 $('pf-som').onchange=()=>{S.prof={...S.prof,som:$('pf-som').checked};$('som-on').hidden=!S.prof.som;$('som-off').hidden=!!S.prof.som;save('perfil',300);if(S.prof.som)SOM.play('conquista')};
 $('pf-pers-sel').onchange=()=>{const k=$('pf-pers-sel').value,e=$('pf-pers');if(!k){e.hidden=true;return}e.hidden=false;e.innerHTML=persSVG(k)+`<small>${esc(persNome(k))}</small>`};
 $('pf-save').onclick=()=>{S.prof={...S.prof,full:$('pf-full').value.trim().replace(/\s+/g,' ')||S.prof.full||'',name:$('pf-name').value.trim()||S.prof.name||'',bat:$('pf-bat').value,pers:$('pf-pers-sel').value,persW:$('pf-pers-w').value.trim().slice(0,300)};save('perfil',100);pushMem();render();toast('Perfil salvo')};
@@ -2719,7 +2735,7 @@ $('o-list').addEventListener('click',e=>{const b=e.target.closest('button');if(!
 /* ---------- modo de teste e cópia de segurança ---------- */
 $('h-test').hidden=TI>=0;
 /* ---------- atualização automática ---------- */
-const APP_V='20261218230805';
+const APP_V='20261218232425';
 async function checkUpd(){
   if(APP_V==='dev'||!/^https?:/.test(location.protocol))return;
   try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const {v}=await r.json();
@@ -2789,7 +2805,7 @@ function reset27(){
 }
 const temDados=()=>S.read.length+S.books.length+S.sermons.length+S.preg.length+S.jej.length+S.goals.length+Object.keys(S.notes).length>0;
 const mesK=()=>'cig-bk-'+todayS.slice(0,7);
-function bkGo(){show('perfil');setTimeout(()=>{const b=$('cl-card');b.scrollIntoView({block:'center',behavior:'smooth'})},150)}
+function bkGo(){show('cfg');setTimeout(()=>{const b=$('cl-card');b.scrollIntoView({block:'center',behavior:'smooth'})},150)}
 function bkPrompt(){if(clOn())return;
   if(cloud||!temDados())return;
   try{let f=localStorage.getItem('cig-first');if(!f){localStorage.setItem('cig-first',todayS);return}if((now0()-new Date(f+'T00:00'))/864e5<7)return;if(localStorage.getItem(mesK()))return;localStorage.setItem(mesK(),'1')}catch(e){return}
@@ -2797,7 +2813,7 @@ function bkPrompt(){if(clOn())return;
 }
 function modeInfo(){
   if(cloud)return modal('estrela','Salvo na sua conta','Seus dados ficam guardados na sua conta do Claude e aparecem em qualquer aparelho em que você entrar com ela. O criador do app vê apenas seu nome no app, seu nível, quantas leituras você concluiu e a data do último acesso, para acompanhar quem está participando. Suas anotações, grifos, jejuns e demais dados continuam privados.','Entendi');
-  modal('falta','Salvo neste aparelho','Seus dados ficam guardados só neste celular e neste navegador. Se você trocar de aparelho, usar outro navegador ou limpar os dados do navegador, eles se perdem. Para não perder nada, ative o backup automático com sua conta Google no seu perfil.','Ativar backup',bkGo,'Agora não');
+  modal('falta','Salvo neste aparelho','Seus dados ficam guardados só neste celular e neste navegador. Se você trocar de aparelho, usar outro navegador ou limpar os dados do navegador, eles se perdem. Para não perder nada, ative o backup automático com sua conta Google nas Configurações.','Ativar backup',bkGo,'Agora não');
 }
 $('ad-up').onclick=loadAdm;{let n=0,t=0;$('criador').onclick=()=>{clearTimeout(t);t=setTimeout(()=>n=0,1500);if(++n>=5){n=0;show('adm')}}}$('ad-out').onclick=admSair;
 $('mode').onclick=modeInfo;$('mode').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();modeInfo()}};
