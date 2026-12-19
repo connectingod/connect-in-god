@@ -145,6 +145,7 @@ setTimeout(()=>{if(!window.__gateHold){fim();st.hide()}},15000);
 #vv-cr.vv-cr{display:block;margin-top:10px;font-size:11px!important;font-weight:500!important;line-height:1.4;opacity:.72;letter-spacing:0;text-transform:none}
 .mode{font-size:13px;color:var(--mute);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px 11px;white-space:nowrap}
 .hi{font-size:15px;color:var(--mute);margin:0 0 12px}
+.hi2{display:block;margin:2px 0 14px}.hi2 b{display:block;font-size:27px;font-weight:800;letter-spacing:-.02em;line-height:1.15;color:var(--ink)}.hi2 small{display:block;font-size:14px;font-weight:500;color:var(--mute);margin-top:3px}.hi2 small::first-letter{text-transform:uppercase}
 .view{display:none}.view.on{display:block;animation:in .25s ease}
 @keyframes in{from{opacity:0;transform:translateY(6px)}}
 .card{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:20px;margin-bottom:14px}
@@ -248,14 +249,14 @@ h3{font-size:18px;font-weight:700}
   </style>
   <!-- HOJE -->
   <section class="view on" id="v-hoje">
-    <p class="hi"><span id="hello"></span></p>
+    <p class="hi hi2" id="hello"></p>
     <div class="testb" id="h-test" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><span><b>Modo de teste até 31/12.</b> Suas leituras marcadas serão zeradas em 1º de janeiro, quando o plano começa para valer.</span><button type="button" id="h-test-x" aria-label="Fechar aviso"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
     <div class="card ora" id="h-ora" hidden></div>
     <div class="card hero">
       <div class="nd"><button class="nav-day" id="prev" aria-label="Dia anterior">‹</button><small id="h-date"></small><button class="nav-day" id="next" aria-label="Próximo dia">›</button></div>
       <h1 id="h-read"></h1>
       <div class="sub" id="h-sub"></div>
-      <div class="row"><button class="btn w" id="h-open">Ler agora</button><button class="btn line" id="h-done" style="color:#fff"></button></div>
+      <div class="row"><button class="btn w" id="h-open">Ler agora</button><button class="btn line hou" id="h-ouv" style="color:#fff"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>Ouvir</button><button class="btn line" id="h-done" style="color:#fff"></button></div>
     </div>
     <button class="card hmini" data-go="conq" aria-label="Ver conquistas"><div class="hm-s"><span class="hm-ic" id="s-ico"></span><span><b id="s-num"></b><small id="s-next"></small><small class="vdh" id="s-vd" aria-label="Vidas"></small></span></div><div class="hm-l" id="lvl"></div></button>
     <div class="card vdc" id="h-vd" hidden></div>
@@ -328,17 +329,17 @@ h3{font-size:18px;font-weight:700}
   .badge{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:16px;text-align:center}
   .badge svg{width:64px;height:64px}
   .badge b{display:block;margin-top:6px}.badge span{font-size:14px;color:var(--mute)}
-  .badge.off svg{opacity:.4;filter:grayscale(1)}
+  .badge.off svg{opacity:.62;filter:grayscale(1)}
   .badge{position:relative;overflow:hidden}
   .badge.on{border-color:var(--sun);box-shadow:0 0 0 2px rgba(255,200,58,.35),0 6px 18px rgba(255,170,40,.25)}
   .badge.on::after{content:"";position:absolute;inset:-40%;background:radial-gradient(circle,rgba(255,220,120,.55),transparent 55%);animation:shine 2.4s ease-in-out infinite alternate;pointer-events:none}
   @keyframes shine{from{opacity:.15}to{opacity:.75}}
-  .badge.off b,.badge.off span{opacity:.82}
+  .badge.off b{opacity:1;color:var(--ink)}.badge.off span{opacity:.95}
   .seals{display:grid;grid-template-columns:repeat(auto-fill,minmax(74px,1fr));gap:10px}
   .seal{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:8px 4px;text-align:center;position:relative;overflow:hidden}
   .seal svg{width:52px;height:52px;display:block;margin:0 auto}
   .seal small{display:block;font-size:11.5px;font-weight:600;line-height:1.2;margin-top:4px;hyphens:manual;-webkit-hyphens:manual;overflow-wrap:anywhere}
-  .seal.off svg{opacity:.38;filter:grayscale(1)}.seal.off small{opacity:.78}
+  .seal.off svg{opacity:.58;filter:grayscale(1)}.seal.off small{opacity:1}
   .seal.off,.seal.part{box-shadow:inset 0 3px 0 var(--g,transparent)}
   .tst{font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin:18px 0 4px}
   .gh{display:flex;align-items:center;gap:8px;margin:14px 0 8px}.gh i{width:12px;height:12px;border-radius:50%;background:var(--g);flex:none}.gh b{font-size:16px}.gh span{margin-left:auto;font-size:13px;font-weight:700;color:var(--mute)}.gh.full span{color:var(--g)}
@@ -945,6 +946,26 @@ h3{font-size:18px;font-weight:700}
 .lvl b{font-size:22px;font-weight:800}
 .ou-w{display:flex;justify-content:center;margin:12px auto 0}.ou-w[hidden],.ou-bar[hidden]{display:none}
 .ou-go{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:700 15px Outfit,sans-serif;min-height:44px;padding:0 18px;border-radius:999px;cursor:pointer}.ou-go svg{width:20px;height:20px;color:var(--hot)}.ou-go.kja{opacity:.6}
+.fxd{position:fixed;left:50%;top:42%;transform:translate(-50%,-50%);z-index:9999;pointer-events:none;display:flex;flex-direction:column;align-items:center;gap:8px;animation:fxo 1.5s ease forwards}
+.fxd b{font:800 18px Outfit,sans-serif;color:var(--ink);background:var(--card);border:1px solid var(--line);padding:6px 14px;border-radius:999px;box-shadow:0 6px 20px rgba(0,0,0,.18);animation:fxt .5s .25s ease both}
+.fxd small{white-space:nowrap;max-width:88vw;overflow:hidden;text-overflow:ellipsis;font:700 14px Outfit,sans-serif;color:#241a04;background:var(--sun);padding:5px 12px;border-radius:999px;animation:fxt .5s .5s ease both}
+.fxd:has(small){animation-duration:2.3s}
+.fxc{position:relative;width:92px;height:92px}.fxc svg{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.fxc circle{fill:#3fb37f;stroke:none;transform-origin:center;animation:fxp .45s cubic-bezier(.3,1.6,.5,1) both}
+.fxc path{stroke:#fff;stroke-width:5;stroke-dasharray:40;stroke-dashoffset:40;animation:fxk .35s .3s ease forwards}
+.fxc i{position:absolute;left:50%;top:50%;width:8px;height:8px;margin:-4px;border-radius:50%;background:var(--c);transform:rotate(var(--a)) translateY(0);opacity:0;animation:fxr .7s .15s ease-out forwards}
+@keyframes fxp{from{transform:scale(0)}}@keyframes fxk{to{stroke-dashoffset:0}}
+@keyframes fxr{0%{opacity:1;transform:rotate(var(--a)) translateY(0)}100%{opacity:0;transform:rotate(var(--a)) translateY(-70px) scale(.5)}}
+@keyframes fxt{from{opacity:0;transform:translateY(8px)}}
+@keyframes fxo{0%,80%{opacity:1}100%{opacity:0}}
+.badge.next{border-color:var(--hot);box-shadow:0 0 0 1px var(--hot) inset}
+.badge .falt{display:block;color:var(--hot)!important;font-weight:800;opacity:1!important}
+.badge.pop,.seal.pop{animation:cqpop .7s cubic-bezier(.3,1.6,.5,1) both}.badge.pop svg,.seal.pop svg{animation:cqgl 1.4s .3s ease both}
+@keyframes cqpop{0%{transform:scale(.6);opacity:.3}100%{transform:scale(1);opacity:1}}
+@keyframes cqgl{0%,100%{filter:none}40%{filter:drop-shadow(0 0 10px var(--sun))}}
+@media (prefers-reduced-motion:reduce){.badge.pop,.seal.pop,.badge.pop svg,.seal.pop svg{animation:none}}
+.hou{display:inline-flex;align-items:center;gap:7px}.hou svg{width:19px;height:19px}.hou[hidden]{display:none}
+.ou-go.pulse{animation:oupl 1.1s ease-in-out 3;border-color:var(--hot)}@keyframes oupl{0%,100%{box-shadow:0 0 0 0 rgba(255,90,54,.0)}50%{box-shadow:0 0 0 8px rgba(255,90,54,.28);transform:scale(1.04)}}
 .read .ou-cur{background:color-mix(in srgb,var(--sun) 30%,transparent);box-shadow:0 0 0 3px color-mix(in srgb,var(--sun) 30%,transparent);border-radius:6px}.read h4.ou-cur{background:none;box-shadow:none;text-decoration:underline 3px var(--sun);text-underline-offset:6px}
 .ou-bar{position:sticky;bottom:0;z-index:3;max-width:680px;margin:0 auto;background:var(--card);border:1px solid var(--line);border-bottom:0;border-radius:20px 20px 0 0;box-shadow:0 -8px 24px rgba(0,0,0,.14);padding:10px 14px calc(12px + env(safe-area-inset-bottom))}
 .ou-l{font:700 13px Outfit,sans-serif;color:var(--mute);text-align:center;margin-bottom:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -1431,7 +1452,7 @@ function vdAsk(){const n=vdSeq(),N=nm(),r=vdN();
   modal('falta',`Sua sequência está em risco${N?', '+N:''}`,`Ontem ficou sem leitura e seus ${n} dias seguidos iam recomeçar. ${vdComo()} Você tem ${r} de ${VD_MAX} ${r===1?'vida':'vidas'}.`,'Usar uma vida',vdUsar,'Agora não')}
 document.addEventListener('click',e=>{if(!e.target.closest||!e.target.closest('#c-vd'))return;const v=vdN();modal('falta','Vidas',`Você tem ${v} de ${VD_MAX} vidas. Elas protegem sua sequência quando você fica um dia sem ler. ${vdComo()}`,'Entendi')});
 /* o card da sequência e o card da vida são atualizados junto com a tela Hoje */
-rHoje=(f=>function(){const r=f.apply(this,arguments);rVd();hSubNb();return r})(rHoje);
+rHoje=(f=>function(){const r=f.apply(this,arguments);rVd();hSubNb();try{$('h-ouv').hidden=$('h-open').hidden||!('speechSynthesis' in window)}catch(e){}return r})(rHoje);
 function hSubNb(){const e=$('h-sub');if(!e)return;const t=e.textContent,k=t.indexOf(' · Novo livro: ');if(k<0)return;const nb=t.slice(k+3);e.innerHTML=esc(t.slice(0,k))+'<span class="nb">'+esc(nb)+'</span>'}
 function rVd(){$('s-vd').innerHTML=vdHearts();$('s-vd').setAttribute('aria-label',`${vdN()} de ${VD_MAX} vidas`);
   const c=$('h-vd'),u=vdUso();
@@ -1580,21 +1601,25 @@ function rLivros(){
   $('l-n').textContent=S.books.length;$('l-r').textContent=S.books.filter(b=>b.s==='Lido').length;$('l-p').textContent=S.books.filter(b=>b.s==='Lido').reduce((a,b)=>a+(+b.p||0),0).toLocaleString('pt-BR');
   $('l-months').innerHTML=MESES.map((m,mi)=>{const bs=S.books.filter(b=>b.m===mi);return `<details class="card mcard" data-mi="${mi}" ${openM.has(mi)?'open':''}><summary><h3>${m}${bs.length?`<span class="cnt">${bs.length}</span>`:''}</h3>${bs.length?`<span class="mres">${bs.filter(b=>b.s==='Lido').length} de ${bs.length} lido${bs.length===1?'':'s'}</span>`:''}</summary>${bs.length?`<div class="bar mb-bar"><i style="width:${Math.round(bs.filter(b=>b.s==='Lido').length/bs.length*100)}%"></i></div>`:''}${bs.length?bs.map(b=>`<div class="bk ${b.s==='Lido'?'lido':''}"><div><b>${esc(b.t)}</b><span>${esc(b.a||'Autor não informado')}${b.p?' · '+esc(b.p)+' páginas':''}</span></div><select data-s="${esc(b.id)}" class="${b.s==='Lido'?'st-lido':b.s==='Não lido'?'st-nao':''}" class="${b.s==='Lido'?'st-lido':b.s==='Não lido'?'st-nao':''}" aria-label="Status de ${esc(b.t)}">${STS.map(s=>`<option ${s===b.s?'selected':''}>${s}</option>`).join('')}</select><button class="del" data-d="${esc(b.id)}" aria-label="Excluir ${esc(b.t)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 7V4h4v3M6.5 7l1 13h9l1-13M10 11v5M14 11v5"/></svg></button></div>`).join(''):'<div class="empty">Nenhum livro neste mês ainda.</div>'}<button type="button" class="add-o" data-ao="${mi}"${lAdd===mi?' hidden':''}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Adicionar livro</button><form class="add" data-f="${mi}"${lAdd===mi?'':' hidden'}><input name="t" placeholder="Nome do livro" required aria-label="Nome do livro"><div class="two"><input name="a" placeholder="Autor" aria-label="Autor"><input name="p" type="number" min="1" inputmode="numeric" placeholder="Páginas" aria-label="Páginas"></div><button class="btn hot">Adicionar livro</button></form></details>`}).join('');
 }
+let cqSeen=null,cqFirst=false;
+function cqNew(k,on){if(!cqSeen){try{const v=localStorage.getItem('cig-cq-seen');cqSeen=new Set(v?JSON.parse(v):[]);cqFirst=v===null}catch(e){cqSeen=new Set();cqFirst=true}}if(!on){if(cqSeen.has(k))cqSeen.delete(k);return ''}if(cqSeen.has(k))return '';cqSeen.add(k);if(cqFirst)return '';if(!$('v-conq').classList.contains('on')){cqSeen.delete(k);return ''}return ' pop'}
+function cqSave(){if(!cqSeen)return;cqFirst=false;try{localStorage.setItem('cig-cq-seen',JSON.stringify([...cqSeen]))}catch(e){}}
 function rConq(){
   const n=streak(),best=Math.max(S.best,n),notes=Object.values(S.notes).filter(x=>x&&x.trim()).length;
   $('c-kpi').innerHTML=[["Sequência atual",n],["Melhor sequência",best],["Dias lidos",S.read.length],["Anotações",notes],["Sermões",S.sermons.length],["Pregações",S.preg.length],["Jejuns",S.jej.length],["Objetivos alcançados",S.goals.filter(g=>g.st==='y').length]].filter(([l,v])=>v>0||!/^(Sermões|Pregações)$/.test(l)).map(([l,v])=>`<div class="${v?'':'z'}"><b>${v}</b><span>${CQ_KL[l]||l}</span></div>`).join('');
   const sx=MARCOS.find(m=>n<m[0]),sg=MARCOS.filter(m=>best>=m[0]).length;
   $('c-sqn').textContent=`${sg} de ${MARCOS.length}`;
   $('c-snx').innerHTML=sx?`<div class="cq-nx">${ICON[sx[1]]}<div><small>Próxima meta</small><b>${sx[2]}</b><div class="bar"><i style="width:${Math.round(n/sx[0]*100)}%"></i></div><em>${n} de ${sx[0]} dias seguidos</em></div></div>`:'';
-  $('c-badges').innerHTML=MARCOS.map((m,i)=>`<button type="button" class="badge ${best>=m[0]?'on':'off'}" data-cqm="${i}" aria-label="${m[2]}, ${m[0]} dias seguidos, ${best>=m[0]?'conquistada':'ainda não conquistada'}">${ICON[m[1]]}<b>${m[2]}</b><span>${m[0]} dias</span></button>`).join('');
+  $('c-badges').innerHTML=MARCOS.map((m,i)=>`<button type="button" class="badge ${best>=m[0]?'on':'off'}${m===sx&&best<m[0]?' next':''}${cqNew('m'+i,best>=m[0])}" data-cqm="${i}" aria-label="${m[2]}, ${m[0]} dias seguidos, ${best>=m[0]?'conquistada':'ainda não conquistada'}">${ICON[m[1]]}<b>${m[2]}</b>${m===sx&&best<m[0]?`<span class="falt">faltam ${m[0]-n} ${m[0]-n===1?'dia':'dias'}</span>`:`<span>${m[0]} dias</span>`}</button>`).join('');
   const db=doneBooks(),nb=db.filter(Boolean).length,lp=lidosP(),pr=chProg(),gop=(gi,ids)=>gi in cqGrpOpen?cqGrpOpen[gi]:true;
   $('c-bn').textContent=`${Math.min(lp,25)} de 25 livros`;$('c-sn').textContent=`${nb} de 66 selos`;
   const nx=MIL.find(m=>lp<m[0]);
   $('c-mnx').innerHTML=nx?`<div class="cq-nx">${medalSVG(nx)}<div><small>Próxima meta</small><b>${nx[1]}</b><div class="bar"><i style="width:${Math.round(lp/nx[0]*100)}%"></i></div><em>${lp} de ${nx[0]} ${nx[0]===1?'livro lido':'livros lidos'} no ano</em></div></div>`:'';
-  $('c-mil').innerHTML=MIL.map((m,i)=>`<button type="button" data-cql="${i}" aria-label="${m[1]}, ${m[0]} ${m[0]===1?'livro lido':'livros lidos'} no ano, ${lp>=m[0]?'conquistada':'ainda não conquistada'}" class="badge ${lp>=m[0]?'on':'off'}${m===nx?' next':''}">${medalSVG(m)}<b>${m[1]}</b><span>${m[0]} ${m[0]===1?'livro':'livros'}</span>${m===nx?`<div class="mprog"><i style="width:${Math.round(lp/m[0]*100)}%"></i></div><small class="mpt">${lp} de ${m[0]}</small>`:''}</button>`).join('');
-  const seal=b=>{const p=pr[b],part=!db[b]&&p>0,pc=Math.floor(p/CH[b]*100);return `<div class="seal ${db[b]?'on':part?'part':'off'}" title="${NAMES[b]}">${sealSVG(b)}<small>${CQ_NM[NAMES[b]]||NAMES[b].replace('Tessalonicenses','Tessaloni&shy;censes')}</small>${part?`<em class="pc">${pc}%</em><span class="pb"><i style="width:${pc}%"></i></span>`:''}</div>`};
+  $('c-mil').innerHTML=MIL.map((m,i)=>`<button type="button" data-cql="${i}" aria-label="${m[1]}, ${m[0]} ${m[0]===1?'livro lido':'livros lidos'} no ano, ${lp>=m[0]?'conquistada':'ainda não conquistada'}" class="badge ${lp>=m[0]?'on':'off'}${m===nx?' next':''}${cqNew('l'+i,lp>=m[0])}">${medalSVG(m)}<b>${m[1]}</b>${m===nx?`<span class="falt">${m[0]-lp===1?'falta 1 livro':'faltam '+(m[0]-lp)+' livros'}</span>`:`<span>${m[0]} ${m[0]===1?'livro':'livros'}</span>`}${m===nx?`<div class="mprog"><i style="width:${Math.round(lp/m[0]*100)}%"></i></div><small class="mpt">${lp} de ${m[0]}</small>`:''}</button>`).join('');
+  const seal=b=>{const p=pr[b],part=!db[b]&&p>0,pc=Math.floor(p/CH[b]*100);return `<div class="seal ${db[b]?'on':part?'part':'off'}${cqNew('s'+b,!!db[b])}" title="${NAMES[b]}">${sealSVG(b)}<small>${CQ_NM[NAMES[b]]||NAMES[b].replace('Tessalonicenses','Tessaloni&shy;censes')}</small>${part?`<em class="pc">${pc}%</em><span class="pb"><i style="width:${pc}%"></i></span>`:''}</div>`};
   $('c-grp').innerHTML=GRUPOS.map((g,gi)=>{const ids=[];for(let b=g[1];b<=g[2];b++)ids.push(b);const ok=ids.filter(b=>db[b]).length,full=ok===ids.length;
     return `${gi===0?'<p class="tst">Antigo Testamento</p>':gi===5?'<p class="tst">Novo Testamento</p>':''}<div class="gh cq-gh${full?' full':''}${gop(gi,ids)?' op':''}" role="button" tabindex="0" aria-expanded="${gop(gi,ids)}" data-cqg="${gi}" style="--g:${g[3]};--g2:${g[4]}"><i></i><b>${g[0]}</b><span>${full?'Completo':ok+' de '+ids.length}</span></div>${full?`<div class="gfull" style="--g:${g[3]}">${grupoSVG(g)}<div><b>${g[0]} completo</b><small>Você leu ${ids.length===1?'este livro':'os '+ids.length+' livros'} desta divisão.</small></div></div>`:''}<div class="seals"${gop(gi,ids)?'':' hidden'}>${ids.map(b=>seal(b).replace('class="seal ',`style="--g:${g[3]}" class="seal `)).join('')}</div>`}).join('');
+  cqSave();
 }
 const CQ_KL={"Sequência atual":"Sequência","Melhor sequência":"Recorde","Dias lidos":"Dias lidos","Objetivos alcançados":"Objetivos"};
 const CQ_NM={"Deuteronômio":"Deutero&shy;nômio","Lamentações":"Lamen&shy;tações","Eclesiastes":"Ecle&shy;siastes","Tessalonicenses":"Tessaloni&shy;censes","2 Tessalonicenses":"2 Tessaloni&shy;censes","1 Tessalonicenses":"1 Tessaloni&shy;censes"};
@@ -1644,7 +1669,7 @@ const fmtV=v=>esc(v).replace(/\[([^\]]*)\]/g,'<i>$1</i>').replace(/\{([^}]*)\}/g
 const clean=v=>String(v).replace(/[\[\]{}]/g,'').replace(/\s*\|\s*/g,' ').replace(/^[“”"]+|[“”"]+$/g,'').trim();
 function introHTML(b,bk){const [a,t,r]=INTRO[b];const [c,v]=r.split(':').map(Number);const kv=bk[c-1]&&bk[c-1][v-1];return `<section class="intro" aria-label="Introdução ao livro de ${NAMES[b]}"><span class="nl">Começando um novo livro</span><h5>${NAMES[b]}</h5><dl><dt>Quem escreveu</dt><dd>${esc(a)}</dd><dt>Do que trata</dt><dd>${esc(t)}</dd>${kv?`<dt>Versículo-chave · ${NAMES[b]} ${r}</dt><dd class="kv">${fmtV(clean(kv))}</dd>`:''}</dl></section>`}
 async function openDay(i,ids,cs){
-  shCs=cs&&cs.length?cs.map(kc):null;shIds=!shCs&&ids&&ids.length>1?ids:null;const L=shIds||[i];shDay=i;chB=null;$('sh-q').innerHTML=qHTML(i).replace(/<button[^>]*>.*?<\/button>/,'');$('sh-day').hidden=false;$('sh-chnav').hidden=true;$('sheet').querySelector('.hint').hidden=false;const d=dayDate(i);
+  shCs=cs&&cs.length?cs.map(kc):null;shIds=!shCs&&ids&&ids.length>1?ids:null;const L=shIds||[i];shDay=i;chB=null;$('sh-q').innerHTML='';$('sh-q').hidden=true;$('sh-note').placeholder='Sugestão para hoje: '+pergunta(i);$('sh-day').hidden=false;$('sh-chnav').hidden=true;$('sheet').querySelector('.hint').hidden=false;const d=dayDate(i);
   $('sh-d').textContent=shCs?`Plano ajustado · ${shCs.length} ${shCs.length===1?'capítulo':'capítulos'} de hoje`:shIds?`Plano ajustado · ${L.length} leituras do plano (dia ${L.map(j=>j+1).join(', ')})`:`Dia ${i+1} · ${SEM[d.getDay()]}, ${pad(d.getDate())}/${pad(d.getMonth()+1)}/2027`;
   $('sh-t').textContent=shCs?labelC(cs):labelL(L);$('sh-note').value=S.notes[i]||'';$('sh-saved').textContent='';
   const nCh=shCs?shCs.length:L.reduce((a,j)=>a+PLAN[j].length,0);gtStart(nCh);trSel();
@@ -1686,7 +1711,8 @@ function gtBtn(){const b=$('sh-done');if(shDay===null)return;if(shLido()){b.text
   else if(!GT.fim)t='Leia até o fim para concluir';
   else{const f=gtMin()-gtNow();if(f>0)t=`Concluir em ${mmss(f)}`;else off=false}
   b.textContent=t;b.classList.toggle('off',off)}
-$('sh-done').onclick=()=>{if(shLido()){if(shCs)ajMark(false);else setReadL(shIds||[shDay],false)}else{const w=gtWhy();if(w)return toast(w);if(shCs)ajMark(true);else setReadL(shIds||[shDay],true)}gtBtn()};
+$('sh-done').onclick=()=>{if(shLido()){if(shCs)ajMark(false);else setReadL(shIds||[shDay],false)}else{const w=gtWhy();if(w)return toast(w);let d0=[];try{d0=doneBooks()}catch(e){}if(shCs)ajMark(true);else setReadL(shIds||[shDay],true);if(shLido()){let nv=[];try{const d1=doneBooks();nv=d1.map((x,b)=>x&&!d0[b]?b:-1).filter(b=>b>=0)}catch(e){}fxDone(nv)}}gtBtn()};
+function fxDone(nv){try{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return}catch(e){}const o=document.createElement('div');o.className='fxd';o.setAttribute('aria-hidden','true');let r='';for(let k=0;k<12;k++)r+=`<i style="--a:${k*30}deg;--c:${['var(--hot)','var(--sun)','#3fb37f'][k%3]}"></i>`;o.innerHTML=`<div class="fxc">${r}<svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="24"/><path d="M15 27l7 7 15-16"/></svg></div><b>Leitura concluída</b>${nv&&nv.length?`<small>Selo conquistado: ${nv.map(b=>esc(NAMES[b])).join(', ')}</small>`:''}`;document.body.appendChild(o);setTimeout(()=>o.remove(),nv&&nv.length?2300:1500)}
 const LEIA='Leia até o fim e toque em "Concluí esta leitura".';
 /* ouvir a leitura (19/12/2026, pedido do Roger): voz do próprio aparelho (speechSynthesis), só na Bíblia Livre.
    Lê versículo por versículo, destaca o que está sendo lido e acompanha a rolagem. A trava de leitura continua a mesma
@@ -1771,7 +1797,7 @@ const TABS=[["hoje","Hoje",'<path d="M12 3v2M12 19v2M4.9 4.9l1.4 1.4M17.7 17.7l1
 $('tabs').innerHTML=TABS.map(([k,n,p])=>`<button data-v="${k}">${p?`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`:'<span class="tav" id="tav"></span>'}${n}</button>`).join('');
 let curV='hoje',menuFrom='hoje',cfgFrom='mais';
 const SUBV=['notas','livros','pulpito','obj','busca','grifos','ilus','lembrete','cartas','sug','admsg','adm','ler','priv'],backFrom={};let navBk=false;
-const show=k=>{if(SUBV.includes(k)&&curV!==k&&!navBk)backFrom[k]=curV;if(k!=='lembrete'){const sk=document.getElementById('cal-skip');if(sk)sk.hidden=true}if(!navBk&&k==='mais'&&curV!=='mais'&&curV!=='cfg')menuFrom=curV;if(!navBk&&k==='cfg'&&curV!=='cfg')cfgFrom=curV;if(k==='nov'&&curV!=='nov')nvFrom=curV;curV=k;if(k==='ler')rLer();if(k==='lembrete')lbNoite();if(k==='notas')rNotas();if(k==='nov')rNov();if(k==='sug'){rSug();sgFetch(true)}if(k==='admsg')loadMsg();if(k==='adm')loadAdm();else if(/painel/i.test(location.hash)){try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}const tk=['notas','nov','livros','pulpito','obj','busca','grifos','ilus','lembrete','adm','cartas','sug','admsg','ler','priv','cfg'].includes(k)?(k==='cfg'&&cfgFrom==='perfil'?'perfil':'mais'):k;$('mn').classList.toggle('on',k==='mais');$('nv').classList.toggle('on',k==='nov');document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+k));document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.v===tk));window.scrollTo(0,0)};
+const show=k=>{if(SUBV.includes(k)&&curV!==k&&!navBk)backFrom[k]=curV;if(k!=='lembrete'){const sk=document.getElementById('cal-skip');if(sk)sk.hidden=true}if(!navBk&&k==='mais'&&curV!=='mais'&&curV!=='cfg')menuFrom=curV;if(!navBk&&k==='cfg'&&curV!=='cfg')cfgFrom=curV;if(k==='nov'&&curV!=='nov')nvFrom=curV;curV=k;if(k==='ler')rLer();if(k==='lembrete')lbNoite();if(k==='notas')rNotas();if(k==='nov')rNov();if(k==='sug'){rSug();sgFetch(true)}if(k==='admsg')loadMsg();if(k==='adm')loadAdm();else if(/painel/i.test(location.hash)){try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}const tk=['notas','nov','livros','pulpito','obj','busca','grifos','ilus','lembrete','adm','cartas','sug','admsg','ler','priv','cfg'].includes(k)?(k==='cfg'&&cfgFrom==='perfil'?'perfil':'mais'):k;$('mn').classList.toggle('on',k==='mais');$('nv').classList.toggle('on',k==='nov');document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+k));document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.v===tk));if(k==='conq')try{rConq()}catch(e){}window.scrollTo(0,0)};
 const MAIS_IC={notas:'<path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/>',perfil:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',obj:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',cartas:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',livros:'<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/>',pulpito:'<rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4M8 22h8"/>',ler:'<path d="M2 5h6a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2z"/><path d="M22 5h-6a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h7z"/>',ilus:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 16l5-5 4 4 3-3 6 6"/><circle cx="15.5" cy="8.5" r="1.5"/>',busca:'<circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/>',grifos:'<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>',lembrete:'<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/>',tour:'<circle cx="12" cy="12" r="9"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01"/>',priv:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><rect x="9.5" y="11" width="5" height="4" rx="1"/><path d="M10.5 11V9.5a1.5 1.5 0 0 1 3 0V11"/>',sug:'<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',adm:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6.5 6.5 0 0 1 3.5 6"/>'};
 document.querySelectorAll('#v-mais .srm,#v-cfg .srm').forEach(b=>{const k=b.id==='tour-again'?'tour':b.dataset.go,p=MAIS_IC[k];if(!p)return;const sv=(c,d)=>`<svg class="${c}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;b.innerHTML=sv('mi',p)+'<span class="mt">'+b.innerHTML+'</span>'+sv('mc','<path d="M9 6l6 6-6 6"/>');b.classList.add('wi')});
 $('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(b.dataset.v)});
@@ -1802,6 +1828,7 @@ document.addEventListener('toggle',e=>{const d=e.target;if(d.dataset&&d.dataset.
 document.addEventListener('submit',e=>{const f=e.target.closest('form[data-f]');if(!f)return;e.preventDefault();const t=f.t.value.trim();if(!t)return;S.books=[...S.books,{id:'b'+Date.now().toString(36),t,a:f.a.value.trim(),p:f.p.value?+f.p.value:'',m:+f.dataset.f,s:'A ler'}];openM.add(+f.dataset.f);save('books');render();toast('Livro adicionado')});
 $('prev').onclick=()=>{cur=Math.max(0,cur-1);rHoje()};
 $('next').onclick=()=>{cur=Math.min(DAYS-1,cur+1);rHoje()};
+$('h-ouv').onclick=()=>{$('h-open').click();setTimeout(()=>{const b=$('ou-go');if(!b||$('ou-w').hidden)return;b.scrollIntoView({block:'center',behavior:'smooth'});b.classList.remove('pulse');void b.offsetWidth;b.classList.add('pulse');setTimeout(()=>b.classList.remove('pulse'),3400)},450)};
 $('h-open').onclick=()=>{if(ajOn()){const cs=ajHoje()||[];if(cs.length)openDay(CHD.get(cs[0]),null,cs);return}openDay(cur)};
 $('h-done').onclick=()=>{if(ajOn()){if(ajFeito(ajHoje()||[]))ajMark(false);return}if(isRead(cur))setRead(cur,false)};
 
@@ -3448,7 +3475,7 @@ function rPfAb(){const k=S.prof.pers,pn=persNome(k),b=/^\d{4}-\d{2}-\d{2}$/.test
   Object.entries(sm).forEach(([i,t])=>{const e=$(i);if(e)e.textContent=t})}
 $('pf-ab').addEventListener('click',e=>{const b=e.target.closest('[data-pfx]');if(!b)return;const d=document.querySelectorAll('.pfx')[+b.dataset.pfx-1];if(d){d.open=true;d.scrollIntoView({behavior:'smooth',block:'center'})}});
 document.querySelectorAll('.pfx').forEach(d=>d.addEventListener('toggle',()=>{if(d.open)document.querySelectorAll('.pfx').forEach(o=>{if(o!==d)o.open=false})}));
-function rProf(){temaAp();document.documentElement.style.setProperty('--rfs',(S.prof.fs||18)+'px');$('fs-prev').style.fontSize=(S.prof.fs||18)+'px';if(document.activeElement!==$('pf-bat'))$('pf-bat').value=S.prof.bat||'';const L=S.prof.life;$('pf-life').innerHTML=L?`<div class="life"><small>Meu versículo de vida · ${NAMES[L.b]} ${L.c}:${L.n}${L.tr==='kja'?' · KJA':''}</small><p>${esc(L.t)}</p><div class="row" style="gap:8px"><button class="btn hot pfb" id="life-card" type="button">Criar card</button><button class="pfl" data-lp="1" type="button">Trocar versículo</button></div></div>`:`<div class="life"><small>Meu versículo de vida</small><p style="font-style:normal;font-family:Outfit,sans-serif;font-size:15px">Escolha o versículo que marca a sua vida com Deus.</p><button class="btn hot" data-lp="1" style="min-height:42px">Escolher versículo</button></div>`;avatar($('tav'));$('tav').style.setProperty('--lvc',(LVS[lvOf(xpTot())]||LVS[0])[0]);avatar($('pf'));rPfHd();const n=nm()||acName;$('hello').textContent=n?`Olá, ${n}!`:'Olá!';if(document.activeElement!==$('pf-name'))$('pf-name').value=S.prof.name||'';if(document.activeElement!==$('pf-full'))$('pf-full').value=S.prof.full||'';if(document.activeElement!==$('pf-pers-sel'))$('pf-pers-sel').value=S.prof.pers||'';if(document.activeElement!==$('pf-pers-w'))$('pf-pers-w').value=S.prof.persW||'';$('pf-som').checked=S.prof.som!==false;$('som-on').hidden=S.prof.som===false;$('som-off').hidden=S.prof.som!==false;rPers()}
+function rProf(){temaAp();document.documentElement.style.setProperty('--rfs',(S.prof.fs||18)+'px');$('fs-prev').style.fontSize=(S.prof.fs||18)+'px';if(document.activeElement!==$('pf-bat'))$('pf-bat').value=S.prof.bat||'';const L=S.prof.life;$('pf-life').innerHTML=L?`<div class="life"><small>Meu versículo de vida · ${NAMES[L.b]} ${L.c}:${L.n}${L.tr==='kja'?' · KJA':''}</small><p>${esc(L.t)}</p><div class="row" style="gap:8px"><button class="btn hot pfb" id="life-card" type="button">Criar card</button><button class="pfl" data-lp="1" type="button">Trocar versículo</button></div></div>`:`<div class="life"><small>Meu versículo de vida</small><p style="font-style:normal;font-family:Outfit,sans-serif;font-size:15px">Escolha o versículo que marca a sua vida com Deus.</p><button class="btn hot" data-lp="1" style="min-height:42px">Escolher versículo</button></div>`;avatar($('tav'));$('tav').style.setProperty('--lvc',(LVS[lvOf(xpTot())]||LVS[0])[0]);avatar($('pf'));rPfHd();const n=nm()||acName;{const H=new Date().getHours(),g=H<5?'Boa noite':H<12?'Bom dia':H<18?'Boa tarde':'Boa noite';$('hello').innerHTML=`<b>${g}${n?', '+esc(n):''}!</b><small>${new Date().toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'})}</small>`;}if(document.activeElement!==$('pf-name'))$('pf-name').value=S.prof.name||'';if(document.activeElement!==$('pf-full'))$('pf-full').value=S.prof.full||'';if(document.activeElement!==$('pf-pers-sel'))$('pf-pers-sel').value=S.prof.pers||'';if(document.activeElement!==$('pf-pers-w'))$('pf-pers-w').value=S.prof.persW||'';$('pf-som').checked=S.prof.som!==false;$('som-on').hidden=S.prof.som===false;$('som-off').hidden=S.prof.som!==false;rPers()}
 
 
 /* ---------- plano ajustado ----------
@@ -3587,6 +3614,7 @@ $('nt-l').addEventListener('click',async e=>{const b=e.target.closest('.nt-it');
 /* ---------- novidades (sininho) ---------- */
 // Para avisar algo novo: acrescente no topo desta lista e publique. id único; tipo 'att' (atualização) ou 'aviso'.
 const NOVIDADES=[
+  {id:'n20261219zi',d:'2026-12-19',tipo:'att',t:'Ouvir, saudação nova e conquistas mais claras',l:['Na tela Hoje, o card da leitura ganhou o botão "Ouvir". Ele abre a leitura e mostra onde tocar para começar o áudio.','A pergunta do dia agora aparece como sugestão dentro de "Minhas anotações do dia".','Ao concluir a leitura aparece uma pequena comemoração, com aviso quando você ganha o selo de um livro.','Em Conquistas, os itens que faltam ficaram mais legíveis e a próxima meta mostra quanto falta.']},
   {id:'n20261219zh',d:'2026-12-19',tipo:'att',t:'Configurações reorganizadas',l:['As Configurações agora ficam em blocos: Conta, Leitura, App e Privacidade, cada item com seu ícone.','O backup mostra se está ativo e quando foi o último. Tudo é salvo sozinho na sua conta Google.','Sons do app com interruptor e tamanho da letra com botões A− e A+ compactos.']},
   {id:'n20261219zg',d:'2026-12-19',tipo:'att',t:'Como ter outras vozes no narrador',l:['Na engrenagem, em "Voz do narrador", toque em "Quer voz masculina ou mais natural?" para ver como baixar vozes novas no celular.']},
   {id:'n20261219zf',d:'2026-12-19',tipo:'att',t:'Jejum, Meus livros e Bíblia ilustrada de cara nova',l:['Jejum: painel com textura em tom creme, e "Registrar jejum já feito" abre só quando você toca, já com a data e a hora de agora.','Meus livros: o status virou uma etiqueta colorida, a lixeira pede confirmação e cada mês mostra uma barra de progresso. Toque em "Adicionar livro" para abrir o formulário.','Bíblia ilustrada: as ilustrações aparecem grandes, em duas colunas, com a referência logo abaixo do título.']},
@@ -3749,7 +3777,7 @@ $('o-list').addEventListener('click',e=>{const b=e.target.closest('button');if(!
 /* ---------- modo de teste e cópia de segurança ---------- */
 {let tx=false;try{tx=localStorage.getItem('cig-testb-x')==='1'}catch(e){}$('h-test').hidden=TI>=0||tx;$('h-test-x').onclick=()=>{$('h-test').hidden=true;try{localStorage.setItem('cig-testb-x','1')}catch(e){}}}
 /* ---------- atualização automática ---------- */
-const APP_V='20261219211915';
+const APP_V='20261219213720';
 async function checkUpd(){
   if(APP_V==='dev'||!/^https?:/.test(location.protocol))return;
   try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const {v}=await r.json();

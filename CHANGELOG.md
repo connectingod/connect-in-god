@@ -16,6 +16,14 @@ Registro das mudanças já publicadas, por data. O guia de trabalho fica em `CLA
 - Versículo do dia revisado: trechos que dependiam do contexto viraram faixas.
 - Palavra da semana: vídeo de 14/12 no ar até 31/12/2026 às 22h.
 
+## Atualização de 19/12/2026 (noite, Hoje e Conquistas), sem mudança no Firestore
+
+- Hoje: saudação virou título da tela, por horário ("Bom dia", "Boa tarde", "Boa noite") com a data por extenso embaixo (`#hello.hi2`).
+- Hoje: botão "Ouvir" no card da leitura (`#h-ouv`), ao lado de "Ler agora". Abre a mesma leitura, rola até "Ouvir a leitura" e o destaca com pulso (`.ou-go.pulse`); a pessoa toca para começar. Some junto com "Ler agora" e onde o aparelho não tem voz.
+- Leitura do dia: a caixa tracejada "Pergunta do dia" saiu (`#sh-q` fica escondido). A pergunta (`PERG`, `pergunta(i)`) virou o texto de sugestão do campo de anotações ("Sugestão para hoje: ...").
+- Microanimações: ao concluir a leitura, `fxDone` mostra um círculo verde com check e partículas por 1,5 s; se a leitura completou um livro, mostra também "Selo conquistado: <livro>". Respeita "reduzir movimento" do aparelho.
+- Conquistas: bloqueados com ícone e nome mais escuros; a próxima conquista de sequência e a próxima medalha de livros ganham borda laranja e "faltam N dias" / "faltam N livros". Conquista, medalha ou selo ganho aparece com efeito de surgir e brilho na primeira vez que a aba é aberta depois (`cqNew`, `cqSave`, `cig-cq-seen` no aparelho; na primeira execução tudo o que já foi ganho é marcado como visto, sem efeito).
+
 ## Atualização de 19/12/2026 (noite, Configurações), sem mudança no Firestore
 
 - Configurações em blocos com ícones (`cfg-g`, `cfg-r`, `cfg-h`, `ci`): Conta (conta Google e backup no mesmo cartão), Leitura (tradução, voz do narrador, tamanho da letra), App (aparência, sons) e Privacidade.
