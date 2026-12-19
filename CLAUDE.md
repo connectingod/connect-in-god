@@ -92,7 +92,7 @@ Níveis (12 desde 15/12/2026): Semeador 0, Aprendiz 150, Discípulo 400, Servo f
 
 - Anúncio do período de teste: sai sozinho em 30/12/2026 às 10h (campo `ate` em `ANUNCIOS`), sem precisar publicar. Depois disso, numa próxima publicação, esvaziar `ANUNCIOS` e apagar `anuncios/periodo-de-teste.jpg` (só limpeza).
 - KJA: aguardar aprovação do layout pela Abba Press. Sem resposta até 31/12/2026, a KJA continua.
-- Refazer os slides "guia das funções" e o PDF "Como acessar" (ainda mostram a aba Mais antiga e o "Marcar como lido", que saiu em 19/12/2026). Roger pediu para deixar para depois.
+- Refazer os slides "guia das funções" (ainda mostram a aba Mais antiga e o "Marcar como lido", que saiu em 19/12/2026). Roger pediu para deixar para depois. O PDF "Como acessar o Connect in God" foi refeito em 19/12/2026 (2 páginas: link, tela inicial no iPhone e no Android, primeiro acesso pelo ícone com conta Google, funções e dicas); o arquivo foi entregue na conversa e não fica no repositório.
 - Vídeo de janeiro da Palavra da semana e criação da lista "Palavras anteriores".
 - Coleção nova no Firestore para o Roger postar avisos pelo painel (aguarda decisão). Quando existir, dividir as notificações dos usuários em "Avisos do grupo" e "Atualizações do app" (sugerido em 19/12/2026; hoje é uma lista só).
 - Tribos: faltam decisões do Roger (nomes e cores, forma de pontuar, escolha livre ou distribuída, placar anual ou mensal).
