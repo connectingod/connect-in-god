@@ -158,3 +158,9 @@ Revisão das ilustrações de Juízes, Rute, 1 Samuel, 1 Reis e 2 Reis (os 31 ve
 
 - Revisadas para a KJA 11 ilustrações: Golias e Davi (1Sm), templo de Salomão, reino dividido, trono de Salomão e Elias (1Rs), túnel de Ezequias (2Rs), mar de fundição (2Cr), do exílio à volta (Ed), muro em 52 dias (Ne) e 127 províncias (Et). Nomes de reis, lugares e datas conferem na KJA.
 - Ajustes: Golias com os 2,90 m, 60 kg e 7,2 kg da KJA; templo e mar de fundição com as medidas em metros e litros da KJA, côvados e batos entre parênteses; "touros" no lugar de "bois" (2Cr 4:4); Elias "debaixo da giesta" e o "sussurro de brisa suave e tranquilo" (1Rs 19:12); citação de 1Rs 10:21 no trono; portas de Neemias 3 com os nomes da KJA (do Lixo e das revistas e inspeções); Ester 8:9 na forma da KJA e nota sobre "Etiópia" por Cuxe.
+
+## Bíblia ilustrada na KJA: Jó a Daniel (19/12/2026, a pedido do Roger), sem mudança no Firestore
+
+- Revisadas para a KJA 12 ilustrações: quem escreveu os Salmos, salmo 119, vara e cajado e montes (Sl), quem escreveu Provérbios (Pv), profetas na linha do tempo e Isaías 53 (Is), caminho do exílio (Jr), rio e templo de Ezequiel (Ez), estátua de Nabucodonosor e impérios (Dn). A numeração de versículos é a mesma nas duas traduções nesses livros.
+- O texto da KJA usado no app não traz os títulos dos Salmos nem os nomes das letras do salmo 119: as notas explicam isso e, em "Quem escreveu os Salmos", o versículo citado ficou só Sl 72:20.
+- Ajustes: rio de Ezequiel com os 500 m por medição da KJA (desenho e tabela); templo de Ezequiel e estátua com os metros da KJA e "varas de medição" em Ez 42:20; Isaías 53 com "transpassado" e "criminosos" (desenho e tabela); Provérbios com "servos de Ezequias" e "rei de Massá"; vara e cajado com "atiradeira e bornal" e Lv 27:32; Gn 8:4 "montanhas de Ararate"; versículo 105 do salmo 119 na forma da KJA.
