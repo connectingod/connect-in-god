@@ -1083,9 +1083,8 @@ document.addEventListener('click',e=>{const b=e.target.closest('button[data-qa]'
 const lateList=()=>{if(ajOn())return [];const L=[];for(let i=Math.max(0,S.skip||0);i<Math.min(TI,DAYS);i++)if(!isRead(i))L.push(i);return L};
 function catchHTML(late){
   if(ajOn())return ajHTML();
-  if(S.catchN>0){const n=S.catchN,hoje=late.slice(0,n);return `<div class="card catch"><h3>Colocando em dia <span class="cnt">${late.length}</span></h3><p class="lbl">Além da leitura de hoje, leia também ${n===1?'esta leitura atrasada':'estas leituras atrasadas'}. No ritmo de ${n} por dia, você fica em dia em cerca de ${Math.ceil(late.length/n)} ${Math.ceil(late.length/n)===1?'dia':'dias'}.</p>${hoje.map(item).join('')}<div class="row" style="margin-top:8px"><button class="btn line" data-cn="0" style="color:var(--mute);min-height:42px">Parar o modo colocar em dia</button></div></div>`}
-  if(late.length>5)return `<div class="card catch"><h3>Você tem ${late.length} leituras atrasadas</h3><p class="lbl" style="margin:6px 0 12px">Acontece com todo mundo. Escolha como quer seguir, sem culpa:</p><div style="display:grid;gap:8px"><button class="btn hot" data-cn="1">Aos poucos: 1 extra por dia</button><button class="btn line" data-cn="2" style="color:var(--hot)">Mais rápido: 2 extras por dia</button><button class="btn line" data-aj="1" style="color:var(--hot)">Distribuir até 31 de dezembro</button></div></div>`;
-  return late.length?`<div class="card"><h3>Leituras pendentes <span class="cnt">${late.length}</span></h3><p class="lbl">Toque para ler. Colocar em dia também conta para a sequência.</p>${late.slice(0,4).map(item).join('')}</div>`:'';
+  if(late.length>5)return `<div class="card catch"><h3>Você tem ${late.length} leituras atrasadas</h3><p class="lbl" style="margin:6px 0 12px">Acontece com todo mundo. O app pode dividir o que falta pelos ${ajLeft()} dias até 31 de dezembro, ${ritmoTxt(ajRitmo())}, e você continua podendo ganhar todo o XP das leituras.</p><button class="btn hot" data-aj="1">Distribuir até 31 de dezembro</button></div>`;
+  return late.length?`<div class="card"><h3>Leituras pendentes <span class="cnt">${late.length}</span></h3><p class="lbl">Toque para ler. Ler as atrasadas também conta para a sequência.</p>${late.slice(0,4).map(item).join('')}</div>`:'';
 }
 document.addEventListener('click',e=>{const b=e.target.closest('button[data-cn],button[data-sk]');if(!b)return;
   if(b.dataset.cn!==undefined){S.catchN=+b.dataset.cn;save('progress');render();toast(S.catchN?'Modo colocar em dia ativado':'Modo colocar em dia desativado')}
@@ -1127,7 +1126,7 @@ function rHoje(){
   const v=VERSES[(Math.max(0,TI)+VERSES.length*100)%VERSES.length];$('vv').textContent=v[0];$('vr').textContent=`${v[1]} · Bíblia Livre`;
   const pct=Math.round(S.read.length/DAYS*100),chs=S.read.reduce((a,i)=>a+PLAN[i].length,0);
   $('k-pct').textContent=pct+'%';$('k-bar').style.width=pct+'%';{const pr=chProg();let cb=-1;for(let b=0;b<66;b++)if(pr[b]>0&&pr[b]<CH[b]){cb=b;break}if(cb<0)cb=pr.findIndex((p,b)=>p<CH[b]);$('k-book').innerHTML=cb>=0?`<span class="lbl">Livro atual:</span> <b>${NAMES[cb]}</b> · ${Math.floor(pr[cb]/CH[cb]*100)}% · faltam ${CH[cb]-pr[cb]} ${CH[cb]-pr[cb]===1?'capítulo':'capítulos'} para o selo`:'Todos os livros concluídos. Glória a Deus!'}$('k-ch').textContent=`${S.read.length} de 365 dias\n${chs} de ${TOT} capítulos`;$('k-ch').style.whiteSpace='pre-line';
-  const late=lateList();if(S.catchN>0&&!late.length){S.catchN=0;save('progress');toast('Você colocou tudo em dia. Glória a Deus!')}
+  const late=lateList();if(S.catchN>0){S.catchN=0;save('progress')}
   $('pend').innerHTML=catchHTML(late);
 }
 const newBooks=i=>PLAN[i].filter(([b,c])=>c===1).map(([b])=>NAMES[b]);
@@ -2738,7 +2737,7 @@ const ajLeft=()=>Math.max(1,DAYS-TI);
 const ajRitmo=()=>{const p=ajPend().length;return p?p/ajLeft():0};
 function ajHoje(){if(!ajOn())return null;const h=S.aj.hj;if(h&&h.d===todayS)return h.ids;const p=ajPend(),k=p.length?Math.ceil(p.length/ajLeft()):0;S.aj={...S.aj,hj:{d:todayS,ids:p.slice(0,k)}};save('progress',1500);return S.aj.hj.ids}
 const labelL=L=>{const g=[];for(const j of L)for(const [b,c] of PLAN[j]){const l=g.at(-1);if(l&&l.b===b&&c===l.e+1)l.e=c;else g.push({b,s:c,e:c})}return g.map(x=>NAMES[x.b]+' '+(x.s===x.e?x.s:x.s+'–'+x.e)).join(' · ')};
-const ritmoTxt=r=>{const a=Math.round(r*10)/10;return a<=1?'1 leitura do plano por dia':`cerca de ${String(a).replace('.',',')} leituras do plano por dia`};
+const ritmoTxt=r=>{const a=Math.round(r*10)/10;return r<=1?'1 leitura do plano por dia':a<=1.1?'pouco mais de 1 leitura do plano por dia':`cerca de ${String(a).replace('.',',')} leituras do plano por dia`};
 function rHojeAj(){const ids=ajHoje()||[],d=now0(),feito=ids.length&&ids.every(isRead);
   $('h-date').textContent=`Plano ajustado · ${SEM[d.getDay()]}, ${pad(d.getDate())}/${pad(d.getMonth()+1)}`;
   if(!ids.length){$('h-read').textContent='Você já leu todo o plano';$('h-sub').textContent='Glória a Deus! Continue lendo quando quiser em Ler a Bíblia.';$('h-done').textContent='Lido ✓';}
@@ -2832,6 +2831,7 @@ $('nt-l').addEventListener('click',async e=>{const b=e.target.closest('.nt-it');
 /* ---------- novidades (sininho) ---------- */
 // Para avisar algo novo: acrescente no topo desta lista e publique. id único; tipo 'att' (atualização) ou 'aviso'.
 const NOVIDADES=[
+  {id:'n20261218d',d:'2026-12-18',tipo:'att',t:'Leituras atrasadas mais simples',p:'Com mais de 5 leituras atrasadas, agora há uma opção só: "Distribuir até 31 de dezembro". O app divide o que falta pelos dias até o fim do ano, e você continua podendo ganhar todo o XP das leituras. Quem usava o modo "Colocar em dia" volta à lista normal e pode escolher distribuir quando quiser.'},
   {id:'n20261218c',d:'2026-12-18',tipo:'att',t:'King James Atualizada e plano que se ajusta',l:['Agora dá para ler na King James Atualizada (KJA). Troque no alto da leitura ou em Configurações, em Tradução da Bíblia.','Quem começar depois de 1º de janeiro recebe um plano ajustado para terminar a Bíblia até 31 de dezembro, com a mesma pontuação possível.','Com leituras atrasadas, escolha "Distribuir até 31 de dezembro" para espalhar o que falta sem perder XP.']},
   {id:'n20261218b',d:'2026-12-18',tipo:'att',t:'Fotos, anotações e um perfil com a sua cara',l:['Púlpito: agora dá para anexar fotos nos sermões e a foto do culto em que você pregou.','Minhas anotações: todas as anotações das leituras e dos sermões reunidas no menu, com busca.','Perfil com fundo colorido. Escolha o seu em Editar perfil, em "Fundo do perfil".','Meus livros: "Lido" aparece em verde e "Não lido" em vermelho.','Este sininho: aqui você fica sabendo das novidades do app e dos avisos do grupo.']},
   {id:'n20261218a',d:'2026-12-18',tipo:'att',t:'Menu novo e aba Perfil',l:['A aba Mais virou o menu das três barrinhas, no alto da tela.','A última aba agora é o seu Perfil, com seus números.','A engrenagem abre as Configurações: backup, sons, tamanho da letra e privacidade.']},
@@ -2938,7 +2938,7 @@ $('o-list').addEventListener('click',e=>{const b=e.target.closest('button');if(!
 /* ---------- modo de teste e cópia de segurança ---------- */
 $('h-test').hidden=TI>=0;
 /* ---------- atualização automática ---------- */
-const APP_V='20261218235932';
+const APP_V='20261219001623';
 async function checkUpd(){
   if(APP_V==='dev'||!/^https?:/.test(location.protocol))return;
   try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const {v}=await r.json();
