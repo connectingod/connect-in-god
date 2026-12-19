@@ -353,6 +353,9 @@ h3{font-size:18px;font-weight:700}
   </style>
   <style>
   .fm label.bu-w{display:flex;align-items:center;gap:10px;font-size:15px;color:var(--ink);cursor:pointer;flex-wrap:wrap}.fm .bu-w input{width:22px;height:22px;min-height:0;padding:0;margin:0;accent-color:var(--hot);flex:none}.bu-w .lbl{font-size:13px;color:var(--mute);flex-basis:100%;margin-left:32px;margin-top:-6px}
+  .sg-tp{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:4px 0 0}.sg-tp button{--c:#2f6fd6;--t:rgba(47,111,214,.14);display:flex;flex-direction:column;align-items:center;gap:4px;min-height:68px;border:2px solid var(--line);background:var(--bg);border-radius:16px;font-weight:700;font-size:14px;color:var(--mute);transition:.18s}.sg-tp button svg{width:24px;height:24px;color:var(--c)}.sg-tp .problema{--c:#d8432a;--t:rgba(216,67,42,.14)}.sg-tp .elogio{--c:#0f9f68;--t:rgba(15,159,104,.14)}.sg-tp button.on{border-color:var(--c);background:var(--t);color:var(--ink)}
+  .sg-lh{display:flex;justify-content:space-between;align-items:baseline}.sg-lh small{font-weight:600;color:var(--mute);font-size:12.5px}.sg-lh small.lim{color:#d8432a}.sg-ta{min-height:96px;max-height:320px;resize:none;overflow-y:auto;line-height:1.5}#sg-go:disabled{opacity:.45;filter:saturate(.5)}
+  .sgh{padding:0;overflow:hidden}.sgh>button{display:block;width:100%;text-align:left;border:0;background:transparent;padding:14px 16px;color:inherit}.sgh-l{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--mute);white-space:nowrap}.sgh-l .sgd{min-width:0;overflow:hidden;text-overflow:ellipsis}.sgh-l .sgk{margin-right:0}.sgs{margin-left:auto;font-weight:700;font-size:12px;border-radius:999px;padding:2px 9px;background:var(--soft);color:var(--mute)}.sgs.lida{color:#2f6fd6}.sgs.resp{background:var(--hot);color:#fff}.sgh-x{margin:8px 0 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--ink)}.sgh.open .sgh-x{display:none}.sgh-d{padding:0 16px 14px}.sgh-d .mgc{margin:0}.sgh-ch{flex:none;width:18px;height:18px;transition:transform .2s;color:var(--mute)}.sgh.open .sgh-ch{transform:rotate(180deg)}
   .sgk{display:inline-block;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:800;color:#fff;margin-right:6px}.sgk.sugestao{background:#2f6fd6}.sgk.problema{background:#d8432a}.sgk.elogio{background:#0f9f68}.sgn{display:inline-grid;place-items:center;min-width:24px;height:24px;border-radius:999px;background:var(--hot);color:#fff;font-size:13px;font-weight:800;padding:0 7px;margin-left:6px;vertical-align:middle}.mgc{white-space:pre-wrap;margin:10px 0 0;line-height:1.55}.mgc+.row{margin-top:12px}.mgnova{border-left:4px solid var(--hot)}
   .adm-c{padding-bottom:6px}.adm-n{font-size:17px;line-height:1.3;display:block}.adm-r{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-top:8px}.adm-lv{display:inline-block;border-radius:999px;padding:3px 10px;font-size:13px;font-weight:700;color:#fff}.adm-x{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:44px;margin-top:6px;padding:0;background:none;border:0;border-top:1px solid rgba(127,127,127,.2);color:var(--hot);font:inherit;font-weight:700;font-size:14px;cursor:pointer}.adm-x svg{transition:transform .2s}.adm-c.open .adm-x svg{transform:rotate(180deg)}.adm-d{padding:4px 0 10px}.adm-sep{margin-top:10px;padding-top:10px;border-top:1px solid rgba(127,127,127,.25);line-height:1.6;color:var(--mute);font-size:14px}
   .lr-t{font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin:18px 0 8px}.lr-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:8px}.lr-tt{font-size:19px;font-weight:800;margin:22px 0 2px;letter-spacing:-.01em}.lr-tt:first-child{margin-top:8px}.lr-t i{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--gc);margin-right:7px;vertical-align:1px}.lr-g button{box-shadow:inset 0 3px 0 var(--gc,transparent)}
@@ -857,11 +860,11 @@ h3{font-size:18px;font-weight:700}
   <section class="view" id="v-sug">
     <h2>Enviar sugestão</h2>
     <div class="card fm" id="sg-form">
-      <p style="margin:0">Conte o que achou do app, o que pode melhorar ou se alguma coisa não funcionou. Sua mensagem chega para o Roger, que criou o app.</p>
-      <div class="seg" id="sg-t" style="margin:4px 0 0"><button class="on" data-st="sugestao" type="button">Sugestão</button><button data-st="problema" type="button">Problema</button><button data-st="elogio" type="button">Elogio</button></div>
-      <label>Sua mensagem<textarea id="sg-x" maxlength="1500" rows="6" placeholder="Escreva aqui" style="min-height:140px;resize:vertical"></textarea></label>
+      <p style="margin:0">Conte o que achou do app, o que pode melhorar ou se algo não funcionou.</p>
+      <div class="sg-tp" id="sg-t" role="radiogroup" aria-label="Tipo de mensagem"><button class="on sugestao" data-st="sugestao" type="button" role="radio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1 2V16h5.2v-.2c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Sugestão</span></button><button class="problema" data-st="problema" type="button" role="radio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 20h20zM12 10v4M12 17v.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Problema</span></button><button class="elogio" data-st="elogio" type="button" role="radio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.4 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span>Elogio</span></button></div>
+      <label><span class="sg-lh">Sua mensagem<small id="sg-c">0 / 1.500</small></span><textarea id="sg-x" maxlength="1500" rows="3" placeholder="Qual é a sua ideia para o app?" class="sg-ta"></textarea></label>
       <p class="lbl" id="sg-who" style="margin:0"></p>
-      <button class="btn hot" id="sg-go" type="button">Enviar</button>
+      <button class="btn hot" id="sg-go" type="button" disabled>Enviar</button>
     </div>
     <div class="card" id="sg-need" hidden><p style="margin:0 0 12px">Para enviar uma mensagem, preencha primeiro seu nome completo em Meu perfil. Assim o Roger sabe quem escreveu.</p><button class="btn hot" data-go="perfil" style="width:100%">Ir para Meu perfil</button></div>
     <div id="sg-hist"></div>
@@ -1311,6 +1314,9 @@ async function loadAdm(){
 }
 /* ---------- sugestões e caixa de mensagens ---------- */
 const SG_T={sugestao:'Sugestão',problema:'Problema',elogio:'Elogio'};
+const SG_PH={sugestao:'Qual é a sua ideia para o app?',problema:'O que aconteceu? Em qual tela? O que você tocou antes?',elogio:'Do que você mais gostou no app?'};
+const sgOpen=new Set();
+function sgCnt(){const t=$('sg-x'),n=t.value.length,c=$('sg-c');c.textContent=n.toLocaleString('pt-BR')+' / 1.500';c.classList.toggle('lim',n>=1400);$('sg-go').disabled=sgBusy||t.value.trim().length<3;t.style.height='auto';t.style.height=Math.min(320,Math.max(96,t.scrollHeight+4))+'px'}
 let sgTipo='sugestao',sgBusy=false;
 const sgHist=()=>{try{const h=JSON.parse(localStorage.getItem('cig-sug')||'[]');return Array.isArray(h)?h:[]}catch(e){return []}};
 const sgFull=()=>{const f=String(S.prof.full||'').trim();return f.split(/\s+/).length>=2?f:''};
@@ -1321,23 +1327,29 @@ const respNovas=()=>{if(isAdm||!sgRows)return [];const v=rsSeen();return sgRows.
 async function sgFetch(force){const F=FB();if(!F||!fbUser||isAdm||!F.query||!F.where)return;if(!force&&Date.now()-sgAt<60000)return;sgAt=Date.now();
   try{const ss=await wt(F.getDocs(F.query(F.collection(F.fs,'feedback'),F.where('uid','==',fbUser.uid))),10000);if(!ss)return;sgRows=ss.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.at||0)-(a.at||0));nvBadge();if(curV==='sug')rSug();else if(curV==='nov')rNovL()}catch(e){}}
 function rSug(){const full=sgFull();$('sg-form').hidden=!full;$('sg-need').hidden=!!full;
-  $('sg-who').textContent=full?`A mensagem vai com o seu nome: ${full}. Só o Roger vê as mensagens.`:'';
-  document.querySelectorAll('#sg-t button').forEach(b=>b.classList.toggle('on',b.dataset.st===sgTipo));
+  $('sg-who').textContent=full?`Vai com o seu nome, ${full}. Só o Roger lê, e a resposta dele aparece aqui embaixo.`:'';
+  document.querySelectorAll('#sg-t button').forEach(b=>{const o=b.dataset.st===sgTipo;b.classList.toggle('on',o);b.setAttribute('aria-checked',o)});$('sg-x').placeholder=SG_PH[sgTipo];sgCnt();
   const nov=new Set(respNovas().map(r=>r.id));
-  const h=sgRows?sgRows.map(r=>({t:r.tipo,x:r.texto,at:r.at,id:r.id,resp:r.resp,respAt:r.respAt})):sgHist().slice().reverse();
-  $('sg-hist').innerHTML=h.length?'<p class="msec">Mensagens que você enviou</p>'+h.map(x=>`<div class="card"><div class="lbl"><span class="sgk ${esc(x.t)}">${esc(SG_T[x.t]||'Mensagem')}</span>${esc(quando(x.at))}</div><p class="mgc">${esc(x.x)}</p>${x.resp?`<div class="sg-r${nov.has(x.id)?' new':''}"><small>Resposta do Roger · ${esc(quando(x.respAt))}${nov.has(x.id)?'<span class="nw">Nova</span>':''}</small><p>${esc(x.resp)}</p></div>`:''}</div>`).join(''):'';
+  const h=sgRows?sgRows.map(r=>({t:r.tipo,x:r.texto,at:r.at,id:r.id,resp:r.resp,respAt:r.respAt,st:r.status||'nova'})):sgHist().slice().reverse().map((x,i)=>({...x,id:'l'+(x.at||i)}));
+  nov.forEach(id=>sgOpen.add(id));
+  const stl=x=>x.resp?['resp','Respondida']:!x.st?null:x.st==='nova'?['','Enviada']:['lida','Lida'];
+  const CH='<svg class="sgh-ch" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  $('sg-hist').innerHTML=h.length?'<p class="msec">Mensagens que você enviou</p>'+h.map(x=>{const o=sgOpen.has(x.id),s=stl(x);return `<div class="card sgh${o?' open':''}"><button type="button" data-sgo="${esc(x.id)}" aria-expanded="${o}"><div class="sgh-l"><span class="sgk ${esc(x.t)}">${esc(SG_T[x.t]||'Mensagem')}</span><span class="sgd">${esc(quando(x.at))}</span>${s?`<span class="sgs ${s[0]}">${s[1]}</span>`:''}${CH}</div><p class="sgh-x">${esc(x.x)}</p></button><div class="sgh-d"${o?'':' hidden'}><p class="mgc">${esc(x.x)}</p>${x.resp?`<div class="sg-r${nov.has(x.id)?' new':''}"><small>Resposta do Roger · ${esc(quando(x.respAt))}${nov.has(x.id)?'<span class="nw">Nova</span>':''}</small><p>${esc(x.resp)}</p></div>`:''}</div></div>`}).join(''):'';
   if(sgRows&&curV==='sug'&&nov.size){const v=rsSeen();sgRows.forEach(r=>{if(r.resp)v[r.id]=r.respAt});try{localStorage.setItem('cig-resp',JSON.stringify(v))}catch(e){}nvBadge()}}
 $('sg-t').onclick=e=>{const b=e.target.closest('button');if(b&&b.dataset.st){sgTipo=b.dataset.st;rSug()}};
+$('sg-x').addEventListener('input',sgCnt);
+$('sg-hist').addEventListener('click',e=>{const b=e.target.closest('[data-sgo]');if(!b)return;const id=b.dataset.sgo,c=b.closest('.sgh'),o=!sgOpen.has(id);if(o)sgOpen.add(id);else sgOpen.delete(id);c.classList.toggle('open',o);c.querySelector('.sgh-d').hidden=!o;b.setAttribute('aria-expanded',o)});
+function fxMsg(){try{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return false}catch(e){}const o=document.createElement('div');o.className='fxd';o.setAttribute('aria-hidden','true');let r='';for(let k=0;k<12;k++)r+=`<i style="--a:${k*30}deg;--c:${['var(--hot)','var(--sun)','#3fb37f'][k%3]}"></i>`;o.innerHTML=`<div class="fxc">${r}<svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="24"/><path d="M15 27l7 7 15-16"/></svg></div><b>Mensagem enviada</b><small>Obrigado por ajudar a melhorar o app!</small>`;document.body.appendChild(o);setTimeout(()=>o.remove(),1900);return true}
 $('sg-go').onclick=async()=>{if(sgBusy)return;const x=$('sg-x').value.trim(),full=sgFull();
   if(!full)return rSug();if(x.length<3)return toast('Escreva sua mensagem antes de enviar.');
   const F=FB();if(!F||!fbUser)return toast('Sem conexão com o servidor. Verifique a internet e tente de novo.');
   sgBusy=true;const b=$('sg-go');b.disabled=true;b.textContent='Enviando…';
   const d={uid:fbUser.uid,nome:full.slice(0,60),apelido:String(S.prof.name||'').trim().slice(0,30),tipo:sgTipo,texto:x.slice(0,1500),at:Date.now(),aparelho:aparelhoNm(),versao:String(APP_V).slice(0,20),status:'nova'};
   let ok=false;try{ok=await Promise.race([F.setDoc(F.doc(F.collection(F.fs,'feedback')),d).then(()=>true),new Promise(r=>setTimeout(()=>r(false),12000))])}catch(e){ok=false}
-  sgBusy=false;b.disabled=false;b.textContent='Enviar';
+  sgBusy=false;b.textContent='Enviar';sgCnt();
   if(!ok)return toast('Não foi possível enviar agora. Verifique a internet e tente de novo.');
   const h=sgHist();h.push({t:sgTipo,x:d.texto,at:d.at});try{localStorage.setItem('cig-sug',JSON.stringify(h.slice(-30)))}catch(e){}
-  $('sg-x').value='';sgTipo='sugestao';rSug();sgFetch(true);toast('Mensagem enviada. Obrigado por ajudar a melhorar o app!')};
+  $('sg-x').value='';sgTipo='sugestao';rSug();sgFetch(true);if(!fxMsg())toast('Mensagem enviada. Obrigado por ajudar a melhorar o app!')};
 let mgF='nova',mgRows=[];
 /* respostas (19/12/2026): o Roger responde a mensagem; a resposta fica no próprio documento (resp, respAt) e a pessoa vê em Enviar sugestão */
 function mgRespHTML(r){const id=esc(r.id);return `<div class="mgr" data-mgw="${id}">${r.resp?`<div class="mgr-t"><small>Sua resposta · ${esc(quando(r.respAt))}</small><p>${esc(r.resp)}</p></div>`:''}<button class="btn mgr-o t-${SG_T[r.tipo]?r.tipo:'elogio'}" data-mgr="${id}" type="button">${r.resp?'Editar resposta':'Responder'}</button><div class="mgr-f" hidden><textarea maxlength="1500" rows="4" placeholder="Escreva sua resposta para ${esc((r.apelido||r.nome||'a pessoa').split(' ')[0])}">${esc(r.resp||'')}</textarea><div class="row" style="gap:8px"><button class="btn line" data-mgc="${id}" type="button" style="flex:1;min-height:44px;font-size:14px;color:var(--mute)">Cancelar</button><button class="btn hot" data-mgs="${id}" type="button" style="flex:1;min-height:44px;font-size:14px">Enviar resposta</button></div><p class="lbl" style="margin:6px 0 0">Só ${esc((r.apelido||r.nome||'a pessoa').split(' ')[0])} vê a resposta, no app, em Enviar sugestão.</p></div></div>`}
@@ -3635,6 +3647,7 @@ $('nt-l').addEventListener('click',async e=>{const b=e.target.closest('.nt-it');
 /* ---------- novidades (sininho) ---------- */
 // Para avisar algo novo: acrescente no topo desta lista e publique. id único; tipo 'att' (atualização) ou 'aviso'.
 const NOVIDADES=[
+  {id:'n20261219zp',d:'2026-12-19',tipo:'att',t:'Enviar sugestão de cara nova',l:['Escolha o tipo pelo ícone: Sugestão, Problema ou Elogio. O campo dá uma dica do que escrever em cada um e mostra quantos caracteres faltam.','Suas mensagens enviadas ficam numa lista compacta. Toque para abrir. Cada uma mostra se foi enviada, lida pelo Roger ou respondida.']},
   {id:'n20261219zo',d:'2026-12-19',tipo:'att',t:'Aviso do silencioso e Pregações',l:['No aviso do modo silencioso, agora dá para marcar "Não mostrar de novo".','Em Púlpito › Pregações, uma explicação mostra para que serve a aba: registrar o dia, o local e a mensagem que você pregou.']},
   {id:'n20261219zn',d:'2026-12-19',tipo:'att',t:'Aviso para ouvir no iPhone',l:['No iPhone, a voz da leitura não sai com o modo silencioso ligado. Agora, ao tocar em "Ouvir a leitura", aparece um aviso para tirar o celular do silencioso. Toque no X para fechar e o áudio começa.']},
   {id:'n20261219zm',d:'2026-12-19',tipo:'att',t:'Púlpito mais organizado',l:['Os botões Sermões e Pregações mostram quantos você tem.','Sermão ainda sem título aparece como Rascunho.','Em Pregações, a lista vem primeiro e o formulário abre no botão "Registrar pregação", já com a data de hoje. Ao escolher um dos seus sermões, o texto bíblico é preenchido sozinho.']},
@@ -3803,7 +3816,7 @@ $('o-list').addEventListener('click',e=>{const b=e.target.closest('button');if(!
 /* ---------- modo de teste e cópia de segurança ---------- */
 {let tx=false;try{tx=localStorage.getItem('cig-testb-x')==='1'}catch(e){}$('h-test').hidden=TI>=0||tx;$('h-test-x').onclick=()=>{$('h-test').hidden=true;try{localStorage.setItem('cig-testb-x','1')}catch(e){}}}
 /* ---------- atualização automática ---------- */
-const APP_V='20261219223617';
+const APP_V='20261219224502';
 async function checkUpd(){
   if(APP_V==='dev'||!/^https?:/.test(location.protocol))return;
   try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const {v}=await r.json();
