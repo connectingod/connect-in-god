@@ -16,6 +16,11 @@ Registro das mudanças já publicadas, por data. O guia de trabalho fica em `CLA
 - Versículo do dia revisado: trechos que dependiam do contexto viraram faixas.
 - Palavra da semana: vídeo de 14/12 no ar até 31/12/2026 às 22h.
 
+## Atualização de 19/12/2026 (noite, correção das vozes), sem mudança no Firestore
+
+- Voz do narrador: no iPhone/iPad (detecção pelo userAgent, ou MacIntel com toque), a ajuda `#vz-hp` deixou de ensinar a baixar vozes, porque o WebKit só expõe ao `speechSynthesis` as vozes pré-instaladas; as baixadas em Ajustes (Aprimoradas, Premium) e as da Siri não aparecem (WebKit bug 290497). O texto agora explica a limitação e pede para escolher entre as vozes da lista. No Android, a ajuda mostra o caminho de "Saída de texto para fala" › Instalar dados de voz.
+- Removida a novidade `n20261219zg` ("Como ter outras vozes no narrador") e incluída a `n20261219zj` com a correção.
+
 ## Atualização de 19/12/2026 (noite, Hoje e Conquistas), sem mudança no Firestore
 
 - Hoje: saudação virou título da tela, por horário ("Bom dia", "Boa tarde", "Boa noite") com a data por extenso embaixo (`#hello.hi2`).
