@@ -1654,6 +1654,8 @@ const LEIA='Leia até o fim e toque em "Concluí esta leitura".';
 /* ouvir a leitura (19/12/2026, pedido do Roger): voz do próprio aparelho (speechSynthesis), só na Bíblia Livre.
    Lê versículo por versículo, destaca o que está sendo lido e acompanha a rolagem. A trava de leitura continua a mesma
    (chegar ao fim do texto e tempo mínimo). Pausa quando a tela apaga ou o app sai da frente (no iPhone a voz para de qualquer jeito). */
+/* OU_KJA: narração também na KJA (19/12/2026, pedido do Roger). Se a Abba Press não aprovar o áudio, trocar para false. */
+const OU_KJA=true;
 const OU={on:false,play:false,i:0,q:[],g:0,wl:null,v:null,cur:null};
 const OU_R=[0.8,1,1.2,1.5];let ouR=1;try{const r=+localStorage.getItem('cig-ou-r');if(OU_R.includes(r))ouR=r}catch(e){}
 const ouOk=()=>'speechSynthesis' in window&&typeof SpeechSynthesisUtterance!=='undefined';
@@ -1707,7 +1709,7 @@ function ouFim(){OU.play=false;OU.g++;ouSolta();if(OU.cur)OU.cur.classList.remov
 function ouPausa(){OU.play=false;OU.g++;try{speechSynthesis.cancel()}catch(e){}ouSolta();ouUi()}
 function ouToca(){if(OU.i>=OU.q.length)OU.i=0;OU.play=true;ouLock();ouFala()}
 function ouStop(){if(!OU.on)return;ouPausa();if(OU.cur)OU.cur.classList.remove('ou-cur');OU.cur=null;OU.on=false;OU.q=[];ouUi()}
-function ouGo(){if(trCur()==='kja')return toast('O áudio usa a Bíblia Livre. Para ouvir, troque a tradução para Bíblia Livre no alto da leitura.');
+function ouGo(){if(trCur()==='kja'&&!OU_KJA)return toast('O áudio usa a Bíblia Livre. Para ouvir, troque a tradução para Bíblia Livre no alto da leitura.');
   const vz=ouVozes();if(vz.length&&!vz.some(v=>/^pt/i.test(v.lang)))return toast('Seu celular não tem voz em português instalada. Instale uma nos ajustes de acessibilidade do aparelho.');
   const q=ouFila();if(!q.length)return toast('Aguarde o texto abrir.');
   if(OU.on&&OU.play)return;OU.q=q;OU.on=true;
@@ -1722,7 +1724,7 @@ $('ou-r').onclick=()=>{ouR=OU_R[(OU_R.indexOf(ouR)+1)%OU_R.length];try{localStor
 document.addEventListener('visibilitychange',()=>{if(!OU.on)return;if(document.hidden){if(OU.play){ouPausa();OU.saiu=true}}else if(OU.saiu){OU.saiu=false;toast('Áudio pausado. Toque no play para continuar.')}});
 /* texto trocado (outra tradução, outro capítulo, reabrir) encerra o áudio */
 new MutationObserver(()=>ouStop()).observe($('sh-text'),{childList:true});
-function ouBtn(){$('ou-w').hidden=!ouOk();$('ou-go').classList.toggle('kja',trCur()==='kja')}
+function ouBtn(){$('ou-w').hidden=!ouOk();$('ou-go').classList.toggle('kja',trCur()==='kja'&&!OU_KJA)}
 ouBtn();rVz();setTimeout(rVz,1500);
 
 function chkDia(i){if(isRead(i))return setRead(i,false);if(!podeDia(i)){const d=dayDate(i);return toast(`Esta leitura fica disponível em ${pad(d.getDate())}/${pad(d.getMonth()+1)}.`)}openDay(i);toast(LEIA)}
@@ -3541,7 +3543,7 @@ $('nt-l').addEventListener('click',async e=>{const b=e.target.closest('.nt-it');
 // Para avisar algo novo: acrescente no topo desta lista e publique. id único; tipo 'att' (atualização) ou 'aviso'.
 const NOVIDADES=[
   {id:'n20261219za',d:'2026-12-19',tipo:'att',t:'Escolha a voz do narrador',l:['Na engrenagem, em Configurações, o novo item "Voz do narrador" mostra as vozes em português do seu celular. Toque em Testar para ouvir e escolha a que preferir.','No iPhone dá para baixar vozes mais naturais: abra Ajustes, busque por "Vozes", toque em Português (Brasil) e baixe uma voz Aprimorada.']},
-  {id:'n20261219z',d:'2026-12-19',tipo:'att',t:'Ouça a leitura do dia',l:['Na leitura, toque em "Ouvir a leitura" e o celular lê o texto em voz alta, destacando o versículo que está sendo lido.','Na barra de baixo você pausa, volta ou avança um versículo e muda a velocidade da voz.','O áudio usa a voz do próprio celular e funciona na Bíblia Livre. Deixe a tela acesa e o app aberto enquanto ouve.','Para concluir, continua valendo chegar ao fim do texto e tocar em "Concluí esta leitura".']},
+  {id:'n20261219z',d:'2026-12-19',tipo:'att',t:'Ouça a leitura do dia',l:['Na leitura, toque em "Ouvir a leitura" e o celular lê o texto em voz alta, destacando o versículo que está sendo lido.','Na barra de baixo você pausa, volta ou avança um versículo e muda a velocidade da voz.','O áudio usa a voz do próprio celular e funciona na Bíblia Livre e na KJA. Deixe a tela acesa e o app aberto enquanto ouve.','Para concluir, continua valendo chegar ao fim do texto e tocar em "Concluí esta leitura".']},
   {id:'n20261219y',d:'2026-12-19',tipo:'att',t:'Vidas para proteger a sequência',l:['Cada pessoa tem 3 vidas, que aparecem como coraçõezinhos no card da sequência.','Ficou um dia sem ler? No dia seguinte o app pergunta se você quer usar uma vida: leia hoje a leitura de ontem e a de hoje, até a meia-noite, e a sequência continua.','A vida só é descontada quando você conclui as duas leituras. Ela cobre só um dia perdido.','A cada 30 dias seguidos você recupera uma vida, até 3. Em 1º de janeiro todos começam com 3.']},
   {id:'n20261219x',d:'2026-12-19',tipo:'att',t:'Perfil mais limpo',l:['Quando faltar alguma informação no perfil, aparece um cartão só, "Complete seu perfil", mostrando o que falta. Toque nele para ir direto ao item.']},
   {id:'n20261219w',d:'2026-12-19',tipo:'att',t:'Pesquisa e Ler a Bíblia de cara nova',l:['Os temas prontos da Pesquisa agora ficam em duas colunas.','Em Ler a Bíblia, os livros aparecem separados por divisão (Pentateuco, Históricos, Poéticos, Profetas, Evangelhos, Cartas), com a cor de cada uma.','Selos e sequências que ainda faltam ficaram mais fáceis de ler, e o lembrete da noite ganhou campos no mesmo estilo do dia.']},
@@ -3694,7 +3696,7 @@ $('o-list').addEventListener('click',e=>{const b=e.target.closest('button');if(!
 /* ---------- modo de teste e cópia de segurança ---------- */
 $('h-test').hidden=TI>=0;
 /* ---------- atualização automática ---------- */
-const APP_V='20261219123841';
+const APP_V='20261219124117';
 async function checkUpd(){
   if(APP_V==='dev'||!/^https?:/.test(location.protocol))return;
   try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const {v}=await r.json();

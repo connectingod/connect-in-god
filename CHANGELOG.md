@@ -221,3 +221,8 @@ Revisão das ilustrações de Juízes, Rute, 1 Samuel, 1 Reis e 2 Reis (os 31 ve
 - Opção "Automática" (padrão): prefere a voz de melhor qualidade e, entre as iguais, Luciana ou Google. A escolha fica em `cig-ou-vz` (voiceURI), só no aparelho. Mudar a voz durante o áudio troca na hora.
 - O navegador não informa o gênero da voz, então não há "Feminina/Masculina": aparecem os nomes. Texto de ajuda para baixar vozes no iPhone (Ajustes, buscar "Vozes", Português (Brasil), voz Aprimorada).
 - `ouFala` usa o idioma da voz escolhida (pt-BR ou pt-PT). Novidade no sininho.
+
+## Ouvir a leitura também na KJA (19/12/2026, a pedido do Roger), sem mudança no Firestore
+
+- A narração passou a funcionar na KJA (`OU_KJA=true`). Lê o texto da KJA versículo por versículo, sem os títulos de seção (`h5.kt`). Com `OU_KJA=false`, volta o aviso para trocar para a Bíblia Livre.
+- O item de Novidades "Ouça a leitura do dia" foi ajustado para dizer Bíblia Livre e KJA.
