@@ -107,3 +107,11 @@ Revisão das ilustrações de Juízes, Rute, 1 Samuel, 1 Reis e 2 Reis (os 31 ve
 - Jonas: Jope a Nínive passa a dizer "cerca de 900 km em linha reta" (antes dizia "por terra", o que contradizia a nota).
 - Objetos citados por Jesus: três medidas de farinha "cerca de 22 a 40 litros, conforme a estimativa" (antes só 40 litros); nota explica que somam uma efa.
 - Estátua: rodapé subiu 2 px para não sair do desenho.
+
+## Revisão das ilustrações de Marcos, Lucas e João (19/12/2026, a pedido do Roger), sem mudança no Firestore
+
+- Revisadas 8 ilustrações: caminho de Emaús, mar da Galileia, casa do século I, multiplicação dos pães, moedas, Jerusalém no tempo de Jesus, sete sinais e Pedro. Os 27 versículos de `txt` e as frases entre aspas conferem com books/*.json.
+- Jerusalém: o muro desenhado era o traçado posterior e deixava o Gólgota dentro da cidade, contra a tabela ("fora dos muros", Hb 13:12). Agora segue o segundo muro, que passa a leste do Santo Sepulcro; nota explica. Mapa estava esticado 1,28 vez na horizontal: escala leste-oeste corrigida. Comparação do Getsêmani cita João 18:1, Marcos 14:32 e Lucas 22:39 (João não diz "Getsêmani" nem "monte das Oliveiras").
+- Mar da Galileia: mapa estava esticado 1,41 vez na horizontal (o lago parecia quase redondo); escala corrigida para 21 x 13 km. Nota usa "mar de Tibérias", como na Bíblia Livre (João 6:1).
+- Pães: "12 cestos, um para cada discípulo" passou a "o mesmo número dos discípulos (o texto não diz quem ficou com cada cesto)"; o cálculo de "um pouco a cada um" agora cita João 6:7; "único milagre nos quatro Evangelhos" ganhou "além da ressurreição".
+- Pedro: "Cornélio, o primeiro gentio" virou "gentios recebem o Espírito" (há quem conte o eunuco etíope de At 8); "primeiro sermão" virou "sermão no Pentecostes"; rótulo "Tu me amas?" saía pela borda direita.
