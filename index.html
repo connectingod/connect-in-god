@@ -1963,7 +1963,7 @@ let VS=null;
 async function openVs(b,c,n,fromList){const bk=await book(b);const t=clean(bk[c-1][n-1]);VS={b,c,n,t,tr:trCur()};const h=S.hl[`${b}-${c}-${n}`];$('vsm-r').textContent=`${NAMES[b]} ${c}:${n}`;$('vsm-t').textContent=t;document.querySelectorAll('#vsm .sw button').forEach(x=>x.classList.toggle('on',!!h&&x.dataset.hc===h.c));$('vsm-ch').hidden=!fromList;$('vsm').classList.add('on')}
 const closeVs=()=>$('vsm').classList.remove('on');
 $('vsm-x').onclick=closeVs;
-document.querySelectorAll('#vsm .sw button').forEach(x=>x.onclick=()=>{if(!VS)return;const k=`${VS.b}-${VS.c}-${VS.n}`;if(x.dataset.hc){S.hl={...S.hl,[k]:{c:x.dataset.hc,t:VS.t,at:Date.now()}};SOM.play('grifo');toast('Versículo grifado')}else{const {[k]:_,...rest}=S.hl;S.hl=rest;toast('Grifo removido')}save('grifos');closeVs();const sp=document.querySelector(`.vs[data-vb="${VS.b}"][data-vc="${VS.c}"][data-vn="${VS.n}"]`);if(sp){sp.classList.remove('hl-y','hl-g','hl-b');if(S.hl[k])sp.classList.add('hl-'+S.hl[k].c)}rGrifos();rBusca()});
+document.querySelectorAll('#vsm .sw button').forEach(x=>x.onclick=()=>{if(!VS)return;const k=`${VS.b}-${VS.c}-${VS.n}`;if(x.dataset.hc){S.hl={...S.hl,[k]:{c:x.dataset.hc,t:VS.t,at:Date.now()}};SOM.play('grifo');toast('Versículo grifado')}else{const {[k]:_,...rest}=S.hl;S.hl=rest;toast('Grifo removido')}save('grifos');closeVs();const sp=document.querySelector(`.vs[data-vb="${VS.b}"][data-vc="${VS.c}"][data-vn="${VS.n}"]`);if(sp){Object.keys(HLC).forEach(h=>sp.classList.remove('hl-'+h));if(S.hl[k])sp.classList.add('hl-'+S.hl[k].c)}rGrifos();rBusca()});
 $('vsm-card').onclick=()=>{if(!VS)return;closeVs();verseCard(VS.t,`${NAMES[VS.b]} ${VS.c}:${VS.n}`,trNome(VS.tr))};
 $('vsm-copy').onclick=async()=>{if(!VS)return;try{await navigator.clipboard.writeText(`"${VS.t}" (${NAMES[VS.b]} ${VS.c}:${VS.n})`);toast('Versículo copiado')}catch(e){toast('Não foi possível copiar neste aparelho')}};
 $('vsm-ch').onclick=()=>{if(!VS)return;closeVs();openChap(VS.b,VS.c,VS.n)};
@@ -3673,7 +3673,7 @@ $('o-list').addEventListener('click',e=>{const b=e.target.closest('button');if(!
 /* ---------- modo de teste e cópia de segurança ---------- */
 $('h-test').hidden=TI>=0;
 /* ---------- atualização automática ---------- */
-const APP_V='20261219121705';
+const APP_V='20261219122749';
 async function checkUpd(){
   if(APP_V==='dev'||!/^https?:/.test(location.protocol))return;
   try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const {v}=await r.json();

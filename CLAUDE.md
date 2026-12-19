@@ -93,6 +93,5 @@ Níveis (12 desde 15/12/2026): Semeador 0, Aprendiz 150, Discípulo 400, Servo f
 - Coleção nova no Firestore para o Roger postar avisos pelo painel (aguarda decisão).
 - Tribos: faltam decisões do Roger (nomes e cores, forma de pontuar, escolha livre ou distribuída, placar anual ou mensal).
 - Bíblia ilustrada na KJA: concluída. Incluir a tela das ilustrações no layout para a Abba Press.
-- Grifos: ao trocar a cor de um versículo já grifado, o código em `#vsm .sw` remove só as classes `hl-y`, `hl-g` e `hl-b` da tela; com roxo, rosa, vermelho ou laranja a cor antiga pode continuar na tela até reabrir a leitura (os dados salvos estão certos). Correção pequena, aguarda o Roger.
 - Ouvir a leitura na KJA: depende da aprovação da Abba Press.
 - Para meados de 2027, conforme combinado: planos de 6 e 3 meses; amigos, grupos e posts; quiz bíblico; "Jejuns na Bíblia"; mais temas da Pesquisa, incluindo "Parábolas de Jesus"; card do perfil para compartilhar.

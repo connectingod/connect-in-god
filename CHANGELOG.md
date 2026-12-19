@@ -210,3 +210,7 @@ Revisão das ilustrações de Juízes, Rute, 1 Samuel, 1 Reis e 2 Reis (os 31 ve
 - Só na Bíblia Livre: na KJA o botão fica apagado e avisa para trocar a tradução (a KJA aguarda aprovação da Abba Press).
 - Pausa quando a tela apaga ou o app sai da frente (no iPhone a voz para de qualquer jeito); ao voltar, avisa para tocar no play. Trocar de tradução, de capítulo ou fechar a leitura encerra o áudio (`MutationObserver` em `#sh-text`, `ouStop` em `closeDay`).
 - A trava de leitura não mudou: ao fim do áudio a tela rola até "Concluí esta leitura" e valem as mesmas regras (fim do texto e tempo mínimo).
+
+## Correção nos grifos (19/12/2026, a pedido do Roger), sem mudança no Firestore
+
+- Ao trocar a cor de um versículo já grifado, a tela removia só as classes `hl-y`, `hl-g` e `hl-b`; com roxo, rosa, vermelho ou laranja a cor antiga ficava até reabrir a leitura. Agora remove as 7 (`Object.keys(HLC)`, no clique de `#vsm .sw`). Os dados salvos já estavam certos.
