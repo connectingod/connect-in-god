@@ -923,6 +923,14 @@ h3{font-size:18px;font-weight:700}
 .lvl .top2{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .lvl .chip{background:var(--ink);color:var(--bg);border-radius:999px;padding:3px 12px;font-size:13px;font-weight:800}
 .lvl b{font-size:22px;font-weight:800}
+.ou-w{display:flex;justify-content:center;margin:12px auto 0}.ou-w[hidden],.ou-bar[hidden]{display:none}
+.ou-go{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:700 15px Outfit,sans-serif;min-height:44px;padding:0 18px;border-radius:999px;cursor:pointer}.ou-go svg{width:20px;height:20px;color:var(--hot)}.ou-go.kja{opacity:.6}
+.read .ou-cur{background:color-mix(in srgb,var(--sun) 30%,transparent);box-shadow:0 0 0 3px color-mix(in srgb,var(--sun) 30%,transparent);border-radius:6px}.read h4.ou-cur{background:none;box-shadow:none;text-decoration:underline 3px var(--sun);text-underline-offset:6px}
+.ou-bar{position:sticky;bottom:0;z-index:3;max-width:680px;margin:0 auto;background:var(--card);border:1px solid var(--line);border-bottom:0;border-radius:20px 20px 0 0;box-shadow:0 -8px 24px rgba(0,0,0,.14);padding:10px 14px calc(12px + env(safe-area-inset-bottom))}
+.ou-l{font:700 13px Outfit,sans-serif;color:var(--mute);text-align:center;margin-bottom:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ou-c{display:flex;align-items:center;justify-content:center;gap:12px}.ou-c button{flex:none;width:46px;height:46px;border-radius:50%;border:0;background:var(--soft);color:var(--ink);display:grid;place-items:center;cursor:pointer;padding:0}.ou-c button svg{width:20px;height:20px}
+#ou-pp{width:60px;height:60px;background:var(--hot);color:#fff}#ou-pp svg{width:26px;height:26px}#ou-r{width:auto;min-width:56px;padding:0 10px;border-radius:999px;font:800 14px Outfit,sans-serif}
+body:has(.sheet.ou.on) .toast{bottom:calc(158px + env(safe-area-inset-bottom))}
 .vs{cursor:pointer;border-radius:6px;transition:background .2s}.vs:hover,.vs:focus{background:var(--soft);outline:none}
 .hint{margin:0 0 6px}
 .intro{background:var(--ink);color:var(--bg);border-radius:24px;padding:20px;margin:26px 0 8px}
@@ -951,12 +959,15 @@ h3{font-size:18px;font-weight:700}
 <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sh-t">
   <div class="sh-top"><div><small id="sh-d"></small><h3 id="sh-t"></h3></div><button class="x" id="sh-x" aria-label="Fechar">×</button></div>
   <div class="trsel" id="trsel" role="group" aria-label="Tradução"><button data-tr="blivre">Bíblia Livre</button><button data-tr="kja">KJA</button></div>
+  <div class="ou-w" id="ou-w" hidden><button class="ou-go" id="ou-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg><span>Ouvir a leitura</span></button></div>
   <div class="read"><p class="lbl hint">Toque em um versículo para grifar, criar um card para os stories ou copiar.</p><div id="sh-text"></div>
     <div class="row" id="sh-chnav" style="margin-top:26px;justify-content:space-between" hidden><button class="btn line" id="ch-prev" style="color:var(--hot)">‹ Anterior</button><button class="btn line" id="ch-next" style="color:var(--hot)">Próximo ›</button></div>
     <div id="sh-day"><div class="row" style="margin-top:26px"><button class="btn hot" id="sh-done"></button></div>
     <div class="q" id="sh-q" style="margin-top:22px"></div><div class="notes card"><h3>Minhas anotações do dia</h3><p class="lbl">O que Deus falou com você nesta leitura? Fica salvo automaticamente.</p><textarea id="sh-note" aria-label="Anotações do dia"></textarea><div class="saved" id="sh-saved"></div></div></div>
     <p class="lbl" id="sh-trl">Bíblia Livre (BLIVRE), revisão de 2018 da Almeida de 1819. Licença CC BY 4.0 Brasil.</p>
   </div>
+  <div class="ou-bar" id="ou-bar" hidden role="region" aria-label="Áudio da leitura"><div class="ou-l" id="ou-l" aria-live="polite"></div>
+    <div class="ou-c"><button id="ou-r" aria-label="Velocidade da voz">1x</button><button id="ou-p" aria-label="Versículo anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h2v14H6zM20 5v14L9 12z" fill="currentColor"/></svg></button><button id="ou-pp" aria-label="Pausar"></button><button id="ou-n" aria-label="Próximo versículo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 5h2v14h-2zM4 5v14l11-7z" fill="currentColor"/></svg></button><button id="ou-x" aria-label="Fechar o áudio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button></div></div>
 </div>
 <style>
 #sh-done.off{opacity:.55;filter:saturate(.6)}
@@ -1603,7 +1614,7 @@ async function openDay(i,ids,cs){
     if(shDay===i){$('sh-text').innerHTML=parts.join('')+trFoot();GT.ok=true;requestAnimationFrame(gtFim)}
   }catch(e){if(shDay===i)$('sh-text').innerHTML='<p class="lbl">Não foi possível abrir o texto agora. Verifique sua conexão e tente de novo.</p>'}
 }
-function closeDay(){gtStop();chB=null;shIds=null;shCs=null;flushNote();$('sheet').classList.remove('on');document.body.style.overflow='';shDay=null;render()}
+function closeDay(){ouStop();gtStop();chB=null;shIds=null;shCs=null;flushNote();$('sheet').classList.remove('on');document.body.style.overflow='';shDay=null;render()}
 let nt;
 function flushNote(){if(shDay===null)return;clearTimeout(nt);const v=$('sh-note').value;if((S.notes[shDay]||'')!==v){if(v.trim())S.notes[shDay]=v;else delete S.notes[shDay];save('notes',100)}}
 $('sh-note').addEventListener('input',()=>{$('sh-saved').textContent='Salvando…';clearTimeout(nt);nt=setTimeout(()=>{flushNote();$('sh-saved').textContent='Anotação salva'},800)});
@@ -1636,6 +1647,64 @@ function gtBtn(){const b=$('sh-done');if(shDay===null)return;if(shLido()){b.text
   b.textContent=t;b.classList.toggle('off',off)}
 $('sh-done').onclick=()=>{if(shLido()){if(shCs)ajMark(false);else setReadL(shIds||[shDay],false)}else{const w=gtWhy();if(w)return toast(w);if(shCs)ajMark(true);else setReadL(shIds||[shDay],true)}gtBtn()};
 const LEIA='Leia até o fim e toque em "Concluí esta leitura".';
+/* ouvir a leitura (19/12/2026, pedido do Roger): voz do próprio aparelho (speechSynthesis), só na Bíblia Livre.
+   Lê versículo por versículo, destaca o que está sendo lido e acompanha a rolagem. A trava de leitura continua a mesma
+   (chegar ao fim do texto e tempo mínimo). Pausa quando a tela apaga ou o app sai da frente (no iPhone a voz para de qualquer jeito). */
+const OU={on:false,play:false,i:0,q:[],g:0,wl:null,v:null,cur:null};
+const OU_R=[0.8,1,1.2,1.5];let ouR=1;try{const r=+localStorage.getItem('cig-ou-r');if(OU_R.includes(r))ouR=r}catch(e){}
+const ouOk=()=>'speechSynthesis' in window&&typeof SpeechSynthesisUtterance!=='undefined';
+const OU_PP={play:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>',pause:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z" fill="currentColor"/></svg>'};
+function ouVozes(){try{return speechSynthesis.getVoices()||[]}catch(e){return []}}
+function ouVoz(){const pt=ouVozes().filter(v=>/^pt/i.test(v.lang));if(!pt.length)return null;const br=pt.filter(v=>/^pt[-_]BR/i.test(v.lang)),L=br.length?br:pt;
+  return L.find(v=>/luciana/i.test(v.name))||L.find(v=>/google/i.test(v.name))||L.find(v=>v.localService)||L[0]}
+if(ouOk()){ouVozes();try{speechSynthesis.onvoiceschanged=()=>{OU.v=null}}catch(e){}}
+const OU_N={'1':['Primeiro','Primeira'],'2':['Segundo','Segunda'],'3':['Terceiro','Terceira']};
+function ouCap(t){const m=String(t).match(/^(?:([123]) )?(.+?) (\d+)$/);if(!m)return t;const [,n,nm,c]=m;if(nm==='Salmos')return `Salmo ${c}.`;
+  return `${n?OU_N[n][/Coríntios|Tessalonicenses|Pedro/.test(nm)?1:0]+' ':''}${nm}, capítulo ${c}.`}
+const ouLimpa=t=>t.replace(/(?<!\p{L})(\p{Lu})(\p{Lu}+)(?!\p{L})/gu,(w,a,b)=>a+b.toLowerCase()).replace(/\s+/g,' ').trim();
+function ouVs(el){const c=el.cloneNode(true);c.querySelectorAll('sup').forEach(x=>x.remove());c.querySelectorAll('br').forEach(x=>x.replaceWith(' '));return ouLimpa(c.textContent)}
+function ouFila(){const out=[];$('sh-text').querySelectorAll('h4,.vs').forEach(el=>{if(el.closest('.intro'))return;
+  if(el.tagName==='H4')out.push({el,t:ouCap(el.textContent),r:el.textContent});else{const t=ouVs(el);if(t)out.push({el,t,r:`${NAMES[+el.dataset.vb]} ${el.dataset.vc}:${el.dataset.vn}`})}});return out}
+function ouUi(){const b=$('ou-bar');b.hidden=!OU.on;$('sheet').classList.toggle('ou',OU.on);if(!OU.on)return;
+  const pp=$('ou-pp');pp.innerHTML=OU.play?OU_PP.pause:OU_PP.play;pp.setAttribute('aria-label',OU.play?'Pausar':'Ouvir');
+  $('ou-r').textContent=String(ouR).replace('.',',')+'x';const it=OU.q[OU.i];
+  $('ou-l').textContent=it?`${OU.play?'Ouvindo':'Pausado'} · ${it.r}`:'Leitura ouvida até o fim';
+  $('ou-p').disabled=OU.i<=0;$('ou-n').disabled=OU.i>=OU.q.length-1}
+function ouMarca(){if(OU.cur)OU.cur.classList.remove('ou-cur');const it=OU.q[OU.i];OU.cur=it?it.el:null;if(!OU.cur)return;OU.cur.classList.add('ou-cur');
+  const r=OU.cur.getBoundingClientRect(),top=$('sheet').querySelector('.sh-top').getBoundingClientRect().bottom,bot=$('ou-bar').getBoundingClientRect().top||innerHeight;
+  if(r.top<top+10||r.bottom>bot-20)OU.cur.scrollIntoView({block:'center',behavior:'smooth'})}
+async function ouLock(){try{if(navigator.wakeLock&&OU.play&&!OU.wl&&!document.hidden){OU.wl=await navigator.wakeLock.request('screen');OU.wl.addEventListener('release',()=>{OU.wl=null})}}catch(e){OU.wl=null}}
+function ouSolta(){try{OU.wl&&OU.wl.release()}catch(e){}OU.wl=null}
+function ouFala(){const g=++OU.g,it=OU.q[OU.i];if(!it)return ouFim();ouMarca();ouUi();
+  const u=new SpeechSynthesisUtterance(it.t);u.lang='pt-BR';const v=OU.v||(OU.v=ouVoz());if(v)u.voice=v;u.rate=ouR;
+  u.onend=()=>{if(g!==OU.g||!OU.play)return;OU.i++;ouFala()};
+  u.onerror=e=>{if(g!==OU.g||!OU.play||/interrupted|canceled/.test(e.error||''))return;OU.play=false;ouSolta();ouUi();toast('O áudio parou. Toque no play para continuar.')};
+  const go=()=>{if(g===OU.g&&OU.play)speechSynthesis.speak(u)};
+  if(speechSynthesis.speaking||speechSynthesis.pending){speechSynthesis.cancel();setTimeout(go,80)}else go()}
+function ouFim(){OU.play=false;OU.g++;ouSolta();if(OU.cur)OU.cur.classList.remove('ou-cur');OU.cur=null;OU.i=OU.q.length;ouUi();
+  if(shDay!==null){$('sh-done').scrollIntoView({block:'center',behavior:'smooth'});setTimeout(()=>{gtFim();gtBtn()},700);if(!shLido())toast('Fim da leitura. Toque em "Concluí esta leitura".')}
+  else if(chB!==null)$('sh-chnav').scrollIntoView({block:'center',behavior:'smooth'})}
+function ouPausa(){OU.play=false;OU.g++;try{speechSynthesis.cancel()}catch(e){}ouSolta();ouUi()}
+function ouToca(){if(OU.i>=OU.q.length)OU.i=0;OU.play=true;ouLock();ouFala()}
+function ouStop(){if(!OU.on)return;ouPausa();if(OU.cur)OU.cur.classList.remove('ou-cur');OU.cur=null;OU.on=false;OU.q=[];ouUi()}
+function ouGo(){if(trCur()==='kja')return toast('O áudio usa a Bíblia Livre. Para ouvir, troque a tradução para Bíblia Livre no alto da leitura.');
+  const vz=ouVozes();if(vz.length&&!vz.some(v=>/^pt/i.test(v.lang)))return toast('Seu celular não tem voz em português instalada. Instale uma nos ajustes de acessibilidade do aparelho.');
+  const q=ouFila();if(!q.length)return toast('Aguarde o texto abrir.');
+  if(OU.on&&OU.play)return;OU.q=q;OU.on=true;
+  const top=$('sheet').querySelector('.sh-top').getBoundingClientRect().bottom;let i=q.findIndex(x=>x.el.getBoundingClientRect().bottom>top+8);OU.i=i<0?0:i;
+  ouToca()}
+$('ou-go').onclick=ouGo;
+$('ou-pp').onclick=()=>OU.play?ouPausa():ouToca();
+$('ou-p').onclick=()=>{if(OU.i>0){OU.i=Math.min(OU.i,OU.q.length)-1;OU.play?ouFala():(ouMarca(),ouUi())}};
+$('ou-n').onclick=()=>{if(OU.i<OU.q.length-1){OU.i++;OU.play?ouFala():(ouMarca(),ouUi())}};
+$('ou-x').onclick=ouStop;
+$('ou-r').onclick=()=>{ouR=OU_R[(OU_R.indexOf(ouR)+1)%OU_R.length];try{localStorage.setItem('cig-ou-r',ouR)}catch(e){}if(OU.play)ouFala();else ouUi()};
+document.addEventListener('visibilitychange',()=>{if(!OU.on)return;if(document.hidden){if(OU.play){ouPausa();OU.saiu=true}}else if(OU.saiu){OU.saiu=false;toast('Áudio pausado. Toque no play para continuar.')}});
+/* texto trocado (outra tradução, outro capítulo, reabrir) encerra o áudio */
+new MutationObserver(()=>ouStop()).observe($('sh-text'),{childList:true});
+function ouBtn(){$('ou-w').hidden=!ouOk();$('ou-go').classList.toggle('kja',trCur()==='kja')}
+ouBtn();
+
 function chkDia(i){if(isRead(i))return setRead(i,false);if(!podeDia(i)){const d=dayDate(i);return toast(`Esta leitura fica disponível em ${pad(d.getDate())}/${pad(d.getMonth()+1)}.`)}openDay(i);toast(LEIA)}
 
 /* ---------- navegação e eventos ---------- */
@@ -3376,7 +3445,7 @@ function temaAp(){const t=temaCur(),r=document.documentElement;if(t==='auto')del
   document.querySelectorAll('#tema-sel button').forEach(b=>{const on=b.dataset.tema===t;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)})}
 function temaSet(t){if(t===temaCur())return;S.prof={...S.prof,tema:t};save('perfil',300);temaAp();toast(t==='auto'?'Aparência: automática':t==='light'?'Modo claro ligado':'Modo escuro ligado')}
 document.addEventListener('click',e=>{const b=e.target.closest('#tema-sel [data-tema]');if(b)temaSet(b.dataset.tema)});
-function trSel(){document.querySelectorAll('#trsel button,#trsel-cfg button,#trsel-bu button').forEach(b=>{const on=b.dataset.tr===trCur();b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});const l=$('sh-trl');if(l)l.textContent=trCur()==='kja'?'King James Atualizada (KJA), sob permissão da Sociedade Bíblica Ibero-Americana e da Abba Press.':'Bíblia Livre (BLIVRE), revisão de 2018 da Almeida de 1819. Licença CC BY 4.0 Brasil.'}
+function trSel(){if(typeof ouBtn==='function')ouBtn();document.querySelectorAll('#trsel button,#trsel-cfg button,#trsel-bu button').forEach(b=>{const on=b.dataset.tr===trCur();b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});const l=$('sh-trl');if(l)l.textContent=trCur()==='kja'?'King James Atualizada (KJA), sob permissão da Sociedade Bíblica Ibero-Americana e da Abba Press.':'Bíblia Livre (BLIVRE), revisão de 2018 da Almeida de 1819. Licença CC BY 4.0 Brasil.'}
 function trSet(t){if(t===trCur())return;S.prof={...S.prof,tr:t};save('perfil',300);trSel();toast(`Tradução: ${trNome(t)}`);vvShow();lifeTr(t);
   if($('sheet').classList.contains('on')){const y=$('sheet').scrollTop;const done=()=>setTimeout(()=>$('sheet').scrollTop=y,30);if(shDay!==null)openDay(shDay,shIds).then(done);else if(chB!==null)openChap(chB,chC).then(done)}
   buTr()}
@@ -3451,6 +3520,7 @@ $('nt-l').addEventListener('click',async e=>{const b=e.target.closest('.nt-it');
 /* ---------- novidades (sininho) ---------- */
 // Para avisar algo novo: acrescente no topo desta lista e publique. id único; tipo 'att' (atualização) ou 'aviso'.
 const NOVIDADES=[
+  {id:'n20261219z',d:'2026-12-19',tipo:'att',t:'Ouça a leitura do dia',l:['Na leitura, toque em "Ouvir a leitura" e o celular lê o texto em voz alta, destacando o versículo que está sendo lido.','Na barra de baixo você pausa, volta ou avança um versículo e muda a velocidade da voz.','O áudio usa a voz do próprio celular e funciona na Bíblia Livre. Deixe a tela acesa e o app aberto enquanto ouve.','Para concluir, continua valendo chegar ao fim do texto e tocar em "Concluí esta leitura".']},
   {id:'n20261219y',d:'2026-12-19',tipo:'att',t:'Vidas para proteger a sequência',l:['Cada pessoa tem 3 vidas, que aparecem como coraçõezinhos no card da sequência.','Ficou um dia sem ler? No dia seguinte o app pergunta se você quer usar uma vida: leia hoje a leitura de ontem e a de hoje, até a meia-noite, e a sequência continua.','A vida só é descontada quando você conclui as duas leituras. Ela cobre só um dia perdido.','A cada 30 dias seguidos você recupera uma vida, até 3. Em 1º de janeiro todos começam com 3.']},
   {id:'n20261219x',d:'2026-12-19',tipo:'att',t:'Perfil mais limpo',l:['Quando faltar alguma informação no perfil, aparece um cartão só, "Complete seu perfil", mostrando o que falta. Toque nele para ir direto ao item.']},
   {id:'n20261219w',d:'2026-12-19',tipo:'att',t:'Pesquisa e Ler a Bíblia de cara nova',l:['Os temas prontos da Pesquisa agora ficam em duas colunas.','Em Ler a Bíblia, os livros aparecem separados por divisão (Pentateuco, Históricos, Poéticos, Profetas, Evangelhos, Cartas), com a cor de cada uma.','Selos e sequências que ainda faltam ficaram mais fáceis de ler, e o lembrete da noite ganhou campos no mesmo estilo do dia.']},
@@ -3603,7 +3673,7 @@ $('o-list').addEventListener('click',e=>{const b=e.target.closest('button');if(!
 /* ---------- modo de teste e cópia de segurança ---------- */
 $('h-test').hidden=TI>=0;
 /* ---------- atualização automática ---------- */
-const APP_V='20261219115434';
+const APP_V='20261219121705';
 async function checkUpd(){
   if(APP_V==='dev'||!/^https?:/.test(location.protocol))return;
   try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const {v}=await r.json();

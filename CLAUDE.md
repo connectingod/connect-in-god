@@ -66,6 +66,8 @@ Plano ajustado (desde 19/12/2026): divide os capítulos que faltam por igual at�
 
 Vidas da sequência (desde 19/12/2026, pedido do Roger): até 3 vidas (`S.vd`, `VD_MAX`). Quem ficou só ontem sem ler, com 2 ou mais dias seguidos até anteontem, pode usar uma vida hoje: conclui duas leituras do plano no dia (no plano ajustado, a leitura do dia dobra, `vdAjExt`) e ontem entra em `S.days`. Desconta só ao concluir (`vdFim`); passou da meia-noite, nada é descontado. Recupera 1 a cada 30 dias seguidos (`vdRec`); `reset27` volta para 3. Aviso em `greet2` (`vdAsk`), card `#h-vd` e corações `#s-vd` na Hoje (`rVd`, chamado por um invólucro de `rHoje`). Só aparelho e backup, sem Firestore.
 
+Ouvir a leitura (desde 19/12/2026, pedido do Roger): botão `#ou-go` na leitura do dia e na leitura livre, com a voz do aparelho (`speechSynthesis`), versículo por versículo, destaque `.ou-cur`, barra `#ou-bar` (velocidade `cig-ou-r`, anterior, play/pausa, próximo, fechar) e Wake Lock. Só na Bíblia Livre; na KJA avisa para trocar a tradução. Pausa com a tela apagada ou o app em segundo plano. Funções `ouGo`, `ouFila`, `ouFala`, `ouCap`, `ouLimpa`, `ouStop`. Não mexe na trava de leitura nem no Firestore. Áudio gravado (MP3) ficou de fora: exigiria hospedagem fora do GitHub (cerca de 1 GB) e licença da gravação.
+
 Novidades (sininho, lista `NOVIDADES`, desde 19/12/2026): atualizações (`tipo:'att'`) ficam 20 dias e avisos 60 (`nvList`). Em 30/12/2026 (`NV_CORTE`) somem todas as enviadas antes desse dia. Aparelho novo (`NV_NOVO`: sem `cig-v1`, `cig-nov` e `cig-acc`) guarda em `cig-nv-base` os ids que já existiam e não os mostra; restaurar backup limpa essa lista (`nvVelho`). Ao publicar uma novidade, use a data do dia em `d`.
 
 Palavra da semana: quando a pessoa assiste a 90% do vídeo, o aparelho guarda `cig-pv-<id>` no localStorage e o card vira uma linha "Você já assistiu · Rever" (`pvAberto` reabre o vídeo). Desde 15/12/2026 vale 5 XP, uma vez por vídeo: conta só o tempo realmente assistido (90% da duração, pular não soma). Fica em `S.pv` (`{id, at}`) no documento `progress` e no backup; o `reset27` apaga os de 2026. Linha "Palavras da semana assistidas" em `xpParts`.
@@ -91,4 +93,6 @@ Níveis (12 desde 15/12/2026): Semeador 0, Aprendiz 150, Discípulo 400, Servo f
 - Coleção nova no Firestore para o Roger postar avisos pelo painel (aguarda decisão).
 - Tribos: faltam decisões do Roger (nomes e cores, forma de pontuar, escolha livre ou distribuída, placar anual ou mensal).
 - Bíblia ilustrada na KJA: concluída. Incluir a tela das ilustrações no layout para a Abba Press.
+- Grifos: ao trocar a cor de um versículo já grifado, o código em `#vsm .sw` remove só as classes `hl-y`, `hl-g` e `hl-b` da tela; com roxo, rosa, vermelho ou laranja a cor antiga pode continuar na tela até reabrir a leitura (os dados salvos estão certos). Correção pequena, aguarda o Roger.
+- Ouvir a leitura na KJA: depende da aprovação da Abba Press.
 - Para meados de 2027, conforme combinado: planos de 6 e 3 meses; amigos, grupos e posts; quiz bíblico; "Jejuns na Bíblia"; mais temas da Pesquisa, incluindo "Parábolas de Jesus"; card do perfil para compartilhar.

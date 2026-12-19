@@ -202,3 +202,11 @@ Revisão das ilustrações de Juízes, Rute, 1 Samuel, 1 Reis e 2 Reis (os 31 ve
 - Corações no card da sequência (`#s-vd`); com a vida oferecida ou em uso, o card mostra a sequência que está em risco. Conquistas ganhou o indicador "Vidas".
 - Fica no aparelho e no backup Google; nada no Firestore.
 
+## Ouvir a leitura (19/12/2026, a pedido do Roger), sem mudança no Firestore
+
+- Botão "Ouvir a leitura" (`#ou-go`) abaixo da escolha da tradução, na leitura do dia e na leitura livre. Usa a voz do próprio aparelho (`speechSynthesis`), sem arquivos de áudio e sem servidor; prefere voz pt-BR (Luciana no iPhone, Google no Android).
+- Lê versículo por versículo (`ouFila`, `ouFala`), anuncia o capítulo ("Primeiro Samuel, capítulo 3", "Salmo 23"), troca palavras em maiúsculas como SENHOR por "Senhor" (`ouLimpa`), destaca o versículo lido (`.ou-cur`) e rola junto. Começa do primeiro versículo visível na tela.
+- Barra fixa embaixo (`#ou-bar`): velocidade 0,8x, 1x, 1,2x e 1,5x (`cig-ou-r` no localStorage), versículo anterior, play/pausa, próximo e fechar. Tela acesa com Wake Lock enquanto toca.
+- Só na Bíblia Livre: na KJA o botão fica apagado e avisa para trocar a tradução (a KJA aguarda aprovação da Abba Press).
+- Pausa quando a tela apaga ou o app sai da frente (no iPhone a voz para de qualquer jeito); ao voltar, avisa para tocar no play. Trocar de tradução, de capítulo ou fechar a leitura encerra o áudio (`MutationObserver` em `#sh-text`, `ouStop` em `closeDay`).
+- A trava de leitura não mudou: ao fim do áudio a tela rola até "Concluí esta leitura" e valem as mesmas regras (fim do texto e tempo mínimo).
