@@ -22,6 +22,7 @@ Registro das mudanças já publicadas, por data. O guia de trabalho fica em `CLA
 - Backup: linha de estado com ponto verde ("Backup ativo · último ...") ou amarelo ("Backup pendente · conecte-se à internet") quando o último envio falhou (`clFail`) ou tem mais de 1 dia; tenta de novo ao voltar a internet (evento `online`). "Fazer backup agora" sempre escondido (`cl-now`), a pedido do Roger, porque o backup é automático. "Ativar backup" só aparece para quem desativou.
 - "Desativar backup" e "Sair da conta" foram para o fim da tela, como texto discreto. A opção de desativar fica por causa do consentimento da tela de entrada e da LGPD.
 - Sons com interruptor; tamanho da letra com controle A− | A+ e frase de exemplo em uma linha; crédito da KJA recolhido em "Direitos de uso da KJA"; texto da tradução corrigido (o versículo do dia e as ilustrações também seguem a tradução escolhida).
+- Ajuste depois: seletores de tradução e aparência sem recuo e com largura pelo texto ("Automático" e "King James (KJA)" ficavam apertados em telas de 360 a 393 px); ícone "Aa" no tamanho da letra; Privacidade e Painel de usuários como linhas com ícone colorido (`cfg-ln`), no mesmo padrão.
 
 ## Atualização de 19/12/2026 (noite, ajuda das vozes), sem mudança no Firestore
 

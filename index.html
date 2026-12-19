@@ -761,7 +761,7 @@ h3{font-size:18px;font-weight:700}
     <div class="card cfg-g">
       <div class="cfg-r"><div class="cfg-h"><i class="ci" style="--ic:#ff6a45"><svg viewBox="0 0 24 24"><path d="M12 6.5C10 5 7 4.5 4 5v13.5c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5V5c-3-.5-6 0-8 1.5zM12 6.5V20"/></svg></i><div><b>Tradução da Bíblia</b><small>Vale para a leitura, a pesquisa, o versículo do dia e as ilustrações.</small></div></div><div class="trsel" id="trsel-cfg" role="group" aria-label="Tradução da Bíblia"><button data-tr="blivre">Bíblia Livre</button><button data-tr="kja">King James (KJA)</button></div><details class="kcr-d"><summary>Direitos de uso da KJA</summary><p class="lbl kcr">Uso do texto da Bíblia King James Atualizada (c) Copyright desde 1999, sob permissão contratual da Sociedade Bíblica Ibero-Americana &amp; Abba Press - www.bibliakingjames.com.br e www.abbapress.com.br</p></details></div>
       <div class="cfg-r" id="vz-card" hidden><div class="cfg-h"><i class="ci" style="--ic:#9b6bff"><svg viewBox="0 0 24 24"><path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3zM5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg></i><div><b>Voz do narrador</b><small>Quem lê a Bíblia em "Ouvir a leitura". Toque em Testar para ouvir.</small></div></div><div class="vz-l" id="vz-l" role="radiogroup" aria-label="Voz do narrador"></div><details class="vz-hp" id="vz-hp"><summary><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.3a2.5 2.5 0 0 1 4.8.9c0 1.7-2.4 2-2.4 3.6M12 17h.01"/></svg><span id="vz-hs">Não achou a voz que queria?</span></summary><div id="vz-ajuda"></div></details></div>
-      <div class="cfg-r"><div class="cfg-h"><i class="ci" style="--ic:#2fbf87"><svg viewBox="0 0 24 24"><path d="M3 19l5-13 5 13M4.8 14.5h6.4M15 19v-6.5a2.5 2.5 0 0 1 5 0V19M20 15.5h-3"/></svg></i><div><b>Tamanho da letra</b><small>Para o texto bíblico da leitura.</small></div><div class="cfg-st"><button id="fs-m" aria-label="Diminuir letra">A−</button><button id="fs-p" aria-label="Aumentar letra">A+</button></div></div><p id="fs-prev" class="cfg-fsp">No princípio criou Deus os céus e a terra.</p></div>
+      <div class="cfg-r"><div class="cfg-h"><i class="ci ci-t" style="--ic:#2fbf87">Aa</i><div><b>Tamanho da letra</b><small>Para o texto bíblico da leitura.</small></div><div class="cfg-st"><button id="fs-m" aria-label="Diminuir letra">A−</button><button id="fs-p" aria-label="Aumentar letra">A+</button></div></div><p id="fs-prev" class="cfg-fsp">No princípio criou Deus os céus e a terra.</p></div>
     </div>
     <p class="msec">App</p>
     <div class="card cfg-g">
@@ -769,8 +769,10 @@ h3{font-size:18px;font-weight:700}
       <label class="cfg-r cfg-h cfg-sw"><i class="ci" style="--ic:#f2609f"><svg id="som-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="#fff"/><g id="som-on" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M16 9.5a3.5 3.5 0 0 1 0 5"/><path d="M18.5 7a7 7 0 0 1 0 10"/></g><g id="som-off" hidden stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M16 9.5l5 5M21 9.5l-5 5"/></g></svg></i><div><b>Sons do app</b><small>Ao marcar a leitura, ganhar conquistas e subir de nível. No silencioso, pode não tocar.</small></div><input type="checkbox" id="pf-som" role="switch"></label>
     </div>
     <p class="msec">Privacidade</p>
-    <button class="srm" data-go="priv"><b>Privacidade e dados</b><span>O que o app guarda, quem vê e como pedir para apagar.</span></button>
-    <button class="srm" data-go="adm" id="adm-btn" hidden><b>Painel de usuários</b><span>Quem está usando o app. Só você vê esta opção.</span></button>
+    <div class="card cfg-g">
+      <button type="button" class="cfg-r cfg-h cfg-ln" data-go="priv"><i class="ci" style="--ic:#6b7a8f"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9.5 12l2 2 3.5-3.5"/></svg></i><div><b>Privacidade e dados</b><small>O que o app guarda, quem vê e como pedir para apagar.</small></div><svg class="cfg-cv" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+      <button type="button" class="cfg-r cfg-h cfg-ln" data-go="adm" id="adm-btn" hidden><i class="ci" style="--ic:#f5a524"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c.7-3.5 3.2-5 6-5s5.3 1.5 6 5"/><circle cx="17" cy="9" r="2.5"/><path d="M16.5 14c2.4.2 4 1.6 4.5 4.5"/></svg></i><div><b>Painel de usuários</b><small>Quem está usando o app. Só você vê esta opção.</small></div><svg class="cfg-cv" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+    </div>
     <div class="cfg-end"><button type="button" id="cl-off" hidden>Desativar backup e apagar a cópia da nuvem</button><button type="button" id="ac-out">Sair da conta</button></div>
   </section>
 
@@ -3747,7 +3749,7 @@ $('o-list').addEventListener('click',e=>{const b=e.target.closest('button');if(!
 /* ---------- modo de teste e cópia de segurança ---------- */
 {let tx=false;try{tx=localStorage.getItem('cig-testb-x')==='1'}catch(e){}$('h-test').hidden=TI>=0||tx;$('h-test-x').onclick=()=>{$('h-test').hidden=true;try{localStorage.setItem('cig-testb-x','1')}catch(e){}}}
 /* ---------- atualização automática ---------- */
-const APP_V='20261219211401';
+const APP_V='20261219211915';
 async function checkUpd(){
   if(APP_V==='dev'||!/^https?:/.test(location.protocol))return;
   try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const {v}=await r.json();
@@ -4070,6 +4072,12 @@ body::after{content:"";position:fixed;left:0;right:0;bottom:0;height:calc(84px +
 .cfg-sw{cursor:pointer}.cfg-sw input{-webkit-appearance:none;appearance:none;flex:none;width:50px;height:30px;min-height:0;padding:0;margin:0;border:0;border-radius:999px;background:color-mix(in srgb,var(--ink) 20%,transparent);position:relative;transition:background .2s;cursor:pointer}.cfg-sw input::before{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:transform .2s}.cfg-sw input:checked{background:var(--ok)}.cfg-sw input:checked::before{transform:translateX(20px)}
 .cfg-end{display:flex;flex-direction:column;align-items:center;gap:2px;margin:22px 0 8px}.cfg-end button{border:0;background:none;font:600 15px Outfit,sans-serif;min-height:44px;padding:0 12px;cursor:pointer;color:var(--mute)}.cfg-end #ac-out{color:var(--late)}
 #v-cfg .msec:first-of-type{margin-top:6px}
+
+#v-cfg .cfg-r>.trsel{margin:12px 0 0;width:100%}#v-cfg .cfg-r>.trsel button{flex:1 1 auto;padding:0 12px;white-space:nowrap}
+.ci-t{color:#fff;font:800 15px/1 Outfit,sans-serif;letter-spacing:-.02em}
+.cfg-ln{width:100%;border:0;border-top:1px solid var(--line);background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}.cfg-cv{flex:none;width:18px;height:18px;fill:none;stroke:var(--mute);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.cfg-g>.cfg-ln:first-child{border-top:0}
+#cl-warn{margin-left:0!important}.kcr-d{margin-left:0}.cfg-fsp{margin-left:0}
 </style>
 </body>
 </html>
