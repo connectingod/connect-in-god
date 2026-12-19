@@ -2771,7 +2771,19 @@ const ILKJA={
  'ultima-semana':{med:[['Crucificação','cerca de 9h (hora terceira)'],['Trevas sobre a terra','de 12h a 15h (da hora sexta à nona)'],['Morte de Jesus','cerca de 15h (hora nona)'],['Ressurreição','"ao raiar do primeiro dia da semana" (Mateus 28:1)']],cmp:{1:'A contagem das horas começava ao nascer do sol: hora terceira, por volta das 9h; hora sexta, ao meio-dia; hora nona, às 15h. A KJA já traz as horas convertidas.'}},
  'jerusalem-jesus':{cmp:{0:'Na última noite, Jesus atravessou o vale de Quidrom, o Cedrom, até um olival (João 18:1), o Getsêmani (Marcos 14:32), no monte das Oliveiras (Lucas 22:39).'},notaAdd:'A KJA chama o lugar de "Calvário, Gólgota em aramaico" (João 19:17).'},
  'sete-sinais':{cmp:{0:'João mesmo numera os dois primeiros: "princípio a seus sinais" e "segundo sinal".',2:'O livro diz por que esses sinais foram escritos: "para que possais acreditar que Jesus é o Cristo" (João 20:31).'},sv:[['"Para que creiais que Jesus é o Cristo" (João 20:31)','"Para que possais acreditar que Jesus é o Cristo" (Jo 20:31)']]},
- 'pedro':{med:{4:['Sermão no Pentecoste','At 2:14-41']},cmp:{1:'O pescador de peixes virou um dos "pescadores de homens": cerca de três mil foram batizados depois do seu sermão no Pentecoste (Atos 2:41).'},sv:[['Pentecostes','Pentecoste']]}
+ 'pedro':{med:{4:['Sermão no Pentecoste','At 2:14-41']},cmp:{1:'O pescador de peixes virou um dos "pescadores de homens": cerca de três mil foram batizados depois do seu sermão no Pentecoste (Atos 2:41).'},sv:[['Pentecostes','Pentecoste']]},
+ 'paulo':{},
+ 'herodes':{},
+ 'atos-1-8':{med:{2:['Até os confins da terra','Atos 13 a 28, até Roma']},cmp:{0:'A perseguição depois da morte de Estevão foi o que espalhou os cristãos pela Judeia e por Samaria (Atos 8:1).',1:'Atos termina com Paulo em Roma, a capital do império, pregando "sem o mínimo impedimento" (Atos 28:31).',2:'O círculo continua aberto: "os confins da terra" incluem o Brasil.'},sv:[['Último lugar da terra','Confins da terra']]},
+ 'pentecostes-povos':{t:'Os povos do Pentecoste',cmp:{2:'Na torre de Babel as línguas separaram os povos (Gênesis 11); no Pentecoste, cada um ouviu a mesma mensagem na sua língua.'},nota:'As posições no mapa são aproximadas e marcam o centro de cada região. A ligação entre Babel e Pentecoste é uma leitura comum, mas Lucas não a faz diretamente. Os "árabes" provavelmente eram do reino nabateu, ao sul e a leste da Judeia.'},
+ 'igreja-cresce':{med:{0:['Antes do Pentecoste (At 1:15)','cerca de 120'],1:['No dia do Pentecoste (At 2:41)','cerca de 3 mil acrescentados'],3:['Depois (At 5:14; 6:7)','"em número cada vez maior" e "se multiplicava grandemente"']},cmp:{0:'De cerca de 120 para mais de 3 mil em um dia: cerca de 25 vezes mais.'},sv:[['quase 3.000','cerca de 3.000']]},
+ 'naufragio':{sv:[['Mira','Mirra'],['Putéoli','Potéoli']]},
+ 'cartas-paulo':{},
+ 'fruto-espirito':{med:{1:['Obras da carne citadas','15 na KJA, e "tudo quanto se pareça com essas perversidades"']},cmp:{1:'As obras da carne são "manifestas"; o fruto cresce aos poucos, como numa árvore.'},nota:'O texto não dá uma ordem de importância. Agrupar as qualidades em três trios (com Deus, com os outros e consigo mesmo) é uma leitura comum entre os pregadores, mas é uma interpretação, não algo dito por Paulo. Na lista das obras da carne, alguns manuscritos antigos não trazem "adultério" e "homicídios"; a KJA segue esses manuscritos e mostra 15 itens, enquanto outras traduções, como a Bíblia Livre, mostram 17.',sv:[['"Contra essas coisas não há lei" (Gálatas 5:23)','"Contra essas virtudes não há Lei" (Gálatas 5:23)']]},
+ 'armadura':{med:{0:['Em volta da cintura','a verdade'],2:['Calçados','a proteção do Evangelho da paz']},cmp:{2:'Logo depois da armadura vem a oração "em todas as circunstâncias" (Efésios 6:18), que alguns pregadores chamam de a sétima peça.'},sv:[['Cinturão','Cintura'],['da verdade','a verdade']]},
+ 'hebreus-11':{cmp:{2:'O capítulo seguinte chama todos eles de "tão grande nuvem de testemunhas" (Hebreus 12:1).'}},
+ 'sete-igrejas':{},
+ 'nova-jerusalem':{med:[['Cada lado (e a altura)','2.200 km (12.000 estádios no grego)','cerca de 2.220 km',''],['Muro','65 m (144 côvados)','64 m','75 m']],cmp:{2:'O grego não diz se os 144 côvados do muro são de altura ou de espessura; a KJA traduz como altura.'},notaAdd:'A KJA já converte as medidas: 2.200 km de lado e 65 m de muro.'}
 };
 const ilPatch=(b,o)=>o===undefined?b:(Array.isArray(o)||typeof o!=='object')?o:b.map((x,i)=>i in o?o[i]:x);
 const ilK=il=>trCur()==='kja'&&ILKJA[il.id]?ILKJA[il.id]:null;
@@ -3305,6 +3317,7 @@ $('nt-l').addEventListener('click',async e=>{const b=e.target.closest('.nt-it');
 /* ---------- novidades (sininho) ---------- */
 // Para avisar algo novo: acrescente no topo desta lista e publique. id único; tipo 'att' (atualização) ou 'aviso'.
 const NOVIDADES=[
+  {id:'n20261219s',d:'2026-12-19',tipo:'att',t:'Bíblia ilustrada completa na KJA',l:['Todas as 77 ilustrações agora acompanham a KJA para quem lê nessa versão: versículos, nomes, medidas e desenhos.','Quem lê na Bíblia Livre continua vendo tudo como antes.']},
   {id:'n20261219r',d:'2026-12-19',tipo:'att',t:'Bíblia ilustrada na KJA',l:['Jonas e os quatro Evangelhos também já aparecem na KJA para quem lê nessa versão.']},
   {id:'n20261219q',d:'2026-12-19',tipo:'att',t:'Bíblia ilustrada na KJA',l:['De Jó a Daniel (Salmos, Provérbios, Isaías, Jeremias, Ezequiel e Daniel), as ilustrações também já aparecem na KJA.']},
   {id:'n20261219p',d:'2026-12-19',tipo:'att',t:'Bíblia ilustrada na KJA',l:['De 1 Samuel a Ester, as ilustrações também já aparecem na KJA para quem lê nessa versão.']},
@@ -3451,7 +3464,7 @@ $('o-list').addEventListener('click',e=>{const b=e.target.closest('button');if(!
 /* ---------- modo de teste e cópia de segurança ---------- */
 $('h-test').hidden=TI>=0;
 /* ---------- atualização automática ---------- */
-const APP_V='20261219103713';
+const APP_V='20261219104050';
 async function checkUpd(){
   if(APP_V==='dev'||!/^https?:/.test(location.protocol))return;
   try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const {v}=await r.json();
