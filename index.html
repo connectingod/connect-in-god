@@ -2235,7 +2235,7 @@ const ILUS=[
  nota:'O calendário judaico é lunar, por isso as festas mudam de data no nosso calendário a cada ano. A ligação das festas da primavera com a morte, a ressurreição de Jesus e o Pentecostes está no Novo Testamento (1 Coríntios 5:7 e 15:20). Dizer que a ressurreição caiu no dia exato das Primícias depende de como se entende "o dia seguinte do sábado" (Levítico 23:11): uns leem o sábado semanal, outros o primeiro dia da festa. Muitos intérpretes também relacionam as festas do outono com a volta de Cristo, mas isso é uma interpretação, não algo dito diretamente pelo texto.',
  svg:()=>{const X=m=>24+(m-3)*42;const F=[[3.85,'Páscoa',0,'#ff5a3c'],[4.0,'Pães ázimos',1,'#ff9a3d'],[4.1,'Primícias',2,'#e8b83a'],[5.6,'Pentecostes',0,'#3fd49a'],[9.0,'Trombetas',0,'#5096ff'],[9.3,'Expiação',1,'#a678ff'],[9.55,'Tabernáculos',2,'#ff6fb5']];
   return ILSVG(`<path d="M20 120h320" stroke="var(--mute)" stroke-width="2"/>`+['Mar','Abr','Mai','Jun','Jul','Ago','Set','Out'].map((m,i)=>`<path d="M${X(3+i)} 116v8" class="ln"/>${ILT(X(3+i)+21,138,m,'text-anchor="middle" class="xs mu"')}`).join('')+
-  F.map(([m,n,l,c])=>{const x=X(m),y=96-l*26,lx=x+(m>8?[-34,-8,14]:[-26,6,34])[l];return `<path d="M${lx} ${y+4}L${x} 114" stroke="${c}" stroke-width="1.5"/><circle cx="${x}" cy="120" r="5" fill="${c}"/>${ILT(lx,y,n,'text-anchor="middle" class="xs"')}`}).join('')+
+  F.map(([m,n,l,c])=>{const x=X(m),y=96-l*26,lx=x+(m>8?[-34,-8,14]:[-26,6,34])[l];return `<path d="M${lx} ${y+4}L${x} 114" stroke="${c}" stroke-width="1.5"/><circle cx="${x}" cy="120" r="5" fill="${c}"/>`}).join('')+F.map(([m,n,l])=>{const x=X(m),y=96-l*26,lx=x+(m>8?[-34,-8,14]:[-26,6,34])[l];return ILT(lx,y,n,'text-anchor="middle" class="xs" style="paint-order:stroke;stroke:var(--card);stroke-width:3px;stroke-linejoin:round"')}).join('')+
   ILT(X(4),160,'Primavera','text-anchor="middle" class="sm"')+ILT(X(9.3),160,'Outono','text-anchor="middle" class="sm"')+
   ILT(20,186,'Cumprimento em Jesus, segundo o Novo Testamento:','class="xs"')+ILT(20,200,'Páscoa: a cruz · Primícias: a ressurreição · Pentecostes: o Espírito','class="xs mu"')+ILT(20,222,'Meses aproximados (o calendário judaico é lunar)','class="xs mu"'))}},
 {id:'talento',b:39,ch:[25],t:'Quanto valia um talento',ref:'Mateus 25:14-30 e 18:23-35',sub:'O dinheiro das parábolas em dias de trabalho.',
@@ -2704,21 +2704,52 @@ const ILUS=[
   ${L.map(([n,la,lo,dx,dy,an])=>{const [x,y]=P([la,lo]);return `<circle cx="${x}" cy="${y}" r="3" fill="var(--ink)"/>${ILT(+x+dx,+y+dy,n,`text-anchor="${an}" class="xs"`)}`}).join('')}
   ${[['#e8b83a','Até Creta','',20],['#ff5a3c','14 dias de tempestade','6 3',100],['#3fd49a','De Malta a Roma','',236]].map(([c,t,d,x])=>`<path d="M${x} 214h16" stroke="${c}" stroke-width="3" stroke-dasharray="${d}"/>${ILT(x+20,218,t,'class="xs"')}`).join('')}`)}}
 ];
+/* Bíblia ilustrada na KJA (desde 19/12/2026): para quem lê na KJA, as ilustrações desta lista mostram os versículos da KJA (books-kja) e os ajustes abaixo, onde o texto das ilustrações dependia das palavras da Bíblia Livre. Fora da lista, a ilustração continua toda na Bíblia Livre. Campos: t, ref, sub, nota (texto); cmp e med (lista inteira ou {índice: novo valor}); txt (lista de referências, se mudar); sv (trocas de texto no desenho: [[de, para]]). */
+const ILK_MED='Na KJA, as medidas já aparecem convertidas em metros, com valores arredondados; a tabela mostra também os côvados do texto hebraico.';
+const ILKJA={
+ 'arca-noe':{cmp:{3:'Tinha três andares: "um primeiro, um segundo, e um terceiro andar".'}},
+ 'patriarcas':{cmp:{1:'Enoque não morreu: "Deus o arrebatou" aos 365 anos.'},nota:'As idades são as do texto hebraico, seguido pela KJA. A Septuaginta e o Pentateuco Samaritano trazem números diferentes para algumas idades, principalmente a idade com que cada um gerou o filho. Há quem leia esses números de forma literal e quem os veja com sentido simbólico ou honorífico.',sv:[['Maalalel','Maalaleel']]},
+ 'abraao':{},
+ 'filhos-jaco':{cmp:{0:'Cada nome tem um significado ligado ao que a mãe disse no nascimento, como Judá ("Desta vez louvarei o SENHOR!").'}},
+ 'setenta-600mil':{},
+ 'jose':{cmp:{2:'"O mal que tínheis a intenção de fazer-me, o desígnio de Deus o mudou em bem" (Gênesis 50:20).'}},
+ 'moises-40':{cmp:{2:'A divisão em três partes vem do discurso de Estevão em Atos 7; o livro de Êxodo dá a idade de 80 e Deuteronômio a de 120.'}},
+ 'pragas':{med:{5:['6. Feridas','Êxodo 9']},cmp:{1:'Os magos do Egito imitaram as duas primeiras, mas na terceira reconheceram: "Estas são obras do dedo de Deus!" (Êxodo 8:19).'},sv:[['Úlceras','Feridas']]},
+ 'mana':{med:{0:['Por pessoa, por dia','1 ômer','cerca de 2,2 litros'],1:['No sexto dia','2 ômeres','cerca de 4,4 litros']},cmp:{0:'Um ômer é pouco mais que uma garrafa de refrigerante de 2 litros.'},nota:'O valor da efá é estimado entre 22 e 36 litros pelos estudiosos; aqui foi usado o menor, cerca de 22 litros, o que dá 2,2 litros por ômer. A conta do volume diário é só uma ilustração: o texto não diz quantas pessoas havia ao todo.',sv:[['1 gômer','1 ômer'],['2 gômeres','2 ômeres'],['1 gômer: 2,2 L','1 ômer: 2,2 L'],['de bolos com mel','de bolo de mel']]},
+ 'arca-alianca':{med:[['Comprimento','1,10 m (2,5 côvados)','1,11 m','1,30 m'],['Largura','70 cm (1,5 côvado)','0,67 m','0,78 m'],['Altura','70 cm (1,5 côvado)','0,67 m','0,78 m']],notaAdd:ILK_MED},
+ 'candelabro':{med:{0:['Ouro (com tenazes e apagadores)','35 kg (1 talento)','entre 26 e 34 kg'],3:['Cálices em forma de flor de amêndoa','3 em cada braço e 4 na haste: 22']},notaAdd:'A KJA traduz o talento de ouro por 35 quilos; as estimativas dos estudiosos ficam entre 26 e 34 kg.',sv:[['22 copos em','22 cálices em']]},
+ 'tabernaculo':{med:[['Átrio (pátio)','45 x 22,5 m (100 x 50 côvados)','44,5 x 22,3 m','52 x 26 m'],['Altura da cerca do átrio','2,25 m (5 côvados)','2,2 m','2,6 m'],['Tenda (calculada)','30 x 10 côvados','13,4 x 4,5 m','15,6 x 5,2 m'],['Altar de bronze','2,25 x 2,25 m, altura de 1,35 m (5 x 5 x 3 côvados)','2,2 x 2,2 m, 1,3 m de altura','2,6 x 2,6 m, 1,6 m de altura'],['Entrada do átrio','9 m (20 côvados)','8,9 m','10,4 m']],notaAdd:ILK_MED},
+ 'sumo-sacerdote':{med:{2:['1ª fileira','rubi, topázio e berilo'],3:['2ª fileira','turquesa, safira e diamante'],4:['3ª fileira','jacinto, ágata e ametista'],5:['4ª fileira','crisólito, ônix e jaspe']},notaAdd:'Na KJA, o éfode é chamado de "colete sacerdotal", a mitra de "turbante" e a prancha de ouro de "flor em ouro puro", com a inscrição "Consagrado a Yahweh, o SENHOR" (Êxodo 28:4, 36 e 37).',sv:[['Mitra e prancha','Turbante e flor'],['Éfode','Colete']]},
+ 'ofertas':{},
+ 'expiacao':{cmp:{0:'O povo jejuava e não trabalhava nesse dia ("humilhareis vossas almas, jejuareis e não fareis trabalho algum", Levítico 16:29).'}},
+ 'festas':{med:{0:['Páscoa','dia 14 do 1º mês (Abibe, depois chamado Nisã), por volta de março e abril'],3:['Pentecoste (Semanas)','50 dias depois, por volta de maio e junho']},cmp:{1:'Jesus morreu na época da Páscoa e, para muitos intérpretes, ressuscitou no dia das Primícias; o Espírito Santo veio no Pentecoste (Atos 2:1).'},nota:'O calendário judaico é lunar, por isso as festas mudam de data no nosso calendário a cada ano. A ligação das festas da primavera com a morte, a ressurreição de Jesus e o Pentecoste está no Novo Testamento (1 Coríntios 5:7 e 15:20). Dizer que a ressurreição caiu no dia exato das Primícias depende de como se entende "o dia seguinte ao sábado", expressão do texto hebraico de Levítico 23:11 que a KJA não traz nesse versículo: uns leem o sábado semanal, outros o primeiro dia da festa. Muitos intérpretes também relacionam as festas do outono com a volta de Cristo, mas isso é uma interpretação, não algo dito diretamente pelo texto.',sv:[['Pentecostes','Pentecoste'],['Páscoa: a cruz · Primícias: a ressurreição · Pentecostes: o Espírito','Páscoa: a cruz · Primícias: a ressurreição · Pentecoste: o Espírito']]},
+ 'jubileu':{cmp:{1:'A terra não podia ser vendida para sempre: "a terra me pertence", diz o SENHOR (Levítico 25:23).',2:'Jesus leu Isaías 61 na sinagoga de Nazaré, anunciando "a época da graça do Senhor" (Lucas 4:19).'},nota:'Os estudiosos discutem se o ano 50 era um ano a mais depois do 49 ou se coincidia com o primeiro ano do ciclo seguinte. A Bíblia não registra claramente nenhum jubileu sendo celebrado, e 2 Crônicas 36:21 diz que, durante o exílio, a terra "desfrutou os seus descansos sabáticos". Ligar Lucas 4:19 ao jubileu é uma leitura muito comum, mas é interpretação.'},
+ 'censo':{},
+ 'acampamento':{},
+ 'nazireu':{cmp:{1:'Ana prometeu que o cabelo e a barba de Samuel jamais seriam cortados (1 Samuel 1:11).'}}
+};
+const ilPatch=(b,o)=>o===undefined?b:(Array.isArray(o)||typeof o!=='object')?o:b.map((x,i)=>i in o?o[i]:x);
+const ilK=il=>trCur()==='kja'&&ILKJA[il.id]?ILKJA[il.id]:null;
+const ilG=(il,k,K=ilK(il))=>!K?il[k]:k==='nota'&&K.notaAdd?(K.nota||il.nota)+' '+K.notaAdd:ilPatch(il[k],K[k]);
+const ilSvg=(il,K=ilK(il))=>{const s=il.svg();return K&&K.sv?K.sv.reduce((a,[f,t])=>a.split('>'+f+'<').join('>'+t+'<'),s):s};
 const ILORD=[...ILUS].sort((a,c)=>a.b-c.b||a.ch[0]-c.ch[0]);
 const ilDia=il=>{const i=PLAN.findIndex(d=>d.some(([b,c])=>b===il.b&&c===il.ch[0]));return i<0?null:i};
 function rIlus(){let last=-1;$('il-list').innerHTML=ILORD.map(il=>{const h=il.b!==last?`<h4 class="il-bk">${NAMES[il.b]}</h4>`:'';last=il.b;const d=ilDia(il);
-  return h+`<button class="il-card" data-il="${il.id}"><span class="il-th">${il.svg()}</span><span><b>${esc(il.t)}</b><small>${esc(il.ref)}${d!==null?` · dia ${d+1} do plano`:''}</small><em>${esc(il.sub)}</em></span></button>`}).join('')}
-const ilLink=(b,c,vis)=>ILUS.filter(x=>x.b===b&&x.ch.includes(c)).map(il=>{if(vis){if(vis.has(il.id))return '';vis.add(il.id)}return `<button class="il-link" data-il="${il.id}"><span class="il-lk-ic">${ICON.lampada||''}</span><span><b>Bíblia ilustrada: ${esc(il.t)}</b><small>Veja as medidas e comparações</small></span></button>`}).join('');
+  return h+`<button class="il-card" data-il="${il.id}"><span class="il-th">${ilSvg(il)}</span><span><b>${esc(ilG(il,'t'))}</b><small>${esc(ilG(il,'ref'))}${d!==null?` · dia ${d+1} do plano`:''}</small><em>${esc(ilG(il,'sub'))}</em></span></button>`}).join('')}
+const ilLink=(b,c,vis)=>ILUS.filter(x=>x.b===b&&x.ch.includes(c)).map(il=>{if(vis){if(vis.has(il.id))return '';vis.add(il.id)}return `<button class="il-link" data-il="${il.id}"><span class="il-lk-ic">${ICON.lampada||''}</span><span><b>Bíblia ilustrada: ${esc(ilG(il,'t'))}</b><small>Veja as medidas e comparações</small></span></button>`}).join('');
 let ilAtual=null;
-function openIl(id){const il=ILUS.find(x=>x.id===id);if(!il)return;ilAtual=il;
-  const temLongo=il.med.some(m=>m[3]),temHoje=il.med.some(m=>m[2]);
-  $('il-b').innerHTML=`<h2 class="il-h">${esc(il.t)}</h2><span class="il-ref">${esc(il.ref)}</span><div class="il-fig">${il.svg()}</div>
-  <h4>O que o texto diz</h4>${il.txt.map(([r,t])=>`<blockquote class="il-q">${esc(t)}<cite>${esc(r)} · Bíblia Livre</cite></blockquote>`).join('')}
-  <h4>Em medidas de hoje</h4><div class="il-tb"><table>${temHoje?'':'<!--'}<thead><tr><th></th><th>No texto</th>${temHoje?`<th>${temLongo?'Côvado comum':'Hoje'}</th>`:''}${temLongo?'<th>Côvado longo</th>':''}</tr></thead>${temHoje?'':'-->'}<tbody>${il.med.map(m=>`<tr><td>${esc(m[0])}</td><td>${esc(m[1]||'–')}</td>${temHoje?`<td>${esc(m[2]||'–')}</td>`:''}${temLongo?`<td>${esc(m[3]||'–')}</td>`:''}</tr>`).join('')}</tbody></table></div>
-  <h4>Para comparar</h4><ul class="il-ul">${il.cmp.map(c=>`<li>${esc(c)}</li>`).join('')}</ul>
-  <h4>Bom saber</h4><p class="il-nota">${esc(il.nota)}</p>
+async function openIl(id){const il=ILUS.find(x=>x.id===id);if(!il)return;ilAtual=il;
+  let K=ilK(il),tx=il.txt.map(([r,t])=>[r,esc(t),'Bíblia Livre']);
+  if(K){try{tx=await Promise.all((K.txt||il.txt.map(x=>x[0])).map(async r=>{const m=r.match(/^(.+?) (\d+):(\d+)$/),b=NAMES.indexOf(m[1]);if(b<0)throw 0;const v=(await book(b,'kja'))[+m[2]-1][+m[3]-1];if(!v)throw 0;return [r,fmtV(v),'KJA']}))}catch(e){K=null;tx=il.txt.map(([r,t])=>[r,esc(t),'Bíblia Livre'])}}
+  if(ilAtual!==il)return;const G=k=>ilG(il,k,K),med=G('med');
+  const temLongo=med.some(m=>m[3]),temHoje=med.some(m=>m[2]);
+  $('il-b').innerHTML=`<h2 class="il-h">${esc(G('t'))}</h2><span class="il-ref">${esc(G('ref'))}</span><div class="il-fig">${ilSvg(il,K)}</div>
+  <h4>O que o texto diz</h4>${tx.map(([r,t,n])=>`<blockquote class="il-q">${t}<cite>${esc(r)} · ${n}</cite></blockquote>`).join('')}
+  <h4>Em medidas de hoje</h4><div class="il-tb"><table>${temHoje?'':'<!--'}<thead><tr><th></th><th>No texto</th>${temHoje?`<th>${temLongo?'Côvado comum':'Hoje'}</th>`:''}${temLongo?'<th>Côvado longo</th>':''}</tr></thead>${temHoje?'':'-->'}<tbody>${med.map(m=>`<tr><td>${esc(m[0])}</td><td>${esc(m[1]||'–')}</td>${temHoje?`<td>${esc(m[2]||'–')}</td>`:''}${temLongo?`<td>${esc(m[3]||'–')}</td>`:''}</tr>`).join('')}</tbody></table></div>
+  <h4>Para comparar</h4><ul class="il-ul">${G('cmp').map(c=>`<li>${esc(c)}</li>`).join('')}</ul>
+  <h4>Bom saber</h4><p class="il-nota">${esc(G('nota'))}</p>
   <div class="row" style="margin-top:18px"><button class="btn hot" id="il-ler">Ler ${esc(NAMES[il.b])} ${il.ch[0]}</button></div>
-  <p class="lbl" style="margin-top:18px">Valores aproximados. Côvado comum: cerca de 44,5 cm; côvado longo: cerca de 52 cm; palmo: de 7 a 22 cm, conforme o tipo; siclo: cerca de 11,4 g; estádio: cerca de 185 m. Desenhos ilustrativos, em escala.</p>`;
+  <p class="lbl" style="margin-top:18px">Valores aproximados. Côvado comum: cerca de 44,5 cm; côvado longo: cerca de 52 cm; palmo: de 7 a 22 cm, conforme o tipo; siclo: cerca de 11,4 g; estádio: cerca de 185 m. Desenhos ilustrativos, em escala.</p>${K?`<p class="kcr">${KJA_CR}</p>`:''}`;
   $('il-sh').classList.add('on');$('il-sh').scrollTop=0;document.body.style.overflow='hidden'}
 function closeIl(){$('il-sh').classList.remove('on');if(!$('sheet').classList.contains('on')&&!$('ser').classList.contains('on'))document.body.style.overflow=''}
 $('il-x').onclick=closeIl;
@@ -3229,6 +3260,7 @@ $('nt-l').addEventListener('click',async e=>{const b=e.target.closest('.nt-it');
 /* ---------- novidades (sininho) ---------- */
 // Para avisar algo novo: acrescente no topo desta lista e publique. id único; tipo 'att' (atualização) ou 'aviso'.
 const NOVIDADES=[
+  {id:'n20261219n',d:'2026-12-19',tipo:'att',t:'Bíblia ilustrada na KJA',l:['Quem lê na KJA agora vê as ilustrações de Gênesis, Êxodo, Levítico e Números com os versículos e os nomes da KJA.','Os outros livros continuam na Bíblia Livre por enquanto e vão sendo ajustados aos poucos.']},
   {id:'n20261219m',d:'2026-12-19',tipo:'att',t:'Ilustrações revisadas',l:['Atos, Romanos, Gálatas, Efésios, Hebreus e Apocalipse: rotas, árvore dos Herodes e textos corrigidos.']},
   {id:'n20261219l',d:'2026-12-19',tipo:'att',t:'Perfil mais elegante',l:['Números do topo num bloco só, lado a lado.','Cartões sem bordas e rótulos mais discretos.','"Criar card" em destaque e "Trocar versículo" mais leve.']},
   {id:'n20261219k',d:'2026-12-19',tipo:'att',t:'Perfil mais leve',l:['Só o versículo de vida tem fundo colorido; os números, o personagem e o batismo ficam em fundo neutro.','Espaço entre os cartões de "Sobre mim" e visual mais limpo no modo escuro.']},
@@ -3370,7 +3402,7 @@ $('o-list').addEventListener('click',e=>{const b=e.target.closest('button');if(!
 /* ---------- modo de teste e cópia de segurança ---------- */
 $('h-test').hidden=TI>=0;
 /* ---------- atualização automática ---------- */
-const APP_V='20261219062911';
+const APP_V='20261219064200';
 async function checkUpd(){
   if(APP_V==='dev'||!/^https?:/.test(location.protocol))return;
   try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const {v}=await r.json();

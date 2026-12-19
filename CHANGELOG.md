@@ -141,3 +141,10 @@ Revisão das ilustrações de Juízes, Rute, 1 Samuel, 1 Reis e 2 Reis (os 31 ve
 - Armadura: a nota dizia "Paulo usa em Isaías 59:17"; agora diz que a imagem lembra Isaías 59:17, onde é Deus quem veste a armadura.
 - Pentecostes: a Judeia, um dos 15 povos, faltava nos grupos da tabela. Sete igrejas: rótulo de Sardes encostava no círculo 6; Éfeso passou a "a cidade mais importante da província". Nova Jerusalém: altura "passaria de cinco vezes" a órbita da Estação Espacial (2.220 / 400 = 5,5).
 - Hebreus 11 e fruto do Espírito conferidos, sem erros.
+
+## Bíblia ilustrada na KJA: Gênesis a Números (19/12/2026, a pedido do Roger), sem mudança no Firestore
+
+- Nova estrutura `ILKJA`: para quem lê na KJA, a ilustração mostra os versículos da KJA (books-kja), com "· KJA" e o crédito da Abba Press no fim, e os ajustes de texto onde a ilustração dependia das palavras da Bíblia Livre. Fora da lista, tudo continua na Bíblia Livre. Se a KJA não carregar, a ilustração abre inteira na Bíblia Livre.
+- Revisadas para a KJA as 20 ilustrações de Gênesis (arca de Noé, patriarcas, Abraão, filhos de Jacó, de 70 a 600 mil, José), Êxodo (dez pragas, Moisés 3 x 40, maná, arca da aliança, candelabro, tabernáculo, vestes do sumo sacerdote), Levítico (ofertas, Dia da Expiação, festas, jubileu) e Números (censo, acampamento, nazireu). Todos os números do censo e do acampamento conferem na KJA.
+- Ajustes: citações de Gn 6:16, 5:24, 29:35, 50:20, Êx 8:19, Lv 16:29, 25:23, Lc 4:19 e 2Cr 36:21 na forma da KJA; "Maalaleel" no desenho dos patriarcas; "Feridas" na sexta praga; "ômer" e "efá" no maná; arca da aliança e tabernáculo com as medidas em metros que a KJA dá (com os côvados entre parênteses); candelabro com os 35 kg da KJA; pedras do peitoral na ordem da KJA (rubi, topázio e berilo...); "Turbante e flor" e "Colete" nas vestes; "Pentecoste" e "Abibe" nas festas, com nota de que a KJA não traz "o dia seguinte ao sábado" em Lv 23:11; "Estevão" em Moisés 3 x 40; cabelo e barba de Samuel (1Sm 1:11) no nazireu.
+- Festas (nas duas traduções): os rótulos passaram para cima das linhas; a linha das Primícias cortava "Pães ázimos".
