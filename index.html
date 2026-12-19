@@ -2726,7 +2726,14 @@ const ILKJA={
  'jubileu':{cmp:{1:'A terra não podia ser vendida para sempre: "a terra me pertence", diz o SENHOR (Levítico 25:23).',2:'Jesus leu Isaías 61 na sinagoga de Nazaré, anunciando "a época da graça do Senhor" (Lucas 4:19).'},nota:'Os estudiosos discutem se o ano 50 era um ano a mais depois do 49 ou se coincidia com o primeiro ano do ciclo seguinte. A Bíblia não registra claramente nenhum jubileu sendo celebrado, e 2 Crônicas 36:21 diz que, durante o exílio, a terra "desfrutou os seus descansos sabáticos". Ligar Lucas 4:19 ao jubileu é uma leitura muito comum, mas é interpretação.'},
  'censo':{},
  'acampamento':{},
- 'nazireu':{cmp:{1:'Ana prometeu que o cabelo e a barba de Samuel jamais seriam cortados (1 Samuel 1:11).'}}
+ 'nazireu':{cmp:{1:'Ana prometeu que o cabelo e a barba de Samuel jamais seriam cortados (1 Samuel 1:11).'}},
+ 'cama-ogue':{med:[['Comprimento','4 m (9 côvados)','4,0 m','4,7 m'],['Largura','1,80 m (4 côvados)','1,8 m','2,1 m']],cmp:{2:'O texto diz que a medida era "de acordo com o sistema de medidas usado naquela época", isto é, a medida comum, não uma medida especial.'},nota:'O texto não diz a altura de Ogue. O hebraico fala em uma "cama de ferro"; a KJA traduz por "sarcófago" e "cama mortuária", seguindo os estudiosos que veem ali um leito funerário ou cerimonial, e não uma cama do dia a dia. De qualquer forma, ela era guardada como algo notável em Rabá.',notaAdd:ILK_MED},
+ 'refugio':{cmp:{1:'Deuteronômio manda preparar e medir o caminho até elas ("Estabelecerás o caminho, medirás as distâncias", Deuteronômio 19:3), para a fuga ser possível.'}},
+ 'tribos':{},
+ 'juizes':{med:{0:['Otoniel','8 anos de opressão; 40 de descanso (Jz 3:8-11)']},cmp:{2:'O livro termina com a frase "cada pessoa fazia o que lhe parecia direito" (Juízes 21:25).'},nota:'Na barra de Sansão, a faixa verde fina mostra os 20 anos em que ele julgou dentro dos 40 de domínio filisteu, pois o texto diz que ele julgou "durante a época do domínio dos filisteus" (Juízes 15:20). Sangar (Jz 3:31) e Abimeleque, que governou 3 anos (Jz 9:22) mas não foi enviado como juiz, não aparecem no gráfico. A cronologia exata do período é muito discutida: há quem some os números em sequência e quem entenda que vários juízes foram locais e simultâneos.',sv:[['Otniel','Otoniel']]},
+ 'gideao':{cmp:{1:'Do outro lado, os midianitas eram "numerosos como as grandes nuvens de gafanhotos" (Juízes 7:12).'}},
+ 'sansao-gaza':{med:{4:['O que ele levou','a porta da cidade, os dois batentes e as trancas']},nota:'A expressão "colina que está em frente da cidade de Hebrom" pode significar uma colina perto de Hebrom ou uma colina voltada na direção de Hebrom. Na segunda leitura, Sansão teria parado bem antes, num morro perto de Gaza. O gráfico mostra a leitura mais longa. As altitudes são aproximadas.',sv:[['Portas e pilares','Porta e batentes']]},
+ 'rute-davi':{notaAdd:'Na KJA, Mateus 1:3-4 também escreve "Arão" onde Rute 4:19 tem "Rão".'}
 };
 const ilPatch=(b,o)=>o===undefined?b:(Array.isArray(o)||typeof o!=='object')?o:b.map((x,i)=>i in o?o[i]:x);
 const ilK=il=>trCur()==='kja'&&ILKJA[il.id]?ILKJA[il.id]:null;
@@ -3260,6 +3267,7 @@ $('nt-l').addEventListener('click',async e=>{const b=e.target.closest('.nt-it');
 /* ---------- novidades (sininho) ---------- */
 // Para avisar algo novo: acrescente no topo desta lista e publique. id único; tipo 'att' (atualização) ou 'aviso'.
 const NOVIDADES=[
+  {id:'n20261219o',d:'2026-12-19',tipo:'att',t:'Bíblia ilustrada na KJA',l:['Deuteronômio, Josué, Juízes e Rute também já aparecem na KJA para quem lê nessa versão.']},
   {id:'n20261219n',d:'2026-12-19',tipo:'att',t:'Bíblia ilustrada na KJA',l:['Quem lê na KJA agora vê as ilustrações de Gênesis, Êxodo, Levítico e Números com os versículos e os nomes da KJA.','Os outros livros continuam na Bíblia Livre por enquanto e vão sendo ajustados aos poucos.']},
   {id:'n20261219m',d:'2026-12-19',tipo:'att',t:'Ilustrações revisadas',l:['Atos, Romanos, Gálatas, Efésios, Hebreus e Apocalipse: rotas, árvore dos Herodes e textos corrigidos.']},
   {id:'n20261219l',d:'2026-12-19',tipo:'att',t:'Perfil mais elegante',l:['Números do topo num bloco só, lado a lado.','Cartões sem bordas e rótulos mais discretos.','"Criar card" em destaque e "Trocar versículo" mais leve.']},
@@ -3402,7 +3410,7 @@ $('o-list').addEventListener('click',e=>{const b=e.target.closest('button');if(!
 /* ---------- modo de teste e cópia de segurança ---------- */
 $('h-test').hidden=TI>=0;
 /* ---------- atualização automática ---------- */
-const APP_V='20261219064200';
+const APP_V='20261219065544';
 async function checkUpd(){
   if(APP_V==='dev'||!/^https?:/.test(location.protocol))return;
   try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const {v}=await r.json();
