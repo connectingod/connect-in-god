@@ -130,3 +130,14 @@ Revisão das ilustrações de Juízes, Rute, 1 Samuel, 1 Reis e 2 Reis (os 31 ve
 - Rótulos de "Sobre mim" em maiúsculas pequenas com espaçamento; só o do versículo de vida fica laranja, personagem e batismo em `--mute`.
 - Versículo de vida: "Criar card" virou botão cheio arredondado (`.pfb`) e "Trocar versículo" botão só de texto (`.pfl`); mesmos `id` e `data-lp`.
 - Tudo escopado em `#v-perfil`.
+
+## Revisão das ilustrações de Atos, Romanos, Gálatas, Efésios, Hebreus e Apocalipse (19/12/2026, a pedido do Roger), sem mudança no Firestore
+
+- Revisadas 12 ilustrações: viagens de Paulo, Atos 1:8, povos do Pentecostes, crescimento da igreja, família dos Herodes, naufrágio até Malta, cartas de Paulo, fruto do Espírito, armadura de Deus, galeria da fé, sete igrejas e Nova Jerusalém. Os 35 versículos de `txt` conferem com books/*.json; distâncias recalculadas; layout conferido com a fonte Outfit.
+- Naufrágio e viagens de Paulo: a rota passava por cima de Chipre e de Creta. Agora segue o texto: ao norte de Chipre (At 27:4), Cnido, Salmone e o sul de Creta até Bons Portos (At 27:7-8). Cesareia a Bons Portos passa a cerca de 1.400 km; total do naufrágio cerca de 3.100 km; viagem a Roma "pelo menos 3.100 km" e total das viagens "pelo menos 12.500 km". Rótulo "Mirra" virou "Mira", como na Bíblia Livre; rótulo de Sidom saiu de cima da rota.
+- Herodes: a linha não chegava a Aristóbulo nem a Agripa II, e o quadro de Agripa I saía pela borda. "Pelo menos quatro pessoas chamadas Herodes" virou três (Herodes, o Grande, Antipas e Agripa I); o parentesco de Herodias vem de Josefo, não de Marcos 6:17.
+- Cartas de Paulo: a ordem na Bíblia é cartas às igrejas e depois a pessoas, cada grupo mais ou menos por tamanho (Gálatas é menor que Efésios); 2 Timóteo também foi escrita na prisão (2Tm 1:8). Rótulos ganharam contorno para a linha não passar por cima do texto.
+- Crescimento da igreja: "+3.000" virou "quase 3.000" (At 2:41); "mais de 25 vezes" virou "cerca de 25 vezes"; depois de At 6 Lucas não dá mais "números exatos".
+- Armadura: a nota dizia "Paulo usa em Isaías 59:17"; agora diz que a imagem lembra Isaías 59:17, onde é Deus quem veste a armadura.
+- Pentecostes: a Judeia, um dos 15 povos, faltava nos grupos da tabela. Sete igrejas: rótulo de Sardes encostava no círculo 6; Éfeso passou a "a cidade mais importante da província". Nova Jerusalém: altura "passaria de cinco vezes" a órbita da Estação Espacial (2.220 / 400 = 5,5).
+- Hebreus 11 e fruto do Espírito conferidos, sem erros.
