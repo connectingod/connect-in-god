@@ -22,12 +22,12 @@ Leia este guia inteiro antes de mexer no app.
 - `index.html`: o app inteiro, em um arquivo (HTML, CSS e JS puro). Fontes Outfit e Literata.
 - `books/1.json` a `66.json`: texto da Bíblia Livre (BLIVRE, CC BY 4.0 Brasil), carregado sob demanda.
 - `anuncios/`: imagens de anúncio. Lista `ANUNCIOS` no index.html: `{id, img, de, ate}`. O anúncio aparece uma vez por dia por aparelho, depois das telas de boas-vindas.
-- `videos/`: `apresentacao.mp4`, a versão leve (720p) do vídeo de apresentação, e `apresentacao.jpg`. Lista `PALAVRAS` para o vídeo da "Palavra da semana" na tela Hoje: `{id, src, poster, de, ate}`. A lista "Palavras anteriores" ainda não existe: criar quando chegar o primeiro vídeo oficial.
+- `videos/`: vídeos da Palavra da semana. O vídeo de apresentação (`apresentacao.mp4`) foi retirado em 19/12/2026 a pedido do Roger, porque mostrava telas antigas; as boas-vindas são só o passo a passo (`TOUR`, 8 passos, atualizado na mesma data). O passo a passo aparece depois do cadastro do nome (`askName` → `boasVindas`) e de novo para todos em 1º/1/2027 (chave `cig-tour27`); depois, só em menu › Como usar o app (`tour-again`). Ao mudar funções importantes, atualizar `TOUR`. Lista `PALAVRAS` para o vídeo da "Palavra da semana" na tela Hoje: `{id, src, poster, de, ate}`. A lista "Palavras anteriores" ainda não existe: criar quando chegar o primeiro vídeo oficial.
 - `lembretes/HHMM.ics`: 96 arquivos de agenda (de 15 em 15 min) para o botão "Adicionar à agenda do celular" no iPhone.
 - `version.json` e `const APP_V` no index.html: atualização automática. O app compara as duas versões ao abrir e recarrega se houver nova (não recarrega com a tela de entrada aberta).
 - `tools/publicar.sh`: **sempre publique por ele**. Ele carimba a versão, confere a sintaxe do JS, faz commit e push.
 - `tools/firestore.rules`: as regras atuais do Firestore, as mesmas publicadas no console (última colagem pelo Roger: 19/12/2026, com o limite de `leituras` e a Palavra da semana).
-- `tools/video/`: roteiro de filmagem (`film3.py`, `w3.html`, `state.py`), trilha (`music.py`) e legendas do vídeo de apresentação. Os caminhos dentro deles apontam para `/tmp/vid` e precisam de ajuste.
+- `tools/video/` (do vídeo de apresentação retirado): roteiro de filmagem (`film3.py`, `w3.html`, `state.py`), trilha (`music.py`) e legendas do vídeo de apresentação. Os caminhos dentro deles apontam para `/tmp/vid` e precisam de ajuste.
 
 ## Como publicar
 
