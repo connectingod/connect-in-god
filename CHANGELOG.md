@@ -290,3 +290,8 @@ Revisão das ilustrações de Juízes, Rute, 1 Samuel, 1 Reis e 2 Reis (os 31 ve
 ## Aviso do modo silencioso ao ouvir no iPhone (19/12/2026, a pedido do Roger), sem mudança no Firestore
 
 - No iPhone, a voz do navegador (`speechSynthesis`) não sai com o modo silencioso ligado, e um app da web não consegue saber se ele está ligado. Ao tocar em "Ouvir a leitura" no iPhone/iPad (`ouIOS`), abre o aviso `#ou-av` ("Tire o celular do silencioso"); o X fecha o aviso e já inicia o áudio (`ouIni`, o toque no X vale como gesto para o iOS liberar a voz). Aparece a cada vez que o áudio começa do zero (não ao retomar pelo play da barra). No Android não aparece.
+- 19/12/2026: o aviso do silencioso ganhou a caixa "Não mostrar de novo" (`#ou-av-n`, grava `cig-ou-sil` só no aparelho ao tocar no X).
+
+## Explicação na aba Pregações (19/12/2026, a pedido do Roger), sem mudança no Firestore
+
+- Em Púlpito › Pregações, texto acima de "+ Registrar pregação" (`.pr-exp`): a aba serve para guardar o dia, o local e a mensagem pregada, formando o histórico do ministério.
