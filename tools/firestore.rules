@@ -22,7 +22,10 @@ service cloud.firestore {
         && request.resource.data.get('meses', {}).size() <= 12
         && request.resource.data.get('versao', '') is string
         && request.resource.data.get('versao', '').size() <= 20
-        && request.resource.data.get('conta', 'anonima') in ['anonima','google'];
+        && request.resource.data.get('conta', 'anonima') in ['anonima','google']
+        && request.resource.data.get('leituras', 0) is int
+        && (request.time < timestamp.date(2027, 1, 1) + duration.value(3, 'h')
+          || request.resource.data.get('leituras', 0) <= (request.time.toMillis() - 1798772400000) / 86400000 + 2);
       allow delete: if isAdmin();
     }
     function isGoogle() {
