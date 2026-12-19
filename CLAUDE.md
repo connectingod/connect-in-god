@@ -15,7 +15,7 @@ Leia este guia inteiro antes de mexer no app.
 - Site: **https://connectingod.github.io/connect-in-god/**. É o link oficial para divulgar.
 - Painel do dono: o mesmo link com `#painel` no fim, aberto no Safari. Também abre tocando 5 vezes em "Criado por Roger Oliveira", no fim do menu das três barrinhas. Login com o Google `rogeroliveira1243@gmail.com`.
 - Repositório: `connectingod/connect-in-god` (GitHub Pages, branch `main`, raiz). O app do Claude no GitHub está instalado com acesso a todos os repositórios dessa conta.
-- O link antigo, um artefato do Claude (claude.ai/artifact/VuJTTbn6Krj6kpFre5t75D, slug `ea0d50f7-60d3-4fab-a13a-d53bbe682064`), **está abandonado**. Ele não salva dados no iPhone para quem é de fora. Não use.
+- O link antigo, um artefato do Claude (claude.ai/artifact/VuJTTbn6Krj6kpFre5t75D, slug `ea0d50f7-60d3-4fab-a13a-d53bbe682064`), **está abandonado**. Ele não salva dados no iPhone para quem é de fora. Não use. Desde 19/12/2026 ele abre com uma tela cheia "O app mudou de endereço" e um botão para o link novo. Está privado (só o Roger abre).
 
 ## Estrutura
 
@@ -82,15 +82,13 @@ Níveis (12 desde 15/12/2026): Semeador 0, Aprendiz 150, Discípulo 400, Servo f
 
 ## Pendências
 
-- Até 30/12/2026 às 10h: retirar o anúncio do período de teste (esvaziar `ANUNCIOS` e apagar `anuncios/periodo-de-teste.jpg`).
+- Anúncio do período de teste: sai sozinho em 30/12/2026 às 10h (campo `ate` em `ANUNCIOS`), sem precisar publicar. Depois disso, numa próxima publicação, esvaziar `ANUNCIOS` e apagar `anuncios/periodo-de-teste.jpg` (só limpeza).
 - KJA: aguardar aprovação do layout pela Abba Press. Sem resposta até 31/12/2026, a KJA continua.
-- Refazer os slides "guia das funções" e o PDF "Como acessar" (ainda mostram a aba Mais antiga).
+- Refazer os slides "guia das funções" e o PDF "Como acessar" (ainda mostram a aba Mais antiga e o "Marcar como lido", que saiu em 19/12/2026). Roger pediu para deixar para depois.
 - Palavra da semana: confirmar se as regras novas do Firestore foram coladas no console; sem elas a barra fica escondida.
 - Vídeo de janeiro da Palavra da semana e criação da lista "Palavras anteriores".
 - Coleção nova no Firestore para o Roger postar avisos pelo painel (aguarda decisão).
-- Aviso no link antigo do Claude (ainda não feito).
 - Tribos: faltam decisões do Roger (nomes e cores, forma de pontuar, escolha livre ou distribuída, placar anual ou mensal).
 - Bíblia ilustrada na KJA: concluída. Incluir a tela das ilustrações no layout para a Abba Press.
-- Leitura do dia e XP: trava de leitura e bloqueio de dias futuros feitos em 19/12/2026. Ainda em explicação ao Roger (não fazer sem ele decidir): limite de leituras que pontuam por dia e alerta no painel para quem marca muitas leituras no mesmo dia (precisaria de campo novo em `members` e regra nova).
-- Regra nova de `members` (limite de `leituras` pela data, 19/12/2026): confirmar se o Roger colou no console.
+- Regras do Firestore de 19/12/2026 (limite de `leituras` em `members` e Palavra da semana): o Roger precisa colar `tools/firestore.rules` inteiro no console; confirmar se colou.
 - Para meados de 2027, conforme combinado: planos de 6 e 3 meses; amigos, grupos e posts; quiz bíblico; "Jejuns na Bíblia"; mais temas da Pesquisa, incluindo "Parábolas de Jesus"; card do perfil para compartilhar.
