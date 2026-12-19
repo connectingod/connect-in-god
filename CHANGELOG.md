@@ -16,6 +16,11 @@ Registro das mudanças já publicadas, por data. O guia de trabalho fica em `CLA
 - Versículo do dia revisado: trechos que dependiam do contexto viraram faixas.
 - Palavra da semana: vídeo de 14/12 no ar até 31/12/2026 às 22h.
 
+## Atualização de 19/12/2026 (noite, ajuda das vozes), sem mudança no Firestore
+
+- Voz do narrador: o parágrafo de ajuda virou um item recolhível (`#vz-hp`, título em `#vz-hs`) com 4 passos para baixar vozes no iPhone (Ajustes › Vozes › Português (Brasil) › Aprimorada) e o aviso de que as vozes da Siri não aparecem para o app. O título muda conforme o número de vozes encontradas.
+- Bíblia ilustrada: cartões sem o dia do plano (a aba é para consulta).
+
 ## Atualização de 19/12/2026 (noite, a pedido do Roger), sem mudança no Firestore
 
 - Jejum: painel `.live` em creme com textura de papel (mesmo ruído do Versículo do dia) e brilhos coral e amarelo; formulário dentro de `<details id="j-reg">`, recolhido, preenchido com a data e a hora atuais ao abrir e fechado depois de salvar; campos de data e hora com `appearance:none` para não vazar no iPhone; "h" menor nos números.
