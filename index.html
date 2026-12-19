@@ -2733,7 +2733,18 @@ const ILKJA={
  'juizes':{med:{0:['Otoniel','8 anos de opressão; 40 de descanso (Jz 3:8-11)']},cmp:{2:'O livro termina com a frase "cada pessoa fazia o que lhe parecia direito" (Juízes 21:25).'},nota:'Na barra de Sansão, a faixa verde fina mostra os 20 anos em que ele julgou dentro dos 40 de domínio filisteu, pois o texto diz que ele julgou "durante a época do domínio dos filisteus" (Juízes 15:20). Sangar (Jz 3:31) e Abimeleque, que governou 3 anos (Jz 9:22) mas não foi enviado como juiz, não aparecem no gráfico. A cronologia exata do período é muito discutida: há quem some os números em sequência e quem entenda que vários juízes foram locais e simultâneos.',sv:[['Otniel','Otoniel']]},
  'gideao':{cmp:{1:'Do outro lado, os midianitas eram "numerosos como as grandes nuvens de gafanhotos" (Juízes 7:12).'}},
  'sansao-gaza':{med:{4:['O que ele levou','a porta da cidade, os dois batentes e as trancas']},nota:'A expressão "colina que está em frente da cidade de Hebrom" pode significar uma colina perto de Hebrom ou uma colina voltada na direção de Hebrom. Na segunda leitura, Sansão teria parado bem antes, num morro perto de Gaza. O gráfico mostra a leitura mais longa. As altitudes são aproximadas.',sv:[['Portas e pilares','Porta e batentes']]},
- 'rute-davi':{notaAdd:'Na KJA, Mateus 1:3-4 também escreve "Arão" onde Rute 4:19 tem "Rão".'}
+ 'rute-davi':{notaAdd:'Na KJA, Mateus 1:3-4 também escreve "Arão" onde Rute 4:19 tem "Rão".'},
+ 'golias':{med:{0:['Altura (texto hebraico tradicional)','2,90 m (6 côvados e 1 palmo)','2,9 m','3,4 m'],2:['Peso da couraça','60 kg (5.000 siclos)','cerca de 57 kg',''],3:['Ponta da lança','7,2 kg (600 siclos)','cerca de 6,8 kg','']},nota:'A KJA, como a maioria das Bíblias em português, segue o texto hebraico tradicional (massorético), que dá seis côvados e um palmo, e já converte para 2,90 m. Um manuscrito de Samuel encontrado entre os do Mar Morto, a Septuaginta (tradução grega antiga) e o historiador Josefo trazem quatro côvados e um palmo. Os estudiosos discutem qual leitura é a original. O palmo é a metade do côvado (cerca de 22 cm no comum e 26 cm no longo). Os pesos da tabela usam o siclo de cerca de 11,4 g; a KJA arredonda para 60 kg e 7,2 kg.'},
+ 'davi':{},
+ 'templo':{med:[['Casa (sem o pórtico)','27 x 9 m, altura de 13,5 m (60 x 20 x 30 côvados)','26,7 x 8,9 m, 13,4 m de altura','31,2 x 10,4 m, 15,6 m de altura'],['Lugar Santo','18 x 9 m (40 x 20 côvados)','17,8 x 8,9 m','20,8 x 10,4 m'],['Santo dos Santos','9 x 9 x 9 m (20 x 20 x 20 côvados)','cubo de 8,9 m','cubo de 10,4 m'],['Pórtico','9 x 4,5 m (20 x 10 côvados)','8,9 x 4,5 m','10,4 x 5,2 m']],notaAdd:ILK_MED},
+ 'reino-dividido':{},
+ 'trono-salomao':{cmp:{1:'Na época, a prata "não tinha grande valor comercial" nos dias de Salomão, de tanto ouro que havia (1 Reis 10:21).'}},
+ 'elias':{cmp:{2:'No Horebe, Deus falou com Elias não no vento, no terremoto ou no fogo, mas num "sussurro de brisa suave e tranquilo" (1 Reis 19:12).'},sv:[['debaixo do junípero','debaixo da giesta']]},
+ 'tunel-ezequias':{},
+ 'mar-fundicao':{med:[['Diâmetro','4,5 m (10 côvados)','4,45 m','5,2 m'],['Altura','2,25 m (5 côvados)','2,2 m','2,6 m'],['Contorno','13,5 m (30 côvados)','13,4 m','15,6 m'],['Espessura','quatro dedos (1 palmo)','cerca de 8 cm',''],['Capacidade (1 Reis)','cerca de 40 mil litros (2.000 batos)','cerca de 44 mil litros',''],['Capacidade (2 Crônicas)','60 mil litros (3.000 batos)','cerca de 66 mil litros','']],cmp:{0:'Na medida de 1 Reis, caberia a água de 40 a 44 caixas-d\'água de 1.000 litros.',2:'Ficava sobre 12 touros de bronze, três virados para cada direção.'},notaAdd:'Na KJA, as medidas já vêm em metros e litros (com o bato de 20 litros); a coluna seguinte usa o bato de 22 litros.',sv:[['Sobre 12 bois de bronze (altura não informada)','Sobre 12 touros de bronze (altura não informada)']]},
+ 'retorno':{},
+ 'muro':{cmp:{2:'As portas citadas são: das Ovelhas, do Peixe, Velha, do Vale, do Lixo, da Fonte, das Águas, dos Cavalos, Oriental e a "porta das revistas e inspeções".'}},
+ 'provincias':{med:{3:['Línguas','"na língua de cada povo e segundo a escrita de cada província" (Ester 8:9)']},notaAdd:'A KJA traduz Cuxe por "Etiópia", nome antigo da mesma região, e já identifica Assuero com Xerxes.'}
 };
 const ilPatch=(b,o)=>o===undefined?b:(Array.isArray(o)||typeof o!=='object')?o:b.map((x,i)=>i in o?o[i]:x);
 const ilK=il=>trCur()==='kja'&&ILKJA[il.id]?ILKJA[il.id]:null;
@@ -3267,6 +3278,7 @@ $('nt-l').addEventListener('click',async e=>{const b=e.target.closest('.nt-it');
 /* ---------- novidades (sininho) ---------- */
 // Para avisar algo novo: acrescente no topo desta lista e publique. id único; tipo 'att' (atualização) ou 'aviso'.
 const NOVIDADES=[
+  {id:'n20261219p',d:'2026-12-19',tipo:'att',t:'Bíblia ilustrada na KJA',l:['De 1 Samuel a Ester, as ilustrações também já aparecem na KJA para quem lê nessa versão.']},
   {id:'n20261219o',d:'2026-12-19',tipo:'att',t:'Bíblia ilustrada na KJA',l:['Deuteronômio, Josué, Juízes e Rute também já aparecem na KJA para quem lê nessa versão.']},
   {id:'n20261219n',d:'2026-12-19',tipo:'att',t:'Bíblia ilustrada na KJA',l:['Quem lê na KJA agora vê as ilustrações de Gênesis, Êxodo, Levítico e Números com os versículos e os nomes da KJA.','Os outros livros continuam na Bíblia Livre por enquanto e vão sendo ajustados aos poucos.']},
   {id:'n20261219m',d:'2026-12-19',tipo:'att',t:'Ilustrações revisadas',l:['Atos, Romanos, Gálatas, Efésios, Hebreus e Apocalipse: rotas, árvore dos Herodes e textos corrigidos.']},
@@ -3410,7 +3422,7 @@ $('o-list').addEventListener('click',e=>{const b=e.target.closest('button');if(!
 /* ---------- modo de teste e cópia de segurança ---------- */
 $('h-test').hidden=TI>=0;
 /* ---------- atualização automática ---------- */
-const APP_V='20261219065544';
+const APP_V='20261219102737';
 async function checkUpd(){
   if(APP_V==='dev'||!/^https?:/.test(location.protocol))return;
   try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const {v}=await r.json();

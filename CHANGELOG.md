@@ -153,3 +153,8 @@ Revisão das ilustrações de Juízes, Rute, 1 Samuel, 1 Reis e 2 Reis (os 31 ve
 
 - Revisadas para a KJA 7 ilustrações: cama de Ogue (Dt 3), terra das tribos e cidades de refúgio (Js), ciclo dos juízes, os 300 de Gideão e Sansão em Gaza (Jz) e de Rute a Davi (Rt). Todos os números dos juízes e de Gideão conferem na KJA.
 - Ajustes: cama de Ogue com as medidas em metros da KJA e nota sobre "sarcófago" e "cama mortuária"; "Otoniel" no gráfico dos juízes; citações de Dt 19:3, Jz 7:12, 15:20 e 21:25 na forma da KJA; Sansão leva "a porta da cidade, os dois batentes e as trancas" (rótulo "Porta e batentes"); nota de Rute sobre "Arão" em Mateus 1:3-4.
+
+## Bíblia ilustrada na KJA: 1 Samuel a Ester (19/12/2026, a pedido do Roger), sem mudança no Firestore
+
+- Revisadas para a KJA 11 ilustrações: Golias e Davi (1Sm), templo de Salomão, reino dividido, trono de Salomão e Elias (1Rs), túnel de Ezequias (2Rs), mar de fundição (2Cr), do exílio à volta (Ed), muro em 52 dias (Ne) e 127 províncias (Et). Nomes de reis, lugares e datas conferem na KJA.
+- Ajustes: Golias com os 2,90 m, 60 kg e 7,2 kg da KJA; templo e mar de fundição com as medidas em metros e litros da KJA, côvados e batos entre parênteses; "touros" no lugar de "bois" (2Cr 4:4); Elias "debaixo da giesta" e o "sussurro de brisa suave e tranquilo" (1Rs 19:12); citação de 1Rs 10:21 no trono; portas de Neemias 3 com os nomes da KJA (do Lixo e das revistas e inspeções); Ester 8:9 na forma da KJA e nota sobre "Etiópia" por Cuxe.
