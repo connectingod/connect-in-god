@@ -93,5 +93,4 @@ Níveis (12 desde 15/12/2026): Semeador 0, Aprendiz 150, Discípulo 400, Servo f
 - Bíblia ilustrada na KJA: concluída. Incluir a tela das ilustrações no layout para a Abba Press.
 - Leitura do dia e XP: trava de leitura e bloqueio de dias futuros feitos em 19/12/2026. Ainda em explicação ao Roger (não fazer sem ele decidir): limite de leituras que pontuam por dia e alerta no painel para quem marca muitas leituras no mesmo dia (precisaria de campo novo em `members` e regra nova).
 - Regra nova de `members` (limite de `leituras` pela data, 19/12/2026): confirmar se o Roger colou no console.
-- Perfil (19/12/2026): Roger quer entender antes a proposta para "personagem favorito" e "data do batismo" repetidos (aviso tracejado e item da lista); não mudar sem aprovação.
 - Para meados de 2027, conforme combinado: planos de 6 e 3 meses; amigos, grupos e posts; quiz bíblico; "Jejuns na Bíblia"; mais temas da Pesquisa, incluindo "Parábolas de Jesus"; card do perfil para compartilhar.

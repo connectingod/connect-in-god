@@ -501,6 +501,11 @@ h3{font-size:18px;font-weight:700}
   #v-perfil .pfab-r{background:var(--card);border:1px solid var(--line)}
   #v-perfil .pfab-i{background:light-dark(color-mix(in srgb,var(--hot) 10%,#fff),color-mix(in srgb,var(--hot) 16%,#221b27))}
   #v-perfil .pfab-e{background:var(--card)}
+.pfab-c{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:0;border-radius:20px;padding:12px 14px;background:var(--card);box-shadow:var(--pfsh),var(--pfsh2);color:var(--ink);font:inherit;cursor:pointer}
+.pfab-cr{flex:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--hot) var(--p),light-dark(#efe7ea,#3a3140) 0)}
+.pfab-cr b{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--card);font-size:13px;font-weight:800}
+.pfab-ct{flex:1;min-width:0}.pfab-ct b{display:block;font-size:16px}.pfab-ct small{display:block;color:var(--mute);font-size:13.5px;line-height:1.35;margin-top:2px}
+.pfab-c svg{width:18px;height:18px;flex:none;color:var(--mute)}
   /* Perfil elegante (19/12/2026): menos bordas, números num bloco só, rótulos discretos, botões leves */
   #v-perfil{--pfsh:light-dark(0 1px 2px rgba(60,30,20,.05),0 0 0 transparent);--pfsh2:light-dark(0 6px 22px rgba(60,30,20,.07),0 0 0 transparent)}
   #v-perfil .card.pfhd{border:0;box-shadow:var(--pfsh),var(--pfsh2)}
@@ -3240,8 +3245,10 @@ function rPers(){rPfAb();const k=S.prof.pers,e=$('pf-pers');if(!k||!persNome(k))
 /* Perfil organizado (19/12/2026): "Sobre mim" mostra versículo de vida, personagem e batismo; a edição fica em seções que abrem uma de cada vez */
 function rPfAb(){const k=S.prof.pers,pn=persNome(k),b=/^\d{4}-\d{2}-\d{2}$/.test(S.prof.bat||'')?S.prof.bat:'';
   const ag=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c3 4 6 7 6 11a6 6 0 0 1-12 0c0-4 3-7 6-11z"/></svg>`;
-  $('pf-ab').innerHTML=(pn?`<div class="pfab-r"><div class="pfp">${persSVG(k)}</div><div><small>Personagem favorito</small><b>${esc(pn)}</b>${S.prof.persW?`<p>${esc(S.prof.persW)}</p>`:''}</div></div>`:`<button class="pfab-e" type="button" data-pfx="3">Escolha seu personagem favorito da Bíblia</button>`)
-   +(b?`<div class="pfab-r"><div class="pfab-i">${ag}</div><div><small>Batismo</small><b>${dBR(b)}</b></div></div>`:`<button class="pfab-e" type="button" data-pfx="4">Informe a data do seu batismo</button>`);
+  $('pf-ab').innerHTML=(pn?`<div class="pfab-r"><div class="pfp">${persSVG(k)}</div><div><small>Personagem favorito</small><b>${esc(pn)}</b>${S.prof.persW?`<p>${esc(S.prof.persW)}</p>`:''}</div></div>`:'')
+   +(b?`<div class="pfab-r"><div class="pfab-i">${ag}</div><div><small>Batismo</small><b>${dBR(b)}</b></div></div>`:'')+(()=>{/* perfil incompleto (19/12/2026, pedido do Roger): um cartão só, no lugar dos avisos tracejados */
+    const it=[['Foto',!!S.prof.photo],['Nome e apelido',!!(S.prof.full&&S.prof.name)],['Personagem favorito',!!pn],['Data do batismo',!!b]],ok=it.filter(x=>x[1]).length;if(ok===it.length)return '';
+    const f=it.findIndex(x=>!x[1]);return `<button class="pfab-c" type="button" data-pfx="${f+1}"><span class="pfab-cr" style="--p:${ok/it.length*100}%"><b>${ok}/${it.length}</b></span><span class="pfab-ct"><b>Complete seu perfil</b><small>Falta: ${it.filter(x=>!x[1]).map(x=>x[0].toLowerCase()).join(', ')}</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>`})();
   const sm={'pfx-s1':S.prof.photo?'Foto escolhida':'Sem foto','pfx-s2':[S.prof.full,S.prof.name].filter(Boolean).join(' · ')||'Não preenchido','pfx-s3':pn||'Nenhum escolhido','pfx-s4':b?dBR(b):'Não informada'};
   Object.entries(sm).forEach(([i,t])=>{const e=$(i);if(e)e.textContent=t})}
 $('pf-ab').addEventListener('click',e=>{const b=e.target.closest('[data-pfx]');if(!b)return;const d=document.querySelectorAll('.pfx')[+b.dataset.pfx-1];if(d){d.open=true;d.scrollIntoView({behavior:'smooth',block:'center'})}});
@@ -3385,6 +3392,7 @@ $('nt-l').addEventListener('click',async e=>{const b=e.target.closest('.nt-it');
 /* ---------- novidades (sininho) ---------- */
 // Para avisar algo novo: acrescente no topo desta lista e publique. id único; tipo 'att' (atualização) ou 'aviso'.
 const NOVIDADES=[
+  {id:'n20261219x',d:'2026-12-19',tipo:'att',t:'Perfil mais limpo',l:['Quando faltar alguma informação no perfil, aparece um cartão só, "Complete seu perfil", mostrando o que falta. Toque nele para ir direto ao item.']},
   {id:'n20261219w',d:'2026-12-19',tipo:'att',t:'Pesquisa e Ler a Bíblia de cara nova',l:['Os temas prontos da Pesquisa agora ficam em duas colunas.','Em Ler a Bíblia, os livros aparecem separados por divisão (Pentateuco, Históricos, Poéticos, Profetas, Evangelhos, Cartas), com a cor de cada uma.','Selos e sequências que ainda faltam ficaram mais fáceis de ler, e o lembrete da noite ganhou campos no mesmo estilo do dia.']},
   {id:'n20261219v',d:'2026-12-19',tipo:'att',t:'Leitura concluída de verdade',l:['O botão "Concluí esta leitura" fica liberado depois que você lê o texto até o fim. Na tela Hoje, toque em "Ler agora".','A partir de 1º de janeiro, a leitura de um dia que ainda não chegou pode ser lida, mas só é concluída no próprio dia.','Quem começar depois de 1º de janeiro terá os capítulos que faltam divididos por igual até dezembro, sem dias com leitura dobrada.']},
   {id:'n20261219t',d:'2026-12-19',tipo:'att',t:'Lembrete com cara de dia',l:['Na tela do lembrete, quem escolhe um horário de dia agora vê o céu azul atrás do sol.','De manhã cedo e no fim da tarde o céu ganha tons de amanhecer e de pôr do sol. À noite continua a lua com as estrelas.']},
@@ -3535,7 +3543,7 @@ $('o-list').addEventListener('click',e=>{const b=e.target.closest('button');if(!
 /* ---------- modo de teste e cópia de segurança ---------- */
 $('h-test').hidden=TI>=0;
 /* ---------- atualização automática ---------- */
-const APP_V='20261219111433';
+const APP_V='20261219112846';
 async function checkUpd(){
   if(APP_V==='dev'||!/^https?:/.test(location.protocol))return;
   try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const {v}=await r.json();
