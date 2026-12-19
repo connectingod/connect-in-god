@@ -1120,6 +1120,8 @@ document.documentElement.style.setProperty('--hot',ACC);
 const LK='cig-v1';
 let S={read:[],days:[],best:0,catchN:0,skip:0,notes:{},books:[],sermons:[],preg:[],jej:[],live:null,goals:[],cartas:[],pv:[],prof:{name:'',photo:''},hl:{}};
 try{const l=JSON.parse(localStorage.getItem(LK));if(l)S=Object.assign(S,l)}catch(e){}
+/* aparelho novo (sem dados, sem novidades vistas e sem conta registrada): usado para esconder as novidades enviadas antes da entrada (19/12/2026) */
+const NV_NOVO=(()=>{try{return !localStorage.getItem(LK)&&!localStorage.getItem('cig-nov')&&!localStorage.getItem('cig-acc')}catch(e){return false}})();
 let db=null,uid=null,cloud=false,acName='';
 const DOCS={progress:()=>({read:S.read,days:S.days,best:S.best,catchN:S.catchN||0,skip:S.skip||0,r27:!!S.r27,pv:S.pv||[],aj:S.aj||null,ini27:S.ini27===undefined?null:S.ini27}),notes:()=>({n:S.notes}),books:()=>({list:S.books}),pulpito:()=>({list:S.preg}),jejum:()=>({list:S.jej,live:S.live}),objetivos:()=>({list:S.goals}),perfil:()=>({capa:S.prof.capa||'',tr:S.prof.tr||'',name:S.prof.name,full:S.prof.full||'',photo:S.prof.photo,life:S.prof.life||null,bat:S.prof.bat||'',fs:S.prof.fs||18,pers:S.prof.pers||'',persW:S.prof.persW||'',som:S.prof.som!==false}),grifos:()=>({m:S.hl}),cartas:()=>({list:S.cartas||[]})};
 const q={},busy={},again={};
@@ -1273,9 +1275,9 @@ async function clLogin(){const F=FB();if(!F)throw 'off';const pv=new F.GoogleAut
   const r=await F.signInWithPopup(F.auth,pv);return r.user}
 async function clRestore(u,quiet){const F=FB();let snap=null;try{snap=await wt(F.getDoc(F.doc(F.fs,'backups',u.uid)),10000)}catch(e){}
   if(!snap||!snap.exists())return false;const x=snap.data();let d=null;try{d=await bkRead(x.data)}catch(e){return false}
-  const apply=()=>{S=Object.assign({read:[],days:[],best:0,notes:{},books:[],sermons:[],preg:[],jej:[],live:null,goals:[],prof:{name:'',photo:''},hl:{}},d);saveLocal();clLast=x.at;try{localStorage.setItem('cig-cloud-at',String(x.at))}catch(e){}render();rCloud()};
+  const apply=()=>{nvVelho();S=Object.assign({read:[],days:[],best:0,notes:{},books:[],sermons:[],preg:[],jej:[],live:null,goals:[],prof:{name:'',photo:''},hl:{}},d);saveLocal();clLast=x.at;try{localStorage.setItem('cig-cloud-at',String(x.at))}catch(e){}render();rCloud()};
   if(quiet==='auto'&&!gtDados()){apply();toast('Dados recuperados da sua conta');return true}
-  return new Promise(res=>{modal('inicio','Encontramos seu backup',`Backup salvo ${quando(x.at)}. Se restaurar, os dados deste celular são substituídos por ele. Se mantiver os dados deste celular, eles passam a ser o seu backup.`,'Restaurar',()=>{S=Object.assign({read:[],days:[],best:0,notes:{},books:[],sermons:[],preg:[],jej:[],live:null,goals:[],prof:{name:'',photo:''},hl:{}},d);saveLocal();clLast=x.at;try{localStorage.setItem('cig-cloud-at',String(x.at))}catch(e){}render();rCloud();toast('Dados recuperados');res(true)},'Manter os dados deste celular');$('m-no').onclick=()=>{$('modal').classList.remove('on');res('nao')}})}
+  return new Promise(res=>{modal('inicio','Encontramos seu backup',`Backup salvo ${quando(x.at)}. Se restaurar, os dados deste celular são substituídos por ele. Se mantiver os dados deste celular, eles passam a ser o seu backup.`,'Restaurar',()=>{nvVelho();S=Object.assign({read:[],days:[],best:0,notes:{},books:[],sermons:[],preg:[],jej:[],live:null,goals:[],prof:{name:'',photo:''},hl:{}},d);saveLocal();clLast=x.at;try{localStorage.setItem('cig-cloud-at',String(x.at))}catch(e){}render();rCloud();toast('Dados recuperados');res(true)},'Manter os dados deste celular');$('m-no').onclick=()=>{$('modal').classList.remove('on');res('nao')}})}
 function clConsent(go,no){setTimeout(()=>{$('m-no').onclick=()=>{$('modal').classList.remove('on');no&&no()}},0);modal('inicio','Ativar backup automático?','Seus dados do app (leituras, anotações, jejuns, livros e perfil) serão guardados no servidor do Connect in God, no Google Firebase. Só o criador do app tem acesso a esse servidor, e ele se compromete a não abrir seus dados. Você pode desativar e apagar o backup quando quiser.','Concordo e quero ativar',go,true)}
 async function clAtivar(fromWelcome){
   try{const u=await clLogin();clSet(true);fbUser=u;
@@ -3218,7 +3220,12 @@ const NOVIDADES=[
 ];
 let nvFrom='hoje';
 const nvSeen=()=>{try{return new Set(JSON.parse(localStorage.getItem('cig-nov')||'[]'))}catch(e){return new Set()}};
-const nvList=()=>{const lim=new Date(Date.now()-60*864e5).toISOString().slice(0,10);return NOVIDADES.filter(n=>n.d>=lim||n.fixo)};
+/* regras das novidades (19/12/2026): atualizações ('att') ficam 20 dias e avisos 60; em 30/12/2026 tudo o que foi enviado antes some, para começar 2027 sem novidades antigas; quem entra pela primeira vez neste aparelho não vê as que já existiam (cig-nv-base) */
+const NV_CORTE='2026-12-30';
+const nvBase=()=>{try{const b=JSON.parse(localStorage.getItem('cig-nv-base')||'null');if(Array.isArray(b))return new Set(b)}catch(e){}const b=NV_NOVO?NOVIDADES.map(n=>n.id):[];try{localStorage.setItem('cig-nv-base',JSON.stringify(b))}catch(e){}return new Set(b)};
+const nvVelho=()=>{try{localStorage.setItem('cig-nv-base','[]')}catch(e){}try{nvBadge()}catch(e){}};
+const nvList=()=>{const hoje=ds(new Date()),att=ds(new Date(Date.now()-20*864e5)),av=ds(new Date(Date.now()-60*864e5)),base=nvBase();
+  return NOVIDADES.filter(n=>!base.has(n.id)&&(hoje<NV_CORTE||n.d>=NV_CORTE)&&(n.fixo||n.d>=(n.tipo==='att'?att:av)))};
 const supN=()=>isAdm?mgRows.filter(r=>(r.status||'nova')==='nova').length:0;
 const nvNovas=()=>{const v=nvSeen();return nvList().filter(x=>!v.has(x.id)).length};
 function nvBadge(){const v=nvSeen(),n=nvList().filter(x=>!v.has(x.id)).length+supN()+respNovas().length,b=$('nv-b');b.hidden=!n;b.textContent=n>9?'9+':n;$('nv').setAttribute('aria-label',n?`Novidades, ${n} ${n===1?'nova':'novas'}`:'Novidades');if(n&&!nvBadge.p){nvBadge.p=1;b.classList.add('pulse')}}
@@ -3331,7 +3338,7 @@ $('o-list').addEventListener('click',e=>{const b=e.target.closest('button');if(!
 /* ---------- modo de teste e cópia de segurança ---------- */
 $('h-test').hidden=TI>=0;
 /* ---------- atualização automática ---------- */
-const APP_V='20261219052744';
+const APP_V='20261219054330';
 async function checkUpd(){
   if(APP_V==='dev'||!/^https?:/.test(location.protocol))return;
   try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const {v}=await r.json();
