@@ -16,6 +16,10 @@ Registro das mudanças já publicadas, por data. O guia de trabalho fica em `CLA
 - Versículo do dia revisado: trechos que dependiam do contexto viraram faixas.
 - Palavra da semana: vídeo de 14/12 no ar até 31/12/2026 às 22h.
 
+## Atualização de 19/12/2026 (noite, 9 números nas Conquistas), sem mudança no Firestore
+
+- Conquistas: `#c-kpi` passou a 9 quadros (3 fileiras de 3), acrescentando Sermões (só os com título, igual ao XP), Livros da Bíblia (`doneBooks`) e Meus livros (`S.books` com status Lido). Pregações continua só no topo do Púlpito.
+
 ## Atualização de 19/12/2026 (noite, números das Conquistas), sem mudança no Firestore
 
 - Conquistas: a grade `#c-kpi` ficou fixa em 6 quadros (2 fileiras de 3): Sequência, Maior sequência (antes "Recorde"), Dias lidos, Anotações, Jejuns e Objetivos. Sermões e Pregações saíram da grade (antes apareciam só quando maiores que zero e deixavam fileira incompleta).

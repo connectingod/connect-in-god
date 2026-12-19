@@ -1607,7 +1607,7 @@ function cqNew(k,on){if(!cqSeen){try{const v=localStorage.getItem('cig-cq-seen')
 function cqSave(){if(!cqSeen)return;cqFirst=false;try{localStorage.setItem('cig-cq-seen',JSON.stringify([...cqSeen]))}catch(e){}}
 function rConq(){
   const n=streak(),best=Math.max(S.best,n),notes=Object.values(S.notes).filter(x=>x&&x.trim()).length;
-  $('c-kpi').innerHTML=[["Sequência atual",n],["Melhor sequência",best],["Dias lidos",S.read.length],["Anotações",notes],["Jejuns",S.jej.length],["Objetivos alcançados",S.goals.filter(g=>g.st==='y').length]].map(([l,v])=>`<div class="${v?'':'z'}"><b>${v}</b><span>${CQ_KL[l]||l}</span></div>`).join('');
+  $('c-kpi').innerHTML=[["Sequência atual",n],["Melhor sequência",best],["Dias lidos",S.read.length],["Anotações",notes],["Jejuns",S.jej.length],["Objetivos alcançados",S.goals.filter(g=>g.st==='y').length],["Sermões",S.sermons.filter(x=>(x.t||'').trim()).length],["Livros da Bíblia",doneBooks().filter(Boolean).length],["Meus livros",S.books.filter(b=>b.s==='Lido').length]].map(([l,v])=>`<div class="${v?'':'z'}"><b>${v}</b><span>${CQ_KL[l]||l}</span></div>`).join('');
   const sx=MARCOS.find(m=>n<m[0]),sg=MARCOS.filter(m=>best>=m[0]).length;
   $('c-sqn').textContent=`${sg} de ${MARCOS.length}`;
   $('c-snx').innerHTML=sx?`<div class="cq-nx">${ICON[sx[1]]}<div><small>Próxima meta</small><b>${sx[2]}</b><div class="bar"><i style="width:${Math.round(n/sx[0]*100)}%"></i></div><em>${n} de ${sx[0]} dias seguidos</em></div></div>`:'';
@@ -3618,6 +3618,7 @@ $('nt-l').addEventListener('click',async e=>{const b=e.target.closest('.nt-it');
 /* ---------- novidades (sininho) ---------- */
 // Para avisar algo novo: acrescente no topo desta lista e publique. id único; tipo 'att' (atualização) ou 'aviso'.
 const NOVIDADES=[
+  {id:'n20261219zl',d:'2026-12-19',tipo:'att',t:'Mais números nas Conquistas',l:['Em Conquistas, entraram três quadros: Sermões, Livros da Bíblia (quantos dos 66 você já concluiu) e Meus livros (os livros que você marcou como lidos).']},
   {id:'n20261219zk',d:'2026-12-19',tipo:'att',t:'Números das Conquistas organizados',l:['Em Conquistas, os números ficaram em 6 quadros: Sequência, Maior sequência (seu recorde de dias seguidos lendo), Dias lidos, Anotações, Jejuns e Objetivos.','Sermões e Pregações agora aparecem no topo do Púlpito.']},
   {id:'n20261219zj',d:'2026-12-19',tipo:'att',t:'Vozes do narrador no iPhone',l:['Correção: no iPhone, o app só consegue usar as vozes que já vêm no aparelho. As vozes baixadas em Ajustes não aparecem para apps da web. Escolha a que preferir em Configurações › Voz do narrador.']},
   {id:'n20261219zi',d:'2026-12-19',tipo:'att',t:'Ouvir, saudação nova e conquistas mais claras',l:['Na tela Hoje, o card da leitura ganhou o botão "Ouvir". Ele abre a leitura e mostra onde tocar para começar o áudio.','A pergunta do dia agora aparece como sugestão dentro de "Minhas anotações do dia".','Ao concluir a leitura aparece uma pequena comemoração, com aviso quando você ganha o selo de um livro.','Em Conquistas, os itens que faltam ficaram mais legíveis e a próxima meta mostra quanto falta.']},
@@ -3782,7 +3783,7 @@ $('o-list').addEventListener('click',e=>{const b=e.target.closest('button');if(!
 /* ---------- modo de teste e cópia de segurança ---------- */
 {let tx=false;try{tx=localStorage.getItem('cig-testb-x')==='1'}catch(e){}$('h-test').hidden=TI>=0||tx;$('h-test-x').onclick=()=>{$('h-test').hidden=true;try{localStorage.setItem('cig-testb-x','1')}catch(e){}}}
 /* ---------- atualização automática ---------- */
-const APP_V='20261219215938';
+const APP_V='20261219220631';
 async function checkUpd(){
   if(APP_V==='dev'||!/^https?:/.test(location.protocol))return;
   try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const {v}=await r.json();
