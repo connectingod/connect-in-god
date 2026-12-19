@@ -16,6 +16,16 @@ Registro das mudanças já publicadas, por data. O guia de trabalho fica em `CLA
 - Versículo do dia revisado: trechos que dependiam do contexto viraram faixas.
 - Palavra da semana: vídeo de 14/12 no ar até 31/12/2026 às 22h.
 
+## Atualização de 19/12/2026 (madrugada, a pedido do Roger), sem mudança no Firestore
+
+Revisão das ilustrações de Juízes, Rute, 1 Samuel, 1 Reis e 2 Reis (os 31 versículos citados conferem com books/*.json; distâncias recalculadas).
+- Trono de Salomão: os leões do lado direito estavam sem corpo (`rx`/`ry` negativos na função `leao`); agora usam `Math.abs(s)`. Nota: "peças de marfim e imagens de tronos com leões e esfinges", em vez de "tronos encontrados".
+- Túnel de Ezequias: corte do trecho baixo em escala com a pessoa (1,1 m de altura, 60 cm de largura), rótulo "1,1 m"; largura na tabela "cerca de 60 a 80 cm"; rótulo do tanque de Siloé sem encostar no rodapé.
+- Templo: a casa é mais comprida e mais estreita que a quadra de tênis, com área parecida (antes dizia "um pouco maior").
+- Davi: o quadrado de Jerusalém ganhou nome (antes parecia que Nobe era cidade onde ele reinou).
+- Ciclo dos juízes: os 20 anos de Sansão ficam dentro dos 40 dos filisteus (Jz 15:20), em faixa fina na barra; soma "410 somando tudo; cerca de 390" e nota explicando.
+- De Rute a Davi: Raabe ao lado da linha, como mulher de Salmom (não mais como uma geração); nota cita Tamar e a mulher de Urias.
+
 ## Atualização de 19/12/2026 (noite)
 
 - Selo "Salvo neste aparelho" (`#mode`) retirado da tela Hoje; `setMode` virou função vazia. A variável `cloud` era do armazenamento antigo do Claude e no GitHub Pages era sempre falsa.
