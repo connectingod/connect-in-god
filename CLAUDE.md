@@ -26,7 +26,7 @@ Leia este guia inteiro antes de mexer no app.
 - `lembretes/HHMM.ics`: 96 arquivos de agenda (de 15 em 15 min) para o botão "Adicionar à agenda do celular" no iPhone.
 - `version.json` e `const APP_V` no index.html: atualização automática. O app compara as duas versões ao abrir e recarrega se houver nova (não recarrega com a tela de entrada aberta).
 - `tools/publicar.sh`: **sempre publique por ele**. Ele carimba a versão, confere a sintaxe do JS, faz commit e push.
-- `tools/firestore.rules`: as regras atuais do Firestore, as mesmas publicadas no console.
+- `tools/firestore.rules`: as regras atuais do Firestore, as mesmas publicadas no console (última colagem pelo Roger: 19/12/2026, com o limite de `leituras` e a Palavra da semana).
 - `tools/video/`: roteiro de filmagem (`film3.py`, `w3.html`, `state.py`), trilha (`music.py`) e legendas do vídeo de apresentação. Os caminhos dentro deles apontam para `/tmp/vid` e precisam de ajuste.
 
 ## Como publicar
@@ -85,10 +85,8 @@ Níveis (12 desde 15/12/2026): Semeador 0, Aprendiz 150, Discípulo 400, Servo f
 - Anúncio do período de teste: sai sozinho em 30/12/2026 às 10h (campo `ate` em `ANUNCIOS`), sem precisar publicar. Depois disso, numa próxima publicação, esvaziar `ANUNCIOS` e apagar `anuncios/periodo-de-teste.jpg` (só limpeza).
 - KJA: aguardar aprovação do layout pela Abba Press. Sem resposta até 31/12/2026, a KJA continua.
 - Refazer os slides "guia das funções" e o PDF "Como acessar" (ainda mostram a aba Mais antiga e o "Marcar como lido", que saiu em 19/12/2026). Roger pediu para deixar para depois.
-- Palavra da semana: confirmar se as regras novas do Firestore foram coladas no console; sem elas a barra fica escondida.
 - Vídeo de janeiro da Palavra da semana e criação da lista "Palavras anteriores".
 - Coleção nova no Firestore para o Roger postar avisos pelo painel (aguarda decisão).
 - Tribos: faltam decisões do Roger (nomes e cores, forma de pontuar, escolha livre ou distribuída, placar anual ou mensal).
 - Bíblia ilustrada na KJA: concluída. Incluir a tela das ilustrações no layout para a Abba Press.
-- Regras do Firestore de 19/12/2026 (limite de `leituras` em `members` e Palavra da semana): o Roger precisa colar `tools/firestore.rules` inteiro no console; confirmar se colou.
 - Para meados de 2027, conforme combinado: planos de 6 e 3 meses; amigos, grupos e posts; quiz bíblico; "Jejuns na Bíblia"; mais temas da Pesquisa, incluindo "Parábolas de Jesus"; card do perfil para compartilhar.
