@@ -99,3 +99,11 @@ Revisão das ilustrações de Juízes, Rute, 1 Samuel, 1 Reis e 2 Reis (os 31 ve
 - Muro: Elul corrigido para "por volta de agosto e setembro" (estava setembro e outubro); portas com os nomes da Bíblia Livre (porta do Esterco e porta da Inspeção, no lugar de Monturo e Mifcade).
 - Salmo 119: o salmo 117 é "dois antes", não "logo antes".
 - Profetas: linhas um pouco mais espaçadas.
+
+## Revisão das ilustrações de Jeremias, Ezequiel, Daniel, Jonas e Mateus (19/12/2026, a pedido do Roger), sem mudança no Firestore
+
+- Revisadas 12 ilustrações: caminho do exílio, rio de Ezequiel, templo de Ezequiel, estátua de Nabucodonosor, impérios, Jonas, genealogia 3 x 14, última semana, talento, Nazaré a Belém e Egito, objetos citados por Jesus e barco da Galileia. Os 40 versículos citados conferem com books/*.json; distâncias recalculadas; layout conferido com a fonte Outfit.
+- Templo de Ezequiel: planta refeita em escala. O pátio interno estava desenhado com 200 côvados (o texto diz 100 x 100) e o templo com cerca de 150 côvados, parte fora do pátio. Agora: portões externos e internos de 50 côvados, pátio externo de 100, pátio interno de 100 com o altar no centro, templo de 100 a oeste e o edifício de Ez 41:12 no fundo.
+- Jonas: Jope a Nínive passa a dizer "cerca de 900 km em linha reta" (antes dizia "por terra", o que contradizia a nota).
+- Objetos citados por Jesus: três medidas de farinha "cerca de 22 a 40 litros, conforme a estimativa" (antes só 40 litros); nota explica que somam uma efa.
+- Estátua: rodapé subiu 2 px para não sair do desenho.

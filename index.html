@@ -1928,7 +1928,7 @@ const ILUS=[
  <path d="M70 54v160M66 54h8M66 214h8" class="ln"/>${ILT(62,140,'26,7 m','text-anchor="end" class="sm"')}${ILT(93,48,'Estátua','text-anchor="middle" class="xs mu"')}
  <rect x="160" y="52" width="60" height="162" fill="#8f8aa0" opacity=".8"/>${Array.from({length:8},(_,k)=>`<path d="M160 ${52+18*(k+1)}h60" stroke="#6d687e"/>`).join('')}${ILT(190,44,'Prédio de 9 andares','text-anchor="middle" class="xs mu"')}
  ${ILPES(262,214,10,'#ff9a3d')}${ILT(262,196,'Pessoa','text-anchor="middle" class="xs mu"')}
- ${ILT(20,228,'Medidas com o côvado de 44,5 cm · largura da estátua: 2,7 m','class="xs mu"')}`)},
+ ${ILT(20,226,'Medidas com o côvado de 44,5 cm · largura da estátua: 2,7 m','class="xs mu"')}`)},
 {id:'emaus',b:41,ch:[24],t:'O caminho de Emaús',ref:'Lucas 24:13',sub:'A caminhada em que Jesus acompanhou dois discípulos.',
  txt:[['Lucas 24:13','E eis que dois deles iam naquele mesmo dia a uma aldeia, cujo nome era Emaús, que estava a sessenta estádios [de distância] de Jerusalém.']],
  med:[['Distância','60 estádios','cerca de 11 km',''],['Tempo a pé','','cerca de 2h15, a 5 km/h','']],
@@ -2139,7 +2139,7 @@ const ILUS=[
   return ILSVG(ILT(20,20,'Isaías (cerca de 700 a.C.)','class="sm"')+ILT(340,20,'Evangelhos e cartas','text-anchor="end" class="sm"')+R.map(([a,t,b],k)=>{const y=34+k*31;return `<rect x="20" y="${y}" width="160" height="24" rx="6" fill="#a678ff" opacity=".3"/>${ILT(28,y+16,a,'class="xs"')}${ILT(60,y+16,t,'class="xs"')}<path d="M182 ${y+12}h70" stroke="#e8b83a" stroke-width="2" stroke-dasharray="4 3"/><circle cx="252" cy="${y+12}" r="3" fill="#e8b83a"/><rect x="258" y="${y}" width="82" height="24" rx="6" fill="#3fd49a" opacity=".3"/>${ILT(299,y+16,b,'text-anchor="middle" class="xs"')}`}).join('')+ILT(20,226,'Leitura cristã do servo sofredor','class="xs mu"'))}},
 {id:'jonas',b:31,ch:[1],t:'Jonas foge para o lado oposto',ref:'Jonas 1:1-3',sub:'Deus mandou para o leste; Jonas embarcou para o oeste.',
  txt:[['Jonas 1:2','Levanta-te, vai à grande cidade de Nínive, e prega contra ela; porque sua maldade subiu diante de mim.'],['Jonas 1:3','Porém Jonas se levantou para fugir da presença do SENHOR a Társis, e desceu a Jope; e achou um navio que partia para Társis. Então pagou sua passagem e entrou nele, para ir com eles a Társis [a fim de se distanciar] do SENHOR.']],
- med:[['Jope a Nínive (para onde Deus mandou)','cerca de 900 km, por terra'],['Jope a Társis (para onde Jonas foi)','cerca de 3.800 km, por mar, se Társis for Tartesso, na Espanha']],
+ med:[['Jope a Nínive (para onde Deus mandou)','cerca de 900 km em linha reta; por terra, contornando o deserto, o caminho era mais longo'],['Jope a Társis (para onde Jonas foi)','cerca de 3.800 km, por mar, se Társis for Tartesso, na Espanha']],
  cmp:['Jonas tentou ir para o ponto mais distante que se conhecia no Mediterrâneo, mais de quatro vezes mais longe que Nínive.','Nínive ficava perto da atual Mossul, no Iraque.','Jope é a atual Jafa, junto a Tel Aviv, em Israel.'],
  nota:'A localização de Társis é incerta. A mais aceita é Tartesso, no sul da Espanha; outras propostas são a Sardenha e regiões da atual Turquia. As distâncias são em linha reta. O desenho é um esquema de direções, fora de escala no sentido norte e sul.',
  svg:()=>{const X=lo=>20+(lo+8)*6.2;return ILSVG(`<path d="M20 120h320" stroke="var(--mute)" stroke-width="1.5"/>
@@ -2519,13 +2519,14 @@ const ILUS=[
  med:[['Cana de medir','6 côvados longos','cerca de 3,1 m'],['Pátio interno','100 x 100 côvados','cerca de 52 x 52 m'],['Templo (casa)','100 côvados de comprimento','cerca de 52 m'],['Santo dos Santos','20 x 20 côvados','cerca de 10,4 x 10,4 m'],['Muro externo, se forem côvados','500 x 500 côvados','cerca de 260 x 260 m'],['Muro externo, lido como canas (Ez 42:20)','500 x 500 canas','cerca de 1,6 x 1,6 km']],
  cmp:['Com 260 m de lado, o terreno teria quase 7 hectares, o tamanho de uns 9 campos de futebol.','O Santo dos Santos tem a mesma medida do templo de Salomão: 20 x 20 côvados.','A glória do SENHOR, que tinha saído do templo em Ezequiel 10 e 11, volta pela porta do oriente (Ezequiel 43:4).'],
  nota:'Ezequiel usa o côvado longo, de "um côvado e um palmo", cerca de 52 cm. No muro externo, o texto hebraico diz 500 canas, o que daria um terreno maior que a própria Jerusalém da época; a Septuaginta e muitos estudiosos leem 500 côvados, e o desenho segue essa leitura. Há três modos principais de entender a visão: um templo literal ainda futuro, uma figura do povo de Deus restaurado, ou uma imagem da presença de Deus que se cumpre em Cristo e na Nova Jerusalém (Apocalipse 21:22). O desenho é uma planta simplificada.',
- svg:()=>{const g=(x,y,v)=>`<rect x="${x-(v?5:9)}" y="${y-(v?9:5)}" width="${v?10:18}" height="${v?18:10}" fill="#b07a45"/>`;
-  return ILSVG(`<rect x="70" y="20" width="190" height="190" fill="rgba(185,162,122,.16)" stroke="#b9a27a" stroke-width="2.5"/>${g(260,115,1)}${g(165,20,0)}${g(165,210,0)}
-  <rect x="128" y="77" width="76" height="76" fill="rgba(80,150,255,.12)" stroke="#5096ff" stroke-width="1.8"/>${g(204,115,1)}${g(166,77,0)}${g(166,153,0)}
-  <rect x="96" y="104" width="58" height="22" fill="#e8b83a"/><rect x="96" y="108" width="12" height="14" fill="#c9971e"/><rect x="176" y="110" width="10" height="10" fill="#b07a45"/>
-  ${ILT(166,36,'Muro externo','text-anchor="middle" class="xs"')}${ILT(176,92,'Pátio interno','text-anchor="middle" class="xs"')}${ILT(112,140,'Templo','text-anchor="middle" class="xs"')}${ILT(181,136,'Altar','text-anchor="middle" class="xs"')}
-  ${ILT(272,108,'Porta do','class="xs"')}${ILT(272,120,'oriente','class="xs"')}${ILT(272,132,'(Ez 43:4)','class="xs mu"')}${ILT(20,118,'Oeste','class="xs mu"')}
-  ${ILT(20,226,'Planta simplificada · muro de 500 côvados, cerca de 260 m','class="xs mu"')}`)}},
+ svg:()=>{const R=(x,y,w,h,f)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}"/>`,G='#b07a45';
+   return ILSVG(`<rect x="70" y="20" width="190" height="190" fill="rgba(185,162,122,.16)" stroke="#b9a27a" stroke-width="2.5"/>${R(241,110,19,10,G)}${R(160,20,10,19,G)}${R(160,191,10,19,G)}
+   <rect x="146" y="96" width="38" height="38" fill="rgba(80,150,255,.14)" stroke="#5096ff" stroke-width="1.8"/>${R(184,110,19,10,G)}${R(160,77,10,19,G)}${R(160,134,10,19,G)}
+   ${R(108,105.5,38,19,'#e8b83a')}${R(111,110.5,7.6,9,'#c9971e')}${R(161.5,111.5,7,7,'#8a5a2b')}<rect x="74" y="96" width="30" height="38" fill="rgba(143,138,160,.3)" stroke="#8f8aa0"/>
+   ${ILT(115,34,'Muro externo','text-anchor="middle" class="xs"')}${ILT(215,176,'Pátio externo','text-anchor="middle" class="xs"')}${ILT(188,86,'Pátio','class="xs"')}${ILT(188,98,'interno','class="xs"')}
+   ${ILT(127,140,'Templo','text-anchor="middle" class="xs"')}${ILT(165,130,'Altar','text-anchor="middle" class="xs"')}${ILT(89,80,'Edifício','text-anchor="middle" class="xs"')}${ILT(89,92,'(Ez 41:12)','text-anchor="middle" class="xs mu"')}
+   ${ILT(272,108,'Porta do','class="xs"')}${ILT(272,120,'oriente','class="xs"')}${ILT(272,132,'(Ez 43:4)','class="xs mu"')}${ILT(20,118,'Oeste','class="xs mu"')}
+   ${ILT(20,226,'Planta em escala, simplificada · muro de 500 côvados, cerca de 260 m','class="xs mu"')}`)}},
 {id:'imperios',b:26,ch:[2],t:'Os impérios da Bíblia',ref:'Daniel 2 e 8',sub:'Os grandes impérios que dominaram a terra de Israel, e os livros de cada época.',
  txt:[['Daniel 2:38','E onde quer que habitam filhos de homens, animais do campo, e aves do céu, ele os entregou em tuas mãos, e fez com que tivesses domínio sobre tudo; tu és a cabeça de ouro.'],['Daniel 2:39','E depois de ti se levantará outro reino inferior ao; e outro terceiro reino de bronze, o qual dominará toda a terra.'],['Daniel 8:20','Aquele carneiro que viste com dois chifres, são os reis da Média e da Pérsia.'],['Daniel 8:21','Porém o bode peludo é o rei da Grécia; e o chifre grande que tinha entre seus olhos é o primeiro rei.'],['Lucas 2:1','E aconteceu naqueles dias que saiu um decreto da parte de César Augusto, para que todo a terra se registrasse.']],
  med:[['Egito','Gênesis e Êxodo; poder até cerca de 1100 a.C.'],['Assíria','cerca de 900 a 609 a.C.; 2 Reis, Isaías, Jonas e Naum'],['Babilônia','cerca de 626 a 539 a.C.; Jeremias, Ezequiel e Daniel'],['Pérsia','539 a 331 a.C.; Esdras, Neemias, Ester, Ageu, Zacarias e Malaquias'],['Grécia','331 a 63 a.C.; o período entre os dois Testamentos'],['Roma','a partir de 63 a.C.; os Evangelhos, Atos e as cartas']],
@@ -2571,9 +2572,9 @@ const ILUS=[
   ${ILT(20,222,'Árvore simplificada','class="xs mu"')}`)}},
 {id:'objetos-jesus',b:39,ch:[5],t:'Objetos citados por Jesus',ref:'Mateus 5:15, 9:17, 13:33 e 18:6',sub:'Coisas do dia a dia que aparecem nos ensinos de Jesus.',
  txt:[['Mateus 5:15','Nem se acende a lâmpada para se pôr debaixo de um cesto, mas sim na luminária, e ilumina a todos quantos estão na casa.'],['Mateus 9:17','Nem põem vinho novo em odres velhos; pois senão os odres se rompem, o vinho se derrama, e os odres se perdem; mas põem o vinho novo em odres novos, e ambos juntamente se conservam.'],['Mateus 13:33','Ele lhes disse outra parábola: O Reino dos céus é semelhante ao fermento que uma mulher tomou e misturou em três medidas de farinha, até que tudo ficasse fermentado.'],['Mateus 18:6','Mas qualquer um que conduzir ao pecado a um destes pequeninos que creem em mim, melhor lhe fora que uma grande pedra de moinho lhe fosse pendurada ao pescoço, e se afundasse no fundo do mar.']],
- med:[['Lâmpada de barro','cabe na palma da mão, cerca de 8 a 10 cm'],['Cesto de medir (Mt 5:15)','cerca de 8,7 litros'],['Odre','pele de cabra costurada, para vinho ou água'],['Três medidas de farinha (Mt 13:33)','cerca de 40 litros'],['Grande pedra de moinho (Mt 18:6)','girada por um jumento; centenas de quilos']],
- cmp:['A lâmpada de azeite iluminava pouco: por isso era posta no alto, na luminária, para clarear a casa toda.','O vinho novo ainda fermenta e solta gás; o odre velho, já esticado e seco, rasgava.','Quarenta litros de farinha davam pão para mais de cem pessoas: o pouco fermento alcança tudo.'],
- nota:'Medidas aproximadas, tiradas de objetos encontrados pela arqueologia. A palavra grega de Mateus 5:15 é módios, uma medida de grãos de cerca de 8,7 litros, que outras traduções chamam de "alqueire". Em Mateus 18:6, o texto grego fala da mó "de jumento", a pedra grande de um moinho movido por animal, e não a pequena pedra de moer da casa.',
+ med:[['Lâmpada de barro','cabe na palma da mão, cerca de 8 a 10 cm'],['Cesto de medir (Mt 5:15)','cerca de 8,7 litros'],['Odre','pele de cabra costurada, para vinho ou água'],['Três medidas de farinha (Mt 13:33)','cerca de 22 a 40 litros, conforme a estimativa'],['Grande pedra de moinho (Mt 18:6)','girada por um jumento; centenas de quilos']],
+ cmp:['A lâmpada de azeite iluminava pouco: por isso era posta no alto, na luminária, para clarear a casa toda.','O vinho novo ainda fermenta e solta gás; o odre velho, já esticado e seco, rasgava.','Essa quantidade de farinha dava pão para dezenas de pessoas, talvez mais de cem: o pouco fermento alcança tudo.'],
+ nota:'Medidas aproximadas, tiradas de objetos encontrados pela arqueologia. A palavra grega de Mateus 5:15 é módios, uma medida de grãos de cerca de 8,7 litros, que outras traduções chamam de "alqueire". As três medidas de Mateus 13:33 (em grego, sata; em hebraico, seá) somam uma efa, cujo valor é estimado entre cerca de 22 e 40 litros. Em Mateus 18:6, o texto grego fala da mó "de jumento", a pedra grande de um moinho movido por animal, e não a pequena pedra de moer da casa.',
  svg:()=>ILSVG(`<path d="M20 170h320" class="ln"/>
  <path d="M30 160c0-14 34-16 44-6l10-4-6 10c-4 8-44 10-48 0z" fill="#c98a52"/><circle cx="52" cy="154" r="3" fill="#7d5330"/><path d="M84 150c4-8 2-14-2-18c0 6-6 8-2 18z" fill="#ff9a3d"/>
  ${ILT(56,186,'Lâmpada','text-anchor="middle" class="xs"')}${ILT(56,198,'8 a 10 cm','text-anchor="middle" class="xs mu"')}
@@ -3203,6 +3204,7 @@ $('nt-l').addEventListener('click',async e=>{const b=e.target.closest('.nt-it');
 /* ---------- novidades (sininho) ---------- */
 // Para avisar algo novo: acrescente no topo desta lista e publique. id único; tipo 'att' (atualização) ou 'aviso'.
 const NOVIDADES=[
+  {id:'n20261219i',d:'2026-12-19',tipo:'att',t:'Ilustrações revisadas',l:['Jeremias, Ezequiel, Daniel, Jonas e Mateus revisados: a planta do templo de Ezequiel agora está em escala, com o pátio interno de 100 côvados e o altar no centro.']},
   {id:'n20261219h',d:'2026-12-19',tipo:'att',t:'Ilustrações revisadas',l:['2 Crônicas, Esdras, Neemias, Ester, Salmos, Provérbios e Isaías revisados: o muro em 52 dias com os nomes das portas como na Bíblia Livre, o salmo 119 e os profetas na linha do tempo.']},
   {id:'n20261219g',d:'2026-12-19',tipo:'att',t:'Ilustrações revisadas',l:['Juízes, Rute, 1 Samuel, 1 Reis e 2 Reis revisados: trono de Salomão, túnel de Ezequias, templo, fuga de Davi, ciclo dos juízes e de Rute a Davi.']},
   {id:'n20261219f',d:'2026-12-19',tipo:'att',t:'Versículo do dia e ilustrações',l:['O cartão do versículo do dia ganhou um fundo com textura suave, na mesma cor.','Ilustrações de Levítico, Números, Deuteronômio e Josué revisadas: festas de Israel, as cinco ofertas, Dia da Expiação e cidades de refúgio.']},
@@ -3339,7 +3341,7 @@ $('o-list').addEventListener('click',e=>{const b=e.target.closest('button');if(!
 /* ---------- modo de teste e cópia de segurança ---------- */
 $('h-test').hidden=TI>=0;
 /* ---------- atualização automática ---------- */
-const APP_V='20261219055204';
+const APP_V='20261219055824';
 async function checkUpd(){
   if(APP_V==='dev'||!/^https?:/.test(location.protocol))return;
   try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const {v}=await r.json();
