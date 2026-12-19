@@ -750,6 +750,7 @@ h3{font-size:18px;font-weight:700}
       <p class="msec">Ajustes</p>
     <div class="card"><h3>Aparência</h3><p class="lbl" style="margin:4px 0 12px">No automático, o app fica claro ou escuro conforme o ajuste do celular.</p><div class="trsel" id="tema-sel" role="group" aria-label="Aparência do app"><button data-tema="auto">Automático</button><button data-tema="light">Claro</button><button data-tema="dark">Escuro</button></div></div>
     <div class="card"><h3>Tradução da Bíblia</h3><p class="lbl" style="margin:4px 0 12px">Vale para a leitura do plano, a leitura livre e a pesquisa. O versículo do dia e as ilustrações continuam na Bíblia Livre.</p><div class="trsel" id="trsel-cfg" role="group" aria-label="Tradução da Bíblia"><button data-tr="blivre">Bíblia Livre</button><button data-tr="kja">King James (KJA)</button></div><p class="lbl kcr" style="margin:10px 0 0">Uso do texto da Bíblia King James Atualizada (c) Copyright desde 1999, sob permissão contratual da Sociedade Bíblica Ibero-Americana &amp; Abba Press - www.bibliakingjames.com.br e www.abbapress.com.br</p></div>
+    <div class="card" id="vz-card" hidden><h3>Voz do narrador</h3><p class="lbl" style="margin:4px 0 12px">A voz que lê a Bíblia em "Ouvir a leitura". As opções são as vozes em português que este celular tem. Toque em Testar para ouvir.</p><div class="vz-l" id="vz-l" role="radiogroup" aria-label="Voz do narrador"></div><p class="lbl" id="vz-ajuda" style="margin:12px 0 0"></p></div>
     <div class="card"><label class="row" style="justify-content:space-between;cursor:pointer;flex-wrap:nowrap;gap:14px"><span><h3 style="margin:0;display:flex;align-items:center;gap:8px"><svg id="som-ic" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" style="flex:none"><path d="M4 9h4l5-4v14l-5-4H4z" fill="var(--hot)"/><g id="som-on" fill="none" stroke="var(--hot)" stroke-width="2" stroke-linecap="round"><path d="M16 9.5a3.5 3.5 0 0 1 0 5"/><path d="M18.5 7a7 7 0 0 1 0 10"/></g><g id="som-off" hidden stroke="var(--mute)" stroke-width="2" stroke-linecap="round"><path d="M16 9.5l5 5M21 9.5l-5 5"/></g></svg>Sons do app</h3><span class="lbl" style="display:block;margin-top:4px">Toque ao marcar a leitura, ao ganhar conquistas, ao subir de nível e na Carta para mim. Com o iPhone no silencioso, o som pode não tocar.</span></span><input type="checkbox" id="pf-som" style="width:26px;height:26px;flex:none;accent-color:var(--hot)"></label></div>
     <div class="card"><h3>Tamanho da letra da leitura</h3><p class="lbl" style="margin:4px 0 12px">Ajuste o texto bíblico para ler com conforto.</p>
       <div class="row" style="justify-content:space-between"><button class="btn line" id="fs-m" style="color:var(--hot);min-width:64px" aria-label="Diminuir letra">A−</button><span id="fs-prev" style="font-family:Literata,Georgia,serif;flex:1;text-align:center">No princípio criou Deus os céus e a terra.</span><button class="btn line" id="fs-p" style="color:var(--hot);min-width:64px;font-size:20px" aria-label="Aumentar letra">A+</button></div></div>
@@ -931,6 +932,9 @@ h3{font-size:18px;font-weight:700}
 .ou-c{display:flex;align-items:center;justify-content:center;gap:12px}.ou-c button{flex:none;width:46px;height:46px;border-radius:50%;border:0;background:var(--soft);color:var(--ink);display:grid;place-items:center;cursor:pointer;padding:0}.ou-c button svg{width:20px;height:20px}
 #ou-pp{width:60px;height:60px;background:var(--hot);color:#fff}#ou-pp svg{width:26px;height:26px}#ou-r{width:auto;min-width:56px;padding:0 10px;border-radius:999px;font:800 14px Outfit,sans-serif}
 body:has(.sheet.ou.on) .toast{bottom:calc(158px + env(safe-area-inset-bottom))}
+.vz-l{display:flex;flex-direction:column;gap:8px}.vz-i{display:flex;align-items:center;gap:10px;background:var(--bg);border:2px solid var(--line);border-radius:14px;padding:8px 8px 8px 12px}.vz-i.on{border-color:var(--hot)}
+.vz-s{flex:1;min-width:0;display:flex;align-items:center;gap:10px;border:0;background:none;color:var(--ink);font:inherit;text-align:left;padding:4px 0;cursor:pointer;min-height:40px}.vz-s i{flex:none;width:20px;height:20px;border-radius:50%;border:2px solid var(--mute)}.vz-i.on .vz-s i{border:6px solid var(--hot)}
+.vz-s b{display:block;font-size:15px}.vz-s small{display:block;font-size:12.5px;color:var(--mute)}.vz-t{flex:none;border:0;background:var(--soft);color:var(--hot);font:700 14px Outfit,sans-serif;min-height:38px;padding:0 14px;border-radius:999px;cursor:pointer}
 .vs{cursor:pointer;border-radius:6px;transition:background .2s}.vs:hover,.vs:focus{background:var(--soft);outline:none}
 .hint{margin:0 0 6px}
 .intro{background:var(--ink);color:var(--bg);border-radius:24px;padding:20px;margin:26px 0 8px}
@@ -1655,9 +1659,25 @@ const OU_R=[0.8,1,1.2,1.5];let ouR=1;try{const r=+localStorage.getItem('cig-ou-r
 const ouOk=()=>'speechSynthesis' in window&&typeof SpeechSynthesisUtterance!=='undefined';
 const OU_PP={play:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>',pause:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z" fill="currentColor"/></svg>'};
 function ouVozes(){try{return speechSynthesis.getVoices()||[]}catch(e){return []}}
-function ouVoz(){const pt=ouVozes().filter(v=>/^pt/i.test(v.lang));if(!pt.length)return null;const br=pt.filter(v=>/^pt[-_]BR/i.test(v.lang)),L=br.length?br:pt;
-  return L.find(v=>/luciana/i.test(v.name))||L.find(v=>/google/i.test(v.name))||L.find(v=>v.localService)||L[0]}
-if(ouOk()){ouVozes();try{speechSynthesis.onvoiceschanged=()=>{OU.v=null}}catch(e){}}
+function ouVoz(){const pt=ouVozes().filter(v=>/^pt/i.test(v.lang));if(!pt.length)return null;let esc0='';try{esc0=localStorage.getItem('cig-ou-vz')||''}catch(e){}const ch=esc0&&pt.find(v=>v.voiceURI===esc0);if(ch)return ch;const br=pt.filter(v=>/^pt[-_]BR/i.test(v.lang)),L=br.length?br:pt;
+  const Q=v=>/premium/i.test(v.voiceURI+v.name)?2:/enhanced|aprimorad/i.test(v.voiceURI+v.name)?1:0,mx=Math.max(...L.map(Q)),M=L.filter(v=>Q(v)===mx);
+  return M.find(v=>/luciana/i.test(v.name))||M.find(v=>/google/i.test(v.name))||M.find(v=>v.localService)||M[0]}
+/* voz do narrador nas Configurações (19/12/2026, pedido do Roger): lista as vozes em português do aparelho (o navegador não informa se a voz é feminina ou masculina), com Testar; a escolha fica em cig-ou-vz, só no aparelho */
+function vzLista(){const m=new Map();ouVozes().filter(v=>/^pt/i.test(v.lang)).forEach(v=>{if(!m.has(v.voiceURI))m.set(v.voiceURI,v)});
+  return [...m.values()].sort((a,b)=>(/^pt[-_]BR/i.test(b.lang)-/^pt[-_]BR/i.test(a.lang))||a.name.localeCompare(b.name))}
+const vzQual=v=>/premium/i.test(v.voiceURI+v.name)?'Premium':/enhanced|aprimorad/i.test(v.voiceURI+v.name)?'Aprimorada':'';
+const vzPais=v=>/^pt[-_]BR/i.test(v.lang)?'Brasil':/^pt[-_]PT/i.test(v.lang)?'Portugal':'Português';
+const vzNome=v=>v.name.replace(/\s*\((?:aprimorad[ao]|enhanced|premium)\)/i,'').trim();
+function rVz(){const c=$('vz-card');if(!c)return;if(!ouOk()){c.hidden=true;return}c.hidden=false;const L=vzLista();let cur='';try{cur=localStorage.getItem('cig-ou-vz')||''}catch(e){}
+  if(cur&&!L.some(v=>v.voiceURI===cur))cur='';const auto=ouVoz();
+  const item=(id,t,sub,on)=>`<div class="vz-i${on?' on':''}"><button class="vz-s" role="radio" aria-checked="${on}" data-vz="${esc(id)}"><i></i><span><b>${esc(t)}</b><small>${esc(sub)}</small></span></button><button class="vz-t" data-vzt="${esc(id)}">Testar</button></div>`;
+  $('vz-l').innerHTML=L.length?item('','Automática',auto?`Usa ${vzNome(auto)}`:'Escolhe a melhor voz do aparelho',!cur)+L.map(v=>item(v.voiceURI,vzNome(v),[vzPais(v),vzQual(v)].filter(Boolean).join(' · '),cur===v.voiceURI)).join(''):'<p class="lbl" style="margin:0">Este celular ainda não mostrou nenhuma voz em português.</p>';
+  $('vz-ajuda').textContent=(L.length<2?'Só há uma voz por enquanto. ':'')+'Para ter mais vozes no iPhone, abra Ajustes, busque por "Vozes", toque em Português (Brasil) e baixe uma voz Aprimorada. Depois feche o app e abra de novo. Algumas vozes baixadas podem não aparecer aqui. No Android, as vozes vêm do serviço de texto para fala do celular.'}
+function vzTesta(id){try{speechSynthesis.cancel()}catch(e){}const v=id?vzLista().find(x=>x.voiceURI===id):ouVoz();const u=new SpeechSynthesisUtterance('No princípio criou Deus os céus e a terra.');u.lang=v?v.lang:'pt-BR';if(v)u.voice=v;u.rate=ouR;speechSynthesis.speak(u)}
+document.addEventListener('click',e=>{const s=e.target.closest('[data-vz]'),t=e.target.closest('[data-vzt]');
+  if(s){const id=s.dataset.vz;try{id?localStorage.setItem('cig-ou-vz',id):localStorage.removeItem('cig-ou-vz')}catch(e){}OU.v=null;rVz();if(OU.on&&OU.play)ouFala();toast('Voz do narrador escolhida')}
+  else if(t)vzTesta(t.dataset.vzt)});
+if(ouOk()){ouVozes();try{speechSynthesis.onvoiceschanged=()=>{OU.v=null;rVz()}}catch(e){}}
 const OU_N={'1':['Primeiro','Primeira'],'2':['Segundo','Segunda'],'3':['Terceiro','Terceira']};
 function ouCap(t){const m=String(t).match(/^(?:([123]) )?(.+?) (\d+)$/);if(!m)return t;const [,n,nm,c]=m;if(nm==='Salmos')return `Salmo ${c}.`;
   return `${n?OU_N[n][/Coríntios|Tessalonicenses|Pedro/.test(nm)?1:0]+' ':''}${nm}, capítulo ${c}.`}
@@ -1676,7 +1696,7 @@ function ouMarca(){if(OU.cur)OU.cur.classList.remove('ou-cur');const it=OU.q[OU.
 async function ouLock(){try{if(navigator.wakeLock&&OU.play&&!OU.wl&&!document.hidden){OU.wl=await navigator.wakeLock.request('screen');OU.wl.addEventListener('release',()=>{OU.wl=null})}}catch(e){OU.wl=null}}
 function ouSolta(){try{OU.wl&&OU.wl.release()}catch(e){}OU.wl=null}
 function ouFala(){const g=++OU.g,it=OU.q[OU.i];if(!it)return ouFim();ouMarca();ouUi();
-  const u=new SpeechSynthesisUtterance(it.t);u.lang='pt-BR';const v=OU.v||(OU.v=ouVoz());if(v)u.voice=v;u.rate=ouR;
+  const u=new SpeechSynthesisUtterance(it.t);const v=OU.v||(OU.v=ouVoz());u.lang=v?v.lang:'pt-BR';if(v)u.voice=v;u.rate=ouR;
   u.onend=()=>{if(g!==OU.g||!OU.play)return;OU.i++;ouFala()};
   u.onerror=e=>{if(g!==OU.g||!OU.play||/interrupted|canceled/.test(e.error||''))return;OU.play=false;ouSolta();ouUi();toast('O áudio parou. Toque no play para continuar.')};
   const go=()=>{if(g===OU.g&&OU.play)speechSynthesis.speak(u)};
@@ -1703,7 +1723,7 @@ document.addEventListener('visibilitychange',()=>{if(!OU.on)return;if(document.h
 /* texto trocado (outra tradução, outro capítulo, reabrir) encerra o áudio */
 new MutationObserver(()=>ouStop()).observe($('sh-text'),{childList:true});
 function ouBtn(){$('ou-w').hidden=!ouOk();$('ou-go').classList.toggle('kja',trCur()==='kja')}
-ouBtn();
+ouBtn();rVz();setTimeout(rVz,1500);
 
 function chkDia(i){if(isRead(i))return setRead(i,false);if(!podeDia(i)){const d=dayDate(i);return toast(`Esta leitura fica disponível em ${pad(d.getDate())}/${pad(d.getMonth()+1)}.`)}openDay(i);toast(LEIA)}
 
@@ -3520,6 +3540,7 @@ $('nt-l').addEventListener('click',async e=>{const b=e.target.closest('.nt-it');
 /* ---------- novidades (sininho) ---------- */
 // Para avisar algo novo: acrescente no topo desta lista e publique. id único; tipo 'att' (atualização) ou 'aviso'.
 const NOVIDADES=[
+  {id:'n20261219za',d:'2026-12-19',tipo:'att',t:'Escolha a voz do narrador',l:['Na engrenagem, em Configurações, o novo item "Voz do narrador" mostra as vozes em português do seu celular. Toque em Testar para ouvir e escolha a que preferir.','No iPhone dá para baixar vozes mais naturais: abra Ajustes, busque por "Vozes", toque em Português (Brasil) e baixe uma voz Aprimorada.']},
   {id:'n20261219z',d:'2026-12-19',tipo:'att',t:'Ouça a leitura do dia',l:['Na leitura, toque em "Ouvir a leitura" e o celular lê o texto em voz alta, destacando o versículo que está sendo lido.','Na barra de baixo você pausa, volta ou avança um versículo e muda a velocidade da voz.','O áudio usa a voz do próprio celular e funciona na Bíblia Livre. Deixe a tela acesa e o app aberto enquanto ouve.','Para concluir, continua valendo chegar ao fim do texto e tocar em "Concluí esta leitura".']},
   {id:'n20261219y',d:'2026-12-19',tipo:'att',t:'Vidas para proteger a sequência',l:['Cada pessoa tem 3 vidas, que aparecem como coraçõezinhos no card da sequência.','Ficou um dia sem ler? No dia seguinte o app pergunta se você quer usar uma vida: leia hoje a leitura de ontem e a de hoje, até a meia-noite, e a sequência continua.','A vida só é descontada quando você conclui as duas leituras. Ela cobre só um dia perdido.','A cada 30 dias seguidos você recupera uma vida, até 3. Em 1º de janeiro todos começam com 3.']},
   {id:'n20261219x',d:'2026-12-19',tipo:'att',t:'Perfil mais limpo',l:['Quando faltar alguma informação no perfil, aparece um cartão só, "Complete seu perfil", mostrando o que falta. Toque nele para ir direto ao item.']},
@@ -3673,7 +3694,7 @@ $('o-list').addEventListener('click',e=>{const b=e.target.closest('button');if(!
 /* ---------- modo de teste e cópia de segurança ---------- */
 $('h-test').hidden=TI>=0;
 /* ---------- atualização automática ---------- */
-const APP_V='20261219122749';
+const APP_V='20261219123841';
 async function checkUpd(){
   if(APP_V==='dev'||!/^https?:/.test(location.protocol))return;
   try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const {v}=await r.json();

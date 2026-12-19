@@ -214,3 +214,10 @@ Revisão das ilustrações de Juízes, Rute, 1 Samuel, 1 Reis e 2 Reis (os 31 ve
 ## Correção nos grifos (19/12/2026, a pedido do Roger), sem mudança no Firestore
 
 - Ao trocar a cor de um versículo já grifado, a tela removia só as classes `hl-y`, `hl-g` e `hl-b`; com roxo, rosa, vermelho ou laranja a cor antiga ficava até reabrir a leitura. Agora remove as 7 (`Object.keys(HLC)`, no clique de `#vsm .sw`). Os dados salvos já estavam certos.
+
+## Voz do narrador (19/12/2026, a pedido do Roger), sem mudança no Firestore
+
+- Configurações (engrenagem), card "Voz do narrador" (`#vz-card`) logo depois da tradução: lista as vozes em português do aparelho (Brasil primeiro, depois Portugal), com a qualidade (Aprimorada ou Premium) quando o nome ou o voiceURI indica, e um botão Testar que lê Gn 1:1 na velocidade escolhida.
+- Opção "Automática" (padrão): prefere a voz de melhor qualidade e, entre as iguais, Luciana ou Google. A escolha fica em `cig-ou-vz` (voiceURI), só no aparelho. Mudar a voz durante o áudio troca na hora.
+- O navegador não informa o gênero da voz, então não há "Feminina/Masculina": aparecem os nomes. Texto de ajuda para baixar vozes no iPhone (Ajustes, buscar "Vozes", Português (Brasil), voz Aprimorada).
+- `ouFala` usa o idioma da voz escolhida (pt-BR ou pt-PT). Novidade no sininho.
