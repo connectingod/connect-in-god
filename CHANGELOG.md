@@ -193,3 +193,12 @@ Revisão das ilustrações de Juízes, Rute, 1 Samuel, 1 Reis e 2 Reis (os 31 ve
 ## Perfil: cartão "Complete seu perfil" (19/12/2026, a pedido do Roger), sem mudança no Firestore
 
 - Em "Sobre mim", os avisos tracejados "Escolha seu personagem favorito" e "Informe a data do seu batismo" saíram. No lugar, quando falta algo, aparece um cartão só (`.pfab-c`, em `rPfAb`) com anel de progresso (ex.: 2/4), a lista do que falta (foto, nome e apelido, personagem favorito, data do batismo) e toque que abre o primeiro item que falta. Preenchidos, personagem e batismo continuam aparecendo como cartões.
+
+## Atualização de 19/12/2026 (manhã, a pedido do Roger), sem mudança no Firestore
+
+- Vidas da sequência (`S.vd`, funções `vd*` logo depois de `streak`): até 3 vidas por pessoa. Se ficou só ontem sem ler e tinha 2 dias seguidos ou mais até anteontem, `greet2` mostra "Sua sequência está em risco" (`vdAsk`) com "Usar uma vida" e "Agora não". O card `#h-vd` na Hoje continua oferecendo a vida durante o dia e, em uso, mostra o progresso ("1 de 2 leituras", ou capítulos no plano ajustado) com "Ler agora" (`vdAbrir`).
+- Regra: duas leituras do plano concluídas no mesmo dia (`S.vd.hj` registra os dias do plano concluídos hoje). No plano ajustado, a leitura de hoje fica dobrada (`vdAjExt` acrescenta capítulos com o mesmo peso). Ao concluir, `vdFim` coloca ontem em `S.days`, desconta a vida e mostra "Sequência mantida!" e a conquista de sequência que tiver passado. Só cobre 1 dia, só no dia seguinte; se passar da meia-noite, nada é descontado.
+- Recupera 1 vida a cada 30 dias seguidos (`vdRec`), até 3. `reset27` volta para 3 em 1º/1/2027.
+- Corações no card da sequência (`#s-vd`); com a vida oferecida ou em uso, o card mostra a sequência que está em risco. Conquistas ganhou o indicador "Vidas".
+- Fica no aparelho e no backup Google; nada no Firestore.
+
