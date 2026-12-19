@@ -16,6 +16,16 @@ Registro das mudanças já publicadas, por data. O guia de trabalho fica em `CLA
 - Versículo do dia revisado: trechos que dependiam do contexto viraram faixas.
 - Palavra da semana: vídeo de 14/12 no ar até 31/12/2026 às 22h.
 
+## Atualização de 19/12/2026 (fim da tarde, a pedido do Roger), sem mudança no Firestore
+
+- Visual mais moderno em Hoje, Plano, Notificações, Objetivos e Pesquisar.
+- Hoje: aviso "Modo de teste" com fundo suave, ícone e botão de fechar (`cig-testb-x`); cartão do dia em degradê, círculo amarelo afastado do texto, setas visíveis sobre o amarelo, "Novo livro" como etiqueta (`hSubNb`); divisória no cartão de sequência e nível; cartões de jejum e de vida com borda fina e fundo levemente colorido; degradê fixo atrás da barra inferior (`body::after`).
+- Barras de progresso com trilha neutra (antes tom de laranja).
+- Plano: linhas mais baixas, números neutros, dias lidos em verde suave, atrasados em vermelho claro, hoje em amarelo; cabeçalho do mês com leituras feitas e barra (`pm-h`); fade na lista de meses.
+- Notificações: agrupadas por data (`nvDia`: Hoje, Ontem, "19 de dezembro"); etiqueta só para aviso ou nova.
+- Objetivos: texto em linha inteira, botões de status menores com ícone, lixeira no lugar do X; campo e botão "+" na mesma linha.
+- Pesquisar: lupa no campo, interruptor em "Só a palavra inteira", nomes dos temas na cor do texto (antes laranja) e cartões com cantos e altura ajustados. Ícones por tema foram testados e descartados a pedido do Roger.
+
 ## Atualização de 19/12/2026 (madrugada, a pedido do Roger), sem mudança no Firestore
 
 Revisão das ilustrações de Juízes, Rute, 1 Samuel, 1 Reis e 2 Reis (os 31 versículos citados conferem com books/*.json; distâncias recalculadas).
