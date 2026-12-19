@@ -122,3 +122,11 @@ Revisão das ilustrações de Juízes, Rute, 1 Samuel, 1 Reis e 2 Reis (os 31 ve
 - Caixas de números do topo (dias seguidos, maior sequência, leituras) em cinza neutro (`#f7f2ef` / `#2c2431`), sem o tom avermelhado do modo escuro.
 - Corrigido o espaçamento: os cartões de personagem e batismo ficavam colados (`#pf-ab` agora é grid com gap de 10px).
 - Regras escopadas em `#v-perfil`; a variável global `--soft` não mudou, então as outras telas ficam iguais.
+
+## Perfil mais elegante (19/12/2026, a pedido do Roger), sem mudança no Firestore
+
+- Números do topo (dias seguidos, maior sequência, leituras) num bloco só, com divisórias finas; números em 24px; em tela estreita o rótulo quebra em duas linhas (`text-wrap:balance`), sem cortar.
+- Cartões do perfil sem borda; no modo claro, sombra leve (`--pfsh`, `--pfsh2`). Cabeçalho também sem borda.
+- Rótulos de "Sobre mim" em maiúsculas pequenas com espaçamento; só o do versículo de vida fica laranja, personagem e batismo em `--mute`.
+- Versículo de vida: "Criar card" virou botão cheio arredondado (`.pfb`) e "Trocar versículo" botão só de texto (`.pfl`); mesmos `id` e `data-lp`.
+- Tudo escopado em `#v-perfil`.

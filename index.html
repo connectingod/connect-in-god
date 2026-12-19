@@ -500,6 +500,23 @@ h3{font-size:18px;font-weight:700}
   #v-perfil .pfab-r{background:var(--card);border:1px solid var(--line)}
   #v-perfil .pfab-i{background:light-dark(color-mix(in srgb,var(--hot) 10%,#fff),color-mix(in srgb,var(--hot) 16%,#221b27))}
   #v-perfil .pfab-e{background:var(--card)}
+  /* Perfil elegante (19/12/2026): menos bordas, números num bloco só, rótulos discretos, botões leves */
+  #v-perfil{--pfsh:light-dark(0 1px 2px rgba(60,30,20,.05),0 0 0 transparent);--pfsh2:light-dark(0 6px 22px rgba(60,30,20,.07),0 0 0 transparent)}
+  #v-perfil .card.pfhd{border:0;box-shadow:var(--pfsh),var(--pfsh2)}
+  #v-perfil .pfst{gap:0;background:light-dark(#f7f2ef,#2a2230);border-radius:18px;padding:12px 0;margin-top:16px}
+  #v-perfil .pfst div{background:none;border-radius:0;padding:2px 4px;position:relative}
+  #v-perfil .pfst div+div::before{content:"";position:absolute;left:0;top:8px;bottom:8px;width:1px;background:light-dark(#e6dcd6,#3d3343)}
+  #v-perfil .pfst b{font-size:24px;letter-spacing:-.01em}
+  #v-perfil .pfst span{font-size:12px;line-height:1.25;text-wrap:balance}
+  #v-perfil .pfab .life{border:0;padding:18px 18px 14px;border-radius:20px}
+  #v-perfil .pfab .life small,#v-perfil .pfab-r small{display:block;line-height:1.45;font-size:11.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+  #v-perfil .pfab-r small{color:var(--mute)}
+  #v-perfil .pfab .life p{margin:8px 0 14px}
+  #v-perfil .pfab .life .row{align-items:center;gap:6px!important}
+  #v-perfil .pfb{min-height:40px;border-radius:999px;padding:0 18px;font-size:15px}
+  #v-perfil .pfl{background:none;border:0;min-height:40px;padding:0 12px;font:700 15px Outfit,sans-serif;color:var(--hot)}
+  #v-perfil .pfab-r{border:0;border-radius:20px;padding:14px 16px;box-shadow:var(--pfsh),var(--pfsh2)}
+  #v-perfil .pfab-r b{margin-top:2px}
   </style>
   <!-- OBJETIVOS -->
   <section class="view" id="v-cartas">
@@ -3093,7 +3110,7 @@ function rPfAb(){const k=S.prof.pers,pn=persNome(k),b=/^\d{4}-\d{2}-\d{2}$/.test
   Object.entries(sm).forEach(([i,t])=>{const e=$(i);if(e)e.textContent=t})}
 $('pf-ab').addEventListener('click',e=>{const b=e.target.closest('[data-pfx]');if(!b)return;const d=document.querySelectorAll('.pfx')[+b.dataset.pfx-1];if(d){d.open=true;d.scrollIntoView({behavior:'smooth',block:'center'})}});
 document.querySelectorAll('.pfx').forEach(d=>d.addEventListener('toggle',()=>{if(d.open)document.querySelectorAll('.pfx').forEach(o=>{if(o!==d)o.open=false})}));
-function rProf(){temaAp();document.documentElement.style.setProperty('--rfs',(S.prof.fs||18)+'px');$('fs-prev').style.fontSize=(S.prof.fs||18)+'px';if(document.activeElement!==$('pf-bat'))$('pf-bat').value=S.prof.bat||'';const L=S.prof.life;$('pf-life').innerHTML=L?`<div class="life"><small>Meu versículo de vida · ${NAMES[L.b]} ${L.c}:${L.n}${L.tr==='kja'?' · KJA':''}</small><p>${esc(L.t)}</p><div class="row" style="gap:8px"><button class="btn line" id="life-card" style="color:var(--hot);min-height:40px">Criar card</button><button class="btn line" data-lp="1" style="color:var(--hot);min-height:40px">Trocar versículo</button></div></div>`:`<div class="life"><small>Meu versículo de vida</small><p style="font-style:normal;font-family:Outfit,sans-serif;font-size:15px">Escolha o versículo que marca a sua vida com Deus.</p><button class="btn hot" data-lp="1" style="min-height:42px">Escolher versículo</button></div>`;avatar($('tav'));$('tav').style.setProperty('--lvc',(LVS[lvOf(xpTot())]||LVS[0])[0]);avatar($('pf'));rPfHd();const n=nm()||acName;$('hello').textContent=n?`Olá, ${n}!`:'Olá!';if(document.activeElement!==$('pf-name'))$('pf-name').value=S.prof.name||'';if(document.activeElement!==$('pf-full'))$('pf-full').value=S.prof.full||'';if(document.activeElement!==$('pf-pers-sel'))$('pf-pers-sel').value=S.prof.pers||'';if(document.activeElement!==$('pf-pers-w'))$('pf-pers-w').value=S.prof.persW||'';$('pf-som').checked=S.prof.som!==false;$('som-on').hidden=S.prof.som===false;$('som-off').hidden=S.prof.som!==false;rPers()}
+function rProf(){temaAp();document.documentElement.style.setProperty('--rfs',(S.prof.fs||18)+'px');$('fs-prev').style.fontSize=(S.prof.fs||18)+'px';if(document.activeElement!==$('pf-bat'))$('pf-bat').value=S.prof.bat||'';const L=S.prof.life;$('pf-life').innerHTML=L?`<div class="life"><small>Meu versículo de vida · ${NAMES[L.b]} ${L.c}:${L.n}${L.tr==='kja'?' · KJA':''}</small><p>${esc(L.t)}</p><div class="row" style="gap:8px"><button class="btn hot pfb" id="life-card" type="button">Criar card</button><button class="pfl" data-lp="1" type="button">Trocar versículo</button></div></div>`:`<div class="life"><small>Meu versículo de vida</small><p style="font-style:normal;font-family:Outfit,sans-serif;font-size:15px">Escolha o versículo que marca a sua vida com Deus.</p><button class="btn hot" data-lp="1" style="min-height:42px">Escolher versículo</button></div>`;avatar($('tav'));$('tav').style.setProperty('--lvc',(LVS[lvOf(xpTot())]||LVS[0])[0]);avatar($('pf'));rPfHd();const n=nm()||acName;$('hello').textContent=n?`Olá, ${n}!`:'Olá!';if(document.activeElement!==$('pf-name'))$('pf-name').value=S.prof.name||'';if(document.activeElement!==$('pf-full'))$('pf-full').value=S.prof.full||'';if(document.activeElement!==$('pf-pers-sel'))$('pf-pers-sel').value=S.prof.pers||'';if(document.activeElement!==$('pf-pers-w'))$('pf-pers-w').value=S.prof.persW||'';$('pf-som').checked=S.prof.som!==false;$('som-on').hidden=S.prof.som===false;$('som-off').hidden=S.prof.som!==false;rPers()}
 
 
 /* ---------- plano ajustado ----------
@@ -3212,6 +3229,7 @@ $('nt-l').addEventListener('click',async e=>{const b=e.target.closest('.nt-it');
 /* ---------- novidades (sininho) ---------- */
 // Para avisar algo novo: acrescente no topo desta lista e publique. id único; tipo 'att' (atualização) ou 'aviso'.
 const NOVIDADES=[
+  {id:'n20261219l',d:'2026-12-19',tipo:'att',t:'Perfil mais elegante',l:['Números do topo num bloco só, lado a lado.','Cartões sem bordas e rótulos mais discretos.','"Criar card" em destaque e "Trocar versículo" mais leve.']},
   {id:'n20261219k',d:'2026-12-19',tipo:'att',t:'Perfil mais leve',l:['Só o versículo de vida tem fundo colorido; os números, o personagem e o batismo ficam em fundo neutro.','Espaço entre os cartões de "Sobre mim" e visual mais limpo no modo escuro.']},
   {id:'n20261219j',d:'2026-12-19',tipo:'att',t:'Ilustrações revisadas',l:['Marcos, Lucas e João revisados: o mapa de Jerusalém mostra o Gólgota fora do muro, como diz Hebreus 13:12, e os mapas de Jerusalém e do mar da Galileia estão na proporção certa.']},
   {id:'n20261219i',d:'2026-12-19',tipo:'att',t:'Ilustrações revisadas',l:['Jeremias, Ezequiel, Daniel, Jonas e Mateus revisados: a planta do templo de Ezequiel agora está em escala, com o pátio interno de 100 côvados e o altar no centro.']},
@@ -3351,7 +3369,7 @@ $('o-list').addEventListener('click',e=>{const b=e.target.closest('button');if(!
 /* ---------- modo de teste e cópia de segurança ---------- */
 $('h-test').hidden=TI>=0;
 /* ---------- atualização automática ---------- */
-const APP_V='20261219061435';
+const APP_V='20261219062323';
 async function checkUpd(){
   if(APP_V==='dev'||!/^https?:/.test(location.protocol))return;
   try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const {v}=await r.json();
