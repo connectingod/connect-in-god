@@ -74,7 +74,9 @@ service cloud.firestore {
         && request.resource.data.data.size() < 1000000;
     }
     match /feedback/{id} {
-      allow read, delete: if isAdmin();
+      allow read: if isAdmin()
+        || (request.auth != null && resource.data.uid == request.auth.uid);
+      allow delete: if isAdmin();
       allow create: if request.auth != null
         && request.resource.data.keys().hasOnly(['uid','nome','apelido','tipo','texto','at','aparelho','versao','status'])
         && request.resource.data.keys().hasAll(['uid','nome','tipo','texto','at','status'])
@@ -95,8 +97,11 @@ service cloud.firestore {
         && request.resource.data.get('versao', '').size() <= 20
         && request.resource.data.at is int;
       allow update: if isAdmin()
-        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status'])
-        && request.resource.data.status in ['nova','lida','arquivada'];
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status','resp','respAt'])
+        && request.resource.data.status in ['nova','lida','arquivada']
+        && request.resource.data.get('resp', '') is string
+        && request.resource.data.get('resp', '').size() <= 1500
+        && request.resource.data.get('respAt', 0) is int;
     }
   }
 }
