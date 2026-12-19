@@ -1701,7 +1701,7 @@ function rVz(){const c=$('vz-card');if(!c)return;if(!ouOk()){c.hidden=true;retur
   if(cur&&!L.some(v=>v.voiceURI===cur))cur='';const auto=ouVoz();
   const item=(id,t,sub,on)=>`<div class="vz-i${on?' on':''}"><button class="vz-s" role="radio" aria-checked="${on}" data-vz="${esc(id)}"><i></i><span><b>${esc(t)}</b><small>${esc(sub)}</small></span></button><button class="vz-t" data-vzt="${esc(id)}">Testar</button></div>`;
   $('vz-l').innerHTML=L.length?item('','Automática',auto?`Usa ${vzNome(auto)}`:'Escolhe a melhor voz do aparelho',!cur)+L.map(v=>item(v.voiceURI,vzNome(v),[vzPais(v),vzQual(v)].filter(Boolean).join(' · '),cur===v.voiceURI)).join(''):'<p class="lbl" style="margin:0">Este celular ainda não mostrou nenhuma voz em português.</p>';
-  $('vz-hs').textContent=L.length===0?'Como baixar vozes em português':L.length===1?'Só há uma voz. Veja como baixar outras':'Quer voz masculina ou mais natural?';$('vz-ajuda').innerHTML='<ol><li>Abra <b>Ajustes</b> e busque por <b>Vozes</b>.</li><li>Toque em <b>Português</b> › <b>Português (Brasil)</b>.</li><li>Escolha uma voz e baixe a versão <b>Aprimorada</b> (ícone de nuvem).</li><li>Feche o app e abra de novo. A voz aparece nesta lista.</li></ol><p>As vozes da Siri não aparecem para o app. No Android, as vozes vêm do serviço de texto para fala do celular.</p>'}
+  $('vz-hs').textContent=L.length===0?'Como baixar vozes em português':L.length===1?'Só há uma voz. Veja como baixar outras':'Quer voz masculina ou mais natural?';$('vz-ajuda').innerHTML='<ol><li>Abra <b>Ajustes</b> e busque por <b>Vozes</b>.</li><li>Toque em <b>Português</b> › <b>Português (Brasil)</b>.</li><li>Escolha uma voz e baixe a versão <b>Aprimorada</b> (ícone de nuvem). Ela soa mais natural, com entonação parecida com a de uma pessoa; a que vem no celular é a compacta, mais robótica. Ocupa mais espaço, então baixe no Wi-Fi.</li><li>Feche o app e abra de novo. A voz aparece nesta lista.</li></ol><p>As vozes da Siri não aparecem para o app. No Android, as vozes vêm do serviço de texto para fala do celular.</p>'}
 function vzTesta(id){try{speechSynthesis.cancel()}catch(e){}const v=id?vzLista().find(x=>x.voiceURI===id):ouVoz();const u=new SpeechSynthesisUtterance('No princípio criou Deus os céus e a terra.');u.lang=v?v.lang:'pt-BR';if(v)u.voice=v;u.rate=ouR;speechSynthesis.speak(u)}
 document.addEventListener('click',e=>{const s=e.target.closest('[data-vz]'),t=e.target.closest('[data-vzt]');
   if(s){const id=s.dataset.vz;try{id?localStorage.setItem('cig-ou-vz',id):localStorage.removeItem('cig-ou-vz')}catch(e){}OU.v=null;rVz();if(OU.on&&OU.play)ouFala();toast('Voz do narrador escolhida')}
@@ -3738,7 +3738,7 @@ $('o-list').addEventListener('click',e=>{const b=e.target.closest('button');if(!
 /* ---------- modo de teste e cópia de segurança ---------- */
 {let tx=false;try{tx=localStorage.getItem('cig-testb-x')==='1'}catch(e){}$('h-test').hidden=TI>=0||tx;$('h-test-x').onclick=()=>{$('h-test').hidden=true;try{localStorage.setItem('cig-testb-x','1')}catch(e){}}}
 /* ---------- atualização automática ---------- */
-const APP_V='20261219205843';
+const APP_V='20261219210307';
 async function checkUpd(){
   if(APP_V==='dev'||!/^https?:/.test(location.protocol))return;
   try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const {v}=await r.json();

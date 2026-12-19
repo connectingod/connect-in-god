@@ -18,7 +18,7 @@ Registro das mudanças já publicadas, por data. O guia de trabalho fica em `CLA
 
 ## Atualização de 19/12/2026 (noite, ajuda das vozes), sem mudança no Firestore
 
-- Voz do narrador: o parágrafo de ajuda virou um item recolhível (`#vz-hp`, título em `#vz-hs`) com 4 passos para baixar vozes no iPhone (Ajustes › Vozes › Português (Brasil) › Aprimorada) e o aviso de que as vozes da Siri não aparecem para o app. O título muda conforme o número de vozes encontradas.
+- Voz do narrador: o parágrafo de ajuda virou um item recolhível (`#vz-hp`, título em `#vz-hs`) com 4 passos para baixar vozes no iPhone (Ajustes › Vozes › Português (Brasil) › Aprimorada) (com o motivo de indicar a Aprimorada: mais natural que a compacta; baixar no Wi-Fi) e o aviso de que as vozes da Siri não aparecem para o app. O título muda conforme o número de vozes encontradas.
 - Bíblia ilustrada: cartões sem o dia do plano (a aba é para consulta).
 
 ## Atualização de 19/12/2026 (noite, a pedido do Roger), sem mudança no Firestore
