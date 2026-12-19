@@ -79,7 +79,7 @@ setTimeout(()=>{if(!window.__gateHold){fim();st.hide()}},15000);
     <button class="gt-back" id="gt-back" type="button" aria-label="Voltar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
     <h2 id="gt-h2">Junte-se a nós</h2>
     <p class="gt-sub" id="gt-sub">Aproxime-se de Deus com seu plano de leitura diário.</p>
-    <label class="gt-ok"><input type="checkbox" id="gt-ck"><i aria-hidden="true"></i><span>Reconheço que este é um aplicativo baseado na fé cristã e concordo com a forma como meus dados são tratados, explicada em <button type="button" id="gt-priv">Privacidade e dados</button>. Se tenho menos de 18 anos, meu pai, mãe ou responsável sabe que uso o app.</span></label>
+    <label class="gt-ok"><input type="checkbox" id="gt-ck"><i aria-hidden="true"></i><span>Reconheço que este é um aplicativo baseado na fé cristã e concordo que meus dados do app fiquem salvos na minha conta (backup automático, que posso desativar nas Configurações) e com a forma como são tratados, explicada em <button type="button" id="gt-priv">Privacidade e dados</button>. Se tenho menos de 18 anos, meu pai, mãe ou responsável sabe que uso o app.</span></label>
     <button class="gt-g" id="gt-go" type="button" disabled><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg><span id="gt-gl">Continuar com o Google</span></button>
     <p class="gt-msg" id="gt-msg" hidden></p>
     <p class="gt-note">Usamos sua conta Google só para criar seu acesso e guardar seu progresso com segurança. Seu e-mail não aparece para outras pessoas do app.</p>
@@ -137,6 +137,7 @@ setTimeout(()=>{if(!window.__gateHold){fim();st.hide()}},15000);
 .av img,.pf img{width:100%;height:100%;object-fit:cover;display:block}
 .hi{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-weight:600;color:var(--ink)}
 .yr{background:var(--sun);color:#241a04;border-radius:10px;padding:1px 8px;font-size:15px;font-weight:800}
+#vv-cr.vv-cr{display:block;margin-top:10px;font-size:11px!important;font-weight:500!important;line-height:1.4;opacity:.72;letter-spacing:0;text-transform:none}
 .mode{font-size:13px;color:var(--mute);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px 11px;white-space:nowrap}
 .hi{font-size:15px;color:var(--mute);margin:0 0 12px}
 .view{display:none}.view.on{display:block;animation:in .25s ease}
@@ -242,7 +243,7 @@ h3{font-size:18px;font-weight:700}
   </style>
   <!-- HOJE -->
   <section class="view on" id="v-hoje">
-    <p class="hi"><span id="hello"></span> <span class="mode" id="mode" role="button" tabindex="0">Carregando…</span></p>
+    <p class="hi"><span id="hello"></span></p>
     <div class="testb" id="h-test" hidden><b>Modo de teste até 31/12.</b> Suas leituras marcadas serão zeradas em 1º de janeiro, quando o plano começa para valer.</div>
     <div class="card ora" id="h-ora" hidden></div>
     <div class="card hero">
@@ -257,7 +258,7 @@ h3{font-size:18px;font-weight:700}
     <button class="card hretro" id="h-retro" hidden></button>
     <div id="ct-slot-a"></div>
     <div class="card pv" id="h-pv" hidden></div>
-    <div class="card verse"><small>Versículo do dia</small><p id="vv"></p><small id="vr"></small><div class="row" style="margin-top:14px"><button class="btn" id="vv-card">Criar card para os stories</button></div></div>
+    <div class="card verse"><small>Versículo do dia</small><p id="vv"></p><small id="vr"></small><small id="vv-cr" class="vv-cr" hidden>Uso do texto da Bíblia King James Atualizada (c) Copyright desde 1999, sob permissão contratual da Sociedade Bíblica Ibero-Americana &amp; Abba Press - www.bibliakingjames.com.br e www.abbapress.com.br</small><div class="row" style="margin-top:14px"><button class="btn" id="vv-card">Criar card para os stories</button></div></div>
     <div class="card m27"><div class="row" style="justify-content:space-between;align-items:flex-end"><div><div class="lbl">Meu 2027</div><div class="big" id="k-pct"></div></div><div class="lbl" id="k-ch" style="text-align:right"></div></div><div class="bar"><i id="k-bar"></i></div><div id="k-book" style="margin-top:10px;font-size:15px"></div><button class="hobj" data-go="obj" id="h-obj"></button></div>
     <div id="ct-slot-b"><div class="card carta" id="h-carta"></div></div>
     <div class="card" id="cal-card" hidden><h3>Quer um lembrete todo dia?</h3><p class="lbl" style="margin:6px 0 12px">Coloque a leitura no calendário do seu celular e receba o aviso no horário que escolher.</p><div class="row"><button class="btn hot" data-go="lembrete">Criar lembrete</button><button class="btn line" id="cal-no" style="color:var(--mute)">Agora não</button></div></div>
@@ -398,6 +399,12 @@ h3{font-size:18px;font-weight:700}
   .pv h3{font-size:21px;margin:4px 0 4px}
   .pv p{color:var(--mute);font-size:14.5px;margin:0 0 12px}
   .pv video{display:block;width:100%;aspect-ratio:16/9;border-radius:16px;background:#000}
+  .pvso{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:12px}.pv.mini .pvso{margin:0;padding:0 16px 12px}
+  .pvs-b,.pvs-v{display:inline-flex;align-items:center;gap:5px;min-height:40px;padding:0 11px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:700 13.5px Outfit,sans-serif;white-space:nowrap}.pvs-v{border:0;background:none;color:var(--mute);padding:0 2px;margin-left:auto;font-weight:600}
+  .pvso svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}.pvs-b.on{color:#ff4d6d;border-color:#ff4d6d}.pvs-b.on svg{fill:#ff4d6d;stroke:#ff4d6d}
+  .pvc-it{padding:12px 0;border-bottom:1px solid var(--line)}.pvc-h{display:flex;justify-content:space-between;gap:10px;align-items:baseline}.pvc-h span{font-size:12px;color:var(--mute)}.pvc-it p,#pvc-b .pvc-it p{margin:6px 0 4px;font:16px/1.5 Outfit,sans-serif;white-space:pre-wrap;word-break:break-word}
+  .pvc-a{display:flex;gap:14px}.pvc-a button{background:none;border:0;padding:6px 0;color:var(--mute);font:600 13px Outfit,sans-serif}
+  .pvc-f{margin-top:16px}.pvc-f textarea{width:100%;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:16px/1.5 Outfit,sans-serif;padding:12px;resize:vertical;box-sizing:border-box}.pvc-fr{display:flex;justify-content:space-between;align-items:center;margin-top:8px}.pvc-rg{font-size:12.5px;line-height:1.5}
   .pv.mini{padding:0}.pv-mini{display:flex;align-items:center;gap:12px;width:100%;padding:12px 16px;background:none;border:0;color:inherit;font:inherit;text-align:left;cursor:pointer}.pv-ic svg{width:34px;height:34px;display:block}.pv-mini small{margin:0}.pv-mini b{display:block;font-size:15px}.pv-rv{margin-left:auto;color:var(--hot);font-weight:700;font-size:14.5px}
   .testb{border:2px dashed var(--hot);border-radius:16px;padding:10px 14px;margin:0 0 12px;font-size:14px;line-height:1.4;color:var(--mute)}
   .testb b{color:var(--hot)}
@@ -701,9 +708,10 @@ h3{font-size:18px;font-weight:700}
     <div class="card pv-c"><h3>Quem é o responsável</h3><p>O app foi criado e é mantido por Roger Oliveira, líder de jovens, para o grupo de leitura bíblica de 2027. Não tem fins lucrativos e não mostra propaganda.</p></div>
     <div class="card pv-c"><h3>Sua conta</h3><p>Para usar o app é preciso entrar com uma conta Google. O login é feito pelo Firebase, serviço do Google, que guarda o nome e o e-mail da sua conta Google para identificar você. O criador do app pode ver esse e-mail na área de administração do Firebase, mas ele não aparece no painel nem para outros usuários. Você pode sair da conta em Configurações.</p></div>
     <div class="card pv-c"><h3>O que fica só no seu celular</h3><p>Anotações, grifos, cartas, jejuns, sermões do Púlpito, fotos anexadas no Púlpito, objetivos, livros, sua foto e o motivo do personagem favorito. Ninguém mais vê esses dados.</p></div>
-    <div class="card pv-c"><h3>O que o líder vê no painel</h3><p>Nome completo, como você quer ser chamado, nível, XP, leituras concluídas, sequência, personagem favorito, tipo de aparelho, data de início e último acesso. Serve para acompanhar o grupo e incentivar a leitura.</p></div>
-    <div class="card pv-c"><h3>Backup com Google (opcional)</h3><p>Se você ativar, uma cópia dos seus dados fica guardada no servidor do app, ligada à sua conta Google, para recuperar ao trocar de celular. Ela não aparece no painel do líder. Você pode desativar e apagar a cópia quando quiser em Configurações, na engrenagem do menu ou do perfil. As fotos anexadas no Púlpito não entram no backup e ficam só neste celular.</p></div>
+    <div class="card pv-c"><h3>O que o líder vê no painel</h3><p>Nome completo, como você quer ser chamado, nível, XP, leituras concluídas, sequência, personagem favorito, tipo de aparelho, versão do app, se a conta Google já está conectada, data de início e último acesso. Serve para acompanhar o grupo e incentivar a leitura.</p></div>
+    <div class="card pv-c"><h3>Backup na sua conta</h3><p>Ao entrar com o Google, o backup automático é ligado (você concorda com isso na tela de entrada): uma cópia dos seus dados fica guardada no servidor do app, ligada à sua conta Google, para recuperar ao trocar de celular. Ela não aparece no painel do líder. Você pode desativar e apagar a cópia quando quiser em Configurações, na engrenagem do menu ou do perfil. As fotos anexadas no Púlpito não entram no backup e ficam só neste celular.</p></div>
     <div class="card pv-c"><h3>Sugestões</h3><p>Quando você envia uma sugestão, o líder recebe a mensagem com o seu nome.</p></div>
+    <div class="card pv-c"><h3>Palavra da semana</h3><p>Quando você assiste ao vídeo, o app conta uma visualização ligada à sua conta, sem mostrar quem foi. Curtidas também são contadas sem mostrar quem curtiu. Os comentários aparecem para todos que usam o app, com o seu apelido, e você pode apagar os seus quando quiser. O criador do app pode apagar qualquer comentário, e qualquer pessoa pode denunciar um comentário. Não escreva dados pessoais, como telefone ou endereço.</p></div>
     <div class="card pv-c"><h3>Onde os dados ficam</h3><p>No Firebase, serviço do Google, com servidores em São Paulo. Só o administrador do app tem acesso ao banco de dados. Nada é vendido ou repassado a outras pessoas ou empresas.</p></div>
     <div class="card pv-c"><h3>Menores de idade</h3><p>Quem tem menos de 18 anos deve usar o app com o conhecimento dos pais ou responsáveis. Contas Google de crianças com menos de 13 anos são supervisionadas pelos pais (Family Link), e pode ser preciso a autorização deles para entrar.</p></div>
     <div class="card pv-c"><h3>Seus direitos</h3><p>Você pode pedir para ver, corrigir ou apagar seus dados do painel a qualquer momento. É só mandar uma mensagem pelo botão abaixo.</p><button class="btn hot" data-go="sug" type="button" style="width:100%;margin-top:10px">Pedir pelo app</button></div>
@@ -846,6 +854,22 @@ h3{font-size:18px;font-weight:700}
 .tp-sw{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:4px 0 2px 44px}.tp-sw button{width:34px;height:34px;border-radius:50%;border:3px solid var(--line);padding:0}.tp-sw button.on{border-color:var(--ink)}.tp-sw .x0{background:transparent;color:var(--mute);font-size:18px}.tp-sw small{width:100%;color:var(--mute);font-size:12.5px}
 .prg-bar{position:sticky;top:62px;z-index:1;background:var(--bg);padding:10px 0;display:flex;flex-wrap:wrap;gap:8px;align-items:center;border-bottom:1px solid var(--line);margin-bottom:12px}
 .prg-bar small{width:100%;color:var(--mute);font-size:13px}
+.ptm{width:100%;display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 12px;border-radius:14px;background:var(--card);border:1px solid var(--line)}
+.ptm-l{font-size:13px;color:var(--mute);font-weight:700;width:100%}
+.ptm-row{display:flex;gap:8px;flex:1;min-width:0}
+.ptm select{flex:1;min-width:0;min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 9l6 6 6-6' fill='none' stroke='%23888' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat right 10px center/18px;color:var(--ink);font:600 16px Outfit,sans-serif;padding:0 34px 0 12px;-webkit-appearance:none;appearance:none}
+.ptm-b{min-height:44px;padding:0 16px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:800 15px Outfit,sans-serif}
+.ptm-b.go{background:var(--hot);border-color:var(--hot);color:#fff}
+.ptm.on{transition:background .4s,border-color .4s}
+.ptm-c{display:flex;flex-direction:column;min-width:132px}.ptm-c small{width:auto!important;font-size:12px!important;font-weight:700;color:inherit!important;opacity:.85}
+.ptm-c b{font:800 34px/1.05 Outfit,sans-serif;font-variant-numeric:tabular-nums;letter-spacing:.5px}
+.ptm.on .ptm-row{justify-content:flex-end}
+.ptm.ok{background:var(--card)}
+.ptm.yel{background:#ffc83a;border-color:#ffc83a;color:#241a04}.ptm.yel .ptm-b{background:rgba(255,255,255,.55);border-color:rgba(0,0,0,.12);color:#241a04}
+.ptm.red,.ptm.over{background:#e5372a;border-color:#e5372a;color:#fff}.ptm.red .ptm-b,.ptm.over .ptm-b{background:rgba(255,255,255,.18);border-color:rgba(255,255,255,.35);color:#fff}
+.ptm.over .ptm-c b{animation:ptmPisca 1s steps(2,start) infinite}
+@keyframes ptmPisca{to{opacity:.35}}
+@media (prefers-reduced-motion:reduce){.ptm.over .ptm-c b{animation:none}}
 .prg-sw{display:flex;gap:7px;flex-wrap:wrap}.prg-sw button{width:32px;height:32px;border-radius:50%;border:3px solid var(--line);padding:0}.prg-sw button.on{border-color:var(--ink);transform:scale(1.12)}
 .prg-fs{margin-left:auto;display:flex;gap:6px}.prg-fs button{min-width:44px;min-height:36px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-weight:800}
 .prg{font:var(--pfs,22px)/1.55 Literata,Georgia,serif}.prg h2{font:800 1.25em/1.2 Outfit,sans-serif;margin:4px 0 2px}.prg .pb{display:block;color:var(--hot);font:700 .72em Outfit,sans-serif;margin-bottom:14px}
@@ -877,6 +901,7 @@ h3{font-size:18px;font-weight:700}
   </div>
 </div>
 <div id="fv" role="dialog" aria-modal="true" aria-label="Foto"><img id="fv-i" alt="Foto anexada"><div class="row"><button class="btn line" id="fv-rm" style="color:#fff;border-color:rgba(255,255,255,.35)">Remover foto</button><button class="btn hot" id="fv-x">Fechar</button></div></div>
+<div class="sheet" id="pvc-sh" role="dialog" aria-modal="true" aria-label="Comentários da Palavra da semana"><div class="sh-top"><div><small>Palavra da semana</small><h3>Comentários</h3></div><button class="x" id="pvc-x" aria-label="Fechar">×</button></div><div class="read"><div id="pvc-b"></div></div></div>
 <div class="sheet" id="il-sh" role="dialog" aria-modal="true" aria-label="Bíblia ilustrada"><div class="sh-top"><div><small>Bíblia ilustrada</small><h3>Como era</h3></div><button class="x" id="il-x" aria-label="Fechar">×</button></div><div class="read"><div id="il-b"></div></div></div>
 <div class="sheet" id="prg-sh" role="dialog" aria-modal="true" aria-label="Modo pregação"><div class="sh-top"><div><small>Púlpito</small><h3>Modo pregação</h3></div><button class="x" id="prg-x" aria-label="Fechar">×</button></div><div class="read"><div id="prg-b"></div></div></div>
 <div class="modal tour" id="tour"><div class="mbox"><div class="dots" id="tr-dots"></div><div id="tr-ico"></div><h3 id="tr-t"></h3><p id="tr-p"></p><div class="row" style="justify-content:center"><button class="btn line" id="tr-skip" style="color:var(--mute)">Pular</button><button class="btn hot" id="tr-next">Próximo</button></div></div></div>
@@ -1003,7 +1028,7 @@ const ICON={
  trofeu:'<svg viewBox="0 0 64 64"><path d="M18 8h28v12a14 14 0 0 1-28 0z" fill="#ffc83a" stroke="#c9821f" stroke-width="2"/><path d="M18 12H8c0 10 6 14 12 14M46 12h10c0 10-6 14-12 14" fill="none" stroke="#c9821f" stroke-width="3"/><rect x="28" y="34" width="8" height="10" fill="#c9821f"/><rect x="18" y="44" width="28" height="10" rx="3" fill="#ff5a3c"/><path d="M27 18h10M32 13v12" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/><path class="spk" d="M52 4l1.5 4.5L58 10l-4.5 1.5L52 16l-1.5-4.5L46 10l4.5-1.5z" fill="#ffc83a"/><path class="spk d1" d="M10 30l1.2 3.3L14.5 34.5l-3.3 1.2L10 39l-1.2-3.3L5.5 34.5l3.3-1.2z" fill="#ffc83a"/></svg>',
  inicio:'<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="22" fill="none" stroke="#ffc83a" stroke-width="5" stroke-dasharray="6 8" stroke-linecap="round"/><path d="M32 22v20M22 32h20" stroke="#ff5a3c" stroke-width="5" stroke-linecap="round"/></svg>',
  falta:'<svg viewBox="0 0 64 64"><path d="M32 54S8 40 8 24a12 12 0 0 1 24-4 12 12 0 0 1 24 4c0 16-24 30-24 30z" fill="#ff5a3c"/><path d="M22 26c2-4 6-5 9-3" stroke="#fff" stroke-width="3" stroke-linecap="round" fill="none"/></svg>'};
-const MARCOS=[[3,'semente','Semente','3 dias seguidos · Marcos 4:20'],[5,'chama','Chama acesa','5 dias seguidos'],[7,'broto','Primeira semana','7 dias seguidos'],[15,'lampada','Lâmpada para os pés','15 dias seguidos · Salmos 119:105'],[21,'raizes','Raízes','21 dias seguidos · Colossenses 2:7'],[30,'pomba','Pomba','30 dias seguidos'],[40,'deserto','Deserto vencido','40 dias seguidos · Mateus 4:2'],[50,'duas','Fogo dobrado','50 dias seguidos'],[100,'coroa','Coroa','100 dias seguidos'],[150,'ancora','Âncora firme','150 dias seguidos · Hebreus 6:19'],[200,'estrela','Estrela','200 dias seguidos'],[365,'trofeu','Ano inteiro','365 dias seguidos']];
+const MARCOS=[[3,'semente','Semente','3 dias seguidos · Marcos 4:20'],[5,'raizes','Raízes','5 dias seguidos · Colossenses 2:7'],[7,'broto','Primeira semana','7 dias seguidos · Marcos 4:27'],[15,'lampada','Lâmpada para os pés','15 dias seguidos · Salmos 119:105'],[21,'chama','Chama acesa','21 dias seguidos · Levítico 6:13'],[30,'pomba','Pomba','30 dias seguidos · Mateus 3:16'],[40,'deserto','Deserto vencido','40 dias seguidos · Mateus 4:2'],[50,'duas','Pentecostes','50 dias seguidos · Atos 2:1-3'],[100,'ancora','Âncora firme','100 dias seguidos · Hebreus 6:19'],[150,'estrela','Estrela','150 dias seguidos · Daniel 12:3'],[200,'trofeu','Prêmio da corrida','200 dias seguidos · 1 Coríntios 9:24'],[365,'coroa','Ano inteiro','365 dias seguidos · 2 Timóteo 4:7-8']];/* ordem revista em 19/12/2026: crescimento (semente, raízes, broto), luz e fogo, Espírito, perseverança e a coroa no fim */
 
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -1044,6 +1069,7 @@ function fbStart(){const F=FB();if(!F||fbStart.ok)return;fbStart.ok=1;
     fbUser=u;isAdm=!u.isAnonymous&&(u.email||'').toLowerCase()===ADMIN_EMAIL;$('adm-btn').hidden=!isAdm;rCloud();rConta();gateEval();if(isAdm)msgBadge();else{mgRows=[];nvBadge()}
     memIni=null;try{const ms=await wt(F.getDoc(F.doc(F.fs,'members',u.uid)),8000);if(ms)memIni=ms.exists()?(ms.data().inicio||Date.now()):Date.now()}catch(e){}
     pushMem();if($('v-adm').classList.contains('on'))loadAdm();
+    if(!u.isAnonymous){clearTimeout(clAutoAsk.t);clAutoAsk.t=setTimeout(clAutoAsk,4000)}
   });
 }
 window.addEventListener('fbx',()=>{fbStart();if($('v-adm').classList.contains('on'))loadAdm()});
@@ -1051,12 +1077,23 @@ const isPainel=()=>/painel/i.test(location.hash);
 window.addEventListener('hashchange',()=>{if(isPainel()){$('modal').classList.remove('on');show('adm')}});
 function memMeses(){const out={},hoje=now0();for(let m=0;m<12;m++){const r=retroData(m);const ids=[];for(let i=0;i<DAYS;i++)if(dayDate(i).getMonth()===m)ids.push(i);const e=ids.filter(i=>dayDate(i)<=hoje).length;const d=[...new Set(S.days)].filter(x=>x.startsWith(`2027-${pad(m+1)}`)).length;if(r.lid||d)out[String(m+1)]={l:r.lid,f:ids.length,e,c:r.caps,d,s:r.best}}return out}
 function memData(){const x=xpTot(),ua=navigator.userAgent;return {meses:memMeses(),nome:String(S.prof.full||S.prof.name||'').slice(0,60),apelido:String(S.prof.full?(S.prof.name||''):'').slice(0,30),ultimo:Date.now(),leituras:S.read.length,dias:S.days.length,seq:streak(),xp:x,nivel:lvOf(x)+1,aparelho:/iPhone|iPad/.test(ua)?'iPhone':/Android/.test(ua)?'Android':'Computador',...(persNome(S.prof.pers)?{personagem:persNome(S.prof.pers).slice(0,30)}:{})}}
-async function pushMem(){const F=FB();if(!F||!fbUser||isAdm||!memIni||!booted)return;if(String(S.prof.full||'').trim().split(/\s+/).length<2)return;try{await F.setDoc(F.doc(F.fs,'members',fbUser.uid),{...memData(),inicio:memIni})}catch(e){}}
+/* versao e conta (19/12/2026): mostram no painel quem já recebeu a última versão e quem já conectou a conta Google. Se as regras do Firestore ainda não tiverem esses campos, grava sem eles. */
+let memV2=true;
+async function pushMem(){const F=FB();if(!F||!fbUser||isAdm||!memIni||!booted)return;if(String(S.prof.full||'').trim().split(/\s+/).length<2)return;
+  const d={...memData(),inicio:memIni};
+  if(memV2){try{await F.setDoc(F.doc(F.fs,'members',fbUser.uid),{...d,versao:String(APP_V).slice(0,20),conta:fbUser.isAnonymous?'anonima':'google'});return}catch(e){if(e&&e.code==='permission-denied')memV2=false;else return}}
+  try{await F.setDoc(F.doc(F.fs,'members',fbUser.uid),d)}catch(e){}}
+/* quem já entrou com o Google antes do backup automático: pede o consentimento uma vez */
+async function clAutoAsk(){const u=clUser();if(!u||isAdm||clOn())return;try{if(localStorage.getItem('cig-cloud-no')||localStorage.getItem('cig-cloud-ask'))return}catch(e){return}
+  if(!gatePassed||!$('gate').hidden||$('modal').classList.contains('on')||$('tour').classList.contains('on')||!$('cal-skip').hidden){clearTimeout(clAutoAsk.t);clAutoAsk.t=setTimeout(clAutoAsk,3000);return}
+  try{localStorage.setItem('cig-cloud-ask','1')}catch(e){}
+  clConsent(async()=>{let rest=false;try{rest=await clRestore(u,'auto')}catch(e){}clSet(true);const ok=await clPush();rCloud();if(ok&&rest!==true)toast('Tudo o que você já fez está salvo na sua conta')})}
 async function admLogin(){const F=FB();if(!F)return toast('Sem conexão com o servidor. Tente de novo.');try{await F.signInWithPopup(F.auth,new F.GoogleAuthProvider())}catch(e){toast('Não foi possível entrar com o Google.')}}
 async function admSair(){const F=FB();if(!F)return;try{await F.signOut(F.auth)}catch(e){}isAdm=false;$('adm-btn').hidden=true;fbTried=false;loadAdm()}
 let admM=null;
 function admMes(){const sel=$('ad-m');if(!sel.options.length){MESES.forEach((n,i)=>{const o=document.createElement('option');o.value=i+1;o.textContent=n+' de 2027';sel.appendChild(o)});const d=now0();sel.value=d.getFullYear()===2027?d.getMonth()+1:1;sel.onchange=()=>{admM=+sel.value;loadAdm()}}admM=+sel.value;return admM}
 const pct=(a,b)=>b?Math.round(a/b*100):0;
+const verTxt=v=>{const m=String(v).match(/^(\d{4})(\d\d)(\d\d)(\d\d)(\d\d)/);if(!m)return v;const d=new Date(Date.UTC(+m[1],+m[2]-1,+m[3],+m[4],+m[5]));return d.toLocaleDateString('pt-BR')+' às '+d.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})};
 const quando=t=>{if(!t)return '–';const d=new Date(t),h=d.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});const k=x=>new Date(x).toDateString();if(k(t)===k(Date.now()))return 'hoje às '+h;if(k(t)===k(Date.now()-864e5))return 'ontem às '+h;return d.toLocaleDateString('pt-BR')+' às '+h};
 const admOpen=new Set();
 async function loadAdm(){
@@ -1073,11 +1110,11 @@ async function loadAdm(){
     $('ad-n').textContent=rows.length;$('ad-s').textContent=`${hoje} hoje · ${sem} nos últimos 7 dias`;
     const M=admMes(),mk=String(M),MR=rows.map(r=>(r.meses&&r.meses[mk])||null);
     const at=MR.filter(x=>x&&x.l>0),comp=at.filter(x=>x.l>=x.f).length,med=at.length?Math.round(at.reduce((a,x)=>a+pct(x.l,x.e||x.f),0)/at.length):0;
-    $('ad-g').textContent='';[`Pessoas que leram no mês: ${at.length}`,`Média das leituras feitas: ${med}%`,`Completaram o mês: ${comp}`].forEach(t=>{const d=document.createElement('div');d.textContent=t;$('ad-g').appendChild(d)});
+    $('ad-g').textContent='';[`Pessoas que leram no mês: ${at.length}`,`Média das leituras feitas: ${med}%`,`Completaram o mês: ${comp}`,`Na versão mais recente do app: ${rows.filter(r=>r.versao===APP_V).length} de ${rows.length}`,`Com conta Google conectada: ${rows.filter(r=>r.conta==='google').length} de ${rows.length}`].forEach(t=>{const d=document.createElement('div');d.textContent=t;$('ad-g').appendChild(d)});
     if(!rows.length){L.innerHTML='<div class="card lbl">Ninguém registrado ainda. As pessoas aparecem aqui quando abrirem o app e informarem o nome completo.</div>';return}
     L.innerHTML=rows.map(r=>{const cn=(names[r.id]&&names[r.id].name)||'';const nome=r.nome||cn||'Sem nome';const lv=LEVELS[Math.max(0,(r.nivel||1)-1)];const op=admOpen.has(r.id);
       const mes=(()=>{const x=r.meses&&r.meses[mk];const nm=MESES[M-1];if(!x)return `<div class="adm-sep"><b>${nm}:</b> nenhuma leitura registrada.</div>`;const base=x.e||x.f;return `<div class="adm-sep"><b>${nm}:</b><br>Leituras: ${esc(x.l)} de ${esc(base)}${x.e&&x.e<x.f?' até hoje':''} (${pct(x.l,base)}%) · ${esc(x.c)} capítulos<br>Dias em que leu: ${esc(x.d)} · Maior sequência: ${esc(x.s)} dia(s)</div>`})();
-      return `<div class="card adm-c${op?' open':''}"><b class="adm-n">${esc(nome)}</b>${r.apelido?`<div class="lbl">Chamado de: ${esc(r.apelido)}</div>`:''}<div class="adm-r"><span class="adm-lv" style="background:${(LVS[Math.max(0,(r.nivel||1)-1)]||LVS[0])[0]}">Nível ${esc(r.nivel||1)}${lv?' · '+esc(lv[1]):''}</span><span class="lbl">Último acesso: ${esc(quando(r.ultimo))}</span></div><button class="adm-x" data-adx="${esc(r.id)}" aria-expanded="${op}" type="button"><span>${op?'Ocultar detalhes':'Ver detalhes'}</span><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="adm-d"${op?'':' hidden'}><div class="lbl" style="line-height:1.6">Leituras concluídas: ${esc(r.leituras||0)} · Sequência: ${esc(r.seq||0)} dia(s)<br>XP: ${esc((r.xp||0).toLocaleString('pt-BR'))} · Aparelho: ${esc(r.aparelho||'–')}${r.personagem?'<br>Personagem favorito: '+esc(r.personagem):''}<br>Começou em: ${esc(r.inicio?new Date(r.inicio).toLocaleDateString('pt-BR'):'–')}</div>${mes}<button class="btn" data-adrm="${esc(r.id)}" data-nm="${esc(nome)}" style="width:100%;margin-top:12px">Remover registro</button></div></div>`}).join('');
+      return `<div class="card adm-c${op?' open':''}"><b class="adm-n">${esc(nome)}</b>${r.apelido?`<div class="lbl">Chamado de: ${esc(r.apelido)}</div>`:''}<div class="adm-r"><span class="adm-lv" style="background:${(LVS[Math.max(0,(r.nivel||1)-1)]||LVS[0])[0]}">Nível ${esc(r.nivel||1)}${lv?' · '+esc(lv[1]):''}</span><span class="lbl">Último acesso: ${esc(quando(r.ultimo))}</span>${r.conta==='anonima'?'<span class="lbl" style="color:#ff6b5a;font-weight:700">Sem conta Google</span>':''}${r.versao&&r.versao!==APP_V?'<span class="lbl" style="font-weight:700">App desatualizado</span>':''}</div><button class="adm-x" data-adx="${esc(r.id)}" aria-expanded="${op}" type="button"><span>${op?'Ocultar detalhes':'Ver detalhes'}</span><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="adm-d"${op?'':' hidden'}><div class="lbl" style="line-height:1.6">Leituras concluídas: ${esc(r.leituras||0)} · Sequência: ${esc(r.seq||0)} dia(s)<br>XP: ${esc((r.xp||0).toLocaleString('pt-BR'))} · Aparelho: ${esc(r.aparelho||'–')}<br>Conta Google: ${r.conta==='google'?'conectada':r.conta==='anonima'?'<b style="color:#ff6b5a">ainda não conectou</b>':'sem informação (versão antiga do app)'}<br>Versão do app: ${r.versao?esc(verTxt(r.versao))+(r.versao===APP_V?' (a mais recente)':' (desatualizada)'):'anterior a 19/12/2026'}${r.personagem?'<br>Personagem favorito: '+esc(r.personagem):''}<br>Começou em: ${esc(r.inicio?new Date(r.inicio).toLocaleDateString('pt-BR'):'–')}</div>${mes}<button class="btn" data-adrm="${esc(r.id)}" data-nm="${esc(nome)}" style="width:100%;margin-top:12px">Remover registro</button></div></div>`}).join('');
     L.querySelectorAll('[data-adx]').forEach(b=>b.onclick=()=>{const id=b.dataset.adx,c=b.closest('.adm-c'),o=!admOpen.has(id);if(o)admOpen.add(id);else admOpen.delete(id);c.classList.toggle('open',o);c.querySelector('.adm-d').hidden=!o;b.setAttribute('aria-expanded',o);b.firstChild.textContent=o?'Ocultar detalhes':'Ver detalhes'});
     L.querySelectorAll('[data-adrm]').forEach(b=>b.onclick=()=>modal('falta','Remover este registro?',`O registro de ${b.dataset.nm} sai do painel. Os dados no celular da pessoa não são apagados. Se ela abrir o app de novo, volta a aparecer.`,'Remover',async()=>{try{await F.deleteDoc(F.doc(F.fs,'members',b.dataset.adrm));toast('Registro removido')}catch(e){toast('Não foi possível remover.')}loadAdm()},true));
   }catch(e){L.innerHTML='<div class="card lbl">Não foi possível carregar a lista agora. Tente de novo em instantes.</div>'}
@@ -1125,7 +1162,7 @@ $('mg-f').onclick=e=>{const b=e.target.closest('button');if(b&&b.dataset.mf){mgF
 $('mg-up').onclick=loadMsg;
 /* ---------- backup automático (Google) ---------- */
 const clOn=()=>{try{return localStorage.getItem('cig-cloud')==='1'}catch(e){return false}};
-const clSet=v=>{try{v?localStorage.setItem('cig-cloud','1'):localStorage.removeItem('cig-cloud')}catch(e){}};
+const clSet=v=>{try{if(v){localStorage.setItem('cig-cloud','1');localStorage.removeItem('cig-cloud-no')}else localStorage.removeItem('cig-cloud')}catch(e){}};
 let clT=0,clLast=0,clBusy=false,bkOpen=false;
 const clUser=()=>fbUser&&!fbUser.isAnonymous?fbUser:null;
 async function clPush(){const F=FB(),u=clUser();if(!F||!u||!clOn()||clBusy)return false;clBusy=true;
@@ -1146,7 +1183,9 @@ async function clLogin(){const F=FB();if(!F)throw 'off';const pv=new F.GoogleAut
   const r=await F.signInWithPopup(F.auth,pv);return r.user}
 async function clRestore(u,quiet){const F=FB();let snap=null;try{snap=await wt(F.getDoc(F.doc(F.fs,'backups',u.uid)),10000)}catch(e){}
   if(!snap||!snap.exists())return false;const x=snap.data();let d=null;try{d=await bkRead(x.data)}catch(e){return false}
-  return new Promise(res=>{modal('inicio','Encontramos seu backup',`Backup salvo ${quando(x.at)}. Seus dados deste aparelho serão substituídos por ele.`,'Restaurar',()=>{S=Object.assign({read:[],days:[],best:0,notes:{},books:[],sermons:[],preg:[],jej:[],live:null,goals:[],prof:{name:'',photo:''},hl:{}},d);saveLocal();clLast=x.at;try{localStorage.setItem('cig-cloud-at',String(x.at))}catch(e){}render();rCloud();toast('Dados recuperados');res(true)},true);$('m-no').onclick=()=>{$('modal').classList.remove('on');res('nao')}})}
+  const apply=()=>{S=Object.assign({read:[],days:[],best:0,notes:{},books:[],sermons:[],preg:[],jej:[],live:null,goals:[],prof:{name:'',photo:''},hl:{}},d);saveLocal();clLast=x.at;try{localStorage.setItem('cig-cloud-at',String(x.at))}catch(e){}render();rCloud()};
+  if(quiet==='auto'&&!gtDados()){apply();toast('Dados recuperados da sua conta');return true}
+  return new Promise(res=>{modal('inicio','Encontramos seu backup',`Backup salvo ${quando(x.at)}. Se restaurar, os dados deste celular são substituídos por ele. Se mantiver os dados deste celular, eles passam a ser o seu backup.`,'Restaurar',()=>{S=Object.assign({read:[],days:[],best:0,notes:{},books:[],sermons:[],preg:[],jej:[],live:null,goals:[],prof:{name:'',photo:''},hl:{}},d);saveLocal();clLast=x.at;try{localStorage.setItem('cig-cloud-at',String(x.at))}catch(e){}render();rCloud();toast('Dados recuperados');res(true)},'Manter os dados deste celular');$('m-no').onclick=()=>{$('modal').classList.remove('on');res('nao')}})}
 function clConsent(go,no){setTimeout(()=>{$('m-no').onclick=()=>{$('modal').classList.remove('on');no&&no()}},0);modal('inicio','Ativar backup automático?','Seus dados do app (leituras, anotações, jejuns, livros e perfil) serão guardados no servidor do Connect in God, no Google Firebase. Só o criador do app tem acesso a esse servidor, e ele se compromete a não abrir seus dados. Você pode desativar e apagar o backup quando quiser.','Concordo e quero ativar',go,true)}
 async function clAtivar(fromWelcome){
   try{const u=await clLogin();clSet(true);fbUser=u;
@@ -1158,7 +1197,7 @@ async function clAtivar(fromWelcome){
   catch(e){const c=e&&e.code;if(c==='auth/popup-closed-by-user'||c==='auth/cancelled-popup-request')return false;
     toast(c==='auth/popup-blocked'?'Permita a janela do Google e tente de novo.':'Não foi possível entrar com o Google agora.');return false}}
 function save(name,wait=500){saveLocal();clLater();if(name==='progress'||name==='perfil'){clearTimeout(memT);memT=setTimeout(pushMem,3000)}clearTimeout(q[name]);q[name]=setTimeout(()=>push(name),wait)}
-const setMode=()=>{$('mode').textContent=cloud?'Salvo na sua conta':'Salvo neste aparelho'};
+const setMode=()=>{};/* selo 'Salvo neste aparelho' retirado em 19/12/2026: com a conta Google obrigatória o backup é automático */
 
 /* ---------- sequência ---------- */
 function streak(){
@@ -1283,7 +1322,7 @@ function rHoje(){
   const n=streak(),m=marco(n),p=prox(n);
   $('s-ico').innerHTML=m?ICON[m[1]]:ICON.inicio;$('s-num').textContent=`${n} ${n===1?'dia seguido':'dias seguidos'}`;
   $('s-next').textContent=p?(p[0]-n===1?'Falta 1 dia para a próxima':`Faltam ${p[0]-n} dias para a próxima`):'Todas alcançadas';
-  const v=VERSES[(Math.max(0,TI)+VERSES.length*100)%VERSES.length];$('vv').textContent=v[0];$('vr').textContent=`${v[1]} · Bíblia Livre`;
+  vvShow();
   const pct=Math.round(S.read.length/DAYS*100),chs=S.read.reduce((a,i)=>a+PLAN[i].length,0);
   $('k-pct').textContent=pct+'%';$('k-bar').style.width=pct+'%';{const pr=chProg();let cb=-1;for(let b=0;b<66;b++)if(pr[b]>0&&pr[b]<CH[b]){cb=b;break}if(cb<0)cb=pr.findIndex((p,b)=>p<CH[b]);$('k-book').innerHTML=cb>=0?`<span class="lbl">Livro atual:</span> <b>${NAMES[cb]}</b> · ${Math.floor(pr[cb]/CH[cb]*100)}% · faltam ${CH[cb]-pr[cb]} ${CH[cb]-pr[cb]===1?'capítulo':'capítulos'} para o selo`:'Todos os livros concluídos. Glória a Deus!'}$('k-ch').textContent=`${S.read.length} de 365 dias\n${chs} de ${TOT} capítulos`;$('k-ch').style.whiteSpace='pre-line';
   const late=lateList();if(S.catchN>0){S.catchN=0;save('progress')}
@@ -1332,6 +1371,21 @@ const book=(b,tr=trCur())=>{const key=tr+b;return cache[key]||(cache[key]=(async
 })().catch(e=>{delete cache[key];throw e}))};
 const chapHTML=(b,c,bk)=>{const t=KT[b]&&trCur()==='kja'?KT[b]:null;let h='<p>';bk[c-1].forEach((v,k)=>{const tt=t&&t[`${c}:${k+1}`];if(tt)h+=`</p><h5 class="kt">${esc(tt)}</h5><p>`;h+=vsHTML(b,c,k+1,v)});return h.replace(/<p><\/p>/g,'')+'</p>'};
 const trFoot=()=>trCur()==='kja'?`<p class="kcr">${KJA_CR}</p>`:'';
+/* versículo do dia e versículo de vida na tradução escolhida (19/12/2026) */
+const vrParse=r=>{const m=String(r).match(/^(.+) (\d+):(\d+)(?:-(\d+))?$/);if(!m)return null;const b=NAMES.indexOf(m[1]);return b<0?null:{b,c:+m[2],v1:+m[3],v2:+(m[4]||m[3])}};
+async function vrText(ref,tr){const p=vrParse(ref);if(!p)return null;const bk=await book(p.b,tr),ch=bk[p.c-1];if(!ch)return null;const out=[];for(let n=p.v1;n<=p.v2;n++){if(!ch[n-1])return null;out.push(clean(ch[n-1]))}return out.join(' ')}
+const VV_TR={};let vvCur=null;
+function vvShow(){const v=VERSES[(Math.max(0,TI)+VERSES.length*100)%VERSES.length],tr=trCur();
+  const put=(t,r,k)=>{$('vv').textContent=t;$('vr').textContent=`${r} · ${k==='kja'?'KJA':'Bíblia Livre'}`;$('vv-cr').hidden=k!=='kja';vvCur={t,r,tr:k}};
+  if(tr!=='kja')return put(v[0],v[1],'blivre');
+  const key=v[1]+'|kja';if(VV_TR[key])return put(VV_TR[key],v[1],'kja');
+  if(!vvCur||vvCur.r!==v[1])put(v[0],v[1],'blivre');
+  vrText(v[1],'kja').then(t=>{if(!t)return;VV_TR[key]=t;if(trCur()==='kja')put(t,v[1],'kja')}).catch(()=>{})}
+async function lifeTr(t){const L=S.prof.life;if(!L)return;const from=L.tr||'blivre';if(from===t)return;
+  try{const [a,b]=await Promise.all([book(L.b,from),book(L.b,t)]),ca=a[L.c-1],cb=b[L.c-1];
+    /* nos capítulos em que a numeração muda (Jz 5, 1Sm 20, 3Jo 1, Ap 12) o versículo fica na tradução em que foi escolhido */
+    if(!ca||!cb||ca.length!==cb.length||!cb[L.n-1])return;
+    S.prof={...S.prof,life:{...L,t:clean(cb[L.n-1]),tr:t}};save('perfil',300);rProf()}catch(e){}}
 let shDay=null;
 const vsHTML=(b,c,n,v)=>{const h=S.hl[`${b}-${c}-${n}`];return `<span class="vs${h?' hl-'+h.c:''}" tabindex="0" data-vb="${b}" data-vc="${c}" data-vn="${n}"><sup>${n}</sup>${fmtV(v)}</span> `};
 const fmtV=v=>esc(v).replace(/\[([^\]]*)\]/g,'<i>$1</i>').replace(/\{([^}]*)\}/g,'<span class="sc">$1</span>').replace(/\|\s*/g,'<br>');
@@ -1434,8 +1488,26 @@ function frases(f,txt,hs){return (String(txt).match(/[^.!?…]+[.!?…]*["”’
 function rPrg(){const x=S.sermons.find(z=>z.id===serId);if(!x)return;const hs=x.hs||{},tc=x.tc||[];
   const tps=(x.tp||[]).map((t,k)=>{if(!String(t).trim())return '';const c=HLC[tc[k]]?tc[k]:'';return `<div class="prg-tp${c?' c':''}"${c?` style="--c:${HLC[c]};background:${HLC[c]}1f"`:''}><span class="prg-n">${k+1}</span><div>${frases('p',t,hs)}</div></div>`}).join('');
   const notas=String(x.n||'').split(/\n/).map(l=>l.trim()?`<p>${frases('n',l,hs)}</p>`:'').join('');
-  $('prg-b').innerHTML=`<div class="prg-bar"><small>Escolha a cor e toque numa frase para destacar. Toque de novo para tirar.</small><div class="prg-sw">${Object.keys(HLC).map(h=>`<button data-pc="${h}" class="${h===prgCor?'on':''}" style="background:${HLC[h]}" aria-label="Destacar de ${HLN[h]}"></button>`).join('')}</div><div class="prg-fs"><button data-fs="-2" aria-label="Diminuir letra">A-</button><button data-fs="2" aria-label="Aumentar letra">A+</button></div></div>
-  <div class="prg" style="--pfs:${prgFs()}px"><h2>${esc(x.t||'Sermão sem título')}</h2>${x.b?`<span class="pb">${esc(x.b)}</span>`:''}${tps?`<h4>Tópicos</h4>${tps}`:''}${notas?`<h4>Anotações</h4>${notas}`:''}${(x.fo||[]).length?`<h4>Fotos</h4><div class="prg-fo">${x.fo.map(f=>`<button class="fth" data-fv="${esc(f)}" data-fk="prg" aria-label="Ampliar foto"><img data-fid="${esc(f)}" alt="Foto do sermão"></button>`).join('')}</div>`:''}${!tps&&!notas&&!(x.fo||[]).length?'<p class="lbl">Escreva os tópicos e as anotações para ver o sermão aqui.</p>':''}</div>`}
+  $('prg-b').innerHTML=`<div class="prg-bar"><small>Escolha a cor e toque numa frase para destacar. Toque de novo para tirar.</small><div class="prg-sw">${Object.keys(HLC).map(h=>`<button data-pc="${h}" class="${h===prgCor?'on':''}" style="background:${HLC[h]}" aria-label="Destacar de ${HLN[h]}"></button>`).join('')}</div><div class="prg-fs"><button data-fs="-2" aria-label="Diminuir letra">A-</button><button data-fs="2" aria-label="Aumentar letra">A+</button></div><div class="ptm" id="ptm"></div></div>
+  <div class="prg" style="--pfs:${prgFs()}px"><h2>${esc(x.t||'Sermão sem título')}</h2>${x.b?`<span class="pb">${esc(x.b)}</span>`:''}${tps?`<h4>Tópicos</h4>${tps}`:''}${notas?`<h4>Anotações</h4>${notas}`:''}${(x.fo||[]).length?`<h4>Fotos</h4><div class="prg-fo">${x.fo.map(f=>`<button class="fth" data-fv="${esc(f)}" data-fk="prg" aria-label="Ampliar foto"><img data-fid="${esc(f)}" alt="Foto do sermão"></button>`).join('')}</div>`:''}${!tps&&!notas&&!(x.fo||[]).length?'<p class="lbl">Escreva os tópicos e as anotações para ver o sermão aqui.</p>':''}</div>`;ptmDraw()}
+/* cronômetro da pregação (19/12/2026): contagem regressiva; amarelo com 10 min, vermelho com 5 min, depois conta o tempo passado */
+const PTM_OP=[10,15,20,25,30,35,40,45,50,60];
+const PT={min:(()=>{try{return +localStorage.getItem('cig-ptm')||30}catch(e){return 30}})(),end:0,left:0,run:false,iv:0};
+const ptmFmt=s=>{s=Math.abs(Math.round(s));const h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return (h?h+':'+String(m).padStart(2,'0'):String(m).padStart(2,'0'))+':'+String(x).padStart(2,'0')};
+const ptmLeft=()=>PT.run?(PT.end-Date.now())/1000:PT.left;
+function ptmDraw(){const el=$('ptm');if(!el)return;
+  if(!PT.run&&!PT.left){el.className='ptm';el.innerHTML=`<label class="ptm-l" for="ptm-s">Tempo para pregar</label><div class="ptm-row"><select id="ptm-s" aria-label="Tempo para pregar">${PTM_OP.map(m=>`<option value="${m}"${m===PT.min?' selected':''}>${m===60?'1 hora':m+' minutos'}</option>`).join('')}</select><button class="ptm-b go" data-pt="go">Iniciar</button></div>`;return}
+  const l=ptmLeft(),st=l<=0?'over':l<=300?'red':l<=600?'yel':'ok';
+  el.className='ptm on '+st;
+  el.innerHTML=`<div class="ptm-c" role="timer" aria-live="off"><small>${l<=0?'Tempo esgotado':PT.run?'Tempo restante':'Pausado'}</small><b>${l<=0?'+':''}${ptmFmt(l)}</b></div><div class="ptm-row"><button class="ptm-b" data-pt="${PT.run?'pause':'play'}">${PT.run?'Pausar':'Continuar'}</button><button class="ptm-b" data-pt="stop">Parar</button></div>`}
+function ptmTick(){const el=$('ptm');if(!el||!PT.run)return;const b=el.querySelector('.ptm-c b');if(!b)return ptmDraw();const l=ptmLeft(),st=l<=0?'over':l<=300?'red':l<=600?'yel':'ok';
+  if(!el.classList.contains(st)||(l<=0)!==(el.querySelector('small').textContent==='Tempo esgotado'))return ptmDraw();b.textContent=(l<=0?'+':'')+ptmFmt(l)}
+document.addEventListener('click',e=>{const b=e.target.closest('#ptm [data-pt]');if(!b)return;const a=b.dataset.pt;
+  if(a==='go'){const v=+$('ptm-s').value||30;PT.min=v;try{localStorage.setItem('cig-ptm',v)}catch(er){}PT.end=Date.now()+v*60000;PT.run=true;PT.left=0}
+  else if(a==='pause'){PT.left=ptmLeft();PT.run=false}
+  else if(a==='play'){PT.end=Date.now()+PT.left*1000;PT.run=true}
+  else if(a==='stop'){return modal('falta','Parar o cronômetro?','A contagem volta para o início.','Parar',()=>{PT.run=false;PT.left=0;clearInterval(PT.iv);ptmDraw()},true)}
+  clearInterval(PT.iv);if(PT.run)PT.iv=setInterval(ptmTick,250);ptmDraw()});
 async function prgLock(){try{if(navigator.wakeLock&&$('prg-sh').classList.contains('on'))prgWl=await navigator.wakeLock.request('screen')}catch(e){prgWl=null}}
 function prgPrune(x){if(!x.hs)return;const ok=new Set(),add=(f,t)=>(String(t).match(/[^.!?…]+[.!?…]*["”’')\]]*\s*|\s+/g)||[]).forEach(p=>{if(p.trim())ok.add(f+'|'+p.trim())});(x.tp||[]).forEach(t=>add('p',t));String(x.n||'').split(/\n/).forEach(l=>add('n',l));const hs={};let mud=false;Object.entries(x.hs).forEach(([k,v])=>{if(ok.has(k))hs[k]=v;else mud=true});if(mud){x.hs=hs;saveSer(x.id)}}
 $('se-prg').onclick=()=>{const x=S.sermons.find(z=>z.id===serId);if(x)prgPrune(x);rPrg();fotoHyd($('prg-b'));$('prg-sh').classList.add('on');$('prg-sh').scrollTop=0;const h=$('prg-sh').querySelector('.sh-top').offsetHeight,bar=$('prg-b').querySelector('.prg-bar');if(bar)bar.style.top=h+'px';prgLock()};
@@ -1539,10 +1611,11 @@ async function verseCard(text,ref,trn='Bíblia Livre'){
     lines.forEach(l=>{x.fillText(l,90,y);y+=fs*1.35});
     x.font='800 44px Outfit, sans-serif';const rw=x.measureText(ref).width;x.fillStyle='#ffc83a';x.fillRect(90,y+20,rw+56,80);x.fillStyle='#241a04';x.fillText(ref,118,y+76);
     x.fillStyle='rgba(255,255,255,.85)';x.font='600 30px Outfit, sans-serif';x.fillText(trn,90,y+150);
+    if(/King James/.test(trn)){x.font='500 22px Outfit, sans-serif';x.fillStyle='rgba(255,255,255,.75)';x.fillText('(c) Sociedade Bíblica Ibero-Americana & Abba Press, sob permissão',90,y+190);x.fillText('www.bibliakingjames.com.br · www.abbapress.com.br',90,y+222)}
   });
   showCard(url,`"${text}" (${ref})`);
 }
-$('vv-card').onclick=()=>{const v=VERSES[(Math.max(0,TI)+VERSES.length*100)%VERSES.length];verseCard(v[0],v[1])};
+$('vv-card').onclick=()=>{if(!vvCur)vvShow();verseCard(vvCur.t,vvCur.r,trNome(vvCur.tr))};
 $('sh-text').addEventListener('click',e=>{const sp=e.target.closest('.vs');if(!sp)return;openVs(+sp.dataset.vb,+sp.dataset.vc,+sp.dataset.vn,false)});
 $('sh-text').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.classList.contains('vs'))e.target.click()});
 $('cm-x').onclick=()=>$('cm').classList.remove('on');
@@ -2891,7 +2964,7 @@ function persSVG(k){const c=PERS.find(x=>x[0]===k);if(!c)return '';const[,,sx,sk
 $('pf-pers-sel').innerHTML+=[['m','Homens'],['f','Mulheres']].map(([g,l])=>`<optgroup label="${l}">${PERS.filter(c=>c[2]===g).map(c=>`<option value="${c[0]}">${c[1]}</option>`).join('')}</optgroup>`).join('');
 function persNome(k){const c=PERS.find(x=>x[0]===k);return c?c[1]:''}
 function rPers(){const k=S.prof.pers,e=$('pf-pers');if(!k||!persNome(k)){e.hidden=true;e.innerHTML='';return}e.hidden=false;e.innerHTML=persSVG(k)+`<small>${esc(persNome(k))}</small>`}
-function rProf(){document.documentElement.style.setProperty('--rfs',(S.prof.fs||18)+'px');$('fs-prev').style.fontSize=(S.prof.fs||18)+'px';if(document.activeElement!==$('pf-bat'))$('pf-bat').value=S.prof.bat||'';const L=S.prof.life;$('pf-life').innerHTML=L?`<div class="life"><small>Meu versículo de vida · ${NAMES[L.b]} ${L.c}:${L.n}</small><p>${esc(L.t)}</p><div class="row" style="gap:8px"><button class="btn line" id="life-card" style="color:var(--hot);min-height:40px">Criar card</button><button class="btn line" data-lp="1" style="color:var(--hot);min-height:40px">Trocar versículo</button></div></div>`:`<div class="life"><small>Meu versículo de vida</small><p style="font-style:normal;font-family:Outfit,sans-serif;font-size:15px">Escolha o versículo que marca a sua vida com Deus.</p><button class="btn hot" data-lp="1" style="min-height:42px">Escolher versículo</button></div>`;avatar($('tav'));$('tav').style.setProperty('--lvc',(LVS[lvOf(xpTot())]||LVS[0])[0]);avatar($('pf'));rPfHd();const n=nm()||acName;$('hello').textContent=n?`Olá, ${n}!`:'Olá!';if(document.activeElement!==$('pf-name'))$('pf-name').value=S.prof.name||'';if(document.activeElement!==$('pf-full'))$('pf-full').value=S.prof.full||'';if(document.activeElement!==$('pf-pers-sel'))$('pf-pers-sel').value=S.prof.pers||'';if(document.activeElement!==$('pf-pers-w'))$('pf-pers-w').value=S.prof.persW||'';$('pf-som').checked=S.prof.som!==false;$('som-on').hidden=S.prof.som===false;$('som-off').hidden=S.prof.som!==false;rPers()}
+function rProf(){document.documentElement.style.setProperty('--rfs',(S.prof.fs||18)+'px');$('fs-prev').style.fontSize=(S.prof.fs||18)+'px';if(document.activeElement!==$('pf-bat'))$('pf-bat').value=S.prof.bat||'';const L=S.prof.life;$('pf-life').innerHTML=L?`<div class="life"><small>Meu versículo de vida · ${NAMES[L.b]} ${L.c}:${L.n}${L.tr==='kja'?' · KJA':''}</small><p>${esc(L.t)}</p><div class="row" style="gap:8px"><button class="btn line" id="life-card" style="color:var(--hot);min-height:40px">Criar card</button><button class="btn line" data-lp="1" style="color:var(--hot);min-height:40px">Trocar versículo</button></div></div>`:`<div class="life"><small>Meu versículo de vida</small><p style="font-style:normal;font-family:Outfit,sans-serif;font-size:15px">Escolha o versículo que marca a sua vida com Deus.</p><button class="btn hot" data-lp="1" style="min-height:42px">Escolher versículo</button></div>`;avatar($('tav'));$('tav').style.setProperty('--lvc',(LVS[lvOf(xpTot())]||LVS[0])[0]);avatar($('pf'));rPfHd();const n=nm()||acName;$('hello').textContent=n?`Olá, ${n}!`:'Olá!';if(document.activeElement!==$('pf-name'))$('pf-name').value=S.prof.name||'';if(document.activeElement!==$('pf-full'))$('pf-full').value=S.prof.full||'';if(document.activeElement!==$('pf-pers-sel'))$('pf-pers-sel').value=S.prof.pers||'';if(document.activeElement!==$('pf-pers-w'))$('pf-pers-w').value=S.prof.persW||'';$('pf-som').checked=S.prof.som!==false;$('som-on').hidden=S.prof.som===false;$('som-off').hidden=S.prof.som!==false;rPers()}
 
 
 /* ---------- plano ajustado ----------
@@ -2914,7 +2987,7 @@ function rHojeAj(){const ids=ajHoje()||[],d=now0(),feito=ids.length&&ids.every(i
   const n=streak(),m=marco(n),p=prox(n);
   $('s-ico').innerHTML=m?ICON[m[1]]:ICON.inicio;$('s-num').textContent=`${n} ${n===1?'dia seguido':'dias seguidos'}`;
   $('s-next').textContent=p?(p[0]-n===1?'Falta 1 dia para a próxima':`Faltam ${p[0]-n} dias para a próxima`):'Todas alcançadas';
-  const v=VERSES[(Math.max(0,TI)+VERSES.length*100)%VERSES.length];$('vv').textContent=v[0];$('vr').textContent=`${v[1]} · Bíblia Livre`;
+  vvShow();
   const pct=Math.round(S.read.length/DAYS*100),chs=S.read.reduce((a,i)=>a+PLAN[i].length,0);
   $('k-pct').textContent=pct+'%';$('k-bar').style.width=pct+'%';{const pr=chProg();let cb=-1;for(let b=0;b<66;b++)if(pr[b]>0&&pr[b]<CH[b]){cb=b;break}if(cb<0)cb=pr.findIndex((q,b)=>q<CH[b]);$('k-book').innerHTML=cb>=0?`<span class="lbl">Livro atual:</span> <b>${NAMES[cb]}</b> · ${Math.floor(pr[cb]/CH[cb]*100)}% · faltam ${CH[cb]-pr[cb]} ${CH[cb]-pr[cb]===1?'capítulo':'capítulos'} para o selo`:'Todos os livros concluídos. Glória a Deus!'}$('k-ch').textContent=`${S.read.length} de 365 dias\n${chs} de ${TOT} capítulos`;$('k-ch').style.whiteSpace='pre-line';
   $('pend').innerHTML=ajHTML();
@@ -2930,11 +3003,11 @@ document.addEventListener('click',e=>{const b=e.target.closest('button[data-aj],
 
 /* ---------- tradução ---------- */
 function trSel(){document.querySelectorAll('#trsel button,#trsel-cfg button,#trsel-bu button').forEach(b=>{const on=b.dataset.tr===trCur();b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});const l=$('sh-trl');if(l)l.textContent=trCur()==='kja'?'King James Atualizada (KJA), sob permissão da Sociedade Bíblica Ibero-Americana e da Abba Press.':'Bíblia Livre (BLIVRE), revisão de 2018 da Almeida de 1819. Licença CC BY 4.0 Brasil.'}
-function trSet(t){if(t===trCur())return;S.prof={...S.prof,tr:t};save('perfil',300);trSel();toast(`Tradução: ${trNome(t)}`);
+function trSet(t){if(t===trCur())return;S.prof={...S.prof,tr:t};save('perfil',300);trSel();toast(`Tradução: ${trNome(t)}`);vvShow();lifeTr(t);
   if($('sheet').classList.contains('on')){const y=$('sheet').scrollTop;const done=()=>setTimeout(()=>$('sheet').scrollTop=y,30);if(shDay!==null)openDay(shDay,shIds).then(done);else if(chB!==null)openChap(chB,chC).then(done)}
   buTr()}
 document.addEventListener('click',e=>{const b=e.target.closest('#trsel [data-tr],#trsel-cfg [data-tr],#trsel-bu [data-tr]');if(b)trSet(b.dataset.tr)});
-trSel();
+trSel();setTimeout(()=>lifeTr(trCur()),2500);
 /* ---------- fotos (IndexedDB, só no aparelho) ---------- */
 const FDB={p:null,open(){if(!this.p)this.p=new Promise((res,rej)=>{if(!window.indexedDB)return rej(new Error('sem idb'));const r=indexedDB.open('cig-fotos',1);r.onupgradeneeded=()=>r.result.createObjectStore('f');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)});return this.p},
   async run(m,fn){const d=await this.open();return new Promise((res,rej)=>{const t=d.transaction('f',m),st=t.objectStore('f');let out;const rq=fn(st);if(rq)rq.onsuccess=()=>{out=rq.result};t.oncomplete=()=>res(out);t.onerror=()=>rej(t.error);t.onabort=()=>rej(t.error)})},
@@ -3004,6 +3077,7 @@ $('nt-l').addEventListener('click',async e=>{const b=e.target.closest('.nt-it');
 /* ---------- novidades (sininho) ---------- */
 // Para avisar algo novo: acrescente no topo desta lista e publique. id único; tipo 'att' (atualização) ou 'aviso'.
 const NOVIDADES=[
+  {id:'n20261219b',d:'2026-12-19',tipo:'att',t:'Cronômetro na pregação, curtidas e tradução no versículo do dia',l:['No modo pregação do Púlpito, escolha o tempo (de 10 minutos a 1 hora) e toque em Iniciar. O quadro fica amarelo quando faltam 10 minutos e vermelho quando faltam 5.','Na Palavra da semana dá para curtir, ver quantas pessoas assistiram e comentar.','O versículo do dia e o seu versículo de vida agora aparecem na tradução escolhida em Configurações.','Ao entrar com o Google, tudo o que você já fez fica salvo na sua conta automaticamente.','As conquistas de sequência ganharam uma nova ordem: semente, raízes, broto, lâmpada, chama, pomba, deserto, Pentecostes, âncora, estrela, prêmio e, no fim do ano, a coroa.']},
   {id:'n20261219a',d:'2026-12-19',tipo:'att',t:'Conta, abertura nova e lembrete renovado',l:['Toda vez que você abre o app, aparece uma abertura com um versículo.','Agora o app pede uma conta: é só entrar com o Google. Seus dados deste celular continuam. Em Configurações você vê a conta e pode sair dela.','A tela do Lembrete diário ficou nova e dá para escolher todos os dias, de segunda a sexta ou só no fim de semana.','A barra de abas lá embaixo ficou flutuante e transparente.','Ao grifar um versículo ou uma frase no modo pregação, toca um som de marca-texto. Ele segue o ajuste de sons do app.']},
   {id:'n20261218e',d:'2026-12-18',tipo:'att',t:'Pesquisa com mais versículos e escolha da tradução',l:['Os 33 temas da Pesquisa agora têm 9 versículos cada (antes eram 3).','Dá para escolher a tradução, Bíblia Livre ou KJA, na própria tela de Pesquisar.','Fundo do perfil: as cores ficam guardadas em um botão. Toque em "Trocar" para escolher.']},
   {id:'n20261218d',d:'2026-12-18',tipo:'att',t:'Leituras atrasadas mais simples',p:'Com mais de 5 leituras atrasadas, agora há uma opção só: "Distribuir até 31 de dezembro". O app divide o que falta pelos dias até o fim do ano, e você continua podendo ganhar todo o XP das leituras. Quem usava o modo "Colocar em dia" volta à lista normal e pode escolher distribuir quando quiser.'},
@@ -3062,7 +3136,7 @@ $('bk-fin').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f
 $('bk-show').onclick=()=>{bkOpen=true;rCloud();$('bk-card').scrollIntoView({block:'start',behavior:'smooth'})};
 $('cl-on').onclick=()=>clConsent(()=>clAtivar(false));
 $('cl-now').onclick=async()=>{toast((await clPush())?'Backup feito':'Não foi possível fazer o backup agora')};
-$('cl-off').onclick=()=>modal('falta','Desativar o backup?','A cópia guardada na nuvem será apagada. Seus dados continuam neste celular.','Desativar e apagar',async()=>{const F=FB(),u=clUser();clSet(false);try{if(F&&u)await F.deleteDoc(F.doc(F.fs,'backups',u.uid))}catch(e){}rCloud();toast('Backup desativado')},true);
+$('cl-off').onclick=()=>modal('falta','Desativar o backup?','A cópia guardada na nuvem será apagada. Seus dados continuam neste celular.','Desativar e apagar',async()=>{const F=FB(),u=clUser();clSet(false);try{localStorage.setItem('cig-cloud-no','1')}catch(e){}try{if(F&&u)await F.deleteDoc(F.doc(F.fs,'backups',u.uid))}catch(e){}rCloud();toast('Backup desativado')},true);
 $('m-rest').onclick=()=>{const nx=window.__askNext;$('m-names').hidden=true;$('modal').classList.remove('on');clConsent(async()=>{const ok=await clAtivar(true);if(ok&&S.prof.full){render();nx&&nx(true)}else askName(nx)},()=>askName(nx))};
 $('bk-copy').onclick=async()=>{const code=await bkMake();try{localStorage.setItem(mesK(),'1')}catch(e){}try{await navigator.clipboard.writeText(code);toast('Código copiado. Guarde-o em um lugar seguro.')}catch(e){$('bk-in').value=code;$('bk-in').select();toast('Selecione e copie o código no campo abaixo')}};
 $('bk-rest').onclick=async()=>{const raw=$('bk-in').value;if(!raw.trim())return toast('Cole o código no campo acima.');let d=null;try{d=await bkRead(raw)}catch(e){toast(e==='pref'?'Código inválido: ele deve começar com CIG.':'O código está incompleto. Copie de novo o código inteiro.');return}bkApply(d)};
@@ -3105,7 +3179,7 @@ $('lp-g').addEventListener('click',async e=>{const t=e.target.closest('button');
 $('lp-back').onclick=()=>{if(LP.st>0){LP.st--;lpShow()}};
 $('lvs-x').onclick=()=>$('lvs').classList.remove('on');
 /* trava a página de trás enquanto uma janela ou folha está aberta */
-const OVL='.modal.on,.sheet.on,#an.on,#cm.on,#crp.on,#il-sh.on,#iv.on,#lp.on,#prg-sh.on,#ser.on';let lockY=null;
+const OVL='.modal.on,.sheet.on,#pvc-sh.on,#an.on,#cm.on,#crp.on,#il-sh.on,#iv.on,#lp.on,#prg-sh.on,#ser.on';let lockY=null;
 function syncLock(){const o=!!document.querySelector(OVL),b=document.body.style;
   if(o&&lockY===null){lockY=window.scrollY;b.position='fixed';b.top=(-lockY)+'px';b.left='0';b.right='0';b.width='100%'}
   else if(!o&&lockY!==null){const y=lockY;lockY=null;b.position=b.top=b.left=b.right=b.width='';window.scrollTo(0,y)}}
@@ -3128,7 +3202,7 @@ $('o-list').addEventListener('click',e=>{const b=e.target.closest('button');if(!
 /* ---------- modo de teste e cópia de segurança ---------- */
 $('h-test').hidden=TI>=0;
 /* ---------- atualização automática ---------- */
-const APP_V='20261219005821';
+const APP_V='20261219011918';
 async function checkUpd(){
   if(APP_V==='dev'||!/^https?:/.test(location.protocol))return;
   try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const {v}=await r.json();
@@ -3163,10 +3237,11 @@ function rPalavra(){
   let vista=false;try{vista=localStorage.getItem('cig-pv-'+p.id)==='1'}catch(e){}
   const mini=vista&&!pvAberto,k=p.id+(mini?':m':':f');if(pvAtual===k)return;pvAtual=k;
   el.classList.toggle('mini',mini);
-  if(mini){el.innerHTML=`<button class="pv-mini" id="pv-rever"><span class="pv-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="var(--hot)"/><path d="M10 8l6 4-6 4z" fill="#fff"/></svg></span><span><small>${esc(p.titulo)}</small><b>Você já assistiu</b></span><span class="pv-rv">Rever</span></button>`;el.hidden=false;return}
-  el.innerHTML=`<small>${esc(p.titulo)}</small><h3>${esc(p.sub)}</h3><p>Assista e medite na Palavra antes da leitura de hoje.</p><video controls playsinline preload="metadata" poster="${esc(p.poster)}" src="${esc(p.src)}"></video>`;
-  el.hidden=false;
+  if(mini){el.innerHTML=`<button class="pv-mini" id="pv-rever"><span class="pv-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="var(--hot)"/><path d="M10 8l6 4-6 4z" fill="#fff"/></svg></span><span><small>${esc(p.titulo)}</small><b>Você já assistiu</b></span><span class="pv-rv">Rever</span></button><div class="pvso" id="pvso" hidden></div>`;el.hidden=false;pvSoLoad(p.id);return}
+  el.innerHTML=`<small>${esc(p.titulo)}</small><h3>${esc(p.sub)}</h3><p>Assista e medite na Palavra antes da leitura de hoje.</p><video controls playsinline preload="metadata" poster="${esc(p.poster)}" src="${esc(p.src)}"></video><div class="pvso" id="pvso" hidden></div>`;
+  el.hidden=false;pvSoLoad(p.id);
   const v=el.querySelector('video');let visto=0,ult=null,deu=false;
+  v.addEventListener('play',()=>pvVista(p.id),{once:true});
   const marca=()=>{try{localStorage.setItem('cig-pv-'+p.id,'1')}catch(e){}
     if(deu)return;deu=true;S.pv=S.pv||[];if(S.pv.some(x=>x.id===p.id))return;
     S.pv=[...S.pv,{id:p.id,at:todayS}];save('progress',100);toast('+5 XP · Palavra da semana');rLvl();lvCheck()};
@@ -3177,6 +3252,47 @@ function rPalavra(){
   if(pvAberto)setTimeout(()=>{const r=v.play();if(r&&r.catch)r.catch(()=>{})},50);
 }
 let pvAberto=false;
+/* ---------- curtidas, visualizações e comentários da Palavra da semana (19/12/2026) ----------
+   Firestore: palavras/{id}/curtidas/{uid}, palavras/{id}/vistas/{uid}, palavras/{id}/comentarios/{cid}.
+   Se as regras ainda não foram coladas no console, a barra fica escondida. */
+const PVS={id:null,ok:false,lk:[],vw:0,cm:[],busy:false,at:0};
+const pvCol=(id,c)=>{const F=FB();return F.collection(F.fs,'palavras',id,c)};
+const pvMe=()=>fbUser&&!fbUser.isAnonymous?fbUser.uid:null;
+async function pvSoLoad(id,force){const F=FB();if(!F||!fbUser){clearTimeout(pvSoLoad.t);pvSoLoad.t=setTimeout(()=>pvSoLoad(id,force),3000);return}
+  if(PVS.busy||(!force&&PVS.id===id&&Date.now()-PVS.at<60000))return pvSoDraw();PVS.busy=true;
+  try{const [a,b,c]=await Promise.all(['curtidas','vistas','comentarios'].map(k=>wt(F.getDocs(pvCol(id,k)),10000)));if(!a||!b||!c)throw 0;
+    PVS.id=id;PVS.ok=true;PVS.lk=a.docs.map(d=>d.id);PVS.vw=b.docs.length;PVS.cm=c.docs.map(d=>({id:d.id,...d.data()})).sort((x,y)=>(x.at||0)-(y.at||0));PVS.at=Date.now()}
+  catch(e){if(e&&e.code==='permission-denied')PVS.ok=false}
+  finally{PVS.busy=false}pvSoDraw();if($('pvc-sh').classList.contains('on'))rPvc()}
+const nfmt=n=>n.toLocaleString('pt-BR');
+function pvSoDraw(){const el=$('pvso');if(!el)return;if(!PVS.ok||!pvAtual||PVS.id!==pvAtual.split(':')[0]){el.hidden=true;return}
+  const me=pvMe(),eu=me&&PVS.lk.includes(me),nl=PVS.lk.length,nc=PVS.cm.length;
+  el.innerHTML=`<button class="pvs-b${eu?' on':''}" data-pvs="lk" aria-pressed="${!!eu}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-7.5-10.3A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.6c0 5.7-7.5 10.3-7.5 10.3z"/></svg><span>${nl?nfmt(nl):'Curtir'}</span></button><button class="pvs-b" data-pvs="cm" aria-label="Comentários"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg><span>${nc?nfmt(nc):'Comentar'}</span></button><span class="pvs-v"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span>${nfmt(PVS.vw)} ${PVS.vw===1?'visualização':'visualizações'}</span></span>`;
+  el.hidden=false}
+async function pvVista(id){const F=FB(),me=fbUser&&fbUser.uid;if(!F||!me)return;const k='cig-pvv-'+id;try{if(localStorage.getItem(k))return}catch(e){}
+  try{await F.setDoc(F.doc(F.fs,'palavras',id,'vistas',me),{at:Date.now()});try{localStorage.setItem(k,'1')}catch(e){}if(PVS.id===id){PVS.vw++;pvSoDraw()}}catch(e){if(e&&e.code==='permission-denied'){try{localStorage.setItem(k,'1')}catch(er){}}}}
+async function pvLike(){const F=FB(),me=pvMe(),id=PVS.id;if(!F||!id)return;if(!me)return toast('Entre com sua conta Google para curtir.');
+  const eu=PVS.lk.includes(me);PVS.lk=eu?PVS.lk.filter(x=>x!==me):[...PVS.lk,me];pvSoDraw();
+  try{const d=F.doc(F.fs,'palavras',id,'curtidas',me);if(eu)await F.deleteDoc(d);else await F.setDoc(d,{at:Date.now()})}
+  catch(e){PVS.lk=eu?[...PVS.lk,me]:PVS.lk.filter(x=>x!==me);pvSoDraw();toast('Não foi possível curtir agora.')}}
+const pvNome=()=>{const a=String(S.prof.name||'').trim(),f=String(S.prof.full||'').trim();return (a||f.split(/\s+/)[0]||'').slice(0,30)};
+function rPvc(){const B=$('pvc-b'),me=pvMe(),p=PALAVRAS.find(x=>x.id===PVS.id);
+  const temNome=String(S.prof.full||'').trim().split(/\s+/).length>=2;
+  const lista=PVS.cm.length?PVS.cm.map(c=>{const meu=me&&c.uid===me;return `<div class="pvc-it"><div class="pvc-h"><b>${esc(c.nome||'Participante')}</b><span>${esc(quando(c.at))}</span></div><p>${esc(c.texto||'')}</p><div class="pvc-a">${meu||isAdm?`<button data-pvd="${esc(c.id)}">Apagar</button>`:''}${!meu?`<button data-pvr="${esc(c.id)}">Denunciar</button>`:''}</div></div>`}).join(''):'<p class="lbl">Ainda não há comentários. Seja o primeiro a comentar.</p>';
+  const form=!me?'<p class="lbl">Entre com sua conta Google para comentar.</p>':!temNome?'<p class="lbl">Para comentar, informe seu nome completo em Perfil › Editar perfil.</p>':`<div class="pvc-f"><textarea id="pvc-t" maxlength="300" rows="3" placeholder="Escreva um comentário sobre a palavra"></textarea><div class="pvc-fr"><span class="lbl" id="pvc-n">0/300</span><button class="btn hot" id="pvc-go">Comentar</button></div><p class="lbl pvc-rg">Seu comentário aparece para todos que usam o app, com o seu apelido (${esc(pvNome()||'seu primeiro nome')}). Seja respeitoso e não compartilhe dados pessoais, como telefone ou endereço. O criador do app pode apagar comentários.</p></div>`;
+  B.innerHTML=`${p?`<p class="lbl" style="margin-top:0">${esc(p.sub)}</p>`:''}<div class="pvc-l">${lista}</div>${form}`;
+  const t=$('pvc-t');if(t)t.oninput=()=>{$('pvc-n').textContent=t.value.length+'/300'}}
+async function pvComenta(){const F=FB(),me=pvMe(),t=$('pvc-t'),x=(t&&t.value||'').trim();if(!F||!me||!PVS.id)return;if(x.length<2)return toast('Escreva o comentário antes de enviar.');
+  const b=$('pvc-go');b.disabled=true;const d={uid:me,nome:pvNome()||'Participante',texto:x.slice(0,300),at:Date.now()};
+  try{const ref=F.doc(pvCol(PVS.id,'comentarios'));const ok=await Promise.race([F.setDoc(ref,d).then(()=>true),new Promise(r=>setTimeout(()=>r(false),12000))]);if(!ok)throw 0;PVS.cm=[...PVS.cm,{id:ref.id,...d}];rPvc();pvSoDraw();toast('Comentário publicado');const l=$('pvc-sh');setTimeout(()=>l.scrollTop=l.scrollHeight,50)}
+  catch(e){b.disabled=false;toast('Não foi possível comentar agora. Tente de novo.')}}
+$('pvc-x').onclick=()=>$('pvc-sh').classList.remove('on');
+document.addEventListener('click',e=>{const s=e.target.closest('#pvso [data-pvs]');if(s){if(s.dataset.pvs==='lk')pvLike();else{rPvc();$('pvc-sh').classList.add('on');$('pvc-sh').scrollTop=0;pvSoLoad(PVS.id,true)}return}
+  if(e.target.id==='pvc-go')return pvComenta();
+  const d=e.target.closest('#pvc-b [data-pvd]');if(d)return modal('falta','Apagar este comentário?','Ele sai para todos que usam o app.','Apagar',async()=>{const F=FB(),id=d.dataset.pvd;try{await F.deleteDoc(F.doc(F.fs,'palavras',PVS.id,'comentarios',id));PVS.cm=PVS.cm.filter(c=>c.id!==id);rPvc();pvSoDraw();toast('Comentário apagado')}catch(er){toast('Não foi possível apagar.')}},true);
+  const r=e.target.closest('#pvc-b [data-pvr]');if(r){const c=PVS.cm.find(z=>z.id===r.dataset.pvr);if(!c)return;const F=FB(),full=String(S.prof.full||'').trim();
+    if(!fbUser||full.split(/\s+/).length<2)return toast('Para denunciar, informe seu nome completo em Perfil › Editar perfil.');
+    return modal('falta','Denunciar este comentário?','O criador do app recebe a denúncia na caixa de mensagens e decide se o comentário sai.','Denunciar',async()=>{const d={uid:fbUser.uid,nome:full.slice(0,60),apelido:String(S.prof.name||'').trim().slice(0,30),tipo:'problema',texto:`Denúncia de comentário na Palavra da semana (${PVS.id}). Autor: ${c.nome||'?'} (uid ${c.uid}). Comentário: "${String(c.texto||'').slice(0,300)}"`.slice(0,1500),at:Date.now(),aparelho:aparelhoNm(),versao:String(APP_V).slice(0,20),status:'nova'};try{await F.setDoc(F.doc(F.collection(F.fs,'feedback')),d);toast('Denúncia enviada. Obrigado.')}catch(er){toast('Não foi possível enviar a denúncia agora.')}},true)}});
 document.addEventListener('click',e=>{if(e.target.closest('#pv-rever')){pvAberto=true;rPalavra()}});
 rPalavra();setInterval(rPalavra,60000);
 function rOra(){
@@ -3209,7 +3325,7 @@ function modeInfo(){
   modal('falta','Salvo neste aparelho','Seus dados ficam guardados só neste celular e neste navegador. Se você trocar de aparelho, usar outro navegador ou limpar os dados do navegador, eles se perdem. Para não perder nada, ative o backup automático com sua conta Google nas Configurações.','Ativar backup',bkGo,'Agora não');
 }
 $('ad-up').onclick=loadAdm;{let n=0,t=0;$('criador').onclick=()=>{clearTimeout(t);t=setTimeout(()=>n=0,1500);if(++n>=5){n=0;show('adm')}}}$('ad-out').onclick=admSair;
-$('mode').onclick=modeInfo;$('mode').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();modeInfo()}};
+
 
 /* ---------- conta ---------- */
 /* ---------- entrada com conta Google (obrigatória desde 19/12/2026) ---------- */
@@ -3238,7 +3354,7 @@ function gateEval(){
 }
 function gateModo(m){const old=gtDados();
   $('gt-h2').textContent=m==='have'?'Bem-vindo de volta':old?'Conecte sua conta':'Junte-se a nós';
-  $('gt-sub').textContent=m==='have'?'Entre com a mesma conta Google que você usou antes. Se o backup estava ativado, seus dados voltam para este celular.':old?'Seus dados deste celular continuam aqui. Depois de conectar, você segue de onde parou.':'Aproxime-se de Deus com seu plano de leitura diário.';
+  $('gt-sub').textContent=m==='have'?'Entre com a mesma conta Google que você usou antes. Se o backup estava ativado, seus dados voltam para este celular.':old?'Para continuar usando o app, conecte sua conta Google. Tudo o que você já fez neste celular continua aqui e fica salvo na sua conta.':'Aproxime-se de Deus com seu plano de leitura diário.';
   gMsg('');gateScr('gt-b')}
 $('gt-new').onclick=()=>gateModo('new');$('gt-have').onclick=()=>gateModo('have');$('gt-back').onclick=()=>gateScr('gt-a');
 $('gt-ck').onchange=()=>{$('gt-go').disabled=!$('gt-ck').checked};
@@ -3254,8 +3370,9 @@ async function gLogin(){
     try{localStorage.setItem('cig-cons',String(Date.now()))}catch(e){}
     if(u.displayName){gName=String(u.displayName).trim().replace(/\s+/g,' ');if(!acName)acName=gName.split(' ')[0]}
     gateHide();window.__intro.hide();
-    let rest=false;try{rest=await clRestore(u)}catch(e){}
-    if(rest===true){clSet(true);clPush()}
+    let rest=false;try{rest=await clRestore(u,'auto')}catch(e){}
+    /* desde 19/12/2026 o backup liga junto com a conta (o consentimento está na tela de entrada) e já salva tudo o que a pessoa fez */
+    clSet(true);clPush().then(ok=>{if(ok&&rest!==true)toast('Tudo o que você já fez está salvo na sua conta')});
     if(novo&&!S.prof.name)window.__onbLemb=true;
     gBusy=false;rCloud();rConta();
     if(!gatePassed)gatePass();else{render();if(!S.prof.full)greet()}
