@@ -226,3 +226,4 @@ Revisão das ilustrações de Juízes, Rute, 1 Samuel, 1 Reis e 2 Reis (os 31 ve
 
 - A narração passou a funcionar na KJA (`OU_KJA=true`). Lê o texto da KJA versículo por versículo, sem os títulos de seção (`h5.kt`). Com `OU_KJA=false`, volta o aviso para trocar para a Bíblia Livre.
 - O item de Novidades "Ouça a leitura do dia" foi ajustado para dizer Bíblia Livre e KJA.
+- 19/12/2026: as vidas saíram da grade de números da aba Conquistas e foram para uma faixa no topo (`#c-vd`, antes dos atalhos Nível, Sequência, Livros, Selos), com "Vidas", "X de 3", três corações (`vdHearts`, cheio = disponível, vazio = usada) e uma linha de apoio ("Protegem sua sequência", "+1 a cada 30 dias seguidos" ou "Vida em uso: termine hoje"). Tocar abre a explicação (`vdComo`). Rótulo para leitor de tela com o número de vidas. Sem mudança no Firestore.

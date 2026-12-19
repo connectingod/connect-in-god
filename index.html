@@ -289,7 +289,8 @@ h3{font-size:18px;font-weight:700}
   .mcard summary::-webkit-details-marker{display:none}
   .mcard summary::after{content:"+";font-size:24px;font-weight:700;color:var(--hot)}
   .mcard[open] summary::after{content:"–"}
-  .cjump{position:sticky;top:0;z-index:5;display:flex;gap:8px;overflow-x:auto;padding:8px 0 10px;margin:-4px 0 8px;background:var(--bg)}.cjump button{flex:none;border:2px solid var(--line);background:var(--card);border-radius:999px;min-height:38px;padding:0 14px;font-weight:700;font-size:14px}.cjump button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+  .vdband{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;text-align:left;font:inherit;color:inherit;cursor:pointer;padding:14px 18px;margin:0 0 6px}.vdb-l{display:flex;flex-direction:column;gap:2px}.vdb-l b{font-size:20px;font-weight:800;letter-spacing:-.02em}.vdb-l small{font-size:13px;color:var(--mute)}.vdb-h{display:flex;gap:6px;flex:none}.vdb-h svg{width:30px;height:30px;display:block}
+.cjump{position:sticky;top:0;z-index:5;display:flex;gap:8px;overflow-x:auto;padding:8px 0 10px;margin:-4px 0 8px;background:var(--bg)}.cjump button{flex:none;border:2px solid var(--line);background:var(--card);border-radius:999px;min-height:38px;padding:0 14px;font-weight:700;font-size:14px}.cjump button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
   #c-lvl,#sec-seq,#sec-mil,#sec-selos{scroll-margin-top:64px}
   .mcard:not([open]){padding:12px 16px;margin-bottom:8px}.mcard:not([open]) summary{min-height:36px}.mcard:not([open]) h3{font-size:16px}.mres{font-size:13px;color:var(--mute);font-weight:600;margin-left:auto;margin-right:4px}
   .cnt{background:var(--soft);color:var(--hot);border-radius:999px;padding:2px 10px;font-size:13px;font-weight:700;margin-left:8px}
@@ -868,6 +869,7 @@ h3{font-size:18px;font-weight:700}
 
   <section class="view" id="v-conq">
     <h2>Conquistas</h2>
+    <button class="card vdband" id="c-vd" type="button"><span class="vdb-l"><span class="lbl">Vidas</span><b id="c-vdn"></b><small id="c-vds"></small></span><span class="vdb-h" id="c-vdh" aria-hidden="true"></span></button>
     <div class="cjump" role="navigation" aria-label="Ir para"><button data-jump="c-lvl">Nível</button><button data-jump="sec-seq">Sequência</button><button data-jump="sec-mil">Livros</button><button data-jump="sec-selos">Selos</button></div>
     <div class="card" id="c-lvl"></div>
     <div class="grid" id="c-kpi"></div>
@@ -1408,6 +1410,7 @@ function vdFim(Q){const u=vdUso();if(!u)return;const antes=Math.max(S.best||0,u.
   vdRec(u.seq,n,Q)}
 function vdAsk(){const n=vdSeq(),N=nm(),r=vdN();
   modal('falta',`Sua sequência está em risco${N?', '+N:''}`,`Ontem ficou sem leitura e seus ${n} dias seguidos iam recomeçar. ${vdComo()} Você tem ${r} de ${VD_MAX} ${r===1?'vida':'vidas'}.`,'Usar uma vida',vdUsar,'Agora não')}
+$('c-vd').onclick=()=>{const v=vdN();modal('falta','Vidas',`Você tem ${v} de ${VD_MAX} vidas. Elas protegem sua sequência quando você fica um dia sem ler. ${vdComo()}`,'Entendi')};
 /* o card da sequência e o card da vida são atualizados junto com a tela Hoje */
 rHoje=(f=>function(){const r=f.apply(this,arguments);rVd();return r})(rHoje);
 function rVd(){$('s-vd').innerHTML=vdHearts();$('s-vd').setAttribute('aria-label',`${vdN()} de ${VD_MAX} vidas`);
@@ -1556,8 +1559,9 @@ function rLivros(){
   $('l-months').innerHTML=MESES.map((m,mi)=>{const bs=S.books.filter(b=>b.m===mi);return `<details class="card mcard" data-mi="${mi}" ${openM.has(mi)?'open':''}><summary><h3>${m}${bs.length?`<span class="cnt">${bs.length}</span>`:''}</h3>${bs.length?`<span class="mres">${bs.filter(b=>b.s==='Lido').length} de ${bs.length} lido${bs.length===1?'':'s'}</span>`:''}</summary>${bs.length?bs.map(b=>`<div class="bk ${b.s==='Lido'?'lido':''}"><div><b>${esc(b.t)}</b><span>${esc(b.a||'Autor não informado')}${b.p?' · '+esc(b.p)+' páginas':''}</span></div><select data-s="${esc(b.id)}" class="${b.s==='Lido'?'st-lido':b.s==='Não lido'?'st-nao':''}" class="${b.s==='Lido'?'st-lido':b.s==='Não lido'?'st-nao':''}" aria-label="Status de ${esc(b.t)}">${STS.map(s=>`<option ${s===b.s?'selected':''}>${s}</option>`).join('')}</select><button class="del" data-d="${esc(b.id)}" aria-label="Excluir ${esc(b.t)}">×</button></div>`).join(''):'<div class="empty">Nenhum livro neste mês ainda.</div>'}<form class="add" data-f="${mi}"><input name="t" placeholder="Nome do livro" required aria-label="Nome do livro"><div class="two"><input name="a" placeholder="Autor" aria-label="Autor"><input name="p" type="number" min="1" inputmode="numeric" placeholder="Páginas" aria-label="Páginas"></div><button class="btn hot">Adicionar livro</button></form></details>`}).join('');
 }
 function rConq(){
+  {const v=vdN(),u=vdUso();$('c-vdh').innerHTML=vdHearts();$('c-vdn').textContent=`${v} de ${VD_MAX}`;$('c-vds').textContent=u?'Vida em uso: termine hoje':v<VD_MAX?`+1 a cada ${VD_REC} dias seguidos`:'Protegem sua sequência';$('c-vd').setAttribute('aria-label',`Vidas: ${v} de ${VD_MAX}${v<VD_MAX?`, ${VD_MAX-v} ${VD_MAX-v===1?'perdida':'perdidas'}`:''}. Toque para saber como funcionam.`)}
   const n=streak(),best=Math.max(S.best,n),notes=Object.values(S.notes).filter(x=>x&&x.trim()).length;
-  $('c-kpi').innerHTML=[["Sequência atual",n],["Melhor sequência",best],["Dias lidos",S.read.length],["Anotações",notes],["Sermões",S.sermons.length],["Pregações",S.preg.length],["Jejuns",S.jej.length],["Objetivos alcançados",S.goals.filter(g=>g.st==='y').length],["Vidas",`${vdN()} de ${VD_MAX}`]].filter(([l,v])=>v>0||!/^(Sermões|Pregações)$/.test(l)).map(([l,v])=>`<div class="card"><div class="lbl">${l}</div><div class="big">${v}</div></div>`).join('');
+  $('c-kpi').innerHTML=[["Sequência atual",n],["Melhor sequência",best],["Dias lidos",S.read.length],["Anotações",notes],["Sermões",S.sermons.length],["Pregações",S.preg.length],["Jejuns",S.jej.length],["Objetivos alcançados",S.goals.filter(g=>g.st==='y').length]].filter(([l,v])=>v>0||!/^(Sermões|Pregações)$/.test(l)).map(([l,v])=>`<div class="card"><div class="lbl">${l}</div><div class="big">${v}</div></div>`).join('');
   $('c-badges').innerHTML=MARCOS.map(m=>`<div class="badge ${best>=m[0]?'on':'off'}">${ICON[m[1]]}<b>${m[2]}</b><span>${m[3]}</span></div>`).join('');
   const db=doneBooks(),nb=db.filter(Boolean).length,lp=lidosP(),pr=chProg();
   $('c-bn').textContent=`${Math.min(lp,25)} de 25 livros`;$('c-sn').textContent=`${nb} de 66 selos`;
@@ -3542,6 +3546,7 @@ $('nt-l').addEventListener('click',async e=>{const b=e.target.closest('.nt-it');
 /* ---------- novidades (sininho) ---------- */
 // Para avisar algo novo: acrescente no topo desta lista e publique. id único; tipo 'att' (atualização) ou 'aviso'.
 const NOVIDADES=[
+  {id:'n20261219zb',d:'2026-12-19',tipo:'att',t:'Vidas no topo das Conquistas',l:['Suas vidas agora aparecem como três corações no topo da aba Conquistas. Coração cheio é vida disponível; coração vazio é vida usada.','Toque nos corações para ver como as vidas funcionam.']},
   {id:'n20261219za',d:'2026-12-19',tipo:'att',t:'Escolha a voz do narrador',l:['Na engrenagem, em Configurações, o novo item "Voz do narrador" mostra as vozes em português do seu celular. Toque em Testar para ouvir e escolha a que preferir.','No iPhone dá para baixar vozes mais naturais: abra Ajustes, busque por "Vozes", toque em Português (Brasil) e baixe uma voz Aprimorada.']},
   {id:'n20261219z',d:'2026-12-19',tipo:'att',t:'Ouça a leitura do dia',l:['Na leitura, toque em "Ouvir a leitura" e o celular lê o texto em voz alta, destacando o versículo que está sendo lido.','Na barra de baixo você pausa, volta ou avança um versículo e muda a velocidade da voz.','O áudio usa a voz do próprio celular e funciona na Bíblia Livre e na KJA. Deixe a tela acesa e o app aberto enquanto ouve.','Para concluir, continua valendo chegar ao fim do texto e tocar em "Concluí esta leitura".']},
   {id:'n20261219y',d:'2026-12-19',tipo:'att',t:'Vidas para proteger a sequência',l:['Cada pessoa tem 3 vidas, que aparecem como coraçõezinhos no card da sequência.','Ficou um dia sem ler? No dia seguinte o app pergunta se você quer usar uma vida: leia hoje a leitura de ontem e a de hoje, até a meia-noite, e a sequência continua.','A vida só é descontada quando você conclui as duas leituras. Ela cobre só um dia perdido.','A cada 30 dias seguidos você recupera uma vida, até 3. Em 1º de janeiro todos começam com 3.']},
@@ -3696,7 +3701,7 @@ $('o-list').addEventListener('click',e=>{const b=e.target.closest('button');if(!
 /* ---------- modo de teste e cópia de segurança ---------- */
 $('h-test').hidden=TI>=0;
 /* ---------- atualização automática ---------- */
-const APP_V='20261219124117';
+const APP_V='20261219125603';
 async function checkUpd(){
   if(APP_V==='dev'||!/^https?:/.test(location.protocol))return;
   try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const {v}=await r.json();
