@@ -92,3 +92,10 @@ Revisão das ilustrações de Juízes, Rute, 1 Samuel, 1 Reis e 2 Reis (os 31 ve
 - Atualizações do app (tipo `att`) ficam 20 dias no sininho; avisos continuam 60 dias.
 - Corte em 30/12/2026 (`NV_CORTE`): a partir desse dia some tudo o que foi enviado antes, e 2027 começa sem novidades antigas.
 - Quem abre o app pela primeira vez num aparelho (sem dados, sem novidades vistas e sem conta registrada, `NV_NOVO`) não vê as novidades que já existiam; a lista delas fica em `cig-nv-base`. Só aparecem as publicadas depois. Se a pessoa restaurar um backup da conta, ela é tratada como usuária antiga e passa a ver as novidades (`nvVelho`).
+
+## Revisão das ilustrações de 2 Crônicas a Isaías (19/12/2026, a pedido do Roger), sem mudança no Firestore
+
+- Revisadas 11 ilustrações: mar de fundição, do exílio à volta, muro em 52 dias, 127 províncias, autores dos Salmos, salmo 119, vara e cajado, montes da Bíblia, autores de Provérbios, profetas na linha do tempo e Isaías 53. Versículos conferidos com a Bíblia Livre, medidas, contagens e layout com a fonte Outfit.
+- Muro: Elul corrigido para "por volta de agosto e setembro" (estava setembro e outubro); portas com os nomes da Bíblia Livre (porta do Esterco e porta da Inspeção, no lugar de Monturo e Mifcade).
+- Salmo 119: o salmo 117 é "dois antes", não "logo antes".
+- Profetas: linhas um pouco mais espaçadas.

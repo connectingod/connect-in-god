@@ -1950,8 +1950,8 @@ const ILUS=[
   `<rect x="${X(586)}" y="204" width="${X(516)-X(586)}" height="7" rx="3.5" fill="#a678ff" opacity=".75"/>${ILT(X(586),224,'Cerca de 70 anos sem templo (586 a 516 a.C.)','class="xs"')}`)}},
 {id:'muro',b:15,ch:[6],t:'O muro em 52 dias',ref:'Neemias 2 a 6',sub:'A reconstrução dos muros de Jerusalém.',
  txt:[['Neemias 4:17','Os que edificavam o muro, e os que traziam as cargas [e] os que carregavam, com uma mão faziam a obra, e na outra tinham armas.'],['Neemias 6:15','O muro foi terminado ao [dia] vinte e cinco do mês de Elul, em cinquenta e dois dias.']],
- med:[['Duração da obra','52 dias'],['Término','25 de Elul (por volta de setembro e outubro)'],['Portas citadas em Neemias 3','10'],['Ano','cerca de 445 a.C.']],
- cmp:['52 dias é menos de dois meses: seria como começar em 1º de março e terminar antes do fim de abril.','O trabalho foi dividido em cerca de 40 trechos, cada um com um grupo, muitos perto da própria casa (Neemias 3).','As portas citadas são: das Ovelhas, do Peixe, Velha, do Vale, do Monturo, da Fonte, das Águas, dos Cavalos, Oriental e de Mifcade.'],
+ med:[['Duração da obra','52 dias'],['Término','25 de Elul (por volta de agosto e setembro)'],['Portas citadas em Neemias 3','10'],['Ano','cerca de 445 a.C.']],
+ cmp:['52 dias é menos de dois meses: seria como começar em 1º de março e terminar antes do fim de abril.','O trabalho foi dividido em cerca de 40 trechos, cada um com um grupo, muitos perto da própria casa (Neemias 3).','As portas citadas são: das Ovelhas, do Peixe, Velha, do Vale, do Esterco, da Fonte, das Águas, dos Cavalos, Oriental e da Inspeção.'],
  nota:'O texto não informa o comprimento total do muro. O desenho é esquemático: mostra os 52 dias e as 10 portas citadas em Neemias 3, não o traçado real da cidade. A obra foi feita sob ameaça dos inimigos, por isso trabalhavam armados (Neemias 4:17).',
  svg:()=>{let g='';for(let k=0;k<52;k++){const c=k%7,r=Math.floor(k/7),x=196+c*21,y=36+r*21;g+=`<rect x="${x}" y="${y}" width="17" height="17" rx="3" fill="${k===51?'#3fd49a':'#e8b83a'}" opacity="${(.35+k/52*.65).toFixed(2)}"/>`}
   let p='';for(let k=0;k<10;k++){const a=k/10*Math.PI*2-Math.PI/2,x=92+68*Math.cos(a),y=118+68*Math.sin(a);p+=`<rect x="${x-6}" y="${y-6}" width="12" height="12" rx="2" fill="#ff9a3d"/>`}
@@ -1968,7 +1968,7 @@ const ILUS=[
 {id:'salmo-119',b:18,ch:[119],t:'O salmo 119, de A a Z',ref:'Salmo 119',sub:'O maior capítulo da Bíblia, montado sobre o alfabeto hebraico.',
  txt:[['Salmos 119:1','[Álefe] :Bem-aventurados são os puros em [seus] caminhos, os que andam na lei do SENHOR.'],['Salmos 119:9','[Bete] : Com que um rapaz purificará o seu caminho? Sendo obediente conforme a tua palavra.'],['Salmos 119:105','[Nun] :Tua palavra é lâmpada para meus pés e luz para meu caminho.']],
  med:[['Letras do alfabeto hebraico','22'],['Versículos por letra','8'],['Total de versículos','176']],
- cmp:['No hebraico, os 8 versículos de cada bloco começam com a mesma letra.','É o capítulo mais longo da Bíblia; o salmo 117, logo antes, é o mais curto.','Quase todos os versículos falam da Palavra de Deus, com nomes como lei, testemunhos, preceitos e mandamentos.'],
+ cmp:['No hebraico, os 8 versículos de cada bloco começam com a mesma letra.','É o capítulo mais longo da Bíblia; o salmo 117, dois antes, é o mais curto.','Quase todos os versículos falam da Palavra de Deus, com nomes como lei, testemunhos, preceitos e mandamentos.'],
  nota:'Esse tipo de poema, em que cada parte começa com uma letra do alfabeto, se chama acróstico. O efeito se perde na tradução, por isso muitas Bíblias, como a Bíblia Livre, colocam o nome da letra (Álefe, Bete...) no início de cada bloco.',
  svg:()=>{const L='אבגדהוזחטיכלמנסעפצקרשת',N=['Álefe','Bete','Guímel','Dálete','He','Vau','Zain','Hete','Tete','Iode','Cafe','Lâmede','Mem','Num','Sâmeque','Aim','Pe','Tsadê','Cofe','Rexe','Xim','Tau'];let q='';
   for(let c=0;c<22;c++){const x=20+c*14.8;q+=`<text x="${x+5.5}" y="40" text-anchor="middle" style="font:700 12px serif">${L[c]}</text>`;for(let r=0;r<8;r++)q+=`<rect x="${x}" y="${48+r*14}" width="11" height="11" rx="2" fill="${c===13&&r===0?'#ff9a3d':'#e8b83a'}" opacity="${c===13&&r===0?1:.7}"/>`}
@@ -1980,7 +1980,7 @@ const ILUS=[
  nota:'As datas são aproximadas e há divergência entre estudiosos, principalmente para Jonas, Naum, Habacuque e Daniel. Joel e Obadias ficaram de fora porque seus livros não dão referências seguras de data. Amós era de Judá, mas profetizou no reino do norte.',
  svg:()=>{const X=y=>96+(900-y)*0.5;const P=[['Elias',870,850,'#5096ff'],['Eliseu',850,800,'#5096ff'],['Jonas',785,760,'#5096ff'],['Amós',765,750,'#5096ff'],['Oseias',755,715,'#5096ff'],['Isaías',740,700,'#ff9a3d'],['Miqueias',735,700,'#ff9a3d'],['Naum',660,612,'#ff9a3d'],['Sofonias',640,620,'#ff9a3d'],['Jeremias',627,580,'#ff9a3d'],['Habacuque',610,600,'#ff9a3d'],['Daniel',605,536,'#a678ff'],['Ezequiel',593,571,'#a678ff'],['Ageu',520,520,'#3fd49a'],['Zacarias',520,518,'#3fd49a'],['Malaquias',450,430,'#3fd49a']];
   return ILSVG([[722,'Samaria cai','end',-3],[586,'Jerusalém cai','end',-3],[538,'Volta','start',3]].map(([y,t,an,dx])=>`<path d="M${X(y)} 14v178" stroke="#ff5a3c" stroke-width="1" stroke-dasharray="3 3"/>${ILT(X(y)+dx,10,t,`text-anchor="${an}" class="xs"`)}`).join('')+
-  P.map(([n,a,b,c],k)=>{const y=18+k*10.6;return `${ILT(90,y+8,n,'text-anchor="end" class="xs"')}<rect x="${X(a)}" y="${y+1}" width="${Math.max(4,(a-b)*0.5)}" height="8" rx="2" fill="${c}"/>`}).join('')+
+  P.map(([n,a,b,c],k)=>{const y=18+k*11;return `${ILT(90,y+8,n,'text-anchor="end" class="xs"')}<rect x="${X(a)}" y="${y+1}" width="${Math.max(4,(a-b)*0.5)}" height="8" rx="2" fill="${c}"/>`}).join('')+
   [900,800,700,600,500,400].map(y=>`${ILT(X(y),204,y,'text-anchor="middle" class="xs mu"')}`).join('')+
   `<rect x="20" y="212" width="9" height="9" rx="2" fill="#5096ff"/>${ILT(33,220,'Norte','class="xs"')}<rect x="76" y="212" width="9" height="9" rx="2" fill="#ff9a3d"/>${ILT(89,220,'Judá','class="xs"')}<rect x="128" y="212" width="9" height="9" rx="2" fill="#a678ff"/>${ILT(141,220,'Exílio','class="xs"')}<rect x="186" y="212" width="9" height="9" rx="2" fill="#3fd49a"/>${ILT(199,220,'Depois do exílio (a.C.)','class="xs"')}`)}},
 {id:'exilio-mapa',b:23,ch:[52],t:'O caminho do exílio',ref:'Jeremias 52 e Esdras 7',sub:'De Jerusalém à Babilônia, pelo Crescente Fértil.',
@@ -3203,6 +3203,7 @@ $('nt-l').addEventListener('click',async e=>{const b=e.target.closest('.nt-it');
 /* ---------- novidades (sininho) ---------- */
 // Para avisar algo novo: acrescente no topo desta lista e publique. id único; tipo 'att' (atualização) ou 'aviso'.
 const NOVIDADES=[
+  {id:'n20261219h',d:'2026-12-19',tipo:'att',t:'Ilustrações revisadas',l:['2 Crônicas, Esdras, Neemias, Ester, Salmos, Provérbios e Isaías revisados: o muro em 52 dias com os nomes das portas como na Bíblia Livre, o salmo 119 e os profetas na linha do tempo.']},
   {id:'n20261219g',d:'2026-12-19',tipo:'att',t:'Ilustrações revisadas',l:['Juízes, Rute, 1 Samuel, 1 Reis e 2 Reis revisados: trono de Salomão, túnel de Ezequias, templo, fuga de Davi, ciclo dos juízes e de Rute a Davi.']},
   {id:'n20261219f',d:'2026-12-19',tipo:'att',t:'Versículo do dia e ilustrações',l:['O cartão do versículo do dia ganhou um fundo com textura suave, na mesma cor.','Ilustrações de Levítico, Números, Deuteronômio e Josué revisadas: festas de Israel, as cinco ofertas, Dia da Expiação e cidades de refúgio.']},
   {id:'n20261219e',d:'2026-12-19',tipo:'att',t:'Púlpito, perfil e lembrete',l:['Modo pregação mais limpo: cronômetro, marca-texto e tamanho da letra numa linha só.','Ao encerrar o cronômetro, a data e o tempo da pregação ficam registrados no sermão, em "Vezes que preguei".','Meu perfil organizado: "Sobre mim" no alto e a edição dividida em partes.','Botão de voltar nas telas abertas pelo menu.','Lembrete à noite ganhou lua e estrelas.','Respostas: quando o Roger responder a sua mensagem, ela aparece em Enviar sugestão.']},
@@ -3338,7 +3339,7 @@ $('o-list').addEventListener('click',e=>{const b=e.target.closest('button');if(!
 /* ---------- modo de teste e cópia de segurança ---------- */
 $('h-test').hidden=TI>=0;
 /* ---------- atualização automática ---------- */
-const APP_V='20261219054330';
+const APP_V='20261219055204';
 async function checkUpd(){
   if(APP_V==='dev'||!/^https?:/.test(location.protocol))return;
   try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const {v}=await r.json();
