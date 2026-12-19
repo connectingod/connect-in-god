@@ -131,7 +131,9 @@ setTimeout(()=>{if(!window.__gateHold){fim();st.hide()}},15000);
 @media(max-width:420px){.logo{font-size:17px;gap:8px}.logo svg{width:30px;height:30px}.yr{font-size:13px}.mode{font-size:12px;padding:3px 8px}}
 .av{width:44px;height:44px;border-radius:50%;border:2px solid var(--hot);padding:0;background:var(--soft);overflow:hidden;flex:none}
 .hb,.ib{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);display:grid;place-items:center;padding:0;flex:none}.hb svg{width:24px;height:24px}.ib svg{width:22px;height:22px}.hb.on{background:var(--soft);color:var(--hot);border-color:var(--hot)}
-.vbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 14px}.vbar h2{margin:0}
+.vbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 -16px 14px;position:sticky;top:0;z-index:6;background:var(--bg);padding:calc(env(safe-area-inset-top,0px) + 8px) 16px 8px;transition:box-shadow .2s}.vbar h2{margin:0;min-width:0}
+/* título e voltar fixos ao rolar (19/12/2026, pedido do Roger); a sombra aparece só depois de rolar (body.stk) */
+body.stk .vbar{box-shadow:0 1px 0 var(--line),0 10px 18px -14px rgba(0,0,0,.45)}#v-perfil .vbar{position:static;margin:0 0 14px;padding:0;box-shadow:none}
 .vbk-f{margin:0 0 10px}
 .mgr{margin:10px 0}.btn.mgr-o{width:100%;min-height:44px;font-size:15px;font-weight:800;border:0;background:#c9f5de;color:#0a5c3d;box-shadow:0 2px 10px rgba(15,159,104,.28)}.btn.mgr-o.t-sugestao{background:#d4e3ff;color:#163f86;box-shadow:0 2px 10px rgba(47,111,214,.28)}.btn.mgr-o.t-problema{background:#ffd9d1;color:#8a2414;box-shadow:0 2px 10px rgba(216,67,42,.28)}.mgr-o:active{filter:brightness(.94)}.mgr-f textarea{width:100%;box-sizing:border-box;border-radius:14px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:16px/1.5 Outfit,sans-serif;padding:12px;margin-bottom:8px;resize:vertical}
 .mgr-t,.sg-r{background:var(--soft);border-left:4px solid var(--hot);border-radius:12px;padding:10px 12px;margin-bottom:8px}.mgr-t small,.sg-r small{font-weight:700;color:var(--hot);font-size:12.5px;display:flex;gap:8px;align-items:center}.mgr-t p,.sg-r p{margin:4px 0 0;white-space:pre-wrap;word-break:break-word}.sg-r{margin:10px 0 0}
@@ -1822,6 +1824,7 @@ $('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)s
 /* botão voltar nas telas abertas a partir de outra (19/12/2026): volta para a tela de onde a pessoa veio */
 const BK_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>';
 const voltar=()=>{const k=curV,d=backFrom[k];if(k==='ler'&&!$('lr-chs').hidden){rLer();window.scrollTo(0,0);return}navBk=true;try{show(d&&d!==k?d:'mais')}finally{navBk=false}};
+{let stk=null;addEventListener('scroll',()=>{const o=scrollY>40;if(o!==stk){stk=o;document.body.classList.toggle('stk',o)}},{passive:true})}
 SUBV.forEach(k=>{const v=$('v-'+k);if(!v)return;const b=document.createElement('button');b.className='ib vbk';b.type='button';b.setAttribute('aria-label','Voltar');b.innerHTML=BK_SVG;b.onclick=voltar;
   const h=v.querySelector(':scope>h2');if(h){const w=document.createElement('div');w.className='vbar';w.style.justifyContent='flex-start';h.before(w);w.append(b,h)}else{const lb=v.querySelector(':scope>.lb');b.classList.add(lb?'vbk-in':'vbk-f');(lb||v).prepend(b)}});
 
@@ -3638,6 +3641,7 @@ $('nt-l').addEventListener('click',async e=>{const b=e.target.closest('.nt-it');
 /* ---------- novidades (sininho) ---------- */
 // Para avisar algo novo: acrescente no topo desta lista e publique. id único; tipo 'att' (atualização) ou 'aviso'.
 const NOVIDADES=[
+  {id:'n20261219zr',d:'2026-12-19',tipo:'att',t:'Botão de voltar sempre à mão',l:['Nas telas do menu (como Bíblia ilustrada, Objetivos, Púlpito e Meus grifos), o título e o botão de voltar ficam fixos no alto enquanto você rola a tela.']},
   {id:'n20261219zq',d:'2026-12-19',tipo:'att',t:'Como usar o app atualizado',l:['O passo a passo (menu › Como usar o app) foi atualizado com as funções novas: ouvir a leitura, vidas da sequência, plano ajustado, registro de pregações e Enviar sugestão.','O vídeo de apresentação saiu, porque mostrava telas antigas.']},
   {id:'n20261219zp',d:'2026-12-19',tipo:'att',t:'Enviar sugestão de cara nova',l:['Escolha o tipo pelo ícone: Sugestão, Problema ou Elogio. O campo dá uma dica do que escrever em cada um e mostra quantos caracteres faltam.','Suas mensagens enviadas ficam numa lista compacta. Toque para abrir. Cada uma mostra se foi enviada, lida pelo Roger ou respondida.']},
   {id:'n20261219zo',d:'2026-12-19',tipo:'att',t:'Aviso do silencioso e Pregações',l:['No aviso do modo silencioso, agora dá para marcar "Não mostrar de novo".','Em Púlpito › Pregações, uma explicação mostra para que serve a aba: registrar o dia, o local e a mensagem que você pregou.']},
@@ -3808,7 +3812,7 @@ $('o-list').addEventListener('click',e=>{const b=e.target.closest('button');if(!
 /* ---------- modo de teste e cópia de segurança ---------- */
 {let tx=false;try{tx=localStorage.getItem('cig-testb-x')==='1'}catch(e){}$('h-test').hidden=TI>=0||tx;$('h-test-x').onclick=()=>{$('h-test').hidden=true;try{localStorage.setItem('cig-testb-x','1')}catch(e){}}}
 /* ---------- atualização automática ---------- */
-const APP_V='20261219225605';
+const APP_V='20261219230359';
 async function checkUpd(){
   if(APP_V==='dev'||!/^https?:/.test(location.protocol))return;
   try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const {v}=await r.json();
