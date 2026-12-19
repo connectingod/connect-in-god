@@ -91,10 +91,10 @@ Níveis (12 desde 15/12/2026): Semeador 0, Aprendiz 150, Discípulo 400, Servo f
 ## Pendências
 
 - Anúncio do período de teste: sai sozinho em 30/12/2026 às 10h (campo `ate` em `ANUNCIOS`), sem precisar publicar. Depois disso, numa próxima publicação, esvaziar `ANUNCIOS` e apagar `anuncios/periodo-de-teste.jpg` (só limpeza).
-- KJA: aguardar aprovação do layout pela Abba Press. Sem resposta até 31/12/2026, a KJA continua.
+- KJA: layout e hospedagem no GitHub aprovados pela Abba Press (Oswaldo Paião) em 19/12/2026. Pedidos dele: crédito só com os endereços simplificados www.bibliakingjames.com.br e www.abbapress.com.br, sem https nem links do Google (o app já está assim; os links do Google vieram da formatação do e-mail de 18/12), e atenção a invasões e usos não autorizados do texto da KJA. Ideia para avaliar, ainda sem pedido do Roger: dificultar a cópia dos arquivos books-kja, por exemplo guardando o texto embaralhado em vez de JSON aberto.
 - Refazer os slides "guia das funções" (ainda mostram a aba Mais antiga e o "Marcar como lido", que saiu em 19/12/2026). Roger pediu para deixar para depois. O PDF "Como acessar o Connect in God" foi refeito em 19/12/2026 (2 páginas: link, tela inicial no iPhone e no Android, primeiro acesso pelo ícone com conta Google, funções e dicas); o arquivo foi entregue na conversa e não fica no repositório.
 - Vídeo de janeiro da Palavra da semana e criação da lista "Palavras anteriores".
 - Coleção nova no Firestore para o Roger postar avisos pelo painel (aguarda decisão). Quando existir, dividir as notificações dos usuários em "Avisos do grupo" e "Atualizações do app" (sugerido em 19/12/2026; hoje é uma lista só).
 - Tribos: faltam decisões do Roger (nomes e cores, forma de pontuar, escolha livre ou distribuída, placar anual ou mensal).
-- Bíblia ilustrada na KJA: concluída. Incluir a tela das ilustrações no layout para a Abba Press.
+- Bíblia ilustrada na KJA: concluída.
 - Para meados de 2027, conforme combinado: planos de 6 e 3 meses; amigos, grupos e posts; quiz bíblico; "Jejuns na Bíblia"; mais temas da Pesquisa, incluindo "Parábolas de Jesus"; card do perfil para compartilhar.
