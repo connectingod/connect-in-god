@@ -310,3 +310,8 @@ Revisão das ilustrações de Juízes, Rute, 1 Samuel, 1 Reis e 2 Reis (os 31 ve
 ## Título e voltar fixos (19/12/2026, a pedido do Roger), sem mudança no Firestore
 
 - `.vbar` ficou fixa no topo ao rolar (telas do menu, Configurações, Novidades e o próprio menu), largura total com fundo da tela e sombra leve só depois de rolar (`body.stk`). Perfil continua com a barra normal.
+
+## Sermões coloridos e novidades por 10 dias (19/12/2026, a pedido do Roger), sem mudança no Firestore
+
+- Cada sermão ganhou cor (`x.cor`, 7 cores dos grifos, escolha em `#se-cor`; sem escolha, automática pela ordem de criação). Card `.srm2` com faixa, fundo suave e etiqueta na cor, título maior, tópicos, "pregado N vezes", data e botão Pregar. Rascunho em cinza.
+- Novidades: atualizações e avisos ficam 10 dias no sininho (antes 20 e 60).
