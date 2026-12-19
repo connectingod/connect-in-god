@@ -435,13 +435,13 @@ h3{font-size:18px;font-weight:700}
     <h2>Jejum</h2>
     <div class="card live" id="j-live"></div>
     <div class="grid g3"><div class="card"><div class="lbl">Concluídos</div><div class="big" id="j-n"></div></div><div class="card"><div class="lbl">Horas</div><div class="big" id="j-h"></div></div><div class="card"><div class="lbl">Maior jejum</div><div class="big" id="j-m"></div></div></div>
-    <form class="card fm" id="f-j">
-      <h3>Registrar jejum já feito</h3>
+    <details class="card jreg" id="j-reg"><summary><h3>Registrar jejum já feito</h3></summary>
+    <form class="fm" id="f-j">
       <div class="half"><label>Data de início<input type="date" id="j-di" required></label><label>Hora de início<input type="time" id="j-hi" required></label></div>
       <div class="half"><label>Data de término<input type="date" id="j-df" required></label><label>Hora de término<input type="time" id="j-hf" required></label></div>
       <div class="half"><label>Tipo<select id="j-tipo"><option>Total</option><option>Parcial</option></select></label><label>Motivo<input id="j-mot" placeholder="Opcional"></label></div>
       <button class="btn hot">Salvar jejum</button>
-    </form>
+    </form></details>
     <div id="j-list"></div>
   </section>
 
@@ -1564,10 +1564,11 @@ function rPlano(){
   const lid=ids.filter(i=>isRead(i)).length,pc=ids.length?Math.round(lid/ids.length*100):0;
   $('p-list').innerHTML=`<div class="pm-h"><div><b>${MESES[pm]}</b><span>${lid} de ${ids.length} leituras</span></div><em>${pc}%</em></div><div class="bar pm-bar"><i style="width:${pc}%"></i></div>`+ids.map(item).join('');
 }
+let lAdd=-1;
 let openM=new Set([Math.max(0,Math.min(11,now0().getFullYear()===2027?now0().getMonth():0))]);
 function rLivros(){
   $('l-n').textContent=S.books.length;$('l-r').textContent=S.books.filter(b=>b.s==='Lido').length;$('l-p').textContent=S.books.filter(b=>b.s==='Lido').reduce((a,b)=>a+(+b.p||0),0).toLocaleString('pt-BR');
-  $('l-months').innerHTML=MESES.map((m,mi)=>{const bs=S.books.filter(b=>b.m===mi);return `<details class="card mcard" data-mi="${mi}" ${openM.has(mi)?'open':''}><summary><h3>${m}${bs.length?`<span class="cnt">${bs.length}</span>`:''}</h3>${bs.length?`<span class="mres">${bs.filter(b=>b.s==='Lido').length} de ${bs.length} lido${bs.length===1?'':'s'}</span>`:''}</summary>${bs.length?bs.map(b=>`<div class="bk ${b.s==='Lido'?'lido':''}"><div><b>${esc(b.t)}</b><span>${esc(b.a||'Autor não informado')}${b.p?' · '+esc(b.p)+' páginas':''}</span></div><select data-s="${esc(b.id)}" class="${b.s==='Lido'?'st-lido':b.s==='Não lido'?'st-nao':''}" class="${b.s==='Lido'?'st-lido':b.s==='Não lido'?'st-nao':''}" aria-label="Status de ${esc(b.t)}">${STS.map(s=>`<option ${s===b.s?'selected':''}>${s}</option>`).join('')}</select><button class="del" data-d="${esc(b.id)}" aria-label="Excluir ${esc(b.t)}">×</button></div>`).join(''):'<div class="empty">Nenhum livro neste mês ainda.</div>'}<form class="add" data-f="${mi}"><input name="t" placeholder="Nome do livro" required aria-label="Nome do livro"><div class="two"><input name="a" placeholder="Autor" aria-label="Autor"><input name="p" type="number" min="1" inputmode="numeric" placeholder="Páginas" aria-label="Páginas"></div><button class="btn hot">Adicionar livro</button></form></details>`}).join('');
+  $('l-months').innerHTML=MESES.map((m,mi)=>{const bs=S.books.filter(b=>b.m===mi);return `<details class="card mcard" data-mi="${mi}" ${openM.has(mi)?'open':''}><summary><h3>${m}${bs.length?`<span class="cnt">${bs.length}</span>`:''}</h3>${bs.length?`<span class="mres">${bs.filter(b=>b.s==='Lido').length} de ${bs.length} lido${bs.length===1?'':'s'}</span>`:''}</summary>${bs.length?`<div class="bar mb-bar"><i style="width:${Math.round(bs.filter(b=>b.s==='Lido').length/bs.length*100)}%"></i></div>`:''}${bs.length?bs.map(b=>`<div class="bk ${b.s==='Lido'?'lido':''}"><div><b>${esc(b.t)}</b><span>${esc(b.a||'Autor não informado')}${b.p?' · '+esc(b.p)+' páginas':''}</span></div><select data-s="${esc(b.id)}" class="${b.s==='Lido'?'st-lido':b.s==='Não lido'?'st-nao':''}" class="${b.s==='Lido'?'st-lido':b.s==='Não lido'?'st-nao':''}" aria-label="Status de ${esc(b.t)}">${STS.map(s=>`<option ${s===b.s?'selected':''}>${s}</option>`).join('')}</select><button class="del" data-d="${esc(b.id)}" aria-label="Excluir ${esc(b.t)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 7V4h4v3M6.5 7l1 13h9l1-13M10 11v5M14 11v5"/></svg></button></div>`).join(''):'<div class="empty">Nenhum livro neste mês ainda.</div>'}<button type="button" class="add-o" data-ao="${mi}"${lAdd===mi?' hidden':''}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Adicionar livro</button><form class="add" data-f="${mi}"${lAdd===mi?'':' hidden'}><input name="t" placeholder="Nome do livro" required aria-label="Nome do livro"><div class="two"><input name="a" placeholder="Autor" aria-label="Autor"><input name="p" type="number" min="1" inputmode="numeric" placeholder="Páginas" aria-label="Páginas"></div><button class="btn hot">Adicionar livro</button></form></details>`}).join('');
 }
 function rConq(){
   const n=streak(),best=Math.max(S.best,n),notes=Object.values(S.notes).filter(x=>x&&x.trim()).length;
@@ -1782,7 +1783,8 @@ document.addEventListener('click',e=>{
   if(t.id==='j-stop'){S.jej=[...S.jej,{id:'j'+Date.now().toString(36),ini:S.live.ini,fim:Date.now(),tipo:S.live.tipo,mot:''}];S.live=null;save('jejum',100);render();return toast('Jejum concluído e registrado')}
   if(t.dataset.c!==undefined)return chkDia(+t.dataset.c);
   if(t.dataset.m!==undefined){pm=+t.dataset.m;rRetro();return rPlano()}
-  if(t.dataset.d!==undefined){S.books=S.books.filter(b=>b.id!==t.dataset.d);save('books');return render()}
+  if(t.dataset.ao!==undefined){lAdd=+t.dataset.ao;t.hidden=true;const f=t.nextElementSibling;if(f){f.hidden=false;f.t.focus()}return}
+  if(t.dataset.d!==undefined){const id=t.dataset.d,bk=S.books.find(b=>b.id===id);return modal('falta','Excluir este livro?',bk?`"${bk.t}" será removido da sua lista.`:'Ele será removido da sua lista.','Excluir',()=>{S.books=S.books.filter(b=>b.id!==id);save('books');render()},true)}
 });
 document.addEventListener('change',e=>{const s=e.target.closest('select[data-s]');if(!s)return;const b=S.books.find(x=>x.id===s.dataset.s);if(b){const c0=lidosP();b.s=s.value;save('books');render();const c1=lidosP();const Q=[];MIL.forEach(m=>{if(c0<m[0]&&c1>=m[0])Q.push([medalSVG(m),`${m[1]}!`,`${nm()?nm()+', você':'Você'} já leu ${m[0]} ${m[0]===1?'livro':'livros'} neste ano. Uma nova medalha foi acesa nas suas conquistas.`,'Glória a Deus'])});if(Q.length)setTimeout(()=>celebrate(Q),300);else if(c1>c0)toast(`Parabéns pela leitura de "${b.t}"!`)}});
 document.addEventListener('click',e=>{const j=e.target.closest('[data-jump]');if(!j)return;const el=$(j.dataset.jump);if(el)el.scrollIntoView({behavior:'smooth',block:'start'});document.querySelectorAll('.cjump button').forEach(b=>b.classList.toggle('on',b===j))});
@@ -1905,10 +1907,11 @@ function rJej(){
   if(L){const d=new Date(L.ini);hj.innerHTML=`<div class="lbl" style="color:var(--hot);font-weight:700">Jejum ${esc(String(L.tipo).toLowerCase())} em andamento</div><div class="clock jclk">${hm(Date.now()-L.ini)}</div><div class="lbl">desde ${DS[d.getDay()]}, ${pad(d.getDate())}/${pad(d.getMonth()+1)}, às ${pad(d.getHours())}h${pad(d.getMinutes())}</div><p>"...e teu Pai, que vê em secreto, te recompensará." Mateus 6.18</p><div class="row"><button class="btn hot" id="j-stop">Encerrar jejum</button><button class="btn line" style="color:var(--hot)" data-go="jejum">Ver detalhes</button></div>`}else hj.innerHTML='';
   $('j-live').innerHTML=L?`<div class="lbl">Jejum ${esc(String(L.tipo).toLowerCase())} em andamento</div><div class="clock jclk">${hm(Date.now()-L.ini)}</div><div class="lbl">desde ${dt(L.ini)}</div><div class="row" style="justify-content:center;margin-top:16px"><button class="btn hot" id="j-stop">Encerrar jejum</button></div>`:`<div class="lbl">Pronto para se consagrar?</div><div class="clock">0h 00min</div><div class="row" style="justify-content:center;margin-top:10px"><button class="btn hot" data-js="Total">Iniciar jejum total</button><button class="btn line" style="color:inherit" data-js="Parcial">Iniciar parcial</button></div>`;
   const tot=S.jej.reduce((a,j)=>a+(j.fim-j.ini),0),mx=S.jej.reduce((a,j)=>Math.max(a,j.fim-j.ini),0);
-  $('j-n').textContent=S.jej.length;$('j-h').textContent=Math.round(tot/36e5)+'h';$('j-m').textContent=S.jej.length?Math.round(mx/36e5)+'h':'0h';
+  $('j-n').textContent=S.jej.length;$('j-h').innerHTML=Math.round(tot/36e5)+'<small>h</small>';$('j-m').innerHTML=(S.jej.length?Math.round(mx/36e5):0)+'<small>h</small>';
   $('j-list').innerHTML=S.jej.length?[...S.jej].sort((a,b)=>b.ini-a.ini).map(j=>`<div class="rec"><div class="n" style="background:var(--hot)">${Math.round((j.fim-j.ini)/36e5)}h</div><div><b>Jejum ${esc(String(j.tipo).toLowerCase())}${j.mot?' · '+esc(j.mot):''}</b><span>${dt(j.ini)} até ${dt(j.fim)} · ${hm(j.fim-j.ini)}</span></div><button class="del" data-dj="${esc(j.id)}" aria-label="Excluir jejum">×</button></div>`).join(''):'<div class="card"><p class="lbl" style="margin:0">Nenhum jejum registrado ainda.</p></div>';
 }
-$('f-j').addEventListener('submit',e=>{e.preventDefault();const a=new Date(fv('j-di')+'T'+fv('j-hi')).getTime(),b=new Date(fv('j-df')+'T'+fv('j-hf')).getTime();if(!(b>a)){toast('O término precisa ser depois do início');return}S.jej=[...S.jej,{id:'j'+Date.now().toString(36),ini:a,fim:b,tipo:fv('j-tipo'),mot:fv('j-mot')}];save('jejum');e.target.reset();render();toast('Jejum registrado')});
+$('f-j').addEventListener('submit',e=>{e.preventDefault();const a=new Date(fv('j-di')+'T'+fv('j-hi')).getTime(),b=new Date(fv('j-df')+'T'+fv('j-hf')).getTime();if(!(b>a)){toast('O término precisa ser depois do início');return}S.jej=[...S.jej,{id:'j'+Date.now().toString(36),ini:a,fim:b,tipo:fv('j-tipo'),mot:fv('j-mot')}];save('jejum');e.target.reset();$('j-reg').open=false;render();toast('Jejum registrado')});
+$('j-reg').addEventListener('toggle',()=>{if(!$('j-reg').open)return;const d=new Date(),ds=`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`,hs=`${pad(d.getHours())}:${pad(d.getMinutes())}`;[['j-di',ds],['j-df',ds],['j-hi',hs],['j-hf',hs]].forEach(([k,v])=>{if(!$(k).value)$(k).value=v})});
 const clk=setInterval(()=>{if(S.live)document.querySelectorAll('.jclk').forEach(c=>c.textContent=hm(Date.now()-S.live.ini))},30000);
 
 /* ---------- níveis ---------- */
@@ -3024,8 +3027,9 @@ const ilG=(il,k,K=ilK(il))=>!K?il[k]:k==='nota'&&K.notaAdd?(K.nota||il.nota)+' '
 const ilSvg=(il,K=ilK(il))=>{const s=il.svg();return K&&K.sv?K.sv.reduce((a,[f,t])=>a.split('>'+f+'<').join('>'+t+'<'),s):s};
 const ILORD=[...ILUS].sort((a,c)=>a.b-c.b||a.ch[0]-c.ch[0]);
 const ilDia=il=>{const i=PLAN.findIndex(d=>d.some(([b,c])=>b===il.b&&c===il.ch[0]));return i<0?null:i};
-function rIlus(){let last=-1;$('il-list').innerHTML=ILORD.map(il=>{const h=il.b!==last?`<h4 class="il-bk">${NAMES[il.b]}</h4>`:'';last=il.b;const d=ilDia(il);
-  return h+`<button class="il-card" data-il="${il.id}"><span class="il-th">${ilSvg(il)}</span><span><b>${esc(ilG(il,'t'))}</b><small>${esc(ilG(il,'ref'))}${d!==null?` · dia ${d+1} do plano`:''}</small><em>${esc(ilG(il,'sub'))}</em></span></button>`}).join('')}
+function rIlus(){const gs=[];ILORD.forEach(il=>{const g=gs[gs.length-1];if(g&&g.b===il.b)g.l.push(il);else gs.push({b:il.b,l:[il]})});
+  $('il-list').innerHTML=gs.map(g=>`<h4 class="il-bk">${NAMES[g.b]}<span>${g.l.length}</span></h4><div class="il-g">`+g.l.map(il=>{const d=ilDia(il);
+  return `<button class="il-card" data-il="${il.id}"><span class="il-th">${ilSvg(il)}</span><span class="il-tx"><b>${esc(ilG(il,'t'))}</b><small>${esc(ilG(il,'ref'))}</small>${d!==null?`<i class="il-dia">Dia ${d+1}</i>`:''}</span></button>`}).join('')+'</div>').join('')}
 const ilLink=(b,c,vis)=>ILUS.filter(x=>x.b===b&&x.ch.includes(c)).map(il=>{if(vis){if(vis.has(il.id))return '';vis.add(il.id)}return `<button class="il-link" data-il="${il.id}"><span class="il-lk-ic">${ICON.lampada||''}</span><span><b>Bíblia ilustrada: ${esc(ilG(il,'t'))}</b><small>Veja as medidas e comparações</small></span></button>`}).join('');
 let ilAtual=null;
 async function openIl(id){const il=ILUS.find(x=>x.id===id);if(!il)return;ilAtual=il;
@@ -3573,6 +3577,7 @@ $('nt-l').addEventListener('click',async e=>{const b=e.target.closest('.nt-it');
 /* ---------- novidades (sininho) ---------- */
 // Para avisar algo novo: acrescente no topo desta lista e publique. id único; tipo 'att' (atualização) ou 'aviso'.
 const NOVIDADES=[
+  {id:'n20261219zf',d:'2026-12-19',tipo:'att',t:'Jejum, Meus livros e Bíblia ilustrada de cara nova',l:['Jejum: painel com textura em tom creme, e "Registrar jejum já feito" abre só quando você toca, já com a data e a hora de agora.','Meus livros: o status virou uma etiqueta colorida, a lixeira pede confirmação e cada mês mostra uma barra de progresso. Toque em "Adicionar livro" para abrir o formulário.','Bíblia ilustrada: as ilustrações aparecem grandes, em duas colunas, com o dia do plano em destaque.']},
   {id:'n20261219ze',d:'2026-12-19',tipo:'att',t:'Visual mais moderno',l:['Hoje: aviso de teste mais discreto (dá para fechar no X), cartão da leitura com cores novas e a etiqueta "Novo livro" separada.','Plano: dias mais compactos, progresso do mês no topo e o dia de hoje em destaque.','Notificações agrupadas por data.','Objetivos: o texto ocupa a linha inteira e o status fica logo abaixo.','Pesquisar: lupa no campo, interruptor em "Só a palavra inteira" e temas com visual mais limpo.']},
   {id:'n20261219zd',d:'2026-12-19',tipo:'att',t:'Medalhas de livros',l:['Na aba Conquistas, toque numa medalha de livros para ver a meta e quantos livros você já leu no ano.']},
   {id:'n20261219zc',d:'2026-12-19',tipo:'att',t:'Nova aba Conquistas',l:['A aba Conquistas ficou mais curta e organizada: nível, barra de XP e vidas juntos no cartão do topo.','Toque em "Como ganhei meu XP" para ver de onde veio cada ponto.','Sequência e livros mostram a sua próxima meta, e cada conquista abre o versículo ao tocar.','Os selos dos livros ficaram em 5 colunas e cada divisão pode ser recolhida com um toque.']},
@@ -3732,7 +3737,7 @@ $('o-list').addEventListener('click',e=>{const b=e.target.closest('button');if(!
 /* ---------- modo de teste e cópia de segurança ---------- */
 {let tx=false;try{tx=localStorage.getItem('cig-testb-x')==='1'}catch(e){}$('h-test').hidden=TI>=0||tx;$('h-test-x').onclick=()=>{$('h-test').hidden=true;try{localStorage.setItem('cig-testb-x','1')}catch(e){}}}
 /* ---------- atualização automática ---------- */
-const APP_V='20261219203423';
+const APP_V='20261219204237';
 async function checkUpd(){
   if(APP_V==='dev'||!/^https?:/.test(location.protocol))return;
   try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const {v}=await r.json();
@@ -4004,6 +4009,39 @@ body::after{content:"";position:fixed;left:0;right:0;bottom:0;height:calc(84px +
 .fm .bu-w input:checked{background:var(--hot)}.fm .bu-w input:checked::before{transform:translateX(18px)}
 .bu-w .lbl{margin-left:56px}
 .tm-g .res.tema{min-height:52px;border-radius:16px}.tm-g .res.tema b{flex:1;color:var(--ink);font-weight:700}
+</style>
+<style>
+/* visual 19/12/2026, lote 2 */
+.live{position:relative;overflow:hidden;color:#2a1a14;background-color:light-dark(#fff1e3,#f3e2d1);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .25 0 0 0 0 .1 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.45'/%3E%3C/svg%3E"),radial-gradient(110% 80% at 100% 0%,rgba(255,90,60,.20),rgba(255,90,60,0) 60%),radial-gradient(90% 70% at 0% 100%,rgba(255,200,58,.22),rgba(255,200,58,0) 60%);background-size:160px 160px,auto,auto;box-shadow:inset 0 0 0 1px rgba(120,60,20,.12),0 16px 34px -20px rgba(0,0,0,.6)}
+.live .lbl{color:#6b4a3a;opacity:1;font-weight:600}.live .btn.line{color:#2a1a14!important}
+.big small{font-size:.55em;font-weight:700;margin-left:1px;letter-spacing:0}
+.jreg{padding:0}.jreg summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:18px 20px;cursor:pointer;min-height:44px}.jreg summary::-webkit-details-marker{display:none}.jreg summary h3{font-size:17px}
+.jreg summary::after{content:"›";font-size:22px;color:var(--mute);transition:transform .2s}.jreg[open] summary::after{transform:rotate(90deg)}
+.jreg .fm{padding:0 20px 20px}
+.fm input[type=date],.fm input[type=time]{-webkit-appearance:none;appearance:none;display:block;min-width:0;max-width:100%;width:100%;text-align:left}
+.fm input::-webkit-date-and-time-value{text-align:left;min-height:1.5em}
+.half>label{min-width:0;overflow:hidden}
+/* Meus livros */
+.cnt{background:color-mix(in srgb,var(--ink) 9%,transparent);color:var(--mute)}
+.mcard summary::after{content:"›";font-size:22px;font-weight:600;color:var(--mute);transition:transform .2s}.mcard[open] summary::after{content:"›";transform:rotate(90deg)}
+.mb-bar{height:5px;margin:8px 0 4px}.mb-bar i{background:var(--ok)}.mcard:not([open]) .mb-bar{margin:6px 0 0}
+.bk{grid-template-columns:minmax(0,1fr) auto 36px;gap:6px}
+#v-livros .g3 .lbl,#v-jejum .g3 .lbl{white-space:nowrap;font-size:13px}
+.bk select{-webkit-appearance:none;appearance:none;min-height:34px;border-radius:999px;border:1px solid var(--line);background:color-mix(in srgb,var(--ink) 7%,transparent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%239b8f9c' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 10l5 5 5-5'/%3E%3C/svg%3E") no-repeat right 9px center/14px;padding:0 28px 0 12px;font-size:13.5px;font-weight:700;color:var(--mute);width:auto}
+.bk select.st-lido{border-color:color-mix(in srgb,var(--ok) 60%,transparent);background-color:color-mix(in srgb,var(--ok) 16%,transparent);color:var(--ok)}
+.bk select.st-nao{border-color:color-mix(in srgb,var(--late) 55%,transparent);background-color:color-mix(in srgb,var(--late) 14%,transparent);color:var(--late)}
+.bk .del{width:36px;height:36px;min-height:0;border-radius:50%;display:grid;place-items:center;padding:0;opacity:.75}.bk .del svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.add-o{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;min-height:44px;margin-top:8px;border:1px dashed var(--line);border-radius:14px;background:transparent;color:var(--hot);font-weight:700;font-size:15px}.add-o svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}
+/* Bíblia ilustrada */
+.il-bk{display:flex;align-items:center;gap:8px}.il-bk span{font-size:11.5px;letter-spacing:0;background:color-mix(in srgb,var(--ink) 9%,transparent);border-radius:999px;padding:1px 8px}
+.il-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:6px}
+.il-g .il-card{flex-direction:column;align-items:stretch;gap:0;padding:0;margin:0;overflow:hidden;border-radius:18px}
+.il-g .il-th{width:auto;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:6px;aspect-ratio:360/230;display:block}.il-g .il-th svg{display:block;width:100%;height:100%}
+.il-tx{display:flex;flex-direction:column;padding:10px 12px 12px;flex:1}
+.il-g .il-card b{font-size:15px;line-height:1.25}
+.il-g .il-card small{color:var(--mute);font-weight:600;font-size:12px;margin:4px 0 0;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.il-dia{align-self:flex-start;margin-top:auto;padding-top:8px;font-style:normal}.il-dia::before{content:"";display:none}
+.il-tx .il-dia{display:inline-block;margin-top:8px;padding:2px 9px;border-radius:999px;background:var(--soft);color:var(--hot);font-size:11.5px;font-weight:800}
 </style>
 </body>
 </html>
