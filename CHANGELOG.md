@@ -16,6 +16,12 @@ Registro das mudanças já publicadas, por data. O guia de trabalho fica em `CLA
 - Versículo do dia revisado: trechos que dependiam do contexto viraram faixas.
 - Palavra da semana: vídeo de 14/12 no ar até 31/12/2026 às 22h.
 
+## Atualização de 19/12/2026 (noite, Púlpito), sem mudança no Firestore
+
+- Saíram os quadros do topo do Púlpito (`#pu-kpi`); `rPuKpi` agora escreve as contagens nos botões ("Sermões · N", "Pregações · N").
+- Sermões: sermão sem título ganha a etiqueta "Rascunho" (`.srm .rasc`) e, sem tópicos, "Toque para continuar"; "1 tópico" / "N tópicos" no lugar de "tópico(s)"; a busca `#s-q` só aparece com 5 ou mais sermões. O card laranja "Iniciar sermão" continua (decisão do Roger).
+- Pregações: quadros no mesmo estilo de Conquistas (`.cq-kpi`, número em cima); formulário `#f-pr` fechado por padrão, aberto pelo botão "+ Registrar pregação" (`#pr-open`, `prForm`) e fechado pelo × (`#pr-cl`) ou ao salvar; data já vem com hoje (`prHoje`); exemplos com "Ex.:" em cinza claro; ao escolher um sermão em Mensagem, o Texto bíblico é preenchido com o texto base do sermão, se estiver vazio.
+
 ## Atualização de 19/12/2026 (noite, 9 números nas Conquistas), sem mudança no Firestore
 
 - Conquistas: `#c-kpi` passou a 9 quadros (3 fileiras de 3), acrescentando Sermões (só os com título, igual ao XP), Livros da Bíblia (`doneBooks`) e Meus livros (`S.books` com status Lido). Pregações continua só no topo do Púlpito.

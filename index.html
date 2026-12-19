@@ -379,7 +379,6 @@ h3{font-size:18px;font-weight:700}
   <!-- SERMÕES -->
   <section class="view" id="v-pulpito">
     <h2>Púlpito</h2>
-    <div class="cq-kpi" id="pu-kpi" style="grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:14px"></div>
     <div class="seg"><button id="sg-s" class="on">Sermões</button><button id="sg-p">Pregações</button></div>
     <div id="a-serm">
     <div class="card hero" style="padding:20px"><small>Preparar uma nova mensagem</small><h3 style="font-size:24px;margin:6px 0 14px">Título, texto base, tópicos e anotações em um só lugar.</h3><button class="btn w" id="s-new">Iniciar sermão</button></div>
@@ -387,14 +386,15 @@ h3{font-size:18px;font-weight:700}
     <div id="s-list"></div>
     </div>
     <div id="a-preg" hidden>
-      <div class="grid g3"><div class="card"><div class="lbl">Pregações</div><div class="big" id="pr-n"></div></div><div class="card"><div class="lbl">Aceitaram Jesus</div><div class="big" id="pr-j" style="color:var(--ok)"></div></div><div class="card"><div class="lbl">Igrejas</div><div class="big" id="pr-i"></div></div></div>
-      <form class="card fm" id="f-pr">
-        <h3>Registrar pregação</h3>
-        <div class="half"><label>Data<input type="date" id="pr-data" required></label><label>Culto<input id="pr-culto" placeholder="Culto da Vitória" required></label></div>
-        <label>Igreja<input id="pr-igreja" required></label>
-        <label>Mensagem<input id="pr-msg" list="pr-sl" required placeholder="Título da mensagem"></label><datalist id="pr-sl"></datalist>
-        <div class="half"><label>Texto bíblico<input id="pr-txt" placeholder="João 3:16"></label><label>Gravação (link)<input id="pr-link" type="url" placeholder="https://"></label></div>
-        <div class="half"><label>Público<input id="pr-pub" type="number" min="0" inputmode="numeric"></label><label>Aceitaram Jesus<input id="pr-ac" type="number" min="0" inputmode="numeric"></label></div>
+      <div class="cq-kpi"><div><b id="pr-n"></b><span>Pregações</span></div><div><b id="pr-j" style="color:var(--ok)"></b><span>Aceitaram Jesus</span></div><div><b id="pr-i"></b><span>Igrejas</span></div></div>
+      <button type="button" class="btn hot" id="pr-open" style="width:100%;margin-bottom:14px">+ Registrar pregação</button>
+      <form class="card fm" id="f-pr" hidden>
+        <div class="row" style="justify-content:space-between;align-items:center"><h3 style="margin:0">Registrar pregação</h3><button type="button" class="x" id="pr-cl" aria-label="Fechar">×</button></div>
+        <div class="half"><label>Data<input type="date" id="pr-data" required></label><label>Culto<input id="pr-culto" placeholder="Ex.: Culto da Vitória" required></label></div>
+        <label>Igreja<input id="pr-igreja" required placeholder="Ex.: Advec Iguaba Grande"></label>
+        <label>Mensagem<input id="pr-msg" list="pr-sl" required placeholder="Escolha um sermão ou escreva o título"></label><datalist id="pr-sl"></datalist>
+        <div class="half"><label>Texto bíblico<input id="pr-txt" placeholder="Ex.: João 3:16"></label><label>Gravação (link)<input id="pr-link" type="url" placeholder="https://"></label></div>
+        <div class="half"><label>Público<input id="pr-pub" type="number" min="0" inputmode="numeric" placeholder="Ex.: 80"></label><label>Aceitaram Jesus<input id="pr-ac" type="number" min="0" inputmode="numeric" placeholder="0"></label></div>
         <label>Foto do culto (opcional)<span>Uma imagem do culto em que você pregou. Fica só neste celular.</span></label><div class="prf" id="pr-fw"><label class="fadd" for="pr-ff"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8a2 2 0 0 1 2-2h2.5l1.5-2h6l1.5 2H19a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><circle cx="12" cy="13" r="3.5"/></svg>Anexar foto</label></div><input type="file" id="pr-ff" accept="image/*" hidden>
         <button class="btn hot">Salvar pregação</button>
       </form>
@@ -965,6 +965,8 @@ h3{font-size:18px;font-weight:700}
 @keyframes cqpop{0%{transform:scale(.6);opacity:.3}100%{transform:scale(1);opacity:1}}
 @keyframes cqgl{0%,100%{filter:none}40%{filter:drop-shadow(0 0 10px var(--sun))}}
 @media (prefers-reduced-motion:reduce){.badge.pop,.seal.pop,.badge.pop svg,.seal.pop svg{animation:none}}
+#s-q[hidden],#pr-open[hidden]{display:none!important}#f-pr input::placeholder{color:var(--mute);opacity:.55}#f-pr[hidden]{display:none}
+.srm .rasc{display:inline-block;background:var(--sun);color:#241a04;font-size:12px;font-weight:800;border-radius:999px;padding:2px 9px;margin:4px 0 2px}
 .hou{display:inline-flex;align-items:center;gap:7px}.hou svg{width:19px;height:19px}.hou[hidden]{display:none}
 .ou-go.pulse{animation:oupl 1.1s ease-in-out 3;border-color:var(--hot)}@keyframes oupl{0%,100%{box-shadow:0 0 0 0 rgba(255,90,54,.0)}50%{box-shadow:0 0 0 8px rgba(255,90,54,.28);transform:scale(1.04)}}
 .read .ou-cur{background:color-mix(in srgb,var(--sun) 30%,transparent);box-shadow:0 0 0 3px color-mix(in srgb,var(--sun) 30%,transparent);border-radius:6px}.read h4.ou-cur{background:none;box-shadow:none;text-decoration:underline 3px var(--sun);text-underline-offset:6px}
@@ -1846,11 +1848,12 @@ async function pushSer(id){
 }
 const sq={};const saveSer=id=>{saveLocal();clearTimeout(sq[id]);sq[id]=setTimeout(()=>pushSer(id),700)};
 const fmtD=t=>{const d=new Date(t);return `${pad(d.getDate())}/${pad(d.getMonth()+1)}/${d.getFullYear()}`};
-function rPuKpi(){const k=$('pu-kpi');if(!k)return;k.innerHTML=[['Sermões',S.sermons.length],['Pregações',S.preg.length]].map(([l,v])=>`<div class="${v?'':'z'}"><b>${v}</b><span>${l}</span></div>`).join('')}
+function rPuKpi(){const a=$('sg-s'),b=$('sg-p');if(a)a.textContent='Sermões · '+S.sermons.length;if(b)b.textContent='Pregações · '+S.preg.length}
 function rSerm(){rPuKpi();
   const f=$('s-q').value.trim().toLowerCase();
   const L=[...S.sermons].sort((a,b)=>(b.up||0)-(a.up||0)).filter(x=>!f||[x.t,x.b,x.n,...(x.tp||[])].join(' ').toLowerCase().includes(f));
-  $('s-list').innerHTML=L.length?L.map(x=>`<button class="srm" data-sr="${esc(x.id)}"><b>${esc(x.t||'Sermão sem título')}</b>${x.b?`<span class="base">${esc(x.b)}</span>`:''}<span style="display:block">${(x.tp||[]).filter(Boolean).length} tópico(s)${(x.reg||[]).length?` · pregado ${x.reg.length} ${x.reg.length===1?'vez':'vezes'}`:''} · atualizado em ${fmtD(x.up||Date.now())}</span></button>`).join(''):`<div class="card"><p class="lbl" style="margin:0">${S.sermons.length?'Nenhum sermão encontrado nessa busca.':'Você ainda não criou nenhum sermão. Toque em "Iniciar sermão" para começar.'}</p></div>`;
+  $('s-q').hidden=S.sermons.length<5&&!f;
+  $('s-list').innerHTML=L.length?L.map(x=>{const nt=(x.tp||[]).filter(Boolean).length,ras=!(x.t||'').trim();return `<button class="srm" data-sr="${esc(x.id)}"><b>${esc(x.t||'Sermão sem título')}</b>${ras?'<span class="rasc">Rascunho</span>':''}${x.b?`<span class="base">${esc(x.b)}</span>`:''}<span style="display:block">${ras&&!nt?'Toque para continuar':nt+' '+(nt===1?'tópico':'tópicos')}${(x.reg||[]).length?` · pregado ${x.reg.length} ${x.reg.length===1?'vez':'vezes'}`:''} · atualizado em ${fmtD(x.up||Date.now())}</span></button>`}).join(''):`<div class="card"><p class="lbl" style="margin:0">${S.sermons.length?'Nenhum sermão encontrado nessa busca.':'Você ainda não criou nenhum sermão. Toque em "Iniciar sermão" para começar.'}</p></div>`;
 }
 let serId=null;
 const HLC={y:'#ffc83a',g:'#3fd49a',b:'#5096ff',p:'#a678ff',k:'#ff6fb5',r:'#ff4d4d',o:'#ff9a3d'},HLN={y:'amarelo',g:'verde',b:'azul',p:'roxo',k:'rosa',r:'vermelho',o:'laranja'};let tcOpen=null;
@@ -1936,7 +1939,11 @@ function rPreg(){rPuKpi();
   fotoHyd($('pr-list'));
 }
 const fv=id=>$(id).value.trim();
-$('f-pr').addEventListener('submit',e=>{e.preventDefault();S.preg=[...S.preg,{id:'p'+Date.now().toString(36),data:fv('pr-data'),culto:fv('pr-culto'),igreja:fv('pr-igreja'),msg:fv('pr-msg'),txt:fv('pr-txt'),link:fv('pr-link'),pub:fv('pr-pub'),ac:fv('pr-ac'),...(prFoto?{fo:prFoto}:{})}];prFoto=null;prFw();save('pulpito');e.target.reset();render();toast('Pregação registrada. Glória a Deus!')});
+const prHoje=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+function prForm(o){$('f-pr').hidden=!o;$('pr-open').hidden=o;if(o){if(!$('pr-data').value)$('pr-data').value=prHoje();$('f-pr').scrollIntoView({block:'start',behavior:'smooth'})}}
+$('pr-open').onclick=()=>prForm(true);$('pr-cl').onclick=()=>{$('f-pr').reset();prFoto=null;try{prFw()}catch(e){}prForm(false)};
+$('pr-msg').addEventListener('change',()=>{const t=fv('pr-msg').toLowerCase(),x=S.sermons.find(z=>(z.t||'').trim().toLowerCase()===t);if(x&&x.b&&!fv('pr-txt'))$('pr-txt').value=x.b});
+$('f-pr').addEventListener('submit',e=>{e.preventDefault();S.preg=[...S.preg,{id:'p'+Date.now().toString(36),data:fv('pr-data'),culto:fv('pr-culto'),igreja:fv('pr-igreja'),msg:fv('pr-msg'),txt:fv('pr-txt'),link:fv('pr-link'),pub:fv('pr-pub'),ac:fv('pr-ac'),...(prFoto?{fo:prFoto}:{})}];prFoto=null;prFw();save('pulpito');e.target.reset();prForm(false);render();toast('Pregação registrada. Glória a Deus!')});
 
 /* ---------- jejum ---------- */
 const hm=ms=>{const m=Math.max(0,Math.round(ms/6e4));return `${Math.floor(m/60)}h ${pad(m%60)}min`};
@@ -3618,6 +3625,7 @@ $('nt-l').addEventListener('click',async e=>{const b=e.target.closest('.nt-it');
 /* ---------- novidades (sininho) ---------- */
 // Para avisar algo novo: acrescente no topo desta lista e publique. id único; tipo 'att' (atualização) ou 'aviso'.
 const NOVIDADES=[
+  {id:'n20261219zm',d:'2026-12-19',tipo:'att',t:'Púlpito mais organizado',l:['Os botões Sermões e Pregações mostram quantos você tem.','Sermão ainda sem título aparece como Rascunho.','Em Pregações, a lista vem primeiro e o formulário abre no botão "Registrar pregação", já com a data de hoje. Ao escolher um dos seus sermões, o texto bíblico é preenchido sozinho.']},
   {id:'n20261219zl',d:'2026-12-19',tipo:'att',t:'Mais números nas Conquistas',l:['Em Conquistas, entraram três quadros: Sermões, Livros da Bíblia (quantos dos 66 você já concluiu) e Meus livros (os livros que você marcou como lidos).']},
   {id:'n20261219zk',d:'2026-12-19',tipo:'att',t:'Números das Conquistas organizados',l:['Em Conquistas, os números ficaram em 6 quadros: Sequência, Maior sequência (seu recorde de dias seguidos lendo), Dias lidos, Anotações, Jejuns e Objetivos.','Sermões e Pregações agora aparecem no topo do Púlpito.']},
   {id:'n20261219zj',d:'2026-12-19',tipo:'att',t:'Vozes do narrador no iPhone',l:['Correção: no iPhone, o app só consegue usar as vozes que já vêm no aparelho. As vozes baixadas em Ajustes não aparecem para apps da web. Escolha a que preferir em Configurações › Voz do narrador.']},
@@ -3783,7 +3791,7 @@ $('o-list').addEventListener('click',e=>{const b=e.target.closest('button');if(!
 /* ---------- modo de teste e cópia de segurança ---------- */
 {let tx=false;try{tx=localStorage.getItem('cig-testb-x')==='1'}catch(e){}$('h-test').hidden=TI>=0||tx;$('h-test-x').onclick=()=>{$('h-test').hidden=true;try{localStorage.setItem('cig-testb-x','1')}catch(e){}}}
 /* ---------- atualização automática ---------- */
-const APP_V='20261219220631';
+const APP_V='20261219222243';
 async function checkUpd(){
   if(APP_V==='dev'||!/^https?:/.test(location.protocol))return;
   try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const {v}=await r.json();
