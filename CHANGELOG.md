@@ -175,3 +175,8 @@ Revisão das ilustrações de Juízes, Rute, 1 Samuel, 1 Reis e 2 Reis (os 31 ve
 - Revisadas para a KJA as 12 últimas ilustrações: viagens de Paulo, família dos Herodes, Atos 1:8, povos do Pentecostes, crescimento da igreja e naufrágio (At); cartas de Paulo (Rm); fruto do Espírito (Gl); armadura de Deus (Ef); galeria da fé (Hb); sete igrejas e Nova Jerusalém (Ap). Com isso, as 77 ilustrações estão em `ILKJA`.
 - Ajustes: "Estevão", "confins da terra" (também no desenho) e "sem o mínimo impedimento" em Atos 1:8; "Pentecoste" no título dos povos e no crescimento da igreja, com "cerca de 3.000" (At 2:41) e as frases de At 5:14 e 6:7 na forma da KJA; "Mirra" e "Potéoli" no mapa do naufrágio; fruto do Espírito com as 15 obras da carne da KJA (que segue os manuscritos sem "adultério" e "homicídios") e Gl 5:23 no desenho; armadura com "em volta da cintura a verdade", "proteção do Evangelho da paz" (desenho e tabela) e "em todas as circunstâncias"; Hb 12:1 na forma da KJA; Nova Jerusalém com os 2.200 km e 65 m da KJA e nota de que a KJA traduz o muro como altura.
 - Teste final: as 77 ilustrações abertas no navegador nas duas traduções, sem erros; na KJA todos os versículos vêm da KJA e na Bíblia Livre todos da Bíblia Livre.
+
+## Lembrete de dia (19/12/2026, a pedido do Roger), sem mudança no Firestore
+
+- Tela do lembrete (`#v-lembrete`): de dia o fundo virou céu azul (classe `dia` em `.lb`); amanhecer das 5h às 7h59 (`aurora`) e fim de tarde das 16h às 17h59 (`poente`) com degradês quentes; das 18h às 4h59 continua a noite (`noite`). Feito em `lbNoite`.
+- De dia: o círculo laranja de destaque (`lb-o`) some, o halo do sol (`lb-halo`) fica claro, os campos de dia e hora viram vidro azul-escuro e os textos ganham sombra leve para leitura sobre o céu.

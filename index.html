@@ -631,7 +631,7 @@ h3{font-size:18px;font-weight:700}
           <filter id="lbB" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="1.6"/></filter>
         </defs>
         <circle class="lb-glow" cx="180" cy="140" r="132" fill="url(#lbG)"/>
-        <circle cx="180" cy="140" r="106" fill="#ffc83a" opacity=".32"/>
+        <circle class="lb-halo" cx="180" cy="140" r="106" fill="#ffc83a" opacity=".32"/>
         <circle class="lb-sun" cx="180" cy="140" r="86" fill="url(#lbS)"/>
         <circle class="lb-o" cx="262" cy="70" r="40" fill="currentColor"/>
         <g class="lb-nt">
@@ -663,6 +663,23 @@ h3{font-size:18px;font-weight:700}
   .lb{--lbg:#1c171e;background:radial-gradient(120% 70% at 50% 0%,#2a2129 0%,var(--lbg) 60%);color:#f7f1f5;border-radius:30px;padding:18px 22px 26px;text-align:center;border:1px solid rgba(255,255,255,.06);box-shadow:0 18px 40px rgba(0,0,0,.18)}
   .lb{position:relative;transition:background .6s}.vbk-in{position:absolute;left:14px;top:14px;z-index:3;background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.14);color:#fff}
   .lb-nt{opacity:0;transition:opacity .6s}.lb-glow,.lb-sun,.lb-o,.lb-sun+circle,.lb-art svg>circle{transition:opacity .6s}
+  /* lembrete de dia (19/12/2026): céu azul; amanhecer (5h-7h59) e fim de tarde (16h-17h59) com tons quentes */
+  .lb.dia{background:linear-gradient(180deg,#7cc8ff 0%,#4aa5f0 30%,#2a7fda 58%,#1b5fb8 82%,#164c96 100%);border-color:rgba(255,255,255,.18);box-shadow:0 18px 40px rgba(22,76,150,.28)}
+  .lb.dia.aurora{background:linear-gradient(180deg,#ffd9b0 0%,#ffb59a 15%,#8fb6ea 36%,#4f8fdb 58%,#2a62b8 100%)}
+  .lb.dia.poente{background:linear-gradient(180deg,#ffc27a 0%,#ff9772 20%,#d9708e 42%,#7a5aa8 68%,#3b3d86 100%)}
+  .lb.dia .lb-o{opacity:0}
+  .lb.dia .lb-halo{fill:#fff6d6;opacity:.38}
+  .lb.dia .lb-glow{opacity:.9}
+  .lb.dia .lb-c1,.lb.dia .lb-c2{filter:drop-shadow(0 6px 10px rgba(20,70,140,.18))}
+  .lb.dia .lb-t{text-shadow:0 2px 14px rgba(10,40,90,.28)}
+  .lb.dia .lb-s,.lb.dia .lb-q,.lb.dia .lb-as{color:#fff;text-shadow:0 1px 8px rgba(10,40,90,.25)}
+  .lb.dia .lb-pill{background:rgba(9,32,74,.42);border-color:rgba(255,255,255,.28);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+  .lb.dia .lb-d svg{color:#e6f1ff}
+  .lb.dia .lb-go{color:#123a72;box-shadow:0 10px 24px rgba(10,40,90,.22)}
+  .lb.dia .lb-n{color:#e3efff}
+  .lb.dia .lb-ios{background:rgba(9,32,74,.28)}
+  .lb.dia .vbk-in{background:rgba(255,255,255,.22);border-color:rgba(255,255,255,.4)}
+  .lb.dia.poente .lb-go{color:#3b2a66}
   .lb.noite{background:radial-gradient(120% 75% at 50% 0%,#24305e 0%,#141a36 55%,#0e1126 100%)}
   .lb.noite .lb-nt{opacity:1}.lb.noite .lb-art svg>circle{opacity:0}
   .lb.noite .lb-c1,.lb.noite .lb-c2{opacity:.55;filter:brightness(.7) saturate(.6)}
@@ -2967,8 +2984,8 @@ function calUrl(){
 }
 const syncCal=()=>{$('cal-go').href=calUrl()};
 $('cal-h').addEventListener('input',syncCal);$('cal-d').addEventListener('change',syncCal);
-/* lembrete à noite (19/12/2026): das 18h às 4h59 o desenho vira lua e estrelas */
-function lbNoite(){const h=+(($('cal-h').value||'07:00').split(':')[0])||0,nt=h>=18||h<5;$('v-lembrete').querySelector('.lb').classList.toggle('noite',nt);$('lb-s').textContent=nt?'Termine o dia na presença de Deus':'Fortaleça sua fé diariamente'}
+/* lembrete à noite (19/12/2026): das 18h às 4h59 o desenho vira lua e estrelas; de dia, céu azul (amanhecer 5h-7h59 e fim de tarde 16h-17h59 com tons quentes) */
+function lbNoite(){const h=+(($('cal-h').value||'07:00').split(':')[0])||0,nt=h>=18||h<5;const lb=$('v-lembrete').querySelector('.lb');lb.classList.toggle('noite',nt);lb.classList.toggle('dia',!nt);lb.classList.toggle('aurora',!nt&&h<8);lb.classList.toggle('poente',!nt&&h>=16);$('lb-s').textContent=nt?'Termine o dia na presença de Deus':'Fortaleça sua fé diariamente'}
 ['input','change'].forEach(ev=>$('cal-h').addEventListener(ev,lbNoite));lbNoite();
 function calIcs(){
   const [h,m]=($('cal-h').value||'07:00').split(':').map(Number),hh=pad(h||0),mm=pad(m||0),em=(h*60+m+15),eh=pad(Math.floor(em/60)%24),emm=pad(em%60),k=calDia(),d0=k==='f'?'20270102':'20270101';
@@ -3317,6 +3334,7 @@ $('nt-l').addEventListener('click',async e=>{const b=e.target.closest('.nt-it');
 /* ---------- novidades (sininho) ---------- */
 // Para avisar algo novo: acrescente no topo desta lista e publique. id único; tipo 'att' (atualização) ou 'aviso'.
 const NOVIDADES=[
+  {id:'n20261219t',d:'2026-12-19',tipo:'att',t:'Lembrete com cara de dia',l:['Na tela do lembrete, quem escolhe um horário de dia agora vê o céu azul atrás do sol.','De manhã cedo e no fim da tarde o céu ganha tons de amanhecer e de pôr do sol. À noite continua a lua com as estrelas.']},
   {id:'n20261219s',d:'2026-12-19',tipo:'att',t:'Bíblia ilustrada completa na KJA',l:['Todas as 77 ilustrações agora acompanham a KJA para quem lê nessa versão: versículos, nomes, medidas e desenhos.','Quem lê na Bíblia Livre continua vendo tudo como antes.']},
   {id:'n20261219r',d:'2026-12-19',tipo:'att',t:'Bíblia ilustrada na KJA',l:['Jonas e os quatro Evangelhos também já aparecem na KJA para quem lê nessa versão.']},
   {id:'n20261219q',d:'2026-12-19',tipo:'att',t:'Bíblia ilustrada na KJA',l:['De Jó a Daniel (Salmos, Provérbios, Isaías, Jeremias, Ezequiel e Daniel), as ilustrações também já aparecem na KJA.']},
@@ -3464,7 +3482,7 @@ $('o-list').addEventListener('click',e=>{const b=e.target.closest('button');if(!
 /* ---------- modo de teste e cópia de segurança ---------- */
 $('h-test').hidden=TI>=0;
 /* ---------- atualização automática ---------- */
-const APP_V='20261219104050';
+const APP_V='20261219110635';
 async function checkUpd(){
   if(APP_V==='dev'||!/^https?:/.test(location.protocol))return;
   try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const {v}=await r.json();
