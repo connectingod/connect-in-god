@@ -34,7 +34,7 @@ button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}[h
 .hb,.ib{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);display:grid;place-items:center;padding:0;flex:none}.hb svg{width:24px;height:24px}.ib svg{width:22px;height:22px}.hb.on{background:var(--soft);color:var(--hot);border-color:var(--hot)}
 .vbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 14px}.vbar h2{margin:0}
 .tav{width:26px;height:26px;margin:-1px 0;border-radius:50%;border:2px solid var(--lvc,var(--hot));background:var(--soft);overflow:hidden;display:block;box-sizing:border-box}.tav img{width:100%;height:100%;object-fit:cover;display:block}.tav span{display:grid;place-items:center;width:100%;height:100%;font-weight:800;color:var(--hot);font-size:13px}.tabs button.on .tav{box-shadow:0 0 0 2px var(--soft),0 0 0 3.5px var(--hot)}
-.pfhd{text-align:center;position:relative;overflow:hidden;padding-top:78px}.pfhd>*{position:relative}.pfhd>.pfcv{position:absolute;left:0;right:0;top:0;height:150px;background:var(--cvg);overflow:hidden}.pfcv svg{position:absolute;inset:0;width:100%;height:100%}.pfcv::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:46px;background:linear-gradient(to bottom,transparent,var(--card))}.pfhd .pf{box-shadow:0 8px 24px rgba(0,0,0,.25)}.pfhd .pfp small{color:var(--ink)}.capas{display:flex;gap:10px;flex-wrap:wrap}.capas button{width:46px;height:46px;border-radius:50%;border:3px solid transparent;padding:0;background:var(--cvg);box-shadow:inset 0 0 0 1px rgba(255,255,255,.25);cursor:pointer}.capas button.on{border-color:var(--ink);box-shadow:0 0 0 2px var(--card),0 0 0 4px var(--ink)}.capas-w{text-align:left}.pfhd .pfn{margin-top:10px}.pfhd .pfn b{display:block;font-size:20px;line-height:1.25}.pfhd .pfn span{display:block;font-size:14px;font-weight:700;margin-top:2px}.pfst{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}.pfst div{background:var(--soft);border-radius:14px;padding:10px 4px}.pfst b{display:block;font-size:22px;line-height:1.2}.pfst span{display:block;font-size:12.5px;color:var(--mute);line-height:1.3}
+.pfhd{text-align:center;position:relative;overflow:hidden;padding-top:78px}.pfhd>*{position:relative}.pfhd>.pfcv{position:absolute;left:0;right:0;top:0;height:150px;background:var(--cvg);overflow:hidden}.pfcv svg{position:absolute;inset:0;width:100%;height:100%}.pfcv::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:46px;background:linear-gradient(to bottom,transparent,var(--card))}.pfhd .pf{box-shadow:0 8px 24px rgba(0,0,0,.25)}.pfhd .pfp small{color:var(--ink)}.capas{display:flex;gap:10px;flex-wrap:wrap}.capas button{width:46px;height:46px;border-radius:50%;border:3px solid transparent;padding:0;background:var(--cvg);box-shadow:inset 0 0 0 1px rgba(255,255,255,.25);cursor:pointer}.capas button.on{border-color:var(--ink);box-shadow:0 0 0 2px var(--card),0 0 0 4px var(--ink)}.capas-w{text-align:left}.capa-bt{display:flex;align-items:center;gap:12px;width:100%;background:var(--soft);border:0;border-radius:14px;padding:10px 12px;color:var(--ink);font:inherit;text-align:left;cursor:pointer}.capa-bt i{flex:none;width:34px;height:34px;border-radius:50%;background:var(--cvg);box-shadow:inset 0 0 0 1px rgba(255,255,255,.25)}.capa-bt span{flex:1;min-width:0}.capa-bt b{display:block;font-size:15px}.capa-bt small{display:block;font-size:13px;color:var(--mute)}.capa-bt em{font-style:normal;font-weight:700;font-size:14px;color:var(--hot);display:flex;align-items:center;gap:4px}.capa-bt em::after{content:"";width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);margin:-3px 0 0 4px;transition:transform .2s}.capa-bt[aria-expanded="true"] em::after{transform:rotate(-135deg);margin-top:3px}.capas-w .capas{margin-top:12px}.capas[hidden]{display:none}.pfhd .pfn{margin-top:10px}.pfhd .pfn b{display:block;font-size:20px;line-height:1.25}.pfhd .pfn span{display:block;font-size:14px;font-weight:700;margin-top:2px}.pfst{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}.pfst div{background:var(--soft);border-radius:14px;padding:10px 4px}.pfst b{display:block;font-size:22px;line-height:1.2}.pfst span{display:block;font-size:12.5px;color:var(--mute);line-height:1.3}
 .av span,.pf span{display:grid;place-items:center;width:100%;height:100%;font-weight:800;color:var(--hot);font-size:18px}
 .av img,.pf img{width:100%;height:100%;object-fit:cover;display:block}
 .hi{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-weight:600;color:var(--ink)}
@@ -105,6 +105,7 @@ h3{font-size:18px;font-weight:700}
   .trsel button{border:0;background:transparent;color:var(--mute);font:700 14px Outfit,sans-serif;min-height:38px;padding:0 14px;border-radius:999px;cursor:pointer}
   .trsel button.on{background:var(--hot);color:#fff}
   #trsel{margin:14px auto 0}
+  .bu-tr{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.bu-tr .lbl{margin:0;font-weight:700;color:var(--ink)}#trsel-bu{background:var(--bg)}
   #trsel-cfg{width:100%}#trsel-cfg button{flex:1;white-space:nowrap}
   .read h5.kt{font:800 15px/1.35 Outfit,sans-serif;color:var(--hot);margin:18px 0 6px;letter-spacing:.01em}
   .sc{font-size:.78em;letter-spacing:.04em}
@@ -394,7 +395,7 @@ h3{font-size:18px;font-weight:700}
       <h3 style="margin:0">Editar perfil</h3>
       <div class="row" style="justify-content:center"><label class="btn hot" for="pf-file" style="display:inline-grid;place-items:center;color:#fff;cursor:pointer;font-size:16px;font-weight:700">Escolher foto</label><button class="btn line" id="pf-rm" style="color:var(--mute)">Remover foto</button></div>
       <input type="file" id="pf-file" accept="image/*" hidden>
-      <div class="capas-w"><p class="lbl" style="margin:0 0 8px;text-align:left;font-weight:700;color:var(--ink)">Fundo do perfil</p><div class="capas" id="pf-capas"></div></div>
+      <div class="capas-w"><button type="button" class="capa-bt" id="pf-capa-bt" aria-expanded="false" aria-controls="pf-capas"><i id="pf-capa-sw"></i><span><b>Fundo do perfil</b><small id="pf-capa-n"></small></span><em>Trocar</em></button><div class="capas" id="pf-capas" hidden></div></div>
       <div id="pf-life"></div>
       <label style="text-align:left">Nome completo<input id="pf-full" placeholder="Seu nome completo" maxlength="60" autocomplete="name"></label>
       <label style="text-align:left">Como quer ser chamado<input id="pf-name" placeholder="Ex.: Maria, Mari, Souza" maxlength="30" autocomplete="nickname"></label>
@@ -424,6 +425,7 @@ h3{font-size:18px;font-weight:700}
     <form class="card fm" id="f-bu"><label>Palavra, expressão ou referência<input id="bu-q" type="search" placeholder="Ex.: graça, não temas, João 3:16, Sl 23" required></label>
       <div class="seg" style="margin:0"><button type="button" class="on" data-bt="all">Tudo</button><button type="button" data-bt="at">Antigo T.</button><button type="button" data-bt="nt">Novo T.</button></div>
       <label class="bu-w"><input type="checkbox" id="bu-w"> Só a palavra inteira <span class="lbl">(ex.: "Deus" sem "Deuses")</span></label>
+      <div class="bu-tr"><span class="lbl">Tradução</span><div class="trsel" id="trsel-bu" role="group" aria-label="Tradução da pesquisa"><button type="button" data-tr="blivre">Bíblia Livre</button><button type="button" data-tr="kja">KJA</button></div></div>
       <button class="btn hot">Pesquisar</button></form>
     <p class="lbl" id="bu-st"></p>
     <div id="bu-list"></div>
@@ -1500,9 +1502,9 @@ const ILUS=[
  <path d="M46 196h20" stroke="#3fd49a" stroke-width="1.4" stroke-dasharray="5 4"/>${ILT(72,200,'Quadra de futsal (40 x 20 m) na mesma escala','class="xs"')}`)},
 {id:'golias',b:8,ch:[17],t:'A altura de Golias',ref:'1 Samuel 17:4-7',sub:'O gigante ao lado de uma pessoa de altura comum.',
  txt:[['1 Samuel 17:4','Saiu então um homem do acampamento dos filisteus que se pôs entre os dois campos, o qual se chamava Golias, de Gate, e tinha de altura seis côvados e um palmo.'],['1 Samuel 17:5','E trazia um capacete de bronze em sua cabeça, e ia vestido com couraças de placas: e era o peso da couraça cinco mil siclos de bronze:'],['1 Samuel 17:7','A haste de sua lança era como um lançador de tear, e tinha o ferro de sua lança seiscentos siclos de ferro: e ia seu escudeiro diante dele.']],
- med:[['Altura (texto hebraico tradicional)','6 côvados e 1 palmo','2,9 m','3,3 m'],['Altura (manuscrito do Mar Morto e Septuaginta)','4 côvados e 1 palmo','2,0 m','2,3 m'],['Peso da couraça','5.000 siclos','cerca de 57 kg',''],['Ponta da lança','600 siclos','cerca de 6,8 kg','']],
+ med:[['Altura (texto hebraico tradicional)','6 côvados e 1 palmo','2,9 m','3,4 m'],['Altura (manuscrito do Mar Morto e Septuaginta)','4 côvados e 1 palmo','2,0 m','2,3 m'],['Peso da couraça','5.000 siclos','cerca de 57 kg',''],['Ponta da lança','600 siclos','cerca de 6,8 kg','']],
  cmp:['Com 2,9 m, Golias passaria a cabeça por cima de uma porta comum (2,10 m) com folga de quase 80 cm.','Mesmo na medida menor, de 2,0 m, ele seria bem mais alto que a maioria dos homens da época.','Só a couraça pesava quase o mesmo que um adulto.'],
- nota:'A Bíblia Livre, como a maioria das Bíblias em português, segue o texto hebraico tradicional (massorético): seis côvados e um palmo. Um manuscrito de Samuel encontrado entre os do Mar Morto, a Septuaginta (tradução grega antiga) e o historiador Josefo trazem quatro côvados e um palmo. Os estudiosos discutem qual leitura é a original. Os pesos usam o siclo de cerca de 11,4 g.',
+ nota:'A Bíblia Livre, como a maioria das Bíblias em português, segue o texto hebraico tradicional (massorético): seis côvados e um palmo. Um manuscrito de Samuel encontrado entre os do Mar Morto, a Septuaginta (tradução grega antiga) e o historiador Josefo trazem quatro côvados e um palmo. Os estudiosos discutem qual leitura é a original. O palmo é a metade do côvado (cerca de 22 cm no comum e 26 cm no longo). Os pesos usam o siclo de cerca de 11,4 g.',
  svg:()=>ILSVG(`<path d="M20 210h330" class="ln"/><path d="M20 84h330" class="ln" stroke-dasharray="4 4"/>${ILT(24,79,'Porta comum: 2,10 m','class="xs mu"')}
  ${ILPES(75,210,102,'#8f8aa0')}${ILPES(180,210,120,'#ff9a3d')}${ILPES(285,210,174,'#ff5a3c')}
  ${ILT(75,20,'Pessoa','text-anchor="middle" class="sm"')}${ILT(75,32,'1,70 m','text-anchor="middle" class="xs mu"')}
@@ -2371,7 +2373,8 @@ $('gr-list').addEventListener('click',e=>{const b=e.target.closest('button[data-
 
 /* ---------- pesquisa ---------- */
 const norm=t=>String(t).normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
-let bt='all',BUQ='',BURES=[],BUW=false,BULIM=150,BUREF=null;
+let bt='all',BUQ='',BURES=[],BUW=false,BULIM=150,BUREF=null,BUTM=-1;
+function buTr(){if(BUTM>=0)abrirTema(BUTM);else if(BUQ&&$('bu-q').value.trim().length>=2)$('f-bu').requestSubmit()}
 $('f-bu').querySelectorAll('[data-bt]').forEach(x=>x.onclick=()=>{bt=x.dataset.bt;$('f-bu').querySelectorAll('[data-bt]').forEach(y=>y.classList.toggle('on',y===x))});
 /* Marca todas as ocorrências de q (já sem acento e minúscula) em t, mapeando as posições
    do texto sem acento de volta para o texto original, para o destaque não sair deslocado. */
@@ -2397,7 +2400,7 @@ function rBusca(){
   const cap=BUREF?`<button class="btn hot" data-och="${BUREF.b}-${BUREF.c}-${BUREF.n||1}" style="margin-bottom:10px">Abrir ${NAMES[BUREF.b]} ${BUREF.c} completo</button>`:'';
   const resto=BURES.length-BULIM;
   $('bu-list').innerHTML=cap+temasOk+show.map(([b,c,n,t])=>{const h=S.hl[`${b}-${c}-${n}`];return `<button class="res${h?' hl-'+h.c:''}" data-bv="${b}-${c}-${n}"><b>${NAMES[b]} ${c}:${n}</b><span>${marcar(t,q,BUW)}</span></button>`}).join('')
-    +(resto>0?`<button class="btn line" id="bu-more" style="color:var(--hot);width:100%;margin-top:6px">Mostrar mais ${Math.min(150,resto)} (restam ${resto.toLocaleString('pt-BR')})</button>`:'');
+    +(show.length?trFoot():'')+(resto>0?`<button class="btn line" id="bu-more" style="color:var(--hot);width:100%;margin-top:6px">Mostrar mais ${Math.min(150,resto)} (restam ${resto.toLocaleString('pt-BR')})</button>`:'');
 }
 /* Referência bíblica: "João 3:16", "jo 3 16", "Sl 23", "1 Co 13:4-7" */
 const REF_ALIAS={salmo:18,sal:18,apocalipse:65,apoc:65,cantico:21,canticos:21,'cantico dos canticos':21};
@@ -2422,7 +2425,7 @@ document.addEventListener('click',e=>{
 });
 $('f-bu').addEventListener('submit',async e=>{
   e.preventDefault();const raw=$('bu-q').value.trim();if(raw.length<2){toast('Digite pelo menos 2 letras');return}
-  BULIM=150;BUW=$('bu-w').checked;BUREF=null;
+  BULIM=150;BUW=$('bu-w').checked;BUREF=null;BUTM=-1;
   const rf=parseRef(raw);
   if(rf){BUQ=raw;BURES=[];$('bu-st').textContent='Abrindo a referência…';
     try{const bk=await book(rf.b),chv=bk[rf.c-1];const a=rf.n?Math.min(rf.n,chv.length):1,z=rf.n?Math.min(rf.n2,chv.length):chv.length;
@@ -2445,51 +2448,51 @@ $('f-bu').addEventListener('submit',async e=>{
   }catch(er){$('bu-st').textContent='Não foi possível pesquisar agora. Verifique sua conexão e tente de novo.'}
 });
 /* Temas prontos: cada versículo é lido do arquivo da tradução escolhida (Bíblia Livre ou KJA) */
-const TEMAS=[["Ansiedade",[[49,3,5],[59,4,6],[39,5,33]]],
-["Medo",[[22,40,9],[54,0,6],[18,55,2]]],
-["Perdão",[[48,3,31],[50,2,12],[39,5,13]]],
-["Amor",[[61,3,7],[45,12,3],[61,3,18]]],
-["Fé",[[57,10,0],[44,9,16],[40,8,22]]],
-["Oração",[[51,4,16],[39,6,6],[58,4,15]]],
-["Esperança",[[44,14,12],[23,28,10],[24,2,21]]],
-["Paz",[[42,13,26],[22,25,2],[49,3,6]]],
-["Alegria",[[15,7,9],[18,15,10],[49,3,3]]],
-["Gratidão",[[51,4,17],[18,106,0],[50,2,16]]],
-["Luto e consolo",[[39,4,3],[18,33,17],[65,20,3]]],
-["Força",[[22,39,30],[49,3,12],[46,11,8]]],
-["Sabedoria",[[58,0,4],[19,8,9],[19,2,4]]],
-["Salvação",[[48,1,7],[44,9,8],[43,3,11]]],
-["Graça",[[44,2,23],[44,4,7],[55,1,10]]],
-["Tentação",[[45,9,12],[58,0,12],[39,25,40]]],
-["Arrependimento",[[61,0,8],[43,2,18],[19,27,12]]],
-["Casamento",[[0,1,23],[48,4,24],[19,17,21]]],
-["Família",[[5,23,14],[19,21,5],[18,126,2]]],
-["Amizade",[[19,16,16],[19,17,23],[42,14,12]]],
-["Trabalho",[[50,2,22],[19,15,2],[20,8,9]]],
-["Provisão e dinheiro",[[49,3,18],[39,5,32],[53,5,9]]],
-["Humildade",[[58,3,5],[49,1,2],[32,5,7]]],
-["Perseverança",[[47,5,8],[44,4,2],[58,0,11]]],
-["Solidão",[[4,30,5],[18,67,5],[39,27,19]]],
-["Espírito Santo",[[42,13,25],[43,0,7],[44,7,25]]],
-["Identidade em Cristo",[[46,4,16],[47,1,19],[61,2,0]]],
-["Propósito",[[48,1,9],[44,7,27],[19,18,20]]],
-["Ira",[[19,14,0],[58,0,18],[48,3,25]]],
-["Juventude",[[20,11,0],[53,3,11],[54,1,21]]],
-["Serviço",[[40,9,44],[47,4,12],[50,2,23]]],
-["Evangelismo",[[39,27,18],[40,15,14],[59,2,14]]],
-["Cura",[[18,102,2],[23,16,13],[22,52,4]]]];
+const TEMAS=[["Ansiedade",[[49,3,5],[59,4,6],[39,5,33],[18,54,21],[18,93,18],[19,11,24],[39,10,27],[18,138,22],[39,5,26]]],
+["Medo",[[22,40,9],[54,0,6],[18,55,2],[5,0,8],[18,26,0],[18,22,3],[18,33,3],[44,7,30],[61,3,17],[18,117,5]]],
+["Perdão",[[48,3,31],[50,2,12],[39,5,13],[18,102,11],[22,0,17],[40,10,24],[41,5,36],[32,6,17],[18,31,0]]],
+["Amor",[[61,3,7],[45,12,3],[61,3,18],[42,2,15],[61,2,15],[42,12,33],[59,3,7],[45,12,12],[44,12,9]]],
+["Fé",[[57,10,0],[44,9,16],[40,8,22],[57,10,5],[46,4,6],[39,16,19],[44,0,16],[58,1,16],[61,4,3]]],
+["Oração",[[51,4,16],[39,6,6],[58,4,15],[23,32,2],[39,5,5],[61,4,13],[40,10,23],[18,144,17],[41,17,0]]],
+["Esperança",[[44,14,12],[23,28,10],[24,2,21],[18,41,10],[57,5,18],[18,38,6],[18,61,4],[19,22,17],[44,4,4]]],
+["Paz",[[42,13,26],[22,25,2],[49,3,6],[42,15,32],[44,4,0],[50,2,14],[39,4,8],[18,3,7],[52,2,15]]],
+["Alegria",[[15,7,9],[18,15,10],[49,3,3],[18,117,23],[58,0,1],[42,14,10],[18,29,4],[19,16,21],[18,125,2]]],
+["Gratidão",[[51,4,17],[18,106,0],[50,2,16],[18,99,3],[18,102,1],[18,135,0],[50,3,1],[57,12,14],[18,49,13]]],
+["Luto e consolo",[[39,4,3],[18,33,17],[65,20,3],[18,146,2],[42,10,24],[51,3,12],[42,13,0],[18,118,49],[22,65,12]]],
+["Força",[[22,39,30],[49,3,12],[46,11,8],[48,5,9],[18,27,6],[22,39,28],[18,17,31],[18,72,25],[22,11,1]]],
+["Sabedoria",[[58,0,4],[19,8,9],[19,2,4],[19,1,5],[18,89,11],[58,2,16],[19,3,6],[19,0,6],[18,110,9]]],
+["Salvação",[[48,1,7],[44,9,8],[43,3,11],[44,5,22],[42,13,5],[55,2,4],[43,15,30],[42,4,23],[44,9,12]]],
+["Graça",[[44,2,23],[44,4,7],[55,1,10],[57,3,15],[42,0,15],[44,4,19],[46,7,8],[44,5,13],[48,0,6]]],
+["Tentação",[[45,9,12],[58,0,12],[39,25,40],[57,1,17],[57,3,14],[58,3,6],[59,4,7],[18,118,10],[47,4,15]]],
+["Arrependimento",[[61,0,8],[43,2,18],[19,27,12],[18,50,9],[13,6,13],[41,14,6],[46,6,9],[22,54,6],[28,1,12]]],
+["Casamento",[[0,1,23],[48,4,24],[19,17,21],[20,3,8],[48,4,32],[57,12,3],[40,9,8],[19,30,9],[21,7,6]]],
+["Família",[[5,23,14],[19,21,5],[18,126,2],[1,19,11],[48,5,0],[48,5,3],[18,132,0],[53,4,7],[19,0,7]]],
+["Amizade",[[19,16,16],[19,17,23],[42,14,12],[19,26,16],[20,3,9],[19,26,5],[19,12,19],[44,11,9],[42,14,14]]],
+["Trabalho",[[50,2,22],[19,15,2],[20,8,9],[45,14,57],[19,13,22],[52,2,9],[18,89,16],[19,21,28],[19,9,3]]],
+["Provisão e dinheiro",[[49,3,18],[39,5,32],[53,5,9],[57,12,4],[38,2,9],[19,2,8],[18,36,24],[46,8,6],[41,11,14]]],
+["Humildade",[[58,3,5],[49,1,2],[32,5,7],[59,4,5],[19,10,1],[19,21,3],[39,22,11],[44,11,2],[19,15,17]]],
+["Perseverança",[[47,5,8],[44,4,2],[58,0,11],[57,11,0],[45,8,23],[54,3,6],[44,11,11],[65,1,9],[39,23,12]]],
+["Solidão",[[4,30,5],[18,67,5],[39,27,19],[18,26,9],[18,24,15],[42,13,17],[18,138,6],[22,42,1],[18,72,22]]],
+["Espírito Santo",[[42,13,25],[43,0,7],[44,7,25],[42,13,15],[42,15,12],[45,5,18],[48,0,12],[44,7,15],[41,10,12]]],
+["Identidade em Cristo",[[46,4,16],[47,1,19],[61,2,0],[59,1,8],[42,0,11],[44,7,0],[22,42,0],[18,138,13],[50,2,2]]],
+["Propósito",[[48,1,9],[44,7,27],[19,18,20],[23,0,4],[49,0,5],[18,137,7],[19,15,8],[20,2,0],[45,9,30]]],
+["Ira",[[19,14,0],[58,0,18],[48,3,25],[48,3,30],[19,28,10],[19,13,28],[18,36,7],[19,15,31],[44,11,18]]],
+["Juventude",[[20,11,0],[53,3,11],[54,1,21],[18,118,8],[19,19,28],[24,2,26],[55,1,5],[61,1,13],[20,10,8]]],
+["Serviço",[[40,9,44],[47,4,12],[50,2,23],[59,3,9],[39,19,25],[42,12,13],[44,11,10],[57,5,9],[39,24,39]]],
+["Evangelismo",[[39,27,18],[40,15,14],[59,2,14],[44,0,15],[44,9,13],[54,3,1],[39,4,15],[22,51,6],[39,8,36]]],
+["Cura",[[18,102,2],[23,16,13],[22,52,4],[58,4,14],[1,14,25],[18,106,19],[23,29,16],[39,3,22],[18,29,1]]]];
 TEMAS.sort((a,b)=>a[0].localeCompare(b[0],'pt-BR'));/* ordem alfabética */
-function rTemas(){
+function rTemas(){BUTM=-1;
   $('bu-st').textContent='Temas prontos. Toque em um tema para ver os versículos, ou pesquise uma palavra.';
   $('bu-list').innerHTML=TEMAS.map(([t],i)=>`<button class="res tema" data-tm="${i}"><b>${esc(t)}</b></button>`).join('');
 }
 async function abrirTema(i){
-  const [t,refs]=TEMAS[i];
+  const [t,refs]=TEMAS[i];BUTM=i;
   $('bu-st').textContent=t;
   $('bu-list').innerHTML='<p class="lbl">Carregando…</p>';
   try{
     const lidos=await Promise.all(refs.map(([b,c,n])=>book(b).then(bk=>`<button class="res" data-bv="${b}-${c+1}-${n+1}"><b>${NAMES[b]} ${c+1}:${n+1}</b><span>${esc(clean(bk[c][n]))}</span></button>`)));
-    $('bu-list').innerHTML=`<button class="res tema" data-tm="-1"><b>← Todos os temas</b></button>`+lidos.join('');
+    $('bu-list').innerHTML=`<button class="res tema" data-tm="-1"><b>← Todos os temas</b></button>`+lidos.join('')+trFoot();
   }catch(er){$('bu-st').textContent='Não foi possível abrir o tema agora. Verifique sua conexão e tente de novo.';$('bu-list').innerHTML=''}
 }
 $('bu-list').addEventListener('click',e=>{
@@ -2760,10 +2763,11 @@ document.addEventListener('click',e=>{const b=e.target.closest('button[data-aj],
   modal('inicio','Distribuir até 31 de dezembro?',`As ${lateList().length} leituras atrasadas e as que ainda faltam serão divididas pelos ${ajLeft()} dias até 31/12, ${ritmoTxt(r)}. Você continua podendo ganhar todo o XP das leituras.`,'Distribuir',()=>{S.aj={on:true,por:'atraso',de:TI};S.catchN=0;S.skip=0;save('progress');render();toast('Plano ajustado até 31 de dezembro')},true)});
 
 /* ---------- tradução ---------- */
-function trSel(){document.querySelectorAll('#trsel button,#trsel-cfg button').forEach(b=>{const on=b.dataset.tr===trCur();b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});const l=$('sh-trl');if(l)l.textContent=trCur()==='kja'?'King James Atualizada (KJA), sob permissão da Sociedade Bíblica Ibero-Americana e da Abba Press.':'Bíblia Livre (BLIVRE), revisão de 2018 da Almeida de 1819. Licença CC BY 4.0 Brasil.'}
+function trSel(){document.querySelectorAll('#trsel button,#trsel-cfg button,#trsel-bu button').forEach(b=>{const on=b.dataset.tr===trCur();b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});const l=$('sh-trl');if(l)l.textContent=trCur()==='kja'?'King James Atualizada (KJA), sob permissão da Sociedade Bíblica Ibero-Americana e da Abba Press.':'Bíblia Livre (BLIVRE), revisão de 2018 da Almeida de 1819. Licença CC BY 4.0 Brasil.'}
 function trSet(t){if(t===trCur())return;S.prof={...S.prof,tr:t};save('perfil',300);trSel();toast(`Tradução: ${trNome(t)}`);
-  if($('sheet').classList.contains('on')){const y=$('sheet').scrollTop;const done=()=>setTimeout(()=>$('sheet').scrollTop=y,30);if(shDay!==null)openDay(shDay,shIds).then(done);else if(chB!==null)openChap(chB,chC).then(done)}}
-document.addEventListener('click',e=>{const b=e.target.closest('#trsel [data-tr],#trsel-cfg [data-tr]');if(b)trSet(b.dataset.tr)});
+  if($('sheet').classList.contains('on')){const y=$('sheet').scrollTop;const done=()=>setTimeout(()=>$('sheet').scrollTop=y,30);if(shDay!==null)openDay(shDay,shIds).then(done);else if(chB!==null)openChap(chB,chC).then(done)}
+  buTr()}
+document.addEventListener('click',e=>{const b=e.target.closest('#trsel [data-tr],#trsel-cfg [data-tr],#trsel-bu [data-tr]');if(b)trSet(b.dataset.tr)});
 trSel();
 /* ---------- fotos (IndexedDB, só no aparelho) ---------- */
 const FDB={p:null,open(){if(!this.p)this.p=new Promise((res,rej)=>{if(!window.indexedDB)return rej(new Error('sem idb'));const r=indexedDB.open('cig-fotos',1);r.onupgradeneeded=()=>r.result.createObjectStore('f');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)});return this.p},
@@ -2809,8 +2813,11 @@ const capaG=cs=>`linear-gradient(135deg,${cs[0]} 0%,${cs[1]} 55%,${cs[2]} 100%)`
 function capaSVG(){const sp=(x,y,r,o)=>`<path d="M${x} ${y-r}C${x+r*.18} ${y-r*.18} ${x+r*.18} ${y-r*.18} ${x+r} ${y}C${x+r*.18} ${y+r*.18} ${x+r*.18} ${y+r*.18} ${x} ${y+r}C${x-r*.18} ${y+r*.18} ${x-r*.18} ${y+r*.18} ${x-r} ${y}C${x-r*.18} ${y-r*.18} ${x-r*.18} ${y-r*.18} ${x} ${y-r}z" fill="#fff" opacity="${o}"/>`;
   return `<svg viewBox="0 0 400 150" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"><circle cx="360" cy="10" r="78" fill="#fff" opacity=".16"/><circle cx="34" cy="150" r="70" fill="#fff" opacity=".1"/><circle cx="250" cy="120" r="34" fill="#fff" opacity=".08"/><path d="M-10 92 C 60 60, 120 120, 200 86 S 330 60, 410 96" fill="none" stroke="#fff" stroke-width="3" opacity=".22"/><path d="M-10 112 C 70 84, 130 136, 210 106 S 340 84, 410 114" fill="none" stroke="#fff" stroke-width="2" opacity=".14"/>${sp(70,34,11,.85)}${sp(300,54,8,.7)}${sp(156,22,6,.6)}${sp(340,104,6,.5)}<circle cx="110" cy="66" r="2.6" fill="#fff" opacity=".7"/><circle cx="214" cy="40" r="2" fill="#fff" opacity=".6"/><circle cx="270" cy="22" r="3" fill="#fff" opacity=".5"/><circle cx="24" cy="54" r="2" fill="#fff" opacity=".6"/><g stroke="#fff" stroke-width="3.4" stroke-linecap="round" opacity=".55"><path d="M380 120v20M372 128h16"/></g></svg>`}
 function rCapa(c){const k=S.prof.capa||'nivel',cs=capaCores(k,c);const cv=$('pf-cv');cv.style.setProperty('--cvg',capaG(cs));if(!cv.firstChild)cv.innerHTML=capaSVG();
+  const z=CAPAS.find(a=>a[0]===k)||CAPAS[0];$('pf-capa-sw').style.setProperty('--cvg',capaG(cs));$('pf-capa-n').textContent=z[1];
   $('pf-capas').innerHTML=CAPAS.map(([id,n])=>`<button type="button" data-capa="${id}" class="${id===k?'on':''}" style="--cvg:${capaG(capaCores(id,c))}" aria-label="Fundo ${n}" aria-pressed="${id===k}"></button>`).join('')}
-$('pf-capas').addEventListener('click',e=>{const b=e.target.closest('[data-capa]');if(!b)return;S.prof={...S.prof,capa:b.dataset.capa};save('perfil',300);rPfHd()});
+$('pf-capas').addEventListener('click',e=>{const b=e.target.closest('[data-capa]');if(!b)return;S.prof={...S.prof,capa:b.dataset.capa};save('perfil',300);rPfHd();capaAbre(false)});
+function capaAbre(v){$('pf-capas').hidden=!v;$('pf-capa-bt').setAttribute('aria-expanded',v);$('pf-capa-bt').querySelector('em').textContent=v?'Fechar':'Trocar'}
+$('pf-capa-bt').addEventListener('click',()=>capaAbre($('pf-capas').hidden));
 
 /* ---------- minhas anotações ---------- */
 let ntF='';
@@ -2831,6 +2838,7 @@ $('nt-l').addEventListener('click',async e=>{const b=e.target.closest('.nt-it');
 /* ---------- novidades (sininho) ---------- */
 // Para avisar algo novo: acrescente no topo desta lista e publique. id único; tipo 'att' (atualização) ou 'aviso'.
 const NOVIDADES=[
+  {id:'n20261218e',d:'2026-12-18',tipo:'att',t:'Pesquisa com mais versículos e escolha da tradução',l:['Os 33 temas da Pesquisa agora têm 9 versículos cada (antes eram 3).','Dá para escolher a tradução, Bíblia Livre ou KJA, na própria tela de Pesquisar.','Fundo do perfil: as cores ficam guardadas em um botão. Toque em "Trocar" para escolher.']},
   {id:'n20261218d',d:'2026-12-18',tipo:'att',t:'Leituras atrasadas mais simples',p:'Com mais de 5 leituras atrasadas, agora há uma opção só: "Distribuir até 31 de dezembro". O app divide o que falta pelos dias até o fim do ano, e você continua podendo ganhar todo o XP das leituras. Quem usava o modo "Colocar em dia" volta à lista normal e pode escolher distribuir quando quiser.'},
   {id:'n20261218c',d:'2026-12-18',tipo:'att',t:'King James Atualizada e plano que se ajusta',l:['Agora dá para ler na King James Atualizada (KJA). Troque no alto da leitura ou em Configurações, em Tradução da Bíblia.','Quem começar depois de 1º de janeiro recebe um plano ajustado para terminar a Bíblia até 31 de dezembro, com a mesma pontuação possível.','Com leituras atrasadas, escolha "Distribuir até 31 de dezembro" para espalhar o que falta sem perder XP.']},
   {id:'n20261218b',d:'2026-12-18',tipo:'att',t:'Fotos, anotações e um perfil com a sua cara',l:['Púlpito: agora dá para anexar fotos nos sermões e a foto do culto em que você pregou.','Minhas anotações: todas as anotações das leituras e dos sermões reunidas no menu, com busca.','Perfil com fundo colorido. Escolha o seu em Editar perfil, em "Fundo do perfil".','Meus livros: "Lido" aparece em verde e "Não lido" em vermelho.','Este sininho: aqui você fica sabendo das novidades do app e dos avisos do grupo.']},
@@ -2938,7 +2946,7 @@ $('o-list').addEventListener('click',e=>{const b=e.target.closest('button');if(!
 /* ---------- modo de teste e cópia de segurança ---------- */
 $('h-test').hidden=TI>=0;
 /* ---------- atualização automática ---------- */
-const APP_V='20261219001623';
+const APP_V='20261219003025';
 async function checkUpd(){
   if(APP_V==='dev'||!/^https?:/.test(location.protocol))return;
   try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const {v}=await r.json();
