@@ -20,7 +20,7 @@ Registro das mudanças já publicadas, por data. O guia de trabalho fica em `CLA
 
 - Jejum: painel `.live` em creme com textura de papel (mesmo ruído do Versículo do dia) e brilhos coral e amarelo; formulário dentro de `<details id="j-reg">`, recolhido, preenchido com a data e a hora atuais ao abrir e fechado depois de salvar; campos de data e hora com `appearance:none` para não vazar no iPhone; "h" menor nos números.
 - Meus livros: seletor de status como etiqueta (neutra, verde ou vermelha) com seta própria; lixeira com confirmação (antes apagava direto); botão "Adicionar livro" abre o formulário do mês (`lAdd`, `data-ao`); contador neutro; barra de lidos do mês (`mb-bar`); seta no lugar de +/–.
-- Bíblia ilustrada: grade de 2 colunas por livro (`il-g`), ilustração grande no topo, referência em cinza, etiqueta "Dia N" e quantidade de ilustrações no título do livro.
+- Bíblia ilustrada: grade de 2 colunas por livro (`il-g`), ilustração grande no topo, referência em cinza (sem o dia do plano, a pedido do Roger: a aba é para consulta) e quantidade de ilustrações no título do livro.
 
 ## Atualização de 19/12/2026 (fim da tarde, a pedido do Roger), sem mudança no Firestore
 

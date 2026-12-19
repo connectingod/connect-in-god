@@ -3028,8 +3028,8 @@ const ilSvg=(il,K=ilK(il))=>{const s=il.svg();return K&&K.sv?K.sv.reduce((a,[f,t
 const ILORD=[...ILUS].sort((a,c)=>a.b-c.b||a.ch[0]-c.ch[0]);
 const ilDia=il=>{const i=PLAN.findIndex(d=>d.some(([b,c])=>b===il.b&&c===il.ch[0]));return i<0?null:i};
 function rIlus(){const gs=[];ILORD.forEach(il=>{const g=gs[gs.length-1];if(g&&g.b===il.b)g.l.push(il);else gs.push({b:il.b,l:[il]})});
-  $('il-list').innerHTML=gs.map(g=>`<h4 class="il-bk">${NAMES[g.b]}<span>${g.l.length}</span></h4><div class="il-g">`+g.l.map(il=>{const d=ilDia(il);
-  return `<button class="il-card" data-il="${il.id}"><span class="il-th">${ilSvg(il)}</span><span class="il-tx"><b>${esc(ilG(il,'t'))}</b><small>${esc(ilG(il,'ref'))}</small>${d!==null?`<i class="il-dia">Dia ${d+1}</i>`:''}</span></button>`}).join('')+'</div>').join('')}
+  $('il-list').innerHTML=gs.map(g=>`<h4 class="il-bk">${NAMES[g.b]}<span>${g.l.length}</span></h4><div class="il-g">`+g.l.map(il=>{
+  return `<button class="il-card" data-il="${il.id}"><span class="il-th">${ilSvg(il)}</span><span class="il-tx"><b>${esc(ilG(il,'t'))}</b><small>${esc(ilG(il,'ref'))}</small></span></button>`}).join('')+'</div>').join('')}
 const ilLink=(b,c,vis)=>ILUS.filter(x=>x.b===b&&x.ch.includes(c)).map(il=>{if(vis){if(vis.has(il.id))return '';vis.add(il.id)}return `<button class="il-link" data-il="${il.id}"><span class="il-lk-ic">${ICON.lampada||''}</span><span><b>Bíblia ilustrada: ${esc(ilG(il,'t'))}</b><small>Veja as medidas e comparações</small></span></button>`}).join('');
 let ilAtual=null;
 async function openIl(id){const il=ILUS.find(x=>x.id===id);if(!il)return;ilAtual=il;
@@ -3577,7 +3577,7 @@ $('nt-l').addEventListener('click',async e=>{const b=e.target.closest('.nt-it');
 /* ---------- novidades (sininho) ---------- */
 // Para avisar algo novo: acrescente no topo desta lista e publique. id único; tipo 'att' (atualização) ou 'aviso'.
 const NOVIDADES=[
-  {id:'n20261219zf',d:'2026-12-19',tipo:'att',t:'Jejum, Meus livros e Bíblia ilustrada de cara nova',l:['Jejum: painel com textura em tom creme, e "Registrar jejum já feito" abre só quando você toca, já com a data e a hora de agora.','Meus livros: o status virou uma etiqueta colorida, a lixeira pede confirmação e cada mês mostra uma barra de progresso. Toque em "Adicionar livro" para abrir o formulário.','Bíblia ilustrada: as ilustrações aparecem grandes, em duas colunas, com o dia do plano em destaque.']},
+  {id:'n20261219zf',d:'2026-12-19',tipo:'att',t:'Jejum, Meus livros e Bíblia ilustrada de cara nova',l:['Jejum: painel com textura em tom creme, e "Registrar jejum já feito" abre só quando você toca, já com a data e a hora de agora.','Meus livros: o status virou uma etiqueta colorida, a lixeira pede confirmação e cada mês mostra uma barra de progresso. Toque em "Adicionar livro" para abrir o formulário.','Bíblia ilustrada: as ilustrações aparecem grandes, em duas colunas, com a referência logo abaixo do título.']},
   {id:'n20261219ze',d:'2026-12-19',tipo:'att',t:'Visual mais moderno',l:['Hoje: aviso de teste mais discreto (dá para fechar no X), cartão da leitura com cores novas e a etiqueta "Novo livro" separada.','Plano: dias mais compactos, progresso do mês no topo e o dia de hoje em destaque.','Notificações agrupadas por data.','Objetivos: o texto ocupa a linha inteira e o status fica logo abaixo.','Pesquisar: lupa no campo, interruptor em "Só a palavra inteira" e temas com visual mais limpo.']},
   {id:'n20261219zd',d:'2026-12-19',tipo:'att',t:'Medalhas de livros',l:['Na aba Conquistas, toque numa medalha de livros para ver a meta e quantos livros você já leu no ano.']},
   {id:'n20261219zc',d:'2026-12-19',tipo:'att',t:'Nova aba Conquistas',l:['A aba Conquistas ficou mais curta e organizada: nível, barra de XP e vidas juntos no cartão do topo.','Toque em "Como ganhei meu XP" para ver de onde veio cada ponto.','Sequência e livros mostram a sua próxima meta, e cada conquista abre o versículo ao tocar.','Os selos dos livros ficaram em 5 colunas e cada divisão pode ser recolhida com um toque.']},
@@ -3737,7 +3737,7 @@ $('o-list').addEventListener('click',e=>{const b=e.target.closest('button');if(!
 /* ---------- modo de teste e cópia de segurança ---------- */
 {let tx=false;try{tx=localStorage.getItem('cig-testb-x')==='1'}catch(e){}$('h-test').hidden=TI>=0||tx;$('h-test-x').onclick=()=>{$('h-test').hidden=true;try{localStorage.setItem('cig-testb-x','1')}catch(e){}}}
 /* ---------- atualização automática ---------- */
-const APP_V='20261219204237';
+const APP_V='20261219205010';
 async function checkUpd(){
   if(APP_V==='dev'||!/^https?:/.test(location.protocol))return;
   try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const {v}=await r.json();
