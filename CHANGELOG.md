@@ -115,3 +115,10 @@ Revisão das ilustrações de Juízes, Rute, 1 Samuel, 1 Reis e 2 Reis (os 31 ve
 - Mar da Galileia: mapa estava esticado 1,41 vez na horizontal (o lago parecia quase redondo); escala corrigida para 21 x 13 km. Nota usa "mar de Tibérias", como na Bíblia Livre (João 6:1).
 - Pães: "12 cestos, um para cada discípulo" passou a "o mesmo número dos discípulos (o texto não diz quem ficou com cada cesto)"; o cálculo de "um pouco a cada um" agora cita João 6:7; "único milagre nos quatro Evangelhos" ganhou "além da ressurreição".
 - Pedro: "Cornélio, o primeiro gentio" virou "gentios recebem o Espírito" (há quem conte o eunuco etíope de At 8); "primeiro sermão" virou "sermão no Pentecostes"; rótulo "Tu me amas?" saía pela borda direita.
+
+## Perfil mais leve (19/12/2026, a pedido do Roger), sem mudança no Firestore
+
+- "Sobre mim": só o versículo de vida mantém fundo colorido (laranja bem suave, com borda); personagem favorito e batismo passaram a fundo neutro (`--card` com borda `--line`). O bloco de fora perdeu a moldura (`.card.pfab` sem fundo, borda e padding).
+- Caixas de números do topo (dias seguidos, maior sequência, leituras) em cinza neutro (`#f7f2ef` / `#2c2431`), sem o tom avermelhado do modo escuro.
+- Corrigido o espaçamento: os cartões de personagem e batismo ficavam colados (`#pf-ab` agora é grid com gap de 10px).
+- Regras escopadas em `#v-perfil`; a variável global `--soft` não mudou, então as outras telas ficam iguais.

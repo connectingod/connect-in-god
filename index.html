@@ -492,6 +492,14 @@ h3{font-size:18px;font-weight:700}
 .pfx-b{padding:0 16px 16px}
 
   .life small{font-weight:700;color:var(--hot)}.life p{font:italic 17px/1.5 Literata,Georgia,serif;margin:6px 0 4px}
+  /* Perfil mais leve (19/12/2026): só o versículo de vida tem fundo colorido; o resto é neutro */
+  #v-perfil .pfst div{background:light-dark(#f7f2ef,#2c2431)}
+  #v-perfil .card.pfab{background:none;border:0;padding:0;border-radius:0}
+  #v-perfil .pfab .life{background:light-dark(color-mix(in srgb,var(--hot) 11%,#fff),color-mix(in srgb,var(--hot) 10%,#221b27));border:1px solid light-dark(color-mix(in srgb,var(--hot) 20%,#fff),color-mix(in srgb,var(--hot) 28%,#221b27))}
+  #pf-ab{display:grid;gap:10px}
+  #v-perfil .pfab-r{background:var(--card);border:1px solid var(--line)}
+  #v-perfil .pfab-i{background:light-dark(color-mix(in srgb,var(--hot) 10%,#fff),color-mix(in srgb,var(--hot) 16%,#221b27))}
+  #v-perfil .pfab-e{background:var(--card)}
   </style>
   <!-- OBJETIVOS -->
   <section class="view" id="v-cartas">
@@ -3204,6 +3212,7 @@ $('nt-l').addEventListener('click',async e=>{const b=e.target.closest('.nt-it');
 /* ---------- novidades (sininho) ---------- */
 // Para avisar algo novo: acrescente no topo desta lista e publique. id único; tipo 'att' (atualização) ou 'aviso'.
 const NOVIDADES=[
+  {id:'n20261219k',d:'2026-12-19',tipo:'att',t:'Perfil mais leve',l:['Só o versículo de vida tem fundo colorido; os números, o personagem e o batismo ficam em fundo neutro.','Espaço entre os cartões de "Sobre mim" e visual mais limpo no modo escuro.']},
   {id:'n20261219j',d:'2026-12-19',tipo:'att',t:'Ilustrações revisadas',l:['Marcos, Lucas e João revisados: o mapa de Jerusalém mostra o Gólgota fora do muro, como diz Hebreus 13:12, e os mapas de Jerusalém e do mar da Galileia estão na proporção certa.']},
   {id:'n20261219i',d:'2026-12-19',tipo:'att',t:'Ilustrações revisadas',l:['Jeremias, Ezequiel, Daniel, Jonas e Mateus revisados: a planta do templo de Ezequiel agora está em escala, com o pátio interno de 100 côvados e o altar no centro.']},
   {id:'n20261219h',d:'2026-12-19',tipo:'att',t:'Ilustrações revisadas',l:['2 Crônicas, Esdras, Neemias, Ester, Salmos, Provérbios e Isaías revisados: o muro em 52 dias com os nomes das portas como na Bíblia Livre, o salmo 119 e os profetas na linha do tempo.']},
@@ -3342,7 +3351,7 @@ $('o-list').addEventListener('click',e=>{const b=e.target.closest('button');if(!
 /* ---------- modo de teste e cópia de segurança ---------- */
 $('h-test').hidden=TI>=0;
 /* ---------- atualização automática ---------- */
-const APP_V='20261219060508';
+const APP_V='20261219061435';
 async function checkUpd(){
   if(APP_V==='dev'||!/^https?:/.test(location.protocol))return;
   try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const {v}=await r.json();
