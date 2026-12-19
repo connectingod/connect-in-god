@@ -738,13 +738,14 @@ h3{font-size:18px;font-weight:700}
   <!-- CONFIGURACOES -->
   <section class="view" id="v-cfg">
     <div class="vbar" style="justify-content:flex-start"><button class="ib" id="cfg-x" aria-label="Voltar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><h2>Configurações</h2></div>
-    <div class="card" id="ac-card"><h3>Sua conta</h3><p class="lbl" id="ac-txt" style="margin:4px 0 12px">Conectada com o Google.</p><button class="btn line" id="ac-out" type="button" style="color:var(--hot);width:100%">Sair da conta</button></div>
-    <div class="card fm" id="cl-card"><h3>Backup automático com Google</h3>
-      <p style="margin:0" id="cl-txt">Entre com sua conta Google e seus dados ficam guardados na nuvem. Se trocar de celular ou apagar o ícone, é só entrar de novo com o Google para recuperar tudo.</p>
-      <p class="lbl" id="cl-warn" style="margin:0">Sem o backup, seus dados ficam só neste celular. Se trocar de aparelho, apagar o ícone ou limpar os dados do navegador, eles se perdem.</p>
-      <button class="btn hot" id="cl-on">Ativar backup automático</button>
-      <button class="btn line" id="cl-now" style="color:var(--hot)" hidden>Fazer backup agora</button>
-      <button class="btn" id="cl-off" style="background:transparent;color:var(--mute)" hidden>Desativar e apagar o backup da nuvem</button>
+    <p class="msec">Conta</p>
+    <div class="card cfg-g" id="ac-card">
+      <div class="cfg-r cfg-ac"><i class="ci" style="--ic:#4f8dff"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4.5-6 8-6s7 2 8 6"/></svg></i><div><b>Conta Google</b><small id="ac-txt">Conectada com o Google.</small></div></div>
+      <div class="cfg-r" id="cl-card"><div class="cfg-h"><i class="ci" style="--ic:#22b5c9"><svg viewBox="0 0 24 24"><path d="M7 18h10a4 4 0 0 0 .5-8 6 6 0 0 0-11.4 1.6A3.3 3.3 0 0 0 7 18z"/></svg></i><div><b>Backup automático</b><small class="cl-st"><i id="cl-dot"></i><span id="cl-txt"></span></small></div></div>
+        <p class="lbl" id="cl-warn" style="margin:10px 0 0">Sem o backup, seus dados ficam só neste celular e se perdem se você trocar de aparelho ou apagar o ícone.</p>
+        <button class="btn hot" id="cl-on" style="width:100%;margin-top:12px">Ativar backup automático</button>
+        <button class="btn line" id="cl-now" hidden>Fazer backup agora</button>
+      </div>
     </div>
     <button type="button" id="bk-show" hidden style="background:none;border:0;color:var(--mute);font:inherit;font-weight:600;text-decoration:underline;padding:4px 4px 14px;cursor:pointer;display:block;margin:0 auto">Cópia manual (sem Google)</button>
     <div class="card fm" id="bk-card" hidden><h3>Cópia de segurança</h3>
@@ -756,16 +757,21 @@ h3{font-size:18px;font-weight:700}
       <button class="btn line" id="bk-rest" style="color:var(--hot)">Restaurar dados</button>
       <p class="lbl" style="margin:0">Restaurar substitui os dados atuais deste aparelho pelos da cópia.</p>
     </div>
-      <p class="msec">Ajustes</p>
-    <div class="card"><h3>Aparência</h3><p class="lbl" style="margin:4px 0 12px">No automático, o app fica claro ou escuro conforme o ajuste do celular.</p><div class="trsel" id="tema-sel" role="group" aria-label="Aparência do app"><button data-tema="auto">Automático</button><button data-tema="light">Claro</button><button data-tema="dark">Escuro</button></div></div>
-    <div class="card"><h3>Tradução da Bíblia</h3><p class="lbl" style="margin:4px 0 12px">Vale para a leitura do plano, a leitura livre e a pesquisa. O versículo do dia e as ilustrações continuam na Bíblia Livre.</p><div class="trsel" id="trsel-cfg" role="group" aria-label="Tradução da Bíblia"><button data-tr="blivre">Bíblia Livre</button><button data-tr="kja">King James (KJA)</button></div><p class="lbl kcr" style="margin:10px 0 0">Uso do texto da Bíblia King James Atualizada (c) Copyright desde 1999, sob permissão contratual da Sociedade Bíblica Ibero-Americana &amp; Abba Press - www.bibliakingjames.com.br e www.abbapress.com.br</p></div>
-    <div class="card" id="vz-card" hidden><h3>Voz do narrador</h3><p class="lbl" style="margin:4px 0 12px">A voz que lê a Bíblia em "Ouvir a leitura". As opções são as vozes em português que este celular tem. Toque em Testar para ouvir.</p><div class="vz-l" id="vz-l" role="radiogroup" aria-label="Voz do narrador"></div><details class="vz-hp" id="vz-hp"><summary><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.3a2.5 2.5 0 0 1 4.8.9c0 1.7-2.4 2-2.4 3.6M12 17h.01"/></svg><span id="vz-hs">Não achou a voz que queria?</span></summary><div id="vz-ajuda"></div></details></div>
-    <div class="card"><label class="row" style="justify-content:space-between;cursor:pointer;flex-wrap:nowrap;gap:14px"><span><h3 style="margin:0;display:flex;align-items:center;gap:8px"><svg id="som-ic" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" style="flex:none"><path d="M4 9h4l5-4v14l-5-4H4z" fill="var(--hot)"/><g id="som-on" fill="none" stroke="var(--hot)" stroke-width="2" stroke-linecap="round"><path d="M16 9.5a3.5 3.5 0 0 1 0 5"/><path d="M18.5 7a7 7 0 0 1 0 10"/></g><g id="som-off" hidden stroke="var(--mute)" stroke-width="2" stroke-linecap="round"><path d="M16 9.5l5 5M21 9.5l-5 5"/></g></svg>Sons do app</h3><span class="lbl" style="display:block;margin-top:4px">Toque ao marcar a leitura, ao ganhar conquistas, ao subir de nível e na Carta para mim. Com o iPhone no silencioso, o som pode não tocar.</span></span><input type="checkbox" id="pf-som" style="width:26px;height:26px;flex:none;accent-color:var(--hot)"></label></div>
-    <div class="card"><h3>Tamanho da letra da leitura</h3><p class="lbl" style="margin:4px 0 12px">Ajuste o texto bíblico para ler com conforto.</p>
-      <div class="row" style="justify-content:space-between"><button class="btn line" id="fs-m" style="color:var(--hot);min-width:64px" aria-label="Diminuir letra">A−</button><span id="fs-prev" style="font-family:Literata,Georgia,serif;flex:1;text-align:center">No princípio criou Deus os céus e a terra.</span><button class="btn line" id="fs-p" style="color:var(--hot);min-width:64px;font-size:20px" aria-label="Aumentar letra">A+</button></div></div>
+    <p class="msec">Leitura</p>
+    <div class="card cfg-g">
+      <div class="cfg-r"><div class="cfg-h"><i class="ci" style="--ic:#ff6a45"><svg viewBox="0 0 24 24"><path d="M12 6.5C10 5 7 4.5 4 5v13.5c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5V5c-3-.5-6 0-8 1.5zM12 6.5V20"/></svg></i><div><b>Tradução da Bíblia</b><small>Vale para a leitura, a pesquisa, o versículo do dia e as ilustrações.</small></div></div><div class="trsel" id="trsel-cfg" role="group" aria-label="Tradução da Bíblia"><button data-tr="blivre">Bíblia Livre</button><button data-tr="kja">King James (KJA)</button></div><details class="kcr-d"><summary>Direitos de uso da KJA</summary><p class="lbl kcr">Uso do texto da Bíblia King James Atualizada (c) Copyright desde 1999, sob permissão contratual da Sociedade Bíblica Ibero-Americana &amp; Abba Press - www.bibliakingjames.com.br e www.abbapress.com.br</p></details></div>
+      <div class="cfg-r" id="vz-card" hidden><div class="cfg-h"><i class="ci" style="--ic:#9b6bff"><svg viewBox="0 0 24 24"><path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3zM5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg></i><div><b>Voz do narrador</b><small>Quem lê a Bíblia em "Ouvir a leitura". Toque em Testar para ouvir.</small></div></div><div class="vz-l" id="vz-l" role="radiogroup" aria-label="Voz do narrador"></div><details class="vz-hp" id="vz-hp"><summary><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.3a2.5 2.5 0 0 1 4.8.9c0 1.7-2.4 2-2.4 3.6M12 17h.01"/></svg><span id="vz-hs">Não achou a voz que queria?</span></summary><div id="vz-ajuda"></div></details></div>
+      <div class="cfg-r"><div class="cfg-h"><i class="ci" style="--ic:#2fbf87"><svg viewBox="0 0 24 24"><path d="M3 19l5-13 5 13M4.8 14.5h6.4M15 19v-6.5a2.5 2.5 0 0 1 5 0V19M20 15.5h-3"/></svg></i><div><b>Tamanho da letra</b><small>Para o texto bíblico da leitura.</small></div><div class="cfg-st"><button id="fs-m" aria-label="Diminuir letra">A−</button><button id="fs-p" aria-label="Aumentar letra">A+</button></div></div><p id="fs-prev" class="cfg-fsp">No princípio criou Deus os céus e a terra.</p></div>
+    </div>
+    <p class="msec">App</p>
+    <div class="card cfg-g">
+      <div class="cfg-r"><div class="cfg-h"><i class="ci" style="--ic:#5b5fd6"><svg viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></i><div><b>Aparência</b><small>No automático, segue o ajuste do celular.</small></div></div><div class="trsel" id="tema-sel" role="group" aria-label="Aparência do app"><button data-tema="auto">Automático</button><button data-tema="light">Claro</button><button data-tema="dark">Escuro</button></div></div>
+      <label class="cfg-r cfg-h cfg-sw"><i class="ci" style="--ic:#f2609f"><svg id="som-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="#fff"/><g id="som-on" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M16 9.5a3.5 3.5 0 0 1 0 5"/><path d="M18.5 7a7 7 0 0 1 0 10"/></g><g id="som-off" hidden stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M16 9.5l5 5M21 9.5l-5 5"/></g></svg></i><div><b>Sons do app</b><small>Ao marcar a leitura, ganhar conquistas e subir de nível. No silencioso, pode não tocar.</small></div><input type="checkbox" id="pf-som" role="switch"></label>
+    </div>
     <p class="msec">Privacidade</p>
     <button class="srm" data-go="priv"><b>Privacidade e dados</b><span>O que o app guarda, quem vê e como pedir para apagar.</span></button>
     <button class="srm" data-go="adm" id="adm-btn" hidden><b>Painel de usuários</b><span>Quem está usando o app. Só você vê esta opção.</span></button>
+    <div class="cfg-end"><button type="button" id="cl-off" hidden>Desativar backup e apagar a cópia da nuvem</button><button type="button" id="ac-out">Sair da conta</button></div>
   </section>
 
   <section class="view" id="v-notas">
@@ -1335,17 +1341,19 @@ $('mg-up').onclick=loadMsg;
 /* ---------- backup automático (Google) ---------- */
 const clOn=()=>{try{return localStorage.getItem('cig-cloud')==='1'}catch(e){return false}};
 const clSet=v=>{try{if(v){localStorage.setItem('cig-cloud','1');localStorage.removeItem('cig-cloud-no')}else localStorage.removeItem('cig-cloud')}catch(e){}};
-let clT=0,clLast=0,clBusy=false,bkOpen=false;
+let clT=0,clLast=0,clBusy=false,bkOpen=false,clFail=false;
+addEventListener('online',()=>{if(clOn())clLater()});
 const clUser=()=>fbUser&&!fbUser.isAnonymous?fbUser:null;
 async function clPush(){const F=FB(),u=clUser();if(!F||!u||!clOn()||clBusy)return false;clBusy=true;
   try{let code=await bkMake();if(code.length>900000){const S0=S;S={...S,prof:{...S.prof,photo:''}};code=await bkMake();S=S0}
-    const at=Date.now();await F.setDoc(F.doc(F.fs,'backups',u.uid),{data:code,at,v:1});clLast=at;try{localStorage.setItem('cig-cloud-at',String(at))}catch(e){}rCloud();return true}
-  catch(e){return false}finally{clBusy=false}}
+    const at=Date.now();await F.setDoc(F.doc(F.fs,'backups',u.uid),{data:code,at,v:1});clLast=at;clFail=false;try{localStorage.setItem('cig-cloud-at',String(at))}catch(e){}rCloud();return true}
+  catch(e){clFail=true;rCloud();return false}finally{clBusy=false}}
 const clLater=()=>{if(!clOn())return;clearTimeout(clT);clT=setTimeout(clPush,4000)};
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&clOn()){clearTimeout(clT);clPush()}});
-function rCloud(){const on=clOn()&&clUser();bkOpen=false;$('bk-show').hidden=true;$('bk-card').hidden=true;$('cl-warn').hidden=!!on;$('cl-on').hidden=!!on;$('cl-now').hidden=!on;$('cl-off').hidden=!on;
+function rCloud(){const on=clOn()&&clUser();bkOpen=false;$('bk-show').hidden=true;$('bk-card').hidden=true;$('cl-warn').hidden=!!on;$('cl-on').hidden=!!on;$('cl-now').hidden=true;$('cl-off').hidden=!on;
   let at=clLast;try{at=at||+localStorage.getItem('cig-cloud-at')||0}catch(e){}
-  $('cl-txt').textContent=on?`Backup ativo na conta ${clUser().email||'Google'}. ${at?'Último backup: '+quando(at)+'.':'O primeiro backup será feito em instantes.'} Tudo o que você faz no app é salvo automaticamente.`:'Ative e seus dados ficam guardados na nuvem, ligados à sua conta Google. Se trocar de celular ou apagar o ícone, é só entrar de novo com o Google para recuperar tudo.'}
+  const pend=on&&(clFail||(at&&Date.now()-at>864e5));$('cl-dot').className=on?(pend?'pend':'ok'):'';
+  $('cl-txt').textContent=on?(pend?'Backup pendente · conecte-se à internet':at?`Backup ativo · último ${quando(at)}`:'Backup ativo · salvando agora'):'Desativado. Seus dados ficam só neste celular.'}
 async function clLogin(){const F=FB();if(!F)throw 'off';const pv=new F.GoogleAuthProvider();
   const cur=F.auth.currentUser;
   if(cur&&!cur.isAnonymous)return cur;
@@ -3577,6 +3585,7 @@ $('nt-l').addEventListener('click',async e=>{const b=e.target.closest('.nt-it');
 /* ---------- novidades (sininho) ---------- */
 // Para avisar algo novo: acrescente no topo desta lista e publique. id único; tipo 'att' (atualização) ou 'aviso'.
 const NOVIDADES=[
+  {id:'n20261219zh',d:'2026-12-19',tipo:'att',t:'Configurações reorganizadas',l:['As Configurações agora ficam em blocos: Conta, Leitura, App e Privacidade, cada item com seu ícone.','O backup mostra se está ativo e quando foi o último. Tudo é salvo sozinho na sua conta Google.','Sons do app com interruptor e tamanho da letra com botões A− e A+ compactos.']},
   {id:'n20261219zg',d:'2026-12-19',tipo:'att',t:'Como ter outras vozes no narrador',l:['Na engrenagem, em "Voz do narrador", toque em "Quer voz masculina ou mais natural?" para ver como baixar vozes novas no celular.']},
   {id:'n20261219zf',d:'2026-12-19',tipo:'att',t:'Jejum, Meus livros e Bíblia ilustrada de cara nova',l:['Jejum: painel com textura em tom creme, e "Registrar jejum já feito" abre só quando você toca, já com a data e a hora de agora.','Meus livros: o status virou uma etiqueta colorida, a lixeira pede confirmação e cada mês mostra uma barra de progresso. Toque em "Adicionar livro" para abrir o formulário.','Bíblia ilustrada: as ilustrações aparecem grandes, em duas colunas, com a referência logo abaixo do título.']},
   {id:'n20261219ze',d:'2026-12-19',tipo:'att',t:'Visual mais moderno',l:['Hoje: aviso de teste mais discreto (dá para fechar no X), cartão da leitura com cores novas e a etiqueta "Novo livro" separada.','Plano: dias mais compactos, progresso do mês no topo e o dia de hoje em destaque.','Notificações agrupadas por data.','Objetivos: o texto ocupa a linha inteira e o status fica logo abaixo.','Pesquisar: lupa no campo, interruptor em "Só a palavra inteira" e temas com visual mais limpo.']},
@@ -3738,7 +3747,7 @@ $('o-list').addEventListener('click',e=>{const b=e.target.closest('button');if(!
 /* ---------- modo de teste e cópia de segurança ---------- */
 {let tx=false;try{tx=localStorage.getItem('cig-testb-x')==='1'}catch(e){}$('h-test').hidden=TI>=0||tx;$('h-test-x').onclick=()=>{$('h-test').hidden=true;try{localStorage.setItem('cig-testb-x','1')}catch(e){}}}
 /* ---------- atualização automática ---------- */
-const APP_V='20261219210307';
+const APP_V='20261219211401';
 async function checkUpd(){
   if(APP_V==='dev'||!/^https?:/.test(location.protocol))return;
   try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const {v}=await r.json();
@@ -3919,7 +3928,7 @@ async function gLogin(){
   finally{b.classList.remove('busy');b.disabled=!$('gt-ck').checked}
 }
 $('gt-go').onclick=gLogin;
-function rConta(){const u=fbUser&&!fbUser.isAnonymous?fbUser:null;$('ac-txt').textContent=u?`Conectada com o Google: ${u.email||'conta Google'}.`:'Nenhuma conta conectada.';$('ac-out').hidden=!u}
+function rConta(){const u=fbUser&&!fbUser.isAnonymous?fbUser:null;$('ac-txt').textContent=u?(u.email||'Conectada com o Google'):'Nenhuma conta conectada';$('ac-out').hidden=!u}
 $('ac-out').onclick=()=>modal('falta','Sair da conta?','Seus dados continuam neste celular. Para voltar a usar o app, será preciso entrar de novo com o Google.','Sair',async()=>{const F=FB();try{if(F)await F.signOut(F.auth)}catch(e){}isAdm=false;$('adm-btn').hidden=true;fbTried=false;try{localStorage.removeItem('cig-acc')}catch(e){}show('hoje');gateShow()},true);
 render();setMode();
 const wt=(p,ms)=>Promise.race([p,new Promise(r=>setTimeout(()=>r(null),ms))]);
@@ -4046,6 +4055,21 @@ body::after{content:"";position:fixed;left:0;right:0;bottom:0;height:calc(84px +
 
 .vz-hp{margin-top:12px;border-radius:14px;background:color-mix(in srgb,var(--ink) 5%,transparent)}.vz-hp summary{list-style:none;display:flex;align-items:center;gap:8px;min-height:44px;padding:0 12px;cursor:pointer;font-size:14px;font-weight:700;color:var(--ink)}.vz-hp summary::-webkit-details-marker{display:none}.vz-hp summary svg{width:18px;height:18px;flex:none;fill:none;stroke:var(--hot);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.vz-hp summary span{flex:1}.vz-hp summary::after{content:"›";font-size:20px;color:var(--mute);transition:transform .2s}.vz-hp[open] summary::after{transform:rotate(90deg)}
 #vz-ajuda{padding:0 12px 12px;font-size:13.5px;color:var(--mute);line-height:1.45}#vz-ajuda ol{margin:0;padding-left:20px}#vz-ajuda li{margin-bottom:4px}#vz-ajuda b{color:var(--ink)}#vz-ajuda p{margin:8px 0 0;font-size:12.5px}
+
+.cfg-g{padding:0;overflow:hidden}.cfg-r{display:block;padding:14px 16px;border-top:1px solid var(--line)}.cfg-g>.cfg-r:first-child,.cfg-g>.cfg-r[hidden]+.cfg-r:not(:first-child){border-top:0}.cfg-g>.cfg-r:first-child{border-top:0}
+.cfg-h{display:flex;align-items:center;gap:12px}.cfg-h>div:not(.cfg-st){flex:1;min-width:0}.cfg-h b,.cfg-ac b{display:block;font-size:16px;line-height:1.25}.cfg-h small,.cfg-ac small{display:block;font-size:13px;color:var(--mute);line-height:1.35;margin-top:1px;overflow-wrap:anywhere}
+.cfg-ac{display:flex;align-items:center;gap:12px}.cfg-ac>div{flex:1;min-width:0}
+.ci{flex:none;width:34px;height:34px;border-radius:10px;background:var(--ic);display:grid;place-items:center}.ci svg{width:19px;height:19px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.ci #som-ic path[fill]{stroke:none}
+#v-cfg .cfg-r>.trsel{margin:12px 0 0 46px;width:calc(100% - 46px)}#v-cfg .cfg-r>.trsel button{flex:1;white-space:nowrap;padding:0 8px}
+.cl-st{display:flex!important;align-items:center;gap:6px}#cl-dot{flex:none;width:8px;height:8px;border-radius:50%;background:var(--mute)}#cl-dot.ok{background:var(--ok);box-shadow:0 0 0 3px color-mix(in srgb,var(--ok) 22%,transparent)}#cl-dot.pend{background:var(--sun);box-shadow:0 0 0 3px color-mix(in srgb,var(--sun) 25%,transparent)}
+#cl-warn{font-size:13px;margin-left:46px!important}#cl-card>#cl-on{margin-left:0}
+.kcr-d{margin:10px 0 0 46px}.kcr-d summary{list-style:none;cursor:pointer;font-size:12.5px;font-weight:600;color:var(--mute);display:inline-flex;align-items:center;gap:4px;min-height:28px}.kcr-d summary::-webkit-details-marker{display:none}.kcr-d summary::after{content:"›";transition:transform .2s}.kcr-d[open] summary::after{transform:rotate(90deg)}.kcr-d .kcr{margin:4px 0 0;font-size:12px!important}
+#vz-card .vz-l{margin:12px 0 0}#vz-card .vz-hp{margin-top:10px}
+.cfg-st{flex:none;display:flex;padding:3px;border-radius:999px;background:color-mix(in srgb,var(--ink) 8%,transparent)}.cfg-st button{border:0;background:transparent;color:var(--ink);font:800 14px Outfit,sans-serif;min-width:44px;min-height:36px;border-radius:999px;cursor:pointer}.cfg-st button:active{background:var(--card)}.cfg-st button+button{font-size:17px;border-left:1px solid var(--line);border-radius:0 999px 999px 0}
+.cfg-fsp{margin:10px 0 0 46px;font-family:Literata,Georgia,serif;line-height:1.4;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cfg-sw{cursor:pointer}.cfg-sw input{-webkit-appearance:none;appearance:none;flex:none;width:50px;height:30px;min-height:0;padding:0;margin:0;border:0;border-radius:999px;background:color-mix(in srgb,var(--ink) 20%,transparent);position:relative;transition:background .2s;cursor:pointer}.cfg-sw input::before{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:transform .2s}.cfg-sw input:checked{background:var(--ok)}.cfg-sw input:checked::before{transform:translateX(20px)}
+.cfg-end{display:flex;flex-direction:column;align-items:center;gap:2px;margin:22px 0 8px}.cfg-end button{border:0;background:none;font:600 15px Outfit,sans-serif;min-height:44px;padding:0 12px;cursor:pointer;color:var(--mute)}.cfg-end #ac-out{color:var(--late)}
+#v-cfg .msec:first-of-type{margin-top:6px}
 </style>
 </body>
 </html>

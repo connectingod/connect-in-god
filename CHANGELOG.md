@@ -16,6 +16,13 @@ Registro das mudanças já publicadas, por data. O guia de trabalho fica em `CLA
 - Versículo do dia revisado: trechos que dependiam do contexto viraram faixas.
 - Palavra da semana: vídeo de 14/12 no ar até 31/12/2026 às 22h.
 
+## Atualização de 19/12/2026 (noite, Configurações), sem mudança no Firestore
+
+- Configurações em blocos com ícones (`cfg-g`, `cfg-r`, `cfg-h`, `ci`): Conta (conta Google e backup no mesmo cartão), Leitura (tradução, voz do narrador, tamanho da letra), App (aparência, sons) e Privacidade.
+- Backup: linha de estado com ponto verde ("Backup ativo · último ...") ou amarelo ("Backup pendente · conecte-se à internet") quando o último envio falhou (`clFail`) ou tem mais de 1 dia; tenta de novo ao voltar a internet (evento `online`). "Fazer backup agora" sempre escondido (`cl-now`), a pedido do Roger, porque o backup é automático. "Ativar backup" só aparece para quem desativou.
+- "Desativar backup" e "Sair da conta" foram para o fim da tela, como texto discreto. A opção de desativar fica por causa do consentimento da tela de entrada e da LGPD.
+- Sons com interruptor; tamanho da letra com controle A− | A+ e frase de exemplo em uma linha; crédito da KJA recolhido em "Direitos de uso da KJA"; texto da tradução corrigido (o versículo do dia e as ilustrações também seguem a tradução escolhida).
+
 ## Atualização de 19/12/2026 (noite, ajuda das vozes), sem mudança no Firestore
 
 - Voz do narrador: o parágrafo de ajuda virou um item recolhível (`#vz-hp`, título em `#vz-hs`) com 4 passos para baixar vozes no iPhone (Ajustes › Vozes › Português (Brasil) › Aprimorada) (com o motivo de indicar a Aprimorada: mais natural que a compacta; baixar no Wi-Fi) e o aviso de que as vozes da Siri não aparecem para o app. O título muda conforme o número de vozes encontradas.
