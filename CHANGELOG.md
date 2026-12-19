@@ -305,3 +305,4 @@ Revisão das ilustrações de Juízes, Rute, 1 Samuel, 1 Reis e 2 Reis (os 31 ve
 
 - `TOUR` passou a 8 passos: leitura do dia (trava de conclusão e Ouvir), versículos (tradução, grifos, card, anotações), Bíblia ilustrada, sequência e vidas (com plano ajustado), Conquistas e retrospectiva, Carta para mim, Jejum/Púlpito/menu (com registro de pregações e Enviar sugestão), lembrete, backup e oração de quarta.
 - Vídeo de apresentação retirado (mostrava telas antigas): saíram `playVid`, `vidVisto`, `cig-vid27`, a tela `#iv` e os arquivos `videos/apresentacao.mp4` e `.jpg`. "Como usar o app" abre direto o passo a passo.
+- 19/12/2026: botões de tipo do Enviar sugestão com ícone e nome centralizados (altura 84 px, respiro interno). Ajuste de layout da mesma tela, sem item novo em NOVIDADES.
