@@ -2,6 +2,10 @@
 
 Registro das mudanças já publicadas, por data. O guia de trabalho fica em `CLAUDE.md`; aqui fica o que já foi feito, para consulta. Cada nova publicação com mudança visível acrescenta uma entrada aqui e um item em `NOVIDADES` no index.html.
 
+## Limpeza de 20/12/2026, sem mudança no app
+
+- Pedido do Roger: anúncio ou vídeo que sai do app tem o arquivo apagado do repositório. Apagado `anuncios/gvv-2026-12-18.jpg` (anúncio que já não estava em `ANUNCIOS`). Regra registrada no CLAUDE.md.
+
 ## Atualizações de 14/12/2026 (já publicadas)
 
 - Pesquisa: cache dos livros no aparelho, falha parcial tratada, destaque corrigido, 33 temas prontos em ordem alfabética (9 versículos cada desde 18/12/2026), busca por referência (ex.: "João 3:16", "Sl 23"), opção "Só a palavra inteira" e botão "Mostrar mais".
