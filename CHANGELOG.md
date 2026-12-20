@@ -16,6 +16,14 @@ Registro das mudanças já publicadas, por data. O guia de trabalho fica em `CLA
 - Versículo do dia revisado: trechos que dependiam do contexto viraram faixas.
 - Palavra da semana: vídeo de 14/12 no ar até 31/12/2026 às 22h.
 
+## Atualização de 20/12/2026 (curtidas, respostas e foto nos comentários), com regras novas no Firestore
+
+- Pedido do Roger: nos comentários da Palavra da semana, curtir comentários, responder (um nível só) e foto de perfil ao lado do apelido.
+- Respostas ficam em `palavras/{pid}/comentarios` com o campo `pai` (id do comentário). As regras exigem que o pai exista e não seja resposta. Respostas de comentário apagado deixam de aparecer (`pvVis`); quando o admin apaga, as respostas são apagadas junto.
+- Curtidas de comentários em `palavras/{pid}/ccurtidas/{cid}_{uid}` `{cid, at}` (uma leitura traz todas). Ninguém vê a lista de quem curtiu, só o número.
+- Foto: `avatares/{uid}` `{foto (JPEG 96 px em base64, até 30 mil caracteres), at}`, só com permissão (`avPerg` pergunta no primeiro envio; caixa "Mostrar minha foto de perfil nos comentários", `cig-pvc-foto`). `avSync` atualiza ao trocar a foto e apaga ao remover a foto ou desligar a opção (`cig-av-last`). Sem foto, aparece a inicial do apelido num círculo colorido.
+- Sem as regras novas coladas no console, os botões de curtir e Responder ficam escondidos (`PVS.cok`) e o resto funciona como antes.
+
 ## Atualização de 20/12/2026 (ícones das confirmações), sem mudança no Firestore
 
 - As confirmações de excluir, remover, desmarcar, sair e restaurar deixaram de usar o coração (`ICON.falta`) e ganharam ícones de contexto, a pedido do Roger: `CFI(cor, traço, selo)` monta um círculo suave na cor do assunto, um ícone de traço e um selo no canto (`CFB`: menos, desfazer, x, ok) que entra com animação (`.cfi .bdg`, respeita reduzir movimento). Chaves `cf_*` no `ICON`: leitura (livro + desfazer), jejum e cronômetro, livro, sermão, pregação (microfone), objetivo (alvo), foto, foto de perfil, comentário, denúncia (bandeira), mensagem, pessoa (painel), desbloquear, retirar silêncio, sair, restaurar e desativar backup (nuvem), salvo no aparelho.

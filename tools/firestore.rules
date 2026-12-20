@@ -87,11 +87,30 @@ service cloud.firestore {
           && request.resource.data.at is int;
         allow delete: if isAdmin();
       }
-      match /comentarios/{cid} {
+      // ccurtidas (20/12/2026): curtidas em comentários, id = <cid>_<uid>
+      match /ccurtidas/{lid} {
         allow read: if request.auth != null;
         allow create: if isGoogle()
+          && !bloqueado()
+          && request.resource.data.keys().hasOnly(['cid','at'])
+          && request.resource.data.cid is string
+          && request.resource.data.cid.size() <= 40
+          && lid == request.resource.data.cid + '_' + request.auth.uid
+          && request.resource.data.at is int;
+        allow delete: if isAdmin()
+          || (request.auth != null && lid == resource.data.cid + '_' + request.auth.uid);
+      }
+      match /comentarios/{cid} {
+        allow read: if request.auth != null;
+        // pai (20/12/2026): resposta a um comentário, só um nível (o pai precisa existir e não ser resposta)
+        allow create: if isGoogle()
           && !semComentar()
-          && request.resource.data.keys().hasOnly(['uid','nome','texto','at'])
+          && request.resource.data.keys().hasOnly(['uid','nome','texto','at','pai'])
+          && (!('pai' in request.resource.data)
+            || (request.resource.data.pai is string
+              && request.resource.data.pai.size() <= 40
+              && exists(/databases/$(database)/documents/palavras/$(pid)/comentarios/$(request.resource.data.pai))
+              && !('pai' in get(/databases/$(database)/documents/palavras/$(pid)/comentarios/$(request.resource.data.pai)).data)))
           && request.resource.data.uid == request.auth.uid
           && request.resource.data.nome is string
           && request.resource.data.nome.size() >= 1
@@ -103,6 +122,20 @@ service cloud.firestore {
         allow delete: if isAdmin()
           || (request.auth != null && resource.data.uid == request.auth.uid);
       }
+    }
+    // avatares (20/12/2026): foto pequena (96 px) para os comentários, só com permissão da pessoa
+    match /avatares/{uid} {
+      allow read: if request.auth != null;
+      allow create, update: if isGoogle()
+        && request.auth.uid == uid
+        && !bloqueado()
+        && request.resource.data.keys().hasOnly(['foto','at'])
+        && request.resource.data.foto is string
+        && request.resource.data.foto.size() <= 30000
+        && request.resource.data.foto.matches('data:image/jpeg;base64,[A-Za-z0-9+/=]+')
+        && request.resource.data.at is int;
+      allow delete: if isAdmin()
+        || (request.auth != null && request.auth.uid == uid);
     }
     match /backups/{uid} {
       allow read, delete: if request.auth != null

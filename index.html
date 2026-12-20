@@ -459,7 +459,7 @@ html.blq-on,html.blq-on body{overflow:hidden}
   .pvso{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:12px}.pv.mini .pvso{margin:0;padding:0 16px 12px}
   .pvs-b,.pvs-v{display:inline-flex;align-items:center;gap:5px;min-height:40px;padding:0 11px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:700 13.5px Outfit,sans-serif;white-space:nowrap}.pvs-v{border:0;background:none;color:var(--mute);padding:0 2px;margin-left:auto;font-weight:600}
   .pvso svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}.pvs-b.on{color:#ff4d6d;border-color:#ff4d6d}.pvs-b.on svg{fill:#ff4d6d;stroke:#ff4d6d}
-  .pvc-it{padding:12px 0;border-bottom:1px solid var(--line)}.pvc-h{display:flex;justify-content:space-between;gap:10px;align-items:baseline}.pvc-h span{font-size:12px;color:var(--mute)}.pvc-it p,#pvc-b .pvc-it p{margin:6px 0 4px;font:16px/1.5 Outfit,sans-serif;white-space:pre-wrap;word-break:break-word}
+  .pvc-it{padding:12px 0;border-bottom:1px solid var(--line);display:flex;gap:11px;align-items:flex-start}.pvc-bd{flex:1;min-width:0}.pvc-av{flex:none;width:38px;height:38px;border-radius:50%;overflow:hidden;display:grid;place-items:center}.pvc-av img{width:100%;height:100%;object-fit:cover;display:block}.pvc-av span{width:100%;height:100%;display:grid;place-items:center;color:#fff;font:700 16px Outfit,sans-serif}.pvc-it.rp{border:0;padding:10px 0 0}.pvc-it.rp .pvc-av{width:28px;height:28px}.pvc-it.rp .pvc-av span{font-size:12.5px}.pvc-rs{margin-top:2px;padding-left:2px;border-left:2px solid var(--line);padding-left:12px}.pvc-it.rp p,#pvc-b .pvc-it.rp p{font-size:15px}.pvc-lk{display:inline-flex;align-items:center;gap:5px}.pvc-lk svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;transition:transform .2s}.pvc-lk.on{color:#ff5a3c!important}.pvc-lk.on svg{fill:#ff5a3c;stroke:#ff5a3c;animation:pvlk .35s cubic-bezier(.3,1.6,.5,1)}@keyframes pvlk{40%{transform:scale(1.35)}}.pvc-rf{margin-top:10px}.pvc-rf p.lbl{margin:0 0 6px!important;font-size:13px!important}.pvc-rf textarea{width:100%;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:16px/1.5 Outfit,sans-serif;padding:10px 12px;resize:vertical;box-sizing:border-box}.pvc-rf .pvc-fr{justify-content:flex-end;gap:10px}.pvc-fo{display:flex;align-items:center;gap:9px;margin-top:12px;font:500 14px Outfit,sans-serif;color:var(--ink)}.pvc-fo input{width:20px;height:20px;accent-color:#ff5a3c;flex:none}.pvc-new{animation:pvnew 1.6s ease}@keyframes pvnew{0%{background:rgba(255,90,60,.16)}100%{background:transparent}}.pvc-h{display:flex;justify-content:space-between;gap:10px;align-items:baseline}.pvc-h span{font-size:12px;color:var(--mute)}.pvc-it p,#pvc-b .pvc-it p{margin:6px 0 4px;font:16px/1.5 Outfit,sans-serif;white-space:pre-wrap;word-break:break-word}
   .pvc-a{display:flex;gap:14px}.pvc-a button{background:none;border:0;padding:6px 0;color:var(--mute);font:600 13px Outfit,sans-serif}
   .pvc-f{margin-top:16px}.pvc-f textarea{width:100%;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:16px/1.5 Outfit,sans-serif;padding:12px;resize:vertical;box-sizing:border-box}.pvc-fr{display:flex;justify-content:space-between;align-items:center;margin-top:8px}.pvc-rg{font-size:12.5px;line-height:1.5}
   .pv.mini{padding:0}.pv-mini{display:flex;align-items:center;gap:12px;width:100%;padding:12px 16px;background:none;border:0;color:inherit;font:inherit;text-align:left;cursor:pointer}.pv-ic svg{width:34px;height:34px;display:block}.pv-mini small{margin:0}.pv-mini b{display:block;font-size:15px}.pv-rv{margin-left:auto;color:var(--hot);font-weight:700;font-size:14.5px}
@@ -1306,6 +1306,7 @@ Object.assign(ICON,{
  cf_restaurar:CFI('#2f9bd6',G_NUVEM+'<path d="M32 29v15M27 39.5l5 5 5-5"/>'),
  cf_nuvemoff:CFI('#2f9bd6',G_NUVEM+'<path d="M19 19l26 26"/>'),
  cf_aparelho:CFI('#2f9bd6','<rect x="23.5" y="15" width="17" height="31" rx="4"/><path d="M30 41h4"/>','ok'),
+ cf_fmostra:CFI('#e0508f','<circle cx="32" cy="26.5" r="6.5"/><path d="M20.5 45c1.6-6.5 6.2-9.5 11.5-9.5s9.9 3 11.5 9.5"/>'),
  cf_pessoa:CFI('#3b7be0','<circle cx="32" cy="26.5" r="6.5"/><path d="M20.5 45c1.6-6.5 6.2-9.5 11.5-9.5s9.9 3 11.5 9.5"/>','menos'),
  cf_desbloq:CFI('#34a16f','<rect x="21.5" y="30" width="21" height="15" rx="3.5"/><path d="M26.5 30v-5a6 6 0 0 1 11.3-2.8M32 36v3"/>'),
  cf_fala:CFI('#34a16f','<path d="M18.5 22a4 4 0 0 1 4-4h19a4 4 0 0 1 4 4v13a4 4 0 0 1-4 4h-12l-7 6v-6a4 4 0 0 1-4-4zM24.5 26h15M24.5 31h9"/>','ok'),
@@ -3901,6 +3902,7 @@ $('nt-l').addEventListener('click',async e=>{const b=e.target.closest('.nt-it');
 /* ---------- novidades (sininho) ---------- */
 // Para avisar algo novo: acrescente no topo desta lista e publique. id único; tipo 'att' (atualização) ou 'aviso'.
 const NOVIDADES=[
+  {id:'n20261220cm',d:'2026-12-20',tipo:'att',t:'Comentários com curtidas, respostas e foto',l:['Nos comentários da Palavra da semana, agora dá para curtir o comentário de outra pessoa e responder a ele.','Se você quiser, sua foto de perfil aparece ao lado do seu apelido. O app pergunta antes, e dá para desligar quando quiser, logo abaixo do campo de comentário.','Respostas também podem ser apagadas por quem escreveu e denunciadas por qualquer pessoa.']},
   {id:'n20261220ic',d:'2026-12-20',tipo:'att',t:'Confirmações com ícones de cada assunto',l:['Ao excluir ou desmarcar alguma coisa, o aviso agora mostra o ícone do que está sendo apagado: cronômetro no jejum, livro em Meus livros, folha no sermão, microfone na pregação, alvo no objetivo, foto, comentário e outros.','O coração continua só onde faz sentido: nas vidas da sequência e no aviso de saudade.']},
   {id:'n20261220md',d:'2026-12-20',tipo:'att',t:'Sininho com Avisos e cuidado com a comunidade',l:['O sininho agora tem duas abas: Novidades, com as atualizações do app, e Avisos, com comunicados do grupo, respostas do suporte e avisos sobre a sua conta.','Para manter os comentários respeitosos, quem desrespeitar outras pessoas pode ser silenciado por alguns dias ou ter o acesso suspenso. Quem receber uma dessas medidas vê o motivo e pode pedir uma nova avaliação.','Viu um comentário ofensivo na Palavra da semana? Toque em Denunciar: a denúncia chega direto ao Roger.']},
   {id:'n20261220pf',d:'2026-12-20',tipo:'att',t:'Foto de perfil protegida',l:['Ao tocar em Remover foto, o app pergunta antes de apagar a sua foto de perfil.']},
@@ -4031,7 +4033,7 @@ $('cl-off').onclick=()=>modal('cf_nuvemoff','Desativar o backup?','A cópia guar
 $('m-rest').onclick=()=>{const nx=window.__askNext;$('m-names').hidden=true;$('modal').classList.remove('on');clConsent(async()=>{const ok=await clAtivar(true);if(ok&&S.prof.full){render();nx&&nx(true)}else askName(nx)},()=>askName(nx))};
 $('bk-copy').onclick=async()=>{const code=await bkMake();try{localStorage.setItem(mesK(),'1')}catch(e){}try{await navigator.clipboard.writeText(code);toast('Código copiado. Guarde-o em um lugar seguro.')}catch(e){$('bk-in').value=code;$('bk-in').select();toast('Selecione e copie o código no campo abaixo')}};
 $('bk-rest').onclick=async()=>{const raw=$('bk-in').value;if(!raw.trim())return toast('Cole o código no campo acima.');let d=null;try{d=await bkRead(raw)}catch(e){toast(e==='pref'?'Código inválido: ele deve começar com CIG.':'O código está incompleto. Copie de novo o código inteiro.');return}bkApply(d)};
-$('pf-rm').onclick=()=>modal('cf_fperfil','Remover sua foto de perfil?','A foto sai do seu perfil. Depois você pode escolher outra.','Remover',()=>{S.prof={...S.prof,photo:''};save('perfil',100);render();toast('Foto removida')},'Cancelar');
+$('pf-rm').onclick=()=>modal('cf_fperfil','Remover sua foto de perfil?','A foto sai do seu perfil. Depois você pode escolher outra.','Remover',()=>{S.prof={...S.prof,photo:''};save('perfil',100);render();avSync();toast('Foto removida')},'Cancelar');
 /* ---------- foto: ajuste de enquadramento ---------- */
 const CR={im:null,url:'',V:260,s0:1,z:1,x:0,y:0,pts:new Map(),d0:0,z0:1};
 function crDraw(){const {im,V,s0,z}=CR,sc=s0*z,w=im.naturalWidth*sc,h=im.naturalHeight*sc;CR.x=Math.min(0,Math.max(V-w,CR.x));CR.y=Math.min(0,Math.max(V-h,CR.y));$('crp-img').style.transform=`translate(${CR.x}px,${CR.y}px) scale(${sc})`}
@@ -4053,7 +4055,7 @@ $('pf-file').onchange=e=>{const f=e.target.files[0];e.target.value='';if(!f)retu
 $('crp-z').oninput=e=>crZoom(+e.target.value);
 $('crp-no').onclick=crClose;
 $('crp-ok').onclick=()=>{if(!CR.im)return;const z=240,c=document.createElement('canvas');c.width=c.height=z;const sc=CR.s0*CR.z;
-  c.getContext('2d').drawImage(CR.im,-CR.x/sc,-CR.y/sc,CR.V/sc,CR.V/sc,0,0,z,z);S.prof={...S.prof,photo:c.toDataURL('image/jpeg',.85)};crClose();save('perfil',100);render();toast('Foto atualizada')};
+  c.getContext('2d').drawImage(CR.im,-CR.x/sc,-CR.y/sc,CR.V/sc,CR.V/sc,0,0,z,z);S.prof={...S.prof,photo:c.toDataURL('image/jpeg',.85)};crClose();save('perfil',100);render();avSync();toast('Foto atualizada')};
 /* ---------- versículo de vida: escolher por livro, capítulo e versículo ---------- */
 const LP={st:0,b:0,c:0,n:0,bk:null};
 function lpShow(){const g=$('lp-g');$('lp-prev').hidden=LP.st!==3;g.hidden=LP.st===3;$('lp-back').style.visibility=LP.st?'visible':'hidden';
@@ -4093,7 +4095,7 @@ $('o-list').addEventListener('click',e=>{const b=e.target.closest('button');if(!
 /* ---------- modo de teste e cópia de segurança ---------- */
 {let tx=false;try{tx=localStorage.getItem('cig-testb-x')==='1'}catch(e){}$('h-test').hidden=TI>=0||tx;$('h-test-x').onclick=()=>{$('h-test').hidden=true;try{localStorage.setItem('cig-testb-x','1')}catch(e){}}}
 /* ---------- atualização automática ---------- */
-const APP_V='20261220185631';
+const APP_V='20261220191035';
 async function checkUpd(){
   if(APP_V==='dev'||!/^https?:/.test(location.protocol))return;
   try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const {v}=await r.json();
@@ -4146,18 +4148,19 @@ let pvAberto=false;
 /* ---------- curtidas, visualizações e comentários da Palavra da semana (19/12/2026) ----------
    Firestore: palavras/{id}/curtidas/{uid}, palavras/{id}/vistas/{uid}, palavras/{id}/comentarios/{cid}.
    Se as regras ainda não foram coladas no console, a barra fica escondida. */
-const PVS={id:null,ok:false,lk:[],vw:0,cm:[],busy:false,at:0};
+const PVS={id:null,ok:false,lk:[],vw:0,cm:[],busy:false,at:0,cl:{},cok:false,av:{},rp:null};
 const pvCol=(id,c)=>{const F=FB();return F.collection(F.fs,'palavras',id,c)};
 const pvMe=()=>fbUser&&!fbUser.isAnonymous?fbUser.uid:null;
 async function pvSoLoad(id,force){const F=FB();if(!F||!fbUser){clearTimeout(pvSoLoad.t);pvSoLoad.t=setTimeout(()=>pvSoLoad(id,force),3000);return}
   if(PVS.busy||(!force&&PVS.id===id&&Date.now()-PVS.at<60000))return pvSoDraw();PVS.busy=true;
   try{const [a,b,c]=await Promise.all(['curtidas','vistas','comentarios'].map(k=>wt(F.getDocs(pvCol(id,k)),10000)));if(!a||!b||!c)throw 0;
-    PVS.id=id;PVS.ok=true;PVS.lk=a.docs.map(d=>d.id);PVS.vw=b.docs.length;PVS.cm=c.docs.map(d=>({id:d.id,...d.data()})).sort((x,y)=>(x.at||0)-(y.at||0));PVS.at=Date.now()}
+    PVS.id=id;PVS.ok=true;PVS.lk=a.docs.map(d=>d.id);PVS.vw=b.docs.length;PVS.cm=c.docs.map(d=>({id:d.id,...d.data()})).sort((x,y)=>(x.at||0)-(y.at||0));PVS.at=Date.now();
+    const q=await wt(F.getDocs(pvCol(id,'ccurtidas')).catch(()=>null),8000);PVS.cok=!!q;PVS.cl={};if(q)q.docs.forEach(d=>{const x=d.data(),u=d.id.slice(String(x.cid).length+1);(PVS.cl[x.cid]=PVS.cl[x.cid]||[]).push(u)});avLoad()}
   catch(e){if(e&&e.code==='permission-denied')PVS.ok=false}
   finally{PVS.busy=false}pvSoDraw();if($('pvc-sh').classList.contains('on'))rPvc()}
 const nfmt=n=>n.toLocaleString('pt-BR');
 function pvSoDraw(){const el=$('pvso');if(!el)return;if(!PVS.ok||!pvAtual||PVS.id!==pvAtual.split(':')[0]){el.hidden=true;return}
-  const me=pvMe(),eu=me&&PVS.lk.includes(me),nl=PVS.lk.length,nc=PVS.cm.length;
+  const me=pvMe(),eu=me&&PVS.lk.includes(me),nl=PVS.lk.length,nc=pvVis().length;
   el.innerHTML=`<button class="pvs-b${eu?' on':''}" data-pvs="lk" aria-pressed="${!!eu}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-7.5-10.3A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.6c0 5.7-7.5 10.3-7.5 10.3z"/></svg><span>${nl?nfmt(nl):'Curtir'}</span></button><button class="pvs-b" data-pvs="cm" aria-label="Comentários"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg><span>${nc?nfmt(nc):'Comentar'}</span></button><span class="pvs-v"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span>${nfmt(PVS.vw)} ${PVS.vw===1?'visualização':'visualizações'}</span></span>`;
   el.hidden=false}
 async function pvVista(id){const F=FB(),me=fbUser&&fbUser.uid;if(!F||!me)return;const k='cig-pvv-'+id;try{if(localStorage.getItem(k))return}catch(e){}
@@ -4167,24 +4170,65 @@ async function pvLike(){const F=FB(),me=pvMe(),id=PVS.id;if(!F||!id)return;if(!m
   try{const d=F.doc(F.fs,'palavras',id,'curtidas',me);if(eu)await F.deleteDoc(d);else await F.setDoc(d,{at:Date.now()})}
   catch(e){PVS.lk=eu?[...PVS.lk,me]:PVS.lk.filter(x=>x!==me);pvSoDraw();toast('Não foi possível curtir agora.')}}
 const pvNome=()=>{const a=String(S.prof.name||'').trim(),f=String(S.prof.full||'').trim();return (a||f.split(/\s+/)[0]||'').slice(0,30)};
+/* comentários com respostas (um nível), curtidas e foto de perfil opcional (20/12/2026, pedido do Roger) */
+const pvVis=()=>{const ids=new Set(PVS.cm.filter(c=>!c.pai).map(c=>c.id));return PVS.cm.filter(c=>!c.pai||ids.has(c.pai))};
+const AVC=['#e0508f','#3b7be0','#34a16f','#c9821f','#7a5cff','#14a3a3','#ff5a3c'];
+const avOk=f=>typeof f==='string'&&/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(f);
+function avHtml(c){const f=PVS.av[c.uid];if(avOk(f))return `<img src="${f}" alt="">`;let h=0;for(const ch of String(c.uid||''))h=(h*31+ch.charCodeAt(0))>>>0;
+  return `<span style="background:${AVC[h%AVC.length]}">${esc((String(c.nome||'P').trim()[0]||'P').toUpperCase())}</span>`}
+async function avLoad(){const F=FB();if(!F||!F.getDoc)return;const us=[...new Set(PVS.cm.map(c=>c.uid).filter(u=>u&&!(u in PVS.av)))];if(!us.length)return;
+  await Promise.all(us.map(async u=>{try{const d=await wt(F.getDoc(F.doc(F.fs,'avatares',u)),8000);PVS.av[u]=d&&d.exists()?(d.data().foto||null):null}catch(e){PVS.av[u]=null}}));
+  if($('pvc-sh').classList.contains('on'))rPvc()}
+const avPref=()=>{try{return localStorage.getItem('cig-pvc-foto')}catch(e){return null}};
+function avThumb(src){return new Promise(r=>{if(!src)return r('');const im=new Image();im.onload=()=>{try{const z=96,c=document.createElement('canvas');c.width=c.height=z;const m=Math.min(im.width,im.height);c.getContext('2d').drawImage(im,(im.width-m)/2,(im.height-m)/2,m,m,0,0,z,z);r(c.toDataURL('image/jpeg',.72))}catch(e){r('')}};im.onerror=()=>r('');im.src=src})}
+async function avSync(){const F=FB(),me=pvMe();if(!F||!me)return;let last='';try{last=localStorage.getItem('cig-av-last')||''}catch(e){}
+  const quer=avPref()==='1'&&!!S.prof.photo,ref=F.doc(F.fs,'avatares',me);
+  try{if(!quer){if(last){await F.deleteDoc(ref);localStorage.removeItem('cig-av-last')}PVS.av[me]=null;return}
+    const t=await avThumb(S.prof.photo);if(!avOk(t))return;PVS.av[me]=t;const h=t.length+':'+t.slice(-40);if(h===last)return;
+    await F.setDoc(ref,{foto:t,at:Date.now()});localStorage.setItem('cig-av-last',h)}catch(e){}}
+function avPerg(go){if(!S.prof.photo||avPref()!==null)return go();
+  modal('cf_fmostra','Mostrar sua foto nos comentários?','Sua foto de perfil aparece ao lado do seu apelido para todos que usam o app. Você pode mudar isso depois, abaixo do campo de comentário.','Mostrar foto',()=>{try{localStorage.setItem('cig-pvc-foto','1')}catch(e){}avSync();go()},'Agora não');
+  $('m-no').onclick=()=>{$('modal').classList.remove('on');try{localStorage.setItem('cig-pvc-foto','0')}catch(e){}go()}}
+const SVG_LK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-7.5-10.3A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.6c0 5.7-7.5 10.3-7.5 10.3z"/></svg>';
 function rPvc(){const B=$('pvc-b'),me=pvMe(),p=PALAVRAS.find(x=>x.id===PVS.id);
-  const temNome=String(S.prof.full||'').trim().split(/\s+/).length>=2;
-  const lista=PVS.cm.length?PVS.cm.map(c=>{const meu=me&&c.uid===me;return `<div class="pvc-it"><div class="pvc-h"><b>${esc(c.nome||'Participante')}</b><span>${esc(quando(c.at))}</span></div><p>${esc(c.texto||'')}</p><div class="pvc-a">${meu||isAdm?`<button data-pvd="${esc(c.id)}">Apagar</button>`:''}${!meu&&!modSilT()?`<button data-pvr="${esc(c.id)}">Denunciar</button>`:''}</div></div>`}).join(''):'<p class="lbl">Ainda não há comentários. Seja o primeiro a comentar.</p>';
-  const form=!me?'<p class="lbl">Entre com sua conta Google para comentar.</p>':modSilC()?modNota('com'):!temNome?'<p class="lbl">Para comentar, informe seu nome completo em Perfil › Editar perfil.</p>':`<div class="pvc-f"><textarea id="pvc-t" maxlength="300" rows="3" placeholder="Escreva um comentário sobre a palavra"></textarea><div class="pvc-fr"><span class="lbl" id="pvc-n">0/300</span><button class="btn hot" id="pvc-go">Comentar</button></div><p class="lbl pvc-rg">Seu comentário aparece para todos que usam o app, com o seu apelido (${esc(pvNome()||'seu primeiro nome')}). Seja respeitoso e não compartilhe dados pessoais, como telefone ou endereço. O criador do app pode apagar comentários.</p></div>`;
+  const temNome=String(S.prof.full||'').trim().split(/\s+/).length>=2,pode=me&&temNome&&!modSilC()&&PVS.cok;
+  const V=pvVis(),R={};V.filter(c=>c.pai).forEach(c=>(R[c.pai]=R[c.pai]||[]).push(c));
+  const it=(c,rp)=>{const meu=me&&c.uid===me,L=PVS.cl[c.id]||[],eu=me&&L.includes(me),nr=(R[c.id]||[]).length;
+    const acoes=`${PVS.cok?`<button class="pvc-lk${eu?' on':''}" data-pvl="${esc(c.id)}" aria-pressed="${!!eu}" aria-label="Curtir">${SVG_LK}${L.length?`<span>${nfmt(L.length)}</span>`:''}</button>`:''}${!rp&&pode?`<button data-pvp="${esc(c.id)}">Responder</button>`:''}${meu||isAdm?`<button data-pvd="${esc(c.id)}">Apagar</button>`:''}${!meu&&!modSilT()?`<button data-pvr="${esc(c.id)}">Denunciar</button>`:''}`;
+    const sub=rp?'':`${nr?`<div class="pvc-rs">${R[c.id].map(x=>it(x,true)).join('')}</div>`:''}${PVS.rp===c.id&&pode?`<div class="pvc-rf"><p class="lbl">Respondendo a ${esc(c.nome||'Participante')}</p><textarea id="pvc-rt" maxlength="300" rows="2" placeholder="Escreva sua resposta"></textarea><div class="pvc-fr"><button class="btn line" data-pvpx="1">Cancelar</button><button class="btn hot" id="pvc-rgo" data-pai="${esc(c.id)}">Responder</button></div></div>`:''}`;
+    return `<div class="pvc-it${rp?' rp':''}" id="pvc-${esc(c.id)}"><div class="pvc-av">${avHtml(c)}</div><div class="pvc-bd"><div class="pvc-h"><b>${esc(c.nome||'Participante')}</b><span>${esc(quando(c.at))}</span></div><p>${esc(c.texto||'')}</p><div class="pvc-a">${acoes}</div>${sub}</div></div>`};
+  const tops=V.filter(c=>!c.pai),lista=tops.length?tops.map(c=>it(c,false)).join(''):'<p class="lbl">Ainda não há comentários. Seja o primeiro a comentar.</p>';
+  const fotoOp=S.prof.photo&&PVS.cok?`<label class="pvc-fo"><input type="checkbox" id="pvc-fo"${avPref()==='1'?' checked':''}> Mostrar minha foto de perfil nos comentários</label>`:'';
+  const form=!me?'<p class="lbl">Entre com sua conta Google para comentar.</p>':modSilC()?modNota('com'):!temNome?'<p class="lbl">Para comentar, informe seu nome completo em Perfil › Editar perfil.</p>':`<div class="pvc-f"><textarea id="pvc-t" maxlength="300" rows="3" placeholder="Escreva um comentário sobre a palavra"></textarea><div class="pvc-fr"><span class="lbl" id="pvc-n">0/300</span><button class="btn hot" id="pvc-go">Comentar</button></div>${fotoOp}<p class="lbl pvc-rg">Comentários e respostas aparecem para todos que usam o app, com o seu apelido (${esc(pvNome()||'seu primeiro nome')})${S.prof.photo?' e, se você permitir, a sua foto de perfil':''}. Seja respeitoso e não compartilhe dados pessoais, como telefone ou endereço. O criador do app pode apagar comentários e respostas.</p></div>`;
+  const keep=$('pvc-t')?$('pvc-t').value:'',keepR=$('pvc-rt')?$('pvc-rt').value:'';
   B.innerHTML=`${p?`<p class="lbl" style="margin-top:0">${esc(p.sub)}</p>`:''}<div class="pvc-l">${lista}</div>${form}`;
-  const t=$('pvc-t');if(t)t.oninput=()=>{$('pvc-n').textContent=t.value.length+'/300'}}
-async function pvComenta(){const F=FB(),me=pvMe(),t=$('pvc-t'),x=(t&&t.value||'').trim();if(!F||!me||!PVS.id)return;if(x.length<2)return toast('Escreva o comentário antes de enviar.');
-  const b=$('pvc-go');b.disabled=true;const d={uid:me,nome:pvNome()||'Participante',texto:x.slice(0,300),at:Date.now()};
-  try{const ref=F.doc(pvCol(PVS.id,'comentarios'));const ok=await Promise.race([F.setDoc(ref,d).then(()=>true),new Promise(r=>setTimeout(()=>r(false),12000))]);if(!ok)throw 0;PVS.cm=[...PVS.cm,{id:ref.id,...d}];rPvc();pvSoDraw();toast('Comentário publicado');const l=$('pvc-sh');setTimeout(()=>l.scrollTop=l.scrollHeight,50)}
-  catch(e){b.disabled=false;toast('Não foi possível comentar agora. Tente de novo.')}}
+  const t=$('pvc-t');if(t){t.value=keep;t.oninput=()=>{$('pvc-n').textContent=t.value.length+'/300'};t.oninput()}
+  const rt=$('pvc-rt');if(rt&&keepR)rt.value=keepR;
+  const fo=$('pvc-fo');if(fo)fo.onchange=()=>{try{localStorage.setItem('cig-pvc-foto',fo.checked?'1':'0')}catch(e){}avSync().then(()=>rPvc());toast(fo.checked?'Sua foto vai aparecer nos comentários':'Sua foto não aparece mais nos comentários')}}
+async function pvComenta(pai){const F=FB(),me=pvMe(),t=$(pai?'pvc-rt':'pvc-t'),x=(t&&t.value||'').trim();if(!F||!me||!PVS.id)return;if(x.length<2)return toast(pai?'Escreva a resposta antes de enviar.':'Escreva o comentário antes de enviar.');
+  if(pai&&!PVS.cm.find(c=>c.id===pai&&!c.pai))return toast('Este comentário não existe mais.');
+  avPerg(async()=>{const b=$(pai?'pvc-rgo':'pvc-go');if(b)b.disabled=true;const d={uid:me,nome:pvNome()||'Participante',texto:x.slice(0,300),at:Date.now()};if(pai)d.pai=pai;
+  try{const ref=F.doc(pvCol(PVS.id,'comentarios'));const ok=await Promise.race([F.setDoc(ref,d).then(()=>true),new Promise(r=>setTimeout(()=>r(false),12000))]);if(!ok)throw 0;PVS.cm=[...PVS.cm,{id:ref.id,...d}];
+    if(t)t.value='';if(pai)PVS.rp=null;rPvc();pvSoDraw();SOM.play('envio');toast(pai?'Resposta publicada':'Comentário publicado');
+    const el=$('pvc-'+ref.id);if(el){el.classList.add('pvc-new');el.scrollIntoView({block:'center',behavior:'smooth'})}}
+  catch(e){if(b)b.disabled=false;toast(pai?'Não foi possível responder agora. Tente de novo.':'Não foi possível comentar agora. Tente de novo.')}})}
+async function pvcLike(cid){const F=FB(),me=pvMe(),id=PVS.id;if(!F||!id)return;if(!me)return toast('Entre com sua conta Google para curtir.');if(modBlq())return;
+  const L=PVS.cl[cid]||[],eu=L.includes(me);PVS.cl[cid]=eu?L.filter(x=>x!==me):[...L,me];rPvc();
+  try{const d=F.doc(F.fs,'palavras',id,'ccurtidas',cid+'_'+me);if(eu)await F.deleteDoc(d);else await F.setDoc(d,{cid,at:Date.now()})}
+  catch(e){PVS.cl[cid]=L;rPvc();toast('Não foi possível curtir agora.')}}
+
 $('pvc-x').onclick=()=>$('pvc-sh').classList.remove('on');
 document.addEventListener('click',e=>{const s=e.target.closest('#pvso [data-pvs]');if(s){if(s.dataset.pvs==='lk')pvLike();else{rPvc();$('pvc-sh').classList.add('on');$('pvc-sh').scrollTop=0;pvSoLoad(PVS.id,true)}return}
   if(e.target.id==='pvc-go')return pvComenta();
-  const d=e.target.closest('#pvc-b [data-pvd]');if(d)return modal('cf_coment','Apagar este comentário?','Ele sai para todos que usam o app.','Apagar',async()=>{const F=FB(),id=d.dataset.pvd;try{await F.deleteDoc(F.doc(F.fs,'palavras',PVS.id,'comentarios',id));PVS.cm=PVS.cm.filter(c=>c.id!==id);rPvc();pvSoDraw();toast('Comentário apagado')}catch(er){toast('Não foi possível apagar.')}},true);
+  if(e.target.id==='pvc-rgo')return pvComenta(e.target.dataset.pai);
+  const lk=e.target.closest('#pvc-b [data-pvl]');if(lk)return pvcLike(lk.dataset.pvl);
+  const rpb=e.target.closest('#pvc-b [data-pvp]');if(rpb){PVS.rp=rpb.dataset.pvp;rPvc();const rt=$('pvc-rt');if(rt){rt.focus();rt.scrollIntoView({block:'center',behavior:'smooth'})}return}
+  if(e.target.closest('#pvc-b [data-pvpx]')){PVS.rp=null;return rPvc()}
+  const d=e.target.closest('#pvc-b [data-pvd]');if(d){const id=d.dataset.pvd,c0=PVS.cm.find(c=>c.id===id)||{},fil=PVS.cm.filter(c=>c.pai===id),rp=!!c0.pai;return modal('cf_coment',rp?'Apagar esta resposta?':'Apagar este comentário?',rp?'Ela sai para todos que usam o app.':fil.length?`Ele sai para todos que usam o app, e ${fil.length===1?'a resposta também deixa':'as '+fil.length+' respostas também deixam'} de aparecer.`:'Ele sai para todos que usam o app.','Apagar',async()=>{const F=FB();try{await F.deleteDoc(F.doc(F.fs,'palavras',PVS.id,'comentarios',id));if(isAdm)for(const f of fil){try{await F.deleteDoc(F.doc(F.fs,'palavras',PVS.id,'comentarios',f.id))}catch(er){}}PVS.cm=PVS.cm.filter(c=>c.id!==id&&(!isAdm||c.pai!==id));rPvc();pvSoDraw();toast(rp?'Resposta apagada':'Comentário apagado')}catch(er){toast('Não foi possível apagar.')}},true)}
   const r=e.target.closest('#pvc-b [data-pvr]');if(r){const c=PVS.cm.find(z=>z.id===r.dataset.pvr);if(!c)return;const F=FB(),full=String(S.prof.full||'').trim();
     if(!fbUser||full.split(/\s+/).length<2)return toast('Para denunciar, informe seu nome completo em Perfil › Editar perfil.');
     return modal('cf_denuncia','Denunciar este comentário?','O criador do app recebe a denúncia na caixa de mensagens e decide o que fazer: apagar o comentário, silenciar ou bloquear quem escreveu.','Denunciar',async()=>{const base={uid:fbUser.uid,nome:full.slice(0,60),apelido:String(S.prof.name||'').trim().slice(0,30),at:Date.now(),aparelho:aparelhoNm(),versao:String(APP_V).slice(0,20),status:'nova'};
-      const d={...base,tipo:'denuncia',texto:`Comentário de ${c.nome||'Participante'} na Palavra da semana: "${String(c.texto||'').slice(0,300)}"`.slice(0,1500),ref:{pid:String(PVS.id),cid:String(c.id),autor:String(c.uid||''),nome:String(c.nome||'').slice(0,30)}};
+      const d={...base,tipo:'denuncia',texto:`${c.pai?'Resposta':'Comentário'} de ${c.nome||'Participante'} na Palavra da semana: "${String(c.texto||'').slice(0,300)}"`.slice(0,1500),ref:{pid:String(PVS.id),cid:String(c.id),autor:String(c.uid||''),nome:String(c.nome||'').slice(0,30)}};
       try{await F.setDoc(F.doc(F.collection(F.fs,'feedback')),d);toast('Denúncia enviada. Obrigado.')}catch(er){
         /* sem as regras novas: manda no formato antigo */
         try{await F.setDoc(F.doc(F.collection(F.fs,'feedback')),{...base,tipo:'problema',texto:`Denúncia de comentário na Palavra da semana (${PVS.id}). Autor: ${c.nome||'?'} (uid ${c.uid}). Comentário: "${String(c.texto||'').slice(0,300)}"`.slice(0,1500)});toast('Denúncia enviada. Obrigado.')}catch(e2){toast('Não foi possível enviar a denúncia agora.')}}},true)}});
