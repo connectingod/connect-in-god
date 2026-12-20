@@ -20,7 +20,7 @@ Registro das mudanças já publicadas, por data. O guia de trabalho fica em `CLA
 
 - Pedido do Roger: na Hoje, `#h-done` virou `<span class="h-lido">` com a mesma aparência ("Lido ✓"), sem ação (`pointer-events:none`); o `onclick` dele saiu.
 - Na leitura, `#sh-done` em "Lido ✓ · Desmarcar" abre a confirmação "Desmarcar esta leitura?" (Desmarcar ou Cancelar) antes de `setReadL(...,false)`/`ajMark(false)`.
-- No Plano, `chkDia` em dia já lido abre a leitura (`openDay`) em vez de desmarcar; o `aria-label` do quadradinho mudou. Desmarcar agora só acontece dentro da leitura, com confirmação. Novidade `n20261220ld`.
+- No Plano, `chkDia` em dia já lido pergunta "Desmarcar esta leitura?" (com o dia e os capítulos) antes de desmarcar (ajuste do Roger no mesmo dia; na primeira versão abria a leitura). Desmarcar: só no ✓ do Plano e dentro da leitura, sempre com confirmação. Novidade `n20261220ld`.
 
 ## Atualização de 20/12/2026 (fundo instrumental e sons novos), sem mudança no Firestore
 

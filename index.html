@@ -1633,7 +1633,7 @@ function rHoje(){
   $('pend').innerHTML=catchHTML(late);
 }
 const newBooks=i=>PLAN[i].filter(([b,c])=>c===1).map(([b])=>NAMES[b]);
-const item=i=>{const d=dayDate(i),r=isRead(i);const aj=ajOn(),ah=ajDiasHoje();const cl=r?'done':aj?(ah.includes(i)?'today':''):(i<TI&&i>=(S.skip||0))?'late':i===TI?'today':'';return `<div class="it ${cl}"><div class="n">${i+1}</div><button class="t" data-o="${i}"><b>${esc(label(i))}</b><span>${SEM[d.getDay()]}, ${pad(d.getDate())}/${pad(d.getMonth()+1)}${(ajOn()?ah.includes(i):i===TI)?' · hoje':''}${S.notes[i]?'<span class="note-dot">· anotação</span>':''}${newBooks(i).length?'<span class="newb">Novo livro</span>':''}</span></button><button class="chk" data-c="${i}" aria-label="${r?'Dia '+(i+1)+' lido, abrir a leitura':'Abrir a leitura do dia '+(i+1)}">${r?'✓':''}</button></div>`};
+const item=i=>{const d=dayDate(i),r=isRead(i);const aj=ajOn(),ah=ajDiasHoje();const cl=r?'done':aj?(ah.includes(i)?'today':''):(i<TI&&i>=(S.skip||0))?'late':i===TI?'today':'';return `<div class="it ${cl}"><div class="n">${i+1}</div><button class="t" data-o="${i}"><b>${esc(label(i))}</b><span>${SEM[d.getDay()]}, ${pad(d.getDate())}/${pad(d.getMonth()+1)}${(ajOn()?ah.includes(i):i===TI)?' · hoje':''}${S.notes[i]?'<span class="note-dot">· anotação</span>':''}${newBooks(i).length?'<span class="newb">Novo livro</span>':''}</span></button><button class="chk" data-c="${i}" aria-label="${r?'Desmarcar dia '+(i+1):'Abrir a leitura do dia '+(i+1)}">${r?'✓':''}</button></div>`};
 function rPlano(){
   $('p-months').innerHTML=MESES.map((m,i)=>`<button class="${i===pm?'on':''}" data-m="${i}">${m}</button>`).join('');
   const ids=[];for(let i=0;i<DAYS;i++)if(dayDate(i).getMonth()===pm)ids.push(i);
@@ -1893,7 +1893,7 @@ document.addEventListener('visibilitychange',()=>{if(!MF.on||!MF.a)return;if(doc
 mfUi();
 
 
-function chkDia(i){if(isRead(i))return openDay(i);if(!podeDia(i)){const d=dayDate(i);return toast(`Esta leitura fica disponível em ${pad(d.getDate())}/${pad(d.getMonth()+1)}.`)}openDay(i);toast(LEIA)}
+function chkDia(i){if(isRead(i))return modal('falta','Desmarcar esta leitura?',`O dia ${i+1} (${labelL([i])}) deixa de contar na sua sequência e no seu XP. Depois você pode ler e concluir de novo.`,'Desmarcar',()=>{if(isRead(i)){setRead(i,false);toast('Leitura desmarcada')}},'Cancelar');if(!podeDia(i)){const d=dayDate(i);return toast(`Esta leitura fica disponível em ${pad(d.getDate())}/${pad(d.getMonth()+1)}.`)}openDay(i);toast(LEIA)}
 
 /* ---------- navegação e eventos ---------- */
 const TABS=[["hoje","Hoje",'<path d="M12 3v2M12 19v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M3 12h2M19 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/><circle cx="12" cy="12" r="4"/>'],["plano","Plano",'<path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M12 8v6M9.5 10.5h5"/>'],["conq","Conquistas",'<path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8 21h8M9 17h6v4H9z"/>'],["jejum","Jejum",'<circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M10 2h4"/>'],["perfil","Perfil",null]];
@@ -3731,7 +3731,7 @@ $('nt-l').addEventListener('click',async e=>{const b=e.target.closest('.nt-it');
 /* ---------- novidades (sininho) ---------- */
 // Para avisar algo novo: acrescente no topo desta lista e publique. id único; tipo 'att' (atualização) ou 'aviso'.
 const NOVIDADES=[
-  {id:'n20261220ld',d:'2026-12-20',tipo:'att',t:'Leitura protegida contra toque sem querer',l:['Na tela Hoje, o "Lido ✓" agora é só um aviso: tocar nele não desmarca mais a leitura.','No Plano, tocar no quadradinho de um dia já lido abre a leitura.','Para desmarcar, abra a leitura e toque em "Lido ✓ · Desmarcar". O app pede confirmação antes.']},
+  {id:'n20261220ld',d:'2026-12-20',tipo:'att',t:'Leitura protegida contra toque sem querer',l:['Na tela Hoje, o "Lido ✓" agora é só um aviso: tocar nele não desmarca mais a leitura.','No Plano, tocar no ✓ de um dia já lido pergunta se você quer desmarcar antes de desmarcar.','Dentro da leitura, "Lido ✓ · Desmarcar" também pede confirmação.']},
   {id:'n20261220mf',d:'2026-12-20',tipo:'att',t:'Fundo instrumental na leitura',l:['Na leitura do dia e em Ler a Bíblia, toque em Instrumental para ouvir uma música suave enquanto lê. São três opções: Amanhecer (piano e cordas), Quietude (teclado e sinos) e Águas tranquilas (violão).','A música pausa sozinha quando você usa o Ouvir a leitura e volta depois. Ao fechar a leitura com ela tocando, o app pergunta se você quer desligar.','Novos sons ao encerrar um jejum, alcançar um objetivo, enviar uma sugestão e ganhar o XP da Palavra da semana. Eles seguem o ajuste Sons do app.']},
   {id:'n20261219vzc',d:'2026-12-19',tipo:'att',t:'Voz do narrador mais organizada',l:['Nas Configurações, a voz do narrador agora fica recolhida e mostra a voz escolhida. Toque na seta para abrir as opções.','Vozes repetidas no iPhone aparecem uma vez só.']},
   {id:'n20261219bat',d:'2026-12-19',tipo:'att',t:'Novo ícone do batismo',l:['No perfil, a data do batismo agora aparece com ondas de água em azul.']},
@@ -3907,7 +3907,7 @@ $('o-list').addEventListener('click',e=>{const b=e.target.closest('button');if(!
 /* ---------- modo de teste e cópia de segurança ---------- */
 {let tx=false;try{tx=localStorage.getItem('cig-testb-x')==='1'}catch(e){}$('h-test').hidden=TI>=0||tx;$('h-test-x').onclick=()=>{$('h-test').hidden=true;try{localStorage.setItem('cig-testb-x','1')}catch(e){}}}
 /* ---------- atualização automática ---------- */
-const APP_V='20261220164221';
+const APP_V='20261220164748';
 async function checkUpd(){
   if(APP_V==='dev'||!/^https?:/.test(location.protocol))return;
   try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const {v}=await r.json();
