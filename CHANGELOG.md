@@ -2,6 +2,10 @@
 
 Registro das mudanças já publicadas, por data. O guia de trabalho fica em `CLAUDE.md`; aqui fica o que já foi feito, para consulta. Cada nova publicação com mudança visível acrescenta uma entrada aqui e um item em `NOVIDADES` no index.html.
 
+## Atualização de 20/12/2026 (Recomendações de livros), sem mudança no Firestore
+
+- Pedido do Roger: vídeo mensal de até 1 minuto com recomendações de leitura. Lista `RECS` (vazia até janeiro). Card compacto na Hoje (`#h-rc`, cerca de 90 px de altura, miniatura, "Recomendações de livros para leitura", mês e "Assistido") abaixo da Palavra da semana, visível o mês inteiro. Botão "Recomendações" em Meus livros (`#l-rc`) abre a tela `#v-rec` com o vídeo do mês em destaque e os meses anteriores em lista, um vídeo por mês; sem vídeos, mostra "A primeira recomendação chega em 1º de janeiro". Player em folha (`#rcp-sh`) com "Todas as recomendações" quando aberto pela Hoje. Assistido só no aparelho (`cig-rc-<id>`).
+
 ## Atualização de 20/12/2026 (Suporte do Connect in God), sem mudança no Firestore
 
 - Pedido do Roger: mensagens e respostas aparecem como do "Suporte do Connect in God", não do Roger. Menu e tela viraram "Fale com o suporte"; no topo do formulário, cartão "Para · Suporte do Connect in God" com o ícone do app (`.sup-to`); botão "Enviar ao suporte"; animação e aviso de envio citam o suporte. Respostas: "Suporte do Connect in God" com o ícone (`.sup-id`) na tela e "O Suporte do Connect in God respondeu sua mensagem" no sininho (`.sup-hd`). Também trocados os textos de "lido pelo Roger", da nova avaliação, do bloqueio, da denúncia, da privacidade e do passo a passo.

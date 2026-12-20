@@ -291,6 +291,7 @@ html.blq-on,html.blq-on body{overflow:hidden}
     <button class="card hretro" id="h-retro" hidden></button>
     <div id="ct-slot-a"></div>
     <div class="card pv" id="h-pv" hidden></div>
+    <div class="card rcc" id="h-rc" hidden></div>
     <div class="card verse"><small>Versículo do dia</small><p id="vv"></p><small id="vr"></small><small id="vv-cr" class="vv-cr" hidden>Uso do texto da Bíblia King James Atualizada (c) Copyright desde 1999, sob permissão contratual da Sociedade Bíblica Ibero-Americana &amp; Abba Press - www.bibliakingjames.com.br e www.abbapress.com.br</small><div class="row" style="margin-top:14px"><button class="btn" id="vv-card">Criar card para os stories</button></div></div>
     <div class="card m27"><div class="row" style="justify-content:space-between;align-items:flex-end"><div><div class="lbl">Meu 2027</div><div class="big" id="k-pct"></div></div><div class="lbl" id="k-ch" style="text-align:right"></div></div><div class="bar"><i id="k-bar"></i></div><div id="k-book" style="margin-top:10px;font-size:15px"></div><button class="hobj" data-go="obj" id="h-obj"></button></div>
     <div id="ct-slot-b"><div class="card carta" id="h-carta"></div></div>
@@ -347,7 +348,8 @@ html.blq-on,html.blq-on body{overflow:hidden}
   <section class="view" id="v-livros">
     <h2>Meus livros</h2>
     <div class="grid g3"><div class="card"><div class="lbl">Planejados</div><div class="big" id="l-n"></div></div><div class="card"><div class="lbl">Lidos</div><div class="big" id="l-r" style="color:var(--ok)"></div></div><div class="card"><div class="lbl">Páginas lidas</div><div class="big" id="l-p"></div></div></div>
-    <div id="l-months"></div>
+    <button class="card pf-vs" id="l-rc" type="button"><i class="pf-vs-i"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M10 7.5v6l5-3z"/></svg></i><span><b>Recomendações</b><small id="l-rc-n">Vídeos do mês com indicações de leitura</small></span><svg class="pf-vs-c" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+    <div id="l-months" style="margin-top:12px"></div>
   </section>
 
   <style>
@@ -667,6 +669,22 @@ html.blq-on,html.blq-on body{overflow:hidden}
     <p class="lbl" id="bu-st"></p>
     <div id="bu-list"></div>
   </section>
+
+  <section class="view" id="v-rec">
+    <h2>Recomendações</h2>
+    <p class="lbl pvl-in">Todo mês, um vídeo de até 1 minuto com livros indicados para a sua leitura. Cada mês tem o seu vídeo.</p>
+    <div id="rc-l"></div>
+  </section>
+  <style>
+  .rcc{padding:0}.rc-h{display:flex;align-items:center;gap:12px;width:100%;padding:12px 14px;background:none;border:0;color:inherit;font:inherit;text-align:left;cursor:pointer}
+  .rc-t{position:relative;flex:none;width:56px;height:56px;border-radius:14px;overflow:hidden;background:linear-gradient(135deg,#ffb04a,#ff5a3c);display:block}
+  .rc-t img{width:100%;height:100%;object-fit:cover;display:block}.rc-t i{position:absolute;inset:0;display:grid;place-items:center;background:rgba(0,0,0,.18)}
+  .rc-t i svg{width:24px;height:24px;padding:6px;border-radius:50%;background:rgba(255,255,255,.92);fill:#ff5a3c;box-sizing:border-box;margin:0}
+  .rc-x{flex:1;min-width:0}.rc-x b{display:block;font:700 15.5px/1.3 Outfit,sans-serif}.rc-x span{display:block;margin-top:3px;font-size:13px;color:var(--mute)}.rc-x span em{font-style:normal;color:#2f9e6a;font-weight:600}
+  .rc-c{flex:none;width:18px;height:18px;fill:none;stroke:var(--mute);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .rc-ph{display:grid;place-items:center;width:100%;height:100%;background:linear-gradient(135deg,#ffb04a,#ff5a3c)}.rc-ph svg{width:40%;height:40%;fill:none;stroke:#fff;stroke-width:1.8;stroke-linejoin:round}
+  #rcp-b video{width:100%;border-radius:18px;background:#000;display:block;max-height:70vh}#rcp-b .pvp-s{display:block;margin-top:14px;color:var(--hot);font:700 12.5px Outfit,sans-serif;letter-spacing:.05em;text-transform:uppercase}#rcp-b h3{margin:4px 0 12px;font-size:20px}
+  </style>
 
   <section class="view" id="v-pvl">
     <h2>Palavra da semana</h2>
@@ -1168,6 +1186,7 @@ body:has(.sheet.ou.on) .toast{bottom:calc(158px + env(safe-area-inset-bottom))}
 <div class="sheet" id="rv-sh" role="dialog" aria-modal="true" aria-labelledby="rv-t"><div class="sh-top"><div><small>Suporte</small><h3 id="rv-t">Pedir nova avaliação</h3></div><button class="x" id="rv-x" aria-label="Fechar">×</button></div><div class="read"><div id="rv-b"></div></div></div>
 <div class="sheet" id="md-sh" role="dialog" aria-modal="true" aria-labelledby="md-t"><div class="sh-top"><div><small>Moderação</small><h3 id="md-t"></h3></div><button class="x" id="md-x" aria-label="Fechar">×</button></div><div class="read"><div id="md-b"></div></div></div>
 <div class="sheet" id="pvc-sh" role="dialog" aria-modal="true" aria-label="Comentários da Palavra da semana"><div class="sh-top"><div><small>Palavra da semana</small><h3>Comentários</h3></div><button class="x" id="pvc-x" aria-label="Fechar">×</button></div><div class="read"><div id="pvc-b"></div></div></div>
+<div class="sheet" id="rcp-sh" role="dialog" aria-modal="true" aria-label="Recomendações de livros"><div class="sh-top"><div><small>Recomendações de livros</small><h3>Assistir</h3></div><button class="x" id="rcp-x" aria-label="Fechar">×</button></div><div class="read"><div id="rcp-b"></div></div></div>
 <div class="sheet" id="pvp-sh" role="dialog" aria-modal="true" aria-label="Vídeo da Palavra da semana"><div class="sh-top"><div><small>Palavra da semana</small><h3>Assistir</h3></div><button class="x" id="pvp-x" aria-label="Fechar">×</button></div><div class="read"><div id="pvp-b"></div></div></div>
 <div class="sheet" id="il-sh" role="dialog" aria-modal="true" aria-label="Bíblia ilustrada"><div class="sh-top"><div><small>Bíblia ilustrada</small><h3>Como era</h3></div><button class="x" id="il-x" aria-label="Fechar">×</button></div><div class="read"><div id="il-b"></div></div></div>
 <div class="sheet" id="prg-sh" role="dialog" aria-modal="true" aria-label="Modo pregação"><div class="sh-top"><div><small>Púlpito</small><h3>Modo pregação</h3></div><button class="x" id="prg-x" aria-label="Fechar">×</button></div><div class="read"><div id="prg-b"></div></div></div>
@@ -2082,8 +2101,8 @@ function chkDia(i){if(isRead(i))return modal('cf_leitura','Desmarcar esta leitur
 const TABS=[["hoje","Hoje",'<path d="M12 3v2M12 19v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M3 12h2M19 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/><circle cx="12" cy="12" r="4"/>'],["plano","Plano",'<path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M12 8v6M9.5 10.5h5"/>'],["conq","Conquistas",'<path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8 21h8M9 17h6v4H9z"/>'],["jejum","Jejum",'<circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M10 2h4"/>'],["perfil","Perfil",null]];
 $('tabs').innerHTML=TABS.map(([k,n,p])=>`<button data-v="${k}">${p?`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`:'<span class="tav" id="tav"></span>'}${n}</button>`).join('');
 let curV='hoje',menuFrom='hoje',cfgFrom='mais';
-const SUBV=['notas','livros','pulpito','obj','busca','grifos','ilus','pvl','lembrete','cartas','sug','admsg','adm','ler','priv'],backFrom={};let navBk=false;
-const show=k=>{if(SUBV.includes(k)&&curV!==k&&!navBk)backFrom[k]=curV;if(k!=='lembrete'){const sk=document.getElementById('cal-skip');if(sk)sk.hidden=true}if(!navBk&&k==='mais'&&curV!=='mais'&&curV!=='cfg')menuFrom=curV;if(!navBk&&k==='cfg'&&curV!=='cfg')cfgFrom=curV;if(k==='nov'&&curV!=='nov')nvFrom=curV;curV=k;if(k==='ler')rLer();if(k==='pvl')rPvl();if(k==='lembrete')lbNoite();if(k==='notas')rNotas();if(k==='nov')rNov();if(k==='sug'){rSug();sgFetch(true)}if(k==='admsg')loadMsg();if(k==='adm')loadAdm();else if(/painel/i.test(location.hash)){try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}const tk=['notas','nov','livros','pulpito','obj','busca','grifos','ilus','pvl','lembrete','adm','cartas','sug','admsg','ler','priv','cfg'].includes(k)?(k==='cfg'&&cfgFrom==='perfil'?'perfil':'mais'):k;$('mn').classList.toggle('on',k==='mais');$('nv').classList.toggle('on',k==='nov');document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+k));document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.v===tk));if(k==='conq')try{rConq()}catch(e){}window.scrollTo(0,0)};
+const SUBV=['notas','livros','rec','pulpito','obj','busca','grifos','ilus','pvl','lembrete','cartas','sug','admsg','adm','ler','priv'],backFrom={};let navBk=false;
+const show=k=>{if(SUBV.includes(k)&&curV!==k&&!navBk)backFrom[k]=curV;if(k!=='lembrete'){const sk=document.getElementById('cal-skip');if(sk)sk.hidden=true}if(!navBk&&k==='mais'&&curV!=='mais'&&curV!=='cfg')menuFrom=curV;if(!navBk&&k==='cfg'&&curV!=='cfg')cfgFrom=curV;if(k==='nov'&&curV!=='nov')nvFrom=curV;curV=k;if(k==='ler')rLer();if(k==='pvl')rPvl();if(k==='rec')rRec();if(k==='lembrete')lbNoite();if(k==='notas')rNotas();if(k==='nov')rNov();if(k==='sug'){rSug();sgFetch(true)}if(k==='admsg')loadMsg();if(k==='adm')loadAdm();else if(/painel/i.test(location.hash)){try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}const tk=['notas','nov','livros','rec','pulpito','obj','busca','grifos','ilus','pvl','lembrete','adm','cartas','sug','admsg','ler','priv','cfg'].includes(k)?(k==='cfg'&&cfgFrom==='perfil'?'perfil':'mais'):k;$('mn').classList.toggle('on',k==='mais');$('nv').classList.toggle('on',k==='nov');document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+k));document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.v===tk));if(k==='conq')try{rConq()}catch(e){}window.scrollTo(0,0)};
 const MAIS_IC={pvl:'<rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="M10 9.2v5.6l4.8-2.8z"/>',notas:'<path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/>',perfil:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',obj:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',cartas:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',livros:'<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/>',pulpito:'<rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4M8 22h8"/>',ler:'<path d="M2 5h6a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2z"/><path d="M22 5h-6a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h7z"/>',ilus:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 16l5-5 4 4 3-3 6 6"/><circle cx="15.5" cy="8.5" r="1.5"/>',busca:'<circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/>',grifos:'<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>',lembrete:'<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/>',tour:'<circle cx="12" cy="12" r="9"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01"/>',priv:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><rect x="9.5" y="11" width="5" height="4" rx="1"/><path d="M10.5 11V9.5a1.5 1.5 0 0 1 3 0V11"/>',sug:'<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',adm:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6.5 6.5 0 0 1 3.5 6"/>'};
 document.querySelectorAll('#v-mais .srm,#v-cfg .srm').forEach(b=>{const k=b.id==='tour-again'?'tour':b.dataset.go,p=MAIS_IC[k];if(!p)return;const sv=(c,d)=>`<svg class="${c}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;b.innerHTML=sv('mi',p)+'<span class="mt">'+b.innerHTML+'</span>'+sv('mc','<path d="M9 6l6 6-6 6"/>');b.classList.add('wi')});
 $('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(b.dataset.v)});
@@ -3953,6 +3972,7 @@ $('nt-l').addEventListener('click',async e=>{const b=e.target.closest('.nt-it');
 /* ---------- novidades (sininho) ---------- */
 // Para avisar algo novo: acrescente no topo desta lista e publique. id único; tipo 'att' (atualização) ou 'aviso'.
 const NOVIDADES=[
+  {id:'n20261220rc',d:'2026-12-20',tipo:'att',t:'Recomendações de livros',l:['Em Meus livros há agora o botão Recomendações. A partir de janeiro, todo mês entra um vídeo de até 1 minuto com livros indicados para a sua leitura.','O vídeo do mês aparece também na tela Hoje, num card pequeno, durante o mês inteiro. Os vídeos dos meses anteriores continuam em Meus livros › Recomendações, separados por mês.']},
   {id:'n20261220su',d:'2026-12-20',tipo:'att',t:'Fale com o suporte',l:['"Enviar sugestão" agora se chama "Fale com o suporte". Suas mensagens vão para o Suporte do Connect in God.','As respostas aparecem como "Suporte do Connect in God", na própria tela e no sininho.']},
   {id:'n20261220pv',d:'2026-12-20',tipo:'att',t:'Tela dos vídeos da Palavra da semana',l:['No menu e no Perfil há agora a tela com todos os vídeos da Palavra da semana. O primeiro vídeo oficial entra em 1º de janeiro.','Toque no marcador para salvar um vídeo. Os salvos ficam no filtro Salvos e em Perfil › Vídeos salvos.']},
   {id:'n20261220uh',d:'2026-12-20',tipo:'att',t:'Seu nome de usuário (@)',l:['Agora cada pessoa tem um nome de usuário único, o @. Ninguém mais no app pode usar o mesmo. Se o nome já existir, o app avisa na hora para você escolher outro.','Use letras minúsculas, números, ponto (.) e sublinhado (_). Nome completo, apelido e @ são obrigatórios e ficam em Perfil › Nome, apelido e usuário.','Nos comentários aparece o seu apelido com o @ ao lado. Ao tocar em Responder, o @ da pessoa já entra marcado na resposta.']},
@@ -4150,7 +4170,7 @@ $('o-list').addEventListener('click',e=>{const b=e.target.closest('button');if(!
 /* ---------- modo de teste e cópia de segurança ---------- */
 {let tx=false;try{tx=localStorage.getItem('cig-testb-x')==='1'}catch(e){}$('h-test').hidden=TI>=0||tx;$('h-test-x').onclick=()=>{$('h-test').hidden=true;try{localStorage.setItem('cig-testb-x','1')}catch(e){}}}
 /* ---------- atualização automática ---------- */
-const APP_V='20261220201952';
+const APP_V='20261220212750';
 async function checkUpd(){
   if(APP_V==='dev'||!/^https?:/.test(location.protocol))return;
   try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const {v}=await r.json();
@@ -4354,6 +4374,44 @@ document.addEventListener('click',e=>{const s=e.target.closest('#pvso [data-pvs]
         try{await F.setDoc(F.doc(F.collection(F.fs,'feedback')),{...base,tipo:'problema',texto:`Denúncia de comentário na Palavra da semana (${PVS.id}). Autor: ${c.nome||'?'} (uid ${c.uid}). Comentário: "${String(c.texto||'').slice(0,300)}"`.slice(0,1500)});toast('Denúncia enviada. Obrigado.')}catch(e2){toast('Não foi possível enviar a denúncia agora.')}}},true)}});
 document.addEventListener('click',e=>{if(e.target.closest('#pv-rever')){pvAberto=true;rPalavra()}});
 rPalavra();setInterval(rPalavra,60000);
+/* ---------- recomendações de livros (20/12/2026, pedido do Roger) ----------
+   Um vídeo por mês (até 1 min). O do mês aparece compacto na Hoje durante o mês inteiro;
+   todos ficam em Meus livros › Recomendações, um por mês, do mais novo para o mais antigo.
+   Para incluir: {id, mes:'AAAA-MM', src:'videos/rec-AAAA-MM.mp4', poster:'videos/rec-AAAA-MM.jpg', sub (opcional)}.
+   Só no aparelho (cig-rc-<id> = assistido); nada vai ao Firestore. */
+const RECS=[];
+const RC_PLAY='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>',RC_BK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg>';
+const rcMesK=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')};
+const rcNome=m=>{const [a,b]=m.split('-');return `${MESES[+b-1]} de ${a}`};
+const rcLista=()=>{const k=rcMesK();return RECS.filter(r=>r.mes<=k).sort((a,b)=>b.mes.localeCompare(a.mes))};
+const rcVisto=id=>{try{return localStorage.getItem('cig-rc-'+id)==='1'}catch(e){return false}};
+const rcSub=r=>r.sub||`Indicações de leitura de ${MESES[+r.mes.split('-')[1]-1].toLowerCase()}`;
+const rcImg=r=>r.poster?`<img src="${esc(r.poster)}" alt="" loading="lazy">`:`<span class="rc-ph">${RC_BK}</span>`;
+let rcHk=null;
+function rRecH(){const el=$('h-rc');if(!el)return;const r=RECS.find(x=>x.mes===rcMesK());
+  const k=r?r.id+(rcVisto(r.id)?':v':''):'';if(k===rcHk)return;rcHk=k;
+  if(!r){el.hidden=true;el.innerHTML='';return}
+  el.innerHTML=`<button class="rc-h" type="button" data-rcp="${esc(r.id)}" aria-label="Assistir as recomendações de livros de ${esc(rcNome(r.mes))}"><span class="rc-t">${rcImg(r)}<i>${RC_PLAY}</i></span><span class="rc-x"><b>Recomendações de livros para leitura</b><span>${esc(rcNome(r.mes))} · ${rcVisto(r.id)?'<em>Assistido</em>':'até 1 minuto'}</span></span><svg class="rc-c" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>`;el.hidden=false}
+function rRec(){const L=rcLista(),k=rcMesK();
+  $('rc-l').innerHTML=!L.length?`<div class="card pvl-vz"><svg class="pvl-vi" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M10 7.5v6l5-3z" fill="#ff5a3c"/></svg><h3>A primeira recomendação chega em 1º de janeiro</h3><p>Todo mês entra aqui um vídeo de até 1 minuto com livros indicados para você ler. Os vídeos dos meses anteriores continuam aqui, separados por mês.</p></div>`
+   :(()=>{const hero=L.find(r=>r.mes===k),R=L.filter(r=>r!==hero);let h='';
+     if(hero)h+=`<article class="pvl-hero"><button class="pvl-th" type="button" data-rcp="${esc(hero.id)}" aria-label="Assistir ${esc(rcSub(hero))}">${rcImg(hero)}<span class="pvl-cap"><b class="pvl-tg">Este mês</b><strong>${esc(rcSub(hero))}</strong><small>${esc(rcNome(hero.mes))} · ${rcVisto(hero.id)?'Assistido':'Novo para você'}</small></span><i class="pvl-go">${RC_PLAY}</i></button></article>`;
+     if(R.length){h+=`<p class="pvl-mes">Meses anteriores</p><div class="pvl-box">`;
+       R.forEach(r=>{h+=`<div class="pvl-row"><button class="pvl-mini" type="button" data-rcp="${esc(r.id)}" aria-label="Assistir ${esc(rcSub(r))}">${rcImg(r)}<i>${RC_PLAY}</i></button><button class="pvl-tx" type="button" data-rcp="${esc(r.id)}"><small>${esc(rcNome(r.mes))}</small><b>${esc(rcSub(r))}</b>${rcVisto(r.id)?'<span class="pvl-ok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Assistido</span>':'<span class="pvl-nv">Novo para você</span>'}</button></div>`});
+       h+='</div>'}
+     return h})()}
+function rcPlay(id){const r=RECS.find(x=>x.id===id);if(!r)return;const b=$('rcp-b');
+  b.innerHTML=`<video controls playsinline preload="metadata"${r.poster?` poster="${esc(r.poster)}"`:''} src="${esc(r.src)}"></video><small class="pvp-s">${esc(rcNome(r.mes))}</small><h3>${esc(rcSub(r))}</h3>${curV==='rec'?'':'<button class="pv-all" type="button" data-rcall="1">Todas as recomendações<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>'}`;
+  const v=b.querySelector('video'),marca=()=>{if(rcVisto(r.id))return;try{localStorage.setItem('cig-rc-'+r.id,'1')}catch(e){}};
+  v.addEventListener('timeupdate',()=>{if(v.duration&&v.currentTime>=v.duration*.9)marca()});v.addEventListener('ended',marca);
+  $('rcp-sh').classList.add('on');$('rcp-sh').scrollTop=0;setTimeout(()=>{const p=v.play();if(p&&p.catch)p.catch(()=>{})},80)}
+function rcFecha(){const v=$('rcp-b').querySelector('video');if(v)v.pause();$('rcp-sh').classList.remove('on');$('rcp-b').innerHTML='';rRecH();if(curV==='rec')rRec()}
+$('rcp-x').onclick=rcFecha;
+document.addEventListener('click',e=>{const p=e.target.closest('[data-rcp]');if(p)return rcPlay(p.dataset.rcp);
+  if(e.target.closest('#l-rc'))return show('rec');
+  if(e.target.closest('[data-rcall]')){rcFecha();return show('rec')}});
+rRecH();setInterval(rRecH,60000);
+
 function rOra(){
   const n=new Date(),el=$('h-ora');
   if(n.getDay()!==3){el.hidden=true;return}
