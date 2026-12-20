@@ -16,6 +16,10 @@ Registro das mudanças já publicadas, por data. O guia de trabalho fica em `CLA
 - Versículo do dia revisado: trechos que dependiam do contexto viraram faixas.
 - Palavra da semana: vídeo de 14/12 no ar até 31/12/2026 às 22h.
 
+## Atualização de 19/12/2026 (noite, ícone do batismo), sem mudança no Firestore
+
+- Perfil: o ícone da data do batismo trocou a gota por três ondas, tanto em "Sobre mim" (`rPfAb`) quanto na seção "Data do batismo" de Editar perfil. Em "Sobre mim" o ícone ficou azul (classe `.pfab-ag`, #5096ff no escuro e #2f6fd6 no claro), pedido do Roger. Novidade `n20261219bat`.
+
 ## Atualização de 19/12/2026 (noite, Púlpito), sem mudança no Firestore
 
 - Saíram os quadros do topo do Púlpito (`#pu-kpi`); `rPuKpi` agora escreve as contagens nos botões ("Sermões · N", "Pregações · N").

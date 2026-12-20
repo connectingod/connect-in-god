@@ -527,6 +527,7 @@ h3{font-size:18px;font-weight:700}
   #pf-ab{display:grid;gap:10px}
   #v-perfil .pfab-r{background:var(--card);border:1px solid var(--line)}
   #v-perfil .pfab-i{background:light-dark(color-mix(in srgb,var(--hot) 10%,#fff),color-mix(in srgb,var(--hot) 16%,#221b27))}
+  #v-perfil .pfab-ag{color:light-dark(#2f6fd6,#5096ff);background:light-dark(color-mix(in srgb,#2f6fd6 12%,#fff),color-mix(in srgb,#5096ff 18%,#221b27))}
   #v-perfil .pfab-e{background:var(--card)}
 .pfab-c{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:0;border-radius:20px;padding:12px 14px;background:var(--card);box-shadow:var(--pfsh),var(--pfsh2);color:var(--ink);font:inherit;cursor:pointer}
 .pfab-cr{flex:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--hot) var(--p),light-dark(#efe7ea,#3a3140) 0)}
@@ -604,7 +605,7 @@ h3{font-size:18px;font-weight:700}
       </div>
     </details>
     <details class="pfx">
-      <summary><svg class="pxi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c3 4 6 7 6 11a6 6 0 0 1-12 0c0-4 3-7 6-11z"/></svg><span><b>Data do batismo</b><small id="pfx-s4"></small></span><svg class="pxc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+      <summary><svg class="pxi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 6c1.7-2.2 3.3-2.2 5 0s3.3 2.2 5 0 3.3-2.2 5 0 3.3 2.2 5 0"/><path d="M2 12c1.7-2.2 3.3-2.2 5 0s3.3 2.2 5 0 3.3-2.2 5 0 3.3 2.2 5 0"/><path d="M2 18c1.7-2.2 3.3-2.2 5 0s3.3 2.2 5 0 3.3-2.2 5 0 3.3 2.2 5 0"/></svg><span><b>Data do batismo</b><small id="pfx-s4"></small></span><svg class="pxc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
       <div class="pfx-b fm">
         <label>Data do seu batismo<input id="pf-bat" type="date"></label>
         <p class="lbl" style="margin:0">No dia do aniversário do seu batismo, o app vai celebrar com você.</p>
@@ -3509,9 +3510,9 @@ function persNome(k){const c=PERS.find(x=>x[0]===k);return c?c[1]:''}
 function rPers(){rPfAb();const k=S.prof.pers,e=$('pf-pers');if(!k||!persNome(k)){e.hidden=true;e.innerHTML='';return}e.hidden=false;e.innerHTML=persSVG(k)+`<small>${esc(persNome(k))}</small>`}
 /* Perfil organizado (19/12/2026): "Sobre mim" mostra versículo de vida, personagem e batismo; a edição fica em seções que abrem uma de cada vez */
 function rPfAb(){const k=S.prof.pers,pn=persNome(k),b=/^\d{4}-\d{2}-\d{2}$/.test(S.prof.bat||'')?S.prof.bat:'';
-  const ag=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c3 4 6 7 6 11a6 6 0 0 1-12 0c0-4 3-7 6-11z"/></svg>`;
+  const ag=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 6c1.7-2.2 3.3-2.2 5 0s3.3 2.2 5 0 3.3-2.2 5 0 3.3 2.2 5 0"/><path d="M2 12c1.7-2.2 3.3-2.2 5 0s3.3 2.2 5 0 3.3-2.2 5 0 3.3 2.2 5 0"/><path d="M2 18c1.7-2.2 3.3-2.2 5 0s3.3 2.2 5 0 3.3-2.2 5 0 3.3 2.2 5 0"/></svg>`;
   $('pf-ab').innerHTML=(pn?`<div class="pfab-r"><div class="pfp">${persSVG(k)}</div><div><small>Personagem favorito</small><b>${esc(pn)}</b>${S.prof.persW?`<p>${esc(S.prof.persW)}</p>`:''}</div></div>`:'')
-   +(b?`<div class="pfab-r"><div class="pfab-i">${ag}</div><div><small>Batismo</small><b>${dBR(b)}</b></div></div>`:'')+(()=>{/* perfil incompleto (19/12/2026, pedido do Roger): um cartão só, no lugar dos avisos tracejados */
+   +(b?`<div class="pfab-r"><div class="pfab-i pfab-ag">${ag}</div><div><small>Batismo</small><b>${dBR(b)}</b></div></div>`:'')+(()=>{/* perfil incompleto (19/12/2026, pedido do Roger): um cartão só, no lugar dos avisos tracejados */
     const it=[['Foto',!!S.prof.photo],['Nome e apelido',!!(S.prof.full&&S.prof.name)],['Personagem favorito',!!pn],['Data do batismo',!!b]],ok=it.filter(x=>x[1]).length;if(ok===it.length)return '';
     const f=it.findIndex(x=>!x[1]);return `<button class="pfab-c" type="button" data-pfx="${f+1}"><span class="pfab-cr" style="--p:${ok/it.length*100}%"><b>${ok}/${it.length}</b></span><span class="pfab-ct"><b>Complete seu perfil</b><small>Falta: ${it.filter(x=>!x[1]).map(x=>x[0].toLowerCase()).join(', ')}</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>`})();
   const sm={'pfx-s1':S.prof.photo?'Foto escolhida':'Sem foto','pfx-s2':[S.prof.full,S.prof.name].filter(Boolean).join(' · ')||'Não preenchido','pfx-s3':pn||'Nenhum escolhido','pfx-s4':b?dBR(b):'Não informada'};
@@ -3657,6 +3658,7 @@ $('nt-l').addEventListener('click',async e=>{const b=e.target.closest('.nt-it');
 /* ---------- novidades (sininho) ---------- */
 // Para avisar algo novo: acrescente no topo desta lista e publique. id único; tipo 'att' (atualização) ou 'aviso'.
 const NOVIDADES=[
+  {id:'n20261219bat',d:'2026-12-19',tipo:'att',t:'Novo ícone do batismo',l:['No perfil, a data do batismo agora aparece com ondas de água em azul.']},
   {id:'n20261219zs',d:'2026-12-19',tipo:'att',t:'Sermões coloridos',l:['Cada sermão agora tem uma cor. Ela aparece no card da lista e você troca no próprio sermão, logo abaixo do título.','Cada card mostra os tópicos, quantas vezes você pregou e um botão Pregar, que abre direto o modo pregação.']},
   {id:'n20261219zr',d:'2026-12-19',tipo:'att',t:'Botão de voltar sempre à mão',l:['Nas telas do menu (como Bíblia ilustrada, Objetivos, Púlpito e Meus grifos), o título e o botão de voltar ficam fixos no alto enquanto você rola a tela.']},
   {id:'n20261219zq',d:'2026-12-19',tipo:'att',t:'Como usar o app atualizado',l:['O passo a passo (menu › Como usar o app) foi atualizado com as funções novas: ouvir a leitura, vidas da sequência, plano ajustado, registro de pregações e Enviar sugestão.','O vídeo de apresentação saiu, porque mostrava telas antigas.']},
@@ -3829,7 +3831,7 @@ $('o-list').addEventListener('click',e=>{const b=e.target.closest('button');if(!
 /* ---------- modo de teste e cópia de segurança ---------- */
 {let tx=false;try{tx=localStorage.getItem('cig-testb-x')==='1'}catch(e){}$('h-test').hidden=TI>=0||tx;$('h-test-x').onclick=()=>{$('h-test').hidden=true;try{localStorage.setItem('cig-testb-x','1')}catch(e){}}}
 /* ---------- atualização automática ---------- */
-const APP_V='20261219231805';
+const APP_V='20261220011647';
 async function checkUpd(){
   if(APP_V==='dev'||!/^https?:/.test(location.protocol))return;
   try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const {v}=await r.json();
