@@ -4144,7 +4144,7 @@ $('o-list').addEventListener('click',e=>{const b=e.target.closest('button');if(!
 /* ---------- modo de teste e cópia de segurança ---------- */
 {let tx=false;try{tx=localStorage.getItem('cig-testb-x')==='1'}catch(e){}$('h-test').hidden=TI>=0||tx;$('h-test-x').onclick=()=>{$('h-test').hidden=true;try{localStorage.setItem('cig-testb-x','1')}catch(e){}}}
 /* ---------- atualização automática ---------- */
-const APP_V='20261220195846';
+const APP_V='20261220200351';
 async function checkUpd(){
   if(APP_V==='dev'||!/^https?:/.test(location.protocol))return;
   try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const {v}=await r.json();
@@ -4235,7 +4235,7 @@ $('pvp-x').onclick=pvPlayFecha;
 /* ---------- curtidas, visualizações e comentários da Palavra da semana (19/12/2026) ----------
    Firestore: palavras/{id}/curtidas/{uid}, palavras/{id}/vistas/{uid}, palavras/{id}/comentarios/{cid}.
    Se as regras ainda não foram coladas no console, a barra fica escondida. */
-const PVS={id:null,ok:false,lk:[],vw:0,cm:[],busy:false,at:0,cl:{},cok:false,av:{},rp:null};
+const PVS={id:null,ok:false,lk:[],vw:0,cm:[],busy:false,at:0,cl:{},cok:false,av:{},rp:null,uh:{}};
 const pvCol=(id,c)=>{const F=FB();return F.collection(F.fs,'palavras',id,c)};
 const pvMe=()=>fbUser&&!fbUser.isAnonymous?fbUser.uid:null;
 async function pvSoLoad(id,force){const F=FB();if(!F||!fbUser){clearTimeout(pvSoLoad.t);pvSoLoad.t=setTimeout(()=>pvSoLoad(id,force),3000);return}
@@ -4265,7 +4265,12 @@ const AVC=['#e0508f','#3b7be0','#34a16f','#c9821f','#7a5cff','#14a3a3','#ff5a3c'
 const avOk=f=>typeof f==='string'&&/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(f);
 function avHtml(c){const f=PVS.av[c.uid];if(avOk(f))return `<img src="${f}" alt="">`;let h=0;for(const ch of String(c.uid||''))h=(h*31+ch.charCodeAt(0))>>>0;
   return `<span style="background:${AVC[h%AVC.length]}">${esc((String(c.nome||'P').trim()[0]||'P').toUpperCase())}</span>`}
-async function avLoad(extra){const F=FB();if(!F||!F.getDoc)return;const us=[...new Set([...PVS.cm.map(c=>c.uid),...(extra||[])].filter(u=>u&&!(u in PVS.av)))];if(!us.length)return;
+/* @ de quem comentou antes de 20/12/2026 (comentário sem user): procura em usuarios pelo uid */
+const pvU=c=>c.user||PVS.uh[c.uid]||'';
+async function uhLoad(){const F=FB();if(!F||!F.query||!F.where)return;const us=[...new Set(PVS.cm.filter(c=>!c.user&&c.uid).map(c=>c.uid).filter(u=>!(u in PVS.uh)))];if(!us.length)return;
+  await Promise.all(us.map(async u=>{try{const q=await wt(F.getDocs(F.query(F.collection(F.fs,'usuarios'),F.where('uid','==',u))),8000);if(!q)return;const d=q.docs.map(x=>({id:x.id,at:(x.data()||{}).at||0})).sort((a,b)=>b.at-a.at)[0];PVS.uh[u]=d?d.id:null}catch(e){PVS.uh[u]=null}}));
+  if($('pvc-sh').classList.contains('on'))rPvc()}
+async function avLoad(extra){uhLoad();const F=FB();if(!F||!F.getDoc)return;const us=[...new Set([...PVS.cm.map(c=>c.uid),...(extra||[])].filter(u=>u&&!(u in PVS.av)))];if(!us.length)return;
   await Promise.all(us.map(async u=>{try{const d=await wt(F.getDoc(F.doc(F.fs,'avatares',u)),8000);PVS.av[u]=d&&d.exists()?(d.data().foto||null):null}catch(e){PVS.av[u]=null}}));
   if($('pvc-sh').classList.contains('on'))rPvc();if(curV==='nov'&&nvTab==='av')rNovL()}
 /* foto automática: só fica de fora quem desligar a opção (cig-pvc-foto = '0') */
@@ -4281,11 +4286,11 @@ const SVG_LK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5
 function rPvc(){const B=$('pvc-b'),me=pvMe(),p=PALAVRAS.find(x=>x.id===PVS.id);
   const temNome=String(S.prof.full||'').trim().split(/\s+/).length>=2,pode=me&&temNome&&!!S.prof.user&&!modSilC()&&PVS.cok;
   const V=pvVis(),byId={},R={};PVS.cm.forEach(c=>byId[c.id]=c);V.filter(c=>c.pai).forEach(c=>(R[cRaiz(c)]=R[cRaiz(c)]||[]).push(c));
-  const fRp=c=>PVS.rp===c.id&&pode?`<div class="pvc-rf"><p class="lbl">Respondendo a ${esc(c.nome||'Participante')}${c.user?` <span class="pvc-u">@${esc(c.user)}</span>`:''}</p><textarea id="pvc-rt" maxlength="300" rows="2" placeholder="Escreva sua resposta"></textarea><div class="pvc-fr"><button class="btn line" data-pvpx="1">Cancelar</button><button class="btn hot" id="pvc-rgo" data-pai="${esc(c.id)}">Responder</button></div></div>`:'';
+  const fRp=c=>PVS.rp===c.id&&pode?`<div class="pvc-rf"><p class="lbl">Respondendo a ${esc(c.nome||'Participante')}${pvU(c)?` <span class="pvc-u">@${esc(pvU(c))}</span>`:''}</p><textarea id="pvc-rt" maxlength="300" rows="2" placeholder="Escreva sua resposta"></textarea><div class="pvc-fr"><button class="btn line" data-pvpx="1">Cancelar</button><button class="btn hot" id="pvc-rgo" data-pai="${esc(c.id)}">Responder</button></div></div>`:'';
   const it=(c,rp)=>{const meu=me&&c.uid===me,L=PVS.cl[c.id]||[],eu=me&&L.includes(me),pai=rp&&c.pai!==cRaiz(c)?byId[c.pai]:null;
     const acoes=`${PVS.cok?`<button class="pvc-lk${eu?' on':''}" data-pvl="${esc(c.id)}" aria-pressed="${!!eu}" aria-label="Curtir">${SVG_LK}${L.length?`<span>${nfmt(L.length)}</span>`:''}</button>`:''}${pode?`<button data-pvp="${esc(c.id)}">Responder</button>`:''}${meu||isAdm?`<button data-pvd="${esc(c.id)}">Apagar</button>`:''}${!meu&&!modSilT()?`<button data-pvr="${esc(c.id)}">Denunciar</button>`:''}`;
     const sub=rp?fRp(c):`${fRp(c)}${(R[c.id]||[]).length?`<div class="pvc-rs">${R[c.id].map(x=>it(x,true)).join('')}</div>`:''}`;
-    return `<div class="pvc-it${rp?' rp':''}" id="pvc-${esc(c.id)}"><div class="pvc-av">${avHtml(c)}</div><div class="pvc-bd"><div class="pvc-h"><span class="pvc-who"><b>${esc(c.nome||'Participante')}</b>${c.user?`<i class="pvc-u">@${esc(c.user)}</i>`:''}</span><span>${esc(quando(c.at))}</span></div><p>${pai&&!/@[a-z0-9_]/.test(c.texto||'')?`<span class="pvc-at">@${esc(pai.user||pai.nome||'Participante')}</span> `:''}${pvMen(c.texto)}</p><div class="pvc-a">${acoes}</div>${sub}</div></div>`};
+    return `<div class="pvc-it${rp?' rp':''}" id="pvc-${esc(c.id)}"><div class="pvc-av">${avHtml(c)}</div><div class="pvc-bd"><div class="pvc-h"><span class="pvc-who"><b>${esc(c.nome||'Participante')}</b>${pvU(c)?`<i class="pvc-u">@${esc(pvU(c))}</i>`:''}</span><span>${esc(quando(c.at))}</span></div><p>${pai&&!/@[a-z0-9_]/.test(c.texto||'')?`<span class="pvc-at">@${esc(pvU(pai)||pai.nome||'Participante')}</span> `:''}${pvMen(c.texto)}</p><div class="pvc-a">${acoes}</div>${sub}</div></div>`};
   const tops=V.filter(c=>!c.pai),lista=tops.length?tops.map(c=>it(c,false)).join(''):'<p class="lbl">Ainda não há comentários. Seja o primeiro a comentar.</p>';
   const form=!me?'<p class="lbl">Entre com sua conta Google para comentar.</p>':modSilC()?modNota('com'):!temNome?'<p class="lbl">Para comentar, informe seu nome completo em Perfil › Editar perfil.</p>':!S.prof.user?'<p class="lbl">Para comentar, escolha seu nome de usuário (@) em Perfil › Nome, apelido e usuário.</p>':`<div class="pvc-f"><textarea id="pvc-t" maxlength="300" rows="3" placeholder="Escreva um comentário sobre a palavra"></textarea><div class="pvc-fr"><span class="lbl" id="pvc-n">0/300</span><button class="btn hot" id="pvc-go">Comentar</button></div><p class="lbl pvc-rg">Comentários e respostas aparecem para todos que usam o app, com o seu apelido (${esc(pvNome()||'seu primeiro nome')}), o seu @${esc(S.prof.user||'')}${S.prof.photo?' e a sua foto de perfil':''}. Quem recebe curtida ou resposta é avisado no sininho. Seja respeitoso e não compartilhe dados pessoais, como telefone ou endereço. O criador do app pode apagar comentários e respostas.</p></div>`;
   const keep=$('pvc-t')?$('pvc-t').value:'',keepR=$('pvc-rt')?$('pvc-rt').value:'';
@@ -4331,7 +4336,7 @@ document.addEventListener('click',e=>{const s=e.target.closest('#pvso [data-pvs]
   if(e.target.id==='pvc-go')return pvComenta();
   if(e.target.id==='pvc-rgo')return pvComenta(e.target.dataset.pai);
   const lk=e.target.closest('#pvc-b [data-pvl]');if(lk)return pvcLike(lk.dataset.pvl);
-  const rpb=e.target.closest('#pvc-b [data-pvp]');if(rpb){if($('pvc-rt'))$('pvc-rt').value='';PVS.rp=rpb.dataset.pvp;rPvc();const rt=$('pvc-rt'),al=PVS.cm.find(c=>c.id===PVS.rp);if(rt){if(al&&al.user&&al.uid!==pvMe())rt.value='@'+al.user+' ';rt.focus();rt.setSelectionRange(rt.value.length,rt.value.length);rt.scrollIntoView({block:'center',behavior:'smooth'})}return}
+  const rpb=e.target.closest('#pvc-b [data-pvp]');if(rpb){if($('pvc-rt'))$('pvc-rt').value='';PVS.rp=rpb.dataset.pvp;rPvc();const rt=$('pvc-rt'),al=PVS.cm.find(c=>c.id===PVS.rp);if(rt){if(al&&pvU(al)&&al.uid!==pvMe())rt.value='@'+pvU(al)+' ';rt.focus();rt.setSelectionRange(rt.value.length,rt.value.length);rt.scrollIntoView({block:'center',behavior:'smooth'})}return}
   if(e.target.closest('#pvc-b [data-pvpx]')){PVS.rp=null;return rPvc()}
   const d=e.target.closest('#pvc-b [data-pvd]');if(d){const id=d.dataset.pvd,c0=PVS.cm.find(c=>c.id===id)||{},fil=PVS.cm.filter(c=>!c0.pai&&cRaiz(c)===id),rp=!!c0.pai;return modal('cf_coment',rp?'Apagar esta resposta?':'Apagar este comentário?',rp?'Ela sai para todos que usam o app.':fil.length?`Ele sai para todos que usam o app, e ${fil.length===1?'a resposta também deixa':'as '+fil.length+' respostas também deixam'} de aparecer.`:'Ele sai para todos que usam o app.','Apagar',async()=>{const F=FB();try{await F.deleteDoc(F.doc(F.fs,'palavras',PVS.id,'comentarios',id));if(isAdm)for(const f of fil){try{await F.deleteDoc(F.doc(F.fs,'palavras',PVS.id,'comentarios',f.id))}catch(er){}}PVS.cm=PVS.cm.filter(c=>c.id!==id&&(!isAdm||!fil.includes(c)));rPvc();pvSoDraw();toast(rp?'Resposta apagada':'Comentário apagado')}catch(er){toast('Não foi possível apagar.')}},true)}
   const r=e.target.closest('#pvc-b [data-pvr]');if(r){const c=PVS.cm.find(z=>z.id===r.dataset.pvr);if(!c)return;const F=FB(),full=String(S.prof.full||'').trim();

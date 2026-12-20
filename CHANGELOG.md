@@ -2,6 +2,10 @@
 
 Registro das mudanças já publicadas, por data. O guia de trabalho fica em `CLAUDE.md`; aqui fica o que já foi feito, para consulta. Cada nova publicação com mudança visível acrescenta uma entrada aqui e um item em `NOVIDADES` no index.html.
 
+## Atualização de 20/12/2026 (@ nos comentários antigos), sem mudança no Firestore
+
+- Pedido do Roger: comentários feitos antes do campo `user` mostram o @ do autor. `uhLoad` procura em `usuarios` pelo uid (consulta `where uid ==`, permitida pelas regras atuais) e guarda em `PVS.uh`; `pvU(c)` usa `c.user` ou o encontrado. Vale também para o @ automático ao responder. Quem ainda não escolheu o @ continua só com o nome.
+
 ## Atualização de 20/12/2026 (tela de vídeos da Palavra da semana), sem mudança no Firestore
 
 - Pedido do Roger: tela `#v-pvl` (menu › Palavra da semana e Perfil › Vídeos salvos) com todos os vídeos oficiais, do mais novo para o mais antigo, inclusive o da semana (etiqueta "Esta semana"). Só entram itens de `PALAVRAS` com `oficial:true` e `de` já passado (`pvlTodos`); até 1º/1/2027 a tela mostra "O primeiro vídeo chega em 1º de janeiro". O vídeo de teste não tem `oficial` e não aparece.
