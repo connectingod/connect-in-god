@@ -16,6 +16,14 @@ Registro das mudanças já publicadas, por data. O guia de trabalho fica em `CLA
 - Versículo do dia revisado: trechos que dependiam do contexto viraram faixas.
 - Palavra da semana: vídeo de 14/12 no ar até 31/12/2026 às 22h.
 
+## Atualização de 20/12/2026 (fundo instrumental e sons novos), sem mudança no Firestore
+
+- Fundo instrumental (pedido do Roger): botão "Instrumental" (`#mf-go`) ao lado de "Ouvir a leitura" em `#ou-w`, na folha de leitura (`#sheet`), que serve à leitura do dia e à leitura livre. Abre o painel `#mf-p` com três músicas originais (`MF_T`): Amanhecer (piano e cordas, Ré maior), Quietude (pads e sinos, Fá maior) e Águas tranquilas (violão dedilhado, Sol maior), em `musica/*.m4a` (AAC 96 kbps, -23 LUFS, loop sem emenda, cerca de 1,5 MB cada). Compostas por código em `tools/musica/compor.py` e convertidas por `tools/musica/encode.sh`; não usam gravações nem amostras de terceiros.
+- Toca por um elemento `<audio loop>` (`MF`, `mfEl`, `mfPlay`, `mfToca`, `mfPara`, `mfOff`, `mfUi`); nunca começa sozinho. Última escolha em `cig-mf`, só no aparelho. Pausa com o Ouvir (`mfOu`, chamado em `ouToca`, `ouPausa` e `ouFim`) e volta quando a voz para; pausa com o app em segundo plano e volta ao reabrir.
+- Ao fechar a leitura com a música tocando, `closeDay` chama `mfSaiu`, que pergunta "Desligar o fundo instrumental?" (Desligar ou Continuar tocando). Se continuar, aparece acima das abas o controle `#mf-mini` com o nome da música e "Desligar" (o toast sobe com `body.mfon`).
+- No iPhone o volume da música não pode ser mudado pelo app (só pelos botões do celular) e tocar a música pode parar outra música que estiver tocando. O painel avisa isso.
+- Sons novos em `SOM`: `jejum` (encerrar jejum, `j-stop`), `objetivo` (objetivo alcançado), `envio` (enviar sugestão) e `xp` (+5 XP da Palavra da semana). Descrição de "Sons do app" nas Configurações atualizada. `ou-w` agora fica sempre visível; só `#ou-go` some sem voz no aparelho. Novidade `n20261220mf`.
+
 ## Atualização de 19/12/2026 (noite, voz do narrador recolhida), sem mudança no Firestore
 
 - Configurações: o cabeçalho do card `#vz-card` virou botão (`#vz-hd`, `aria-expanded`) com a voz atual em `#vz-cur` ("Automática · Luciana" ou "Nome · País") e seta (`.vz-ch`). A explicação (`.vz-ex`), a lista `#vz-l` e a ajuda `#vz-hp` ficam em `#vz-bx`, fechado por padrão e aberto pela seta (estado só na tela, não fica salvo). Pedido do Roger.

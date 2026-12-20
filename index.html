@@ -782,7 +782,7 @@ h3{font-size:18px;font-weight:700}
     <p class="msec">App</p>
     <div class="card cfg-g">
       <div class="cfg-r"><div class="cfg-h"><i class="ci" style="--ic:#5b5fd6"><svg viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></i><div><b>Aparência</b><small>No automático, segue o ajuste do celular.</small></div></div><div class="trsel" id="tema-sel" role="group" aria-label="Aparência do app"><button data-tema="auto">Automático</button><button data-tema="light">Claro</button><button data-tema="dark">Escuro</button></div></div>
-      <label class="cfg-r cfg-h cfg-sw"><i class="ci" style="--ic:#f2609f"><svg id="som-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="#fff"/><g id="som-on" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M16 9.5a3.5 3.5 0 0 1 0 5"/><path d="M18.5 7a7 7 0 0 1 0 10"/></g><g id="som-off" hidden stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M16 9.5l5 5M21 9.5l-5 5"/></g></svg></i><div><b>Sons do app</b><small>Ao marcar a leitura, ganhar conquistas e subir de nível. No silencioso, pode não tocar.</small></div><input type="checkbox" id="pf-som" role="switch"></label>
+      <label class="cfg-r cfg-h cfg-sw"><i class="ci" style="--ic:#f2609f"><svg id="som-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="#fff"/><g id="som-on" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M16 9.5a3.5 3.5 0 0 1 0 5"/><path d="M18.5 7a7 7 0 0 1 0 10"/></g><g id="som-off" hidden stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M16 9.5l5 5M21 9.5l-5 5"/></g></svg></i><div><b>Sons do app</b><small>Ao concluir a leitura, ganhar conquistas, subir de nível e em outros momentos. No silencioso, pode não tocar.</small></div><input type="checkbox" id="pf-som" role="switch"></label>
     </div>
     <p class="msec">Privacidade</p>
     <div class="card cfg-g">
@@ -959,7 +959,24 @@ h3{font-size:18px;font-weight:700}
 .lvl .top2{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .lvl .chip{background:var(--ink);color:var(--bg);border-radius:999px;padding:3px 12px;font-size:13px;font-weight:800}
 .lvl b{font-size:22px;font-weight:800}
-.ou-w{display:flex;justify-content:center;margin:12px auto 0}.ou-w[hidden],.ou-bar[hidden]{display:none}
+.ou-w{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin:12px auto 0}.ou-go[hidden]{display:none}
+.mf-go svg{color:#7a5cff}.mf-go.on{border-color:#7a5cff;background:color-mix(in srgb,#7a5cff 10%,var(--card))}.mf-go[aria-expanded="true"]{border-color:#7a5cff}
+.mf-eq{display:none;align-items:flex-end;gap:2px;height:14px}.mf-go.on .mf-eq,.mf-eq.on{display:inline-flex}.mf-eq b{width:3px;height:100%;border-radius:2px;background:#7a5cff;transform-origin:bottom;animation:mfeq 1s ease-in-out infinite}.mf-eq b:nth-child(2){animation-delay:-.4s}.mf-eq b:nth-child(3){animation-delay:-.7s}
+.mf-eq.pa b,.mf-go.pa .mf-eq b{animation:none;transform:scaleY(.35)}@keyframes mfeq{0%,100%{transform:scaleY(.3)}50%{transform:scaleY(1)}}
+@media (prefers-reduced-motion:reduce){.mf-eq b{animation:none;transform:scaleY(.6)}}
+.mf-p{max-width:520px;margin:10px auto 0;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:14px}.mf-p[hidden]{display:none}
+.mf-h b{display:block;font-size:16px}.mf-h small{display:block;color:var(--mute);font-size:13.5px;margin-top:2px}
+.mf-l{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.mf-i{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:2px solid var(--line);background:var(--bg);color:var(--ink);border-radius:14px;padding:10px 12px;font:inherit;cursor:pointer;min-height:56px}
+.mf-i .mf-c{flex:none;width:34px;height:34px;border-radius:50%;background:var(--soft);display:grid;place-items:center;color:#7a5cff}.mf-i .mf-c svg{width:16px;height:16px}
+.mf-i b{display:block;font-size:15px}.mf-i small{display:block;font-size:12.5px;color:var(--mute)}.mf-i span{flex:1;min-width:0}
+.mf-i.on{border-color:#7a5cff}.mf-i.on .mf-c{background:#7a5cff;color:#fff}
+.mf-a{display:flex;justify-content:center;margin-top:10px}.mf-a[hidden],#mf-off[hidden]{display:none}#mf-off{border:0;background:var(--soft);color:var(--ink);font:700 14px Outfit,sans-serif;min-height:42px;padding:0 18px;border-radius:999px;cursor:pointer}
+.mf-d{font-size:12.5px;color:var(--mute);margin:10px 2px 0;line-height:1.45}
+.mf-mini{position:fixed;right:max(16px,calc(50% - 300px));bottom:calc(max(12px,env(safe-area-inset-bottom,0px)) + 78px);z-index:6;display:flex;align-items:center;gap:8px;background:var(--card);color:var(--ink);border:1px solid color-mix(in srgb,#7a5cff 45%,var(--line));border-radius:999px;padding:5px 5px 5px 14px;box-shadow:0 8px 24px rgba(0,0,0,.16);font:700 14px Outfit,sans-serif;max-width:calc(100vw - 32px)}
+.mf-mini[hidden]{display:none}.mf-mini span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#mf-mx{flex:none;border:0;background:var(--soft);color:var(--ink);font:700 13px Outfit,sans-serif;min-height:36px;padding:0 12px;border-radius:999px;cursor:pointer}
+body.mfon .toast{bottom:calc(max(12px,env(safe-area-inset-bottom,0px)) + 134px)}.ou-w[hidden],.ou-bar[hidden]{display:none}
 .ou-go{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:700 15px Outfit,sans-serif;min-height:44px;padding:0 18px;border-radius:999px;cursor:pointer}.ou-go svg{width:20px;height:20px;color:var(--hot)}.ou-go.kja{opacity:.6}
 .fxd{position:fixed;left:50%;top:42%;transform:translate(-50%,-50%);z-index:9999;pointer-events:none;display:flex;flex-direction:column;align-items:center;gap:8px;animation:fxo 1.5s ease forwards}
 .fxd b{font:800 18px Outfit,sans-serif;color:var(--ink);background:var(--card);border:1px solid var(--line);padding:6px 14px;border-radius:999px;box-shadow:0 6px 20px rgba(0,0,0,.18);animation:fxt .5s .25s ease both}
@@ -1021,7 +1038,8 @@ body:has(.sheet.ou.on) .toast{bottom:calc(158px + env(safe-area-inset-bottom))}
 <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sh-t">
   <div class="sh-top"><div><small id="sh-d"></small><h3 id="sh-t"></h3></div><button class="x" id="sh-x" aria-label="Fechar">×</button></div>
   <div class="trsel" id="trsel" role="group" aria-label="Tradução"><button data-tr="blivre">Bíblia Livre</button><button data-tr="kja">KJA</button></div>
-  <div class="ou-w" id="ou-w" hidden><button class="ou-go" id="ou-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg><span>Ouvir a leitura</span></button></div>
+  <div class="ou-w" id="ou-w" hidden><button class="ou-go" id="ou-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg><span>Ouvir a leitura</span></button><button class="ou-go mf-go" id="mf-go" aria-expanded="false" aria-controls="mf-p"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3" fill="currentColor"/><circle cx="17" cy="16" r="3" fill="currentColor"/></svg><span id="mf-gl">Instrumental</span><i class="mf-eq" aria-hidden="true"><b></b><b></b><b></b></i></button></div>
+  <div class="mf-p" id="mf-p" hidden><div class="mf-h"><b>Fundo instrumental</b><small>Escolha uma música para tocar enquanto você lê.</small></div><div class="mf-l" id="mf-l" role="radiogroup" aria-label="Fundo instrumental"></div><div class="mf-a"><button type="button" id="mf-off" hidden>Desligar o fundo</button></div><p class="mf-d">Para mudar o volume, use os botões do celular. Se outra música estiver tocando no celular, ela pode parar.</p></div>
   <div class="read"><p class="lbl hint">Toque em um versículo para grifar, criar um card para os stories ou copiar.</p><div id="sh-text"></div>
     <div class="row" id="sh-chnav" style="margin-top:26px;justify-content:space-between" hidden><button class="btn line" id="ch-prev" style="color:var(--hot)">‹ Anterior</button><button class="btn line" id="ch-next" style="color:var(--hot)">Próximo ›</button></div>
     <div id="sh-day"><div class="row" style="margin-top:26px"><button class="btn hot" id="sh-done"></button></div>
@@ -1129,6 +1147,7 @@ body:has(.sheet.ou.on) .toast{bottom:calc(158px + env(safe-area-inset-bottom))}
 <div class="modal" id="modal"><div class="mbox"><div id="m-ico"></div><h3 id="m-t"></h3><p id="m-p"></p><div id="m-names" hidden style="text-align:left;margin-bottom:14px"><label style="display:block;margin-bottom:10px">Nome completo<input id="m-full" placeholder="Ex.: Maria da Silva Souza" maxlength="60" autocomplete="name"></label><label style="display:block">Como quer ser chamado no app<input id="m-in" placeholder="Ex.: Maria, Mari, Souza" maxlength="30" autocomplete="nickname"></label><button type="button" id="m-rest" style="margin-top:12px;background:none;border:0;padding:6px 0;color:var(--hot);font:inherit;font-weight:700;text-decoration:underline;cursor:pointer">Já usava o app? Recuperar meus dados com Google</button></div><div class="row" style="justify-content:center"><button class="btn line" id="m-no" style="color:var(--mute)" hidden>Cancelar</button><button class="btn hot" id="m-ok">Vamos lá</button></div></div></div>
 <div class="an" id="an" role="dialog" aria-modal="true" aria-label="Anúncio"><div class="an-box"><button class="an-x" id="an-x" aria-label="Fechar anúncio">×</button><img id="an-img" alt="Anúncio"></div></div>
 <div class="toast" id="toast" role="status"></div>
+<div class="mf-mini" id="mf-mini" hidden role="region" aria-label="Fundo instrumental"><i class="mf-eq on" aria-hidden="true"><b></b><b></b><b></b></i><span id="mf-mn"></span><button type="button" id="mf-mx" aria-label="Desligar o fundo instrumental">Desligar</button></div>
 
 <script>
 {
@@ -1225,6 +1244,7 @@ const ICON={
  ancora:'<svg viewBox="0 0 64 64"><g class="rock"><circle cx="32" cy="11" r="5" fill="none" stroke="#2f6fd6" stroke-width="3.5"/><path d="M32 16v40M22 24h20" stroke="#2f6fd6" stroke-width="4" stroke-linecap="round"/><path d="M10 38c2 12 12 18 22 18s20-6 22-18" fill="none" stroke="#2f6fd6" stroke-width="4" stroke-linecap="round"/><path d="M6 40l4-6 5 6M58 40l-4-6-5 6" fill="none" stroke="#2f6fd6" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></g></svg>',
  trofeu:'<svg viewBox="0 0 64 64"><path d="M18 8h28v12a14 14 0 0 1-28 0z" fill="#ffc83a" stroke="#c9821f" stroke-width="2"/><path d="M18 12H8c0 10 6 14 12 14M46 12h10c0 10-6 14-12 14" fill="none" stroke="#c9821f" stroke-width="3"/><rect x="28" y="34" width="8" height="10" fill="#c9821f"/><rect x="18" y="44" width="28" height="10" rx="3" fill="#ff5a3c"/><path d="M27 18h10M32 13v12" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/><path class="spk" d="M52 4l1.5 4.5L58 10l-4.5 1.5L52 16l-1.5-4.5L46 10l4.5-1.5z" fill="#ffc83a"/><path class="spk d1" d="M10 30l1.2 3.3L14.5 34.5l-3.3 1.2L10 39l-1.2-3.3L5.5 34.5l3.3-1.2z" fill="#ffc83a"/></svg>',
  inicio:'<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="22" fill="none" stroke="#ffc83a" stroke-width="5" stroke-dasharray="6 8" stroke-linecap="round"/><path d="M32 22v20M22 32h20" stroke="#ff5a3c" stroke-width="5" stroke-linecap="round"/></svg>',
+ musica:'<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="26" fill="#7a5cff" opacity=".14"/><path d="M26 44V18l20-4v26" fill="none" stroke="#7a5cff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="21" cy="44" r="6" fill="#7a5cff"/><circle cx="41" cy="40" r="6" fill="#7a5cff"/></svg>',
  falta:'<svg viewBox="0 0 64 64"><path d="M32 54S8 40 8 24a12 12 0 0 1 24-4 12 12 0 0 1 24 4c0 16-24 30-24 30z" fill="#ff5a3c"/><path d="M22 26c2-4 6-5 9-3" stroke="#fff" stroke-width="3" stroke-linecap="round" fill="none"/></svg>'};
 const MARCOS=[[3,'semente','Semente','3 dias seguidos · Marcos 4:20'],[5,'raizes','Raízes','5 dias seguidos · Colossenses 2:7'],[7,'broto','Primeira semana','7 dias seguidos · Marcos 4:27'],[15,'lampada','Lâmpada para os pés','15 dias seguidos · Salmos 119:105'],[21,'chama','Chama acesa','21 dias seguidos · Levítico 6:13'],[30,'pomba','Pomba','30 dias seguidos · Mateus 3:16'],[40,'deserto','Deserto vencido','40 dias seguidos · Mateus 4:2'],[50,'duas','Pentecostes','50 dias seguidos · Atos 2:1-3'],[100,'ancora','Âncora firme','100 dias seguidos · Hebreus 6:19'],[150,'estrela','Estrela','150 dias seguidos · Daniel 12:3'],[200,'trofeu','Prêmio da corrida','200 dias seguidos · 1 Coríntios 9:24'],[365,'coroa','Ano inteiro','365 dias seguidos · 2 Timóteo 4:7-8']];/* ordem revista em 19/12/2026: crescimento (semente, raízes, broto), luz e fogo, Espírito, perseverança e a coroa no fim */
 
@@ -1356,7 +1376,7 @@ $('sg-go').onclick=async()=>{if(sgBusy)return;const x=$('sg-x').value.trim(),ful
   sgBusy=false;b.textContent='Enviar';sgCnt();
   if(!ok)return toast('Não foi possível enviar agora. Verifique a internet e tente de novo.');
   const h=sgHist();h.push({t:sgTipo,x:d.texto,at:d.at});try{localStorage.setItem('cig-sug',JSON.stringify(h.slice(-30)))}catch(e){}
-  $('sg-x').value='';sgTipo='sugestao';rSug();sgFetch(true);if(!fxMsg())toast('Mensagem enviada. Obrigado por ajudar a melhorar o app!')};
+  $('sg-x').value='';sgTipo='sugestao';rSug();sgFetch(true);SOM.play('envio');if(!fxMsg())toast('Mensagem enviada. Obrigado por ajudar a melhorar o app!')};
 let mgF='nova',mgRows=[];
 /* respostas (19/12/2026): o Roger responde a mensagem; a resposta fica no próprio documento (resp, respAt) e a pessoa vê em Enviar sugestão */
 function mgRespHTML(r){const id=esc(r.id);return `<div class="mgr" data-mgw="${id}">${r.resp?`<div class="mgr-t"><small>Sua resposta · ${esc(quando(r.respAt))}</small><p>${esc(r.resp)}</p></div>`:''}<button class="btn mgr-o t-${SG_T[r.tipo]?r.tipo:'elogio'}" data-mgr="${id}" type="button">${r.resp?'Editar resposta':'Responder'}</button><div class="mgr-f" hidden><textarea maxlength="1500" rows="4" placeholder="Escreva sua resposta para ${esc((r.apelido||r.nome||'a pessoa').split(' ')[0])}">${esc(r.resp||'')}</textarea><div class="row" style="gap:8px"><button class="btn line" data-mgc="${id}" type="button" style="flex:1;min-height:44px;font-size:14px;color:var(--mute)">Cancelar</button><button class="btn hot" data-mgs="${id}" type="button" style="flex:1;min-height:44px;font-size:14px">Enviar resposta</button></div><p class="lbl" style="margin:6px 0 0">Só ${esc((r.apelido||r.nome||'a pessoa').split(' ')[0])} vê a resposta, no app, em Enviar sugestão.</p></div></div>`}
@@ -1524,6 +1544,10 @@ const SOM=(()=>{let ac=null;
     leitura:c=>{tone(c,880,0,.09,'sine',.12);tone(c,1320,.07,.14,'sine',.1)},
     conquista:c=>{[1046.5,1318.5,1568,2093].forEach((f,i)=>{tone(c,f,i*.09,.45-i*.05,'triangle',.13);tone(c,f*2,i*.09,.25,'sine',.03)})},
     nivel:c=>{[[784,0,.14],[1046.5,.13,.14],[1318.5,.26,.14],[1568,.39,.2]].forEach(([f,t,d])=>tone(c,f,t,d,'triangle',.14));[1046.5,1318.5,1568,2093].forEach(f=>tone(c,f,.6,1,'sine',.07));tone(c,523.25,.6,1,'triangle',.08)},
+    jejum:c=>{[[392,0],[587.3,.16],[784,.32]].forEach(([f,t])=>{tone(c,f,t,1.6,'sine',.11);tone(c,f*2.76,t,.5,'sine',.015)});tone(c,196,.32,1.8,'sine',.06)},
+    objetivo:c=>{tone(c,659.3,0,.12,'triangle',.12);tone(c,987.8,.09,.3,'triangle',.13);tone(c,1318.5,.2,.45,'sine',.06)},
+    envio:c=>{sw(c,0,.28,.05);tone(c,1046.5,.18,.22,'sine',.1,1568);tone(c,2093,.3,.3,'sine',.03)},
+    xp:c=>{tone(c,987.8,0,.08,'square',.035);tone(c,1318.5,.07,.35,'square',.035);tone(c,2637,.07,.3,'sine',.03)},
     carta:c=>{sw(c,0,.35);tone(c,784,.28,.6,'sine',.09);tone(c,1174.7,.42,.7,'sine',.07)},
     grifo:c=>{const t0=c.currentTime+.01,d=.3,r=c.sampleRate,n=c.createBuffer(1,Math.floor(r*d),r),a=n.getChannelData(0);let lp=0;
       for(let i=0;i<a.length;i++){const x=i/a.length,env=Math.min(1,x*16)*Math.pow(1-x,1.3),w=Math.random()*2-1;lp+=(w-lp)*.32;a[i]=(lp*.75+w*.25)*env*(.74+.26*Math.sin(2*Math.PI*29*i/r))}
@@ -1700,7 +1724,7 @@ async function openDay(i,ids,cs){
     if(shDay===i){$('sh-text').innerHTML=parts.join('')+trFoot();GT.ok=true;requestAnimationFrame(gtFim)}
   }catch(e){if(shDay===i)$('sh-text').innerHTML='<p class="lbl">Não foi possível abrir o texto agora. Verifique sua conexão e tente de novo.</p>'}
 }
-function closeDay(){ouStop();gtStop();chB=null;shIds=null;shCs=null;flushNote();$('sheet').classList.remove('on');document.body.style.overflow='';shDay=null;render()}
+function closeDay(){ouStop();gtStop();chB=null;shIds=null;shCs=null;flushNote();$('sheet').classList.remove('on');document.body.style.overflow='';shDay=null;render();mfSaiu()}
 let nt;
 function flushNote(){if(shDay===null)return;clearTimeout(nt);const v=$('sh-note').value;if((S.notes[shDay]||'')!==v){if(v.trim())S.notes[shDay]=v;else delete S.notes[shDay];save('notes',100)}}
 $('sh-note').addEventListener('input',()=>{$('sh-saved').textContent='Salvando…';clearTimeout(nt);nt=setTimeout(()=>{flushNote();$('sh-saved').textContent='Anotação salva'},800)});
@@ -1792,11 +1816,11 @@ function ouFala(){const g=++OU.g,it=OU.q[OU.i];if(!it)return ouFim();ouMarca();o
   u.onerror=e=>{if(g!==OU.g||!OU.play||/interrupted|canceled/.test(e.error||''))return;OU.play=false;ouSolta();ouUi();toast('O áudio parou. Toque no play para continuar.')};
   const go=()=>{if(g===OU.g&&OU.play)speechSynthesis.speak(u)};
   if(speechSynthesis.speaking||speechSynthesis.pending){speechSynthesis.cancel();setTimeout(go,80)}else go()}
-function ouFim(){OU.play=false;OU.g++;ouSolta();if(OU.cur)OU.cur.classList.remove('ou-cur');OU.cur=null;OU.i=OU.q.length;ouUi();
+function ouFim(){OU.play=false;OU.g++;mfOu(false);ouSolta();if(OU.cur)OU.cur.classList.remove('ou-cur');OU.cur=null;OU.i=OU.q.length;ouUi();
   if(shDay!==null){$('sh-done').scrollIntoView({block:'center',behavior:'smooth'});setTimeout(()=>{gtFim();gtBtn()},700);if(!shLido())toast('Fim da leitura. Toque em "Concluí esta leitura".')}
   else if(chB!==null)$('sh-chnav').scrollIntoView({block:'center',behavior:'smooth'})}
-function ouPausa(){OU.play=false;OU.g++;try{speechSynthesis.cancel()}catch(e){}ouSolta();ouUi()}
-function ouToca(){if(OU.i>=OU.q.length)OU.i=0;OU.play=true;ouLock();ouFala()}
+function ouPausa(){OU.play=false;OU.g++;mfOu(false);try{speechSynthesis.cancel()}catch(e){}ouSolta();ouUi()}
+function ouToca(){if(OU.i>=OU.q.length)OU.i=0;OU.play=true;mfOu(true);ouLock();ouFala()}
 function ouStop(){if(!OU.on)return;ouPausa();if(OU.cur)OU.cur.classList.remove('ou-cur');OU.cur=null;OU.on=false;OU.q=[];ouUi()}
 function ouGo(){if(trCur()==='kja'&&!OU_KJA)return toast('O áudio usa a Bíblia Livre. Para ouvir, troque a tradução para Bíblia Livre no alto da leitura.');
   const vz=ouVozes();if(vz.length&&!vz.some(v=>/^pt/i.test(v.lang)))return toast('Seu celular não tem voz em português instalada. Instale uma nos ajustes de acessibilidade do aparelho.');
@@ -1819,8 +1843,54 @@ $('ou-r').onclick=()=>{ouR=OU_R[(OU_R.indexOf(ouR)+1)%OU_R.length];try{localStor
 document.addEventListener('visibilitychange',()=>{if(!OU.on)return;if(document.hidden){if(OU.play){ouPausa();OU.saiu=true}}else if(OU.saiu){OU.saiu=false;toast('Áudio pausado. Toque no play para continuar.')}});
 /* texto trocado (outra tradução, outro capítulo, reabrir) encerra o áudio */
 new MutationObserver(()=>ouStop()).observe($('sh-text'),{childList:true});
-function ouBtn(){$('ou-w').hidden=!ouOk();$('ou-go').classList.toggle('kja',trCur()==='kja'&&!OU_KJA)}
+function ouBtn(){$('ou-w').hidden=false;$('ou-go').hidden=!ouOk();$('ou-go').classList.toggle('kja',trCur()==='kja'&&!OU_KJA)}
 ouBtn();rVz();setTimeout(rVz,1500);
+/* ---------- fundo instrumental (20/12/2026, pedido do Roger): opcional, na leitura do dia e na leitura livre ----------
+   Músicas originais em musica/*.m4a (geradas por tools/musica/compor.py). Toca só quando a pessoa escolhe; pausa com o Ouvir
+   e com o app em segundo plano; ao fechar a leitura com a música tocando, pergunta se quer desligar. Só no aparelho (cig-mf). */
+const MF_T=[['amanhecer','Amanhecer','Piano e cordas'],['quietude','Quietude','Teclado suave e sinos'],['aguas-tranquilas','Águas tranquilas','Violão dedilhado']];
+const MF={on:false,id:'',a:null,load:false,ouv:false,saiu:false,fd:0};
+const mfNome=id=>(MF_T.find(t=>t[0]===id)||MF_T[0])[1];
+function mfEl(){if(MF.a)return MF.a;const a=new Audio();a.loop=true;a.preload='auto';a.setAttribute('playsinline','');
+  a.addEventListener('playing',()=>{MF.load=false;mfUi()});a.addEventListener('waiting',()=>{if(MF.on){MF.load=true;mfUi()}});
+  a.addEventListener('pause',()=>mfUi());
+  a.addEventListener('error',()=>{if(!MF.on)return;MF.on=false;MF.load=false;mfUi();toast('Não foi possível tocar o fundo instrumental agora. Verifique sua conexão.')});
+  return MF.a=a}
+function mfFade(to,ms,fim){const a=MF.a;if(!a)return fim&&fim();const g=++MF.fd,v0=a.volume,t0=performance.now();
+  const st=()=>{if(g!==MF.fd)return;const k=Math.min(1,(performance.now()-t0)/ms);try{a.volume=Math.max(0,Math.min(1,v0+(to-v0)*k))}catch(e){}if(k<1)requestAnimationFrame(st);else fim&&fim()};st()}
+function mfToca(){const a=mfEl();if(!MF.on||OU.play||document.hidden)return;MF.load=a.readyState<3;try{a.volume=0}catch(e){}
+  const r=a.play();if(r&&r.then)r.then(()=>mfFade(1,1400)).catch(()=>{MF.load=false;mfUi()});else mfFade(1,1400);mfUi()}
+function mfPara(fim){const a=MF.a;if(!a||a.paused){fim&&fim();return}mfFade(0,450,()=>{a.pause();fim&&fim()})}
+function mfPlay(id){const a=mfEl();MF.id=id;try{localStorage.setItem('cig-mf',id)}catch(e){}
+  const src='musica/'+id+'.m4a';if(!a.src||!a.src.endsWith(src)){a.src=src;try{a.currentTime=0}catch(e){}}
+  MF.on=true;if(OU.play){MF.ouv=true;mfUi();return toast('O fundo começa quando você pausar o áudio da leitura.')}mfToca()}
+function mfOff(){MF.on=false;MF.ouv=false;MF.saiu=false;MF.load=false;mfPara();mfUi()}
+/* o Ouvir pausa o fundo e o devolve quando para */
+function mfOu(fala){if(fala){if(MF.on&&MF.a&&!MF.a.paused){MF.ouv=true;MF.fd++;MF.a.pause()}}else if(MF.ouv){MF.ouv=false;if(MF.on)setTimeout(mfToca,250)}}
+const mfTocando=()=>MF.on;
+function mfUi(){const on=MF.on,a=MF.a,pa=on&&(!a||a.paused||MF.load),aberta=$('sheet').classList.contains('on');
+  const g=$('mf-go');g.classList.toggle('on',on);g.classList.toggle('pa',pa);
+  $('mf-gl').textContent=on?(MF.load?'Carregando…':mfNome(MF.id)):'Instrumental';
+  g.setAttribute('aria-label',on?`Fundo instrumental: ${mfNome(MF.id)}`:'Fundo instrumental');
+  const ico='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>';
+  $('mf-l').innerHTML=MF_T.map(([id,n,d])=>{const s=on&&MF.id===id;return `<button type="button" class="mf-i${s?' on':''}" role="radio" aria-checked="${s}" data-mf="${id}"><i class="mf-c">${s?`<i class="mf-eq on${pa?' pa':''}"><b style="background:#fff"></b><b style="background:#fff"></b><b style="background:#fff"></b></i>`:ico}</i><span><b>${n}</b><small>${s&&MF.load?'Carregando…':d}</small></span></button>`}).join('');
+  $('mf-off').hidden=!on;
+  const mini=on&&!aberta;$('mf-mini').hidden=!mini;document.body.classList.toggle('mfon',mini);
+  if(mini){$('mf-mn').textContent=mfNome(MF.id);$('mf-mini').querySelector('.mf-eq').classList.toggle('pa',pa)}}
+$('mf-go').onclick=()=>{const p=$('mf-p'),ab=p.hidden;p.hidden=!ab;$('mf-go').setAttribute('aria-expanded',ab);if(ab){mfUi();p.scrollIntoView({block:'nearest',behavior:'smooth'})}};
+$('mf-l').addEventListener('click',e=>{const b=e.target.closest('[data-mf]');if(!b)return;const id=b.dataset.mf;
+  if(MF.on&&MF.id===id){if(MF.a&&MF.a.paused&&!OU.play)mfToca();return}if(MF.on&&MF.a&&!MF.a.paused){mfPara(()=>mfPlay(id))}else mfPlay(id)});
+$('mf-off').onclick=()=>{mfOff();toast('Fundo instrumental desligado')};
+$('mf-mx').onclick=()=>{mfOff();toast('Fundo instrumental desligado')};
+/* fechar a leitura com o fundo tocando: pergunta se quer desligar */
+function mfSaiu(){$('mf-p').hidden=true;$('mf-go').setAttribute('aria-expanded','false');mfUi();if(!MF.on)return;
+  setTimeout(()=>{if(!MF.on||$('sheet').classList.contains('on'))return;if($('modal').classList.contains('on'))return;
+    modal('musica','Desligar o fundo instrumental?',`A música "${mfNome(MF.id)}" continua tocando fora da leitura. Quer desligar agora?`,'Desligar',()=>{mfOff();toast('Fundo instrumental desligado')},'Continuar tocando')},450)}
+/* abrir a leitura de novo esconde o controle pequeno */
+new MutationObserver(()=>mfUi()).observe($('sheet'),{attributes:true,attributeFilter:['class']});
+document.addEventListener('visibilitychange',()=>{if(!MF.on||!MF.a)return;if(document.hidden){if(!MF.a.paused){MF.fd++;MF.a.pause();MF.saiu=true}}else{MF.saiu=false;if(MF.a.paused&&!OU.play)mfToca()}});
+mfUi();
+
 
 function chkDia(i){if(isRead(i))return setRead(i,false);if(!podeDia(i)){const d=dayDate(i);return toast(`Esta leitura fica disponível em ${pad(d.getDate())}/${pad(d.getMonth()+1)}.`)}openDay(i);toast(LEIA)}
 
@@ -1851,7 +1921,7 @@ document.addEventListener('click',e=>{
   if(t.dataset.dpr!==undefined){const id=t.dataset.dpr;return modal('falta','Excluir esta pregação?','O registro será apagado.','Excluir',()=>{const pf=(S.preg.find(p=>p.id===id)||{}).fo;S.preg=S.preg.filter(p=>p.id!==id);if(pf)fotoDel(pf);save('pulpito');render()},true)}
   if(t.dataset.dj!==undefined){const id=t.dataset.dj;return modal('falta','Excluir este jejum?','O registro será apagado.','Excluir',()=>{S.jej=S.jej.filter(p=>p.id!==id);save('jejum');render()},true)}
   if(t.dataset.js!==undefined){S.live={ini:Date.now(),tipo:t.dataset.js};save('jejum',100);rJej();return toast('Jejum iniciado. Deus abençoe seu tempo de consagração.')}
-  if(t.id==='j-stop'){S.jej=[...S.jej,{id:'j'+Date.now().toString(36),ini:S.live.ini,fim:Date.now(),tipo:S.live.tipo,mot:''}];S.live=null;save('jejum',100);render();return toast('Jejum concluído e registrado')}
+  if(t.id==='j-stop'){S.jej=[...S.jej,{id:'j'+Date.now().toString(36),ini:S.live.ini,fim:Date.now(),tipo:S.live.tipo,mot:''}];S.live=null;save('jejum',100);render();SOM.play('jejum');return toast('Jejum concluído e registrado')}
   if(t.dataset.c!==undefined)return chkDia(+t.dataset.c);
   if(t.dataset.m!==undefined){pm=+t.dataset.m;rRetro();return rPlano()}
   if(t.dataset.ao!==undefined){lAdd=+t.dataset.ao;t.hidden=true;const f=t.nextElementSibling;if(f){f.hidden=false;f.t.focus()}return}
@@ -1863,7 +1933,7 @@ document.addEventListener('toggle',e=>{const d=e.target;if(d.dataset&&d.dataset.
 document.addEventListener('submit',e=>{const f=e.target.closest('form[data-f]');if(!f)return;e.preventDefault();const t=f.t.value.trim();if(!t)return;S.books=[...S.books,{id:'b'+Date.now().toString(36),t,a:f.a.value.trim(),p:f.p.value?+f.p.value:'',m:+f.dataset.f,s:'A ler'}];openM.add(+f.dataset.f);save('books');render();toast('Livro adicionado')});
 $('prev').onclick=()=>{cur=Math.max(0,cur-1);rHoje()};
 $('next').onclick=()=>{cur=Math.min(DAYS-1,cur+1);rHoje()};
-$('h-ouv').onclick=()=>{$('h-open').click();setTimeout(()=>{const b=$('ou-go');if(!b||$('ou-w').hidden)return;b.scrollIntoView({block:'center',behavior:'smooth'});b.classList.remove('pulse');void b.offsetWidth;b.classList.add('pulse');setTimeout(()=>b.classList.remove('pulse'),3400)},450)};
+$('h-ouv').onclick=()=>{$('h-open').click();setTimeout(()=>{const b=$('ou-go');if(!b||b.hidden)return;b.scrollIntoView({block:'center',behavior:'smooth'});b.classList.remove('pulse');void b.offsetWidth;b.classList.add('pulse');setTimeout(()=>b.classList.remove('pulse'),3400)},450)};
 $('h-open').onclick=()=>{if(ajOn()){const cs=ajHoje()||[];if(cs.length)openDay(CHD.get(cs[0]),null,cs);return}openDay(cur)};
 $('h-done').onclick=()=>{if(ajOn()){if(ajFeito(ajHoje()||[]))ajMark(false);return}if(isRead(cur))setRead(cur,false)};
 
@@ -3661,6 +3731,7 @@ $('nt-l').addEventListener('click',async e=>{const b=e.target.closest('.nt-it');
 /* ---------- novidades (sininho) ---------- */
 // Para avisar algo novo: acrescente no topo desta lista e publique. id único; tipo 'att' (atualização) ou 'aviso'.
 const NOVIDADES=[
+  {id:'n20261220mf',d:'2026-12-20',tipo:'att',t:'Fundo instrumental na leitura',l:['Na leitura do dia e em Ler a Bíblia, toque em Instrumental para ouvir uma música suave enquanto lê. São três opções: Amanhecer (piano e cordas), Quietude (teclado e sinos) e Águas tranquilas (violão).','A música pausa sozinha quando você usa o Ouvir a leitura e volta depois. Ao fechar a leitura com ela tocando, o app pergunta se você quer desligar.','Novos sons ao encerrar um jejum, alcançar um objetivo, enviar uma sugestão e ganhar o XP da Palavra da semana. Eles seguem o ajuste Sons do app.']},
   {id:'n20261219vzc',d:'2026-12-19',tipo:'att',t:'Voz do narrador mais organizada',l:['Nas Configurações, a voz do narrador agora fica recolhida e mostra a voz escolhida. Toque na seta para abrir as opções.','Vozes repetidas no iPhone aparecem uma vez só.']},
   {id:'n20261219bat',d:'2026-12-19',tipo:'att',t:'Novo ícone do batismo',l:['No perfil, a data do batismo agora aparece com ondas de água em azul.']},
   {id:'n20261219zs',d:'2026-12-19',tipo:'att',t:'Sermões coloridos',l:['Cada sermão agora tem uma cor. Ela aparece no card da lista e você troca no próprio sermão, logo abaixo do título.','Cada card mostra os tópicos, quantas vezes você pregou e um botão Pregar, que abre direto o modo pregação.']},
@@ -3829,13 +3900,13 @@ function rObj(){
   $('o-list').innerHTML=t?S.goals.map(g=>`<div class="goal ${g.st==='y'?'ok':g.st==='n'?'no':''}"><b>${esc(g.t)}</b><div class="gr"><div class="st2"><button class="y ${g.st==='y'?'on':''}" data-gy="${esc(g.id)}" aria-pressed="${g.st==='y'}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Alcançado</button><button class="n ${g.st==='n'?'on':''}" data-gn="${esc(g.id)}" aria-pressed="${g.st==='n'}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg>Não alcançado</button></div><button class="gdel" data-gd="${esc(g.id)}" aria-label="Excluir objetivo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 7V4h4v3M6.5 7l1 13h9l1-13M10 11v5M14 11v5"/></svg></button></div></div>`).join(''):'<div class="card"><p class="lbl" style="margin:0">Nenhum objetivo ainda. O que você quer alcançar em 2027?</p></div>';
 }
 $('f-o').addEventListener('submit',e=>{e.preventDefault();const t=$('o-t').value.trim();if(!t)return;S.goals=[...S.goals,{id:'g'+Date.now().toString(36),t,st:''}];$('o-t').value='';save('objetivos');render()});
-$('o-list').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const id=b.dataset.gy||b.dataset.gn||b.dataset.gd;if(!id)return;if(b.dataset.gd){return modal('falta','Excluir este objetivo?','Ele será removido da sua lista.','Excluir',()=>{S.goals=S.goals.filter(g=>g.id!==id);save('objetivos');render()},true)}const v=b.dataset.gy?'y':'n';S.goals=S.goals.map(g=>g.id===id?{...g,st:g.st===v?'':v}:g);save('objetivos');render();if(v==='y'&&S.goals.find(g=>g.id===id).st==='y')toast(`Objetivo alcançado${nm()?', '+nm():''}! Glória a Deus.`)});
+$('o-list').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const id=b.dataset.gy||b.dataset.gn||b.dataset.gd;if(!id)return;if(b.dataset.gd){return modal('falta','Excluir este objetivo?','Ele será removido da sua lista.','Excluir',()=>{S.goals=S.goals.filter(g=>g.id!==id);save('objetivos');render()},true)}const v=b.dataset.gy?'y':'n';S.goals=S.goals.map(g=>g.id===id?{...g,st:g.st===v?'':v}:g);save('objetivos');render();if(v==='y'&&S.goals.find(g=>g.id===id).st==='y'){SOM.play('objetivo');toast(`Objetivo alcançado${nm()?', '+nm():''}! Glória a Deus.`)}});
 
 
 /* ---------- modo de teste e cópia de segurança ---------- */
 {let tx=false;try{tx=localStorage.getItem('cig-testb-x')==='1'}catch(e){}$('h-test').hidden=TI>=0||tx;$('h-test-x').onclick=()=>{$('h-test').hidden=true;try{localStorage.setItem('cig-testb-x','1')}catch(e){}}}
 /* ---------- atualização automática ---------- */
-const APP_V='20261220011913';
+const APP_V='20261220152733';
 async function checkUpd(){
   if(APP_V==='dev'||!/^https?:/.test(location.protocol))return;
   try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const {v}=await r.json();
@@ -3877,7 +3948,7 @@ function rPalavra(){
   v.addEventListener('play',()=>pvVista(p.id),{once:true});
   const marca=()=>{try{localStorage.setItem('cig-pv-'+p.id,'1')}catch(e){}
     if(deu)return;deu=true;S.pv=S.pv||[];if(S.pv.some(x=>x.id===p.id))return;
-    S.pv=[...S.pv,{id:p.id,at:todayS}];save('progress',100);toast('+5 XP · Palavra da semana');rLvl();lvCheck()};
+    S.pv=[...S.pv,{id:p.id,at:todayS}];save('progress',100);SOM.play('xp');toast('+5 XP · Palavra da semana');rLvl();lvCheck()};
   /* só conta o tempo realmente assistido: pular para o fim não vale */
   v.addEventListener('seeking',()=>{ult=null});
   v.addEventListener('timeupdate',()=>{const c=v.currentTime;if(ult!==null&&!v.seeking){const d=c-ult;if(d>0&&d<1.5)visto+=d}ult=c;
