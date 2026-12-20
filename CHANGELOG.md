@@ -2,6 +2,10 @@
 
 Registro das mudanças já publicadas, por data. O guia de trabalho fica em `CLAUDE.md`; aqui fica o que já foi feito, para consulta. Cada nova publicação com mudança visível acrescenta uma entrada aqui e um item em `NOVIDADES` no index.html.
 
+## Atualização de 20/12/2026 (níveis com visual novo), sem mudança no Firestore
+
+- Pedido do Roger, a partir de uma prévia aprovada: medalhas dos 12 níveis redesenhadas (`LVG`, `LVS` agora `[cor, função do símbolo]`, `lvIcon` com ids próprios por desenho, `lvMix`). Formato por etapa: redonda (1 a 4), escudo (5 a 8), borda dourada (9 a 12); degradê da cor e brilho no topo. Símbolos novos: pegadas com cinco dedos, pé esquerdo e direito (Discípulo), jarro e bacia (Servo fiel), lamparina maior (Luz do mundo), coroa de louros com estrela (Coroa da vida); os demais redesenhados no mesmo padrão. Lista "Ver todos os níveis" com cards neutros (`.lvr`), ✓ nos alcançados, etiqueta "Seu nível" e "faltam N XP" nos próximos. Nomes, cores e XP iguais. Novidade `n20261220nv`.
+
 ## Atualização de 20/12/2026 (ícone novo), sem mudança no Firestore
 
 - Pedido do Roger: logo no Modelo 2 ("Com brilho"), escolhido entre três propostas. Mantém os círculos amarelo e claro; sem o texto "Connect in God" dentro do ícone; "CG" centralizado, com um recorte no C onde o G passa; degradê laranja no fundo e no amarelo; círculo amarelo menor, sem tocar no G. `icon.png` (512) e `icon-192.png` agora são quadrados cheios, sem cantos transparentes (o iPhone pintava os cantos de preto); `thumb.png` refeito. Trocado também nas quatro cópias em SVG: abertura (`#in-lg`), tela de entrada (`.gt-brand`), cabeçalho (`.logo`) e `MARK_SVG` (rodapé das imagens para compartilhar). Links do ícone com `?v=2` para furar o cache. Gerador em `tools/logo/gen.py`. Novidade `n20261220lg`.
