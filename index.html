@@ -2333,32 +2333,57 @@ function lvCheck(){if(!booted)return;const k=lvOf(xpTot());let prev=null;try{pre
 /* ---------- cards para compartilhar ---------- */
 const MARKURL='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(MARK_SVG);
 function wrap(x,t,w){const out=[];for(const para of String(t).split('\n')){let line='';for(const word of para.split(/\s+/)){const tr=line?line+' '+word:word;if(x.measureText(tr).width>w&&line){out.push(line);line=word}else line=tr}out.push(line)}return out}
-async function drawCard(fn){
-  try{await Promise.all(['600 60px Literata','italic 400 60px Literata','800 60px Outfit','600 40px Outfit'].map(f=>document.fonts.load(f)))}catch(e){}
+/* cards de versículo (20/12/2026, pedido do Roger): degradê, foto e nome de quem compartilha no topo (automático),
+   texto sempre abaixo do círculo amarelo e crédito da KJA legível. O card da retrospectiva continua no visual antigo. */
+const cShade=(h,a)=>{const n=parseInt(h.slice(1),16),f=v=>Math.max(0,Math.min(255,Math.round(a>0?v+(255-v)*a:v*(1+a))));return `rgb(${f(n>>16)},${f(n>>8&255)},${f(n&255)})`};
+async function drawCard(fn,novo){
+  try{await Promise.all(['600 60px Literata','italic 400 60px Literata','800 60px Outfit','600 40px Outfit','500 26px Outfit','800 200px Literata'].map(f=>document.fonts.load(f)))}catch(e){}
   const c=document.createElement('canvas');c.width=1080;c.height=1920;const x=c.getContext('2d');
-  x.fillStyle=ACC;x.fillRect(0,0,1080,1920);x.fillStyle='#ffc83a';x.beginPath();x.arc(1000,160,380,0,7);x.fill();
-  x.fillStyle='rgba(255,255,255,.12)';x.beginPath();x.arc(60,1900,420,0,7);x.fill();
+  if(novo){const g=x.createLinearGradient(0,0,1080,1920);g.addColorStop(0,cShade(ACC,.14));g.addColorStop(.55,ACC);g.addColorStop(1,cShade(ACC,-.14));x.fillStyle=g;x.fillRect(0,0,1080,1920);
+    const r=x.createRadialGradient(240,420,0,240,420,760);r.addColorStop(0,'rgba(255,255,255,.12)');r.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=r;x.fillRect(0,0,1080,1920);
+    x.fillStyle='#ffc83a';x.beginPath();x.arc(1050,80,230,0,7);x.fill();
+    x.fillStyle='rgba(255,255,255,.09)';x.beginPath();x.arc(1080,1940,330,0,7);x.fill()}
+  else{x.fillStyle=ACC;x.fillRect(0,0,1080,1920);x.fillStyle='#ffc83a';x.beginPath();x.arc(1000,160,380,0,7);x.fill();
+    x.fillStyle='rgba(255,255,255,.12)';x.beginPath();x.arc(60,1900,420,0,7);x.fill()}
   const im=new Image();await new Promise(r=>{im.onload=r;im.onerror=r;im.src=MARKURL});
   try{x.save();x.beginPath();x.roundRect?x.roundRect(80,1672,128,128,30):x.rect(80,1672,128,128);x.clip();x.drawImage(im,80,1672,128,128);x.restore()}catch(e){}
   x.fillStyle='#fff';x.font='800 54px Outfit, sans-serif';x.textBaseline='alphabetic';x.fillText('Connect in God',236,1752);
   x.fillStyle='#ffc83a';const w=x.measureText('Connect in God').width;x.fillRect(236+w+18,1704,120,64);x.fillStyle='#241a04';x.font='800 40px Outfit, sans-serif';x.fillText('2027',236+w+32,1750);
   fn(x);return c.toDataURL('image/png');
 }
+/* foto de perfil (ou inicial) e apelido de quem compartilha */
+function cardAv(){return new Promise(r=>{const f=S.prof.photo;if(!f)return r(null);const im=new Image();im.onload=()=>r(im);im.onerror=()=>r(null);im.src=f})}
+function cardFit(x,t,w){if(x.measureText(t).width<=w)return t;while(t.length>1&&x.measureText(t+'…').width>w)t=t.slice(0,-1);return t.trim()+'…'}
+function cardHead(x,av,nome,tag){const X=90,Y=120,D=150,cx=X+D/2,cy=Y+D/2;
+  x.save();x.shadowColor='rgba(0,0,0,.22)';x.shadowBlur=24;x.shadowOffsetY=8;x.fillStyle='#fff';x.beginPath();x.arc(cx,cy,D/2+8,0,7);x.fill();x.restore();
+  x.save();x.beginPath();x.arc(cx,cy,D/2,0,7);x.clip();
+  if(av){const m=Math.min(av.width,av.height);x.drawImage(av,(av.width-m)/2,(av.height-m)/2,m,m,X,Y,D,D)}
+  else{x.fillStyle='#ffc83a';x.fillRect(X,Y,D,D);x.fillStyle='#241a04';x.font='800 72px Outfit, sans-serif';x.textAlign='center';x.fillText((nome.trim()[0]||'C').toUpperCase(),cx,cy+26);x.textAlign='left'}
+  x.restore();
+  const tx=X+D+36,mw=840-tx;x.fillStyle='#fff';x.font='800 52px Outfit, sans-serif';x.fillText(cardFit(x,nome,mw),tx,cy-6);
+  x.fillStyle='rgba(255,255,255,.9)';x.font='500 32px Outfit, sans-serif';x.fillText(cardFit(x,tag,mw),tx,cy+44)}
 let cardText='';
 async function showCard(url,txt){cardText=txt;CF=toFile(url);CU=url;$('cm-img').src=url;$('cm-copy').hidden=!txt;const sh=canNative(CF);$('cm-sh').hidden=!sh;$('cm-p').textContent=sh?'Toque em Compartilhar para enviar no WhatsApp, no Instagram ou salvar a imagem no celular.':'Toque e segure a imagem para salvar ou compartilhar no Instagram e no WhatsApp.';$('cm').classList.add('on')}
-async function verseCard(text,ref,trn='Bíblia Livre'){
+async function verseCard(text,ref,trn='Bíblia Livre',tag=''){
+  const av=await cardAv(),nome=(nm()||String(S.prof.full||'').trim().split(/\s+/)[0]||'').slice(0,40);
   const url=await drawCard(x=>{
-    let fs=72,lines;for(;fs>=40;fs-=4){x.font=`600 ${fs}px Literata, Georgia, serif`;lines=wrap(x,text,900);if(lines.length*fs*1.35<900)break}
-    const bh=180+lines.length*fs*1.35+170;let y=Math.max(560,(1640-bh)/2+180);
-    x.fillStyle='#ffffff';x.font='800 220px Literata, Georgia, serif';x.fillText('“',80,y-80);x.font=`600 ${fs}px Literata, Georgia, serif`;
-    lines.forEach(l=>{x.fillText(l,90,y);y+=fs*1.35});
-    x.font='800 44px Outfit, sans-serif';const rw=x.measureText(ref).width;x.fillStyle='#ffc83a';x.fillRect(90,y+20,rw+56,80);x.fillStyle='#241a04';x.fillText(ref,118,y+76);
-    x.fillStyle='rgba(255,255,255,.85)';x.font='600 30px Outfit, sans-serif';x.fillText(trn,90,y+150);
-    if(/King James/.test(trn)){x.font='500 22px Outfit, sans-serif';x.fillStyle='rgba(255,255,255,.75)';x.fillText('(c) Sociedade Bíblica Ibero-Americana & Abba Press, sob permissão',90,y+190);x.fillText('www.bibliakingjames.com.br · www.abbapress.com.br',90,y+222)}
-  });
+    if(nome)cardHead(x,av,nome,tag||'Compartilhou um versículo');
+    const kja=/King James/.test(trn);x.font='500 26px Outfit, sans-serif';
+    const cr=kja?wrap(x,'(c) Sociedade Bíblica Ibero-Americana & Abba Press, sob permissão · www.bibliakingjames.com.br · www.abbapress.com.br',880):[];
+    const top=nome?420:360,bot=1600;
+    const alt=(fs,n)=>{const lh=fs*1.36;return 120+fs+(n-1)*lh+lh*.65+30+80+64+(cr.length?14+cr.length*38:0)};
+    let fs=92,lines;for(;fs>=40;fs-=4){x.font=`600 ${fs}px Literata, Georgia, serif`;lines=wrap(x,text,900);if(alt(fs,lines.length)<=bot-top)break}
+    const lh=fs*1.36,y0=top+Math.max(0,(bot-top-alt(fs,lines.length))/2);
+    x.fillStyle='rgba(255,255,255,.95)';x.font='800 200px Literata, Georgia, serif';x.fillText('“',76,y0+150);
+    x.fillStyle='#fff';x.font=`600 ${fs}px Literata, Georgia, serif`;let y=y0+120+fs;lines.forEach((l,k)=>{x.fillText(l,90,y);if(k<lines.length-1)y+=lh});
+    const ty=y+lh*.65-fs*.35+30;x.font='800 44px Outfit, sans-serif';const rw=x.measureText(ref).width;
+    x.fillStyle='#ffc83a';if(x.roundRect){x.beginPath();x.roundRect(90,ty,rw+56,80,14);x.fill()}else x.fillRect(90,ty,rw+56,80);x.fillStyle='#241a04';x.fillText(ref,118,ty+56);
+    x.fillStyle='#fff';x.font='600 32px Outfit, sans-serif';x.fillText(trn,90,ty+80+50);
+    if(cr.length){x.font='500 26px Outfit, sans-serif';x.fillStyle='rgba(255,255,255,.92)';cr.forEach((l,k)=>x.fillText(l,90,ty+80+50+14+38*(k+1)))}
+  },true);
   showCard(url,`"${text}" (${ref})`);
 }
-$('vv-card').onclick=()=>{if(!vvCur)vvShow();verseCard(vvCur.t,vvCur.r,trNome(vvCur.tr))};
+$('vv-card').onclick=()=>{if(!vvCur)vvShow();const d=new Date();verseCard(vvCur.t,vvCur.r,trNome(vvCur.tr),`Versículo do dia · ${d.getDate()} de ${MESES[d.getMonth()].toLowerCase()}`)};
 $('sh-text').addEventListener('click',e=>{const sp=e.target.closest('.vs');if(!sp)return;openVs(+sp.dataset.vb,+sp.dataset.vc,+sp.dataset.vn,false)});
 $('sh-text').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.classList.contains('vs'))e.target.click()});
 $('cm-x').onclick=()=>$('cm').classList.remove('on');
@@ -2394,7 +2419,7 @@ async function openVs(b,c,n,fromList){const bk=await book(b);const t=clean(bk[c-
 const closeVs=()=>$('vsm').classList.remove('on');
 $('vsm-x').onclick=closeVs;
 document.querySelectorAll('#vsm .sw button').forEach(x=>x.onclick=()=>{if(!VS)return;const k=`${VS.b}-${VS.c}-${VS.n}`;if(x.dataset.hc){S.hl={...S.hl,[k]:{c:x.dataset.hc,t:VS.t,at:Date.now()}};SOM.play('grifo');toast('Versículo grifado')}else{const {[k]:_,...rest}=S.hl;S.hl=rest;toast('Grifo removido')}save('grifos');closeVs();const sp=document.querySelector(`.vs[data-vb="${VS.b}"][data-vc="${VS.c}"][data-vn="${VS.n}"]`);if(sp){Object.keys(HLC).forEach(h=>sp.classList.remove('hl-'+h));if(S.hl[k])sp.classList.add('hl-'+S.hl[k].c)}rGrifos();rBusca()});
-$('vsm-card').onclick=()=>{if(!VS)return;closeVs();verseCard(VS.t,`${NAMES[VS.b]} ${VS.c}:${VS.n}`,trNome(VS.tr))};
+$('vsm-card').onclick=()=>{if(!VS)return;closeVs();verseCard(VS.t,`${NAMES[VS.b]} ${VS.c}:${VS.n}`,trNome(VS.tr),'Um versículo da minha leitura')};
 $('vsm-copy').onclick=async()=>{if(!VS)return;try{await navigator.clipboard.writeText(`"${VS.t}" (${NAMES[VS.b]} ${VS.c}:${VS.n})`);toast('Versículo copiado')}catch(e){toast('Não foi possível copiar neste aparelho')}};
 $('vsm-ch').onclick=()=>{if(!VS)return;closeVs();openChap(VS.b,VS.c,VS.n)};
 
@@ -3990,6 +4015,7 @@ $('nt-l').addEventListener('click',async e=>{const b=e.target.closest('.nt-it');
 /* ---------- novidades (sininho) ---------- */
 // Para avisar algo novo: acrescente no topo desta lista e publique. id único; tipo 'att' (atualização) ou 'aviso'.
 const NOVIDADES=[
+  {id:'n20261220cd',d:'2026-12-20',tipo:'att',t:'Cards de versículo com sua foto e seu nome',l:['Os cards para compartilhar o versículo do dia, o seu versículo de vida e os versículos da leitura agora mostram no topo a sua foto de perfil e o seu apelido.','O visual também ficou novo: fundo em degradê, texto sempre bem legível e o crédito da tradução mais fácil de ler.']},
   {id:'n20261220rv',d:'2026-12-20',tipo:'att',t:'Novo visual das Recomendações de livros',l:['As Recomendações de livros ganharam cor própria, em verde, para não se confundirem com a Palavra da semana na tela Hoje.','Em Perfil › Vídeos salvos há dois botões: um para os vídeos salvos da Palavra da semana e outro para as Recomendações de livros.']},
   {id:'n20261220vs',d:'2026-12-20',tipo:'att',t:'Vídeos salvos e recomendações com curtidas',l:['Perfil › Vídeos salvos agora mostra só os vídeos que você salvou, em duas partes: Palavra da semana e Recomendações de livros.','Os vídeos de Recomendações de livros também podem ser curtidos, comentados e salvos, como os da Palavra da semana.']},
   {id:'n20261220rc',d:'2026-12-20',tipo:'att',t:'Recomendações de livros',l:['Em Meus livros há agora o botão Recomendações. A partir de janeiro, todo mês entra um vídeo de até 1 minuto com livros indicados para a sua leitura.','O vídeo do mês aparece também na tela Hoje, num card pequeno, durante o mês inteiro. Os vídeos dos meses anteriores continuam em Meus livros › Recomendações, separados por mês.']},
@@ -4105,7 +4131,7 @@ document.querySelectorAll('.pf-sv').forEach(b=>b.onclick=async()=>{const d=b.clo
 {const pu=$('pf-user');pu.addEventListener('focus',()=>{pu._ed=1;if(!pu._uh){pu._uh=1;uhCampo(pu,$('pf-user-st'))}})}
 $('fs-m').onclick=()=>{S.prof={...S.prof,fs:Math.max(14,(S.prof.fs||18)-2)};save('perfil',300);rProf()};
 $('fs-p').onclick=()=>{S.prof={...S.prof,fs:Math.min(28,(S.prof.fs||18)+2)};save('perfil',300);rProf()};
-document.addEventListener('click',e=>{if(e.target.id==='life-card'&&S.prof.life){const L=S.prof.life;verseCard(L.t,`${NAMES[L.b]} ${L.c}:${L.n}`,trNome(L.tr))}});
+document.addEventListener('click',e=>{if(e.target.id==='life-card'&&S.prof.life){const L=S.prof.life;verseCard(L.t,`${NAMES[L.b]} ${L.c}:${L.n}`,trNome(L.tr),'Meu versículo de vida')}});
 $('vsm-life').onclick=()=>{if(!VS)return;S.prof={...S.prof,life:{b:VS.b,c:VS.c,n:VS.n,t:VS.t}};save('perfil',100);closeVs();rProf();toast('Versículo de vida definido')};
 const b64e=t=>btoa(unescape(encodeURIComponent(t))),b64d=t=>decodeURIComponent(escape(atob(t)));
 async function bkMake(){const j=JSON.stringify(S);try{if(window.CompressionStream){const st=new Blob([j]).stream().pipeThrough(new CompressionStream('deflate-raw'));const u=new Uint8Array(await new Response(st).arrayBuffer());let b='';for(let i=0;i<u.length;i+=8192)b+=String.fromCharCode.apply(null,u.subarray(i,i+8192));return 'CIG2:'+btoa(b)}}catch(e){}return 'CIG1:'+b64e(j)}
@@ -4190,7 +4216,7 @@ $('o-list').addEventListener('click',e=>{const b=e.target.closest('button');if(!
 /* ---------- modo de teste e cópia de segurança ---------- */
 {let tx=false;try{tx=localStorage.getItem('cig-testb-x')==='1'}catch(e){}$('h-test').hidden=TI>=0||tx;$('h-test-x').onclick=()=>{$('h-test').hidden=true;try{localStorage.setItem('cig-testb-x','1')}catch(e){}}}
 /* ---------- atualização automática ---------- */
-const APP_V='20261220214733';
+const APP_V='20261220220008';
 async function checkUpd(){
   if(APP_V==='dev'||!/^https?:/.test(location.protocol))return;
   try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const {v}=await r.json();
