@@ -2,6 +2,10 @@
 
 Registro das mudanças já publicadas, por data. O guia de trabalho fica em `CLAUDE.md`; aqui fica o que já foi feito, para consulta. Cada nova publicação com mudança visível acrescenta uma entrada aqui e um item em `NOVIDADES` no index.html.
 
+## Atualização de 20/12/2026 (ícone novo), sem mudança no Firestore
+
+- Pedido do Roger: logo no Modelo 2 ("Com brilho"), escolhido entre três propostas. Mantém os círculos amarelo e claro; sem o texto "Connect in God" dentro do ícone; "CG" centralizado, com um recorte no C onde o G passa; degradê laranja no fundo e no amarelo; círculo amarelo menor, sem tocar no G. `icon.png` (512) e `icon-192.png` agora são quadrados cheios, sem cantos transparentes (o iPhone pintava os cantos de preto); `thumb.png` refeito. Trocado também nas quatro cópias em SVG: abertura (`#in-lg`), tela de entrada (`.gt-brand`), cabeçalho (`.logo`) e `MARK_SVG` (rodapé das imagens para compartilhar). Links do ícone com `?v=2` para furar o cache. Gerador em `tools/logo/gen.py`. Novidade `n20261220lg`.
+
 ## Atualização de 20/12/2026 (cor do mês só nas imagens e na retrospectiva), sem mudança no Firestore
 
 - Pedido do Roger: a interface não muda mais de cor a cada mês; fica no laranja da marca. A cor do mês fica nas imagens para compartilhar (versículos na cor do mês atual; retrospectiva na cor do mês retratado) e na tela Minha retrospectiva (borda, anel, etiqueta, folha e botão de cada mês na sua cor). Maio passou de verde-azulado para vinho (`#9c3d62`).
