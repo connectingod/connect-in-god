@@ -1929,7 +1929,7 @@ document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest
   if(t.dataset.cqg!=null){cqGrpOpen[+t.dataset.cqg]=t.getAttribute('aria-expanded')!=='true';rConq();return}
   const m=MARCOS[+t.dataset.cqm],ok=Math.max(S.best,streak())>=m[0];modal(m[1],m[2],`${ok?'Conquistada.':'Ainda não conquistada.'} ${m[3]}`,'Fechar')});
 document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.dataset&&e.target.dataset.cqg!=null){e.preventDefault();e.target.click()}});
-function render(){rGrifos();rProf();rObj();rHoje();rPlano();rLivros();rSerm();rPreg();rJej();rConq();rLvl();rRetro();rRetroHoje();if(!ctEd)rCarta();rCartas();lvCheck()}
+function render(){calCard();rGrifos();rProf();rObj();rHoje();rPlano();rLivros();rSerm();rPreg();rJej();rConq();rLvl();rRetro();rRetroHoje();if(!ctEd)rCarta();rCartas();lvCheck()}
 
 /* ---------- leitura ---------- */
 const cache={};
@@ -3685,19 +3685,23 @@ function calIcs(){
   return L.join('\r\n')+'\r\n';
 }
 $('cal-ics').onclick=()=>{
-  const ics=calIcs();try{localStorage.setItem('cig-cal','1')}catch(e){}$('cal-card').hidden=true;
+  const ics=calIcs();calFeito();$('cal-card').hidden=true;
   if(/iPhone|iPad|iPod/.test(navigator.userAgent)){const [h,m]=($('cal-h').value||'07:00').split(':').map(Number),q=Math.round(((h||0)*60+(m||0))/15)*15%1440,f=`${pad(Math.floor(q/60))}${pad(q%60)}`;
     const k=calDia(),u=new URL(`lembretes/${k==='d'?'':k+'/'}${f}.ics`,location.href).href;if(lembEhOnb())setTimeout(lembSai,1500);if(q!==(h*60+m))toast(`Horário ajustado para ${pad(Math.floor(q/60))}:${pad(q%60)}`);location.href=u;return}
   try{const u=URL.createObjectURL(new Blob([ics],{type:'text/calendar'})),a=document.createElement('a');a.href=u;a.download='lembrete-connect-in-god.ics';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);toast('Abra o arquivo baixado para adicionar à agenda')}catch(e){toast('Use o botão do Google Agenda')}
 };
-$('cal-go').addEventListener('click',()=>{syncCal();try{localStorage.setItem('cig-cal','1')}catch(e){}$('cal-card').hidden=true;if(lembEhOnb())setTimeout(lembSai,1500)});
+$('cal-go').addEventListener('click',()=>{syncCal();calFeito();$('cal-card').hidden=true;if(lembEhOnb())setTimeout(lembSai,1500)});
 const lembEhOnb=()=>!$('cal-skip').hidden;
 function lembOnb(){show('lembrete');$('cal-skip').hidden=false}
 function lembSai(){$('cal-skip').hidden=true;show('hoje')}
 $('cal-skip').onclick=lembSai;
-$('cal-no').onclick=()=>{try{localStorage.setItem('cig-cal','1')}catch(e){}$('cal-card').hidden=true};
+$('cal-no').onclick=()=>{calFeito();$('cal-card').hidden=true};
 syncCal();
-try{$('cal-card').hidden=!!localStorage.getItem('cig-cal')}catch(e){$('cal-card').hidden=false}
+/* lembrete já criado ou dispensado: no aparelho ou no backup (S.cal), para o cartão não voltar depois de reinstalar o app (20/12/2026) */
+function calVisto(){if(S.cal)return true;let l=false;try{l=!!localStorage.getItem('cig-cal')}catch(e){}if(l&&booted){S.cal=1;save('progress',2000)}return l}
+function calFeito(){try{localStorage.setItem('cig-cal','1')}catch(e){}if(!S.cal){S.cal=1;save('progress',100)}}
+function calCard(){const c=$('cal-card');if(c&&!lembEhOnb())c.hidden=calVisto()}
+calCard();
 
 /* ---------- retrospectiva ---------- */
 let rm=Math.max(0,Math.min(11,now0().getFullYear()===2027?now0().getMonth():0));
@@ -3883,7 +3887,7 @@ function batGreet(){
   const N=nm();modal('coroa',anos?`Feliz aniversário de batismo${N?', '+N:''}!`:`Que dia especial${N?', '+N:''}!`,anos?`Hoje faz ${anos} ${anos===1?'ano':'anos'} que você desceu às águas e declarou publicamente sua fé em Jesus. Que Deus continue firmando seus passos!`:'Hoje é o dia do seu batismo. Que Deus abençoe esse novo começo!','Glória a Deus');return true;
 }
 function greet2(skipWelcome){
-  if(window.__onbLemb){window.__onbLemb=false;let f=false;try{f=!!localStorage.getItem('cig-cal')}catch(e){}if(!f)return lembOnb()}
+  if(window.__onbLemb){window.__onbLemb=false;if(!calVisto())return lembOnb()}
   if(batGreet())return;
   const k='cig-msg-'+todayS;try{if(localStorage.getItem(k))return;localStorage.setItem(k,'1')}catch(e){}
   const n=streak(),ontem=S.days.includes(yestS),hoje=S.days.includes(todayS),N=nm();
@@ -4132,6 +4136,7 @@ $('nt-l').addEventListener('click',async e=>{const b=e.target.closest('.nt-it');
 /* ---------- novidades (sininho) ---------- */
 // Para avisar algo novo: acrescente no topo desta lista e publique. id único; tipo 'att' (atualização) ou 'aviso'.
 const NOVIDADES=[
+  {id:'n20261220bk',d:'2026-12-20',tipo:'att',t:'Mais coisas salvas na sua conta',l:['O app agora guarda na sua conta Google que você já assistiu à Palavra da semana e às Recomendações de livros, e que já criou o lembrete diário.','Se você trocar de celular ou instalar o app de novo, essas coisas não voltam a aparecer como novas.']},
   {id:'n20261220sn',d:'2026-12-20',tipo:'att',t:'Cartão Seu nível renovado',l:['Em Conquistas, o cartão do seu nível ganhou a cor do nível, medalha maior e uma barra que mostra o XP atual e a medalha do próximo nível.','Os botões Meu XP e Todos os níveis ficam lado a lado, e as vidas aparecem numa faixa compacta.']},
   {id:'n20261220nv',d:'2026-12-20',tipo:'att',t:'Níveis com visual novo',l:['As medalhas dos 12 níveis foram redesenhadas: redondas do nível 1 ao 4, escudo do 5 ao 8 e medalha com borda dourada do 9 ao 12.','Na lista de níveis, os alcançados ganham um ✓ e o seu nível aparece em destaque. Nomes e XP continuam os mesmos.']},
   {id:'n20261220lg',d:'2026-12-20',tipo:'att',t:'Ícone novo do Connect in God',l:['O ícone ficou mais limpo: o CG com a cruz no centro, os círculos de sempre e um degradê suave.','Se o ícone antigo continuar na tela inicial do celular, remova o app da tela inicial e adicione de novo pelo link. Seus dados continuam salvos na sua conta.']},
@@ -4339,7 +4344,7 @@ $('o-list').addEventListener('click',e=>{const b=e.target.closest('button');if(!
 /* ---------- modo de teste e cópia de segurança ---------- */
 {let tx=false;try{tx=localStorage.getItem('cig-testb-x')==='1'}catch(e){}$('h-test').hidden=TI>=0||tx;$('h-test-x').onclick=()=>{$('h-test').hidden=true;try{localStorage.setItem('cig-testb-x','1')}catch(e){}}}
 /* ---------- atualização automática ---------- */
-const APP_V='20261220231241';
+const APP_V='20261220232233';
 async function checkUpd(){
   if(APP_V==='dev'||!/^https?:/.test(location.protocol))return;
   try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const {v}=await r.json();
@@ -4371,7 +4376,7 @@ let pvAtual=null;
 function rPalavra(){
   const t=Date.now(),p=PALAVRAS.find(x=>t>=Date.parse(x.de)&&t<Date.parse(x.ate)),el=$('h-pv');
   if(!p){if(pvAtual){el.innerHTML='';pvAtual=null}el.hidden=true;return}
-  let vista=false;try{vista=localStorage.getItem('cig-pv-'+p.id)==='1'}catch(e){}
+  let vista=pvVisto(p.id);
   const mini=vista&&!pvAberto,k=p.id+(mini?':m':':f');if(pvAtual===k)return;pvAtual=k;
   el.classList.toggle('mini',mini);
   if(mini){el.innerHTML=`<button class="pv-mini" id="pv-rever"><span class="pv-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="var(--hot)"/><path d="M10 8l6 4-6 4z" fill="#fff"/></svg></span><span><small>${esc(p.titulo)}</small><b>Você já assistiu</b></span><span class="pv-rv">Rever</span></button><div class="pvso" id="pvso" hidden></div>${p.oficial?'<button class="pv-all" type="button" data-pvall="1">Todos os vídeos da Palavra da semana<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>':''}`;el.hidden=false;pvSoLoad(p.id);return}
@@ -4390,7 +4395,8 @@ const pvlTodos=()=>{const t=Date.now();return PALAVRAS.filter(p=>p.oficial&&t>=D
 const pvSalvos=()=>{const ok=new Set(pvlTodos().map(p=>p.id));return (S.pvSalvos||[]).filter(id=>ok.has(id))};
 const pvEhSalvo=id=>(S.pvSalvos||[]).includes(id);
 const pvAgora=p=>{const t=Date.now();return t>=Date.parse(p.de)&&t<Date.parse(p.ate)};
-const pvVisto=id=>{try{return localStorage.getItem('cig-pv-'+id)==='1'}catch(e){return false}};
+/* assistido: no aparelho ou no backup (S.pv), para não voltar depois de reinstalar o app (20/12/2026) */
+const pvVisto=id=>{if((S.pv||[]).some(x=>x.id===id))return true;try{return localStorage.getItem('cig-pv-'+id)==='1'}catch(e){return false}};
 function pvSemana(p){const d=new Date(Date.parse(p.de));return `Semana de ${d.getDate()} de ${MESES[d.getMonth()].toLowerCase()}`}
 function pvSalvar(id){const s=pvEhSalvo(id);S.pvSalvos=s?(S.pvSalvos||[]).filter(x=>x!==id):[...(S.pvSalvos||[]),id];save('progress',100);
   toast(s?'Vídeo removido dos salvos':'Vídeo salvo. Ele fica em Perfil › Vídeos salvos.');document.querySelectorAll(`[data-pvsv="${CSS.escape(id)}"]`).forEach(b=>{b.classList.toggle('on',!s);b.setAttribute('aria-pressed',String(!s));const l=b.querySelector('em');if(l)l.textContent=s?'Salvar':'Salvo'});
@@ -4554,7 +4560,7 @@ const RC_PLAY='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11
 const rcMesK=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')};
 const rcNome=m=>{const [a,b]=m.split('-');return `${MESES[+b-1]} de ${a}`};
 const rcLista=()=>{const k=rcMesK();return RECS.filter(r=>r.mes<=k).sort((a,b)=>b.mes.localeCompare(a.mes))};
-const rcVisto=id=>{try{return localStorage.getItem('cig-rc-'+id)==='1'}catch(e){return false}};
+const rcVisto=id=>{if((S.rcVis||[]).includes(id))return true;try{return localStorage.getItem('cig-rc-'+id)==='1'}catch(e){return false}};
 const rcSub=r=>r.sub||`Indicações de leitura de ${MESES[+r.mes.split('-')[1]-1].toLowerCase()}`;
 const rcImg=r=>r.poster?`<img src="${esc(r.poster)}" alt="" loading="lazy">`:`<span class="rc-ph">${RC_BK}</span>`;
 let rcHk=null,rcCur=null;
@@ -4596,7 +4602,7 @@ function rRec(){const L=rcLista(),k=rcMesK();
 function rcPlay(id){const r=RECS.find(x=>x.id===id);if(!r)return;const b=$('rcp-b');
   b.innerHTML=`<video controls playsinline preload="metadata"${r.poster?` poster="${esc(r.poster)}"`:''} src="${esc(r.src)}"></video><small class="pvp-s">${esc(rcNome(r.mes))}</small><h3>${esc(rcSub(r))}</h3><div class="pvp-a" id="rc-sv1">${rcSvBtn(r.id,true)}</div><div class="pvso" id="rcso" hidden></div>${curV==='rec'?'':'<button class="pv-all" type="button" data-rcall="1">Todas as recomendações<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>'}`;
   rcCur=r.id;pvSoLoad(r.id,true);setTimeout(()=>{if(rcCur===r.id&&PVS.id!==r.id)pvSoLoad(r.id,true)},2500);
-  const v=b.querySelector('video');v.addEventListener('play',()=>pvVista(r.id),{once:true});const marca=()=>{if(rcVisto(r.id))return;try{localStorage.setItem('cig-rc-'+r.id,'1')}catch(e){}};
+  const v=b.querySelector('video');v.addEventListener('play',()=>pvVista(r.id),{once:true});const marca=()=>{if(rcVisto(r.id))return;try{localStorage.setItem('cig-rc-'+r.id,'1')}catch(e){}S.rcVis=[...(S.rcVis||[]),r.id];save('progress',100)};
   v.addEventListener('timeupdate',()=>{if(v.duration&&v.currentTime>=v.duration*.9)marca()});v.addEventListener('ended',marca);
   $('rcp-sh').classList.add('on');$('rcp-sh').scrollTop=0;setTimeout(()=>{const p=v.play();if(p&&p.catch)p.catch(()=>{})},80)}
 function rcFecha(){const v=$('rcp-b').querySelector('video');if(v)v.pause();$('rcp-sh').classList.remove('on');$('rcp-b').innerHTML='';rcCur=null;rRecH();if(curV==='rec')rRec();if(curV==='vsal')rVsal();if(pvAtual)pvSoLoad(pvAtual.split(':')[0],true)}

@@ -93,6 +93,8 @@ Palavra da semana: quando a pessoa assiste a 90% do vídeo, o aparelho guarda `c
 
 Níveis (12 desde 15/12/2026): Semeador 0, Aprendiz 150, Discípulo 400, Servo fiel 800, Testemunha 1.300, Luz do mundo 2.000, Atalaia 3.000, Mensageiro 4.200, Embaixador 5.000, Bom soldado 5.800, Coluna da fé 6.700, Coroa da vida 8.000 XP. Conta: só o plano completo dá cerca de 6.900 XP (365 leituras, 66 livros, 12 sequências), então chega ao 11; o 12 exige também anotações, jejuns, livros e objetivos. Cores (`LVS`): verde, azul-céu, magenta, azul, verde-azulado, âmbar, roxo, laranja, vermelho, cinza-aço, marrom e azul-noite com coroa de louros dourada (a coroa de Ap 2:10 é a de vitória, de louros). Visual novo em 20/12/2026 (pedido do Roger): `LVG` (símbolos) e `lvIcon` desenham redonda nos níveis 1 a 4, escudo nos 5 a 8 e borda dourada nos 9 a 12, com degradê; Discípulo são pegadas (cinco dedos em cada pé, pé esquerdo e direito), Servo fiel jarro e bacia, Coroa da vida louros com estrela. Lista de níveis em `.lvr`.
 
+Marcas que precisam sobreviver à reinstalação (20/12/2026): no iPhone, remover o app da tela inicial apaga o localStorage. Por isso o que não pode "voltar como novo" fica também em `S` (que vai inteiro no backup Google): Palavra assistida (`S.pv`, `pvVisto`), Recomendação assistida (`S.rcVis`, `rcVisto`) e lembrete criado ou dispensado (`S.cal`, `calVisto`/`calFeito`). Preferências do aparelho (tema, voz, velocidade, instrumental, aviso do silencioso) continuam só no aparelho. Ao criar uma marca nova desse tipo, guardar em `S` também.
+
 ## Regras de trabalho
 
 - Responder ao Roger em português, sem emojis e sem frases introdutórias.

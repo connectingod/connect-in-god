@@ -2,6 +2,10 @@
 
 Registro das mudanças já publicadas, por data. O guia de trabalho fica em `CLAUDE.md`; aqui fica o que já foi feito, para consulta. Cada nova publicação com mudança visível acrescenta uma entrada aqui e um item em `NOVIDADES` no index.html.
 
+## Atualização de 20/12/2026 (assistido e lembrete no backup), sem mudança no Firestore
+
+- Relato do Roger: depois de remover o app da tela inicial e instalar de novo, o vídeo da Palavra da semana voltou aberto e o cartão do lembrete voltou na Hoje. Causa: essas marcas ficavam só no aparelho (`cig-pv-`, `cig-rc-`, `cig-cal`), e no iPhone remover o app apaga o armazenamento dele. Agora `pvVisto` também olha `S.pv`; recomendações assistidas vão para `S.rcVis` (`rcVisto`); lembrete criado ou dispensado vai para `S.cal` (`calVisto`, `calFeito`, `calCard`, chamado em `render`), com migração de quem já tinha `cig-cal`. Tudo dentro de `S`, que vai inteiro no backup Google (`backups/{uid}`), sem campos novos nas regras. Novidade `n20261220bk`.
+
 ## Atualização de 20/12/2026 (cartão Seu nível), sem mudança no Firestore
 
 - Pedido do Roger, a partir de prévia aprovada: cartão `#c-lvl` (`rLvl`) com brilho na cor do nível (`--lc`; nos níveis 9 a 12 a barra puxa para o dourado, `--lc2`), medalha de 84 px com brilho, etiqueta "Nível N de 12", barra com o XP atual, o XP do próximo nível e a medalha dele, vidas numa faixa compacta (`.cq-hero .cq-vd`, mesmo `#c-vd`) e dois botões lado a lado: "Meu XP" (`#c-xpb`, abre a lista "Como ganhei meu XP", `.cq-xp` com o resumo escondido) e "Todos os níveis" (`data-lvls`). Classes `.lv2-*`. Novidade `n20261220sn`.
