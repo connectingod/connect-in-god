@@ -16,6 +16,14 @@ Registro das mudanças já publicadas, por data. O guia de trabalho fica em `CLA
 - Versículo do dia revisado: trechos que dependiam do contexto viraram faixas.
 - Palavra da semana: vídeo de 14/12 no ar até 31/12/2026 às 22h.
 
+## Atualização de 20/12/2026 (nome de usuário @ e menções), com regras novas no Firestore
+
+- Pedido do Roger: @ único e obrigatório (letras minúsculas, números, ponto e _; 3 a 20; sem ponto no início, no fim ou repetido; `UH_RE`, `uhErro`; nomes reservados em `UH_RES`, exceto para o admin). Posse em `usuarios/{handle}` `{uid, at}`; sem update, então ninguém toma o nome de outro. Trocar o @ cria o novo e apaga o antigo (`uhClaim`).
+- Cadastro (`askName`) com três campos obrigatórios marcados com asterisco e verificação ao vivo (`uhCampo`: disponível, já existe, formato errado). Quem já tinha cadastro sem @ recebe a tela "Escolha seu nome de usuário" ao abrir o app com internet (`greet`, `uhGarante`); `uhGarante` também confere se o @ salvo é desta conta.
+- Perfil: seção "Nome, apelido e usuário" com asteriscos, @ no cabeçalho (`.pfh-u`) e no resumo. `S.prof.user` vai no backup e no documento `perfil`. `members.user` aparece no painel (camada `memV4`; sem as regras, grava como antes).
+- Comentários: apelido em destaque e @ discreto ao lado (`.pvc-who`, `.pvc-u`); comentar exige @ (`d.user`, conferido nas regras). Responder já escreve "@usuario " no campo; menções no texto ficam destacadas (`pvMen`).
+- A caixa "Mostrar minha foto de perfil nos comentários" saiu: a foto aparece sempre (`avPref` fixo em '1').
+
 ## Atualização de 20/12/2026 (respostas em vários níveis, foto automática e notificações), com regras novas no Firestore
 
 - Pedidos do Roger: foto sem pedir permissão, responder também às respostas e aviso para quem recebe curtida ou resposta.

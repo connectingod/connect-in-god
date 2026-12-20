@@ -45,7 +45,9 @@ service cloud.firestore {
       allow create, update: if request.auth != null
         && request.auth.uid == uid
         && !bloqueado()
-        && request.resource.data.keys().hasOnly(['nome','apelido','ultimo','leituras','dias','seq','xp','nivel','aparelho','inicio','meses','personagem','versao','conta','email'])
+        && request.resource.data.keys().hasOnly(['nome','apelido','ultimo','leituras','dias','seq','xp','nivel','aparelho','inicio','meses','personagem','versao','conta','email','user'])
+        && request.resource.data.get('user', '') is string
+        && request.resource.data.get('user', '').size() <= 20
         && request.resource.data.get('email', '') is string
         && request.resource.data.get('email', '').size() <= 100
         && request.resource.data.nome is string
@@ -105,7 +107,11 @@ service cloud.firestore {
         // respostas (20/12/2026): pai = comentário respondido (qualquer nível), raiz = comentário principal da conversa
         allow create: if isGoogle()
           && !semComentar()
-          && request.resource.data.keys().hasOnly(['uid','nome','texto','at','pai','raiz'])
+          && request.resource.data.keys().hasOnly(['uid','nome','user','texto','at','pai','raiz'])
+          // user (20/12/2026): o @ de quem comenta, que precisa ser dele em usuarios/{user}
+          && request.resource.data.user is string
+          && exists(/databases/$(database)/documents/usuarios/$(request.resource.data.user))
+          && get(/databases/$(database)/documents/usuarios/$(request.resource.data.user)).data.uid == request.auth.uid
           && ((!('pai' in request.resource.data) && !('raiz' in request.resource.data))
             || (request.resource.data.pai is string
               && request.resource.data.pai.size() <= 40
@@ -175,6 +181,20 @@ service cloud.firestore {
             && exists(/databases/$(database)/documents/palavras/$(request.resource.data.pid)/comentarios/$(request.resource.data.rid))
             && get(/databases/$(database)/documents/palavras/$(request.resource.data.pid)/comentarios/$(request.resource.data.rid)).data.uid == request.auth.uid
             && get(/databases/$(database)/documents/palavras/$(request.resource.data.pid)/comentarios/$(request.resource.data.rid)).data.pai == request.resource.data.cid));
+    }
+    // usuarios (20/12/2026): nome de usuário (@) único; o id do documento é o próprio @, então dois não podem existir.
+    // Não há update: para trocar, a pessoa cria o novo e apaga o antigo.
+    match /usuarios/{h} {
+      allow read: if request.auth != null;
+      allow create: if request.auth != null
+        && !bloqueado()
+        && h.matches('^[a-z0-9_][a-z0-9._]{1,18}[a-z0-9_]$')
+        && !h.matches('.*[.][.].*')
+        && request.resource.data.keys().hasOnly(['uid','at'])
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.at is int;
+      allow delete: if isAdmin()
+        || (request.auth != null && resource.data.uid == request.auth.uid);
     }
     match /backups/{uid} {
       allow read, delete: if request.auth != null
