@@ -3731,6 +3731,7 @@ $('nt-l').addEventListener('click',async e=>{const b=e.target.closest('.nt-it');
 /* ---------- novidades (sininho) ---------- */
 // Para avisar algo novo: acrescente no topo desta lista e publique. id único; tipo 'att' (atualização) ou 'aviso'.
 const NOVIDADES=[
+  {id:'n20261220pf',d:'2026-12-20',tipo:'att',t:'Foto de perfil protegida',l:['Ao tocar em Remover foto, o app pergunta antes de apagar a sua foto de perfil.']},
   {id:'n20261220ld',d:'2026-12-20',tipo:'att',t:'Leitura protegida contra toque sem querer',l:['Na tela Hoje, o "Lido ✓" agora é só um aviso: tocar nele não desmarca mais a leitura.','No Plano, tocar no ✓ de um dia já lido pergunta se você quer desmarcar antes de desmarcar.','Dentro da leitura, "Lido ✓ · Desmarcar" também pede confirmação.']},
   {id:'n20261220mf',d:'2026-12-20',tipo:'att',t:'Fundo instrumental na leitura',l:['Na leitura do dia e em Ler a Bíblia, toque em Instrumental para ouvir uma música suave enquanto lê. São três opções: Amanhecer (piano e cordas), Quietude (teclado e sinos) e Águas tranquilas (violão).','A música pausa sozinha quando você usa o Ouvir a leitura e volta depois. Ao fechar a leitura com ela tocando, o app pergunta se você quer desligar.','Novos sons ao encerrar um jejum, alcançar um objetivo, enviar uma sugestão e ganhar o XP da Palavra da semana. Eles seguem o ajuste Sons do app.']},
   {id:'n20261219vzc',d:'2026-12-19',tipo:'att',t:'Voz do narrador mais organizada',l:['Nas Configurações, a voz do narrador agora fica recolhida e mostra a voz escolhida. Toque na seta para abrir as opções.','Vozes repetidas no iPhone aparecem uma vez só.']},
@@ -3845,7 +3846,7 @@ $('cl-off').onclick=()=>modal('falta','Desativar o backup?','A cópia guardada n
 $('m-rest').onclick=()=>{const nx=window.__askNext;$('m-names').hidden=true;$('modal').classList.remove('on');clConsent(async()=>{const ok=await clAtivar(true);if(ok&&S.prof.full){render();nx&&nx(true)}else askName(nx)},()=>askName(nx))};
 $('bk-copy').onclick=async()=>{const code=await bkMake();try{localStorage.setItem(mesK(),'1')}catch(e){}try{await navigator.clipboard.writeText(code);toast('Código copiado. Guarde-o em um lugar seguro.')}catch(e){$('bk-in').value=code;$('bk-in').select();toast('Selecione e copie o código no campo abaixo')}};
 $('bk-rest').onclick=async()=>{const raw=$('bk-in').value;if(!raw.trim())return toast('Cole o código no campo acima.');let d=null;try{d=await bkRead(raw)}catch(e){toast(e==='pref'?'Código inválido: ele deve começar com CIG.':'O código está incompleto. Copie de novo o código inteiro.');return}bkApply(d)};
-$('pf-rm').onclick=()=>{S.prof={...S.prof,photo:''};save('perfil',100);render()};
+$('pf-rm').onclick=()=>modal('falta','Remover sua foto de perfil?','A foto sai do seu perfil. Depois você pode escolher outra.','Remover',()=>{S.prof={...S.prof,photo:''};save('perfil',100);render();toast('Foto removida')},'Cancelar');
 /* ---------- foto: ajuste de enquadramento ---------- */
 const CR={im:null,url:'',V:260,s0:1,z:1,x:0,y:0,pts:new Map(),d0:0,z0:1};
 function crDraw(){const {im,V,s0,z}=CR,sc=s0*z,w=im.naturalWidth*sc,h=im.naturalHeight*sc;CR.x=Math.min(0,Math.max(V-w,CR.x));CR.y=Math.min(0,Math.max(V-h,CR.y));$('crp-img').style.transform=`translate(${CR.x}px,${CR.y}px) scale(${sc})`}
@@ -3907,7 +3908,7 @@ $('o-list').addEventListener('click',e=>{const b=e.target.closest('button');if(!
 /* ---------- modo de teste e cópia de segurança ---------- */
 {let tx=false;try{tx=localStorage.getItem('cig-testb-x')==='1'}catch(e){}$('h-test').hidden=TI>=0||tx;$('h-test-x').onclick=()=>{$('h-test').hidden=true;try{localStorage.setItem('cig-testb-x','1')}catch(e){}}}
 /* ---------- atualização automática ---------- */
-const APP_V='20261220164748';
+const APP_V='20261220165618';
 async function checkUpd(){
   if(APP_V==='dev'||!/^https?:/.test(location.protocol))return;
   try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const {v}=await r.json();

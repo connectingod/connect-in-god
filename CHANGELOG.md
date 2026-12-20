@@ -16,6 +16,10 @@ Registro das mudanças já publicadas, por data. O guia de trabalho fica em `CLA
 - Versículo do dia revisado: trechos que dependiam do contexto viraram faixas.
 - Palavra da semana: vídeo de 14/12 no ar até 31/12/2026 às 22h.
 
+## Atualização de 20/12/2026 (confirmação ao remover a foto de perfil), sem mudança no Firestore
+
+- Pedido do Roger: `#pf-rm` agora pergunta "Remover sua foto de perfil?" (Remover ou Cancelar). Na conferência, as outras exclusões do app já pediam confirmação; ficaram sem pergunta, por decisão do Roger, o X de tópico do sermão e o "Remover grifo". Novidade `n20261220pf`.
+
 ## Atualização de 20/12/2026 (leitura protegida contra desmarcar sem querer), sem mudança no Firestore
 
 - Pedido do Roger: na Hoje, `#h-done` virou `<span class="h-lido">` com a mesma aparência ("Lido ✓"), sem ação (`pointer-events:none`); o `onclick` dele saiu.
