@@ -2,6 +2,10 @@
 
 Registro das mudanças já publicadas, por data. O guia de trabalho fica em `CLAUDE.md`; aqui fica o que já foi feito, para consulta. Cada nova publicação com mudança visível acrescenta uma entrada aqui e um item em `NOVIDADES` no index.html.
 
+## Atualização de 20/12/2026 (Minha retrospectiva 2027 no Perfil), sem mudança no Firestore
+
+- Pedido do Roger: botão "Minha retrospectiva 2027" no Perfil, com tela dos 12 meses (resumo do ano com anel, mês atual "Em andamento", meses passados "Salva", futuros bloqueados) e folha de cada mês com os números e o botão de criar a imagem. Ao terminar o mês, uma cópia fica em `S.retro` (aparelho e backup) e não muda mais. O aviso da tela Hoje no começo do mês abre essa tela.
+
 ## Atualização de 20/12/2026 (imagem da retrospectiva), sem mudança no Firestore
 
 - Pedido do Roger: imagem da retrospectiva no visual novo (degradê, foto e apelido, círculo menor), anel com a porcentagem de dias lidos, quadros arredondados de vidro com ícones, números zerados escondidos, "3 · 36 h" nos jejuns e dois números novos: XP no mês e livros da Bíblia concluídos. Os quadros se ajustam a 2 ou 3 colunas e ficam centralizados.
