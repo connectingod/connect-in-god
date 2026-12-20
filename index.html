@@ -258,7 +258,7 @@ h3{font-size:18px;font-weight:700}
       <div class="nd"><button class="nav-day" id="prev" aria-label="Dia anterior">‹</button><small id="h-date"></small><button class="nav-day" id="next" aria-label="Próximo dia">›</button></div>
       <h1 id="h-read"></h1>
       <div class="sub" id="h-sub"></div>
-      <div class="row"><button class="btn w" id="h-open">Ler agora</button><button class="btn line hou" id="h-ouv" style="color:#fff"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>Ouvir</button><button class="btn line" id="h-done" style="color:#fff"></button></div>
+      <div class="row"><button class="btn w" id="h-open">Ler agora</button><button class="btn line hou" id="h-ouv" style="color:#fff"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>Ouvir</button><span class="btn line h-lido" id="h-done" role="status" style="color:#fff"></span></div>
     </div>
     <button class="card hmini" data-go="conq" aria-label="Ver conquistas"><div class="hm-s"><span class="hm-ic" id="s-ico"></span><span><b id="s-num"></b><small id="s-next"></small><small class="vdh" id="s-vd" aria-label="Vidas"></small></span></div><div class="hm-l" id="lvl"></div></button>
     <div class="card vdc" id="h-vd" hidden></div>
@@ -998,6 +998,7 @@ body.mfon .toast{bottom:calc(max(12px,env(safe-area-inset-bottom,0px)) + 134px)}
 @media (prefers-reduced-motion:reduce){.badge.pop,.seal.pop,.badge.pop svg,.seal.pop svg{animation:none}}
 #s-q[hidden],#pr-open[hidden]{display:none!important}#f-pr input::placeholder{color:var(--mute);opacity:.55}#f-pr[hidden]{display:none}
 .srm .rasc{display:inline-block;background:var(--sun);color:#241a04;font-size:12px;font-weight:800;border-radius:999px;padding:2px 9px;margin:4px 0 2px}
+.h-lido{display:inline-flex;align-items:center;justify-content:center;cursor:default;pointer-events:none;-webkit-user-select:none;user-select:none}.h-lido[hidden]{display:none}
 .hou{display:inline-flex;align-items:center;gap:7px}.hou svg{width:19px;height:19px}.hou[hidden]{display:none}
 .ou-avb{position:relative;padding-top:34px}.ou-avb p{margin:0 0 10px}.ou-avb .ou-avd{margin:0;font-size:14px}.ou-avx{position:absolute;top:10px;right:10px;width:44px;height:44px;border:0;border-radius:50%;background:var(--bg);color:var(--ink);display:grid;place-items:center;cursor:pointer}.ou-avx svg{width:22px;height:22px}.ou-avn{display:inline-flex;align-items:center;gap:8px;margin-top:14px;font-size:14px;color:var(--ink);cursor:pointer;min-height:44px}.ou-avn input{width:20px;height:20px;margin:0;accent-color:var(--hot)}.ou-avi{width:64px;height:64px;margin:0 auto 4px;border-radius:50%;background:var(--bg);display:grid;place-items:center;color:var(--hot)}.mbox .ou-avi svg{width:34px;height:34px}
 .ou-go.pulse{animation:oupl 1.1s ease-in-out 3;border-color:var(--hot)}@keyframes oupl{0%,100%{box-shadow:0 0 0 0 rgba(255,90,54,.0)}50%{box-shadow:0 0 0 8px rgba(255,90,54,.28);transform:scale(1.04)}}
@@ -1632,7 +1633,7 @@ function rHoje(){
   $('pend').innerHTML=catchHTML(late);
 }
 const newBooks=i=>PLAN[i].filter(([b,c])=>c===1).map(([b])=>NAMES[b]);
-const item=i=>{const d=dayDate(i),r=isRead(i);const aj=ajOn(),ah=ajDiasHoje();const cl=r?'done':aj?(ah.includes(i)?'today':''):(i<TI&&i>=(S.skip||0))?'late':i===TI?'today':'';return `<div class="it ${cl}"><div class="n">${i+1}</div><button class="t" data-o="${i}"><b>${esc(label(i))}</b><span>${SEM[d.getDay()]}, ${pad(d.getDate())}/${pad(d.getMonth()+1)}${(ajOn()?ah.includes(i):i===TI)?' · hoje':''}${S.notes[i]?'<span class="note-dot">· anotação</span>':''}${newBooks(i).length?'<span class="newb">Novo livro</span>':''}</span></button><button class="chk" data-c="${i}" aria-label="${r?'Desmarcar':'Marcar'} dia ${i+1}">${r?'✓':''}</button></div>`};
+const item=i=>{const d=dayDate(i),r=isRead(i);const aj=ajOn(),ah=ajDiasHoje();const cl=r?'done':aj?(ah.includes(i)?'today':''):(i<TI&&i>=(S.skip||0))?'late':i===TI?'today':'';return `<div class="it ${cl}"><div class="n">${i+1}</div><button class="t" data-o="${i}"><b>${esc(label(i))}</b><span>${SEM[d.getDay()]}, ${pad(d.getDate())}/${pad(d.getMonth()+1)}${(ajOn()?ah.includes(i):i===TI)?' · hoje':''}${S.notes[i]?'<span class="note-dot">· anotação</span>':''}${newBooks(i).length?'<span class="newb">Novo livro</span>':''}</span></button><button class="chk" data-c="${i}" aria-label="${r?'Dia '+(i+1)+' lido, abrir a leitura':'Abrir a leitura do dia '+(i+1)}">${r?'✓':''}</button></div>`};
 function rPlano(){
   $('p-months').innerHTML=MESES.map((m,i)=>`<button class="${i===pm?'on':''}" data-m="${i}">${m}</button>`).join('');
   const ids=[];for(let i=0;i<DAYS;i++)if(dayDate(i).getMonth()===pm)ids.push(i);
@@ -1755,7 +1756,7 @@ function gtBtn(){const b=$('sh-done');if(shDay===null)return;if(shLido()){b.text
   else if(!GT.fim)t='Leia até o fim para concluir';
   else{const f=gtMin()-gtNow();if(f>0)t=`Concluir em ${mmss(f)}`;else off=false}
   b.textContent=t;b.classList.toggle('off',off)}
-$('sh-done').onclick=()=>{if(shLido()){if(shCs)ajMark(false);else setReadL(shIds||[shDay],false)}else{const w=gtWhy();if(w)return toast(w);let d0=[];try{d0=doneBooks()}catch(e){}if(shCs)ajMark(true);else setReadL(shIds||[shDay],true);if(shLido()){let nv=[];try{const d1=doneBooks();nv=d1.map((x,b)=>x&&!d0[b]?b:-1).filter(b=>b>=0)}catch(e){}fxDone(nv)}}gtBtn()};
+$('sh-done').onclick=()=>{if(shLido()){const d0=shDay;return modal('falta','Desmarcar esta leitura?','Ela deixa de contar na sua sequência e no seu XP. Depois você pode concluir de novo.','Desmarcar',()=>{if(shDay!==d0||!shLido())return;if(shCs)ajMark(false);else setReadL(shIds||[shDay],false);gtBtn();toast('Leitura desmarcada')},'Cancelar')}else{const w=gtWhy();if(w)return toast(w);let d0=[];try{d0=doneBooks()}catch(e){}if(shCs)ajMark(true);else setReadL(shIds||[shDay],true);if(shLido()){let nv=[];try{const d1=doneBooks();nv=d1.map((x,b)=>x&&!d0[b]?b:-1).filter(b=>b>=0)}catch(e){}fxDone(nv)}}gtBtn()};
 function fxDone(nv){try{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return}catch(e){}const o=document.createElement('div');o.className='fxd';o.setAttribute('aria-hidden','true');let r='';for(let k=0;k<12;k++)r+=`<i style="--a:${k*30}deg;--c:${['var(--hot)','var(--sun)','#3fb37f'][k%3]}"></i>`;o.innerHTML=`<div class="fxc">${r}<svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="24"/><path d="M15 27l7 7 15-16"/></svg></div><b>Leitura concluída</b>${nv&&nv.length?`<small>Selo conquistado: ${nv.map(b=>esc(NAMES[b])).join(', ')}</small>`:''}`;document.body.appendChild(o);setTimeout(()=>o.remove(),nv&&nv.length?2300:1500)}
 const LEIA='Leia até o fim e toque em "Concluí esta leitura".';
 /* ouvir a leitura (19/12/2026, pedido do Roger): voz do próprio aparelho (speechSynthesis), só na Bíblia Livre.
@@ -1892,7 +1893,7 @@ document.addEventListener('visibilitychange',()=>{if(!MF.on||!MF.a)return;if(doc
 mfUi();
 
 
-function chkDia(i){if(isRead(i))return setRead(i,false);if(!podeDia(i)){const d=dayDate(i);return toast(`Esta leitura fica disponível em ${pad(d.getDate())}/${pad(d.getMonth()+1)}.`)}openDay(i);toast(LEIA)}
+function chkDia(i){if(isRead(i))return openDay(i);if(!podeDia(i)){const d=dayDate(i);return toast(`Esta leitura fica disponível em ${pad(d.getDate())}/${pad(d.getMonth()+1)}.`)}openDay(i);toast(LEIA)}
 
 /* ---------- navegação e eventos ---------- */
 const TABS=[["hoje","Hoje",'<path d="M12 3v2M12 19v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M3 12h2M19 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/><circle cx="12" cy="12" r="4"/>'],["plano","Plano",'<path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M12 8v6M9.5 10.5h5"/>'],["conq","Conquistas",'<path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8 21h8M9 17h6v4H9z"/>'],["jejum","Jejum",'<circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M10 2h4"/>'],["perfil","Perfil",null]];
@@ -1935,7 +1936,6 @@ $('prev').onclick=()=>{cur=Math.max(0,cur-1);rHoje()};
 $('next').onclick=()=>{cur=Math.min(DAYS-1,cur+1);rHoje()};
 $('h-ouv').onclick=()=>{$('h-open').click();setTimeout(()=>{const b=$('ou-go');if(!b||b.hidden)return;b.scrollIntoView({block:'center',behavior:'smooth'});b.classList.remove('pulse');void b.offsetWidth;b.classList.add('pulse');setTimeout(()=>b.classList.remove('pulse'),3400)},450)};
 $('h-open').onclick=()=>{if(ajOn()){const cs=ajHoje()||[];if(cs.length)openDay(CHD.get(cs[0]),null,cs);return}openDay(cur)};
-$('h-done').onclick=()=>{if(ajOn()){if(ajFeito(ajHoje()||[]))ajMark(false);return}if(isRead(cur))setRead(cur,false)};
 
 /* ---------- sermões ---------- */
 const serCol=()=>db.doc(`data/users/${uid}/sermons`).collection('items');
@@ -3731,6 +3731,7 @@ $('nt-l').addEventListener('click',async e=>{const b=e.target.closest('.nt-it');
 /* ---------- novidades (sininho) ---------- */
 // Para avisar algo novo: acrescente no topo desta lista e publique. id único; tipo 'att' (atualização) ou 'aviso'.
 const NOVIDADES=[
+  {id:'n20261220ld',d:'2026-12-20',tipo:'att',t:'Leitura protegida contra toque sem querer',l:['Na tela Hoje, o "Lido ✓" agora é só um aviso: tocar nele não desmarca mais a leitura.','No Plano, tocar no quadradinho de um dia já lido abre a leitura.','Para desmarcar, abra a leitura e toque em "Lido ✓ · Desmarcar". O app pede confirmação antes.']},
   {id:'n20261220mf',d:'2026-12-20',tipo:'att',t:'Fundo instrumental na leitura',l:['Na leitura do dia e em Ler a Bíblia, toque em Instrumental para ouvir uma música suave enquanto lê. São três opções: Amanhecer (piano e cordas), Quietude (teclado e sinos) e Águas tranquilas (violão).','A música pausa sozinha quando você usa o Ouvir a leitura e volta depois. Ao fechar a leitura com ela tocando, o app pergunta se você quer desligar.','Novos sons ao encerrar um jejum, alcançar um objetivo, enviar uma sugestão e ganhar o XP da Palavra da semana. Eles seguem o ajuste Sons do app.']},
   {id:'n20261219vzc',d:'2026-12-19',tipo:'att',t:'Voz do narrador mais organizada',l:['Nas Configurações, a voz do narrador agora fica recolhida e mostra a voz escolhida. Toque na seta para abrir as opções.','Vozes repetidas no iPhone aparecem uma vez só.']},
   {id:'n20261219bat',d:'2026-12-19',tipo:'att',t:'Novo ícone do batismo',l:['No perfil, a data do batismo agora aparece com ondas de água em azul.']},
@@ -3906,7 +3907,7 @@ $('o-list').addEventListener('click',e=>{const b=e.target.closest('button');if(!
 /* ---------- modo de teste e cópia de segurança ---------- */
 {let tx=false;try{tx=localStorage.getItem('cig-testb-x')==='1'}catch(e){}$('h-test').hidden=TI>=0||tx;$('h-test-x').onclick=()=>{$('h-test').hidden=true;try{localStorage.setItem('cig-testb-x','1')}catch(e){}}}
 /* ---------- atualização automática ---------- */
-const APP_V='20261220152733';
+const APP_V='20261220164221';
 async function checkUpd(){
   if(APP_V==='dev'||!/^https?:/.test(location.protocol))return;
   try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const {v}=await r.json();

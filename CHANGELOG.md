@@ -16,6 +16,12 @@ Registro das mudanças já publicadas, por data. O guia de trabalho fica em `CLA
 - Versículo do dia revisado: trechos que dependiam do contexto viraram faixas.
 - Palavra da semana: vídeo de 14/12 no ar até 31/12/2026 às 22h.
 
+## Atualização de 20/12/2026 (leitura protegida contra desmarcar sem querer), sem mudança no Firestore
+
+- Pedido do Roger: na Hoje, `#h-done` virou `<span class="h-lido">` com a mesma aparência ("Lido ✓"), sem ação (`pointer-events:none`); o `onclick` dele saiu.
+- Na leitura, `#sh-done` em "Lido ✓ · Desmarcar" abre a confirmação "Desmarcar esta leitura?" (Desmarcar ou Cancelar) antes de `setReadL(...,false)`/`ajMark(false)`.
+- No Plano, `chkDia` em dia já lido abre a leitura (`openDay`) em vez de desmarcar; o `aria-label` do quadradinho mudou. Desmarcar agora só acontece dentro da leitura, com confirmação. Novidade `n20261220ld`.
+
 ## Atualização de 20/12/2026 (fundo instrumental e sons novos), sem mudança no Firestore
 
 - Fundo instrumental (pedido do Roger): botão "Instrumental" (`#mf-go`) ao lado de "Ouvir a leitura" em `#ou-w`, na folha de leitura (`#sheet`), que serve à leitura do dia e à leitura livre. Abre o painel `#mf-p` com três músicas originais (`MF_T`): Amanhecer (piano e cordas, Ré maior), Quietude (pads e sinos, Fá maior) e Águas tranquilas (violão dedilhado, Sol maior), em `musica/*.m4a` (AAC 96 kbps, -23 LUFS, loop sem emenda, cerca de 1,5 MB cada). Compostas por código em `tools/musica/compor.py` e convertidas por `tools/musica/encode.sh`; não usam gravações nem amostras de terceiros.
