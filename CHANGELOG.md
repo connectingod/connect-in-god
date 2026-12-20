@@ -2,6 +2,10 @@
 
 Registro das mudanças já publicadas, por data. O guia de trabalho fica em `CLAUDE.md`; aqui fica o que já foi feito, para consulta. Cada nova publicação com mudança visível acrescenta uma entrada aqui e um item em `NOVIDADES` no index.html.
 
+## Atualização de 20/12/2026 (preferências na conta), sem mudança no Firestore
+
+- Pedido do Roger: velocidade da voz (`ouR`), "Não mostrar de novo" do aviso do silencioso (`ouSil`) e letra do modo pregação (`prgFs`) passam a ficar em `S.prefs` (vai no backup Google), além do aparelho. Funções `prefGet` (lê `S.prefs`, senão o aparelho, e migra), `prefSet` e `prefSync` (chamada em `render`, também depois de restaurar). Tema e tamanho da letra da leitura já estavam na conta (`S.prof.tema`, `S.prof.fs`). A voz do narrador continua só no aparelho. A música instrumental não guarda escolha (a pessoa escolhe a cada vez). Novidade `n20261220pf`.
+
 ## Atualização de 20/12/2026 (assistido e lembrete no backup), sem mudança no Firestore
 
 - Relato do Roger: depois de remover o app da tela inicial e instalar de novo, o vídeo da Palavra da semana voltou aberto e o cartão do lembrete voltou na Hoje. Causa: essas marcas ficavam só no aparelho (`cig-pv-`, `cig-rc-`, `cig-cal`), e no iPhone remover o app apaga o armazenamento dele. Agora `pvVisto` também olha `S.pv`; recomendações assistidas vão para `S.rcVis` (`rcVisto`); lembrete criado ou dispensado vai para `S.cal` (`calVisto`, `calFeito`, `calCard`, chamado em `render`), com migração de quem já tinha `cig-cal`. Tudo dentro de `S`, que vai inteiro no backup Google (`backups/{uid}`), sem campos novos nas regras. Novidade `n20261220bk`.

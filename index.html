@@ -1929,7 +1929,7 @@ document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest
   if(t.dataset.cqg!=null){cqGrpOpen[+t.dataset.cqg]=t.getAttribute('aria-expanded')!=='true';rConq();return}
   const m=MARCOS[+t.dataset.cqm],ok=Math.max(S.best,streak())>=m[0];modal(m[1],m[2],`${ok?'Conquistada.':'Ainda não conquistada.'} ${m[3]}`,'Fechar')});
 document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.dataset&&e.target.dataset.cqg!=null){e.preventDefault();e.target.click()}});
-function render(){calCard();rGrifos();rProf();rObj();rHoje();rPlano();rLivros();rSerm();rPreg();rJej();rConq();rLvl();rRetro();rRetroHoje();if(!ctEd)rCarta();rCartas();lvCheck()}
+function render(){calCard();prefSync();rGrifos();rProf();rObj();rHoje();rPlano();rLivros();rSerm();rPreg();rJej();rConq();rLvl();rRetro();rRetroHoje();if(!ctEd)rCarta();rCartas();lvCheck()}
 
 /* ---------- leitura ---------- */
 const cache={};
@@ -2021,6 +2021,10 @@ const LEIA='Leia até o fim e toque em "Concluí esta leitura".';
 const OU_KJA=true;
 const OU={on:false,play:false,i:0,q:[],g:0,wl:null,v:null,cur:null};
 const OU_R=[0.8,1,1.2,1.5];let ouR=1;try{const r=+localStorage.getItem('cig-ou-r');if(OU_R.includes(r))ouR=r}catch(e){}
+/* preferências que acompanham a conta (20/12/2026, pedido do Roger): velocidade da voz, aviso do silencioso e letra do modo pregação ficam em S.prefs (vai no backup Google) e também no aparelho. A voz do narrador fica só no aparelho, porque cada celular tem vozes diferentes. */
+function prefGet(k,ls){const p=S.prefs||{};if(p[k]!==undefined)return p[k];let v=null;try{v=localStorage.getItem(ls)}catch(e){}if(v!==null&&booted){S.prefs={...(S.prefs||{}),[k]:v};save('perfil',2000)}return v}
+function prefSet(k,ls,v){try{localStorage.setItem(ls,v)}catch(e){}S.prefs={...(S.prefs||{}),[k]:v};save('perfil',300)}
+function prefSync(){const r=+prefGet('ouR','cig-ou-r');if(OU_R.includes(r))ouR=r;prefGet('ouSil','cig-ou-sil');prefGet('prgFs','cig-prg-fs')}
 const ouIOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 const ouOk=()=>'speechSynthesis' in window&&typeof SpeechSynthesisUtterance!=='undefined';
 const OU_PP={play:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>',pause:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z" fill="currentColor"/></svg>'};
@@ -2083,8 +2087,8 @@ function ouGo(){if(trCur()==='kja'&&!OU_KJA)return toast('O áudio usa a Bíblia
   if(!ouFila().length)return toast('Aguarde o texto abrir.');
   if(OU.on&&OU.play)return;
   /* iPhone: o modo silencioso cala a voz do navegador e o app não consegue saber se ele está ligado; o aviso aparece a cada vez, e o X (toque da pessoa) já inicia o áudio */
-  let ouNao=false;try{ouNao=!!localStorage.getItem('cig-ou-sil')}catch(e){}
-  if(ouIOS&&!ouNao){$('ou-av-n').checked=false;$('ou-av').classList.add('on');$('ou-av-x').onclick=()=>{if($('ou-av-n').checked)try{localStorage.setItem('cig-ou-sil','1')}catch(e){}$('ou-av').classList.remove('on');ouIni()};return}
+  const ouNao=!!prefGet('ouSil','cig-ou-sil');
+  if(ouIOS&&!ouNao){$('ou-av-n').checked=false;$('ou-av').classList.add('on');$('ou-av-x').onclick=()=>{if($('ou-av-n').checked)prefSet('ouSil','cig-ou-sil','1');$('ou-av').classList.remove('on');ouIni()};return}
   ouIni()}
 function ouIni(){const q=ouFila();if(!q.length)return toast('Aguarde o texto abrir.');
   if(OU.on&&OU.play)return;OU.q=q;OU.on=true;
@@ -2095,7 +2099,7 @@ $('ou-pp').onclick=()=>OU.play?ouPausa():ouToca();
 $('ou-p').onclick=()=>{if(OU.i>0){OU.i=Math.min(OU.i,OU.q.length)-1;OU.play?ouFala():(ouMarca(),ouUi())}};
 $('ou-n').onclick=()=>{if(OU.i<OU.q.length-1){OU.i++;OU.play?ouFala():(ouMarca(),ouUi())}};
 $('ou-x').onclick=ouStop;
-$('ou-r').onclick=()=>{ouR=OU_R[(OU_R.indexOf(ouR)+1)%OU_R.length];try{localStorage.setItem('cig-ou-r',ouR)}catch(e){}if(OU.play)ouFala();else ouUi()};
+$('ou-r').onclick=()=>{ouR=OU_R[(OU_R.indexOf(ouR)+1)%OU_R.length];prefSet('ouR','cig-ou-r',String(ouR));if(OU.play)ouFala();else ouUi()};
 document.addEventListener('visibilitychange',()=>{if(!OU.on)return;if(document.hidden){if(OU.play){ouPausa();OU.saiu=true}}else if(OU.saiu){OU.saiu=false;toast('Áudio pausado. Toque no play para continuar.')}});
 /* texto trocado (outra tradução, outro capítulo, reabrir) encerra o áudio */
 new MutationObserver(()=>ouStop()).observe($('sh-text'),{childList:true});
@@ -2247,7 +2251,7 @@ $('se-copy').onclick=async()=>{const x=S.sermons.find(z=>z.id===serId);const txt
 /* ---------- púlpito: modo pregação ---------- */
 let prgCor='y',prgWl=null,prgPal=false;
 const durTxt=s=>{const m=Math.max(1,Math.round(s/60));return m>=60?`${Math.floor(m/60)} h${m%60?' '+String(m%60).padStart(2,'0')+' min':''}`:`${m} min`};
-const prgFs=()=>{let v=22;try{v=+localStorage.getItem('cig-prg-fs')||22}catch(e){}return Math.min(36,Math.max(16,v))};
+const prgFs=()=>{const v=+prefGet('prgFs','cig-prg-fs')||22;return Math.min(36,Math.max(16,v))};
 function frases(f,txt,hs){return (String(txt).match(/[^.!?…]+[.!?…]*["”’')\]]*\s*|\s+/g)||[]).map(p=>{const t=p.trim();if(!t)return esc(p);const h=hs[f+'|'+t];return `<span class="fr${HLC[h]?' hl-'+h:''}" data-fk="${esc(f+'|'+t)}">${esc(p)}</span>`}).join('')}
 function rPrg(){const x=S.sermons.find(z=>z.id===serId);if(!x)return;const hs=x.hs||{},tc=x.tc||[];
   const tps=(x.tp||[]).map((t,k)=>{if(!String(t).trim())return '';const c=HLC[tc[k]]?tc[k]:'';return `<div class="prg-tp${c?' c':''}"${c?` style="--c:${HLC[c]};background:${HLC[c]}1f"`:''}><span class="prg-n">${k+1}</span><div>${frases('p',t,hs)}</div></div>`}).join('');
@@ -2283,7 +2287,7 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState===
 $('prg-b').addEventListener('click',e=>{const x=S.sermons.find(z=>z.id===serId);if(!x)return;
   const cx=e.target.closest('button[data-pcx]');if(cx){prgPal=!prgPal;$('prg-b').querySelector('.prg-pal').hidden=!prgPal;cx.setAttribute('aria-expanded',prgPal);return}
   const pc=e.target.closest('button[data-pc]');if(pc){prgCor=pc.dataset.pc;$('prg-b').querySelectorAll('.prg-sw button').forEach(b=>b.classList.toggle('on',b===pc));const cb=$('prg-b').querySelector('.prg-cb');cb.style.setProperty('--c',HLC[prgCor]);prgPal=false;$('prg-b').querySelector('.prg-pal').hidden=true;cb.setAttribute('aria-expanded',false);return}
-  const fs=e.target.closest('button[data-fs]');if(fs){const v=Math.min(36,Math.max(16,prgFs()+(+fs.dataset.fs)));try{localStorage.setItem('cig-prg-fs',v)}catch(er){}$('prg-b').querySelector('.prg').style.setProperty('--pfs',v+'px');return}
+  const fs=e.target.closest('button[data-fs]');if(fs){const v=Math.min(36,Math.max(16,prgFs()+(+fs.dataset.fs)));prefSet('prgFs','cig-prg-fs',String(v));$('prg-b').querySelector('.prg').style.setProperty('--pfs',v+'px');return}
   const fr=e.target.closest('.fr');if(!fr)return;const k=fr.dataset.fk,hs={...(x.hs||{})};
   if(hs[k])delete hs[k];else{hs[k]=prgCor;SOM.play('grifo')}x.hs=hs;
   Object.keys(HLC).forEach(h=>fr.classList.remove('hl-'+h));if(hs[k])fr.classList.add('hl-'+hs[k]);touch()});
@@ -4136,6 +4140,7 @@ $('nt-l').addEventListener('click',async e=>{const b=e.target.closest('.nt-it');
 /* ---------- novidades (sininho) ---------- */
 // Para avisar algo novo: acrescente no topo desta lista e publique. id único; tipo 'att' (atualização) ou 'aviso'.
 const NOVIDADES=[
+  {id:'n20261220pf',d:'2026-12-20',tipo:'att',t:'Suas preferências na sua conta',l:['A velocidade da voz do Ouvir a leitura, o tamanho da letra do modo pregação e o "Não mostrar de novo" do aviso do modo silencioso agora ficam salvos na sua conta Google.','A voz do narrador continua sendo escolhida em cada celular, porque cada aparelho tem vozes diferentes.']},
   {id:'n20261220bk',d:'2026-12-20',tipo:'att',t:'Mais coisas salvas na sua conta',l:['O app agora guarda na sua conta Google que você já assistiu à Palavra da semana e às Recomendações de livros, e que já criou o lembrete diário.','Se você trocar de celular ou instalar o app de novo, essas coisas não voltam a aparecer como novas.']},
   {id:'n20261220sn',d:'2026-12-20',tipo:'att',t:'Cartão Seu nível renovado',l:['Em Conquistas, o cartão do seu nível ganhou a cor do nível, medalha maior e uma barra que mostra o XP atual e a medalha do próximo nível.','Os botões Meu XP e Todos os níveis ficam lado a lado, e as vidas aparecem numa faixa compacta.']},
   {id:'n20261220nv',d:'2026-12-20',tipo:'att',t:'Níveis com visual novo',l:['As medalhas dos 12 níveis foram redesenhadas: redondas do nível 1 ao 4, escudo do 5 ao 8 e medalha com borda dourada do 9 ao 12.','Na lista de níveis, os alcançados ganham um ✓ e o seu nível aparece em destaque. Nomes e XP continuam os mesmos.']},
@@ -4344,7 +4349,7 @@ $('o-list').addEventListener('click',e=>{const b=e.target.closest('button');if(!
 /* ---------- modo de teste e cópia de segurança ---------- */
 {let tx=false;try{tx=localStorage.getItem('cig-testb-x')==='1'}catch(e){}$('h-test').hidden=TI>=0||tx;$('h-test-x').onclick=()=>{$('h-test').hidden=true;try{localStorage.setItem('cig-testb-x','1')}catch(e){}}}
 /* ---------- atualização automática ---------- */
-const APP_V='20261220232233';
+const APP_V='20261220232656';
 async function checkUpd(){
   if(APP_V==='dev'||!/^https?:/.test(location.protocol))return;
   try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const {v}=await r.json();
