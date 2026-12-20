@@ -8,6 +8,7 @@ Registro das mudanças já publicadas, por data. O guia de trabalho fica em `CLA
 - Salvar (marcador) no card da Hoje, na lista e no player: `S.pvSalvos` (aparelho, backup e documento `progress`), filtro Todos/Salvos (`pvlF`), selo "Salvo" na miniatura, atalho `#pf-vs` no Perfil que abre a lista já filtrada. Vídeo retirado de `PALAVRAS` some dos salvos.
 - Player em folha (`#pvp-sh`, `pvPlay`) com Salvar e Comentários. O XP de 5 por vídeo passou para `pvTrack`, usado na Hoje e na lista (uma vez por vídeo, 90% assistido de verdade).
 - O card da Hoje ganhou "Todos os vídeos da Palavra da semana" (só vídeos oficiais).
+- Visual mais compacto (pedido do Roger, mesmo dia): o vídeo da semana vira um destaque (`.pvl-hero`) com título sobre a imagem, botão de play laranja e marcador no canto; os demais ficam em linhas com miniatura de 100 px (`.pvl-row`, `.pvl-mini`), agrupados por mês (`.pvl-mes`, `.pvl-box`). Seis vídeos ocupam cerca de 30% menos altura que quatro no layout anterior.
 
 ## Limpeza de 20/12/2026, sem mudança no app
 
