@@ -26,7 +26,7 @@ Leia este guia inteiro antes de mexer no app.
 - `lembretes/HHMM.ics`: 96 arquivos de agenda (de 15 em 15 min) para o botão "Adicionar à agenda do celular" no iPhone.
 - `version.json` e `const APP_V` no index.html: atualização automática. O app compara as duas versões ao abrir e recarrega se houver nova (não recarrega com a tela de entrada aberta).
 - `tools/publicar.sh`: **sempre publique por ele**. Ele carimba a versão, confere a sintaxe do JS, faz commit e push.
-- `tools/firestore.rules`: as regras atuais do Firestore, as mesmas publicadas no console (última colagem confirmada pelo Roger: 19/12/2026; a versão de 20/12/2026, com moderação, `email` em `members` e tipos `denuncia`/`revisao`, foi enviada a ele para colar).
+- `tools/firestore.rules`: as regras atuais do Firestore, as mesmas publicadas no console (última colagem confirmada pelo Roger: 20/12/2026, com moderação, `email` em `members` e tipos `denuncia`/`revisao`).
 - `tools/video/` (do vídeo de apresentação retirado): roteiro de filmagem (`film3.py`, `w3.html`, `state.py`), trilha (`music.py`) e legendas do vídeo de apresentação. Os caminhos dentro deles apontam para `/tmp/vid` e precisam de ajuste.
 
 ## Como publicar
