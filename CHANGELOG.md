@@ -16,6 +16,10 @@ Registro das mudanças já publicadas, por data. O guia de trabalho fica em `CLA
 - Versículo do dia revisado: trechos que dependiam do contexto viraram faixas.
 - Palavra da semana: vídeo de 14/12 no ar até 31/12/2026 às 22h.
 
+## Atualização de 20/12/2026 (UID no painel), sem mudança no Firestore
+
+- Pedido do Roger: em Ver detalhes de cada pessoa, linha "UID" (`.adm-uid`) com botão Copiar (`data-aduid`, `navigator.clipboard` com alternativa por `execCommand`), para achar a conta em Authentication › Users no console do Firebase. Só no painel, sem novidade para os usuários.
+
 ## Atualização de 20/12/2026 (moderação, sininho em abas e e-mail no painel), com regras novas do Firestore
 
 - Pedido do Roger. Coleção nova `moderacao/{uid}` `{tipo:'bloqueio'|'silencio', alcance:'comentarios'|'tudo', motivo (5 a 300), at, ate (ms; 0 no bloqueio), nome}`; só o admin grava e apaga; a pessoa lê o seu. As regras (`bloqueado()`, `semComentar()`, `semSuporte()`) impedem: bloqueado não grava `members`, `backups`, curtidas, vistas nem comentários; silenciado não comenta; silenciado em "tudo" não envia mensagens. Pedido de nova avaliação (`feedback` tipo `revisao`) sempre é aceito.
