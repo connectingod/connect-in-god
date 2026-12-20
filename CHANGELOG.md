@@ -8,7 +8,7 @@ Registro das mudanças já publicadas, por data. O guia de trabalho fica em `CLA
 
 ## Atualização de 20/12/2026 (selo de verificado), sem mudança no Firestore
 
-- Pedido do Roger: selo azul de verificado ao lado do @ dele, no cabeçalho do Perfil, nos comentários, nas respostas e em "Respondendo a". Lista `UH_VERIF` (hoje só `rogeroliveira`), desenho `VERIF_SVG`, função `uhTag`. O @ fica também em `UH_RES`, para ninguém mais registrá-lo se o Roger trocar o dele.
+- Pedido do Roger: selo azul de verificado ao lado do @ dele, no cabeçalho do Perfil, nos comentários, nas respostas e em "Respondendo a". Lista `UH_VERIF` (hoje só `rogeroliveira`), desenho `VERIF_SVG`, função `uhTag`. O @ fica também em `UH_RES`, para ninguém mais registrá-lo se o Roger trocar o dele. Ajuste no mesmo dia (pedido do Roger): o desenho foi refeito com 8 ondas simétricas calculadas (antes era um polígono irregular), marca de verificação centralizada e alinhamento vertical corrigido.
 
 ## Atualização de 20/12/2026 (@ nos comentários antigos), sem mudança no Firestore
 
