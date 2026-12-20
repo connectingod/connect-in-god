@@ -96,7 +96,7 @@ Níveis (12 desde 15/12/2026): Semeador 0, Aprendiz 150, Discípulo 400, Servo f
 - Depois de cada publicação com mudança visível: acrescentar item em `NOVIDADES` no index.html e registrar a entrada no `CHANGELOG.md`.
 - Versículos sempre exatamente como na Bíblia Livre (ou KJA, quando a tradução for essa).
 - Ideias que envolvam dados ou contato entre usuários: apontar riscos de LGPD e ECA Digital (há menores no grupo).
-- Mídia que sai do app é apagada do repositório (pedido do Roger, 20/12/2026): ao tirar um anúncio de `ANUNCIOS` ou um vídeo de `PALAVRAS`, apagar no mesmo commit o arquivo dele (`anuncios/*.jpg`, `videos/*.mp4` e o pôster `.jpg`). Antes de cada publicação, conferir se há arquivo em `anuncios/` ou `videos/` que o index.html não usa mais e apagá-lo. Exceção: quando existir a lista "Palavras anteriores", os vídeos oficiais que ficarem nela continuam no repositório.
+- Mídia que sai do app é apagada do repositório (pedido do Roger, 20/12/2026): ao tirar um anúncio de `ANUNCIOS` ou um vídeo de `PALAVRAS`, apagar no mesmo commit o arquivo dele (`anuncios/*.jpg`, `videos/*.mp4` e o pôster `.jpg`). Antes de cada publicação, conferir se há arquivo em `anuncios/` ou `videos/` que o index.html não usa mais e apagá-lo. Exceção: quando existir a lista "Palavras anteriores", os vídeos oficiais que ficarem nela continuam no repositório. O histórico do git não é reescrito para apagar as cópias antigas (decisão do Roger, 20/12/2026).
 
 ## Pendências
 
