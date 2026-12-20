@@ -23,6 +23,7 @@ Registro das mudanças já publicadas, por data. O guia de trabalho fica em `CLA
 - Perfil: seção "Nome, apelido e usuário" com asteriscos, @ no cabeçalho (`.pfh-u`) e no resumo. `S.prof.user` vai no backup e no documento `perfil`. `members.user` aparece no painel (camada `memV4`; sem as regras, grava como antes).
 - Comentários: apelido em destaque e @ discreto ao lado (`.pvc-who`, `.pvc-u`); comentar exige @ (`d.user`, conferido nas regras). Responder já escreve "@usuario " no campo; menções no texto ficam destacadas (`pvMen`).
 - Enquanto as regras novas não estiverem no console, o cadastro não trava: o @ escolhido fica guardado (`cig-uh-pend`) e é registrado sozinho por `uhGarante` quando as regras chegarem; quem já tinha cadastro só recebe a tela do @ depois disso.
+- Correção (20/12/2026, print do Roger): no iPhone, o campo do @ mostrava o contorno de foco deslocado e o campo interno passava da borda. O contorno agora fica no campo inteiro (`.uh-w:focus-within`) e o campo interno não tem contorno próprio nem largura fixa.
 - A caixa "Mostrar minha foto de perfil nos comentários" saiu: a foto aparece sempre (`avPref` fixo em '1').
 
 ## Atualização de 20/12/2026 (respostas em vários níveis, foto automática e notificações), com regras novas no Firestore
