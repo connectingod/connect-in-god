@@ -2,6 +2,10 @@
 
 Registro das mudanças já publicadas, por data. O guia de trabalho fica em `CLAUDE.md`; aqui fica o que já foi feito, para consulta. Cada nova publicação com mudança visível acrescenta uma entrada aqui e um item em `NOVIDADES` no index.html.
 
+## Atualização de 20/12/2026 (painel de usuários renovado), sem mudança no Firestore
+
+- Pedido do Roger, a partir das sugestões: quadros de resumo (`#ad-k`: pessoas, ativas hoje, 7 dias, média do mês), barras de conta Google e versão (`#ad-bars`), relatório do mês em 3 quadros (`#ad-g`), bloco "Precisam de atenção" (3 dias ou mais sem abrir, `#ad-att`), busca por nome, apelido ou @ (`#ad-q`), ordenação (`#ad-o`: último acesso, XP, sequência, nome), filtros com contagem (`#ad-f`, `ADM_F`: todos, ativos hoje, afastados 7+ dias, sem conta Google, desatualizado, com moderação), lista `.au` com foto (`avatares`, cache `PVS.av`), medalha do nível, sequência e bolinha de atividade (verde hoje, amarela 1 a 6 dias, cinza 7+), e detalhes na folha `#adp-sh` (`rAdp`) com abas Resumo, Mês, Conta (UID, remover registro) e Moderação. Estado em `ADM`, `admQ`, `admF`, `admO`, `admP`, `admTab`; `loadAdm` busca e `rAdm` desenha. Só leitura de dados que o painel já recebia. Sem novidade no sininho (só o admin vê).
+
 ## Atualização de 20/12/2026 (preferências na conta), sem mudança no Firestore
 
 - Pedido do Roger: velocidade da voz (`ouR`), "Não mostrar de novo" do aviso do silencioso (`ouSil`) e letra do modo pregação (`prgFs`) passam a ficar em `S.prefs` (vai no backup Google), além do aparelho. Funções `prefGet` (lê `S.prefs`, senão o aparelho, e migra), `prefSet` e `prefSync` (chamada em `render`, também depois de restaurar). Tema e tamanho da letra da leitura já estavam na conta (`S.prof.tema`, `S.prof.fs`). A voz do narrador continua só no aparelho. A música instrumental não guarda escolha (a pessoa escolhe a cada vez). Novidade `n20261220pf`.
