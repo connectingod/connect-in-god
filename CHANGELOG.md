@@ -16,6 +16,13 @@ Registro das mudanças já publicadas, por data. O guia de trabalho fica em `CLA
 - Versículo do dia revisado: trechos que dependiam do contexto viraram faixas.
 - Palavra da semana: vídeo de 14/12 no ar até 31/12/2026 às 22h.
 
+## Atualização de 20/12/2026 (respostas em vários níveis, foto automática e notificações), com regras novas no Firestore
+
+- Pedidos do Roger: foto sem pedir permissão, responder também às respostas e aviso para quem recebe curtida ou resposta.
+- Foto: aparece por padrão (`avPref` só é '0' se a pessoa desligar a caixa; `avPerg` saiu). `avSync` roda ao entrar com Google, ao comentar e ao trocar ou remover a foto.
+- Respostas: `pai` = comentário respondido (qualquer nível) e `raiz` = comentário principal (`cRaiz`, que aceita as respostas antigas só com `pai`). A conversa aparece num só recuo abaixo do principal, com "@Nome" quando a resposta é a outra resposta. O admin, ao apagar o principal, apaga a conversa toda.
+- Notificações: `notificacoes/{uid}/itens/{id}` `{tipo:'curtida'|'resposta', de, nome, pid, cid, rid, trecho, at}`, criadas por quem curte (`c_<cid>_<uid>`, apagada ao descurtir) ou responde (`r_<rid>`). As regras conferem que a curtida ou a resposta existe e que o comentário é do destinatário. O app busca ao entrar, ao voltar para o app e a cada 2 min (`ntFetch`); curtidas do mesmo comentário se agrupam ("Lucas e mais 1 pessoa curtiram"), aparecem no topo da aba Avisos do sininho, contam no número vermelho e abrem o comentário ao tocar (`PVS.alvo`). Avisos com mais de 30 dias são apagados pelo próprio dono. Não há notificação fora do app (exigiria o plano pago Blaze do Firebase).
+
 ## Atualização de 20/12/2026 (curtidas, respostas e foto nos comentários), com regras novas no Firestore
 
 - Pedido do Roger: nos comentários da Palavra da semana, curtir comentários, responder (um nível só) e foto de perfil ao lado do apelido.

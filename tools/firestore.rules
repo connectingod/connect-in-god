@@ -102,15 +102,20 @@ service cloud.firestore {
       }
       match /comentarios/{cid} {
         allow read: if request.auth != null;
-        // pai (20/12/2026): resposta a um comentário, só um nível (o pai precisa existir e não ser resposta)
+        // respostas (20/12/2026): pai = comentário respondido (qualquer nível), raiz = comentário principal da conversa
         allow create: if isGoogle()
           && !semComentar()
-          && request.resource.data.keys().hasOnly(['uid','nome','texto','at','pai'])
-          && (!('pai' in request.resource.data)
+          && request.resource.data.keys().hasOnly(['uid','nome','texto','at','pai','raiz'])
+          && ((!('pai' in request.resource.data) && !('raiz' in request.resource.data))
             || (request.resource.data.pai is string
               && request.resource.data.pai.size() <= 40
+              && request.resource.data.raiz is string
+              && request.resource.data.raiz.size() <= 40
               && exists(/databases/$(database)/documents/palavras/$(pid)/comentarios/$(request.resource.data.pai))
-              && !('pai' in get(/databases/$(database)/documents/palavras/$(pid)/comentarios/$(request.resource.data.pai)).data)))
+              && exists(/databases/$(database)/documents/palavras/$(pid)/comentarios/$(request.resource.data.raiz))
+              && !('pai' in get(/databases/$(database)/documents/palavras/$(pid)/comentarios/$(request.resource.data.raiz)).data)
+              && (request.resource.data.pai == request.resource.data.raiz
+                || get(/databases/$(database)/documents/palavras/$(pid)/comentarios/$(request.resource.data.pai)).data.get('raiz', get(/databases/$(database)/documents/palavras/$(pid)/comentarios/$(request.resource.data.pai)).data.get('pai', '')) == request.resource.data.raiz)))
           && request.resource.data.uid == request.auth.uid
           && request.resource.data.nome is string
           && request.resource.data.nome.size() >= 1
@@ -123,7 +128,7 @@ service cloud.firestore {
           || (request.auth != null && resource.data.uid == request.auth.uid);
       }
     }
-    // avatares (20/12/2026): foto pequena (96 px) para os comentários, só com permissão da pessoa
+    // avatares (20/12/2026): foto pequena (96 px) da pessoa nos comentários; sai se ela desligar a opção ou remover a foto
     match /avatares/{uid} {
       allow read: if request.auth != null;
       allow create, update: if isGoogle()
@@ -136,6 +141,40 @@ service cloud.firestore {
         && request.resource.data.at is int;
       allow delete: if isAdmin()
         || (request.auth != null && request.auth.uid == uid);
+    }
+    // notificacoes (20/12/2026): avisos de curtida e resposta no sininho; cria quem curtiu ou respondeu, lê e apaga o dono
+    match /notificacoes/{uid}/itens/{nid} {
+      allow read: if request.auth != null && request.auth.uid == uid;
+      allow delete: if isAdmin()
+        || (request.auth != null && (request.auth.uid == uid || resource.data.de == request.auth.uid));
+      allow create: if isGoogle()
+        && !bloqueado()
+        && request.auth.uid != uid
+        && request.resource.data.keys().hasOnly(['tipo','de','nome','pid','cid','rid','trecho','at'])
+        && request.resource.data.keys().hasAll(['tipo','de','nome','pid','cid','at'])
+        && request.resource.data.de == request.auth.uid
+        && request.resource.data.nome is string
+        && request.resource.data.nome.size() >= 1
+        && request.resource.data.nome.size() <= 30
+        && request.resource.data.pid is string
+        && request.resource.data.pid.size() <= 60
+        && request.resource.data.cid is string
+        && request.resource.data.cid.size() <= 40
+        && request.resource.data.get('trecho', '') is string
+        && request.resource.data.get('trecho', '').size() <= 90
+        && request.resource.data.at is int
+        && exists(/databases/$(database)/documents/palavras/$(request.resource.data.pid)/comentarios/$(request.resource.data.cid))
+        && get(/databases/$(database)/documents/palavras/$(request.resource.data.pid)/comentarios/$(request.resource.data.cid)).data.uid == uid
+        && ((request.resource.data.tipo == 'curtida'
+            && nid == 'c_' + request.resource.data.cid + '_' + request.auth.uid
+            && exists(/databases/$(database)/documents/palavras/$(request.resource.data.pid)/ccurtidas/$(request.resource.data.cid + '_' + request.auth.uid)))
+          || (request.resource.data.tipo == 'resposta'
+            && request.resource.data.rid is string
+            && request.resource.data.rid.size() <= 40
+            && nid == 'r_' + request.resource.data.rid
+            && exists(/databases/$(database)/documents/palavras/$(request.resource.data.pid)/comentarios/$(request.resource.data.rid))
+            && get(/databases/$(database)/documents/palavras/$(request.resource.data.pid)/comentarios/$(request.resource.data.rid)).data.uid == request.auth.uid
+            && get(/databases/$(database)/documents/palavras/$(request.resource.data.pid)/comentarios/$(request.resource.data.rid)).data.pai == request.resource.data.cid));
     }
     match /backups/{uid} {
       allow read, delete: if request.auth != null
