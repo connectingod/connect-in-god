@@ -3639,9 +3639,34 @@ function retroData(m){
   const ds=[...new Set(S.days)].filter(d=>d.startsWith(`2027-${pad(m+1)}`)).sort();let best=0,run=0,prev=null;ds.forEach(d=>{const t=new Date(d+'T12:00').getTime();run=prev&&t-prev<1.5*864e5?run+1:1;best=Math.max(best,run);prev=t});
   const jj=S.jej.filter(j=>{const d=new Date(j.ini);return d.getFullYear()===2027&&d.getMonth()===m});
   const pr=S.preg.filter(p=>(p.data||'').startsWith(`2027-${pad(m+1)}`));
-  return {lid:lid.length,tot:ids.length,caps,notas,best,livros:S.books.filter(b=>b.m===m&&b.s==='Lido').length,jej:jj.length,horas:Math.round(jj.reduce((a,j)=>a+(j.fim-j.ini),0)/36e5),preg:pr.length,dec:pr.reduce((a,p)=>a+(+p.ac||0),0)};
+  const db=doneBooks(),ult={};PLAN.forEach((p,i)=>p.forEach(([b])=>{ult[b]=i}));const bib=db.filter((d,b)=>d&&ult[b]!==undefined&&dayDate(ult[b]).getMonth()===m).length;
+  const pvm=(S.pv||[]).filter(v=>(v.at||'').startsWith(`2027-${pad(m+1)}`)).length,livros=S.books.filter(b=>b.m===m&&b.s==='Lido').length;
+  const r={lid:lid.length,tot:ids.length,caps,notas,best,livros,bib,jej:jj.length,horas:Math.round(jj.reduce((a,j)=>a+(j.fim-j.ini),0)/36e5),preg:pr.length,dec:pr.reduce((a,p)=>a+(+p.ac||0),0)};
+  r.xp=r.lid*10+r.notas*5+r.livros*30+r.jej*25+r.preg*20+r.bib*40+pvm*5;return r;
 }
-const retroStats=d=>[['Dias de leitura',`${d.lid}/${d.tot}`],['Capítulos lidos',d.caps],['Maior sequência',d.best],['Anotações',d.notas],['Livros lidos',d.livros],['Jejuns',d.jej+(d.horas?` (${d.horas}h)`:'')],...(S.preg.length?[['Pregações',d.preg],['Aceitaram Jesus',d.dec]]:[])];
+/* retrospectiva (20/12/2026, pedido do Roger): sem números zerados; [rótulo, valor, ícone, número] */
+const retroStats=d=>[['Dias de leitura',`${d.lid}/${d.tot}`,'cal',1],['XP no mês',d.xp.toLocaleString('pt-BR'),'xp',d.xp],['Maior sequência',`${d.best} ${d.best===1?'dia':'dias'}`,'fogo',d.best],['Capítulos lidos',d.caps,'cap',d.caps],['Anotações',d.notas,'nota',d.notas],['Livros da Bíblia concluídos',d.bib,'selo',d.bib],['Livros lidos',d.livros,'livro',d.livros],['Jejuns',d.jej+(d.horas?` · ${d.horas} h`:''),'jej',d.jej],...(S.preg.length?[['Pregações',d.preg,'mic',d.preg],['Aceitaram Jesus',d.dec,'cruz',d.dec]]:[])].filter(x=>x[3]);
+const RT_IC={cal:'M4 6h16v14H4zM4 10h16M8 3v5M16 3v5',xp:'M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z',fogo:'M12 3c1 4 5 5.5 5 10a5 5 0 0 1-10 0c0-2.5 1.5-3.5 2-5 1 1.5 1.5 2.5 3 2.5 0-3-1-5 0-7.5z',cap:'M3 5h6a3 3 0 0 1 3 3v12a2.5 2.5 0 0 0-2.5-2.5H3zM21 5h-6a3 3 0 0 0-3 3v12a2.5 2.5 0 0 1 2.5-2.5H21z',nota:'M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4',selo:'M12 3l2.3 1.7 2.8-.2.9 2.7 2.3 1.6-.9 2.7.9 2.7-2.3 1.6-.9 2.7-2.8-.2L12 21l-2.3-1.7-2.8.2-.9-2.7-2.3-1.6.9-2.7-.9-2.7 2.3-1.6.9-2.7 2.8.2zM8.5 12l2.5 2.5 4.5-5',livro:'M5 4h11a2 2 0 0 1 2 2v14H7a2 2 0 0 1-2-2zM5 18a2 2 0 0 1 2-2h11',jej:'M12 8v5l3 2M9 2h6M12 4a9 9 0 1 0 0 18 9 9 0 0 0 0-18z',mic:'M9 3h6v10H9zM5 11a7 7 0 0 0 14 0M12 18v3M8 21h8',cruz:'M12 3v18M6 8h12'};
+async function retroCard(m){const d=retroData(m),st=retroStats(d).filter(x=>x[2]!=='cal'),av=await cardAv(),nome=(nm()||String(S.prof.full||'').trim().split(/\s+/)[0]||'').slice(0,40),mes=MESES[m].toLowerCase();
+  const url=await drawCard(x=>{
+    const glass=(X,Y,W,H,R)=>{x.fillStyle='rgba(255,255,255,.15)';x.beginPath();x.roundRect?x.roundRect(X,Y,W,H,R):x.rect(X,Y,W,H);x.fill();x.strokeStyle='rgba(255,255,255,.22)';x.lineWidth=2;x.stroke()};
+    const ico=(k,X,Y,z)=>{x.save();x.translate(X,Y);x.scale(z/24,z/24);x.strokeStyle='#ffc83a';x.lineWidth=2;x.lineCap='round';x.lineJoin='round';x.stroke(new Path2D(RT_IC[k]));x.restore()};
+    let y0=150;if(nome){cardHead(x,av,nome,`Retrospectiva de ${mes} de 2027`);y0=320}
+    x.fillStyle='#fff';x.font='800 96px Outfit, sans-serif';x.fillText(cardFit(x,`Meu ${mes}`,900),90,y0+110);x.fillText('com Deus',90,y0+210);
+    const L=st.slice(0,9),cols=L.length>6?3:2,gw=30,tw=(900-gw*(cols-1))/cols,th=cols===3?190:200,nr=Math.ceil(L.length/cols),blk=250+(nr?40+nr*th+(nr-1)*26:0);
+    const hy=y0+250+Math.max(0,Math.min(160,(1610-(y0+250)-blk)/2)),pc=d.tot?Math.round(d.lid/d.tot*100):0;glass(90,hy,900,250,36);
+    const cx=230,cy=hy+125,r=88;x.lineWidth=24;x.lineCap='round';x.strokeStyle='rgba(255,255,255,.25)';x.beginPath();x.arc(cx,cy,r,0,7);x.stroke();
+    if(pc){x.strokeStyle='#ffc83a';x.beginPath();x.arc(cx,cy,r,-Math.PI/2,-Math.PI/2+Math.PI*2*pc/100);x.stroke()}
+    x.fillStyle='#fff';x.textAlign='center';x.font='800 50px Outfit, sans-serif';x.fillText(pc+'%',cx,cy+17);x.textAlign='left';
+    x.font='800 78px Outfit, sans-serif';x.fillText(`${d.lid} de ${d.tot}`,370,hy+120);x.font='600 36px Outfit, sans-serif';x.fillStyle='rgba(255,255,255,.92)';x.fillText('dias de leitura no mês',370,hy+172);
+    const ty=hy+250+40;
+    L.forEach(([l,v,k],i)=>{const c=i%cols,rw=Math.floor(i/cols),nl=rw===nr-1?L.length-rw*cols:cols,tw2=(900-gw*(nl-1))/nl,X=90+c*(tw2+gw),Y=ty+rw*(th+26);l=l==='Livros da Bíblia concluídos'?'Livros da Bíblia':l;glass(X,Y,tw2,th,30);
+      x.fillStyle='rgba(255,200,58,.16)';x.beginPath();x.arc(X+52,Y+52,30,0,7);x.fill();ico(k,X+34,Y+34,36);
+      x.fillStyle='#fff';const fv=cols===3?54:62;x.font=`800 ${fv}px Outfit, sans-serif`;x.fillText(cardFit(x,String(v),tw2-40),X+28,Y+th-58);
+      x.fillStyle='rgba(255,255,255,.9)';x.font=`600 ${cols===3?24:28}px Outfit, sans-serif`;x.fillText(cardFit(x,l,tw2-40),X+28,Y+th-22)});
+  },true);
+  showCard(url,'')}
+
 function rRetro(){
   const n=now0(),e=$('r-box');rm=pm;
   const aberto=n.getFullYear()>2027||(n.getFullYear()===2027&&n.getMonth()>=rm);
@@ -3692,7 +3717,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
     setTimeout(()=>{at.lida=Date.now();ctLida=at.id;save('cartas',100);rCarta();rCartas()},l?700:0)}
 });
 function abrirRetro(m){pm=m;rPlano();rRetro();show('plano');setTimeout(()=>$('r-box').scrollIntoView({behavior:'smooth',block:'start'}),250)}
-document.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='r-card'){const d=retroData(rm),st=retroStats(d);const url=await drawCard(x=>{x.fillStyle='#fff';x.font='600 44px Outfit, sans-serif';x.fillText(nm()?`${nm()}, este foi`:'Este foi',90,330);x.font='800 104px Outfit, sans-serif';x.fillText(`Meu ${MESES[rm].toLowerCase()}`,90,450);x.fillText('com Deus',90,560);st.forEach(([l,v],k)=>{const col=k%2,row=Math.floor(k/2),px=90+col*470,py=720+row*190;x.fillStyle='rgba(255,255,255,.16)';x.fillRect(px,py,440,160);x.fillStyle='#ffc83a';x.font='800 72px Outfit, sans-serif';x.fillText(String(v),px+28,py+86);x.fillStyle='#fff';x.font='600 32px Outfit, sans-serif';x.fillText(l,px+28,py+134)})});showCard(url,'')}});
+document.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='r-card'){retroCard(rm)}});
 function retroPrompt(){
   const n=now0();if(n.getFullYear()!==2027||n.getMonth()===0||n.getDate()>7)return;const m=n.getMonth()-1,k='cig-retro-'+m;
   try{if(localStorage.getItem(k))return;localStorage.setItem(k,'1')}catch(e){return}
@@ -4015,6 +4040,7 @@ $('nt-l').addEventListener('click',async e=>{const b=e.target.closest('.nt-it');
 /* ---------- novidades (sininho) ---------- */
 // Para avisar algo novo: acrescente no topo desta lista e publique. id único; tipo 'att' (atualização) ou 'aviso'.
 const NOVIDADES=[
+  {id:'n20261220rt',d:'2026-12-20',tipo:'att',t:'Nova imagem da retrospectiva do mês',l:['A imagem da retrospectiva ganhou visual novo: sua foto e seu apelido no topo, um anel com os dias de leitura do mês e os outros números em quadros com ícones.','Agora aparecem também o XP do mês e os livros da Bíblia concluídos. Números zerados não aparecem.']},
   {id:'n20261220cd',d:'2026-12-20',tipo:'att',t:'Cards de versículo com sua foto e seu nome',l:['Os cards para compartilhar o versículo do dia, o seu versículo de vida e os versículos da leitura agora mostram no topo a sua foto de perfil e o seu apelido.','O visual também ficou novo: fundo em degradê, texto sempre bem legível e o crédito da tradução mais fácil de ler.']},
   {id:'n20261220rv',d:'2026-12-20',tipo:'att',t:'Novo visual das Recomendações de livros',l:['As Recomendações de livros ganharam cor própria, em verde, para não se confundirem com a Palavra da semana na tela Hoje.','Em Perfil › Vídeos salvos há dois botões: um para os vídeos salvos da Palavra da semana e outro para as Recomendações de livros.']},
   {id:'n20261220vs',d:'2026-12-20',tipo:'att',t:'Vídeos salvos e recomendações com curtidas',l:['Perfil › Vídeos salvos agora mostra só os vídeos que você salvou, em duas partes: Palavra da semana e Recomendações de livros.','Os vídeos de Recomendações de livros também podem ser curtidos, comentados e salvos, como os da Palavra da semana.']},
@@ -4216,7 +4242,7 @@ $('o-list').addEventListener('click',e=>{const b=e.target.closest('button');if(!
 /* ---------- modo de teste e cópia de segurança ---------- */
 {let tx=false;try{tx=localStorage.getItem('cig-testb-x')==='1'}catch(e){}$('h-test').hidden=TI>=0||tx;$('h-test-x').onclick=()=>{$('h-test').hidden=true;try{localStorage.setItem('cig-testb-x','1')}catch(e){}}}
 /* ---------- atualização automática ---------- */
-const APP_V='20261220220008';
+const APP_V='20261220221114';
 async function checkUpd(){
   if(APP_V==='dev'||!/^https?:/.test(location.protocol))return;
   try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const {v}=await r.json();

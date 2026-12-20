@@ -2,6 +2,10 @@
 
 Registro das mudanças já publicadas, por data. O guia de trabalho fica em `CLAUDE.md`; aqui fica o que já foi feito, para consulta. Cada nova publicação com mudança visível acrescenta uma entrada aqui e um item em `NOVIDADES` no index.html.
 
+## Atualização de 20/12/2026 (imagem da retrospectiva), sem mudança no Firestore
+
+- Pedido do Roger: imagem da retrospectiva no visual novo (degradê, foto e apelido, círculo menor), anel com a porcentagem de dias lidos, quadros arredondados de vidro com ícones, números zerados escondidos, "3 · 36 h" nos jejuns e dois números novos: XP no mês e livros da Bíblia concluídos. Os quadros se ajustam a 2 ou 3 colunas e ficam centralizados.
+
 ## Atualização de 20/12/2026 (cards de versículo com foto e nome), sem mudança no Firestore
 
 - Pedido do Roger: cards do versículo do dia, do versículo de vida e dos versículos da leitura com a foto de perfil (ou a inicial) e o apelido no topo, de forma automática, mais uma linha com o tipo ("Versículo do dia · 20 de dezembro", "Meu versículo de vida", "Um versículo da minha leitura"). Fundo em degradê a partir da cor do mês, círculo amarelo menor (o texto não passa mais sobre ele), texto distribuído entre o topo e o logo, letra maior em versículos curtos e crédito da KJA em 26 px, quebrado em linhas e mais claro. O card da retrospectiva ficou como estava.
