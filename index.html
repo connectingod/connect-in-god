@@ -967,7 +967,7 @@ html.blq-on,html.blq-on body{overflow:hidden}
 .modal,.mbox,.sheet{overscroll-behavior:contain}
 .mbox{background:var(--card);border-radius:28px;padding:28px 22px;max-width:400px;width:100%;text-align:center;animation:pop .35s ease}
 @keyframes pop{from{transform:scale(.9);opacity:0}}
-.mbox svg{width:96px;height:96px}.mbox h3{font-size:24px;margin:10px 0 8px}.mbox p{color:var(--mute);margin:0 0 18px}
+.mbox svg{width:96px;height:96px}.cfi .bdg{transform-box:view-box;transform-origin:47px 47px;animation:cfb .5s .18s both cubic-bezier(.3,1.6,.5,1)}@keyframes cfb{from{transform:scale(0)}}@media(prefers-reduced-motion:reduce){.cfi .bdg{animation:none}}.mbox h3{font-size:24px;margin:10px 0 8px}.mbox p{color:var(--mute);margin:0 0 18px}
 .an{position:fixed;inset:0;background:rgba(10,5,10,.78);display:none;place-items:center;z-index:50;padding:20px}
 .an.on{display:grid;animation:in .25s ease}
 .an-box{position:relative;width:100%;max-width:440px}
@@ -1283,6 +1283,34 @@ const ICON={
  mudo:'<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="26" fill="#e0a000" opacity=".16"/><path d="M14 20a6 6 0 0 1 6-6h24a6 6 0 0 1 6 6v16a6 6 0 0 1-6 6H30l-9 8v-8h-1a6 6 0 0 1-6-6z" fill="none" stroke="#b07c00" stroke-width="3.5" stroke-linejoin="round"/><path d="M12 12l40 40" stroke="#b07c00" stroke-width="3.5" stroke-linecap="round"/></svg>',
  musica:'<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="26" fill="#7a5cff" opacity=".14"/><path d="M26 44V18l20-4v26" fill="none" stroke="#7a5cff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="21" cy="44" r="6" fill="#7a5cff"/><circle cx="41" cy="40" r="6" fill="#7a5cff"/></svg>',
  falta:'<svg viewBox="0 0 64 64"><path d="M32 54S8 40 8 24a12 12 0 0 1 24-4 12 12 0 0 1 24 4c0 16-24 30-24 30z" fill="#ff5a3c"/><path d="M22 26c2-4 6-5 9-3" stroke="#fff" stroke-width="3" stroke-linecap="round" fill="none"/></svg>'};
+/* Ícones das confirmações por contexto (20/12/2026): fundo suave na cor do tema do item, traço limpo e selo de ação no canto */
+const CFB={menos:['#ff5a3c','<path d="M42.5 47h9"/>'],desfaz:['#ff5a3c','<path d="M43.5 45.5h5.5a3 3 0 0 1 0 6h-3.5M43.5 45.5l2.6-2.6M43.5 45.5l2.6 2.6"/>'],ok:['#34a16f','<path d="M42.8 47.2l3 3 5.4-6"/>'],x:['#ff5a3c','<path d="M43.6 43.6l6.8 6.8M50.4 43.6l-6.8 6.8"/>']};
+const CFI=(c,g,b)=>`<svg viewBox="0 0 64 64" class="cfi"><circle cx="32" cy="32" r="29" fill="${c}" opacity=".13"/><circle cx="32" cy="32" r="21" fill="${c}" opacity=".14"/><g fill="none" stroke="${c}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">${g.replace(/\$C/g,c)}</g>${b?`<g class="bdg"><circle cx="47" cy="47" r="10" fill="${CFB[b][0]}" stroke="var(--card)" stroke-width="3"/><g fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">${CFB[b][1]}</g></g>`:''}</svg>`;
+const G_LIXO='<path d="M21 22h22M27.5 22v-2.5a2.5 2.5 0 0 1 2.5-2.5h4a2.5 2.5 0 0 1 2.5 2.5V22M24.5 22l1.6 20.5a3 3 0 0 0 3 2.8h5.8a3 3 0 0 0 3-2.8L39.5 22M29.5 28v11M34.5 28v11"/>',
+ G_CRONO='<circle cx="32" cy="35" r="12"/><path d="M28 17.5h8M32 17.5V23M41.5 25.5l2.5-2.5"/>',
+ G_NUVEM='<path d="M23 41a7 7 0 0 1-1.2-13.9A10 10 0 0 1 41 24.5 8 8 0 0 1 42 40.5"/>';
+Object.assign(ICON,{
+ cf_lixo:CFI('#ff5a3c',G_LIXO),
+ cf_leitura:CFI('#34a16f','<path d="M32 23.5c-4-3-9-4-14-3v20c5-1 10 0 14 3 4-3 9-4 14-3v-20c-5-1-10 0-14 3zM32 23.5v19.5"/>','desfaz'),
+ cf_jejum:CFI('#c9821f',G_CRONO+'<path d="M32 35v-6M32 35l4 3"/>','menos'),
+ cf_crono:CFI('#c9821f',G_CRONO+'<path d="M29 31v8M35 31v8"/>'),
+ cf_livro:CFI('#3b7be0','<path d="M22 20a3.5 3.5 0 0 1 3.5-3.5H42v27H25.5A3.5 3.5 0 0 0 22 47zM22 47a3.5 3.5 0 0 1 3.5-3.5H42M34 16.5v10l-3-2.2-3 2.2v-10"/>','menos'),
+ cf_sermao:CFI('#7a5cff','<path d="M23 16.5h12l7 7v23H23zM35 16.5v7h7M32.5 26v8M29 29.5h7M28 39h9"/>','menos'),
+ cf_pregacao:CFI('#7a5cff','<rect x="27" y="15" width="10" height="17" rx="5"/><path d="M22 28.5a10 10 0 0 0 20 0M32 38.5v6M27 44.5h10"/>','menos'),
+ cf_objetivo:CFI('#14a3a3','<circle cx="30" cy="34" r="12"/><circle cx="30" cy="34" r="6"/><path d="M30 34l11-11M36.5 19.5h5v5"/><circle cx="30" cy="34" r="1.2" fill="$C"/>','menos'),
+ cf_foto:CFI('#e0508f','<rect x="17.5" y="20" width="29" height="23" rx="4.5"/><circle cx="26" cy="28" r="2.6"/><path d="M17.5 39l8.5-7.5 6 5 5-4 9.5 7.5"/>','menos'),
+ cf_fperfil:CFI('#e0508f','<circle cx="32" cy="26.5" r="6.5"/><path d="M20.5 45c1.6-6.5 6.2-9.5 11.5-9.5s9.9 3 11.5 9.5"/>','menos'),
+ cf_coment:CFI('#3b7be0','<path d="M18.5 22a4 4 0 0 1 4-4h19a4 4 0 0 1 4 4v13a4 4 0 0 1-4 4h-12l-7 6v-6a4 4 0 0 1-4-4zM24.5 26h15M24.5 31h9"/>','x'),
+ cf_denuncia:CFI('#e0a000','<path d="M22 46.5V17M22 18.5h19l-3.5 6.5 3.5 6.5H22"/>'),
+ cf_sair:CFI('#8a8fa3','<path d="M30 17h-6.5a2.5 2.5 0 0 0-2.5 2.5v25a2.5 2.5 0 0 0 2.5 2.5H30M36 24l8 8-8 8M44 32H28"/>'),
+ cf_restaurar:CFI('#2f9bd6',G_NUVEM+'<path d="M32 29v15M27 39.5l5 5 5-5"/>'),
+ cf_nuvemoff:CFI('#2f9bd6',G_NUVEM+'<path d="M19 19l26 26"/>'),
+ cf_aparelho:CFI('#2f9bd6','<rect x="23.5" y="15" width="17" height="31" rx="4"/><path d="M30 41h4"/>','ok'),
+ cf_pessoa:CFI('#3b7be0','<circle cx="32" cy="26.5" r="6.5"/><path d="M20.5 45c1.6-6.5 6.2-9.5 11.5-9.5s9.9 3 11.5 9.5"/>','menos'),
+ cf_desbloq:CFI('#34a16f','<rect x="21.5" y="30" width="21" height="15" rx="3.5"/><path d="M26.5 30v-5a6 6 0 0 1 11.3-2.8M32 36v3"/>'),
+ cf_fala:CFI('#34a16f','<path d="M18.5 22a4 4 0 0 1 4-4h19a4 4 0 0 1 4 4v13a4 4 0 0 1-4 4h-12l-7 6v-6a4 4 0 0 1-4-4zM24.5 26h15M24.5 31h9"/>','ok'),
+ cf_mensagem:CFI('#ff5a3c','<rect x="17" y="20" width="30" height="22" rx="4"/><path d="M18 22.5l14 10 14-10"/>','x'),
+});
 const MARCOS=[[3,'semente','Semente','3 dias seguidos · Marcos 4:20'],[5,'raizes','Raízes','5 dias seguidos · Colossenses 2:7'],[7,'broto','Primeira semana','7 dias seguidos · Marcos 4:27'],[15,'lampada','Lâmpada para os pés','15 dias seguidos · Salmos 119:105'],[21,'chama','Chama acesa','21 dias seguidos · Levítico 6:13'],[30,'pomba','Pomba','30 dias seguidos · Mateus 3:16'],[40,'deserto','Deserto vencido','40 dias seguidos · Mateus 4:2'],[50,'duas','Pentecostes','50 dias seguidos · Atos 2:1-3'],[100,'ancora','Âncora firme','100 dias seguidos · Hebreus 6:19'],[150,'estrela','Estrela','150 dias seguidos · Daniel 12:3'],[200,'trofeu','Prêmio da corrida','200 dias seguidos · 1 Coríntios 9:24'],[365,'coroa','Ano inteiro','365 dias seguidos · 2 Timóteo 4:7-8']];/* ordem revista em 19/12/2026: crescimento (semente, raízes, broto), luz e fogo, Espírito, perseverança e a coroa no fim */
 
 const $=id=>document.getElementById(id);
@@ -1375,7 +1403,7 @@ async function loadAdm(){
       const mes=(()=>{const x=r.meses&&r.meses[mk];const nm=MESES[M-1];if(!x)return `<div class="adm-sep"><b>${nm}:</b> nenhuma leitura registrada.</div>`;const base=x.e||x.f;return `<div class="adm-sep"><b>${nm}:</b><br>Leituras: ${esc(x.l)} de ${esc(base)}${x.e&&x.e<x.f?' até hoje':''} (${pct(x.l,base)}%) · ${esc(x.c)} capítulos<br>Dias em que leu: ${esc(x.d)} · Maior sequência: ${esc(x.s)} dia(s)</div>`})();
       return `<div class="card adm-c${op?' open':''}"><b class="adm-n">${esc(nome)}</b>${r.apelido?`<div class="lbl">Chamado de: ${esc(r.apelido)}</div>`:''}<div class="adm-r"><span class="adm-lv" style="background:${(LVS[Math.max(0,(r.nivel||1)-1)]||LVS[0])[0]}">Nível ${esc(r.nivel||1)}${lv?' · '+esc(lv[1]):''}</span><span class="lbl">Último acesso: ${esc(quando(r.ultimo))}</span>${r.conta==='anonima'?'<span class="lbl" style="color:#ff6b5a;font-weight:700">Sem conta Google</span>':''}${r.versao&&r.versao!==APP_V?'<span class="lbl" style="font-weight:700">App desatualizado</span>':''}${modTag(r.id)}</div><button class="adm-x" data-adx="${esc(r.id)}" aria-expanded="${op}" type="button"><span>${op?'Ocultar detalhes':'Ver detalhes'}</span><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="adm-d"${op?'':' hidden'}><div class="lbl" style="line-height:1.6">Leituras concluídas: ${esc(r.leituras||0)} · Sequência: ${esc(r.seq||0)} dia(s)<br>XP: ${esc((r.xp||0).toLocaleString('pt-BR'))} · Aparelho: ${esc(r.aparelho||'–')}<br>Conta Google: ${r.conta==='google'?'conectada'+(r.email?` (${esc(r.email)})`:''):r.conta==='anonima'?'<b style="color:#ff6b5a">ainda não conectou</b>':'sem informação (versão antiga do app)'}<br>Versão do app: ${r.versao?esc(verTxt(r.versao))+(r.versao===APP_V?' (a mais recente)':' (desatualizada)'):'anterior a 19/12/2026'}${r.personagem?'<br>Personagem favorito: '+esc(r.personagem):''}<br>Começou em: ${esc(r.inicio?new Date(r.inicio).toLocaleDateString('pt-BR'):'–')}</div><div class="adm-uid"><span>UID: <code>${esc(r.id)}</code></span><button type="button" data-aduid="${esc(r.id)}">Copiar</button></div>${mes}${admModHTML(r.id,nome)}<button class="btn" data-adrm="${esc(r.id)}" data-nm="${esc(nome)}" style="width:100%;margin-top:12px">Remover registro</button></div></div>`}).join('');
     L.querySelectorAll('[data-adx]').forEach(b=>b.onclick=()=>{const id=b.dataset.adx,c=b.closest('.adm-c'),o=!admOpen.has(id);if(o)admOpen.add(id);else admOpen.delete(id);c.classList.toggle('open',o);c.querySelector('.adm-d').hidden=!o;b.setAttribute('aria-expanded',o);b.firstChild.textContent=o?'Ocultar detalhes':'Ver detalhes'});
-    L.querySelectorAll('[data-adrm]').forEach(b=>b.onclick=()=>modal('falta','Remover este registro?',`O registro de ${b.dataset.nm} sai do painel. Os dados no celular da pessoa não são apagados. Se ela abrir o app de novo, volta a aparecer.`,'Remover',async()=>{try{await F.deleteDoc(F.doc(F.fs,'members',b.dataset.adrm));toast('Registro removido')}catch(e){toast('Não foi possível remover.')}loadAdm()},true));
+    L.querySelectorAll('[data-adrm]').forEach(b=>b.onclick=()=>modal('cf_pessoa','Remover este registro?',`O registro de ${b.dataset.nm} sai do painel. Os dados no celular da pessoa não são apagados. Se ela abrir o app de novo, volta a aparecer.`,'Remover',async()=>{try{await F.deleteDoc(F.doc(F.fs,'members',b.dataset.adrm));toast('Registro removido')}catch(e){toast('Não foi possível remover.')}loadAdm()},true));
   }catch(e){L.innerHTML='<div class="card lbl">Não foi possível carregar a lista agora. Tente de novo em instantes.</div>'}
 }
 /* ---------- sugestões e caixa de mensagens ---------- */
@@ -1442,7 +1470,7 @@ function rMsg(){const L=$('mg-list'),st=r=>r.status||'nova',cnt=k=>mgRows.filter
     return `<div class="card${s==='nova'?' mgnova':''}"><div class="top2"><div><b>${esc(r.nome||'Sem nome')}</b>${r.apelido?`<div class="lbl">Chamado de: ${esc(r.apelido)}</div>`:''}</div><span class="sgk ${t}">${esc(SG_T[t])}</span></div><div class="lbl" style="margin-top:6px">${esc(quando(r.at))} · ${esc(r.aparelho||'–')}</div><p class="mgc">${esc(r.texto||'')}</p>${mgExtra(r)}${mgRespHTML(r)}<div class="row" style="gap:8px">${bts}</div>${s==='arquivada'?`<button class="btn line" data-mgx="${esc(r.id)}" style="width:100%;margin-top:8px;min-height:44px;font-size:14px;color:var(--mute)">Apagar mensagem</button>`:''}</div>`}).join('');
   L.querySelectorAll('[data-mga]').forEach(b=>b.onclick=async()=>{const F=FB(),id=b.dataset.mgi,a=b.dataset.mga;b.disabled=true;
     try{const ok=await Promise.race([F.setDoc(F.doc(F.fs,'feedback',id),{status:a},{merge:true}).then(()=>true),new Promise(r=>setTimeout(()=>r(false),10000))]);if(!ok)throw 0;const r=mgRows.find(x=>x.id===id);if(r)r.status=a;rMsg()}catch(e){b.disabled=false;toast('Não foi possível atualizar a mensagem.')}});
-  L.querySelectorAll('[data-mgx]').forEach(b=>b.onclick=()=>modal('falta','Apagar esta mensagem?','A mensagem será apagada para sempre.','Apagar',async()=>{const F=FB(),id=b.dataset.mgx;try{await F.deleteDoc(F.doc(F.fs,'feedback',id));mgRows=mgRows.filter(x=>x.id!==id);rMsg();toast('Mensagem apagada')}catch(e){toast('Não foi possível apagar.')}},true));}
+  L.querySelectorAll('[data-mgx]').forEach(b=>b.onclick=()=>modal('cf_mensagem','Apagar esta mensagem?','A mensagem será apagada para sempre.','Apagar',async()=>{const F=FB(),id=b.dataset.mgx;try{await F.deleteDoc(F.doc(F.fs,'feedback',id));mgRows=mgRows.filter(x=>x.id!==id);rMsg();toast('Mensagem apagada')}catch(e){toast('Não foi possível apagar.')}},true));}
 $('mg-f').onclick=e=>{const b=e.target.closest('button');if(b&&b.dataset.mf){mgF=b.dataset.mf;rMsg()}};
 $('mg-up').onclick=loadMsg;
 /* ---------- moderação (20/12/2026, pedido do Roger) ----------
@@ -1490,7 +1518,7 @@ function modUi(){const b=modBlq();$('blq').hidden=!b;document.documentElement.cl
   if(b){rBlq();try{mfOff()}catch(e){}try{ouStop()}catch(e){}}
   try{if(curV==='sug')rSug();if($('pvc-sh').classList.contains('on'))rPvc();if($('rv-sh').classList.contains('on'))rRv()}catch(e){}}
 function rBlq(){const m=MOD||{};$('blq-d').textContent=m.at?'Desde '+dataHora(m.at):'';$('blq-m').innerHTML=`<small>Motivo</small>${esc(m.motivo||'Não informado')}`;$('blq-rv').innerHTML=rvHTML('blq')}
-$('blq-out').onclick=()=>modal('falta','Sair da conta?','Você volta para a tela de entrada do app.','Sair',async()=>{const F=FB();try{await F.signOut(F.auth)}catch(e){}MOD=null;try{localStorage.removeItem(MOD_C)}catch(e){}modUi();try{gateEval()}catch(e){}},'Cancelar');
+$('blq-out').onclick=()=>modal('cf_sair','Sair da conta?','Você volta para a tela de entrada do app.','Sair',async()=>{const F=FB();try{await F.signOut(F.auth)}catch(e){}MOD=null;try{localStorage.removeItem(MOD_C)}catch(e){}modUi();try{gateEval()}catch(e){}},'Cancelar');
 /* pedido de nova avaliação: mensagem ao suporte com tipo 'revisao' (permitida mesmo com bloqueio ou silêncio) */
 const rvRows=()=>(sgRows||[]).filter(r=>r.tipo==='revisao');
 function rvHTML(k){const rows=rvRows(),pend=rows.find(r=>!r.resp&&(r.status||'nova')==='nova');
@@ -1535,8 +1563,8 @@ document.addEventListener('click',async e=>{
   const s=e.target.closest('[data-mds]'),b=e.target.closest('[data-mdb]'),u=e.target.closest('[data-mdu]'),c=e.target.closest('[data-mdc]');
   if(s)return mdAbrir('silencio',s.dataset.mds,s.dataset.nm);
   if(b)return mdAbrir('bloqueio',b.dataset.mdb,b.dataset.nm);
-  if(u){const uid=u.dataset.mdu,nm=u.dataset.nm,bl=modEst(uid)==='b';return modal('falta',bl?'Desbloquear o acesso?':'Retirar o silenciamento?',bl?`${nm} volta a usar o app normalmente e recebe um aviso no sininho.`:`${nm} volta a poder comentar e enviar mensagens e recebe um aviso no sininho.`,bl?'Desbloquear':'Retirar',async()=>{const F=FB();try{await F.deleteDoc(F.doc(F.fs,'moderacao',uid));delete modRows[uid];toast(bl?'Acesso liberado':'Silenciamento retirado');mdRefaz()}catch(er){toast(er&&er.code==='permission-denied'?'Falta colar as regras novas do Firestore.':'Não foi possível atualizar agora.')}},'Cancelar')}
-  if(c){const [pid,cid]=c.dataset.mdc.split('|');return modal('falta','Apagar este comentário?','Ele sai para todos que usam o app.','Apagar',async()=>{const F=FB();try{await F.deleteDoc(F.doc(F.fs,'palavras',pid,'comentarios',cid));toast('Comentário apagado');if(PVS&&PVS.id===pid){PVS.cm=PVS.cm.filter(z=>z.id!==cid);try{pvSoDraw()}catch(e2){}}}catch(er){toast('Não foi possível apagar.')}},'Cancelar')}
+  if(u){const uid=u.dataset.mdu,nm=u.dataset.nm,bl=modEst(uid)==='b';return modal(bl?'cf_desbloq':'cf_fala',bl?'Desbloquear o acesso?':'Retirar o silenciamento?',bl?`${nm} volta a usar o app normalmente e recebe um aviso no sininho.`:`${nm} volta a poder comentar e enviar mensagens e recebe um aviso no sininho.`,bl?'Desbloquear':'Retirar',async()=>{const F=FB();try{await F.deleteDoc(F.doc(F.fs,'moderacao',uid));delete modRows[uid];toast(bl?'Acesso liberado':'Silenciamento retirado');mdRefaz()}catch(er){toast(er&&er.code==='permission-denied'?'Falta colar as regras novas do Firestore.':'Não foi possível atualizar agora.')}},'Cancelar')}
+  if(c){const [pid,cid]=c.dataset.mdc.split('|');return modal('cf_coment','Apagar este comentário?','Ele sai para todos que usam o app.','Apagar',async()=>{const F=FB();try{await F.deleteDoc(F.doc(F.fs,'palavras',pid,'comentarios',cid));toast('Comentário apagado');if(PVS&&PVS.id===pid){PVS.cm=PVS.cm.filter(z=>z.id!==cid);try{pvSoDraw()}catch(e2){}}}catch(er){toast('Não foi possível apagar.')}},'Cancelar')}
   if(e.target.id==='md-go'&&MD){const m=MD,mot=($('md-mot').value||'').trim();if(mot.length<5)return toast('Escreva o motivo (pelo menos 5 letras). A pessoa vai ver.');
     const at=Date.now(),d={tipo:m.tipo,alcance:m.tipo==='bloqueio'?'tudo':m.alc,motivo:mot.slice(0,300),at,ate:m.tipo==='bloqueio'?0:at+m.dias*864e5,nome:String(m.nome||'').slice(0,60)};
     const F=FB();if(!F||!isAdm)return toast('Entre no painel com a conta autorizada.');e.target.disabled=true;e.target.textContent='Salvando…';
@@ -1898,7 +1926,7 @@ function gtBtn(){const b=$('sh-done');if(shDay===null)return;if(shLido()){b.text
   else if(!GT.fim)t='Leia até o fim para concluir';
   else{const f=gtMin()-gtNow();if(f>0)t=`Concluir em ${mmss(f)}`;else off=false}
   b.textContent=t;b.classList.toggle('off',off)}
-$('sh-done').onclick=()=>{if(shLido()){const d0=shDay;return modal('falta','Desmarcar esta leitura?','Ela deixa de contar na sua sequência e no seu XP. Depois você pode concluir de novo.','Desmarcar',()=>{if(shDay!==d0||!shLido())return;if(shCs)ajMark(false);else setReadL(shIds||[shDay],false);gtBtn();toast('Leitura desmarcada')},'Cancelar')}else{const w=gtWhy();if(w)return toast(w);let d0=[];try{d0=doneBooks()}catch(e){}if(shCs)ajMark(true);else setReadL(shIds||[shDay],true);if(shLido()){let nv=[];try{const d1=doneBooks();nv=d1.map((x,b)=>x&&!d0[b]?b:-1).filter(b=>b>=0)}catch(e){}fxDone(nv)}}gtBtn()};
+$('sh-done').onclick=()=>{if(shLido()){const d0=shDay;return modal('cf_leitura','Desmarcar esta leitura?','Ela deixa de contar na sua sequência e no seu XP. Depois você pode concluir de novo.','Desmarcar',()=>{if(shDay!==d0||!shLido())return;if(shCs)ajMark(false);else setReadL(shIds||[shDay],false);gtBtn();toast('Leitura desmarcada')},'Cancelar')}else{const w=gtWhy();if(w)return toast(w);let d0=[];try{d0=doneBooks()}catch(e){}if(shCs)ajMark(true);else setReadL(shIds||[shDay],true);if(shLido()){let nv=[];try{const d1=doneBooks();nv=d1.map((x,b)=>x&&!d0[b]?b:-1).filter(b=>b>=0)}catch(e){}fxDone(nv)}}gtBtn()};
 function fxDone(nv){try{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return}catch(e){}const o=document.createElement('div');o.className='fxd';o.setAttribute('aria-hidden','true');let r='';for(let k=0;k<12;k++)r+=`<i style="--a:${k*30}deg;--c:${['var(--hot)','var(--sun)','#3fb37f'][k%3]}"></i>`;o.innerHTML=`<div class="fxc">${r}<svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="24"/><path d="M15 27l7 7 15-16"/></svg></div><b>Leitura concluída</b>${nv&&nv.length?`<small>Selo conquistado: ${nv.map(b=>esc(NAMES[b])).join(', ')}</small>`:''}`;document.body.appendChild(o);setTimeout(()=>o.remove(),nv&&nv.length?2300:1500)}
 const LEIA='Leia até o fim e toque em "Concluí esta leitura".';
 /* ouvir a leitura (19/12/2026, pedido do Roger): voz do próprio aparelho (speechSynthesis), só na Bíblia Livre.
@@ -2035,7 +2063,7 @@ document.addEventListener('visibilitychange',()=>{if(!MF.on||!MF.a)return;if(doc
 mfUi();
 
 
-function chkDia(i){if(isRead(i))return modal('falta','Desmarcar esta leitura?',`O dia ${i+1} (${labelL([i])}) deixa de contar na sua sequência e no seu XP. Depois você pode ler e concluir de novo.`,'Desmarcar',()=>{if(isRead(i)){setRead(i,false);toast('Leitura desmarcada')}},'Cancelar');if(!podeDia(i)){const d=dayDate(i);return toast(`Esta leitura fica disponível em ${pad(d.getDate())}/${pad(d.getMonth()+1)}.`)}openDay(i);toast(LEIA)}
+function chkDia(i){if(isRead(i))return modal('cf_leitura','Desmarcar esta leitura?',`O dia ${i+1} (${labelL([i])}) deixa de contar na sua sequência e no seu XP. Depois você pode ler e concluir de novo.`,'Desmarcar',()=>{if(isRead(i)){setRead(i,false);toast('Leitura desmarcada')}},'Cancelar');if(!podeDia(i)){const d=dayDate(i);return toast(`Esta leitura fica disponível em ${pad(d.getDate())}/${pad(d.getMonth()+1)}.`)}openDay(i);toast(LEIA)}
 
 /* ---------- navegação e eventos ---------- */
 const TABS=[["hoje","Hoje",'<path d="M12 3v2M12 19v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M3 12h2M19 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/><circle cx="12" cy="12" r="4"/>'],["plano","Plano",'<path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M12 8v6M9.5 10.5h5"/>'],["conq","Conquistas",'<path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8 21h8M9 17h6v4H9z"/>'],["jejum","Jejum",'<circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M10 2h4"/>'],["perfil","Perfil",null]];
@@ -2061,14 +2089,14 @@ document.addEventListener('click',e=>{
   if(t.dataset.srp!==undefined){openSer(t.dataset.srp);return $('se-prg').click()}
   if(t.dataset.scor!==undefined){const x=S.sermons.find(z=>z.id===serId);if(x){x.cor=t.dataset.scor;touch();drawSerCor()}return}
   if(t.dataset.go!==undefined)return show(t.dataset.go);
-  if(t.dataset.dpr!==undefined){const id=t.dataset.dpr;return modal('falta','Excluir esta pregação?','O registro será apagado.','Excluir',()=>{const pf=(S.preg.find(p=>p.id===id)||{}).fo;S.preg=S.preg.filter(p=>p.id!==id);if(pf)fotoDel(pf);save('pulpito');render()},true)}
-  if(t.dataset.dj!==undefined){const id=t.dataset.dj;return modal('falta','Excluir este jejum?','O registro será apagado.','Excluir',()=>{S.jej=S.jej.filter(p=>p.id!==id);save('jejum');render()},true)}
+  if(t.dataset.dpr!==undefined){const id=t.dataset.dpr;return modal('cf_pregacao','Excluir esta pregação?','O registro será apagado.','Excluir',()=>{const pf=(S.preg.find(p=>p.id===id)||{}).fo;S.preg=S.preg.filter(p=>p.id!==id);if(pf)fotoDel(pf);save('pulpito');render()},true)}
+  if(t.dataset.dj!==undefined){const id=t.dataset.dj;return modal('cf_jejum','Excluir este jejum?','O registro será apagado.','Excluir',()=>{S.jej=S.jej.filter(p=>p.id!==id);save('jejum');render()},true)}
   if(t.dataset.js!==undefined){S.live={ini:Date.now(),tipo:t.dataset.js};save('jejum',100);rJej();return toast('Jejum iniciado. Deus abençoe seu tempo de consagração.')}
   if(t.id==='j-stop'){S.jej=[...S.jej,{id:'j'+Date.now().toString(36),ini:S.live.ini,fim:Date.now(),tipo:S.live.tipo,mot:''}];S.live=null;save('jejum',100);render();SOM.play('jejum');return toast('Jejum concluído e registrado')}
   if(t.dataset.c!==undefined)return chkDia(+t.dataset.c);
   if(t.dataset.m!==undefined){pm=+t.dataset.m;rRetro();return rPlano()}
   if(t.dataset.ao!==undefined){lAdd=+t.dataset.ao;t.hidden=true;const f=t.nextElementSibling;if(f){f.hidden=false;f.t.focus()}return}
-  if(t.dataset.d!==undefined){const id=t.dataset.d,bk=S.books.find(b=>b.id===id);return modal('falta','Excluir este livro?',bk?`"${bk.t}" será removido da sua lista.`:'Ele será removido da sua lista.','Excluir',()=>{S.books=S.books.filter(b=>b.id!==id);save('books');render()},true)}
+  if(t.dataset.d!==undefined){const id=t.dataset.d,bk=S.books.find(b=>b.id===id);return modal('cf_livro','Excluir este livro?',bk?`"${bk.t}" será removido da sua lista.`:'Ele será removido da sua lista.','Excluir',()=>{S.books=S.books.filter(b=>b.id!==id);save('books');render()},true)}
 });
 document.addEventListener('change',e=>{const s=e.target.closest('select[data-s]');if(!s)return;const b=S.books.find(x=>x.id===s.dataset.s);if(b){const c0=lidosP();b.s=s.value;save('books');render();const c1=lidosP();const Q=[];MIL.forEach(m=>{if(c0<m[0]&&c1>=m[0])Q.push([medalSVG(m),`${m[1]}!`,`${nm()?nm()+', você':'Você'} já leu ${m[0]} ${m[0]===1?'livro':'livros'} neste ano. Uma nova medalha foi acesa nas suas conquistas.`,'Glória a Deus'])});if(Q.length)setTimeout(()=>celebrate(Q),300);else if(c1>c0)toast(`Parabéns pela leitura de "${b.t}"!`)}});
 document.addEventListener('click',e=>{const j=e.target.closest('[data-jump]');if(!j)return;const el=$(j.dataset.jump);if(el)el.scrollIntoView({behavior:'smooth',block:'start'});document.querySelectorAll('.cjump button').forEach(b=>b.classList.toggle('on',b===j))});
@@ -2114,7 +2142,7 @@ function openSer(id){
 }
 function drawReg(){const x=S.sermons.find(z=>z.id===serId);if(!x)return;const r=(x.reg||[]).map((g,i)=>[g,i]).sort((a,b)=>a[0].d<b[0].d?1:-1);
   $('se-reg').innerHTML=r.length?r.map(([g,i])=>`<div class="se-rg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4"/></svg><span><b>${dBR(g.d)}</b>${g.s?`<small>${durTxt(g.s)} de pregação</small>`:''}</span><button data-rgx="${i}" aria-label="Remover registro de ${dBR(g.d)}">×</button></div>`).join(''):'<p class="lbl" style="margin:0 0 10px">Nenhum registro ainda.</p>'}
-$('se-reg').addEventListener('click',e=>{const b=e.target.closest('[data-rgx]');if(!b)return;const x=S.sermons.find(z=>z.id===serId);if(!x)return;const i=+b.dataset.rgx;modal('falta','Remover este registro?',`A pregação de ${dBR((x.reg[i]||{}).d)} sai da lista deste sermão.`,'Remover',()=>{x.reg=x.reg.filter((_,k)=>k!==i);drawReg();touch()},true)});
+$('se-reg').addEventListener('click',e=>{const b=e.target.closest('[data-rgx]');if(!b)return;const x=S.sermons.find(z=>z.id===serId);if(!x)return;const i=+b.dataset.rgx;modal('cf_pregacao','Remover este registro?',`A pregação de ${dBR((x.reg[i]||{}).d)} sai da lista deste sermão.`,'Remover',()=>{x.reg=x.reg.filter((_,k)=>k!==i);drawReg();touch()},true)});
 $('se-radd').onclick=()=>{const x=S.sermons.find(z=>z.id===serId);if(!x)return;const d=$('se-rd').value,m=Math.round(+$('se-rm').value||0);if(!/^\d{4}-\d{2}-\d{2}$/.test(d))return toast('Escolha a data em que você pregou.');if(m<0||m>300)return toast('Informe os minutos, de 1 a 300.');x.reg=[...(x.reg||[]),{d,s:m*60,at:Date.now()}];$('se-rm').value='';drawReg();touch();toast('Pregação registrada')};
 function touch(){const x=S.sermons.find(z=>z.id===serId);if(!x)return;x.up=Date.now();$('ser-st').textContent='Salvando…';saveSer(serId);clearTimeout(touch.t);touch.t=setTimeout(()=>$('ser-st').textContent='Salvo automaticamente',900)}
 function closeSer(){$('ser').classList.remove('on');document.body.style.overflow='';serId=null;rSerm();rConq()}
@@ -2128,7 +2156,7 @@ $('se-tps').addEventListener('click',e=>{const x=S.sermons.find(z=>z.id===serId)
   const b=e.target.closest('button[data-rt]');if(!b)return;const r=+b.dataset.rt;x.tp=(x.tp||[]).filter((_,k)=>k!==r);if(x.tc)x.tc=x.tc.filter((_,k)=>k!==r);tcOpen=null;drawTps();touch()});
 $('se-addtp').onclick=()=>{const x=S.sermons.find(z=>z.id===serId);x.tp=[...(x.tp||[]),''];drawTps();touch();const all=$('se-tps').querySelectorAll('textarea');all[all.length-1].focus()};
 $('ser-x').onclick=closeSer;
-$('se-del').onclick=()=>{const id=serId;modal('falta','Excluir este sermão?','Ele será apagado e não poderá ser recuperado.','Excluir',()=>{((S.sermons.find(z=>z.id===id)||{}).fo||[]).forEach(fotoDel);S.sermons=S.sermons.filter(z=>z.id!==id);saveLocal();pushSer(id);closeSer();toast('Sermão excluído')},true)};
+$('se-del').onclick=()=>{const id=serId;modal('cf_sermao','Excluir este sermão?','Ele será apagado e não poderá ser recuperado.','Excluir',()=>{((S.sermons.find(z=>z.id===id)||{}).fo||[]).forEach(fotoDel);S.sermons=S.sermons.filter(z=>z.id!==id);saveLocal();pushSer(id);closeSer();toast('Sermão excluído')},true)};
 $('se-copy').onclick=async()=>{const x=S.sermons.find(z=>z.id===serId);const txt=`${x.t||'Sermão'}\nTexto base: ${x.b||'-'}\n\nTópicos:\n${(x.tp||[]).filter(Boolean).map((t,k)=>`${k+1}. ${t}`).join('\n')}\n\nAnotações:\n${x.n||''}`;try{await navigator.clipboard.writeText(txt);toast('Sermão copiado')}catch(e){toast('Não foi possível copiar neste aparelho')}};
 
 /* ---------- púlpito: modo pregação ---------- */
@@ -2159,7 +2187,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('#ptm [data-pt]')
   else if(a==='pause'){PT.left=ptmLeft();PT.run=false}
   else if(a==='play'){PT.end=Date.now()+PT.left*1000;PT.run=true}
   else if(a==='stop'){const us=Math.round(PT.min*60-ptmLeft()),zera=()=>{PT.run=false;PT.left=0;clearInterval(PT.iv);ptmDraw()};
-    if(us<60)return modal('falta','Parar o cronômetro?','Passou menos de um minuto, então nada será registrado. A contagem volta para o início.','Parar',zera,'Continuar');
+    if(us<60)return modal('cf_crono','Parar o cronômetro?','Passou menos de um minuto, então nada será registrado. A contagem volta para o início.','Parar',zera,'Continuar');
     return modal('chama','Encerrar a pregação?',`Você pregou por ${durTxt(us)}. A data de hoje e esse tempo ficam registrados no sermão, em "Vezes que preguei".`,'Encerrar e registrar',()=>{const x=S.sermons.find(z=>z.id===serId);if(x){x.reg=[...(x.reg||[]),{d:todayS,s:us,at:Date.now()}];touch()}zera();rPrg();fotoHyd($('prg-b'));toast('Pregação registrada no sermão')},'Continuar pregando')}
   clearInterval(PT.iv);if(PT.run)PT.iv=setInterval(ptmTick,250);ptmDraw()});
 async function prgLock(){try{if(navigator.wakeLock&&$('prg-sh').classList.contains('on'))prgWl=await navigator.wakeLock.request('screen')}catch(e){prgWl=null}}
@@ -3835,7 +3863,7 @@ let fvC=null;
 document.addEventListener('click',async e=>{const b=e.target.closest('[data-fv]');if(!b)return;e.preventDefault();e.stopPropagation();const u=await fotoURL(b.dataset.fv);if(!u)return toast('Esta foto não está neste celular.');fvC={f:b.dataset.fv,k:b.dataset.fk,o:b.dataset.fo};$('fv-i').src=u;$('fv-rm').hidden=b.dataset.fk==='prg';$('fv').classList.add('on')},true);
 const fvClose=()=>{$('fv').classList.remove('on');$('fv-i').removeAttribute('src');fvC=null};
 $('fv-x').onclick=fvClose;$('fv').addEventListener('click',e=>{if(e.target.id==='fv')fvClose()});
-$('fv-rm').onclick=()=>{const c=fvC;if(!c)return;fvClose();modal('falta','Remover esta foto?','Ela será apagada deste celular.','Remover',()=>{
+$('fv-rm').onclick=()=>{const c=fvC;if(!c)return;fvClose();modal('cf_foto','Remover esta foto?','Ela será apagada deste celular.','Remover',()=>{
   if(c.k==='ser'){const x=S.sermons.find(z=>z.id===serId);if(x){x.fo=(x.fo||[]).filter(f=>f!==c.f);drawFo();touch()}}
   else if(c.k==='preg'){const p=S.preg.find(z=>z.id===c.o);if(p){delete p.fo;save('pulpito');rPreg()}}
   else if(c.k==='nova'){prFoto=null;prFw()}
@@ -3873,6 +3901,7 @@ $('nt-l').addEventListener('click',async e=>{const b=e.target.closest('.nt-it');
 /* ---------- novidades (sininho) ---------- */
 // Para avisar algo novo: acrescente no topo desta lista e publique. id único; tipo 'att' (atualização) ou 'aviso'.
 const NOVIDADES=[
+  {id:'n20261220ic',d:'2026-12-20',tipo:'att',t:'Confirmações com ícones de cada assunto',l:['Ao excluir ou desmarcar alguma coisa, o aviso agora mostra o ícone do que está sendo apagado: cronômetro no jejum, livro em Meus livros, folha no sermão, microfone na pregação, alvo no objetivo, foto, comentário e outros.','O coração continua só onde faz sentido: nas vidas da sequência e no aviso de saudade.']},
   {id:'n20261220md',d:'2026-12-20',tipo:'att',t:'Sininho com Avisos e cuidado com a comunidade',l:['O sininho agora tem duas abas: Novidades, com as atualizações do app, e Avisos, com comunicados do grupo, respostas do suporte e avisos sobre a sua conta.','Para manter os comentários respeitosos, quem desrespeitar outras pessoas pode ser silenciado por alguns dias ou ter o acesso suspenso. Quem receber uma dessas medidas vê o motivo e pode pedir uma nova avaliação.','Viu um comentário ofensivo na Palavra da semana? Toque em Denunciar: a denúncia chega direto ao Roger.']},
   {id:'n20261220pf',d:'2026-12-20',tipo:'att',t:'Foto de perfil protegida',l:['Ao tocar em Remover foto, o app pergunta antes de apagar a sua foto de perfil.']},
   {id:'n20261220ld',d:'2026-12-20',tipo:'att',t:'Leitura protegida contra toque sem querer',l:['Na tela Hoje, o "Lido ✓" agora é só um aviso: tocar nele não desmarca mais a leitura.','No Plano, tocar no ✓ de um dia já lido pergunta se você quer desmarcar antes de desmarcar.','Dentro da leitura, "Lido ✓ · Desmarcar" também pede confirmação.']},
@@ -3989,7 +4018,7 @@ async function bkRead(raw){
   const pb=body.replace(/=+$/,'');const b=pb+'='.repeat((4-pb.length%4)%4);
   let j;if(v==='2'){const s2=atob(b),u=new Uint8Array(s2.length);for(let k=0;k<s2.length;k++)u[k]=s2.charCodeAt(k);j=await new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).text()}else j=b64d(b);
   const d=JSON.parse(j);if(!d||!Array.isArray(d.read))throw 'dados';return d}
-function bkApply(d){modal('falta','Restaurar seus dados?','Os dados atuais deste aparelho serão substituídos pelos da cópia de segurança.','Restaurar',()=>{S=Object.assign({read:[],days:[],best:0,notes:{},books:[],sermons:[],preg:[],jej:[],live:null,goals:[],prof:{name:'',photo:''},hl:{}},d);saveLocal();Object.keys(DOCS).forEach(n=>push(n));S.sermons.forEach(x=>pushSer(x.id));$('bk-in').value='';render();save('perfil',100);toast('Dados restaurados')},true)}
+function bkApply(d){modal('cf_restaurar','Restaurar seus dados?','Os dados atuais deste aparelho serão substituídos pelos da cópia de segurança.','Restaurar',()=>{S=Object.assign({read:[],days:[],best:0,notes:{},books:[],sermons:[],preg:[],jej:[],live:null,goals:[],prof:{name:'',photo:''},hl:{}},d);saveLocal();Object.keys(DOCS).forEach(n=>push(n));S.sermons.forEach(x=>pushSer(x.id));$('bk-in').value='';render();save('perfil',100);toast('Dados restaurados')},true)}
 $('bk-file').onclick=async()=>{const code=await bkMake();try{localStorage.setItem(mesK(),'1')}catch(e){}
   const nome='copia-connect-in-god-'+todayS+'.txt',f=new File([code],nome,{type:'text/plain'});
   if(canNative(f)){try{await navigator.share({files:[f]});toast('Escolha "Salvar em Arquivos" para guardar a cópia');return}catch(e){if(e&&e.name==='AbortError')return}}
@@ -3998,11 +4027,11 @@ $('bk-fin').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f
 $('bk-show').onclick=()=>{bkOpen=true;rCloud();$('bk-card').scrollIntoView({block:'start',behavior:'smooth'})};
 $('cl-on').onclick=()=>clConsent(()=>clAtivar(false));
 $('cl-now').onclick=async()=>{toast((await clPush())?'Backup feito':'Não foi possível fazer o backup agora')};
-$('cl-off').onclick=()=>modal('falta','Desativar o backup?','A cópia guardada na nuvem será apagada. Seus dados continuam neste celular.','Desativar e apagar',async()=>{const F=FB(),u=clUser();clSet(false);try{localStorage.setItem('cig-cloud-no','1')}catch(e){}try{if(F&&u)await F.deleteDoc(F.doc(F.fs,'backups',u.uid))}catch(e){}rCloud();toast('Backup desativado')},true);
+$('cl-off').onclick=()=>modal('cf_nuvemoff','Desativar o backup?','A cópia guardada na nuvem será apagada. Seus dados continuam neste celular.','Desativar e apagar',async()=>{const F=FB(),u=clUser();clSet(false);try{localStorage.setItem('cig-cloud-no','1')}catch(e){}try{if(F&&u)await F.deleteDoc(F.doc(F.fs,'backups',u.uid))}catch(e){}rCloud();toast('Backup desativado')},true);
 $('m-rest').onclick=()=>{const nx=window.__askNext;$('m-names').hidden=true;$('modal').classList.remove('on');clConsent(async()=>{const ok=await clAtivar(true);if(ok&&S.prof.full){render();nx&&nx(true)}else askName(nx)},()=>askName(nx))};
 $('bk-copy').onclick=async()=>{const code=await bkMake();try{localStorage.setItem(mesK(),'1')}catch(e){}try{await navigator.clipboard.writeText(code);toast('Código copiado. Guarde-o em um lugar seguro.')}catch(e){$('bk-in').value=code;$('bk-in').select();toast('Selecione e copie o código no campo abaixo')}};
 $('bk-rest').onclick=async()=>{const raw=$('bk-in').value;if(!raw.trim())return toast('Cole o código no campo acima.');let d=null;try{d=await bkRead(raw)}catch(e){toast(e==='pref'?'Código inválido: ele deve começar com CIG.':'O código está incompleto. Copie de novo o código inteiro.');return}bkApply(d)};
-$('pf-rm').onclick=()=>modal('falta','Remover sua foto de perfil?','A foto sai do seu perfil. Depois você pode escolher outra.','Remover',()=>{S.prof={...S.prof,photo:''};save('perfil',100);render();toast('Foto removida')},'Cancelar');
+$('pf-rm').onclick=()=>modal('cf_fperfil','Remover sua foto de perfil?','A foto sai do seu perfil. Depois você pode escolher outra.','Remover',()=>{S.prof={...S.prof,photo:''};save('perfil',100);render();toast('Foto removida')},'Cancelar');
 /* ---------- foto: ajuste de enquadramento ---------- */
 const CR={im:null,url:'',V:260,s0:1,z:1,x:0,y:0,pts:new Map(),d0:0,z0:1};
 function crDraw(){const {im,V,s0,z}=CR,sc=s0*z,w=im.naturalWidth*sc,h=im.naturalHeight*sc;CR.x=Math.min(0,Math.max(V-w,CR.x));CR.y=Math.min(0,Math.max(V-h,CR.y));$('crp-img').style.transform=`translate(${CR.x}px,${CR.y}px) scale(${sc})`}
@@ -4058,13 +4087,13 @@ function rObj(){
   $('o-list').innerHTML=t?S.goals.map(g=>`<div class="goal ${g.st==='y'?'ok':g.st==='n'?'no':''}"><b>${esc(g.t)}</b><div class="gr"><div class="st2"><button class="y ${g.st==='y'?'on':''}" data-gy="${esc(g.id)}" aria-pressed="${g.st==='y'}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Alcançado</button><button class="n ${g.st==='n'?'on':''}" data-gn="${esc(g.id)}" aria-pressed="${g.st==='n'}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg>Não alcançado</button></div><button class="gdel" data-gd="${esc(g.id)}" aria-label="Excluir objetivo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 7V4h4v3M6.5 7l1 13h9l1-13M10 11v5M14 11v5"/></svg></button></div></div>`).join(''):'<div class="card"><p class="lbl" style="margin:0">Nenhum objetivo ainda. O que você quer alcançar em 2027?</p></div>';
 }
 $('f-o').addEventListener('submit',e=>{e.preventDefault();const t=$('o-t').value.trim();if(!t)return;S.goals=[...S.goals,{id:'g'+Date.now().toString(36),t,st:''}];$('o-t').value='';save('objetivos');render()});
-$('o-list').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const id=b.dataset.gy||b.dataset.gn||b.dataset.gd;if(!id)return;if(b.dataset.gd){return modal('falta','Excluir este objetivo?','Ele será removido da sua lista.','Excluir',()=>{S.goals=S.goals.filter(g=>g.id!==id);save('objetivos');render()},true)}const v=b.dataset.gy?'y':'n';S.goals=S.goals.map(g=>g.id===id?{...g,st:g.st===v?'':v}:g);save('objetivos');render();if(v==='y'&&S.goals.find(g=>g.id===id).st==='y'){SOM.play('objetivo');toast(`Objetivo alcançado${nm()?', '+nm():''}! Glória a Deus.`)}});
+$('o-list').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const id=b.dataset.gy||b.dataset.gn||b.dataset.gd;if(!id)return;if(b.dataset.gd){return modal('cf_objetivo','Excluir este objetivo?','Ele será removido da sua lista.','Excluir',()=>{S.goals=S.goals.filter(g=>g.id!==id);save('objetivos');render()},true)}const v=b.dataset.gy?'y':'n';S.goals=S.goals.map(g=>g.id===id?{...g,st:g.st===v?'':v}:g);save('objetivos');render();if(v==='y'&&S.goals.find(g=>g.id===id).st==='y'){SOM.play('objetivo');toast(`Objetivo alcançado${nm()?', '+nm():''}! Glória a Deus.`)}});
 
 
 /* ---------- modo de teste e cópia de segurança ---------- */
 {let tx=false;try{tx=localStorage.getItem('cig-testb-x')==='1'}catch(e){}$('h-test').hidden=TI>=0||tx;$('h-test-x').onclick=()=>{$('h-test').hidden=true;try{localStorage.setItem('cig-testb-x','1')}catch(e){}}}
 /* ---------- atualização automática ---------- */
-const APP_V='20261220180044';
+const APP_V='20261220185631';
 async function checkUpd(){
   if(APP_V==='dev'||!/^https?:/.test(location.protocol))return;
   try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const {v}=await r.json();
@@ -4151,10 +4180,10 @@ async function pvComenta(){const F=FB(),me=pvMe(),t=$('pvc-t'),x=(t&&t.value||''
 $('pvc-x').onclick=()=>$('pvc-sh').classList.remove('on');
 document.addEventListener('click',e=>{const s=e.target.closest('#pvso [data-pvs]');if(s){if(s.dataset.pvs==='lk')pvLike();else{rPvc();$('pvc-sh').classList.add('on');$('pvc-sh').scrollTop=0;pvSoLoad(PVS.id,true)}return}
   if(e.target.id==='pvc-go')return pvComenta();
-  const d=e.target.closest('#pvc-b [data-pvd]');if(d)return modal('falta','Apagar este comentário?','Ele sai para todos que usam o app.','Apagar',async()=>{const F=FB(),id=d.dataset.pvd;try{await F.deleteDoc(F.doc(F.fs,'palavras',PVS.id,'comentarios',id));PVS.cm=PVS.cm.filter(c=>c.id!==id);rPvc();pvSoDraw();toast('Comentário apagado')}catch(er){toast('Não foi possível apagar.')}},true);
+  const d=e.target.closest('#pvc-b [data-pvd]');if(d)return modal('cf_coment','Apagar este comentário?','Ele sai para todos que usam o app.','Apagar',async()=>{const F=FB(),id=d.dataset.pvd;try{await F.deleteDoc(F.doc(F.fs,'palavras',PVS.id,'comentarios',id));PVS.cm=PVS.cm.filter(c=>c.id!==id);rPvc();pvSoDraw();toast('Comentário apagado')}catch(er){toast('Não foi possível apagar.')}},true);
   const r=e.target.closest('#pvc-b [data-pvr]');if(r){const c=PVS.cm.find(z=>z.id===r.dataset.pvr);if(!c)return;const F=FB(),full=String(S.prof.full||'').trim();
     if(!fbUser||full.split(/\s+/).length<2)return toast('Para denunciar, informe seu nome completo em Perfil › Editar perfil.');
-    return modal('falta','Denunciar este comentário?','O criador do app recebe a denúncia na caixa de mensagens e decide o que fazer: apagar o comentário, silenciar ou bloquear quem escreveu.','Denunciar',async()=>{const base={uid:fbUser.uid,nome:full.slice(0,60),apelido:String(S.prof.name||'').trim().slice(0,30),at:Date.now(),aparelho:aparelhoNm(),versao:String(APP_V).slice(0,20),status:'nova'};
+    return modal('cf_denuncia','Denunciar este comentário?','O criador do app recebe a denúncia na caixa de mensagens e decide o que fazer: apagar o comentário, silenciar ou bloquear quem escreveu.','Denunciar',async()=>{const base={uid:fbUser.uid,nome:full.slice(0,60),apelido:String(S.prof.name||'').trim().slice(0,30),at:Date.now(),aparelho:aparelhoNm(),versao:String(APP_V).slice(0,20),status:'nova'};
       const d={...base,tipo:'denuncia',texto:`Comentário de ${c.nome||'Participante'} na Palavra da semana: "${String(c.texto||'').slice(0,300)}"`.slice(0,1500),ref:{pid:String(PVS.id),cid:String(c.id),autor:String(c.uid||''),nome:String(c.nome||'').slice(0,30)}};
       try{await F.setDoc(F.doc(F.collection(F.fs,'feedback')),d);toast('Denúncia enviada. Obrigado.')}catch(er){
         /* sem as regras novas: manda no formato antigo */
@@ -4189,7 +4218,7 @@ function bkPrompt(){if(clOn())return;
 }
 function modeInfo(){
   if(cloud)return modal('estrela','Salvo na sua conta','Seus dados ficam guardados na sua conta do Claude e aparecem em qualquer aparelho em que você entrar com ela. O criador do app vê apenas seu nome no app, seu nível, quantas leituras você concluiu e a data do último acesso, para acompanhar quem está participando. Suas anotações, grifos, jejuns e demais dados continuam privados.','Entendi');
-  modal('falta','Salvo neste aparelho','Seus dados ficam guardados só neste celular e neste navegador. Se você trocar de aparelho, usar outro navegador ou limpar os dados do navegador, eles se perdem. Para não perder nada, ative o backup automático com sua conta Google nas Configurações.','Ativar backup',bkGo,'Agora não');
+  modal('cf_aparelho','Salvo neste aparelho','Seus dados ficam guardados só neste celular e neste navegador. Se você trocar de aparelho, usar outro navegador ou limpar os dados do navegador, eles se perdem. Para não perder nada, ative o backup automático com sua conta Google nas Configurações.','Ativar backup',bkGo,'Agora não');
 }
 $('ad-up').onclick=loadAdm;{let n=0,t=0;$('criador').onclick=()=>{clearTimeout(t);t=setTimeout(()=>n=0,1500);if(++n>=5){n=0;show('adm')}}}$('ad-out').onclick=admSair;
 
@@ -4250,7 +4279,7 @@ async function gLogin(){
 }
 $('gt-go').onclick=gLogin;
 function rConta(){const u=fbUser&&!fbUser.isAnonymous?fbUser:null;$('ac-txt').textContent=u?(u.email||'Conectada com o Google'):'Nenhuma conta conectada';$('ac-out').hidden=!u}
-$('ac-out').onclick=()=>modal('falta','Sair da conta?','Seus dados continuam neste celular. Para voltar a usar o app, será preciso entrar de novo com o Google.','Sair',async()=>{const F=FB();try{if(F)await F.signOut(F.auth)}catch(e){}isAdm=false;$('adm-btn').hidden=true;fbTried=false;try{localStorage.removeItem('cig-acc')}catch(e){}show('hoje');gateShow()},true);
+$('ac-out').onclick=()=>modal('cf_sair','Sair da conta?','Seus dados continuam neste celular. Para voltar a usar o app, será preciso entrar de novo com o Google.','Sair',async()=>{const F=FB();try{if(F)await F.signOut(F.auth)}catch(e){}isAdm=false;$('adm-btn').hidden=true;fbTried=false;try{localStorage.removeItem('cig-acc')}catch(e){}show('hoje');gateShow()},true);
 render();setMode();
 const wt=(p,ms)=>Promise.race([p,new Promise(r=>setTimeout(()=>r(null),ms))]);
 async function boot(){

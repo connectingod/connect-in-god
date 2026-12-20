@@ -16,6 +16,11 @@ Registro das mudanças já publicadas, por data. O guia de trabalho fica em `CLA
 - Versículo do dia revisado: trechos que dependiam do contexto viraram faixas.
 - Palavra da semana: vídeo de 14/12 no ar até 31/12/2026 às 22h.
 
+## Atualização de 20/12/2026 (ícones das confirmações), sem mudança no Firestore
+
+- As confirmações de excluir, remover, desmarcar, sair e restaurar deixaram de usar o coração (`ICON.falta`) e ganharam ícones de contexto, a pedido do Roger: `CFI(cor, traço, selo)` monta um círculo suave na cor do assunto, um ícone de traço e um selo no canto (`CFB`: menos, desfazer, x, ok) que entra com animação (`.cfi .bdg`, respeita reduzir movimento). Chaves `cf_*` no `ICON`: leitura (livro + desfazer), jejum e cronômetro, livro, sermão, pregação (microfone), objetivo (alvo), foto, foto de perfil, comentário, denúncia (bandeira), mensagem, pessoa (painel), desbloquear, retirar silêncio, sair, restaurar e desativar backup (nuvem), salvo no aparelho.
+- O coração ficou só nas vidas da sequência e em "Sentimos sua falta". Ao criar confirmação nova, usar um `cf_*` (ou criar um com `CFI`), não `falta`.
+
 ## Atualização de 20/12/2026 (UID no painel), sem mudança no Firestore
 
 - Pedido do Roger: em Ver detalhes de cada pessoa, linha "UID" (`.adm-uid`) com botão Copiar (`data-aduid`, `navigator.clipboard` com alternativa por `execCommand`), para achar a conta em Authentication › Users no console do Firebase. Só no painel, sem novidade para os usuários.
