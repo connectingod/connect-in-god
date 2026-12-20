@@ -6,12 +6,48 @@ service cloud.firestore {
         && request.auth.token.email == "rogeroliveira1243@gmail.com"
         && request.auth.token.email_verified == true;
     }
+    // moderação (20/12/2026): bloqueio e silenciamento, gravados só pelo admin em moderacao/{uid}
+    function modRef() {
+      return /databases/$(database)/documents/moderacao/$(request.auth.uid);
+    }
+    function bloqueado() {
+      return exists(modRef()) && get(modRef()).data.tipo == 'bloqueio';
+    }
+    function silencioAtivo() {
+      return exists(modRef()) && get(modRef()).data.tipo == 'silencio'
+        && request.time.toMillis() < get(modRef()).data.ate;
+    }
+    function semComentar() {
+      return bloqueado() || silencioAtivo();
+    }
+    function semSuporte() {
+      return bloqueado() || (silencioAtivo() && get(modRef()).data.alcance == 'tudo');
+    }
+    match /moderacao/{uid} {
+      allow read: if isAdmin()
+        || (request.auth != null && request.auth.uid == uid);
+      allow delete: if isAdmin();
+      allow create, update: if isAdmin()
+        && request.resource.data.keys().hasOnly(['tipo','alcance','motivo','at','ate','nome'])
+        && request.resource.data.tipo in ['bloqueio','silencio']
+        && request.resource.data.alcance in ['comentarios','tudo']
+        && request.resource.data.motivo is string
+        && request.resource.data.motivo.size() >= 5
+        && request.resource.data.motivo.size() <= 300
+        && request.resource.data.at is int
+        && request.resource.data.ate is int
+        && request.resource.data.get('nome', '') is string
+        && request.resource.data.get('nome', '').size() <= 60;
+    }
     match /members/{uid} {
       allow read: if isAdmin()
         || (request.auth != null && request.auth.uid == uid);
       allow create, update: if request.auth != null
         && request.auth.uid == uid
-        && request.resource.data.keys().hasOnly(['nome','apelido','ultimo','leituras','dias','seq','xp','nivel','aparelho','inicio','meses','personagem','versao','conta'])
+        && !bloqueado()
+        && request.resource.data.keys().hasOnly(['nome','apelido','ultimo','leituras','dias','seq','xp','nivel','aparelho','inicio','meses','personagem','versao','conta','email'])
+        && request.resource.data.get('email', '') is string
+        && request.resource.data.get('email', '').size() <= 100
         && request.resource.data.nome is string
         && request.resource.data.nome.size() <= 60
         && request.resource.data.get('apelido', '') is string
@@ -37,6 +73,7 @@ service cloud.firestore {
         allow read: if request.auth != null;
         allow create: if isGoogle()
           && request.auth.uid == uid
+          && !bloqueado()
           && request.resource.data.keys().hasOnly(['at'])
           && request.resource.data.at is int;
         allow delete: if request.auth != null && request.auth.uid == uid;
@@ -45,6 +82,7 @@ service cloud.firestore {
         allow read: if request.auth != null;
         allow create: if request.auth != null
           && request.auth.uid == uid
+          && !bloqueado()
           && request.resource.data.keys().hasOnly(['at'])
           && request.resource.data.at is int;
         allow delete: if isAdmin();
@@ -52,6 +90,7 @@ service cloud.firestore {
       match /comentarios/{cid} {
         allow read: if request.auth != null;
         allow create: if isGoogle()
+          && !semComentar()
           && request.resource.data.keys().hasOnly(['uid','nome','texto','at'])
           && request.resource.data.uid == request.auth.uid
           && request.resource.data.nome is string
@@ -72,6 +111,7 @@ service cloud.firestore {
       allow create, update: if request.auth != null
         && request.auth.uid == uid
         && request.auth.token.firebase.sign_in_provider != 'anonymous'
+        && !bloqueado()
         && request.resource.data.keys().hasOnly(['data','at','v'])
         && request.resource.data.data is string
         && request.resource.data.data.size() < 1000000;
@@ -81,11 +121,14 @@ service cloud.firestore {
         || (request.auth != null && resource.data.uid == request.auth.uid);
       allow delete: if isAdmin();
       allow create: if request.auth != null
-        && request.resource.data.keys().hasOnly(['uid','nome','apelido','tipo','texto','at','aparelho','versao','status'])
+        && request.resource.data.keys().hasOnly(['uid','nome','apelido','tipo','texto','at','aparelho','versao','status','ref'])
         && request.resource.data.keys().hasAll(['uid','nome','tipo','texto','at','status'])
         && request.resource.data.uid == request.auth.uid
         && request.resource.data.status == 'nova'
-        && request.resource.data.tipo in ['sugestao','problema','elogio']
+        && (request.resource.data.tipo == 'revisao'
+          || (request.resource.data.tipo in ['sugestao','problema','elogio','denuncia'] && !semSuporte()))
+        && request.resource.data.get('ref', {}) is map
+        && request.resource.data.get('ref', {}).size() <= 4
         && request.resource.data.texto is string
         && request.resource.data.texto.size() >= 3
         && request.resource.data.texto.size() <= 1500

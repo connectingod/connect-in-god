@@ -16,6 +16,15 @@ Registro das mudanças já publicadas, por data. O guia de trabalho fica em `CLA
 - Versículo do dia revisado: trechos que dependiam do contexto viraram faixas.
 - Palavra da semana: vídeo de 14/12 no ar até 31/12/2026 às 22h.
 
+## Atualização de 20/12/2026 (moderação, sininho em abas e e-mail no painel), com regras novas do Firestore
+
+- Pedido do Roger. Coleção nova `moderacao/{uid}` `{tipo:'bloqueio'|'silencio', alcance:'comentarios'|'tudo', motivo (5 a 300), at, ate (ms; 0 no bloqueio), nome}`; só o admin grava e apaga; a pessoa lê o seu. As regras (`bloqueado()`, `semComentar()`, `semSuporte()`) impedem: bloqueado não grava `members`, `backups`, curtidas, vistas nem comentários; silenciado não comenta; silenciado em "tudo" não envia mensagens. Pedido de nova avaliação (`feedback` tipo `revisao`) sempre é aceito.
+- App: `MOD` (cache `cig-mod`, com o uid), `modFetch`, `modSet`, `modFim`, `modUi`. Bloqueio: tela cheia `#blq` com motivo, pedido de nova avaliação (`rvHTML`, um pedido pendente por vez) e histórico com as respostas, e "Sair da conta". Silêncio: aviso único ao abrir (`modAvisoSil`, `cig-mod-vis`, espera o anúncio e outras janelas), nota no lugar do campo de comentário (`rPvc`) e de Enviar sugestão (`#sg-mod`), folha `#rv-sh` para pedir nova avaliação. Avisos no sininho ao ser silenciado, bloqueado, desbloqueado, ter o silêncio retirado e quando o prazo termina (`avAdd`, `cig-avisos`, 30 dias).
+- Painel: marcas "Bloqueado"/"Silenciado" na lista; em Ver detalhes, seção Moderação (`admModHTML`) com Silenciar (só comentários ou comentários e suporte; 1, 3, 7, 15, 30 dias ou outro de 1 a 365; motivo que a pessoa vê; prévia), Bloquear acesso, Desbloquear e Retirar silenciamento (`#md-sh`, `mdAbrir`, `rMd`, `modLoad`, `modRows`).
+- Denúncia de comentário agora é `feedback` tipo `denuncia` com `ref {pid, cid, autor, nome}` (sem as regras, cai no formato antigo). Na caixa de mensagens e na aba Suporte, denúncia mostra "Apagar comentário" e a moderação do autor; pedido de revisão mostra a moderação de quem pediu (`mgExtra`). Rótulos novos em `SG_T`.
+- Sininho em abas para todos: Novidades (`tipo:'att'`) e Avisos (avisos, respostas do suporte e avisos da conta); o admin tem também Suporte (`nvCont`, `rNov`, `rNovL`).
+- `members` ganhou `email` (conta Google); o painel mostra "Conta Google: conectada (e-mail)". `pushMem` tenta com e-mail, depois sem ele (`memV3`, `memV2`). Novidade `n20261220md`.
+
 ## Atualização de 20/12/2026 (confirmação ao remover a foto de perfil), sem mudança no Firestore
 
 - Pedido do Roger: `#pf-rm` agora pergunta "Remover sua foto de perfil?" (Remover ou Cancelar). Na conferência, as outras exclusões do app já pediam confirmação; ficaram sem pergunta, por decisão do Roger, o X de tópico do sermão e o "Remover grifo". Novidade `n20261220pf`.

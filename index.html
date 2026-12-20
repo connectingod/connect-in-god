@@ -135,7 +135,8 @@ setTimeout(()=>{if(!window.__gateHold){fim();st.hide()}},15000);
 /* título e voltar fixos ao rolar (19/12/2026, pedido do Roger); a sombra aparece só depois de rolar (body.stk) */
 body.stk .vbar{box-shadow:0 1px 0 var(--line),0 10px 18px -14px rgba(0,0,0,.45)}#v-perfil .vbar{position:static;margin:0 0 14px;padding:0;box-shadow:none}
 .vbk-f{margin:0 0 10px}
-.mgr{margin:10px 0}.btn.mgr-o{width:100%;min-height:44px;font-size:15px;font-weight:800;border:0;background:#c9f5de;color:#0a5c3d;box-shadow:0 2px 10px rgba(15,159,104,.28)}.btn.mgr-o.t-sugestao{background:#d4e3ff;color:#163f86;box-shadow:0 2px 10px rgba(47,111,214,.28)}.btn.mgr-o.t-problema{background:#ffd9d1;color:#8a2414;box-shadow:0 2px 10px rgba(216,67,42,.28)}.mgr-o:active{filter:brightness(.94)}.mgr-f textarea{width:100%;box-sizing:border-box;border-radius:14px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:16px/1.5 Outfit,sans-serif;padding:12px;margin-bottom:8px;resize:vertical}
+.mgr{margin:10px 0}.btn.mgr-o{width:100%;min-height:44px;font-size:15px;font-weight:800;border:0;background:#c9f5de;color:#0a5c3d;box-shadow:0 2px 10px rgba(15,159,104,.28)}.btn.mgr-o.t-sugestao{background:#d4e3ff;color:#163f86;box-shadow:0 2px 10px rgba(47,111,214,.28)}.btn.mgr-o.t-denuncia{background:#ead9ff;color:#4b1680;box-shadow:0 2px 10px rgba(138,43,226,.25)}.mgr-o.t-revisao{background:#fff0c7;color:#6b4a00;box-shadow:0 2px 10px rgba(176,124,0,.25)}
+.mgr-o.t-problema{background:#ffd9d1;color:#8a2414;box-shadow:0 2px 10px rgba(216,67,42,.28)}.mgr-o:active{filter:brightness(.94)}.mgr-f textarea{width:100%;box-sizing:border-box;border-radius:14px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:16px/1.5 Outfit,sans-serif;padding:12px;margin-bottom:8px;resize:vertical}
 .mgr-t,.sg-r{background:var(--soft);border-left:4px solid var(--hot);border-radius:12px;padding:10px 12px;margin-bottom:8px}.mgr-t small,.sg-r small{font-weight:700;color:var(--hot);font-size:12.5px;display:flex;gap:8px;align-items:center}.mgr-t p,.sg-r p{margin:4px 0 0;white-space:pre-wrap;word-break:break-word}.sg-r{margin:10px 0 0}
 .sg-r .nw{background:var(--hot);color:#fff;border-radius:999px;padding:1px 8px;font-size:11px}
 .tav{width:26px;height:26px;margin:-1px 0;border-radius:50%;border:2px solid var(--lvc,var(--hot));background:var(--soft);overflow:hidden;display:block;box-sizing:border-box}.tav img{width:100%;height:100%;object-fit:cover;display:block}.tav span{display:grid;place-items:center;width:100%;height:100%;font-weight:800;color:var(--hot);font-size:13px}.tabs button.on .tav{box-shadow:0 0 0 2px var(--soft),0 0 0 3.5px var(--hot)}
@@ -179,7 +180,29 @@ h3{font-size:18px;font-weight:700}
   .nvb.pulse{animation:nvp 1.6s ease-in-out 2}@keyframes nvp{50%{transform:scale(1.25)}}
   .nv-it{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;margin-bottom:10px}
   .nv-it.new{border-color:var(--hot)}
-  .nv-seg{display:flex;gap:6px;margin:0 0 14px}.nv-seg button{flex:1;display:flex;align-items:center;justify-content:center;gap:8px}.nv-seg i{min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:var(--hot);color:#fff;font:800 11.5px/20px Outfit,sans-serif;font-style:normal}.nv-seg button.on i{background:#fff;color:var(--hot)}
+  .nv-seg{display:flex;gap:6px;margin:0 0 14px}.nv-seg button[hidden]{display:none}.nv-seg i[hidden]{display:none}
+#blq{position:fixed;inset:0;z-index:300;background:var(--bg);color:var(--ink);overflow-y:auto;-webkit-overflow-scrolling:touch;padding:calc(env(safe-area-inset-top) + 34px) 20px calc(env(safe-area-inset-bottom) + 30px)}#blq[hidden]{display:none}
+html.blq-on,html.blq-on body{overflow:hidden}
+.blq-b{max-width:520px;margin:0 auto;text-align:center}.blq-i{width:72px;height:72px;margin:0 auto 14px;border-radius:50%;background:color-mix(in srgb,#d8432a 14%,transparent);color:#d8432a;display:grid;place-items:center}.blq-i svg{width:34px;height:34px}
+.blq-b h2{margin:0 0 4px;font-size:25px}.blq-s{color:var(--mute);margin:0 0 16px;font-size:14px}.blq-p{text-align:left;font-size:15px;line-height:1.5;margin:16px 0}
+.mdm{text-align:left;background:var(--card);border:1px solid var(--line);border-left:4px solid #d8432a;border-radius:14px;padding:12px 14px;font-size:15px;line-height:1.45}.mdm small{display:block;font-weight:800;color:var(--mute);font-size:12.5px;text-transform:uppercase;letter-spacing:.03em;margin-bottom:3px}
+.mdm.s{border-left-color:#e0a000}
+.blq-out{border:0;background:none;color:var(--mute);font:700 14px Outfit,sans-serif;text-decoration:underline;margin-top:18px;min-height:44px;cursor:pointer}
+.rv{text-align:left}.rv textarea{width:100%;min-height:110px;font:16px/1.5 Outfit,sans-serif;border:1px solid var(--line);border-radius:14px;padding:12px;background:var(--card);color:var(--ink);box-sizing:border-box}
+.rv .rv-r{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:8px}.rv .rv-r .btn{min-height:46px}
+.rv-it{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-top:10px;text-align:left}.rv-it small{color:var(--mute);font-weight:700;font-size:12.5px}.rv-it p{margin:4px 0 0;white-space:pre-wrap}
+.rv-it .sg-r{margin-top:10px}.rv-pd{background:color-mix(in srgb,var(--sun) 18%,var(--card));border-radius:14px;padding:12px 14px;font-size:14.5px;text-align:left}
+.rv-h{font-weight:800;margin:18px 0 2px;text-align:left}
+.mdn{background:color-mix(in srgb,#e0a000 12%,var(--card));border:1px solid color-mix(in srgb,#e0a000 40%,var(--line));border-radius:14px;padding:12px 14px;font-size:14.5px;line-height:1.45}.mdn b{display:block;margin-bottom:2px}
+.mdn .btn,.mdn-c .btn{margin-top:10px;width:100%;min-height:44px;font-size:14px}
+.adm-mod .adm-mdb{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.adm-mdb button{flex:1;min-width:130px;min-height:42px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:700 14px Outfit,sans-serif;cursor:pointer}.adm-mdb button.dg{color:#d8432a;border-color:color-mix(in srgb,#d8432a 45%,var(--line))}
+.mdk{display:inline-block;border-radius:999px;padding:2px 9px;font-size:12px;font-weight:800;color:#fff;background:#d8432a}.mdk.s{background:#b07c00}
+.md-f fieldset{border:0;padding:0;margin:0 0 16px}.md-f legend{font-weight:800;margin-bottom:8px}
+.md-o{display:flex;align-items:flex-start;gap:10px;border:2px solid var(--line);border-radius:14px;padding:10px 12px;margin-bottom:8px;cursor:pointer;background:var(--card)}.md-o input{flex:none;width:20px!important;height:20px!important;min-height:0!important;margin:3px 0 0;padding:0;accent-color:var(--hot)}#md-b p,#rv-b p,#md-b,#rv-b{font-family:Outfit,sans-serif!important;line-height:1.5!important}#md-b .md-pv,#rv-b .lbl{font-size:14px!important}.md-f>p:first-child{font-size:17px}.md-o.on{border-color:var(--hot)}.md-o small{display:block;color:var(--mute)}
+.md-d{display:flex;flex-wrap:wrap;gap:8px}.md-d button{min-width:58px;min-height:42px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:700 14px Outfit,sans-serif;cursor:pointer}.md-d button.on{background:var(--hot);border-color:var(--hot);color:#fff}
+.md-d label{display:flex;align-items:center;gap:6px;font-weight:600}.md-d input{width:70px;min-height:42px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:16px Outfit,sans-serif;padding:0 10px}
+.md-f textarea{width:100%;min-height:90px;font:16px/1.45 Outfit,sans-serif;border:1px solid var(--line);border-radius:14px;padding:10px 12px;background:var(--card);color:var(--ink);box-sizing:border-box}
+.md-pv{font-size:14px;color:var(--mute);margin:10px 0 14px}.md-pv b{color:var(--ink)}.nv-seg button{flex:1;display:flex;align-items:center;justify-content:center;gap:8px}.nv-seg i{min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:var(--hot);color:#fff;font:800 11.5px/20px Outfit,sans-serif;font-style:normal}.nv-seg button.on i{background:#fff;color:var(--hot)}
   .nv-tg{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:12.5px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--mute);margin-bottom:6px}
   .nv-tg .k{padding:3px 9px;border-radius:999px;background:var(--soft);color:var(--hot)}.nv-tg .k.kav{background:color-mix(in srgb,var(--sun) 28%,transparent);color:light-dark(#8a5d00,var(--sun))}
   .nv-tg .nw{padding:3px 9px;border-radius:999px;background:var(--hot);color:#fff}
@@ -358,7 +381,7 @@ h3{font-size:18px;font-weight:700}
   .sg-tp{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:6px 0 6px}.sg-tp button{--c:#2f6fd6;--t:rgba(47,111,214,.14);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:84px;padding:14px 6px;line-height:1.15;border:2px solid var(--line);background:var(--bg);border-radius:16px;font-weight:700;font-size:14px;color:var(--mute);transition:.18s}.sg-tp button svg{width:26px;height:26px;flex:none;color:var(--c)}.sg-tp .problema{--c:#d8432a;--t:rgba(216,67,42,.14)}.sg-tp .elogio{--c:#0f9f68;--t:rgba(15,159,104,.14)}.sg-tp button.on{border-color:var(--c);background:var(--t);color:var(--ink)}
   .sg-lh{display:flex;justify-content:space-between;align-items:baseline}.sg-lh small{font-weight:600;color:var(--mute);font-size:12.5px}.sg-lh small.lim{color:#d8432a}.sg-ta{min-height:96px;max-height:320px;resize:none;overflow-y:auto;line-height:1.5}#sg-go:disabled{opacity:.45;filter:saturate(.5)}
   .sgh{padding:0;overflow:hidden}.sgh>button{display:block;width:100%;text-align:left;border:0;background:transparent;padding:14px 16px;color:inherit}.sgh-l{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--mute);white-space:nowrap}.sgh-l .sgd{min-width:0;overflow:hidden;text-overflow:ellipsis}.sgh-l .sgk{margin-right:0}.sgs{margin-left:auto;font-weight:700;font-size:12px;border-radius:999px;padding:2px 9px;background:var(--soft);color:var(--mute)}.sgs.lida{color:#2f6fd6}.sgs.resp{background:var(--hot);color:#fff}.sgh-x{margin:8px 0 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--ink)}.sgh.open .sgh-x{display:none}.sgh-d{padding:0 16px 14px}.sgh-d .mgc{margin:0}.sgh-ch{flex:none;width:18px;height:18px;transition:transform .2s;color:var(--mute)}.sgh.open .sgh-ch{transform:rotate(180deg)}
-  .sgk{display:inline-block;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:800;color:#fff;margin-right:6px}.sgk.sugestao{background:#2f6fd6}.sgk.problema{background:#d8432a}.sgk.elogio{background:#0f9f68}.sgn{display:inline-grid;place-items:center;min-width:24px;height:24px;border-radius:999px;background:var(--hot);color:#fff;font-size:13px;font-weight:800;padding:0 7px;margin-left:6px;vertical-align:middle}.mgc{white-space:pre-wrap;margin:10px 0 0;line-height:1.55}.mgc+.row{margin-top:12px}.mgnova{border-left:4px solid var(--hot)}
+  .sgk{display:inline-block;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:800;color:#fff;margin-right:6px}.sgk.sugestao{background:#2f6fd6}.sgk.problema{background:#d8432a}.sgk.elogio{background:#0f9f68}.sgk.denuncia{background:#8a2be2}.sgk.revisao{background:#b07c00}.sgn{display:inline-grid;place-items:center;min-width:24px;height:24px;border-radius:999px;background:var(--hot);color:#fff;font-size:13px;font-weight:800;padding:0 7px;margin-left:6px;vertical-align:middle}.mgc{white-space:pre-wrap;margin:10px 0 0;line-height:1.55}.mgc+.row{margin-top:12px}.mgnova{border-left:4px solid var(--hot)}
   .adm-c{padding-bottom:6px}.adm-n{font-size:17px;line-height:1.3;display:block}.adm-r{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-top:8px}.adm-lv{display:inline-block;border-radius:999px;padding:3px 10px;font-size:13px;font-weight:700;color:#fff}.adm-x{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:44px;margin-top:6px;padding:0;background:none;border:0;border-top:1px solid rgba(127,127,127,.2);color:var(--hot);font:inherit;font-weight:700;font-size:14px;cursor:pointer}.adm-x svg{transition:transform .2s}.adm-c.open .adm-x svg{transform:rotate(180deg)}.adm-d{padding:4px 0 10px}.adm-sep{margin-top:10px;padding-top:10px;border-top:1px solid rgba(127,127,127,.25);line-height:1.6;color:var(--mute);font-size:14px}
   .lr-t{font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin:18px 0 8px}.lr-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:8px}.lr-tt{font-size:19px;font-weight:800;margin:22px 0 2px;letter-spacing:-.01em}.lr-tt:first-child{margin-top:8px}.lr-t i{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--gc);margin-right:7px;vertical-align:1px}.lr-g button{box-shadow:inset 0 3px 0 var(--gc,transparent)}
 .lr-g.lr-c{grid-template-columns:repeat(auto-fill,minmax(52px,1fr))}.lr-g button{min-height:48px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 14px/1.2 Outfit,sans-serif;padding:6px 4px;cursor:pointer;overflow-wrap:anywhere;hyphens:manual;-webkit-hyphens:manual}.lr-g button.lido{border-color:var(--hot);color:var(--hot)}.lr-back{background:none;border:0;padding:8px 0;min-height:44px;color:var(--hot);font:700 15px Outfit,sans-serif;cursor:pointer}
@@ -802,7 +825,7 @@ h3{font-size:18px;font-weight:700}
   <section class="view" id="v-nov">
     <div class="vbar"><h2 id="nv-h">Novidades</h2><button class="ib" id="nv-x" aria-label="Fechar novidades"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
     <p class="lbl" id="nv-p" style="margin:-6px 0 14px">Atualizações do app e avisos importantes do grupo.</p>
-    <div class="seg nv-seg" id="nv-tb" hidden><button class="on" data-nt="nov" type="button">Novidades</button><button data-nt="sup" type="button">Suporte<i id="nv-sb" hidden></i></button></div>
+    <div class="seg nv-seg" id="nv-tb"><button class="on" data-nt="nov" type="button">Novidades<i id="nv-nb" hidden></i></button><button data-nt="av" type="button">Avisos<i id="nv-ab" hidden></i></button><button data-nt="sup" type="button" id="nv-sup" hidden>Suporte<i id="nv-sb" hidden></i></button></div>
     <div id="nv-l"></div>
     <div id="nv-s" hidden></div>
   </section>
@@ -876,6 +899,7 @@ h3{font-size:18px;font-weight:700}
       <p class="lbl" id="sg-who" style="margin:0"></p>
       <button class="btn hot" id="sg-go" type="button" disabled>Enviar</button>
     </div>
+    <div class="card mdn-c" id="sg-mod" hidden></div>
     <div class="card" id="sg-need" hidden><p style="margin:0 0 12px">Para enviar uma mensagem, preencha primeiro seu nome completo em Meu perfil. Assim o Roger sabe quem escreveu.</p><button class="btn hot" data-go="perfil" style="width:100%">Ir para Meu perfil</button></div>
     <div id="sg-hist"></div>
   </section>
@@ -1121,6 +1145,16 @@ body:has(.sheet.ou.on) .toast{bottom:calc(158px + env(safe-area-inset-bottom))}
   </div>
 </div>
 <div id="fv" role="dialog" aria-modal="true" aria-label="Foto"><img id="fv-i" alt="Foto anexada"><div class="row"><button class="btn line" id="fv-rm" style="color:#fff;border-color:rgba(255,255,255,.35)">Remover foto</button><button class="btn hot" id="fv-x">Fechar</button></div></div>
+<div id="blq" hidden role="dialog" aria-modal="true" aria-labelledby="blq-t"><div class="blq-b">
+  <div class="blq-i" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></div>
+  <h2 id="blq-t">Seu acesso foi suspenso</h2><p class="blq-s" id="blq-d"></p>
+  <div class="mdm" id="blq-m"></div>
+  <p class="blq-p">Enquanto o acesso estiver suspenso, esta conta não pode usar o Connect in God. Se você acha que houve um engano ou quer explicar o que aconteceu, peça uma nova avaliação. O Roger lê e responde por aqui.</p>
+  <div id="blq-rv"></div>
+  <button type="button" class="blq-out" id="blq-out">Sair da conta</button>
+</div></div>
+<div class="sheet" id="rv-sh" role="dialog" aria-modal="true" aria-labelledby="rv-t"><div class="sh-top"><div><small>Suporte</small><h3 id="rv-t">Pedir nova avaliação</h3></div><button class="x" id="rv-x" aria-label="Fechar">×</button></div><div class="read"><div id="rv-b"></div></div></div>
+<div class="sheet" id="md-sh" role="dialog" aria-modal="true" aria-labelledby="md-t"><div class="sh-top"><div><small>Moderação</small><h3 id="md-t"></h3></div><button class="x" id="md-x" aria-label="Fechar">×</button></div><div class="read"><div id="md-b"></div></div></div>
 <div class="sheet" id="pvc-sh" role="dialog" aria-modal="true" aria-label="Comentários da Palavra da semana"><div class="sh-top"><div><small>Palavra da semana</small><h3>Comentários</h3></div><button class="x" id="pvc-x" aria-label="Fechar">×</button></div><div class="read"><div id="pvc-b"></div></div></div>
 <div class="sheet" id="il-sh" role="dialog" aria-modal="true" aria-label="Bíblia ilustrada"><div class="sh-top"><div><small>Bíblia ilustrada</small><h3>Como era</h3></div><button class="x" id="il-x" aria-label="Fechar">×</button></div><div class="read"><div id="il-b"></div></div></div>
 <div class="sheet" id="prg-sh" role="dialog" aria-modal="true" aria-label="Modo pregação"><div class="sh-top"><div><small>Púlpito</small><h3>Modo pregação</h3></div><button class="x" id="prg-x" aria-label="Fechar">×</button></div><div class="read"><div id="prg-b"></div></div></div>
@@ -1245,6 +1279,7 @@ const ICON={
  ancora:'<svg viewBox="0 0 64 64"><g class="rock"><circle cx="32" cy="11" r="5" fill="none" stroke="#2f6fd6" stroke-width="3.5"/><path d="M32 16v40M22 24h20" stroke="#2f6fd6" stroke-width="4" stroke-linecap="round"/><path d="M10 38c2 12 12 18 22 18s20-6 22-18" fill="none" stroke="#2f6fd6" stroke-width="4" stroke-linecap="round"/><path d="M6 40l4-6 5 6M58 40l-4-6-5 6" fill="none" stroke="#2f6fd6" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></g></svg>',
  trofeu:'<svg viewBox="0 0 64 64"><path d="M18 8h28v12a14 14 0 0 1-28 0z" fill="#ffc83a" stroke="#c9821f" stroke-width="2"/><path d="M18 12H8c0 10 6 14 12 14M46 12h10c0 10-6 14-12 14" fill="none" stroke="#c9821f" stroke-width="3"/><rect x="28" y="34" width="8" height="10" fill="#c9821f"/><rect x="18" y="44" width="28" height="10" rx="3" fill="#ff5a3c"/><path d="M27 18h10M32 13v12" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/><path class="spk" d="M52 4l1.5 4.5L58 10l-4.5 1.5L52 16l-1.5-4.5L46 10l4.5-1.5z" fill="#ffc83a"/><path class="spk d1" d="M10 30l1.2 3.3L14.5 34.5l-3.3 1.2L10 39l-1.2-3.3L5.5 34.5l3.3-1.2z" fill="#ffc83a"/></svg>',
  inicio:'<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="22" fill="none" stroke="#ffc83a" stroke-width="5" stroke-dasharray="6 8" stroke-linecap="round"/><path d="M32 22v20M22 32h20" stroke="#ff5a3c" stroke-width="5" stroke-linecap="round"/></svg>',
+ mudo:'<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="26" fill="#e0a000" opacity=".16"/><path d="M14 20a6 6 0 0 1 6-6h24a6 6 0 0 1 6 6v16a6 6 0 0 1-6 6H30l-9 8v-8h-1a6 6 0 0 1-6-6z" fill="none" stroke="#b07c00" stroke-width="3.5" stroke-linejoin="round"/><path d="M12 12l40 40" stroke="#b07c00" stroke-width="3.5" stroke-linecap="round"/></svg>',
  musica:'<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="26" fill="#7a5cff" opacity=".14"/><path d="M26 44V18l20-4v26" fill="none" stroke="#7a5cff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="21" cy="44" r="6" fill="#7a5cff"/><circle cx="41" cy="40" r="6" fill="#7a5cff"/></svg>',
  falta:'<svg viewBox="0 0 64 64"><path d="M32 54S8 40 8 24a12 12 0 0 1 24-4 12 12 0 0 1 24 4c0 16-24 30-24 30z" fill="#ff5a3c"/><path d="M22 26c2-4 6-5 9-3" stroke="#fff" stroke-width="3" stroke-linecap="round" fill="none"/></svg>'};
 const MARCOS=[[3,'semente','Semente','3 dias seguidos · Marcos 4:20'],[5,'raizes','Raízes','5 dias seguidos · Colossenses 2:7'],[7,'broto','Primeira semana','7 dias seguidos · Marcos 4:27'],[15,'lampada','Lâmpada para os pés','15 dias seguidos · Salmos 119:105'],[21,'chama','Chama acesa','21 dias seguidos · Levítico 6:13'],[30,'pomba','Pomba','30 dias seguidos · Mateus 3:16'],[40,'deserto','Deserto vencido','40 dias seguidos · Mateus 4:2'],[50,'duas','Pentecostes','50 dias seguidos · Atos 2:1-3'],[100,'ancora','Âncora firme','100 dias seguidos · Hebreus 6:19'],[150,'estrela','Estrela','150 dias seguidos · Daniel 12:3'],[200,'trofeu','Prêmio da corrida','200 dias seguidos · 1 Coríntios 9:24'],[365,'coroa','Ano inteiro','365 dias seguidos · 2 Timóteo 4:7-8']];/* ordem revista em 19/12/2026: crescimento (semente, raízes, broto), luz e fogo, Espírito, perseverança e a coroa no fim */
@@ -1287,7 +1322,7 @@ const FB=()=>window.FBX||null;
 function fbStart(){const F=FB();if(!F||fbStart.ok)return;fbStart.ok=1;
   F.onAuthStateChanged(F.auth,async u=>{
     if(!u){fbUser=null;isAdm=false;if(!fbTried){fbTried=true;try{await F.signInAnonymously(F.auth)}catch(e){}}return}
-    fbUser=u;isAdm=!u.isAnonymous&&(u.email||'').toLowerCase()===ADMIN_EMAIL;$('adm-btn').hidden=!isAdm;rCloud();rConta();gateEval();if(isAdm)msgBadge();else{mgRows=[];nvBadge();sgFetch(true)}
+    fbUser=u;isAdm=!u.isAnonymous&&(u.email||'').toLowerCase()===ADMIN_EMAIL;$('adm-btn').hidden=!isAdm;rCloud();rConta();gateEval();if(MOD&&MOD.uid&&MOD.uid!==u.uid&&!isAdm){MOD=null;try{localStorage.removeItem(MOD_C)}catch(e){}modUi()}if(isAdm){modUi();msgBadge()}else{mgRows=[];nvBadge();sgFetch(true);modFetch(true)}
     memIni=null;try{const ms=await wt(F.getDoc(F.doc(F.fs,'members',u.uid)),8000);if(ms)memIni=ms.exists()?(ms.data().inicio||Date.now()):Date.now()}catch(e){}
     pushMem();if($('v-adm').classList.contains('on'))loadAdm();
     if(!u.isAnonymous){clearTimeout(clAutoAsk.t);clAutoAsk.t=setTimeout(clAutoAsk,4000)}
@@ -1299,10 +1334,12 @@ window.addEventListener('hashchange',()=>{if(isPainel()){$('modal').classList.re
 function memMeses(){const out={},hoje=now0();for(let m=0;m<12;m++){const r=retroData(m);const ids=[];for(let i=0;i<DAYS;i++)if(dayDate(i).getMonth()===m)ids.push(i);const e=ids.filter(i=>dayDate(i)<=hoje).length;const d=[...new Set(S.days)].filter(x=>x.startsWith(`2027-${pad(m+1)}`)).length;if(r.lid||d)out[String(m+1)]={l:r.lid,f:ids.length,e,c:r.caps,d,s:r.best}}return out}
 function memData(){const x=xpTot(),ua=navigator.userAgent;return {meses:memMeses(),nome:String(S.prof.full||S.prof.name||'').slice(0,60),apelido:String(S.prof.full?(S.prof.name||''):'').slice(0,30),ultimo:Date.now(),leituras:S.read.length,dias:S.days.length,seq:streak(),xp:x,nivel:lvOf(x)+1,aparelho:/iPhone|iPad/.test(ua)?'iPhone':/Android/.test(ua)?'Android':'Computador',...(persNome(S.prof.pers)?{personagem:persNome(S.prof.pers).slice(0,30)}:{})}}
 /* versao e conta (19/12/2026): mostram no painel quem já recebeu a última versão e quem já conectou a conta Google. Se as regras do Firestore ainda não tiverem esses campos, grava sem eles. */
-let memV2=true;
-async function pushMem(){const F=FB();if(!F||!fbUser||isAdm||!memIni||!booted)return;if(String(S.prof.full||'').trim().split(/\s+/).length<2)return;
-  const d={...memData(),inicio:memIni};
-  if(memV2){try{await F.setDoc(F.doc(F.fs,'members',fbUser.uid),{...d,versao:String(APP_V).slice(0,20),conta:fbUser.isAnonymous?'anonima':'google'});return}catch(e){if(e&&e.code==='permission-denied')memV2=false;else return}}
+let memV2=true,memV3=true;
+/* email (20/12/2026): o e-mail da conta Google aparece no painel, para o Roger poder achar a conta no Firebase. Sem as regras novas, grava sem ele. */
+async function pushMem(){const F=FB();if(!F||!fbUser||isAdm||!memIni||!booted||modBlq())return;if(String(S.prof.full||'').trim().split(/\s+/).length<2)return;
+  const d={...memData(),inicio:memIni},v2={versao:String(APP_V).slice(0,20),conta:fbUser.isAnonymous?'anonima':'google'},em=!fbUser.isAnonymous&&fbUser.email?{email:String(fbUser.email).slice(0,100)}:{};
+  if(memV3&&em.email){try{await F.setDoc(F.doc(F.fs,'members',fbUser.uid),{...d,...v2,...em});return}catch(e){if(e&&e.code==='permission-denied')memV3=false;else return}}
+  if(memV2){try{await F.setDoc(F.doc(F.fs,'members',fbUser.uid),{...d,...v2});return}catch(e){if(e&&e.code==='permission-denied')memV2=false;else return}}
   try{await F.setDoc(F.doc(F.fs,'members',fbUser.uid),d)}catch(e){}}
 /* quem já entrou com o Google antes do backup automático: pede o consentimento uma vez */
 async function clAutoAsk(){const u=clUser();if(!u||isAdm||clOn())return;try{if(localStorage.getItem('cig-cloud-no')||localStorage.getItem('cig-cloud-ask'))return}catch(e){return}
@@ -1324,7 +1361,7 @@ async function loadAdm(){
   if(!isAdm){L.innerHTML='<div class="card"><p class="lbl" style="margin:0 0 12px">Área restrita ao criador do app. Entre com a conta Google autorizada.</p><button class="btn hot" id="ad-in" style="width:100%">Entrar com Google</button></div>';$('ad-in').onclick=admLogin;return}
   L.innerHTML='<div class="card lbl">Carregando…</div>';
   try{
-    const ss=await wt(F.getDocs(F.collection(F.fs,'members')),10000);if(!ss)throw 0;
+    const [ss]=await Promise.all([wt(F.getDocs(F.collection(F.fs,'members')),10000),modLoad()]);if(!ss)throw 0;
     const rows=ss.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.ultimo||0)-(a.ultimo||0));
     const names={};
     const hoje=rows.filter(r=>new Date(r.ultimo).toDateString()===new Date().toDateString()).length,sem=rows.filter(r=>Date.now()-(r.ultimo||0)<7*864e5).length;
@@ -1335,13 +1372,13 @@ async function loadAdm(){
     if(!rows.length){L.innerHTML='<div class="card lbl">Ninguém registrado ainda. As pessoas aparecem aqui quando abrirem o app e informarem o nome completo.</div>';return}
     L.innerHTML=rows.map(r=>{const cn=(names[r.id]&&names[r.id].name)||'';const nome=r.nome||cn||'Sem nome';const lv=LEVELS[Math.max(0,(r.nivel||1)-1)];const op=admOpen.has(r.id);
       const mes=(()=>{const x=r.meses&&r.meses[mk];const nm=MESES[M-1];if(!x)return `<div class="adm-sep"><b>${nm}:</b> nenhuma leitura registrada.</div>`;const base=x.e||x.f;return `<div class="adm-sep"><b>${nm}:</b><br>Leituras: ${esc(x.l)} de ${esc(base)}${x.e&&x.e<x.f?' até hoje':''} (${pct(x.l,base)}%) · ${esc(x.c)} capítulos<br>Dias em que leu: ${esc(x.d)} · Maior sequência: ${esc(x.s)} dia(s)</div>`})();
-      return `<div class="card adm-c${op?' open':''}"><b class="adm-n">${esc(nome)}</b>${r.apelido?`<div class="lbl">Chamado de: ${esc(r.apelido)}</div>`:''}<div class="adm-r"><span class="adm-lv" style="background:${(LVS[Math.max(0,(r.nivel||1)-1)]||LVS[0])[0]}">Nível ${esc(r.nivel||1)}${lv?' · '+esc(lv[1]):''}</span><span class="lbl">Último acesso: ${esc(quando(r.ultimo))}</span>${r.conta==='anonima'?'<span class="lbl" style="color:#ff6b5a;font-weight:700">Sem conta Google</span>':''}${r.versao&&r.versao!==APP_V?'<span class="lbl" style="font-weight:700">App desatualizado</span>':''}</div><button class="adm-x" data-adx="${esc(r.id)}" aria-expanded="${op}" type="button"><span>${op?'Ocultar detalhes':'Ver detalhes'}</span><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="adm-d"${op?'':' hidden'}><div class="lbl" style="line-height:1.6">Leituras concluídas: ${esc(r.leituras||0)} · Sequência: ${esc(r.seq||0)} dia(s)<br>XP: ${esc((r.xp||0).toLocaleString('pt-BR'))} · Aparelho: ${esc(r.aparelho||'–')}<br>Conta Google: ${r.conta==='google'?'conectada':r.conta==='anonima'?'<b style="color:#ff6b5a">ainda não conectou</b>':'sem informação (versão antiga do app)'}<br>Versão do app: ${r.versao?esc(verTxt(r.versao))+(r.versao===APP_V?' (a mais recente)':' (desatualizada)'):'anterior a 19/12/2026'}${r.personagem?'<br>Personagem favorito: '+esc(r.personagem):''}<br>Começou em: ${esc(r.inicio?new Date(r.inicio).toLocaleDateString('pt-BR'):'–')}</div>${mes}<button class="btn" data-adrm="${esc(r.id)}" data-nm="${esc(nome)}" style="width:100%;margin-top:12px">Remover registro</button></div></div>`}).join('');
+      return `<div class="card adm-c${op?' open':''}"><b class="adm-n">${esc(nome)}</b>${r.apelido?`<div class="lbl">Chamado de: ${esc(r.apelido)}</div>`:''}<div class="adm-r"><span class="adm-lv" style="background:${(LVS[Math.max(0,(r.nivel||1)-1)]||LVS[0])[0]}">Nível ${esc(r.nivel||1)}${lv?' · '+esc(lv[1]):''}</span><span class="lbl">Último acesso: ${esc(quando(r.ultimo))}</span>${r.conta==='anonima'?'<span class="lbl" style="color:#ff6b5a;font-weight:700">Sem conta Google</span>':''}${r.versao&&r.versao!==APP_V?'<span class="lbl" style="font-weight:700">App desatualizado</span>':''}${modTag(r.id)}</div><button class="adm-x" data-adx="${esc(r.id)}" aria-expanded="${op}" type="button"><span>${op?'Ocultar detalhes':'Ver detalhes'}</span><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="adm-d"${op?'':' hidden'}><div class="lbl" style="line-height:1.6">Leituras concluídas: ${esc(r.leituras||0)} · Sequência: ${esc(r.seq||0)} dia(s)<br>XP: ${esc((r.xp||0).toLocaleString('pt-BR'))} · Aparelho: ${esc(r.aparelho||'–')}<br>Conta Google: ${r.conta==='google'?'conectada'+(r.email?` (${esc(r.email)})`:''):r.conta==='anonima'?'<b style="color:#ff6b5a">ainda não conectou</b>':'sem informação (versão antiga do app)'}<br>Versão do app: ${r.versao?esc(verTxt(r.versao))+(r.versao===APP_V?' (a mais recente)':' (desatualizada)'):'anterior a 19/12/2026'}${r.personagem?'<br>Personagem favorito: '+esc(r.personagem):''}<br>Começou em: ${esc(r.inicio?new Date(r.inicio).toLocaleDateString('pt-BR'):'–')}</div>${mes}${admModHTML(r.id,nome)}<button class="btn" data-adrm="${esc(r.id)}" data-nm="${esc(nome)}" style="width:100%;margin-top:12px">Remover registro</button></div></div>`}).join('');
     L.querySelectorAll('[data-adx]').forEach(b=>b.onclick=()=>{const id=b.dataset.adx,c=b.closest('.adm-c'),o=!admOpen.has(id);if(o)admOpen.add(id);else admOpen.delete(id);c.classList.toggle('open',o);c.querySelector('.adm-d').hidden=!o;b.setAttribute('aria-expanded',o);b.firstChild.textContent=o?'Ocultar detalhes':'Ver detalhes'});
     L.querySelectorAll('[data-adrm]').forEach(b=>b.onclick=()=>modal('falta','Remover este registro?',`O registro de ${b.dataset.nm} sai do painel. Os dados no celular da pessoa não são apagados. Se ela abrir o app de novo, volta a aparecer.`,'Remover',async()=>{try{await F.deleteDoc(F.doc(F.fs,'members',b.dataset.adrm));toast('Registro removido')}catch(e){toast('Não foi possível remover.')}loadAdm()},true));
   }catch(e){L.innerHTML='<div class="card lbl">Não foi possível carregar a lista agora. Tente de novo em instantes.</div>'}
 }
 /* ---------- sugestões e caixa de mensagens ---------- */
-const SG_T={sugestao:'Sugestão',problema:'Problema',elogio:'Elogio'};
+const SG_T={sugestao:'Sugestão',problema:'Problema',elogio:'Elogio',denuncia:'Denúncia',revisao:'Pedido de revisão'};
 const SG_PH={sugestao:'Qual é a sua ideia para o app?',problema:'O que aconteceu? Em qual tela? O que você tocou antes?',elogio:'Do que você mais gostou no app?'};
 const sgOpen=new Set();
 function sgCnt(){const t=$('sg-x'),n=t.value.length,c=$('sg-c');c.textContent=n.toLocaleString('pt-BR')+' / 1.500';c.classList.toggle('lim',n>=1400);$('sg-go').disabled=sgBusy||t.value.trim().length<3;t.style.height='auto';t.style.height=Math.min(320,Math.max(96,t.scrollHeight+4))+'px'}
@@ -1353,8 +1390,8 @@ let sgRows=null,sgAt=0;
 const rsSeen=()=>{try{return JSON.parse(localStorage.getItem('cig-resp')||'{}')||{}}catch(e){return {}}};
 const respNovas=()=>{if(isAdm||!sgRows)return [];const v=rsSeen();return sgRows.filter(r=>r.resp&&v[r.id]!==r.respAt)};
 async function sgFetch(force){const F=FB();if(!F||!fbUser||isAdm||!F.query||!F.where)return;if(!force&&Date.now()-sgAt<60000)return;sgAt=Date.now();
-  try{const ss=await wt(F.getDocs(F.query(F.collection(F.fs,'feedback'),F.where('uid','==',fbUser.uid))),10000);if(!ss)return;sgRows=ss.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.at||0)-(a.at||0));nvBadge();if(curV==='sug')rSug();else if(curV==='nov')rNovL()}catch(e){}}
-function rSug(){const full=sgFull();$('sg-form').hidden=!full;$('sg-need').hidden=!!full;
+  try{const ss=await wt(F.getDocs(F.query(F.collection(F.fs,'feedback'),F.where('uid','==',fbUser.uid))),10000);if(!ss)return;sgRows=ss.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.at||0)-(a.at||0));nvBadge();if(curV==='sug')rSug();else if(curV==='nov')rNov();if(modBlq())rBlq();if($('rv-sh').classList.contains('on'))rRv()}catch(e){}}
+function rSug(){const full=sgFull(),sil=modSilT();$('sg-form').hidden=!full||sil;$('sg-need').hidden=!!full||sil;$('sg-mod').hidden=!sil;if(sil)$('sg-mod').innerHTML=modNota('sup');
   $('sg-who').textContent=full?`Vai com o seu nome, ${full}. Só o Roger lê, e a resposta dele aparece aqui embaixo.`:'';
   document.querySelectorAll('#sg-t button').forEach(b=>{const o=b.dataset.st===sgTipo;b.classList.toggle('on',o);b.setAttribute('aria-checked',o)});$('sg-x').placeholder=SG_PH[sgTipo];sgCnt();
   const nov=new Set(respNovas().map(r=>r.id));
@@ -1390,23 +1427,126 @@ document.addEventListener('click',async e=>{const o=e.target.closest('[data-mgr]
   if(r){r.resp=x.slice(0,1500);r.respAt=at;r.status=st}toast('Resposta enviada');if(curV==='admsg')rMsg();else{mgBadgeSet();if(curV==='nov')rSup()}});
 async function mgFetch(){const F=FB();if(!F||!isAdm)return null;const ss=await wt(F.getDocs(F.collection(F.fs,'feedback')),10000);if(!ss)throw 0;return ss.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.at||0)-(a.at||0))}
 function mgBadgeSet(){const n=mgRows.filter(r=>(r.status||'nova')==='nova').length;$('ad-mg-n').hidden=!n;$('ad-mg-n').textContent=n;nvBadge();if(curV==='nov')rNov()}
-async function msgBadge(){try{const r=await mgFetch();if(r){mgRows=r;mgBadgeSet()}}catch(e){}}
+async function msgBadge(){try{const [r]=await Promise.all([mgFetch(),modLoad()]);if(r){mgRows=r;mgBadgeSet()}}catch(e){}}
 async function loadMsg(){const L=$('mg-list');
   if(!FB()||!isAdm){L.innerHTML='<div class="card lbl">Entre no painel com a conta Google autorizada para ver as mensagens.</div>';return}
   L.innerHTML='<div class="card lbl">Carregando…</div>';
-  try{mgRows=await mgFetch()||[];rMsg()}catch(e){L.innerHTML='<div class="card lbl">Não foi possível carregar as mensagens agora. Tente de novo em instantes.</div>'}}
+  try{const [r]=await Promise.all([mgFetch(),modLoad()]);mgRows=r||[];rMsg()}catch(e){L.innerHTML='<div class="card lbl">Não foi possível carregar as mensagens agora. Tente de novo em instantes.</div>'}}
 function rMsg(){const L=$('mg-list'),st=r=>r.status||'nova',cnt=k=>mgRows.filter(r=>st(r)===k).length;mgBadgeSet();
   const lab={nova:'Novas',lida:'Lidas',arquivada:'Arquivadas'};document.querySelectorAll('#mg-f button').forEach(b=>{const n=cnt(b.dataset.mf);b.classList.toggle('on',b.dataset.mf===mgF);b.textContent=lab[b.dataset.mf]+(n?` (${n})`:'')});
   const rows=mgRows.filter(r=>st(r)===mgF);
   if(!rows.length){L.innerHTML=`<div class="card lbl">${mgF==='nova'?'Nenhuma mensagem nova.':mgF==='lida'?'Nenhuma mensagem lida.':'Nenhuma mensagem arquivada.'}</div>`;return}
   L.innerHTML=rows.map(r=>{const s=st(r);const t=SG_T[r.tipo]?r.tipo:'sugestao';
     const bts=(s==='nova'?[['lida','Já li'],['arquivada','Arquivar']]:s==='lida'?[['nova','Voltar para novas'],['arquivada','Arquivar']]:[['lida','Desarquivar']]).map(([a,l])=>`<button class="btn line" data-mga="${a}" data-mgi="${esc(r.id)}" style="flex:1;min-height:44px;font-size:14px;color:var(--hot)">${l}</button>`).join('');
-    return `<div class="card${s==='nova'?' mgnova':''}"><div class="top2"><div><b>${esc(r.nome||'Sem nome')}</b>${r.apelido?`<div class="lbl">Chamado de: ${esc(r.apelido)}</div>`:''}</div><span class="sgk ${t}">${esc(SG_T[t])}</span></div><div class="lbl" style="margin-top:6px">${esc(quando(r.at))} · ${esc(r.aparelho||'–')}</div><p class="mgc">${esc(r.texto||'')}</p>${mgRespHTML(r)}<div class="row" style="gap:8px">${bts}</div>${s==='arquivada'?`<button class="btn line" data-mgx="${esc(r.id)}" style="width:100%;margin-top:8px;min-height:44px;font-size:14px;color:var(--mute)">Apagar mensagem</button>`:''}</div>`}).join('');
+    return `<div class="card${s==='nova'?' mgnova':''}"><div class="top2"><div><b>${esc(r.nome||'Sem nome')}</b>${r.apelido?`<div class="lbl">Chamado de: ${esc(r.apelido)}</div>`:''}</div><span class="sgk ${t}">${esc(SG_T[t])}</span></div><div class="lbl" style="margin-top:6px">${esc(quando(r.at))} · ${esc(r.aparelho||'–')}</div><p class="mgc">${esc(r.texto||'')}</p>${mgExtra(r)}${mgRespHTML(r)}<div class="row" style="gap:8px">${bts}</div>${s==='arquivada'?`<button class="btn line" data-mgx="${esc(r.id)}" style="width:100%;margin-top:8px;min-height:44px;font-size:14px;color:var(--mute)">Apagar mensagem</button>`:''}</div>`}).join('');
   L.querySelectorAll('[data-mga]').forEach(b=>b.onclick=async()=>{const F=FB(),id=b.dataset.mgi,a=b.dataset.mga;b.disabled=true;
     try{const ok=await Promise.race([F.setDoc(F.doc(F.fs,'feedback',id),{status:a},{merge:true}).then(()=>true),new Promise(r=>setTimeout(()=>r(false),10000))]);if(!ok)throw 0;const r=mgRows.find(x=>x.id===id);if(r)r.status=a;rMsg()}catch(e){b.disabled=false;toast('Não foi possível atualizar a mensagem.')}});
   L.querySelectorAll('[data-mgx]').forEach(b=>b.onclick=()=>modal('falta','Apagar esta mensagem?','A mensagem será apagada para sempre.','Apagar',async()=>{const F=FB(),id=b.dataset.mgx;try{await F.deleteDoc(F.doc(F.fs,'feedback',id));mgRows=mgRows.filter(x=>x.id!==id);rMsg();toast('Mensagem apagada')}catch(e){toast('Não foi possível apagar.')}},true));}
 $('mg-f').onclick=e=>{const b=e.target.closest('button');if(b&&b.dataset.mf){mgF=b.dataset.mf;rMsg()}};
 $('mg-up').onclick=loadMsg;
+/* ---------- moderação (20/12/2026, pedido do Roger) ----------
+   moderacao/{uid}: {tipo:'bloqueio'|'silencio', alcance:'comentarios'|'tudo', motivo, at, ate (ms; 0 no bloqueio), nome}. Só o admin grava; a pessoa lê o seu.
+   Bloqueio: tela cheia #blq, sem acesso ao app; pode pedir nova avaliação (feedback tipo 'revisao'). Silêncio: por dias, só comentários ou comentários e suporte.
+   As regras do Firestore garantem as restrições; a tela só mostra. Estado guardado no aparelho (cig-mod) para valer também sem internet. */
+const MOD_C='cig-mod';
+let MOD=(()=>{try{return JSON.parse(localStorage.getItem(MOD_C)||'null')}catch(e){return null}})();
+const modBlq=()=>!isAdm&&!!MOD&&MOD.tipo==='bloqueio';
+const modSil=()=>!isAdm&&!!MOD&&MOD.tipo==='silencio'&&Date.now()<(MOD.ate||0);
+const modSilC=()=>modBlq()||modSil();
+const modSilT=()=>modBlq()||(modSil()&&MOD.alcance==='tudo');
+const dataHora=t=>{const d=new Date(t);return d.toLocaleDateString('pt-BR')+' às '+d.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})};
+const modAlc=a=>a==='tudo'?'comentar nos vídeos e enviar mensagens ao suporte':'comentar nos vídeos da Palavra da semana';
+const modFalta=t=>{const d=Math.ceil((t-Date.now())/864e5);return d<=1?'menos de 1 dia':d+' dias'};
+const modFt=t=>{const d=Math.ceil((t-Date.now())/864e5);return d<=1?'falta menos de 1 dia':'faltam '+d+' dias'};
+/* avisos do próprio aparelho (aba Avisos do sininho) */
+const avLer=()=>{try{const a=JSON.parse(localStorage.getItem('cig-avisos')||'[]');return Array.isArray(a)?a:[]}catch(e){return []}};
+const avList=()=>avLer().filter(a=>Date.now()-(a.at||0)<30*864e5);
+function avAdd(id,t,p){const a=avLer();if(a.some(x=>x.id===id))return;a.unshift({id,t,p,at:Date.now()});try{localStorage.setItem('cig-avisos',JSON.stringify(a.slice(0,30)))}catch(e){}try{nvBadge();if(curV==='nov')rNov()}catch(e){}}
+function modSet(n){const v=MOD;if(n&&fbUser)n={...n,uid:fbUser.uid};MOD=n;try{n?localStorage.setItem(MOD_C,JSON.stringify(n)):localStorage.removeItem(MOD_C)}catch(e){}
+  const k=x=>x?x.tipo+'|'+x.at:'';
+  if(k(v)!==k(n)){
+    if(n&&n.tipo==='silencio'&&Date.now()<n.ate){avAdd('md-s-'+n.at,'Você foi silenciado',`Até ${dataHora(n.ate)} você não pode ${modAlc(n.alcance)}. Motivo: ${n.motivo}`);modAvisoSil()}
+    else if(n&&n.tipo==='bloqueio')avAdd('md-b-'+n.at,'Seu acesso foi suspenso','Motivo: '+n.motivo);
+    if(v&&v.tipo==='bloqueio'&&(!n||n.tipo!=='bloqueio')){avAdd('md-lb-'+v.at,'Seu acesso foi liberado','Você já pode usar o Connect in God normalmente.');setTimeout(()=>toast('Seu acesso foi liberado'),600)}
+    else if(v&&v.tipo==='silencio'&&!n&&Date.now()<v.ate)avAdd('md-rs-'+v.at,'Seu silenciamento foi retirado',`Você já pode ${modAlc(v.alcance)} de novo.`);
+  }
+  modFim();modUi()}
+/* fim do prazo do silêncio: aviso no sininho */
+function modFim(){if(!MOD||MOD.tipo!=='silencio'||Date.now()<MOD.ate)return;const m=MOD;MOD=null;try{localStorage.removeItem(MOD_C)}catch(e){}
+  avAdd('md-f-'+m.at,'Seu silenciamento terminou',`Você já pode ${modAlc(m.alcance)} de novo.`);modUi()}
+let modAt=0;
+async function modFetch(force){const F=FB();if(!F||!fbUser||isAdm)return;if(!force&&Date.now()-modAt<60000)return;modAt=Date.now();
+  try{const s=await wt(F.getDoc(F.doc(F.fs,'moderacao',fbUser.uid)),8000);if(!s)return;modSet(s.exists()?s.data():null)}catch(e){}}
+function modNota(onde){const m=MOD;if(!m)return '';const b=m.tipo==='bloqueio';
+  const t=b?'Seu acesso está suspenso.':onde==='sup'?`Você está silenciado e não pode enviar mensagens ao suporte até ${dataHora(m.ate)} (${modFt(m.ate)}).`:`Você está silenciado nos comentários até ${dataHora(m.ate)} (${modFt(m.ate)}).`;
+  return `<div class="mdn"><b>${t}</b>Motivo: ${esc(m.motivo||'')}<button class="btn line" type="button" data-rv style="color:var(--hot)">Pedir nova avaliação</button></div>`}
+function modAvisoSil(){const m=MOD;if(!m||m.tipo!=='silencio'||Date.now()>=m.ate)return;let vis='';try{vis=localStorage.getItem('cig-mod-vis')||''}catch(e){}if(vis===String(m.at))return;
+  if(!booted||!gatePassed||!$('gate').hidden||$('modal').classList.contains('on')||$('tour').classList.contains('on')||($('an')&&$('an').classList.contains('on'))){clearTimeout(modAvisoSil.t);modAvisoSil.t=setTimeout(modAvisoSil,2500);return}
+  try{localStorage.setItem('cig-mod-vis',String(m.at))}catch(e){}
+  modal('mudo','Você foi silenciado',`Por ${modFalta(m.ate)}, até ${dataHora(m.ate)}, você não pode ${modAlc(m.alcance)}. Motivo: ${m.motivo}. A leitura e o restante do app continuam normais. Quando o prazo acabar, você recebe um aviso no sininho.`,'Entendi',null,'Pedir nova avaliação');
+  $('m-no').onclick=()=>{$('modal').classList.remove('on');rvAbrir()}}
+function modUi(){const b=modBlq();$('blq').hidden=!b;document.documentElement.classList.toggle('blq-on',b);
+  if(b){rBlq();try{mfOff()}catch(e){}try{ouStop()}catch(e){}}
+  try{if(curV==='sug')rSug();if($('pvc-sh').classList.contains('on'))rPvc();if($('rv-sh').classList.contains('on'))rRv()}catch(e){}}
+function rBlq(){const m=MOD||{};$('blq-d').textContent=m.at?'Desde '+dataHora(m.at):'';$('blq-m').innerHTML=`<small>Motivo</small>${esc(m.motivo||'Não informado')}`;$('blq-rv').innerHTML=rvHTML('blq')}
+$('blq-out').onclick=()=>modal('falta','Sair da conta?','Você volta para a tela de entrada do app.','Sair',async()=>{const F=FB();try{await F.signOut(F.auth)}catch(e){}MOD=null;try{localStorage.removeItem(MOD_C)}catch(e){}modUi();try{gateEval()}catch(e){}},'Cancelar');
+/* pedido de nova avaliação: mensagem ao suporte com tipo 'revisao' (permitida mesmo com bloqueio ou silêncio) */
+const rvRows=()=>(sgRows||[]).filter(r=>r.tipo==='revisao');
+function rvHTML(k){const rows=rvRows(),pend=rows.find(r=>!r.resp&&(r.status||'nova')==='nova');
+  const hist=rows.length?'<p class="rv-h">Seus pedidos</p>'+rows.map(r=>`<div class="rv-it"><small>Enviado ${esc(quando(r.at))}${r.resp?'':((r.status||'nova')==='nova'?' · aguardando':' · lido pelo Roger')}</small><p>${esc(r.texto||'')}</p>${r.resp?`<div class="sg-r"><small>Resposta do Roger · ${esc(quando(r.respAt))}</small><p>${esc(r.resp)}</p></div>`:''}</div>`).join(''):'';
+  const form=pend?`<div class="rv-pd">Seu pedido foi enviado ${esc(quando(pend.at))}. Aguarde a resposta do Roger: ela aparece aqui e no sininho.</div>`:`<textarea id="rv-x-${k}" maxlength="1500" placeholder="Explique o que aconteceu e por que você pede uma nova avaliação."></textarea><div class="rv-r"><span class="lbl" id="rv-n-${k}">0 / 1.500</span><button class="btn hot" type="button" data-rvgo="${k}">Enviar pedido</button></div>`;
+  return `<div class="rv">${form}${hist}</div>`}
+function rRv(){const m=MOD;$('rv-b').innerHTML=(m&&(modBlq()||modSil())?`<div class="mdm s" style="margin-bottom:14px"><small>${m.tipo==='bloqueio'?'Acesso suspenso':'Silenciado até '+esc(dataHora(m.ate))}</small>${m.tipo==='silencio'?`Você não pode ${esc(modAlc(m.alcance))}.<br>`:''}Motivo: ${esc(m.motivo||'')}</div>`:'')+'<p class="lbl" style="margin:0 0 12px">Escreva para o Roger. Ele lê o seu pedido, avalia de novo e responde por aqui.</p>'+rvHTML('sh')}
+function rvAbrir(){if(!fbUser)return toast('Sem conexão com o servidor. Verifique a internet e tente de novo.');rRv();$('rv-sh').classList.add('on');$('rv-sh').scrollTop=0;sgFetch(true)}
+$('rv-x').onclick=()=>$('rv-sh').classList.remove('on');
+document.addEventListener('input',e=>{const t=e.target;if(t.id&&t.id.startsWith('rv-x-')){const n=$('rv-n-'+t.id.slice(5));if(n)n.textContent=t.value.length.toLocaleString('pt-BR')+' / 1.500'}});
+document.addEventListener('click',async e=>{if(e.target.closest('[data-rv]'))return rvAbrir();
+  const g=e.target.closest('[data-rvgo]');if(!g)return;const k=g.dataset.rvgo,t=$('rv-x-'+k),x=(t&&t.value||'').trim();
+  if(x.length<3)return toast('Escreva seu pedido antes de enviar.');const F=FB();if(!F||!fbUser)return toast('Sem conexão com o servidor. Verifique a internet e tente de novo.');
+  const nome=(sgFull()||String(S.prof.name||'').trim()||'Participante').padEnd(3,'.').slice(0,60);
+  const d={uid:fbUser.uid,nome,apelido:String(S.prof.name||'').trim().slice(0,30),tipo:'revisao',texto:x.slice(0,1500),at:Date.now(),aparelho:aparelhoNm(),versao:String(APP_V).slice(0,20),status:'nova'};
+  g.disabled=true;g.textContent='Enviando…';const ref=F.doc(F.collection(F.fs,'feedback'));
+  let ok=false;try{ok=await Promise.race([F.setDoc(ref,d).then(()=>true),new Promise(r=>setTimeout(()=>r(false),12000))])}catch(er){ok=false}
+  if(!ok){g.disabled=false;g.textContent='Enviar pedido';return toast('Não foi possível enviar agora. Verifique a internet e tente de novo.')}
+  sgRows=[{id:ref.id,...d},...(sgRows||[])];SOM.play('envio');toast('Pedido enviado. O Roger vai avaliar.');if(modBlq())rBlq();if($('rv-sh').classList.contains('on'))rRv();setTimeout(()=>sgFetch(true),1500)});
+/* ---------- moderação no painel (admin) ---------- */
+let modRows={},modOk=false;
+async function modLoad(){const F=FB();if(!F||!isAdm)return;try{const ss=await wt(F.getDocs(F.collection(F.fs,'moderacao')),10000);if(!ss)return;const o={};ss.docs.forEach(d=>o[d.id]=d.data());modRows=o;modOk=true}catch(e){modOk=false}}
+const modEst=uid=>{const m=modRows[uid];if(!m)return '';if(m.tipo==='bloqueio')return 'b';if(m.tipo==='silencio'&&Date.now()<m.ate)return 's';return ''};
+const modTag=uid=>{const k=modEst(uid);return k==='b'?'<span class="mdk">Bloqueado</span>':k==='s'?'<span class="mdk s">Silenciado</span>':''};
+function admModHTML(uid,nome){if(!uid)return '';const m=modRows[uid],e=esc(uid),n=esc(nome||'esta pessoa'),k=modEst(uid);
+  if(!modOk)return `<div class="adm-sep adm-mod"><b>Moderação</b><p class="lbl" style="margin:4px 0 0">Para bloquear ou silenciar, cole antes as regras novas do Firestore no console.</p></div>`;
+  let st,bt;
+  if(k==='b'){st=`<span class="mdk">Acesso bloqueado</span> desde ${esc(dataHora(m.at))}<br>Motivo: ${esc(m.motivo||'')}`;bt=`<button type="button" data-mdu="${e}" data-nm="${n}">Desbloquear</button>`}
+  else if(k==='s'){st=`<span class="mdk s">Silenciado</span> até ${esc(dataHora(m.ate))} (${esc(modFt(m.ate))})<br>${m.alcance==='tudo'?'Não pode comentar nem enviar mensagens ao suporte':'Não pode comentar nos vídeos'}<br>Motivo: ${esc(m.motivo||'')}`;bt=`<button type="button" data-mdu="${e}" data-nm="${n}">Retirar silenciamento</button><button type="button" class="dg" data-mdb="${e}" data-nm="${n}">Bloquear acesso</button>`}
+  else{st=m&&m.tipo==='silencio'?`Silenciamento terminou em ${esc(dataHora(m.ate))}.`:'Sem restrições.';bt=`<button type="button" data-mds="${e}" data-nm="${n}">Silenciar</button><button type="button" class="dg" data-mdb="${e}" data-nm="${n}">Bloquear acesso</button>`}
+  return `<div class="adm-sep adm-mod"><b>Moderação</b><p class="lbl" style="margin:4px 0 0;line-height:1.55">${st}</p><div class="adm-mdb">${bt}</div></div>`}
+let MD=null;
+function mdAbrir(tipo,uid,nome){MD={tipo,uid,nome,alc:'comentarios',dias:7};$('md-t').textContent=tipo==='bloqueio'?'Bloquear acesso':'Silenciar';rMd();$('md-sh').classList.add('on');$('md-sh').scrollTop=0}
+function rMd(){const m=MD,b=m.tipo==='bloqueio',D=[1,3,7,15,30];const mot=$('md-mot')?$('md-mot').value:'';
+  $('md-b').innerHTML=`<div class="md-f"><p style="margin:0 0 14px">${b?'Bloquear o acesso de':'Silenciar'} <b>${esc(m.nome)}</b></p>${b?`<p class="lbl" style="margin:0 0 14px">A pessoa não consegue mais usar o app com esta conta e vê uma tela com o motivo. Ela pode pedir uma nova avaliação, que chega na sua caixa de mensagens. Nada é apagado: ao desbloquear, tudo volta como estava.</p>`:`<fieldset><legend>O que fica bloqueado</legend>${[['comentarios','Só comentar nos vídeos','A pessoa ainda pode enviar mensagens ao suporte.'],['tudo','Comentar nos vídeos e enviar mensagens ao suporte','Ela ainda pode pedir uma nova avaliação.']].map(([v,t,s])=>`<label class="md-o${m.alc===v?' on':''}"><input type="radio" name="md-alc" value="${v}"${m.alc===v?' checked':''}><span><b>${t}</b><small>${s}</small></span></label>`).join('')}</fieldset><fieldset><legend>Por quanto tempo</legend><div class="md-d">${D.map(d=>`<button type="button" data-mdd="${d}" class="${m.dias===d?'on':''}">${d} ${d===1?'dia':'dias'}</button>`).join('')}<label>Outro: <input type="number" id="md-dn" min="1" max="365" inputmode="numeric" value="${D.includes(m.dias)?'':m.dias}"> dias</label></div></fieldset>`}<fieldset><legend>Motivo (a pessoa vai ver)</legend><textarea id="md-mot" maxlength="300" placeholder="Ex.: comentário com linguagem ofensiva na Palavra da semana.">${esc(mot)}</textarea></fieldset><p class="md-pv" id="md-pv"></p><button class="btn hot" type="button" id="md-go" style="width:100%">${b?'Bloquear acesso':'Silenciar'}</button></div>`;mdPv()}
+function mdPv(){const m=MD;if(!m||!$('md-pv'))return;const ate=Date.now()+m.dias*864e5;$('md-pv').innerHTML=m.tipo==='bloqueio'?'A pessoa verá: <b>Seu acesso foi suspenso</b>, com o motivo.':`A pessoa verá: <b>até ${esc(dataHora(ate))}, você não pode ${esc(modAlc(m.alc))}</b>, com o motivo.`}
+$('md-x').onclick=()=>$('md-sh').classList.remove('on');
+document.addEventListener('change',e=>{if(!MD)return;if(e.target.name==='md-alc'){MD.alc=e.target.value;rMd()}});
+document.addEventListener('input',e=>{if(!MD)return;if(e.target.id==='md-dn'){const v=Math.round(+e.target.value);if(v>=1&&v<=365){MD.dias=v;document.querySelectorAll('[data-mdd]').forEach(b=>b.classList.remove('on'));mdPv()}}});
+document.addEventListener('click',async e=>{
+  const dd=e.target.closest('[data-mdd]');if(dd&&MD){MD.dias=+dd.dataset.mdd;rMd();return}
+  const s=e.target.closest('[data-mds]'),b=e.target.closest('[data-mdb]'),u=e.target.closest('[data-mdu]'),c=e.target.closest('[data-mdc]');
+  if(s)return mdAbrir('silencio',s.dataset.mds,s.dataset.nm);
+  if(b)return mdAbrir('bloqueio',b.dataset.mdb,b.dataset.nm);
+  if(u){const uid=u.dataset.mdu,nm=u.dataset.nm,bl=modEst(uid)==='b';return modal('falta',bl?'Desbloquear o acesso?':'Retirar o silenciamento?',bl?`${nm} volta a usar o app normalmente e recebe um aviso no sininho.`:`${nm} volta a poder comentar e enviar mensagens e recebe um aviso no sininho.`,bl?'Desbloquear':'Retirar',async()=>{const F=FB();try{await F.deleteDoc(F.doc(F.fs,'moderacao',uid));delete modRows[uid];toast(bl?'Acesso liberado':'Silenciamento retirado');mdRefaz()}catch(er){toast(er&&er.code==='permission-denied'?'Falta colar as regras novas do Firestore.':'Não foi possível atualizar agora.')}},'Cancelar')}
+  if(c){const [pid,cid]=c.dataset.mdc.split('|');return modal('falta','Apagar este comentário?','Ele sai para todos que usam o app.','Apagar',async()=>{const F=FB();try{await F.deleteDoc(F.doc(F.fs,'palavras',pid,'comentarios',cid));toast('Comentário apagado');if(PVS&&PVS.id===pid){PVS.cm=PVS.cm.filter(z=>z.id!==cid);try{pvSoDraw()}catch(e2){}}}catch(er){toast('Não foi possível apagar.')}},'Cancelar')}
+  if(e.target.id==='md-go'&&MD){const m=MD,mot=($('md-mot').value||'').trim();if(mot.length<5)return toast('Escreva o motivo (pelo menos 5 letras). A pessoa vai ver.');
+    const at=Date.now(),d={tipo:m.tipo,alcance:m.tipo==='bloqueio'?'tudo':m.alc,motivo:mot.slice(0,300),at,ate:m.tipo==='bloqueio'?0:at+m.dias*864e5,nome:String(m.nome||'').slice(0,60)};
+    const F=FB();if(!F||!isAdm)return toast('Entre no painel com a conta autorizada.');e.target.disabled=true;e.target.textContent='Salvando…';
+    let res='';try{res=await Promise.race([F.setDoc(F.doc(F.fs,'moderacao',m.uid),d).then(()=>'ok'),new Promise(r=>setTimeout(()=>r('t'),10000))])}catch(er){res=er&&er.code==='permission-denied'?'regra':'erro'}
+    if(res!=='ok'){e.target.disabled=false;e.target.textContent=m.tipo==='bloqueio'?'Bloquear acesso':'Silenciar';return toast(res==='regra'?'Falta colar as regras novas do Firestore no console.':'Não foi possível salvar agora. Tente de novo.')}
+    modRows[m.uid]=d;$('md-sh').classList.remove('on');MD=null;toast(m.tipo==='bloqueio'?'Acesso bloqueado':'Pessoa silenciada');mdRefaz()}});
+function mdRefaz(){if(curV==='adm')loadAdm();else if(curV==='admsg')rMsg();else if(curV==='nov')rNov()}
+/* extras das mensagens de denúncia e de pedido de revisão, no painel */
+function mgExtra(r){if(r.tipo==='denuncia'&&r.ref&&r.ref.autor)return `<div class="adm-sep" style="margin-top:10px"><b>Comentário denunciado</b><div class="adm-mdb"><button type="button" class="dg" data-mdc="${esc(r.ref.pid+'|'+r.ref.cid)}">Apagar comentário</button></div></div>`+admModHTML(r.ref.autor,r.ref.nome||'quem comentou');
+  if(r.tipo==='revisao')return admModHTML(r.uid,r.nome);return ''}
+modUi();
 /* ---------- backup automático (Google) ---------- */
 const clOn=()=>{try{return localStorage.getItem('cig-cloud')==='1'}catch(e){return false}};
 const clSet=v=>{try{if(v){localStorage.setItem('cig-cloud','1');localStorage.removeItem('cig-cloud-no')}else localStorage.removeItem('cig-cloud')}catch(e){}};
@@ -3731,6 +3871,7 @@ $('nt-l').addEventListener('click',async e=>{const b=e.target.closest('.nt-it');
 /* ---------- novidades (sininho) ---------- */
 // Para avisar algo novo: acrescente no topo desta lista e publique. id único; tipo 'att' (atualização) ou 'aviso'.
 const NOVIDADES=[
+  {id:'n20261220md',d:'2026-12-20',tipo:'att',t:'Sininho com Avisos e cuidado com a comunidade',l:['O sininho agora tem duas abas: Novidades, com as atualizações do app, e Avisos, com comunicados do grupo, respostas do suporte e avisos sobre a sua conta.','Para manter os comentários respeitosos, quem desrespeitar outras pessoas pode ser silenciado por alguns dias ou ter o acesso suspenso. Quem receber uma dessas medidas vê o motivo e pode pedir uma nova avaliação.','Viu um comentário ofensivo na Palavra da semana? Toque em Denunciar: a denúncia chega direto ao Roger.']},
   {id:'n20261220pf',d:'2026-12-20',tipo:'att',t:'Foto de perfil protegida',l:['Ao tocar em Remover foto, o app pergunta antes de apagar a sua foto de perfil.']},
   {id:'n20261220ld',d:'2026-12-20',tipo:'att',t:'Leitura protegida contra toque sem querer',l:['Na tela Hoje, o "Lido ✓" agora é só um aviso: tocar nele não desmarca mais a leitura.','No Plano, tocar no ✓ de um dia já lido pergunta se você quer desmarcar antes de desmarcar.','Dentro da leitura, "Lido ✓ · Desmarcar" também pede confirmação.']},
   {id:'n20261220mf',d:'2026-12-20',tipo:'att',t:'Fundo instrumental na leitura',l:['Na leitura do dia e em Ler a Bíblia, toque em Instrumental para ouvir uma música suave enquanto lê. São três opções: Amanhecer (piano e cordas), Quietude (teclado e sinos) e Águas tranquilas (violão).','A música pausa sozinha quando você usa o Ouvir a leitura e volta depois. Ao fechar a leitura com ela tocando, o app pergunta se você quer desligar.','Novos sons ao encerrar um jejum, alcançar um objetivo, enviar uma sugestão e ganhar o XP da Palavra da semana. Eles seguem o ajuste Sons do app.']},
@@ -3797,24 +3938,37 @@ const nvList=()=>{const hoje=ds(new Date()),att=ds(new Date(Date.now()-10*864e5)
   return NOVIDADES.filter(n=>!base.has(n.id)&&(hoje<NV_CORTE||n.d>=NV_CORTE)&&(n.fixo||n.d>=(n.tipo==='att'?att:av)))};
 const supN=()=>isAdm?mgRows.filter(r=>(r.status||'nova')==='nova').length:0;
 const nvNovas=()=>{const v=nvSeen();return nvList().filter(x=>!v.has(x.id)).length};
-function nvBadge(){const v=nvSeen(),n=nvList().filter(x=>!v.has(x.id)).length+supN()+respNovas().length,b=$('nv-b');b.hidden=!n;b.textContent=n>9?'9+':n;$('nv').setAttribute('aria-label',n?`Novidades, ${n} ${n===1?'nova':'novas'}`:'Novidades');if(n&&!nvBadge.p){nvBadge.p=1;b.classList.add('pulse')}}
+/* sininho em abas (20/12/2026, pedido do Roger): Novidades (atualizações do app) e Avisos (comunicados, respostas do suporte e avisos da conta); o admin tem também Suporte */
+function nvCont(){const v=nvSeen(),L=nvList().filter(x=>!v.has(x.id));return {nov:L.filter(x=>x.tipo==='att').length,av:L.filter(x=>x.tipo!=='att').length+avList().filter(a=>!v.has(a.id)).length+respNovas().length,sup:supN()}}
+function nvBadge(){const c=nvCont(),n=c.nov+c.av+c.sup,b=$('nv-b');b.hidden=!n;b.textContent=n>9?'9+':n;$('nv').setAttribute('aria-label',n?`Notificações, ${n} ${n===1?'nova':'novas'}`:'Notificações');if(n&&!nvBadge.p){nvBadge.p=1;b.classList.add('pulse')}}
 let nvTab='nov',supAt=0;
-function rNov(){const adm=isAdm;$('nv-tb').hidden=!adm;$('nv-h').textContent=adm?'Notificações':'Novidades';if(!adm)nvTab='nov';
+function rNov(){const adm=isAdm;$('nv-sup').hidden=!adm;if(!adm&&nvTab==='sup')nvTab='nov';$('nv-h').textContent='Notificações';
   document.querySelectorAll('#nv-tb button').forEach(b=>b.classList.toggle('on',b.dataset.nt===nvTab));
-  const sp=nvTab==='sup',n=supN(),sb=$('nv-sb');sb.hidden=!n;sb.textContent=n>9?'9+':n;
-  $('nv-l').hidden=sp;$('nv-s').hidden=!sp;$('nv-p').textContent=sp?'Mensagens que os usuários enviaram pelo Enviar sugestão. Só você vê.':'Atualizações do app e avisos importantes do grupo.';
+  const c=nvCont(),bd=(id,n)=>{const e=$(id);e.hidden=!n;e.textContent=n>9?'9+':n};bd('nv-nb',nvTab==='nov'?0:c.nov);bd('nv-ab',nvTab==='av'?0:c.av);bd('nv-sb',c.sup);
+  const sp=nvTab==='sup';$('nv-l').hidden=sp;$('nv-s').hidden=!sp;$('nv-p').textContent=sp?'Mensagens que os usuários enviaram pelo Enviar sugestão. Só você vê.':nvTab==='av'?'Comunicados do grupo, respostas do suporte e avisos sobre a sua conta.':'Atualizações e funções novas do app.';
   if(sp){rSup();if(Date.now()-supAt>20000){supAt=Date.now();msgBadge()}}else rNovL()}
 function rSup(){const L=$('nv-s'),rows=mgRows.filter(r=>(r.status||'nova')==='nova');
-  L.innerHTML=(rows.length?rows.map(r=>{const t=SG_T[r.tipo]?r.tipo:'sugestao';return `<article class="nv-it new"><div class="nv-tg"><span class="sgk ${t}">${esc(SG_T[t])}</span><span>${esc(quando(r.at))}</span><span>${esc(r.aparelho||'')}</span></div><h3>${esc(r.nome||'Sem nome')}</h3>${r.apelido?`<p class="lbl" style="margin:-2px 0 6px">Chamado de: ${esc(r.apelido)}</p>`:''}<p class="mgc">${esc(r.texto||'')}</p>${mgRespHTML(r)}<button class="btn line" data-sl="${esc(r.id)}" type="button" style="width:100%;min-height:44px;font-size:14px;color:var(--hot);margin-top:10px">Marcar como lida</button></article>`}).join(''):'<div class="card"><p class="lbl" style="margin:0">Nenhuma mensagem nova do suporte.</p></div>')+'<button class="btn hot" id="nv-cx" type="button" style="width:100%;margin-top:4px">Abrir caixa de mensagens</button>';
+  L.innerHTML=(rows.length?rows.map(r=>{const t=SG_T[r.tipo]?r.tipo:'sugestao';return `<article class="nv-it new"><div class="nv-tg"><span class="sgk ${t}">${esc(SG_T[t])}</span><span>${esc(quando(r.at))}</span><span>${esc(r.aparelho||'')}</span></div><h3>${esc(r.nome||'Sem nome')}</h3>${r.apelido?`<p class="lbl" style="margin:-2px 0 6px">Chamado de: ${esc(r.apelido)}</p>`:''}<p class="mgc">${esc(r.texto||'')}</p>${mgExtra(r)}${mgRespHTML(r)}<button class="btn line" data-sl="${esc(r.id)}" type="button" style="width:100%;min-height:44px;font-size:14px;color:var(--hot);margin-top:10px">Marcar como lida</button></article>`}).join(''):'<div class="card"><p class="lbl" style="margin:0">Nenhuma mensagem nova do suporte.</p></div>')+'<button class="btn hot" id="nv-cx" type="button" style="width:100%;margin-top:4px">Abrir caixa de mensagens</button>';
   L.querySelectorAll('[data-sl]').forEach(b=>b.onclick=async()=>{const F=FB(),id=b.dataset.sl;if(!F)return;b.disabled=true;
     try{const ok=await Promise.race([F.setDoc(F.doc(F.fs,'feedback',id),{status:'lida'},{merge:true}).then(()=>true),new Promise(r=>setTimeout(()=>r(false),10000))]);if(!ok)throw 0;const r=mgRows.find(x=>x.id===id);if(r)r.status='lida';mgBadgeSet();toast('Mensagem marcada como lida')}catch(e){b.disabled=false;toast('Não foi possível atualizar a mensagem.')}});
   $('nv-cx').onclick=()=>{mgF='nova';show('admsg')}}
 $('nv-tb').onclick=e=>{const b=e.target.closest('button[data-nt]');if(!b)return;nvTab=b.dataset.nt;rNov()};
 function nvDia(d){if(!d)return '';const [y,m,dd]=d.split('-').map(Number),t=now0(),a=new Date(y,m-1,dd),df=Math.round((t-a)/864e5);if(df===0)return 'Hoje';if(df===1)return 'Ontem';return `${dd} de ${MESES[m-1].toLowerCase()}`+(y!==t.getFullYear()?` de ${y}`:'')}
-function rNovL(){const v=nvSeen(),rn=respNovas();$('nv-l').innerHTML=rn.map(r=>`<article class="nv-it new"><div class="nv-tg"><span class="k kav">Resposta</span><span>${esc(quando(r.respAt))}</span><span class="nw">Nova</span></div><h3>O Roger respondeu sua mensagem</h3><p>${esc(String(r.resp).length>140?String(r.resp).slice(0,140)+'…':r.resp)}</p><button class="btn hot" type="button" data-go="sug" style="width:100%;margin-top:10px;min-height:44px">Ver resposta</button></article>`).join('')+(NOVIDADES.length?NOVIDADES.map((n,ix)=>{const nw=!v.has(n.id),av=n.tipo==='aviso';const hd=(ix===0||NOVIDADES[ix-1].d!==n.d)?`<p class="nv-dt">${esc(nvDia(n.d))}</p>`:'';return hd+`<article class="nv-it${nw?' new':''}">${av||nw?`<div class="nv-tg">${av?'<span class="k kav">Aviso</span>':''}${nw?'<span class="nw">Nova</span>':''}</div>`:''}<h3>${esc(n.t)}</h3>${n.p?`<p>${esc(n.p)}</p>`:''}${n.l?`<ul>${n.l.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}</article>`}).join(''):'<div class="card"><p class="lbl" style="margin:0">Nenhuma novidade por enquanto.</p></div>');
-  try{localStorage.setItem('cig-nov',JSON.stringify([...new Set([...v,...NOVIDADES.map(n=>n.id)])]))}catch(e){}nvBadge()}
-$('nv').onclick=()=>{if(curV!=='nov'&&isAdm)nvTab=supN()&&!nvNovas()?'sup':nvTab;show(curV==='nov'?nvFrom:'nov')};
-document.addEventListener('visibilitychange',()=>{if(!document.hidden){if(isAdm)msgBadge();else sgFetch()}});setInterval(()=>{if(!document.hidden){if(isAdm)msgBadge();else sgFetch(true)}},180000);$('nv-x').onclick=()=>show(nvFrom);
+function rNovL(){const v=nvSeen(),av=nvTab==='av';
+  const nvArt=(n,ix,L)=>{const nw=!v.has(n.id),aviso=n.tipo!=='att';const hd=(ix===0||L[ix-1].d!==n.d)?`<p class="nv-dt">${esc(nvDia(n.d))}</p>`:'';return hd+`<article class="nv-it${nw?' new':''}">${(av&&aviso)||nw?`<div class="nv-tg">${av&&aviso?'<span class="k kav">Aviso</span>':''}${nw?'<span class="nw">Nova</span>':''}</div>`:''}<h3>${esc(n.t)}</h3>${n.p?`<p>${esc(n.p)}</p>`:''}${n.l?`<ul>${n.l.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}</article>`};
+  let html='',ids=[];
+  if(av){const rn=respNovas(),loc=avList(),N=NOVIDADES.filter(n=>n.tipo!=='att');ids=[...N.map(n=>n.id),...loc.map(a=>a.id)];
+    html=rn.map(r=>`<article class="nv-it new"><div class="nv-tg"><span class="k kav">Resposta</span><span>${esc(quando(r.respAt))}</span><span class="nw">Nova</span></div><h3>O Roger respondeu ${r.tipo==='revisao'?'seu pedido de nova avaliação':'sua mensagem'}</h3><p>${esc(String(r.resp).length>140?String(r.resp).slice(0,140)+'…':r.resp)}</p><button class="btn hot" type="button" ${r.tipo==='revisao'?'data-rv':'data-go="sug"'} style="width:100%;margin-top:10px;min-height:44px">Ver resposta</button></article>`).join('')
+      +loc.map(a=>{const nw=!v.has(a.id);return `<article class="nv-it${nw?' new':''}"><div class="nv-tg"><span class="k kav">Sua conta</span><span>${esc(quando(a.at))}</span>${nw?'<span class="nw">Nova</span>':''}</div><h3>${esc(a.t)}</h3>${a.p?`<p>${esc(a.p)}</p>`:''}</article>`}).join('')
+      +N.map((n,ix)=>nvArt(n,ix,N)).join('');
+    if(!html)html='<div class="card"><p class="lbl" style="margin:0">Nenhum aviso por enquanto.</p></div>';
+    if(rn.length&&sgRows){const vv=rsSeen();rn.forEach(r=>{vv[r.id]=r.respAt});try{localStorage.setItem('cig-resp',JSON.stringify(vv))}catch(e){}}}
+  else{const N=NOVIDADES.filter(n=>n.tipo==='att');ids=N.map(n=>n.id);html=N.length?N.map((n,ix)=>nvArt(n,ix,N)).join(''):'<div class="card"><p class="lbl" style="margin:0">Nenhuma novidade por enquanto.</p></div>'}
+  $('nv-l').innerHTML=html;
+  try{localStorage.setItem('cig-nov',JSON.stringify([...new Set([...v,...ids])]))}catch(e){}nvBadge();
+  const c=nvCont(),bd=(id,n)=>{const e=$(id);e.hidden=!n;e.textContent=n>9?'9+':n};bd('nv-nb',av?c.nov:0);bd('nv-ab',av?0:c.av)}
+$('nv').onclick=()=>{if(curV!=='nov'){const c=nvCont();nvTab=isAdm&&c.sup&&!c.nov&&!c.av?'sup':c.av&&!c.nov?'av':c.nov?'nov':nvTab}show(curV==='nov'?nvFrom:'nov')};
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){if(isAdm)msgBadge();else{sgFetch();modFetch()}}});setInterval(()=>{if(!document.hidden){if(isAdm)msgBadge();else{sgFetch(true);modFetch(true)}}modFim()},180000);$('nv-x').onclick=()=>show(nvFrom);
 nvBadge();
 $('mn').onclick=()=>show(curV==='mais'?menuFrom:'mais');$('mn-x').onclick=()=>show(menuFrom);$('cfg-x').onclick=()=>show(cfgFrom);
 function rPfHd(){const x=xpTot(),k=lvOf(x),c=(LVS[k]||LVS[0])[0];rCapa(c);$('pfh-n').textContent=(S.prof.full||'').trim()||nm()||'Seu nome';const l=$('pfh-l');l.textContent=`${LEVELS[k][1]} · Nível ${k+1} · ${x.toLocaleString('pt-BR')} XP`;l.style.color=c;const sq=streak(),b=Math.max(S.best||0,sq);$('pfh-st').innerHTML=`<div><b>${sq}</b><span>${sq===1?'dia seguido':'dias seguidos'}</span></div><div><b>${b}</b><span>maior sequência</span></div><div><b>${S.read.length}</b><span>leituras de 365</span></div>`}
@@ -3908,7 +4062,7 @@ $('o-list').addEventListener('click',e=>{const b=e.target.closest('button');if(!
 /* ---------- modo de teste e cópia de segurança ---------- */
 {let tx=false;try{tx=localStorage.getItem('cig-testb-x')==='1'}catch(e){}$('h-test').hidden=TI>=0||tx;$('h-test-x').onclick=()=>{$('h-test').hidden=true;try{localStorage.setItem('cig-testb-x','1')}catch(e){}}}
 /* ---------- atualização automática ---------- */
-const APP_V='20261220165618';
+const APP_V='20261220174509';
 async function checkUpd(){
   if(APP_V==='dev'||!/^https?:/.test(location.protocol))return;
   try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const {v}=await r.json();
@@ -3984,8 +4138,8 @@ async function pvLike(){const F=FB(),me=pvMe(),id=PVS.id;if(!F||!id)return;if(!m
 const pvNome=()=>{const a=String(S.prof.name||'').trim(),f=String(S.prof.full||'').trim();return (a||f.split(/\s+/)[0]||'').slice(0,30)};
 function rPvc(){const B=$('pvc-b'),me=pvMe(),p=PALAVRAS.find(x=>x.id===PVS.id);
   const temNome=String(S.prof.full||'').trim().split(/\s+/).length>=2;
-  const lista=PVS.cm.length?PVS.cm.map(c=>{const meu=me&&c.uid===me;return `<div class="pvc-it"><div class="pvc-h"><b>${esc(c.nome||'Participante')}</b><span>${esc(quando(c.at))}</span></div><p>${esc(c.texto||'')}</p><div class="pvc-a">${meu||isAdm?`<button data-pvd="${esc(c.id)}">Apagar</button>`:''}${!meu?`<button data-pvr="${esc(c.id)}">Denunciar</button>`:''}</div></div>`}).join(''):'<p class="lbl">Ainda não há comentários. Seja o primeiro a comentar.</p>';
-  const form=!me?'<p class="lbl">Entre com sua conta Google para comentar.</p>':!temNome?'<p class="lbl">Para comentar, informe seu nome completo em Perfil › Editar perfil.</p>':`<div class="pvc-f"><textarea id="pvc-t" maxlength="300" rows="3" placeholder="Escreva um comentário sobre a palavra"></textarea><div class="pvc-fr"><span class="lbl" id="pvc-n">0/300</span><button class="btn hot" id="pvc-go">Comentar</button></div><p class="lbl pvc-rg">Seu comentário aparece para todos que usam o app, com o seu apelido (${esc(pvNome()||'seu primeiro nome')}). Seja respeitoso e não compartilhe dados pessoais, como telefone ou endereço. O criador do app pode apagar comentários.</p></div>`;
+  const lista=PVS.cm.length?PVS.cm.map(c=>{const meu=me&&c.uid===me;return `<div class="pvc-it"><div class="pvc-h"><b>${esc(c.nome||'Participante')}</b><span>${esc(quando(c.at))}</span></div><p>${esc(c.texto||'')}</p><div class="pvc-a">${meu||isAdm?`<button data-pvd="${esc(c.id)}">Apagar</button>`:''}${!meu&&!modSilT()?`<button data-pvr="${esc(c.id)}">Denunciar</button>`:''}</div></div>`}).join(''):'<p class="lbl">Ainda não há comentários. Seja o primeiro a comentar.</p>';
+  const form=!me?'<p class="lbl">Entre com sua conta Google para comentar.</p>':modSilC()?modNota('com'):!temNome?'<p class="lbl">Para comentar, informe seu nome completo em Perfil › Editar perfil.</p>':`<div class="pvc-f"><textarea id="pvc-t" maxlength="300" rows="3" placeholder="Escreva um comentário sobre a palavra"></textarea><div class="pvc-fr"><span class="lbl" id="pvc-n">0/300</span><button class="btn hot" id="pvc-go">Comentar</button></div><p class="lbl pvc-rg">Seu comentário aparece para todos que usam o app, com o seu apelido (${esc(pvNome()||'seu primeiro nome')}). Seja respeitoso e não compartilhe dados pessoais, como telefone ou endereço. O criador do app pode apagar comentários.</p></div>`;
   B.innerHTML=`${p?`<p class="lbl" style="margin-top:0">${esc(p.sub)}</p>`:''}<div class="pvc-l">${lista}</div>${form}`;
   const t=$('pvc-t');if(t)t.oninput=()=>{$('pvc-n').textContent=t.value.length+'/300'}}
 async function pvComenta(){const F=FB(),me=pvMe(),t=$('pvc-t'),x=(t&&t.value||'').trim();if(!F||!me||!PVS.id)return;if(x.length<2)return toast('Escreva o comentário antes de enviar.');
@@ -3998,7 +4152,11 @@ document.addEventListener('click',e=>{const s=e.target.closest('#pvso [data-pvs]
   const d=e.target.closest('#pvc-b [data-pvd]');if(d)return modal('falta','Apagar este comentário?','Ele sai para todos que usam o app.','Apagar',async()=>{const F=FB(),id=d.dataset.pvd;try{await F.deleteDoc(F.doc(F.fs,'palavras',PVS.id,'comentarios',id));PVS.cm=PVS.cm.filter(c=>c.id!==id);rPvc();pvSoDraw();toast('Comentário apagado')}catch(er){toast('Não foi possível apagar.')}},true);
   const r=e.target.closest('#pvc-b [data-pvr]');if(r){const c=PVS.cm.find(z=>z.id===r.dataset.pvr);if(!c)return;const F=FB(),full=String(S.prof.full||'').trim();
     if(!fbUser||full.split(/\s+/).length<2)return toast('Para denunciar, informe seu nome completo em Perfil › Editar perfil.');
-    return modal('falta','Denunciar este comentário?','O criador do app recebe a denúncia na caixa de mensagens e decide se o comentário sai.','Denunciar',async()=>{const d={uid:fbUser.uid,nome:full.slice(0,60),apelido:String(S.prof.name||'').trim().slice(0,30),tipo:'problema',texto:`Denúncia de comentário na Palavra da semana (${PVS.id}). Autor: ${c.nome||'?'} (uid ${c.uid}). Comentário: "${String(c.texto||'').slice(0,300)}"`.slice(0,1500),at:Date.now(),aparelho:aparelhoNm(),versao:String(APP_V).slice(0,20),status:'nova'};try{await F.setDoc(F.doc(F.collection(F.fs,'feedback')),d);toast('Denúncia enviada. Obrigado.')}catch(er){toast('Não foi possível enviar a denúncia agora.')}},true)}});
+    return modal('falta','Denunciar este comentário?','O criador do app recebe a denúncia na caixa de mensagens e decide o que fazer: apagar o comentário, silenciar ou bloquear quem escreveu.','Denunciar',async()=>{const base={uid:fbUser.uid,nome:full.slice(0,60),apelido:String(S.prof.name||'').trim().slice(0,30),at:Date.now(),aparelho:aparelhoNm(),versao:String(APP_V).slice(0,20),status:'nova'};
+      const d={...base,tipo:'denuncia',texto:`Comentário de ${c.nome||'Participante'} na Palavra da semana: "${String(c.texto||'').slice(0,300)}"`.slice(0,1500),ref:{pid:String(PVS.id),cid:String(c.id),autor:String(c.uid||''),nome:String(c.nome||'').slice(0,30)}};
+      try{await F.setDoc(F.doc(F.collection(F.fs,'feedback')),d);toast('Denúncia enviada. Obrigado.')}catch(er){
+        /* sem as regras novas: manda no formato antigo */
+        try{await F.setDoc(F.doc(F.collection(F.fs,'feedback')),{...base,tipo:'problema',texto:`Denúncia de comentário na Palavra da semana (${PVS.id}). Autor: ${c.nome||'?'} (uid ${c.uid}). Comentário: "${String(c.texto||'').slice(0,300)}"`.slice(0,1500)});toast('Denúncia enviada. Obrigado.')}catch(e2){toast('Não foi possível enviar a denúncia agora.')}}},true)}});
 document.addEventListener('click',e=>{if(e.target.closest('#pv-rever')){pvAberto=true;rPalavra()}});
 rPalavra();setInterval(rPalavra,60000);
 function rOra(){
