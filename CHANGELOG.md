@@ -16,6 +16,11 @@ Registro das mudanças já publicadas, por data. O guia de trabalho fica em `CLA
 - Versículo do dia revisado: trechos que dependiam do contexto viraram faixas.
 - Palavra da semana: vídeo de 14/12 no ar até 31/12/2026 às 22h.
 
+## Atualização de 19/12/2026 (noite, voz do narrador recolhida), sem mudança no Firestore
+
+- Configurações: o cabeçalho do card `#vz-card` virou botão (`#vz-hd`, `aria-expanded`) com a voz atual em `#vz-cur` ("Automática · Luciana" ou "Nome · País") e seta (`.vz-ch`). A explicação (`.vz-ex`), a lista `#vz-l` e a ajuda `#vz-hp` ficam em `#vz-bx`, fechado por padrão e aberto pela seta (estado só na tela, não fica salvo). Pedido do Roger.
+- `vzLista` junta vozes com mesmo nome, país e qualidade (o iPhone mostrava "Luciana · Brasil" duas vezes, com voiceURI diferentes); se uma delas for a escolhida, é ela que fica. Novidade `n20261219vzc`.
+
 ## Atualização de 19/12/2026 (noite, ícone do batismo), sem mudança no Firestore
 
 - Perfil: o ícone da data do batismo trocou a gota por três ondas, tanto em "Sobre mim" (`rPfAb`) quanto na seção "Data do batismo" de Editar perfil. Em "Sobre mim" o ícone ficou azul (classe `.pfab-ag`, #5096ff no escuro e #2f6fd6 no claro), pedido do Roger. Novidade `n20261219bat`.

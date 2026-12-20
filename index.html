@@ -776,7 +776,7 @@ h3{font-size:18px;font-weight:700}
     <p class="msec">Leitura</p>
     <div class="card cfg-g">
       <div class="cfg-r"><div class="cfg-h"><i class="ci" style="--ic:#ff6a45"><svg viewBox="0 0 24 24"><path d="M12 6.5C10 5 7 4.5 4 5v13.5c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5V5c-3-.5-6 0-8 1.5zM12 6.5V20"/></svg></i><div><b>Tradução da Bíblia</b><small>Vale para a leitura, a pesquisa, o versículo do dia e as ilustrações.</small></div></div><div class="trsel" id="trsel-cfg" role="group" aria-label="Tradução da Bíblia"><button data-tr="blivre">Bíblia Livre</button><button data-tr="kja">King James (KJA)</button></div><details class="kcr-d"><summary>Direitos de uso da KJA</summary><p class="lbl kcr">Uso do texto da Bíblia King James Atualizada (c) Copyright desde 1999, sob permissão contratual da Sociedade Bíblica Ibero-Americana &amp; Abba Press - www.bibliakingjames.com.br e www.abbapress.com.br</p></details></div>
-      <div class="cfg-r" id="vz-card" hidden><div class="cfg-h"><i class="ci" style="--ic:#9b6bff"><svg viewBox="0 0 24 24"><path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3zM5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg></i><div><b>Voz do narrador</b><small>Quem lê a Bíblia em "Ouvir a leitura". Toque em Testar para ouvir.</small></div></div><div class="vz-l" id="vz-l" role="radiogroup" aria-label="Voz do narrador"></div><details class="vz-hp" id="vz-hp"><summary><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.3a2.5 2.5 0 0 1 4.8.9c0 1.7-2.4 2-2.4 3.6M12 17h.01"/></svg><span id="vz-hs">Não achou a voz que queria?</span></summary><div id="vz-ajuda"></div></details></div>
+      <div class="cfg-r" id="vz-card" hidden><button type="button" class="cfg-h vz-hd" id="vz-hd" aria-expanded="false" aria-controls="vz-bx"><i class="ci" style="--ic:#9b6bff"><svg viewBox="0 0 24 24"><path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3zM5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg></i><div><b>Voz do narrador</b><small id="vz-cur">Quem lê a Bíblia em "Ouvir a leitura"</small></div><svg class="vz-ch" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div id="vz-bx" hidden><p class="vz-ex">Quem lê a Bíblia em "Ouvir a leitura". Toque em Testar para ouvir cada voz.</p><div class="vz-l" id="vz-l" role="radiogroup" aria-label="Voz do narrador"></div><details class="vz-hp" id="vz-hp"><summary><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.3a2.5 2.5 0 0 1 4.8.9c0 1.7-2.4 2-2.4 3.6M12 17h.01"/></svg><span id="vz-hs">Não achou a voz que queria?</span></summary><div id="vz-ajuda"></div></details></div></div>
       <div class="cfg-r"><div class="cfg-h"><i class="ci ci-t" style="--ic:#2fbf87">Aa</i><div><b>Tamanho da letra</b><small>Para o texto bíblico da leitura.</small></div><div class="cfg-st"><button id="fs-m" aria-label="Diminuir letra">A−</button><button id="fs-p" aria-label="Aumentar letra">A+</button></div></div><p id="fs-prev" class="cfg-fsp">No princípio criou Deus os céus e a terra.</p></div>
     </div>
     <p class="msec">App</p>
@@ -1749,20 +1749,23 @@ function ouVoz(){const pt=ouVozes().filter(v=>/^pt/i.test(v.lang));if(!pt.length
   const Q=v=>/premium/i.test(v.voiceURI+v.name)?2:/enhanced|aprimorad/i.test(v.voiceURI+v.name)?1:0,mx=Math.max(...L.map(Q)),M=L.filter(v=>Q(v)===mx);
   return M.find(v=>/luciana/i.test(v.name))||M.find(v=>/google/i.test(v.name))||M.find(v=>v.localService)||M[0]}
 /* voz do narrador nas Configurações (19/12/2026, pedido do Roger): lista as vozes em português do aparelho (o navegador não informa se a voz é feminina ou masculina), com Testar; a escolha fica em cig-ou-vz, só no aparelho */
-function vzLista(){const m=new Map();ouVozes().filter(v=>/^pt/i.test(v.lang)).forEach(v=>{if(!m.has(v.voiceURI))m.set(v.voiceURI,v)});
+function vzLista(){const m=new Map();let cur='';try{cur=localStorage.getItem('cig-ou-vz')||''}catch(e){}/* o iPhone pode listar a mesma voz duas vezes com voiceURI diferentes: mostra uma só (19/12/2026) */
+  ouVozes().filter(v=>/^pt/i.test(v.lang)).forEach(v=>{const k=vzNome(v).toLowerCase()+'|'+vzPais(v)+'|'+vzQual(v);if(!m.has(k)||v.voiceURI===cur)m.set(k,v)});
   return [...m.values()].sort((a,b)=>(/^pt[-_]BR/i.test(b.lang)-/^pt[-_]BR/i.test(a.lang))||a.name.localeCompare(b.name))}
 const vzQual=v=>/premium/i.test(v.voiceURI+v.name)?'Premium':/enhanced|aprimorad/i.test(v.voiceURI+v.name)?'Aprimorada':'';
 const vzPais=v=>/^pt[-_]BR/i.test(v.lang)?'Brasil':/^pt[-_]PT/i.test(v.lang)?'Portugal':'Português';
 const vzNome=v=>v.name.replace(/\s*\((?:aprimorad[ao]|enhanced|premium)\)/i,'').trim();
 function rVz(){const c=$('vz-card');if(!c)return;if(!ouOk()){c.hidden=true;return}c.hidden=false;const L=vzLista();let cur='';try{cur=localStorage.getItem('cig-ou-vz')||''}catch(e){}
-  if(cur&&!L.some(v=>v.voiceURI===cur))cur='';const auto=ouVoz();
+  if(cur&&!L.some(v=>v.voiceURI===cur))cur='';const auto=ouVoz(),sel=cur&&L.find(v=>v.voiceURI===cur);
+  $('vz-cur').textContent=sel?`${vzNome(sel)} · ${vzPais(sel)}`:auto?`Automática · ${vzNome(auto)}`:'Automática';
   const item=(id,t,sub,on)=>`<div class="vz-i${on?' on':''}"><button class="vz-s" role="radio" aria-checked="${on}" data-vz="${esc(id)}"><i></i><span><b>${esc(t)}</b><small>${esc(sub)}</small></span></button><button class="vz-t" data-vzt="${esc(id)}">Testar</button></div>`;
   $('vz-l').innerHTML=L.length?item('','Automática',auto?`Usa ${vzNome(auto)}`:'Escolhe a melhor voz do aparelho',!cur)+L.map(v=>item(v.voiceURI,vzNome(v),[vzPais(v),vzQual(v)].filter(Boolean).join(' · '),cur===v.voiceURI)).join(''):'<p class="lbl" style="margin:0">Este celular ainda não mostrou nenhuma voz em português.</p>';
   const vzIOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
   if(vzIOS){$('vz-hs').textContent='Por que não aparecem outras vozes?';$('vz-ajuda').innerHTML='<p>No iPhone e no iPad, a Apple só libera para apps da web, como este, as vozes que já vêm no aparelho. As vozes baixadas em Ajustes (inclusive as Aprimoradas e Premium) e as vozes da Siri não aparecem aqui, mesmo depois de instaladas. Isso é uma limitação do próprio iPhone, e não do app.</p><p>Por isso, use uma das vozes desta lista. Toque em Testar para ouvir cada uma e escolher a que soa melhor para você.</p>'}
   else{$('vz-hs').textContent=L.length<=1?'Como ter outras vozes em português':'Quer outra voz?';$('vz-ajuda').innerHTML='<ol><li>Abra as <b>Configurações</b> do celular e procure por <b>Saída de texto para fala</b> (ou "conversão de texto em voz").</li><li>No serviço do Google, toque em <b>Instalar dados de voz</b> › <b>Português (Brasil)</b> e baixe as vozes. Use o Wi-Fi.</li><li>Feche o app e abra de novo. As vozes novas aparecem nesta lista.</li></ol><p>Os nomes dos menus mudam um pouco conforme a marca do celular.</p>'}}
 function vzTesta(id){try{speechSynthesis.cancel()}catch(e){}const v=id?vzLista().find(x=>x.voiceURI===id):ouVoz();const u=new SpeechSynthesisUtterance('No princípio criou Deus os céus e a terra.');u.lang=v?v.lang:'pt-BR';if(v)u.voice=v;u.rate=ouR;speechSynthesis.speak(u)}
-document.addEventListener('click',e=>{const s=e.target.closest('[data-vz]'),t=e.target.closest('[data-vzt]');
+document.addEventListener('click',e=>{const s=e.target.closest('[data-vz]'),t=e.target.closest('[data-vzt]'),h=e.target.closest('#vz-hd');
+  if(h){const ab=h.getAttribute('aria-expanded')!=='true';h.setAttribute('aria-expanded',ab);$('vz-bx').hidden=!ab;return}
   if(s){const id=s.dataset.vz;try{id?localStorage.setItem('cig-ou-vz',id):localStorage.removeItem('cig-ou-vz')}catch(e){}OU.v=null;rVz();if(OU.on&&OU.play)ouFala();toast('Voz do narrador escolhida')}
   else if(t)vzTesta(t.dataset.vzt)});
 if(ouOk()){ouVozes();try{speechSynthesis.onvoiceschanged=()=>{OU.v=null;rVz()}}catch(e){}}
@@ -3658,6 +3661,7 @@ $('nt-l').addEventListener('click',async e=>{const b=e.target.closest('.nt-it');
 /* ---------- novidades (sininho) ---------- */
 // Para avisar algo novo: acrescente no topo desta lista e publique. id único; tipo 'att' (atualização) ou 'aviso'.
 const NOVIDADES=[
+  {id:'n20261219vzc',d:'2026-12-19',tipo:'att',t:'Voz do narrador mais organizada',l:['Nas Configurações, a voz do narrador agora fica recolhida e mostra a voz escolhida. Toque na seta para abrir as opções.','Vozes repetidas no iPhone aparecem uma vez só.']},
   {id:'n20261219bat',d:'2026-12-19',tipo:'att',t:'Novo ícone do batismo',l:['No perfil, a data do batismo agora aparece com ondas de água em azul.']},
   {id:'n20261219zs',d:'2026-12-19',tipo:'att',t:'Sermões coloridos',l:['Cada sermão agora tem uma cor. Ela aparece no card da lista e você troca no próprio sermão, logo abaixo do título.','Cada card mostra os tópicos, quantas vezes você pregou e um botão Pregar, que abre direto o modo pregação.']},
   {id:'n20261219zr',d:'2026-12-19',tipo:'att',t:'Botão de voltar sempre à mão',l:['Nas telas do menu (como Bíblia ilustrada, Objetivos, Púlpito e Meus grifos), o título e o botão de voltar ficam fixos no alto enquanto você rola a tela.']},
@@ -3831,7 +3835,7 @@ $('o-list').addEventListener('click',e=>{const b=e.target.closest('button');if(!
 /* ---------- modo de teste e cópia de segurança ---------- */
 {let tx=false;try{tx=localStorage.getItem('cig-testb-x')==='1'}catch(e){}$('h-test').hidden=TI>=0||tx;$('h-test-x').onclick=()=>{$('h-test').hidden=true;try{localStorage.setItem('cig-testb-x','1')}catch(e){}}}
 /* ---------- atualização automática ---------- */
-const APP_V='20261220011647';
+const APP_V='20261220011913';
 async function checkUpd(){
   if(APP_V==='dev'||!/^https?:/.test(location.protocol))return;
   try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const {v}=await r.json();
@@ -4148,7 +4152,8 @@ body::after{content:"";position:fixed;left:0;right:0;bottom:0;height:calc(84px +
 .cl-st{display:flex!important;align-items:center;gap:6px}#cl-dot{flex:none;width:8px;height:8px;border-radius:50%;background:var(--mute)}#cl-dot.ok{background:var(--ok);box-shadow:0 0 0 3px color-mix(in srgb,var(--ok) 22%,transparent)}#cl-dot.pend{background:var(--sun);box-shadow:0 0 0 3px color-mix(in srgb,var(--sun) 25%,transparent)}
 #cl-warn{font-size:13px;margin-left:46px!important}#cl-card>#cl-on{margin-left:0}
 .kcr-d{margin:10px 0 0 46px}.kcr-d summary{list-style:none;cursor:pointer;font-size:12.5px;font-weight:600;color:var(--mute);display:inline-flex;align-items:center;gap:4px;min-height:28px}.kcr-d summary::-webkit-details-marker{display:none}.kcr-d summary::after{content:"›";transition:transform .2s}.kcr-d[open] summary::after{transform:rotate(90deg)}.kcr-d .kcr{margin:4px 0 0;font-size:12px!important}
-#vz-card .vz-l{margin:12px 0 0}#vz-card .vz-hp{margin-top:10px}
+.vz-hd{width:100%;border:0;background:none;padding:0;margin:0;color:inherit;font:inherit;text-align:left;cursor:pointer;min-height:44px}.vz-hd #vz-cur{color:var(--hot);font-weight:700}.vz-ch{flex:none;width:20px;height:20px;fill:none;stroke:var(--mute);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s}.vz-hd[aria-expanded="true"] .vz-ch{transform:rotate(180deg)}.vz-ex{margin:10px 0 0;font-size:13px;color:var(--mute);line-height:1.4}#vz-bx[hidden]{display:none}
+#vz-card .vz-l{margin:10px 0 0}#vz-card .vz-hp{margin-top:10px}
 .cfg-st{flex:none;display:flex;padding:3px;border-radius:999px;background:color-mix(in srgb,var(--ink) 8%,transparent)}.cfg-st button{border:0;background:transparent;color:var(--ink);font:800 14px Outfit,sans-serif;min-width:44px;min-height:36px;border-radius:999px;cursor:pointer}.cfg-st button:active{background:var(--card)}.cfg-st button+button{font-size:17px;border-left:1px solid var(--line);border-radius:0 999px 999px 0}
 .cfg-fsp{margin:10px 0 0 46px;font-family:Literata,Georgia,serif;line-height:1.4;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .cfg-sw{cursor:pointer}.cfg-sw input{-webkit-appearance:none;appearance:none;flex:none;width:50px;height:30px;min-height:0;padding:0;margin:0;border:0;border-radius:999px;background:color-mix(in srgb,var(--ink) 20%,transparent);position:relative;transition:background .2s;cursor:pointer}.cfg-sw input::before{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:transform .2s}.cfg-sw input:checked{background:var(--ok)}.cfg-sw input:checked::before{transform:translateX(20px)}
