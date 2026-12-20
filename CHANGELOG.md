@@ -2,6 +2,10 @@
 
 Registro das mudanças já publicadas, por data. O guia de trabalho fica em `CLAUDE.md`; aqui fica o que já foi feito, para consulta. Cada nova publicação com mudança visível acrescenta uma entrada aqui e um item em `NOVIDADES` no index.html.
 
+## Atualização de 20/12/2026 (Suporte do Connect in God), sem mudança no Firestore
+
+- Pedido do Roger: mensagens e respostas aparecem como do "Suporte do Connect in God", não do Roger. Menu e tela viraram "Fale com o suporte"; no topo do formulário, cartão "Para · Suporte do Connect in God" com o ícone do app (`.sup-to`); botão "Enviar ao suporte"; animação e aviso de envio citam o suporte. Respostas: "Suporte do Connect in God" com o ícone (`.sup-id`) na tela e "O Suporte do Connect in God respondeu sua mensagem" no sininho (`.sup-hd`). Também trocados os textos de "lido pelo Roger", da nova avaliação, do bloqueio, da denúncia, da privacidade e do passo a passo.
+
 ## Atualização de 20/12/2026 (selo de verificado), sem mudança no Firestore
 
 - Pedido do Roger: selo azul de verificado ao lado do @ dele, no cabeçalho do Perfil, nos comentários, nas respostas e em "Respondendo a". Lista `UH_VERIF` (hoje só `rogeroliveira`), desenho `VERIF_SVG`, função `uhTag`. O @ fica também em `UH_RES`, para ninguém mais registrá-lo se o Roger trocar o dele.
