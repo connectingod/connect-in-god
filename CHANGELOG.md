@@ -2,6 +2,13 @@
 
 Registro das mudanças já publicadas, por data. O guia de trabalho fica em `CLAUDE.md`; aqui fica o que já foi feito, para consulta. Cada nova publicação com mudança visível acrescenta uma entrada aqui e um item em `NOVIDADES` no index.html.
 
+## Atualização de 20/12/2026 (visual das Recomendações e Vídeos salvos em dois botões), sem mudança no Firestore
+
+- Pedido do Roger: card da Hoje das Recomendações com fundo próprio (degradê verde-escuro, rótulo dourado "Livros do mês", miniatura maior com borda, seta em círculo e livros desenhados ao fundo), para não parecer a Palavra da semana. Tema verde (`--bk`) também na tela Recomendações (faixa `.rc-ban`, etiqueta "Este mês", play, marcador), no player e nos comentários das recomendações.
+- Player: marcador de salvar na mesma linha de curtir, comentar e visualizações.
+- Perfil › Vídeos salvos: dois botões grandes (Palavra da semana e Recomendações de livros) com a contagem de salvos; cada um mostra só a sua lista.
+- Respostas e respostas de respostas nos comentários das recomendações conferidas em teste (já vinham do sistema da Palavra da semana).
+
 ## Atualização de 20/12/2026 (curtidas nas recomendações e Vídeos salvos), sem mudança no Firestore
 
 - Pedido do Roger: vídeos de Recomendações de livros com curtir, comentar (com respostas, @, foto, denúncia e avisos no sininho), visualizações e salvar. Usa a coleção `palavras/{id}` com o id `rec-AAAA-MM`; as regras já aceitavam qualquer id. A barra da Palavra virou `pvBarH`, desenhada também no player das recomendações (`#rcso`). Salvos em `S.rcSalvos` (documento `progress` e backup).
