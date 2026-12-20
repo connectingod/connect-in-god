@@ -2,6 +2,10 @@
 
 Registro das mudanças já publicadas, por data. O guia de trabalho fica em `CLAUDE.md`; aqui fica o que já foi feito, para consulta. Cada nova publicação com mudança visível acrescenta uma entrada aqui e um item em `NOVIDADES` no index.html.
 
+## Atualização de 20/12/2026 (cor do mês só nas imagens e na retrospectiva), sem mudança no Firestore
+
+- Pedido do Roger: a interface não muda mais de cor a cada mês; fica no laranja da marca. A cor do mês fica nas imagens para compartilhar (versículos na cor do mês atual; retrospectiva na cor do mês retratado) e na tela Minha retrospectiva (borda, anel, etiqueta, folha e botão de cada mês na sua cor). Maio passou de verde-azulado para vinho (`#9c3d62`).
+
 ## Atualização de 20/12/2026 (Minha retrospectiva 2027 no Perfil), sem mudança no Firestore
 
 - Pedido do Roger: botão "Minha retrospectiva 2027" no Perfil, com tela dos 12 meses (resumo do ano com anel, mês atual "Em andamento", meses passados "Salva", futuros bloqueados) e folha de cada mês com os números e o botão de criar a imagem. Ao terminar o mês, uma cópia fica em `S.retro` (aparelho e backup) e não muda mais. O aviso da tela Hoje no começo do mês abre essa tela.

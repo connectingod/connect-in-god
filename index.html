@@ -680,11 +680,11 @@ html.blq-on,html.blq-on body{overflow:hidden}
   .rt-top{background:linear-gradient(135deg,var(--hot),#ff8a4a);color:#fff;border:0!important;display:flex;align-items:center;gap:16px}.rt-top b{display:block;font:800 26px/1.15 Outfit,sans-serif}.rt-top span{display:block;font-size:14px;opacity:.92;margin-top:3px}.rt-top .rt-rg{flex:none;width:70px;height:70px}
   .rt-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:4px}
   .rt-m{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:8px;text-align:left;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:20px;padding:14px;font:inherit;min-height:132px;transition:transform .15s}.rt-m:active{transform:scale(.97)}
-  .rt-m b{display:block;font:700 17px Outfit,sans-serif}.rt-m small{display:block;margin-top:2px;font-size:13px;color:var(--mute);line-height:1.35}.rt-m em{display:inline-block;margin-top:6px;font:700 11px Outfit,sans-serif;font-style:normal;letter-spacing:.04em;text-transform:uppercase;border-radius:999px;padding:4px 8px;background:rgba(47,158,106,.14);color:#2f9e6a}.rt-m.cur em{background:var(--hot);color:#fff}.rt-m .rt-rg{width:52px;height:52px}
+  .rt-m b{display:block;font:700 17px Outfit,sans-serif}.rt-m small{display:block;margin-top:2px;font-size:13px;color:var(--mute);line-height:1.35}.rt-m em{display:inline-block;margin-top:6px;font:700 11px Outfit,sans-serif;font-style:normal;letter-spacing:.04em;text-transform:uppercase;border-radius:999px;padding:4px 8px;background:rgba(47,158,106,.14);color:#2f9e6a}.rt-m.cur em{background:var(--mc);color:#fff}.rt-m .rt-rg{width:52px;height:52px}
   .rt-m .rt-st{position:absolute;right:12px;top:12px;font:700 11px Outfit,sans-serif;letter-spacing:.04em;text-transform:uppercase;border-radius:999px;padding:4px 8px;background:var(--soft);color:var(--mute)}
-  .rt-m.cur{border-color:var(--hot);box-shadow:0 6px 18px rgba(255,90,60,.14)}.rt-m.cur .rt-st{background:var(--hot);color:#fff}.rt-m.ok .rt-st{background:rgba(47,158,106,.14);color:#2f9e6a}
+  .rt-m.ok,.rt-m.cur{border-top:4px solid var(--mc)}.rt-m.cur{border-color:var(--mc);box-shadow:0 6px 18px rgba(0,0,0,.08)}.rt-m.ok em{background:color-mix(in srgb,var(--mc) 14%,transparent);color:var(--mc)}.rt-m.cur .rt-st{background:var(--hot);color:#fff}.rt-m.ok .rt-st{background:rgba(47,158,106,.14);color:#2f9e6a}
   .rt-m.fut{opacity:.62;background:var(--soft)}.rt-m.fut .rt-lk{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:var(--card)}.rt-m.fut .rt-lk svg{width:22px;height:22px;fill:none;stroke:var(--mute);stroke-width:2;stroke-linejoin:round}
-  .rt-rg circle{fill:none;stroke-width:5}.rt-rg .a{stroke:var(--soft)}.rt-rg .b{stroke:var(--hot);stroke-linecap:round;transform:rotate(-90deg);transform-origin:50% 50%}.rt-rg text{font:800 13px Outfit,sans-serif;fill:var(--ink)}.rt-top .rt-rg .a{stroke:rgba(255,255,255,.3)}.rt-top .rt-rg .b{stroke:#ffc83a}.rt-top .rt-rg text{fill:#fff;font-size:12px}
+  .rt-rg circle{fill:none;stroke-width:5}.rt-rg .a{stroke:var(--soft)}.rt-rg .b{stroke:var(--mc,var(--hot));stroke-linecap:round;transform:rotate(-90deg);transform-origin:50% 50%}.rt-rg text{font:800 13px Outfit,sans-serif;fill:var(--ink)}.rt-top .rt-rg .a{stroke:rgba(255,255,255,.3)}.rt-top .rt-rg .b{stroke:#ffc83a}.rt-top .rt-rg text{fill:#fff;font-size:12px}
   #rt-b .rgrid{margin-top:12px}#rt-b .rt-sv{font:14px Outfit,sans-serif;color:var(--mute);margin:4px 0 0}
   </style>
   <section class="view" id="v-vsal">
@@ -1391,9 +1391,10 @@ const todayS=ds(now0()),yestS=ds(new Date(now0().getTime()-864e5));
 
 /* ---------- estado e armazenamento ---------- */
 const MARK_SVG="<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 512 512\"><defs><clipPath id=\"k\"><rect width=\"512\" height=\"512\" rx=\"116\"/></clipPath></defs><g clip-path=\"url(#k)\"><rect width=\"512\" height=\"512\" fill=\"#ff5a3c\"/><circle cx=\"452\" cy=\"58\" r=\"132\" fill=\"#ffc83a\"/><circle cx=\"60\" cy=\"520\" r=\"150\" fill=\"#ffffff\" opacity=\".12\"/></g><g transform=\"translate(0 46)\"><path d=\"M235.9 154.7A86 86 0 1 0 235.9 265.3\" fill=\"none\" stroke=\"#fff\" stroke-width=\"44\" stroke-linecap=\"round\"/><path d=\"M407.9 154.7A86 86 0 1 0 428 210H360\" fill=\"none\" stroke=\"#fff\" stroke-width=\"44\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M170 170V250M146 196H194\" stroke=\"#ffc83a\" stroke-width=\"20\" stroke-linecap=\"round\"/></g></svg>";
-const CORES=['#ff5a3c','#e0457b','#2f6bff','#7b4bd6','#0e8f8a','#f07818','#4a54d6','#c2338f','#1f7fc2','#d9541e','#8a3ea3','#c8283f'];
+const CORES=['#ff5a3c','#e0457b','#2f6bff','#7b4bd6','#9c3d62','#f07818','#4a54d6','#c2338f','#1f7fc2','#d9541e','#8a3ea3','#c8283f'];
 const ACC=(()=>{const n=new Date();return n.getFullYear()===2027?CORES[n.getMonth()]:CORES[0]})();
-document.documentElement.style.setProperty('--hot',ACC);
+/* cor do mês (20/12/2026, pedido do Roger): a interface fica sempre no laranja da marca; a cor do mês aparece só nas imagens para compartilhar e na tela Minha retrospectiva */
+const MARCA=CORES[0];
 const LK='cig-v1';
 let S={read:[],days:[],best:0,catchN:0,skip:0,notes:{},books:[],sermons:[],preg:[],jej:[],live:null,goals:[],cartas:[],pv:[],prof:{name:'',photo:''},hl:{}};
 try{const l=JSON.parse(localStorage.getItem(LK));if(l)S=Object.assign(S,l)}catch(e){}
@@ -2354,14 +2355,14 @@ function wrap(x,t,w){const out=[];for(const para of String(t).split('\n')){let l
 /* cards de versículo (20/12/2026, pedido do Roger): degradê, foto e nome de quem compartilha no topo (automático),
    texto sempre abaixo do círculo amarelo e crédito da KJA legível. O card da retrospectiva continua no visual antigo. */
 const cShade=(h,a)=>{const n=parseInt(h.slice(1),16),f=v=>Math.max(0,Math.min(255,Math.round(a>0?v+(255-v)*a:v*(1+a))));return `rgb(${f(n>>16)},${f(n>>8&255)},${f(n&255)})`};
-async function drawCard(fn,novo){
+async function drawCard(fn,novo,cor){const AC=cor||ACC;
   try{await Promise.all(['600 60px Literata','italic 400 60px Literata','800 60px Outfit','600 40px Outfit','500 26px Outfit','800 200px Literata'].map(f=>document.fonts.load(f)))}catch(e){}
   const c=document.createElement('canvas');c.width=1080;c.height=1920;const x=c.getContext('2d');
-  if(novo){const g=x.createLinearGradient(0,0,1080,1920);g.addColorStop(0,cShade(ACC,.14));g.addColorStop(.55,ACC);g.addColorStop(1,cShade(ACC,-.14));x.fillStyle=g;x.fillRect(0,0,1080,1920);
+  if(novo){const g=x.createLinearGradient(0,0,1080,1920);g.addColorStop(0,cShade(AC,.14));g.addColorStop(.55,AC);g.addColorStop(1,cShade(AC,-.14));x.fillStyle=g;x.fillRect(0,0,1080,1920);
     const r=x.createRadialGradient(240,420,0,240,420,760);r.addColorStop(0,'rgba(255,255,255,.12)');r.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=r;x.fillRect(0,0,1080,1920);
     x.fillStyle='#ffc83a';x.beginPath();x.arc(1050,80,230,0,7);x.fill();
     x.fillStyle='rgba(255,255,255,.09)';x.beginPath();x.arc(1080,1940,330,0,7);x.fill()}
-  else{x.fillStyle=ACC;x.fillRect(0,0,1080,1920);x.fillStyle='#ffc83a';x.beginPath();x.arc(1000,160,380,0,7);x.fill();
+  else{x.fillStyle=AC;x.fillRect(0,0,1080,1920);x.fillStyle='#ffc83a';x.beginPath();x.arc(1000,160,380,0,7);x.fill();
     x.fillStyle='rgba(255,255,255,.12)';x.beginPath();x.arc(60,1900,420,0,7);x.fill()}
   const im=new Image();await new Promise(r=>{im.onload=r;im.onerror=r;im.src=MARKURL});
   try{x.save();x.beginPath();x.roundRect?x.roundRect(80,1672,128,128,30):x.rect(80,1672,128,128);x.clip();x.drawImage(im,80,1672,128,128);x.restore()}catch(e){}
@@ -3682,7 +3683,7 @@ async function retroCard(m){const d=retroGet(m),st=retroStats(d).filter(x=>x[2]!
       x.fillStyle='rgba(255,200,58,.16)';x.beginPath();x.arc(X+52,Y+52,30,0,7);x.fill();ico(k,X+34,Y+34,36);
       x.fillStyle='#fff';const fv=cols===3?54:62;x.font=`800 ${fv}px Outfit, sans-serif`;x.fillText(cardFit(x,String(v),tw2-40),X+28,Y+th-58);
       x.fillStyle='rgba(255,255,255,.9)';x.font=`600 ${cols===3?24:28}px Outfit, sans-serif`;x.fillText(cardFit(x,l,tw2-40),X+28,Y+th-22)});
-  },true);
+  },true,CORES[m]);
   showCard(url,'')}
 
 /* retrospectiva salva (20/12/2026, pedido do Roger): ao terminar o mês, a primeira abertura do app guarda uma cópia em S.retro[m]
@@ -3711,13 +3712,14 @@ function rRtAno(){const n=now0();let ld=0,td=0;
   $('rt-g').innerHTML=MESES.map((nm0,m)=>{const ab=rtAberto(m),cur=n.getFullYear()===2027&&n.getMonth()===m;
     if(!ab)return `<button class="rt-m fut" type="button" data-rtm="${m}"><span class="rt-lk"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span><b>${nm0}</b><small>Começa em 1º de ${nm0.toLowerCase()}</small></span></button>`;
     const d=retroGet(m),p=d.tot?Math.round(d.lid/d.tot*100):0;ld+=d.lid;td+=d.tot;
-    return `<button class="rt-m ${cur?'cur':'ok'}" type="button" data-rtm="${m}">${rtRing(p)}<span><b>${nm0}</b><small>${d.lid} de ${d.tot} dias lidos${d.xp?` · ${d.xp.toLocaleString('pt-BR')} XP`:''}</small><em>${cur?'Em andamento':'Salva'}</em></span></button>`}).join('');
+    return `<button class="rt-m ${cur?'cur':'ok'}" type="button" data-rtm="${m}" style="--mc:${CORES[m]}">${rtRing(p)}<span><b>${nm0}</b><small>${d.lid} de ${d.tot} dias lidos${d.xp?` · ${d.xp.toLocaleString('pt-BR')} XP`:''}</small><em>${cur?'Em andamento':'Salva'}</em></span></button>`}).join('');
   const p=td?Math.round(ld/td*100):0;
   $('rt-top').innerHTML=n.getFullYear()<2027?`<span style="margin:0"><b>Seu 2027 com Deus</b><span>A retrospectiva começa em 1º de janeiro de 2027. Cada mês aparece aqui em andamento e fica salvo quando termina.</span></span>`
    :`${rtRing(p)}<span><b>Seu 2027 com Deus</b><span>${ld} de ${td} dias lidos até agora. Toque em um mês para ver os números e criar a imagem.</span></span>`}
 function rtAbre(m){if(!rtAberto(m))return toast(`A retrospectiva de ${MESES[m].toLowerCase()} começa em 1º de ${MESES[m].toLowerCase()}.`);
   const d=retroGet(m),n=now0(),cur=n.getFullYear()===2027&&n.getMonth()===m;$('rt-h').textContent=`${MESES[m]} de 2027`;
   $('rt-b').innerHTML=`<h3 style="margin:0">Meu ${MESES[m].toLowerCase()} com Deus</h3><p class="rt-sv">${cur?'Mês em andamento: os números vão crescendo até o fim do mês.':'Retrospectiva salva no fim do mês.'}</p><div class="rgrid">${retroStats(d).map(([l,v])=>`<div><b>${v}</b><span>${l}</span></div>`).join('')}</div><button class="btn hot" data-rtimg="${m}" style="width:100%">Criar imagem da retrospectiva</button>`;
+  $('rt-sh').querySelector('.sh-top').style.background=CORES[m];const bt=$('rt-b').querySelector('[data-rtimg]');bt.style.background=CORES[m];$('rt-b').querySelectorAll('.rgrid b').forEach(b=>b.style.color=CORES[m]);
   $('rt-sh').classList.add('on');$('rt-sh').scrollTop=0}
 function rPfRt(){const e=$('pf-rt-n');if(!e)return;const n=now0();e.textContent=n.getFullYear()<2027?'Começa em 1º de janeiro de 2027':n.getFullYear()>2027?'Seu 2027 completo, mês a mês':`${MESES[n.getMonth()]} em andamento`}
 document.addEventListener('click',e=>{const t=e.target.closest('[data-rtm]');if(t)return rtAbre(+t.dataset.rtm);const im=e.target.closest('[data-rtimg]');if(im)return retroCard(+im.dataset.rtimg);if(e.target.closest('#pf-rt'))return show('rtano')});
@@ -4081,6 +4083,7 @@ $('nt-l').addEventListener('click',async e=>{const b=e.target.closest('.nt-it');
 /* ---------- novidades (sininho) ---------- */
 // Para avisar algo novo: acrescente no topo desta lista e publique. id único; tipo 'att' (atualização) ou 'aviso'.
 const NOVIDADES=[
+  {id:'n20261220co',d:'2026-12-20',tipo:'att',t:'Cores do app e cores de cada mês',l:['O app fica sempre no laranja do Connect in God, o ano todo.','Cada mês de 2027 tem a sua cor nas imagens para compartilhar e na tela Minha retrospectiva, onde os 12 meses formam a paleta do seu ano.']},
   {id:'n20261220ra',d:'2026-12-20',tipo:'att',t:'Minha retrospectiva 2027 no Perfil',l:['No Perfil há agora o botão Minha retrospectiva 2027, com os 12 meses do ano. O mês atual aparece em andamento e se atualiza sozinho.','Quando o mês termina, a retrospectiva dele fica salva. Toque em qualquer mês para ver os números e criar a imagem para compartilhar.']},
   {id:'n20261220rt',d:'2026-12-20',tipo:'att',t:'Nova imagem da retrospectiva do mês',l:['A imagem da retrospectiva ganhou visual novo: sua foto e seu apelido no topo, um anel com os dias de leitura do mês e os outros números em quadros com ícones.','Agora aparecem também o XP do mês e os livros da Bíblia concluídos. Números zerados não aparecem.']},
   {id:'n20261220cd',d:'2026-12-20',tipo:'att',t:'Cards de versículo com sua foto e seu nome',l:['Os cards para compartilhar o versículo do dia, o seu versículo de vida e os versículos da leitura agora mostram no topo a sua foto de perfil e o seu apelido.','O visual também ficou novo: fundo em degradê, texto sempre bem legível e o crédito da tradução mais fácil de ler.']},
@@ -4284,7 +4287,7 @@ $('o-list').addEventListener('click',e=>{const b=e.target.closest('button');if(!
 /* ---------- modo de teste e cópia de segurança ---------- */
 {let tx=false;try{tx=localStorage.getItem('cig-testb-x')==='1'}catch(e){}$('h-test').hidden=TI>=0||tx;$('h-test-x').onclick=()=>{$('h-test').hidden=true;try{localStorage.setItem('cig-testb-x','1')}catch(e){}}}
 /* ---------- atualização automática ---------- */
-const APP_V='20261220221640';
+const APP_V='20261220222514';
 async function checkUpd(){
   if(APP_V==='dev'||!/^https?:/.test(location.protocol))return;
   try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const {v}=await r.json();
@@ -4590,7 +4593,7 @@ let gateNext=null,gateArmed=false,gatePassed=false,gateOn=false,gBusy=false,gNam
 const accGet=()=>{try{return JSON.parse(localStorage.getItem('cig-acc')||'null')}catch(e){return null}};
 const accSet=u=>{try{localStorage.setItem('cig-acc',JSON.stringify({e:u.email||'',at:Date.now()}))}catch(e){}};
 const gtDados=()=>!!(S.prof.name||S.read.length||S.days.length);
-$('gate').style.setProperty('--g',ACC);
+$('gate').style.setProperty('--g',MARCA);
 function gateScr(id){['gt-a','gt-b','gt-c'].forEach(x=>{const e=$(x);e.hidden=x!==id;e.classList.toggle('in',x===id)});$('gate').scrollTop=0}
 function gMsg(t){const m=$('gt-msg');m.textContent=t;m.hidden=!t}
 function gateShow(){if(gateOn)return;gateOn=true;const old=gtDados();$('gt-old').hidden=!old;$('gt-new').textContent=old?'Conectar minha conta':'Criar minha conta';gMsg('');
