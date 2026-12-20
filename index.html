@@ -670,6 +670,11 @@ html.blq-on,html.blq-on body{overflow:hidden}
     <div id="bu-list"></div>
   </section>
 
+  <section class="view" id="v-vsal">
+    <h2>Vídeos salvos</h2>
+    <p class="lbl pvl-in">Só os vídeos que você salvou, separados por tipo.</p>
+    <div id="vs-l"></div>
+  </section>
   <section class="view" id="v-rec">
     <h2>Recomendações</h2>
     <p class="lbl pvl-in">Todo mês, um vídeo de até 1 minuto com livros indicados para a sua leitura. Cada mês tem o seu vídeo.</p>
@@ -683,7 +688,7 @@ html.blq-on,html.blq-on body{overflow:hidden}
   .rc-x{flex:1;min-width:0}.rc-x b{display:block;font:700 15.5px/1.3 Outfit,sans-serif}.rc-x span{display:block;margin-top:3px;font-size:13px;color:var(--mute)}.rc-x span em{font-style:normal;color:#2f9e6a;font-weight:600}
   .rc-c{flex:none;width:18px;height:18px;fill:none;stroke:var(--mute);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
   .rc-ph{display:grid;place-items:center;width:100%;height:100%;background:linear-gradient(135deg,#ffb04a,#ff5a3c)}.rc-ph svg{width:40%;height:40%;fill:none;stroke:#fff;stroke-width:1.8;stroke-linejoin:round}
-  #rcp-b video{width:100%;border-radius:18px;background:#000;display:block;max-height:70vh}#rcp-b .pvp-s{display:block;margin-top:14px;color:var(--hot);font:700 12.5px Outfit,sans-serif;letter-spacing:.05em;text-transform:uppercase}#rcp-b h3{margin:4px 0 12px;font-size:20px}
+  #rcp-b .pvso{margin-top:12px}.vs-vz{margin:0 4px 18px}#rcp-b video{width:100%;border-radius:18px;background:#000;display:block;max-height:70vh}#rcp-b .pvp-s{display:block;margin-top:14px;color:var(--hot);font:700 12.5px Outfit,sans-serif;letter-spacing:.05em;text-transform:uppercase}#rcp-b h3{margin:4px 0 12px;font-size:20px}
   </style>
 
   <section class="view" id="v-pvl">
@@ -1185,8 +1190,8 @@ body:has(.sheet.ou.on) .toast{bottom:calc(158px + env(safe-area-inset-bottom))}
 </div></div>
 <div class="sheet" id="rv-sh" role="dialog" aria-modal="true" aria-labelledby="rv-t"><div class="sh-top"><div><small>Suporte</small><h3 id="rv-t">Pedir nova avaliação</h3></div><button class="x" id="rv-x" aria-label="Fechar">×</button></div><div class="read"><div id="rv-b"></div></div></div>
 <div class="sheet" id="md-sh" role="dialog" aria-modal="true" aria-labelledby="md-t"><div class="sh-top"><div><small>Moderação</small><h3 id="md-t"></h3></div><button class="x" id="md-x" aria-label="Fechar">×</button></div><div class="read"><div id="md-b"></div></div></div>
-<div class="sheet" id="pvc-sh" role="dialog" aria-modal="true" aria-label="Comentários da Palavra da semana"><div class="sh-top"><div><small>Palavra da semana</small><h3>Comentários</h3></div><button class="x" id="pvc-x" aria-label="Fechar">×</button></div><div class="read"><div id="pvc-b"></div></div></div>
 <div class="sheet" id="rcp-sh" role="dialog" aria-modal="true" aria-label="Recomendações de livros"><div class="sh-top"><div><small>Recomendações de livros</small><h3>Assistir</h3></div><button class="x" id="rcp-x" aria-label="Fechar">×</button></div><div class="read"><div id="rcp-b"></div></div></div>
+<div class="sheet" id="pvc-sh" role="dialog" aria-modal="true" aria-label="Comentários da Palavra da semana"><div class="sh-top"><div><small>Palavra da semana</small><h3>Comentários</h3></div><button class="x" id="pvc-x" aria-label="Fechar">×</button></div><div class="read"><div id="pvc-b"></div></div></div>
 <div class="sheet" id="pvp-sh" role="dialog" aria-modal="true" aria-label="Vídeo da Palavra da semana"><div class="sh-top"><div><small>Palavra da semana</small><h3>Assistir</h3></div><button class="x" id="pvp-x" aria-label="Fechar">×</button></div><div class="read"><div id="pvp-b"></div></div></div>
 <div class="sheet" id="il-sh" role="dialog" aria-modal="true" aria-label="Bíblia ilustrada"><div class="sh-top"><div><small>Bíblia ilustrada</small><h3>Como era</h3></div><button class="x" id="il-x" aria-label="Fechar">×</button></div><div class="read"><div id="il-b"></div></div></div>
 <div class="sheet" id="prg-sh" role="dialog" aria-modal="true" aria-label="Modo pregação"><div class="sh-top"><div><small>Púlpito</small><h3>Modo pregação</h3></div><button class="x" id="prg-x" aria-label="Fechar">×</button></div><div class="read"><div id="prg-b"></div></div></div>
@@ -1364,7 +1369,7 @@ try{const l=JSON.parse(localStorage.getItem(LK));if(l)S=Object.assign(S,l)}catch
 /* aparelho novo (sem dados, sem novidades vistas e sem conta registrada): usado para esconder as novidades enviadas antes da entrada (19/12/2026) */
 const NV_NOVO=(()=>{try{return !localStorage.getItem(LK)&&!localStorage.getItem('cig-nov')&&!localStorage.getItem('cig-acc')}catch(e){return false}})();
 let db=null,uid=null,cloud=false,acName='';
-const DOCS={progress:()=>({read:S.read,days:S.days,best:S.best,catchN:S.catchN||0,skip:S.skip||0,r27:!!S.r27,pv:S.pv||[],pvSalvos:S.pvSalvos||[],aj:S.aj||null,vd:S.vd||null,ini27:S.ini27===undefined?null:S.ini27}),notes:()=>({n:S.notes}),books:()=>({list:S.books}),pulpito:()=>({list:S.preg}),jejum:()=>({list:S.jej,live:S.live}),objetivos:()=>({list:S.goals}),perfil:()=>({capa:S.prof.capa||'',tr:S.prof.tr||'',name:S.prof.name,full:S.prof.full||'',photo:S.prof.photo,life:S.prof.life||null,bat:S.prof.bat||'',fs:S.prof.fs||18,pers:S.prof.pers||'',persW:S.prof.persW||'',som:S.prof.som!==false,user:S.prof.user||''}),grifos:()=>({m:S.hl}),cartas:()=>({list:S.cartas||[]})};
+const DOCS={progress:()=>({read:S.read,days:S.days,best:S.best,catchN:S.catchN||0,skip:S.skip||0,r27:!!S.r27,pv:S.pv||[],pvSalvos:S.pvSalvos||[],rcSalvos:S.rcSalvos||[],aj:S.aj||null,vd:S.vd||null,ini27:S.ini27===undefined?null:S.ini27}),notes:()=>({n:S.notes}),books:()=>({list:S.books}),pulpito:()=>({list:S.preg}),jejum:()=>({list:S.jej,live:S.live}),objetivos:()=>({list:S.goals}),perfil:()=>({capa:S.prof.capa||'',tr:S.prof.tr||'',name:S.prof.name,full:S.prof.full||'',photo:S.prof.photo,life:S.prof.life||null,bat:S.prof.bat||'',fs:S.prof.fs||18,pers:S.prof.pers||'',persW:S.prof.persW||'',som:S.prof.som!==false,user:S.prof.user||''}),grifos:()=>({m:S.hl}),cartas:()=>({list:S.cartas||[]})};
 const q={},busy={},again={};
 const saveLocal=()=>{try{localStorage.setItem(LK,JSON.stringify(S))}catch(e){}};
 async function push(name){
@@ -2101,8 +2106,8 @@ function chkDia(i){if(isRead(i))return modal('cf_leitura','Desmarcar esta leitur
 const TABS=[["hoje","Hoje",'<path d="M12 3v2M12 19v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M3 12h2M19 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/><circle cx="12" cy="12" r="4"/>'],["plano","Plano",'<path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M12 8v6M9.5 10.5h5"/>'],["conq","Conquistas",'<path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8 21h8M9 17h6v4H9z"/>'],["jejum","Jejum",'<circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M10 2h4"/>'],["perfil","Perfil",null]];
 $('tabs').innerHTML=TABS.map(([k,n,p])=>`<button data-v="${k}">${p?`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`:'<span class="tav" id="tav"></span>'}${n}</button>`).join('');
 let curV='hoje',menuFrom='hoje',cfgFrom='mais';
-const SUBV=['notas','livros','rec','pulpito','obj','busca','grifos','ilus','pvl','lembrete','cartas','sug','admsg','adm','ler','priv'],backFrom={};let navBk=false;
-const show=k=>{if(SUBV.includes(k)&&curV!==k&&!navBk)backFrom[k]=curV;if(k!=='lembrete'){const sk=document.getElementById('cal-skip');if(sk)sk.hidden=true}if(!navBk&&k==='mais'&&curV!=='mais'&&curV!=='cfg')menuFrom=curV;if(!navBk&&k==='cfg'&&curV!=='cfg')cfgFrom=curV;if(k==='nov'&&curV!=='nov')nvFrom=curV;curV=k;if(k==='ler')rLer();if(k==='pvl')rPvl();if(k==='rec')rRec();if(k==='lembrete')lbNoite();if(k==='notas')rNotas();if(k==='nov')rNov();if(k==='sug'){rSug();sgFetch(true)}if(k==='admsg')loadMsg();if(k==='adm')loadAdm();else if(/painel/i.test(location.hash)){try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}const tk=['notas','nov','livros','rec','pulpito','obj','busca','grifos','ilus','pvl','lembrete','adm','cartas','sug','admsg','ler','priv','cfg'].includes(k)?(k==='cfg'&&cfgFrom==='perfil'?'perfil':'mais'):k;$('mn').classList.toggle('on',k==='mais');$('nv').classList.toggle('on',k==='nov');document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+k));document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.v===tk));if(k==='conq')try{rConq()}catch(e){}window.scrollTo(0,0)};
+const SUBV=['notas','livros','rec','vsal','pulpito','obj','busca','grifos','ilus','pvl','lembrete','cartas','sug','admsg','adm','ler','priv'],backFrom={};let navBk=false;
+const show=k=>{if(SUBV.includes(k)&&curV!==k&&!navBk)backFrom[k]=curV;if(k!=='lembrete'){const sk=document.getElementById('cal-skip');if(sk)sk.hidden=true}if(!navBk&&k==='mais'&&curV!=='mais'&&curV!=='cfg')menuFrom=curV;if(!navBk&&k==='cfg'&&curV!=='cfg')cfgFrom=curV;if(k==='nov'&&curV!=='nov')nvFrom=curV;curV=k;if(k==='ler')rLer();if(k==='pvl')rPvl();if(k==='rec')rRec();if(k==='vsal')rVsal();if(k==='lembrete')lbNoite();if(k==='notas')rNotas();if(k==='nov')rNov();if(k==='sug'){rSug();sgFetch(true)}if(k==='admsg')loadMsg();if(k==='adm')loadAdm();else if(/painel/i.test(location.hash)){try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}const tk=['notas','nov','livros','rec','vsal','pulpito','obj','busca','grifos','ilus','pvl','lembrete','adm','cartas','sug','admsg','ler','priv','cfg'].includes(k)?((k==='cfg'&&cfgFrom==='perfil')||k==='vsal'?'perfil':'mais'):k;$('mn').classList.toggle('on',k==='mais');$('nv').classList.toggle('on',k==='nov');document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+k));document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.v===tk));if(k==='conq')try{rConq()}catch(e){}window.scrollTo(0,0)};
 const MAIS_IC={pvl:'<rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="M10 9.2v5.6l4.8-2.8z"/>',notas:'<path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/>',perfil:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',obj:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',cartas:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',livros:'<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/>',pulpito:'<rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4M8 22h8"/>',ler:'<path d="M2 5h6a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2z"/><path d="M22 5h-6a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h7z"/>',ilus:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 16l5-5 4 4 3-3 6 6"/><circle cx="15.5" cy="8.5" r="1.5"/>',busca:'<circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/>',grifos:'<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>',lembrete:'<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/>',tour:'<circle cx="12" cy="12" r="9"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01"/>',priv:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><rect x="9.5" y="11" width="5" height="4" rx="1"/><path d="M10.5 11V9.5a1.5 1.5 0 0 1 3 0V11"/>',sug:'<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',adm:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6.5 6.5 0 0 1 3.5 6"/>'};
 document.querySelectorAll('#v-mais .srm,#v-cfg .srm').forEach(b=>{const k=b.id==='tour-again'?'tour':b.dataset.go,p=MAIS_IC[k];if(!p)return;const sv=(c,d)=>`<svg class="${c}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;b.innerHTML=sv('mi',p)+'<span class="mt">'+b.innerHTML+'</span>'+sv('mc','<path d="M9 6l6 6-6 6"/>');b.classList.add('wi')});
 $('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(b.dataset.v)});
@@ -3972,6 +3977,7 @@ $('nt-l').addEventListener('click',async e=>{const b=e.target.closest('.nt-it');
 /* ---------- novidades (sininho) ---------- */
 // Para avisar algo novo: acrescente no topo desta lista e publique. id único; tipo 'att' (atualização) ou 'aviso'.
 const NOVIDADES=[
+  {id:'n20261220vs',d:'2026-12-20',tipo:'att',t:'Vídeos salvos e recomendações com curtidas',l:['Perfil › Vídeos salvos agora mostra só os vídeos que você salvou, em duas partes: Palavra da semana e Recomendações de livros.','Os vídeos de Recomendações de livros também podem ser curtidos, comentados e salvos, como os da Palavra da semana.']},
   {id:'n20261220rc',d:'2026-12-20',tipo:'att',t:'Recomendações de livros',l:['Em Meus livros há agora o botão Recomendações. A partir de janeiro, todo mês entra um vídeo de até 1 minuto com livros indicados para a sua leitura.','O vídeo do mês aparece também na tela Hoje, num card pequeno, durante o mês inteiro. Os vídeos dos meses anteriores continuam em Meus livros › Recomendações, separados por mês.']},
   {id:'n20261220su',d:'2026-12-20',tipo:'att',t:'Fale com o suporte',l:['"Enviar sugestão" agora se chama "Fale com o suporte". Suas mensagens vão para o Suporte do Connect in God.','As respostas aparecem como "Suporte do Connect in God", na própria tela e no sininho.']},
   {id:'n20261220pv',d:'2026-12-20',tipo:'att',t:'Tela dos vídeos da Palavra da semana',l:['No menu e no Perfil há agora a tela com todos os vídeos da Palavra da semana. O primeiro vídeo oficial entra em 1º de janeiro.','Toque no marcador para salvar um vídeo. Os salvos ficam no filtro Salvos e em Perfil › Vídeos salvos.']},
@@ -4170,7 +4176,7 @@ $('o-list').addEventListener('click',e=>{const b=e.target.closest('button');if(!
 /* ---------- modo de teste e cópia de segurança ---------- */
 {let tx=false;try{tx=localStorage.getItem('cig-testb-x')==='1'}catch(e){}$('h-test').hidden=TI>=0||tx;$('h-test-x').onclick=()=>{$('h-test').hidden=true;try{localStorage.setItem('cig-testb-x','1')}catch(e){}}}
 /* ---------- atualização automática ---------- */
-const APP_V='20261220212750';
+const APP_V='20261220213951';
 async function checkUpd(){
   if(APP_V==='dev'||!/^https?:/.test(location.protocol))return;
   try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const {v}=await r.json();
@@ -4225,7 +4231,7 @@ const pvVisto=id=>{try{return localStorage.getItem('cig-pv-'+id)==='1'}catch(e){
 function pvSemana(p){const d=new Date(Date.parse(p.de));return `Semana de ${d.getDate()} de ${MESES[d.getMonth()].toLowerCase()}`}
 function pvSalvar(id){const s=pvEhSalvo(id);S.pvSalvos=s?(S.pvSalvos||[]).filter(x=>x!==id):[...(S.pvSalvos||[]),id];save('progress',100);
   toast(s?'Vídeo removido dos salvos':'Vídeo salvo. Ele fica em Perfil › Vídeos salvos.');document.querySelectorAll(`[data-pvsv="${CSS.escape(id)}"]`).forEach(b=>{b.classList.toggle('on',!s);b.setAttribute('aria-pressed',String(!s));const l=b.querySelector('em');if(l)l.textContent=s?'Salvar':'Salvo'});
-  if(curV==='pvl')rPvl();rPfVs()}
+  if(curV==='pvl')rPvl();if(curV==='vsal')rVsal();rPfVs()}
 const pvSvBtn=(id,txt)=>`<button class="pv-sv${pvEhSalvo(id)?' on':''}" type="button" data-pvsv="${esc(id)}" aria-pressed="${pvEhSalvo(id)}" aria-label="Salvar vídeo">${SV_IC}${txt?`<em>${pvEhSalvo(id)?'Salvo':'Salvar'}</em>`:''}</button>`;
 function rPvl(){const T=pvlTodos(),sv=pvSalvos(),L=pvlF==='salvos'?T.filter(p=>sv.includes(p.id)):T;
   document.querySelectorAll('#pvl-f button').forEach(b=>b.classList.toggle('on',b.dataset.pf===pvlF));$('pvl-n').textContent=sv.length?` · ${sv.length}`:'';
@@ -4248,13 +4254,13 @@ function pvTrack(v,p){let visto=0,ult=null,deu=false;
 function pvPlay(id){const p=PALAVRAS.find(x=>x.id===id);if(!p)return;const b=$('pvp-b');
   b.innerHTML=`<video controls playsinline preload="metadata" poster="${esc(p.poster)}" src="${esc(p.src)}"></video><small class="pvp-s">${esc(pvSemana(p))}</small><h3>${esc(p.sub)}</h3><div class="pvp-a">${pvSvBtn(p.id,true)}<button class="pv-sv" type="button" data-pvcm="${esc(p.id)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg><em>Comentários</em></button></div>`;
   const v=b.querySelector('video');pvTrack(v,p);$('pvp-sh').classList.add('on');$('pvp-sh').scrollTop=0;setTimeout(()=>{const r=v.play();if(r&&r.catch)r.catch(()=>{})},80)}
-function pvPlayFecha(){const v=$('pvp-b').querySelector('video');if(v)v.pause();$('pvp-sh').classList.remove('on');$('pvp-b').innerHTML='';if(curV==='pvl')rPvl()}
-function rPfVs(){const b=$('pf-vs');if(!b)return;const n=pvSalvos().length;$('pf-vs-n').textContent=n?`${n} ${n===1?'vídeo salvo':'vídeos salvos'}`:'Nenhum vídeo salvo ainda'}
+function pvPlayFecha(){const v=$('pvp-b').querySelector('video');if(v)v.pause();$('pvp-sh').classList.remove('on');$('pvp-b').innerHTML='';if(curV==='pvl')rPvl();if(curV==='vsal')rVsal()}
+function rPfVs(){const b=$('pf-vs');if(!b)return;const n=pvSalvos().length+(()=>{try{return rcSalvos().length}catch(e){return 0}})();$('pf-vs-n').textContent=n?`${n} ${n===1?'vídeo salvo':'vídeos salvos'}`:'Nenhum vídeo salvo ainda'}
 document.addEventListener('click',e=>{const sv=e.target.closest('[data-pvsv]');if(sv){e.stopPropagation();return pvSalvar(sv.dataset.pvsv)}
-  const pl=e.target.closest('#pvl-l [data-pvp]');if(pl)return pvPlay(pl.dataset.pvp);
+  const pl=e.target.closest('#pvl-l [data-pvp],#vs-l [data-pvp]');if(pl)return pvPlay(pl.dataset.pvp);
   const cm=e.target.closest('[data-pvcm]');if(cm){const id=cm.dataset.pvcm;PVS.id=id;PVS.rp=null;rPvc();$('pvc-sh').classList.add('on');$('pvc-sh').scrollTop=0;pvSoLoad(id,true);return}
   const f=e.target.closest('#pvl-f [data-pf]');if(f){pvlF=f.dataset.pf;return rPvl()}
-  if(e.target.closest('#pf-vs')){pvlF='salvos';return show('pvl')}
+  if(e.target.closest('#pf-vs'))return show('vsal');
   if(e.target.closest('[data-pvall]')){pvlF='todos';return show('pvl')}});
 $('pvp-x').onclick=pvPlayFecha;
 
@@ -4272,9 +4278,10 @@ async function pvSoLoad(id,force){const F=FB();if(!F||!fbUser){clearTimeout(pvSo
   catch(e){if(e&&e.code==='permission-denied')PVS.ok=false}
   finally{PVS.busy=false}pvSoDraw();if($('pvc-sh').classList.contains('on'))rPvc()}
 const nfmt=n=>n.toLocaleString('pt-BR');
-function pvSoDraw(){const el=$('pvso');if(!el)return;if(!PVS.ok||!pvAtual||PVS.id!==pvAtual.split(':')[0]){el.hidden=true;return}
-  const me=pvMe(),eu=me&&PVS.lk.includes(me),nl=PVS.lk.length,nc=pvVis().length;
-  el.innerHTML=`<button class="pvs-b${eu?' on':''}" data-pvs="lk" aria-pressed="${!!eu}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-7.5-10.3A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.6c0 5.7-7.5 10.3-7.5 10.3z"/></svg><span>${nl?nfmt(nl):'Curtir'}</span></button><button class="pvs-b" data-pvs="cm" aria-label="Comentários"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg><span>${nc?nfmt(nc):'Comentar'}</span></button><span class="pvs-v"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span>${nfmt(PVS.vw)} ${PVS.vw===1?'visualização':'visualizações'}</span></span>`;
+function pvBarH(){const me=pvMe(),eu=me&&PVS.lk.includes(me),nl=PVS.lk.length,nc=pvVis().length;
+  return `<button class="pvs-b${eu?' on':''}" data-pvs="lk" aria-pressed="${!!eu}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-7.5-10.3A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.6c0 5.7-7.5 10.3-7.5 10.3z"/></svg><span>${nl?nfmt(nl):'Curtir'}</span></button><button class="pvs-b" data-pvs="cm" aria-label="Comentários"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg><span>${nc?nfmt(nc):'Comentar'}</span></button><span class="pvs-v"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span>${nfmt(PVS.vw)} ${PVS.vw===1?'visualização':'visualizações'}</span></span>`}
+function pvSoDraw(){rcSoDraw();const el=$('pvso');if(!el)return;if(!PVS.ok||!pvAtual||PVS.id!==pvAtual.split(':')[0]){el.hidden=true;return}
+  el.innerHTML=pvBarH();
   el.hidden=false}
 async function pvVista(id){const F=FB(),me=fbUser&&fbUser.uid;if(!F||!me)return;const k='cig-pvv-'+id;try{if(localStorage.getItem(k))return}catch(e){}
   try{await F.setDoc(F.doc(F.fs,'palavras',id,'vistas',me),{at:Date.now()});try{localStorage.setItem(k,'1')}catch(e){}if(PVS.id===id){PVS.vw++;pvSoDraw()}}catch(e){if(e&&e.code==='permission-denied'){try{localStorage.setItem(k,'1')}catch(er){}}}}
@@ -4309,7 +4316,7 @@ async function avSync(){const F=FB(),me=pvMe();if(!F||!me)return;let last='';try
     await F.setDoc(ref,{foto:t,at:Date.now()});localStorage.setItem('cig-av-last',h)}catch(e){}}
 const pvMen=t=>esc(t||'').replace(/(^|[\s(])@([a-z0-9._]{3,20})/g,'$1<span class="pvc-at">@$2</span>');
 const SVG_LK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-7.5-10.3A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.6c0 5.7-7.5 10.3-7.5 10.3z"/></svg>';
-function rPvc(){const B=$('pvc-b'),me=pvMe(),p=PALAVRAS.find(x=>x.id===PVS.id);
+function rPvc(){const B=$('pvc-b'),me=pvMe(),p=vidAch(PVS.id),ehR=vidEhRec(PVS.id);$('pvc-sh').querySelector('.sh-top small').textContent=ehR?'Recomendações de livros':'Palavra da semana';$('pvc-sh').setAttribute('aria-label',ehR?'Comentários das recomendações de livros':'Comentários da Palavra da semana');
   const temNome=String(S.prof.full||'').trim().split(/\s+/).length>=2,pode=me&&temNome&&!!S.prof.user&&!modSilC()&&PVS.cok;
   const V=pvVis(),byId={},R={};PVS.cm.forEach(c=>byId[c.id]=c);V.filter(c=>c.pai).forEach(c=>(R[cRaiz(c)]=R[cRaiz(c)]||[]).push(c));
   const fRp=c=>PVS.rp===c.id&&pode?`<div class="pvc-rf"><p class="lbl">Respondendo a ${esc(c.nome||'Participante')}${pvU(c)?` <span class="pvc-u">${uhTag(pvU(c))}</span>`:''}</p><textarea id="pvc-rt" maxlength="300" rows="2" placeholder="Escreva sua resposta"></textarea><div class="pvc-fr"><button class="btn line" data-pvpx="1">Cancelar</button><button class="btn hot" id="pvc-rgo" data-pai="${esc(c.id)}">Responder</button></div></div>`:'';
@@ -4318,9 +4325,9 @@ function rPvc(){const B=$('pvc-b'),me=pvMe(),p=PALAVRAS.find(x=>x.id===PVS.id);
     const sub=rp?fRp(c):`${fRp(c)}${(R[c.id]||[]).length?`<div class="pvc-rs">${R[c.id].map(x=>it(x,true)).join('')}</div>`:''}`;
     return `<div class="pvc-it${rp?' rp':''}" id="pvc-${esc(c.id)}"><div class="pvc-av">${avHtml(c)}</div><div class="pvc-bd"><div class="pvc-h"><span class="pvc-who"><b>${esc(c.nome||'Participante')}</b>${pvU(c)?`<i class="pvc-u">${uhTag(pvU(c))}</i>`:''}</span><span>${esc(quando(c.at))}</span></div><p>${pai&&!/@[a-z0-9_]/.test(c.texto||'')?`<span class="pvc-at">@${esc(pvU(pai)||pai.nome||'Participante')}</span> `:''}${pvMen(c.texto)}</p><div class="pvc-a">${acoes}</div>${sub}</div></div>`};
   const tops=V.filter(c=>!c.pai),lista=tops.length?tops.map(c=>it(c,false)).join(''):'<p class="lbl">Ainda não há comentários. Seja o primeiro a comentar.</p>';
-  const form=!me?'<p class="lbl">Entre com sua conta Google para comentar.</p>':modSilC()?modNota('com'):!temNome?'<p class="lbl">Para comentar, informe seu nome completo em Perfil › Editar perfil.</p>':!S.prof.user?'<p class="lbl">Para comentar, escolha seu nome de usuário (@) em Perfil › Nome, apelido e usuário.</p>':`<div class="pvc-f"><textarea id="pvc-t" maxlength="300" rows="3" placeholder="Escreva um comentário sobre a palavra"></textarea><div class="pvc-fr"><span class="lbl" id="pvc-n">0/300</span><button class="btn hot" id="pvc-go">Comentar</button></div><p class="lbl pvc-rg">Comentários e respostas aparecem para todos que usam o app, com o seu apelido (${esc(pvNome()||'seu primeiro nome')}), o seu @${esc(S.prof.user||'')}${S.prof.photo?' e a sua foto de perfil':''}. Quem recebe curtida ou resposta é avisado no sininho. Seja respeitoso e não compartilhe dados pessoais, como telefone ou endereço. O criador do app pode apagar comentários e respostas.</p></div>`;
+  const form=!me?'<p class="lbl">Entre com sua conta Google para comentar.</p>':modSilC()?modNota('com'):!temNome?'<p class="lbl">Para comentar, informe seu nome completo em Perfil › Editar perfil.</p>':!S.prof.user?'<p class="lbl">Para comentar, escolha seu nome de usuário (@) em Perfil › Nome, apelido e usuário.</p>':`<div class="pvc-f"><textarea id="pvc-t" maxlength="300" rows="3" placeholder="Escreva um comentário sobre ${ehR?'as recomendações':'a palavra'}"></textarea><div class="pvc-fr"><span class="lbl" id="pvc-n">0/300</span><button class="btn hot" id="pvc-go">Comentar</button></div><p class="lbl pvc-rg">Comentários e respostas aparecem para todos que usam o app, com o seu apelido (${esc(pvNome()||'seu primeiro nome')}), o seu @${esc(S.prof.user||'')}${S.prof.photo?' e a sua foto de perfil':''}. Quem recebe curtida ou resposta é avisado no sininho. Seja respeitoso e não compartilhe dados pessoais, como telefone ou endereço. O criador do app pode apagar comentários e respostas.</p></div>`;
   const keep=$('pvc-t')?$('pvc-t').value:'',keepR=$('pvc-rt')?$('pvc-rt').value:'';
-  B.innerHTML=`${p?`<p class="lbl" style="margin-top:0">${esc(p.sub)}</p>`:''}<div class="pvc-l">${lista}</div>${form}`;
+  B.innerHTML=`${p?`<p class="lbl" style="margin-top:0">${esc(vidSub(p))}</p>`:''}<div class="pvc-l">${lista}</div>${form}`;
   const t=$('pvc-t');if(t){t.value=keep;t.oninput=()=>{$('pvc-n').textContent=t.value.length+'/300'};t.oninput()}
   const rt=$('pvc-rt');if(rt&&keepR)rt.value=keepR;
   if(PVS.alvo){const el=$('pvc-'+PVS.alvo);if(el){PVS.alvo=null;el.classList.add('pvc-new');setTimeout(()=>el.scrollIntoView({block:'center',behavior:'smooth'}),80)}}}
@@ -4353,12 +4360,12 @@ function ntHtml(v){return ntGrupos().map(g=>{const n=g.L[0],nw=g.L.some(x=>!v.ha
   const quem=qt===1?`<b>${esc(n.nome||'Alguém')}</b>`:`<b>${esc(n.nome||'Alguém')}</b> e mais ${qt-1} ${qt===2?'pessoa':'pessoas'}`;
   const tit=g.tipo==='resposta'?`${quem} respondeu seu comentário`:`${quem} ${qt===1?'curtiu':'curtiram'} seu comentário`;
   return `<article class="nv-it nt-it${nw?' new':''}" data-ntp="${esc(n.pid)}" data-ntc="${esc(n.rid||n.cid)}"><div class="pvc-av nt-av">${avHtml({uid:n.de,nome:n.nome})}<i class="nt-k ${g.tipo==='resposta'?'r':'c'}">${g.tipo==='resposta'?'<svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg>':SVG_LK}</i></div><div class="nt-bd"><p class="nt-t">${tit}</p>${n.trecho?`<p class="nt-x">${g.tipo==='resposta'?'':'Seu comentário: '}“${esc(n.trecho)}${String(n.trecho).length>=90?'…':''}”</p>`:''}<span class="nt-q">${esc(quando(n.at))}${nw?' · <span class="nw">Nova</span>':''}</span></div></article>`}).join('')}
-document.addEventListener('click',e=>{const a=e.target.closest('#nv-l [data-ntp]');if(!a)return;const pid=a.dataset.ntp,p=PALAVRAS.find(x=>x.id===pid);
+document.addEventListener('click',e=>{const a=e.target.closest('#nv-l [data-ntp]');if(!a)return;const pid=a.dataset.ntp,p=vidAch(pid);
   if(!p)return toast('Este vídeo não está mais disponível.');PVS.id=pid;PVS.alvo=a.dataset.ntc;rPvc();$('pvc-sh').classList.add('on');$('pvc-sh').scrollTop=0;pvSoLoad(pid,true)});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)ntFetch()});setInterval(()=>{if(!document.hidden)ntFetch()},120000);setTimeout(ntFetch,3000);
 
 $('pvc-x').onclick=()=>$('pvc-sh').classList.remove('on');
-document.addEventListener('click',e=>{const s=e.target.closest('#pvso [data-pvs]');if(s){if(s.dataset.pvs==='lk')pvLike();else{rPvc();$('pvc-sh').classList.add('on');$('pvc-sh').scrollTop=0;pvSoLoad(PVS.id,true)}return}
+document.addEventListener('click',e=>{const s=e.target.closest('#pvso [data-pvs],#rcso [data-pvs]');if(s){if(s.dataset.pvs==='lk')pvLike();else{rPvc();$('pvc-sh').classList.add('on');$('pvc-sh').scrollTop=0;pvSoLoad(PVS.id,true)}return}
   if(e.target.id==='pvc-go')return pvComenta();
   if(e.target.id==='pvc-rgo')return pvComenta(e.target.dataset.pai);
   const lk=e.target.closest('#pvc-b [data-pvl]');if(lk)return pvcLike(lk.dataset.pvl);
@@ -4368,10 +4375,10 @@ document.addEventListener('click',e=>{const s=e.target.closest('#pvso [data-pvs]
   const r=e.target.closest('#pvc-b [data-pvr]');if(r){const c=PVS.cm.find(z=>z.id===r.dataset.pvr);if(!c)return;const F=FB(),full=String(S.prof.full||'').trim();
     if(!fbUser||full.split(/\s+/).length<2)return toast('Para denunciar, informe seu nome completo em Perfil › Editar perfil.');
     return modal('cf_denuncia','Denunciar este comentário?','O suporte do Connect in God recebe a denúncia e decide o que fazer: apagar o comentário, silenciar ou bloquear quem escreveu.','Denunciar',async()=>{const base={uid:fbUser.uid,nome:full.slice(0,60),apelido:String(S.prof.name||'').trim().slice(0,30),at:Date.now(),aparelho:aparelhoNm(),versao:String(APP_V).slice(0,20),status:'nova'};
-      const d={...base,tipo:'denuncia',texto:`${c.pai?'Resposta':'Comentário'} de ${c.nome||'Participante'} na Palavra da semana: "${String(c.texto||'').slice(0,300)}"`.slice(0,1500),ref:{pid:String(PVS.id),cid:String(c.id),autor:String(c.uid||''),nome:String(c.nome||'').slice(0,30)}};
+      const d={...base,tipo:'denuncia',texto:`${c.pai?'Resposta':'Comentário'} de ${c.nome||'Participante'} ${vidEhRec(PVS.id)?'nas Recomendações de livros':'na Palavra da semana'}: "${String(c.texto||'').slice(0,300)}"`.slice(0,1500),ref:{pid:String(PVS.id),cid:String(c.id),autor:String(c.uid||''),nome:String(c.nome||'').slice(0,30)}};
       try{await F.setDoc(F.doc(F.collection(F.fs,'feedback')),d);toast('Denúncia enviada. Obrigado.')}catch(er){
         /* sem as regras novas: manda no formato antigo */
-        try{await F.setDoc(F.doc(F.collection(F.fs,'feedback')),{...base,tipo:'problema',texto:`Denúncia de comentário na Palavra da semana (${PVS.id}). Autor: ${c.nome||'?'} (uid ${c.uid}). Comentário: "${String(c.texto||'').slice(0,300)}"`.slice(0,1500)});toast('Denúncia enviada. Obrigado.')}catch(e2){toast('Não foi possível enviar a denúncia agora.')}}},true)}});
+        try{await F.setDoc(F.doc(F.collection(F.fs,'feedback')),{...base,tipo:'problema',texto:`Denúncia de comentário ${vidEhRec(PVS.id)?'nas Recomendações de livros':'na Palavra da semana'} (${PVS.id}). Autor: ${c.nome||'?'} (uid ${c.uid}). Comentário: "${String(c.texto||'').slice(0,300)}"`.slice(0,1500)});toast('Denúncia enviada. Obrigado.')}catch(e2){toast('Não foi possível enviar a denúncia agora.')}}},true)}});
 document.addEventListener('click',e=>{if(e.target.closest('#pv-rever')){pvAberto=true;rPalavra()}});
 rPalavra();setInterval(rPalavra,60000);
 /* ---------- recomendações de livros (20/12/2026, pedido do Roger) ----------
@@ -4387,7 +4394,25 @@ const rcLista=()=>{const k=rcMesK();return RECS.filter(r=>r.mes<=k).sort((a,b)=>
 const rcVisto=id=>{try{return localStorage.getItem('cig-rc-'+id)==='1'}catch(e){return false}};
 const rcSub=r=>r.sub||`Indicações de leitura de ${MESES[+r.mes.split('-')[1]-1].toLowerCase()}`;
 const rcImg=r=>r.poster?`<img src="${esc(r.poster)}" alt="" loading="lazy">`:`<span class="rc-ph">${RC_BK}</span>`;
-let rcHk=null;
+let rcHk=null,rcCur=null;
+const vidAch=id=>PALAVRAS.find(x=>x.id===id)||RECS.find(x=>x.id===id);
+const vidEhRec=id=>RECS.some(x=>x.id===id);
+const vidSub=p=>vidEhRec(p.id)?`${rcSub(p)} · ${rcNome(p.mes)}`:p.sub;
+const rcSalvos=()=>{const ok=new Set(rcLista().map(r=>r.id));return (S.rcSalvos||[]).filter(id=>ok.has(id))};
+const rcEhSalvo=id=>(S.rcSalvos||[]).includes(id);
+const rcSvBtn=(id,txt)=>`<button class="pv-sv${rcEhSalvo(id)?' on':''}" type="button" data-rcsv="${esc(id)}" aria-pressed="${rcEhSalvo(id)}" aria-label="Salvar vídeo">${SV_IC}${txt?`<em>${rcEhSalvo(id)?'Salvo':'Salvar'}</em>`:''}</button>`;
+function rcSalvar(id){const s=rcEhSalvo(id);S.rcSalvos=s?(S.rcSalvos||[]).filter(x=>x!==id):[...(S.rcSalvos||[]),id];save('progress',100);
+  toast(s?'Vídeo removido dos salvos':'Vídeo salvo. Ele fica em Perfil › Vídeos salvos.');document.querySelectorAll(`[data-rcsv="${CSS.escape(id)}"]`).forEach(b=>{b.classList.toggle('on',!s);b.setAttribute('aria-pressed',String(!s));const l=b.querySelector('em');if(l)l.textContent=s?'Salvar':'Salvo'});
+  if(curV==='rec')rRec();if(curV==='vsal')rVsal();rPfVs()}
+function rcSoDraw(){const el=$('rcso');if(!el)return;if(!PVS.ok||!rcCur||PVS.id!==rcCur){el.hidden=true;return}el.innerHTML=pvBarH();el.hidden=false}
+const rcRow=r=>`<div class="pvl-row"><button class="pvl-mini" type="button" data-rcp="${esc(r.id)}" aria-label="Assistir ${esc(rcSub(r))}">${rcImg(r)}<i>${RC_PLAY}</i></button><button class="pvl-tx" type="button" data-rcp="${esc(r.id)}"><small>${esc(rcNome(r.mes))}</small><b>${esc(rcSub(r))}</b>${rcVisto(r.id)?'<span class="pvl-ok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Assistido</span>':'<span class="pvl-nv">Novo para você</span>'}</button>${rcSvBtn(r.id)}</div>`;
+/* Perfil › Vídeos salvos (20/12/2026, pedido do Roger): só os salvos, em duas partes */
+function rVsal(){const P=pvlTodos().filter(p=>pvSalvos().includes(p.id)),R=rcLista().filter(r=>rcSalvos().includes(r.id));
+  const st=p=>pvVisto(p.id)?'<span class="pvl-ok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Assistido</span>':'<span class="pvl-nv">Novo para você</span>';
+  const pRow=p=>`<div class="pvl-row"><button class="pvl-mini" type="button" data-pvp="${esc(p.id)}" aria-label="Assistir ${esc(p.sub)}"><img src="${esc(p.poster)}" alt="" loading="lazy"><i>${RC_PLAY}</i></button><button class="pvl-tx" type="button" data-pvp="${esc(p.id)}"><small>${esc(pvSemana(p).replace('Semana de ',''))}</small><b>${esc(p.sub)}</b>${st(p)}</button>${pvSvBtn(p.id)}</div>`;
+  const vz=t=>`<p class="lbl vs-vz">${t}</p>`;
+  $('vs-l').innerHTML=!P.length&&!R.length?`<div class="card pvl-vz"><svg class="pvl-vi" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h12a1 1 0 0 1 1 1V21l-7-4.5L5 21V4.5a1 1 0 0 1 1-1z"/></svg><h3>Nenhum vídeo salvo</h3><p>Toque no marcador de um vídeo da Palavra da semana ou das Recomendações de livros para salvá-lo. Os salvos aparecem aqui.</p></div>`
+   :`<p class="pvl-mes">Palavra da semana${P.length?` · ${P.length}`:''}</p>${P.length?`<div class="pvl-box">${P.map(pRow).join('')}</div>`:vz('Nenhum vídeo da Palavra da semana salvo.')}<p class="pvl-mes">Recomendações de livros${R.length?` · ${R.length}`:''}</p>${R.length?`<div class="pvl-box">${R.map(rcRow).join('')}</div>`:vz('Nenhuma recomendação de livros salva.')}`}
 function rRecH(){const el=$('h-rc');if(!el)return;const r=RECS.find(x=>x.mes===rcMesK());
   const k=r?r.id+(rcVisto(r.id)?':v':''):'';if(k===rcHk)return;rcHk=k;
   if(!r){el.hidden=true;el.innerHTML='';return}
@@ -4395,22 +4420,23 @@ function rRecH(){const el=$('h-rc');if(!el)return;const r=RECS.find(x=>x.mes===r
 function rRec(){const L=rcLista(),k=rcMesK();
   $('rc-l').innerHTML=!L.length?`<div class="card pvl-vz"><svg class="pvl-vi" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M10 7.5v6l5-3z" fill="#ff5a3c"/></svg><h3>A primeira recomendação chega em 1º de janeiro</h3><p>Todo mês entra aqui um vídeo de até 1 minuto com livros indicados para você ler. Os vídeos dos meses anteriores continuam aqui, separados por mês.</p></div>`
    :(()=>{const hero=L.find(r=>r.mes===k),R=L.filter(r=>r!==hero);let h='';
-     if(hero)h+=`<article class="pvl-hero"><button class="pvl-th" type="button" data-rcp="${esc(hero.id)}" aria-label="Assistir ${esc(rcSub(hero))}">${rcImg(hero)}<span class="pvl-cap"><b class="pvl-tg">Este mês</b><strong>${esc(rcSub(hero))}</strong><small>${esc(rcNome(hero.mes))} · ${rcVisto(hero.id)?'Assistido':'Novo para você'}</small></span><i class="pvl-go">${RC_PLAY}</i></button></article>`;
+     if(hero)h+=`<article class="pvl-hero"><button class="pvl-th" type="button" data-rcp="${esc(hero.id)}" aria-label="Assistir ${esc(rcSub(hero))}">${rcImg(hero)}<span class="pvl-cap"><b class="pvl-tg">Este mês</b><strong>${esc(rcSub(hero))}</strong><small>${esc(rcNome(hero.mes))} · ${rcVisto(hero.id)?'Assistido':'Novo para você'}</small></span><i class="pvl-go">${RC_PLAY}</i></button>${rcSvBtn(hero.id)}</article>`;
      if(R.length){h+=`<p class="pvl-mes">Meses anteriores</p><div class="pvl-box">`;
-       R.forEach(r=>{h+=`<div class="pvl-row"><button class="pvl-mini" type="button" data-rcp="${esc(r.id)}" aria-label="Assistir ${esc(rcSub(r))}">${rcImg(r)}<i>${RC_PLAY}</i></button><button class="pvl-tx" type="button" data-rcp="${esc(r.id)}"><small>${esc(rcNome(r.mes))}</small><b>${esc(rcSub(r))}</b>${rcVisto(r.id)?'<span class="pvl-ok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Assistido</span>':'<span class="pvl-nv">Novo para você</span>'}</button></div>`});
+       R.forEach(r=>{h+=rcRow(r)});
        h+='</div>'}
      return h})()}
 function rcPlay(id){const r=RECS.find(x=>x.id===id);if(!r)return;const b=$('rcp-b');
-  b.innerHTML=`<video controls playsinline preload="metadata"${r.poster?` poster="${esc(r.poster)}"`:''} src="${esc(r.src)}"></video><small class="pvp-s">${esc(rcNome(r.mes))}</small><h3>${esc(rcSub(r))}</h3>${curV==='rec'?'':'<button class="pv-all" type="button" data-rcall="1">Todas as recomendações<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>'}`;
-  const v=b.querySelector('video'),marca=()=>{if(rcVisto(r.id))return;try{localStorage.setItem('cig-rc-'+r.id,'1')}catch(e){}};
+  b.innerHTML=`<video controls playsinline preload="metadata"${r.poster?` poster="${esc(r.poster)}"`:''} src="${esc(r.src)}"></video><small class="pvp-s">${esc(rcNome(r.mes))}</small><h3>${esc(rcSub(r))}</h3><div class="pvp-a">${rcSvBtn(r.id,true)}</div><div class="pvso" id="rcso" hidden></div>${curV==='rec'?'':'<button class="pv-all" type="button" data-rcall="1">Todas as recomendações<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>'}`;
+  rcCur=r.id;pvSoLoad(r.id,true);setTimeout(()=>{if(rcCur===r.id&&PVS.id!==r.id)pvSoLoad(r.id,true)},2500);
+  const v=b.querySelector('video');v.addEventListener('play',()=>pvVista(r.id),{once:true});const marca=()=>{if(rcVisto(r.id))return;try{localStorage.setItem('cig-rc-'+r.id,'1')}catch(e){}};
   v.addEventListener('timeupdate',()=>{if(v.duration&&v.currentTime>=v.duration*.9)marca()});v.addEventListener('ended',marca);
   $('rcp-sh').classList.add('on');$('rcp-sh').scrollTop=0;setTimeout(()=>{const p=v.play();if(p&&p.catch)p.catch(()=>{})},80)}
-function rcFecha(){const v=$('rcp-b').querySelector('video');if(v)v.pause();$('rcp-sh').classList.remove('on');$('rcp-b').innerHTML='';rRecH();if(curV==='rec')rRec()}
+function rcFecha(){const v=$('rcp-b').querySelector('video');if(v)v.pause();$('rcp-sh').classList.remove('on');$('rcp-b').innerHTML='';rcCur=null;rRecH();if(curV==='rec')rRec();if(curV==='vsal')rVsal();if(pvAtual)pvSoLoad(pvAtual.split(':')[0],true)}
 $('rcp-x').onclick=rcFecha;
-document.addEventListener('click',e=>{const p=e.target.closest('[data-rcp]');if(p)return rcPlay(p.dataset.rcp);
+document.addEventListener('click',e=>{const sv=e.target.closest('[data-rcsv]');if(sv){e.stopPropagation();return rcSalvar(sv.dataset.rcsv)}const p=e.target.closest('[data-rcp]');if(p)return rcPlay(p.dataset.rcp);
   if(e.target.closest('#l-rc'))return show('rec');
   if(e.target.closest('[data-rcall]')){rcFecha();return show('rec')}});
-rRecH();setInterval(rRecH,60000);
+rRecH();setInterval(rRecH,60000);rPfVs();
 
 function rOra(){
   const n=new Date(),el=$('h-ora');
@@ -4514,7 +4540,7 @@ async function boot(){
     const names=Object.keys(DOCS);
     const snaps=await Promise.race([Promise.all(names.map(n=>db.doc(`data/users/${uid}/${n}`).get())),new Promise((_,r)=>setTimeout(()=>r(0),10000))]);
     cloud=true;
-    snaps.forEach((s,k)=>{const n=names[k];if(s.exists){const d=s.data();if(n==='progress'){S.read=[...(d.read||[])];S.days=[...(d.days||[])];S.best=d.best||0;S.catchN=d.catchN||0;S.skip=d.skip||0;S.r27=!!d.r27;S.pv=(d.pv||[]).map(x=>({...x}));S.pvSalvos=[...(d.pvSalvos||[])];S.aj=d.aj||null;if(d.vd)S.vd=d.vd;if(d.ini27!==null&&d.ini27!==undefined)S.ini27=d.ini27}if(n==='notes')S.notes={...(d.n||{})};if(n==='books')S.books=(d.list||[]).map(b=>({...b}));if(n==='pulpito')S.preg=(d.list||[]).map(b=>({...b}));if(n==='jejum'){S.jej=(d.list||[]).map(b=>({...b}));S.live=d.live?{...d.live}:null}if(n==='objetivos')S.goals=(d.list||[]).map(b=>({...b}));if(n==='perfil')S.prof={name:d.name||'',full:d.full||'',photo:d.photo||'',life:d.life?{...d.life}:null,bat:d.bat||'',fs:d.fs||18,pers:d.pers||'',persW:d.persW||'',som:d.som!==false,user:d.user||''};if(n==='grifos')S.hl={...(d.m||{})};if(n==='cartas')S.cartas=(d.list||[]).map(c=>({...c}))}else if(!s.metadata.fromCache){const l=DOCS[n]();const has=n==='progress'?l.read.length||l.days.length:n==='notes'?Object.keys(l.n).length:n==='grifos'?Object.keys(l.m).length:n==='perfil'?l.name||l.photo:(l.list||[]).length||l.live;if(has)push(n)}});
+    snaps.forEach((s,k)=>{const n=names[k];if(s.exists){const d=s.data();if(n==='progress'){S.read=[...(d.read||[])];S.days=[...(d.days||[])];S.best=d.best||0;S.catchN=d.catchN||0;S.skip=d.skip||0;S.r27=!!d.r27;S.pv=(d.pv||[]).map(x=>({...x}));S.pvSalvos=[...(d.pvSalvos||[])];S.rcSalvos=[...(d.rcSalvos||[])];S.aj=d.aj||null;if(d.vd)S.vd=d.vd;if(d.ini27!==null&&d.ini27!==undefined)S.ini27=d.ini27}if(n==='notes')S.notes={...(d.n||{})};if(n==='books')S.books=(d.list||[]).map(b=>({...b}));if(n==='pulpito')S.preg=(d.list||[]).map(b=>({...b}));if(n==='jejum'){S.jej=(d.list||[]).map(b=>({...b}));S.live=d.live?{...d.live}:null}if(n==='objetivos')S.goals=(d.list||[]).map(b=>({...b}));if(n==='perfil')S.prof={name:d.name||'',full:d.full||'',photo:d.photo||'',life:d.life?{...d.life}:null,bat:d.bat||'',fs:d.fs||18,pers:d.pers||'',persW:d.persW||'',som:d.som!==false,user:d.user||''};if(n==='grifos')S.hl={...(d.m||{})};if(n==='cartas')S.cartas=(d.list||[]).map(c=>({...c}))}else if(!s.metadata.fromCache){const l=DOCS[n]();const has=n==='progress'?l.read.length||l.days.length:n==='notes'?Object.keys(l.n).length:n==='grifos'?Object.keys(l.m).length:n==='perfil'?l.name||l.photo:(l.list||[]).length||l.live;if(has)push(n)}});
     try{const ss=await wt(serCol().get(),10000);if(ss){if(ss.docs.length){S.sermons=ss.docs.map(d=>({...d.data(),id:d.id}))}else if(!ss.metadata.fromCache){S.sermons.forEach(x=>pushSer(x.id))}}}catch(e){}
     saveLocal();
   }catch(e){cloud=false}

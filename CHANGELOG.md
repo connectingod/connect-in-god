@@ -2,6 +2,11 @@
 
 Registro das mudanças já publicadas, por data. O guia de trabalho fica em `CLAUDE.md`; aqui fica o que já foi feito, para consulta. Cada nova publicação com mudança visível acrescenta uma entrada aqui e um item em `NOVIDADES` no index.html.
 
+## Atualização de 20/12/2026 (curtidas nas recomendações e Vídeos salvos), sem mudança no Firestore
+
+- Pedido do Roger: vídeos de Recomendações de livros com curtir, comentar (com respostas, @, foto, denúncia e avisos no sininho), visualizações e salvar. Usa a coleção `palavras/{id}` com o id `rec-AAAA-MM`; as regras já aceitavam qualquer id. A barra da Palavra virou `pvBarH`, desenhada também no player das recomendações (`#rcso`). Salvos em `S.rcSalvos` (documento `progress` e backup).
+- Pedido do Roger: Perfil › Vídeos salvos abre a nova tela `#v-vsal`, com só os vídeos salvos, em duas partes (Palavra da semana e Recomendações de livros). Antes abria a lista completa da Palavra com o filtro Salvos.
+
 ## Atualização de 20/12/2026 (Recomendações de livros), sem mudança no Firestore
 
 - Pedido do Roger: vídeo mensal de até 1 minuto com recomendações de leitura. Lista `RECS` (vazia até janeiro). Card compacto na Hoje (`#h-rc`, cerca de 90 px de altura, miniatura, "Recomendações de livros para leitura", mês e "Assistido") abaixo da Palavra da semana, visível o mês inteiro. Botão "Recomendações" em Meus livros (`#l-rc`) abre a tela `#v-rec` com o vídeo do mês em destaque e os meses anteriores em lista, um vídeo por mês; sem vídeos, mostra "A primeira recomendação chega em 1º de janeiro". Player em folha (`#rcp-sh`) com "Todas as recomendações" quando aberto pela Hoje. Assistido só no aparelho (`cig-rc-<id>`).
