@@ -2,6 +2,10 @@
 
 Registro das mudanças já publicadas, por data. O guia de trabalho fica em `CLAUDE.md`; aqui fica o que já foi feito, para consulta. Cada nova publicação com mudança visível acrescenta uma entrada aqui e um item em `NOVIDADES` no index.html.
 
+## Ajuste de 20/12/2026 (cores dos temas de oração), sem mudança no Firestore
+
+- Pedido do Roger: Saúde passou a ser vermelho (`#ef4444`) e Salvação de alguém passou a ser verde (`#22c55e`), em `PO_T`.
+
 ## Ajuste de 20/12/2026 (tema Saúde no pedido de oração), sem mudança no Firestore
 
 - Pedido do Roger: o tema "Cura" passou a se chamar "Saúde". Só o nome mudou; a chave continua `cura` em `PO_T` e nas regras de `oracoes`, então pedidos antigos aparecem como Saúde.
