@@ -28,7 +28,7 @@ Leia este guia inteiro antes de mexer no app.
 - `lembretes/HHMM.ics`: 96 arquivos de agenda (de 15 em 15 min) para o botão "Adicionar à agenda do celular" no iPhone.
 - `version.json` e `const APP_V` no index.html: atualização automática. O app compara as duas versões ao abrir e recarrega se houver nova (não recarrega com a tela de entrada aberta).
 - `tools/publicar.sh`: **sempre publique por ele**. Ele carimba a versão, confere a sintaxe do JS, faz commit e push.
-- `tools/firestore.rules`: as regras atuais do Firestore. **Versão de 21/12/2026 (oração: `lido`) ainda sem confirmação de colagem pelo Roger**; no console está a anterior (última colagem confirmada pelo Roger: 20/12/2026, 22h23, com moderação, respostas em vários níveis, `ccurtidas`, `avatares`, `notificacoes`, `usuarios`, `members.genero` e `oracoes`).
+- `tools/firestore.rules`: as regras atuais do Firestore, as mesmas publicadas no console (última colagem confirmada pelo Roger: 21/12/2026, 18h39, com `oracoes.status` `lido`, moderação, respostas em vários níveis, `ccurtidas`, `avatares`, `notificacoes`, `usuarios`, `members.genero` e `oracoes`).
 - `tools/video/` (do vídeo de apresentação retirado): roteiro de filmagem (`film3.py`, `w3.html`, `state.py`), trilha (`music.py`) e legendas do vídeo de apresentação. Os caminhos dentro deles apontam para `/tmp/vid` e precisam de ajuste.
 
 ## Como publicar
@@ -116,7 +116,6 @@ Marcas que precisam sobreviver à reinstalação (20/12/2026): no iPhone, remove
 
 ## Pendências
 
-- Regras do Firestore de 21/12/2026 (`oracoes`: status `lido`; versão final das 18h40, sem exclusão por quem enviou): aguardando o Roger confirmar que colou no console. Não foram testadas no emulador (download bloqueado no ambiente).
 - Anúncio do período de teste: sai sozinho em 30/12/2026 às 10h (campo `ate` em `ANUNCIOS`), sem precisar publicar. Depois disso, numa próxima publicação, esvaziar `ANUNCIOS` e apagar `anuncios/periodo-de-teste.jpg` (só limpeza).
 - KJA: layout e hospedagem no GitHub aprovados pela Abba Press (Oswaldo Paião) em 19/12/2026. Pedidos dele: crédito só com os endereços simplificados www.bibliakingjames.com.br e www.abbapress.com.br, sem https nem links do Google (o app já está assim; os links do Google vieram da formatação do e-mail de 18/12), e atenção a invasões e usos não autorizados do texto da KJA. Ideia para avaliar, ainda sem pedido do Roger: dificultar a cópia dos arquivos books-kja, por exemplo guardando o texto embaralhado em vez de JSON aberto.
 - Refazer os slides "guia das funções" (ainda mostram a aba Mais antiga e o "Marcar como lido", que saiu em 19/12/2026). Roger pediu para deixar para depois. O PDF "Como acessar o Connect in God" foi refeito em 19/12/2026 (2 páginas: link, tela inicial no iPhone e no Android, primeiro acesso pelo ícone com conta Google, funções e dicas); o arquivo foi entregue na conversa e não fica no repositório.
