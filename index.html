@@ -286,8 +286,8 @@ html.blq-on,html.blq-on body{overflow:hidden}
     <div class="card pv" id="h-pv" hidden></div>
     <div class="card rcc" id="h-rc" hidden></div>
     <div class="card verse"><small>Versículo do dia</small><p id="vv"></p><small id="vr"></small><small id="vv-cr" class="vv-cr" hidden>Uso do texto da Bíblia King James Atualizada (c) Copyright desde 1999, sob permissão contratual da Sociedade Bíblica Ibero-Americana &amp; Abba Press - www.bibliakingjames.com.br e www.abbapress.com.br</small><div class="row" style="margin-top:14px"><button class="btn" id="vv-card">Criar card para os stories</button></div></div>
-    <button class="card po-c" id="h-po" aria-label="Fazer um pedido de oração"></button>
     <div class="card m27"><div class="row" style="justify-content:space-between;align-items:flex-end"><div><div class="lbl">Meu 2027</div><div class="big" id="k-pct"></div></div><div class="lbl" id="k-ch" style="text-align:right"></div></div><div class="bar"><i id="k-bar"></i></div><div id="k-book" style="margin-top:10px;font-size:15px"></div><button class="hobj" data-go="obj" id="h-obj"></button></div>
+    <button class="card po-c" id="h-po" aria-label="Fazer um pedido de oração"></button>
     <div id="ct-slot-b"><div class="card carta" id="h-carta"></div></div>
     <div class="card" id="cal-card" hidden><h3>Quer um lembrete todo dia?</h3><p class="lbl" style="margin:6px 0 12px">Coloque a leitura no calendário do seu celular e receba o aviso no horário que escolher.</p><div class="row"><button class="btn hot" data-go="lembrete">Criar lembrete</button><button class="btn line" id="cal-no" style="color:var(--mute)">Agora não</button></div></div>
   </section>
@@ -4673,7 +4673,7 @@ $('o-list').addEventListener('click',e=>{const b=e.target.closest('button');if(!
 /* ---------- modo de teste e cópia de segurança ---------- */
 {let tx=false;try{tx=localStorage.getItem('cig-testb-x')==='1'}catch(e){}$('h-test').hidden=TI>=0||tx;$('h-test-x').onclick=()=>{$('h-test').hidden=true;try{localStorage.setItem('cig-testb-x','1')}catch(e){}}}
 /* ---------- atualização automática ---------- */
-const APP_V='20261221013353';
+const APP_V='20261221014124';
 async function checkUpd(){
   if(APP_V==='dev'||!/^https?:/.test(location.protocol))return;
   try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const {v}=await r.json();
@@ -5135,13 +5135,13 @@ body::after{content:"";position:fixed;left:0;right:0;bottom:0;height:calc(84px +
 .add-o{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;min-height:44px;margin-top:8px;border:1px dashed var(--line);border-radius:14px;background:transparent;color:var(--hot);font-weight:700;font-size:15px}.add-o svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}
 /* Bíblia ilustrada */
 /* pedido de oração (20/12/2026) */
-.po-c{--p1:#6d3bd8;--p2:#2b1660;position:relative;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;align-items:center;width:100%;text-align:left;padding:18px;border:0;border-radius:24px;overflow:hidden;color:#fff;font:inherit;cursor:pointer;background:radial-gradient(120% 120% at 100% 0%,#a67bff 0%,transparent 45%),linear-gradient(135deg,var(--p1),var(--p2));box-shadow:0 14px 32px -16px rgba(109,59,216,.8)}
-.po-dec{position:absolute;right:-30px;bottom:-40px;width:150px;height:150px;border-radius:50%;background:radial-gradient(circle,rgba(255,214,120,.38),transparent 65%);pointer-events:none}
-.po-hi{flex:none;width:54px;height:54px;border-radius:18px;display:grid;place-items:center;background:rgba(255,255,255,.16);box-shadow:inset 0 0 0 1px rgba(255,255,255,.22)}.po-hi svg{width:36px;height:36px;fill:#ffe3a3;color:#ffe3a3}
-.po-ht{position:relative;min-width:0}.po-ht small{display:block;font:800 11.5px Outfit,sans-serif;letter-spacing:.09em;text-transform:uppercase;color:#d9c8ff}
-.po-ht b{display:block;font:800 20px/1.2 Outfit,sans-serif;margin-top:2px}.po-ht em{display:block;font-style:normal;font-size:14px;line-height:1.4;color:rgba(255,255,255,.82);margin-top:4px}
-.po-last{display:inline-block;margin-top:8px;font-size:12.5px;font-weight:700;padding:3px 10px;border-radius:999px;background:rgba(255,255,255,.14)}.po-last.s-g{background:rgba(255,214,120,.25);color:#ffe3a3}
-.po-go{position:relative;grid-column:1/-1;justify-self:start;margin-top:10px;background:#fff;color:#4a23a8;border-radius:999px;padding:9px 18px;font:800 14.5px Outfit,sans-serif;box-shadow:0 6px 16px rgba(0,0,0,.18)}
+.po-c{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;align-items:center;width:100%;text-align:left;padding:18px;border-radius:24px;overflow:hidden;color:var(--ink);font:inherit;cursor:pointer;border:1px solid color-mix(in srgb,#7c4dff 32%,var(--line));background:radial-gradient(90% 120% at 100% 0%,color-mix(in srgb,#7c4dff 26%,transparent),transparent 60%),var(--card)}
+.po-dec{position:absolute;right:-40px;bottom:-50px;width:150px;height:150px;border-radius:50%;background:radial-gradient(circle,rgba(224,162,28,.16),transparent 65%);pointer-events:none}
+.po-hi{flex:none;width:54px;height:54px;border-radius:18px;display:grid;place-items:center;background:linear-gradient(135deg,#7c4dff,#3b1f86);box-shadow:0 8px 20px -8px rgba(109,59,216,.8)}.po-hi svg{width:36px;height:36px;fill:#ffe3a3;color:#ffe3a3}
+.po-ht{position:relative;min-width:0}.po-ht small{display:block;font:800 11.5px Outfit,sans-serif;letter-spacing:.09em;text-transform:uppercase;color:#8b5cf6}
+.po-ht b{display:block;font:800 20px/1.2 Outfit,sans-serif;margin-top:2px}.po-ht em{display:block;font-style:normal;font-size:14px;line-height:1.4;color:var(--mute);margin-top:4px}
+.po-last{display:inline-block;margin-top:8px;font-size:12.5px;font-weight:700;padding:3px 10px;border-radius:999px;background:color-mix(in srgb,#7c4dff 14%,transparent);color:#8b5cf6}.po-last.s-g{background:rgba(224,162,28,.18);color:#d99a12}
+.po-go{position:relative;grid-column:1/-1;justify-self:start;margin-top:10px;background:linear-gradient(135deg,#7c4dff,#4a23a8);color:#fff;border-radius:999px;padding:9px 18px;font:800 14.5px Outfit,sans-serif;box-shadow:0 6px 16px -6px rgba(109,59,216,.8)}
 #po-sh .sh-top{background:linear-gradient(135deg,#2b1660,#6d3bd8)}
 .po-b{max-width:640px;margin:0 auto;padding:18px 18px 40px}
 .po-hero{display:flex;gap:14px;align-items:center;padding:16px;border-radius:22px;background:linear-gradient(135deg,color-mix(in srgb,#6d3bd8 22%,var(--card)),var(--card));border:1px solid color-mix(in srgb,#6d3bd8 35%,var(--line));margin-bottom:6px}

@@ -2,6 +2,10 @@
 
 Registro das mudanças já publicadas, por data. O guia de trabalho fica em `CLAUDE.md`; aqui fica o que já foi feito, para consulta. Cada nova publicação com mudança visível acrescenta uma entrada aqui e um item em `NOVIDADES` no index.html.
 
+## Ajuste de 20/12/2026 (card do pedido de oração), sem mudança no Firestore
+
+- Pedido do Roger, para não somar três cores cheias seguidas na Hoje (verde das Recomendações, amarelo do versículo e roxo da oração): o card `#h-po` passou a ter fundo de card comum (`var(--card)`) com brilho roxo no canto, borda levemente roxa, rótulo roxo, ícone das mãos em quadro roxo com dourado e botão "Fazer pedido" roxo. Também saiu de baixo do versículo do dia e foi para depois do "Meu 2027", antes da Carta para mim. A folha `#po-sh` continua toda roxa.
+
 ## Ajuste de 20/12/2026 (cores dos temas de oração), sem mudança no Firestore
 
 - Pedido do Roger: Saúde passou a ser vermelho (`#ef4444`) e Salvação de alguém passou a ser verde (`#22c55e`), em `PO_T`.
