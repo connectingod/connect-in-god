@@ -45,7 +45,8 @@ service cloud.firestore {
       allow create, update: if request.auth != null
         && request.auth.uid == uid
         && !bloqueado()
-        && request.resource.data.keys().hasOnly(['nome','apelido','ultimo','leituras','dias','seq','xp','nivel','aparelho','inicio','meses','personagem','versao','conta','email','user'])
+        && request.resource.data.keys().hasOnly(['nome','apelido','ultimo','leituras','dias','seq','xp','nivel','aparelho','inicio','meses','personagem','versao','conta','email','user','genero'])
+        && request.resource.data.get('genero', 'M') in ['M','F']
         && request.resource.data.get('user', '') is string
         && request.resource.data.get('user', '').size() <= 20
         && request.resource.data.get('email', '') is string
@@ -207,6 +208,43 @@ service cloud.firestore {
         && request.resource.data.keys().hasOnly(['data','at','v'])
         && request.resource.data.data is string
         && request.resource.data.data.size() < 1000000;
+    }
+    // pedidos de oração (20/12/2026): anônimo não guarda nada de quem enviou; só o admin lista, muda e apaga
+    match /oracoes/{id} {
+      allow get: if request.auth != null
+        && (isAdmin() || resource.data.anon == true || resource.data.get('uid', '') == request.auth.uid);
+      allow list: if isAdmin();
+      allow delete: if isAdmin();
+      allow create: if request.auth != null
+        && !bloqueado()
+        && request.resource.data.keys().hasOnly(['temas','outro','texto','anon','at','status','uid','nome','apelido','user'])
+        && request.resource.data.keys().hasAll(['temas','texto','anon','at','status'])
+        && request.resource.data.status == 'novo'
+        && request.resource.data.at is int
+        && request.resource.data.temas is list
+        && request.resource.data.temas.size() >= 1
+        && request.resource.data.temas.size() <= 8
+        && request.resource.data.temas.hasOnly(['cura','libertacao','familia','financas','espiritual','trabalho','salvacao','outros'])
+        && request.resource.data.get('outro', '') is string
+        && request.resource.data.get('outro', '').size() <= 40
+        && request.resource.data.texto is string
+        && request.resource.data.texto.size() >= 5
+        && request.resource.data.texto.size() <= 1000
+        && request.resource.data.anon is bool
+        && ((request.resource.data.anon == true
+            && !request.resource.data.keys().hasAny(['uid','nome','apelido','user']))
+          || (request.resource.data.anon == false
+            && request.resource.data.uid == request.auth.uid
+            && request.resource.data.nome is string
+            && request.resource.data.nome.size() >= 3
+            && request.resource.data.nome.size() <= 60
+            && request.resource.data.get('apelido', '') is string
+            && request.resource.data.get('apelido', '').size() <= 30
+            && request.resource.data.get('user', '') is string
+            && request.resource.data.get('user', '').size() <= 20));
+      allow update: if isAdmin()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status','orei','oreiAt','quarta','arqAt'])
+        && request.resource.data.status in ['novo','orando','arquivado'];
     }
     match /feedback/{id} {
       allow read: if isAdmin()
