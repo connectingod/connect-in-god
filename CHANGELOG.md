@@ -2,6 +2,10 @@
 
 Registro das mudanças já publicadas, por data. O guia de trabalho fica em `CLAUDE.md`; aqui fica o que já foi feito, para consulta. Cada nova publicação com mudança visível acrescenta uma entrada aqui e um item em `NOVIDADES` no index.html.
 
+## Atualização de 20/12/2026 (ilustrações vistas no plano de leitura), sem mudança no Firestore
+
+- Pedido do Roger: o contador da Bíblia ilustrada, a marquinha de vista nos cards e o filtro "Não vistas" passaram a contar só as ilustrações abertas pelo botão `il-link` da leitura do plano (`ilLink(b,c,vis)` grava `data-ilp`; `openIl(id,pl)` só chama `ilVista` com `pl`). A leitura livre e a lista não contam. Texto "N de 77 ilustrações vistas no plano de leitura", com explicação curta (`.ilp-s`). As vistas antigas, contadas pela lista, foram zeradas uma vez (`S.ilv2`), e o `reset27` zera `S.ilv` e `S.ilDest` em 1º/1/2027. Novidade `n20261220iv`.
+
 ## Ajuste de 20/12/2026 (card do pedido de oração), sem mudança no Firestore
 
 - Pedido do Roger, para não somar três cores cheias seguidas na Hoje (verde das Recomendações, amarelo do versículo e roxo da oração): o card `#h-po` passou a ter fundo de card comum (`var(--card)`) com brilho roxo no canto, borda levemente roxa, rótulo roxo, ícone das mãos em quadro roxo com dourado e botão "Fazer pedido" roxo. Também saiu de baixo do versículo do dia e foi para depois do "Meu 2027", antes da Carta para mim. A folha `#po-sh` continua toda roxa.

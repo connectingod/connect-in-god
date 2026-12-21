@@ -3630,7 +3630,7 @@ const IL_T={};Object.entries({
 }).forEach(([k,v])=>v.split(' ').forEach(id=>IL_T[id]=k));
 const ilTp=il=>IL_TP[IL_T[il.id]||'med'];
 const IL_SEC=[['Pentateuco',0,4],['Livros históricos',5,16],['Poéticos e sabedoria',17,21],['Profetas',22,38],['Evangelhos',39,42],['Atos, cartas e Apocalipse',43,65]];
-const ilVistas=()=>new Set(S.ilv||[]);
+const ilVistas=()=>{if(!S.ilv2){S.ilv=[];S.ilv2=1;saveLocal()}return new Set(S.ilv||[])};
 const ilIco=p=>`<svg viewBox="0 0 24 24" aria-hidden="true">${p}</svg>`;
 let ilF='todas';
 function ilCard(il,vs,cls='ilc'){const [l,c,p]=ilTp(il);
@@ -3643,17 +3643,17 @@ function rIlus(){const vs=ilVistas(),tot=ILUS.length,nv=ILUS.filter(x=>vs.has(x.
   if(!hj){const D=S.ilDest;hj=D&&D.d===todayS&&ILUS.find(x=>x.id===D.id);if(!hj){const pool=ILORD.filter(x=>!vs.has(x.id)),L=pool.length?pool:ILORD,n=Math.floor(now0().getTime()/864e5);hj=L[n%L.length];S.ilDest={d:todayS,id:hj.id};saveLocal()}tag='Em destaque hoje'}
   const [l,c,p]=ilTp(hj);
   $('il-top').innerHTML=`<button class="ilh" data-il="${hj.id}" style="--a:${c}"><span class="ilh-th">${ilSvg(hj)}</span><span class="ilh-tx"><span class="ilh-k">${tag}</span><b>${esc(ilG(hj,'t'))}</b><em>${esc(ilG(hj,'sub'))}</em><span class="ilh-f"><span class="ilc-tg">${ilIco(p)}${l}</span><small>${esc(ilG(hj,'ref'))}</small><span class="ilh-go">Ver ${ilIco('<path d="M9 6l6 6-6 6"/>')}</span></span></span></button>
-  <div class="ilp"><div><b>${nv}</b> de ${tot} ilustrações vistas</div><div class="ilp-b"><i style="width:${tot?nv/tot*100:0}%"></i></div></div>`;
+  <div class="ilp"><div><b>${nv}</b> de ${tot} ilustrações vistas no plano de leitura</div><small class="ilp-s">Contam as que você abre pelo botão que aparece na leitura do dia.</small><div class="ilp-b"><i style="width:${tot?nv/tot*100:0}%"></i></div></div>`;
   const fs=[['todas','Todas',null],...Object.entries(IL_TP).map(([k,[l,c,p]])=>[k,l,c,p]),['nv','Não vistas',null]];
   $('il-fl').innerHTML=fs.map(([k,l,c,p])=>`<button role="tab" aria-selected="${ilF===k}" class="${ilF===k?'on':''}" data-ilf="${k}"${c?` style="--a:${c}"`:''}>${p?ilIco(p):''}${l}</button>`).join('');
   const ok=il=>ilF==='todas'||(ilF==='nv'?!vs.has(il.id):IL_T[il.id]===ilF);
   const secs=IL_SEC.map(([n,a,b])=>[n,ILORD.filter(il=>il.b>=a&&il.b<=b&&ok(il))]).filter(x=>x[1].length);
   $('il-list').innerHTML=secs.length?secs.map(([n,L])=>`<section class="ils"><h4 class="ils-h">${n}<span>${L.length}</span></h4><div class="ils-r">${L.map(il=>ilCard(il,vs)).join('')}</div></section>`).join(''):'<div class="og-vz"><b>Você já viu todas</b><p>Novas ilustrações entram ao longo do ano.</p></div>'}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-ilf]');if(!b)return;ilF=b.dataset.ilf;rIlus();window.scrollTo({top:$('il-fl').getBoundingClientRect().top+window.scrollY-150,behavior:'smooth'})});
-function ilVista(id){if((S.ilv||[]).includes(id))return;S.ilv=[...(S.ilv||[]),id];saveLocal();clLater();if(curV==='ilus')setTimeout(rIlus,400)}
-const ilLink=(b,c,vis)=>ILUS.filter(x=>x.b===b&&x.ch.includes(c)).map(il=>{if(vis){if(vis.has(il.id))return '';vis.add(il.id)}return `<button class="il-link" data-il="${il.id}"><span class="il-lk-ic">${ICON.lampada||''}</span><span><b>Bíblia ilustrada: ${esc(ilG(il,'t'))}</b><small>Veja as medidas e comparações</small></span></button>`}).join('');
+function ilVista(id){if(!S.ilv2){S.ilv=[];S.ilv2=1}if((S.ilv||[]).includes(id))return;S.ilv=[...(S.ilv||[]),id];saveLocal();clLater();if(curV==='ilus')setTimeout(rIlus,400)}
+const ilLink=(b,c,vis)=>ILUS.filter(x=>x.b===b&&x.ch.includes(c)).map(il=>{if(vis){if(vis.has(il.id))return '';vis.add(il.id)}return `<button class="il-link" data-il="${il.id}"${vis?' data-ilp="1"':''}><span class="il-lk-ic">${ICON.lampada||''}</span><span><b>Bíblia ilustrada: ${esc(ilG(il,'t'))}</b><small>Veja as medidas e comparações</small></span></button>`}).join('');
 let ilAtual=null;
-async function openIl(id){const il=ILUS.find(x=>x.id===id);if(!il)return;ilAtual=il;
+async function openIl(id,pl){const il=ILUS.find(x=>x.id===id);if(!il)return;ilAtual=il;
   let K=ilK(il),tx=il.txt.map(([r,t])=>[r,esc(t),'Bíblia Livre']);
   if(K){try{tx=await Promise.all((K.txt||il.txt.map(x=>x[0])).map(async r=>{const m=r.match(/^(.+?) (\d+):(\d+)$/),b=NAMES.indexOf(m[1]);if(b<0)throw 0;const v=(await book(b,'kja'))[+m[2]-1][+m[3]-1];if(!v)throw 0;return [r,fmtV(v),'KJA']}))}catch(e){K=null;tx=il.txt.map(([r,t])=>[r,esc(t),'Bíblia Livre'])}}
   if(ilAtual!==il)return;const G=k=>ilG(il,k,K),med=G('med');
@@ -3665,11 +3665,11 @@ async function openIl(id){const il=ILUS.find(x=>x.id===id);if(!il)return;ilAtual
   <h4>Bom saber</h4><p class="il-nota">${esc(G('nota'))}</p>
   <div class="row" style="margin-top:18px"><button class="btn hot" id="il-ler">Ler ${esc(NAMES[il.b])} ${il.ch[0]}</button></div>
   <p class="lbl" style="margin-top:18px">Valores aproximados. Côvado comum: cerca de 44,5 cm; côvado longo: cerca de 52 cm; palmo: de 7 a 22 cm, conforme o tipo; siclo: cerca de 11,4 g; estádio: cerca de 185 m. Desenhos ilustrativos, em escala.</p>${K?`<p class="kcr">${KJA_CR}</p>`:''}`;
-  const tp=ilTp(il);$('il-sh').style.setProperty('--a',tp[1]);$('il-k').textContent=tp[0];ilVista(il.id);
+  const tp=ilTp(il);$('il-sh').style.setProperty('--a',tp[1]);$('il-k').textContent=tp[0];if(pl)ilVista(il.id);
   $('il-sh').classList.add('on');$('il-sh').scrollTop=0;document.body.style.overflow='hidden'}
 function closeIl(){$('il-sh').classList.remove('on');if(!$('sheet').classList.contains('on')&&!$('ser').classList.contains('on'))document.body.style.overflow=''}
 $('il-x').onclick=closeIl;
-document.addEventListener('click',e=>{const b=e.target.closest('[data-il]');if(b){openIl(b.dataset.il);return}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-il]');if(b){openIl(b.dataset.il,!!b.dataset.ilp);return}
   if(e.target.closest('#il-ler')&&ilAtual){const il=ilAtual;closeIl();openChap(il.b,il.ch[0])}});
 rIlus();
 
@@ -4302,6 +4302,7 @@ $('nt-l').addEventListener('click',async e=>{const b=e.target.closest('.nt-it');
 /* ---------- novidades (sininho) ---------- */
 // Para avisar algo novo: acrescente no topo desta lista e publique. id único; tipo 'att' (atualização) ou 'aviso'.
 const NOVIDADES=[
+  {id:'n20261220iv',d:'2026-12-20',tipo:'att',t:'Ilustrações vistas no plano de leitura',l:['Na Bíblia ilustrada, o contador agora mostra as ilustrações vistas no plano de leitura: contam as que você abre pelo botão que aparece na leitura do dia.','Abrir pela lista continua livre, mas não conta. O contador começou do zero e zera de novo em 1º de janeiro, junto com as leituras do período de teste.']},
   {id:'n20261220po',d:'2026-12-20',tipo:'att',t:'Pedido de oração',l:['Na tela Hoje há um espaço novo para fazer o seu pedido de oração, escolhendo temas como Saúde, Libertação, Família, Área financeira ou Outros.','Você pode enviar com o seu nome ou de forma anônima. No anônimo, o seu nome não é enviado.','Em Meus pedidos você acompanha o andamento e recebe um aviso no sininho quando alguém orar pelo seu pedido.']},
   {id:'n20261220gn',d:'2026-12-20',tipo:'att',t:'Gênero no perfil',l:['O perfil agora pede o seu gênero, masculino ou feminino. O campo é obrigatório e você pode trocar em Meu perfil › Nome, gênero e usuário.']},
   {id:'n20261220il',d:'2026-12-20',tipo:'att',t:'Bíblia ilustrada mais bonita',l:['Cada ilustração ganhou a cor do seu tipo: Medidas, Mapa, Linha do tempo, Pessoas e números, Culto e símbolos.','No topo aparece a ilustração da sua leitura de hoje (ou uma em destaque), quantas você já viu e filtros por tipo e por Não vistas.','As ilustrações agora ficam por partes da Bíblia, em fileiras que você desliza para o lado.']},
@@ -4673,7 +4674,7 @@ $('o-list').addEventListener('click',e=>{const b=e.target.closest('button');if(!
 /* ---------- modo de teste e cópia de segurança ---------- */
 {let tx=false;try{tx=localStorage.getItem('cig-testb-x')==='1'}catch(e){}$('h-test').hidden=TI>=0||tx;$('h-test-x').onclick=()=>{$('h-test').hidden=true;try{localStorage.setItem('cig-testb-x','1')}catch(e){}}}
 /* ---------- atualização automática ---------- */
-const APP_V='20261221014124';
+const APP_V='20261221014918';
 async function checkUpd(){
   if(APP_V==='dev'||!/^https?:/.test(location.protocol))return;
   try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const {v}=await r.json();
@@ -4955,7 +4956,7 @@ function reset27(){
   if(TI<0||S.r27)return false;
   const pre=S.days.some(d=>d<'2027-01-01');S.r27=true;
   if(pre){S.read=[];S.days=S.days.filter(d=>d>='2027-01-01');S.best=0;S.catchN=0;S.skip=0;try{localStorage.removeItem('cig-lv')}catch(e){}}
-  S.vd={n:VD_MAX,uso:null,hj:null,usos:[]};S.retro={};
+  S.vd={n:VD_MAX,uso:null,hj:null,usos:[]};S.retro={};S.ilv=[];S.ilDest=null;
   S.pv=(S.pv||[]).filter(x=>x.at>='2027-01-01');const nc=(S.cartas||[]).length;S.cartas=(S.cartas||[]).filter(c=>c.escrita>='2027-01-01');if(S.cartas.length!==nc)save('cartas',100);
   save('progress',100);return pre;
 }
@@ -5213,6 +5214,7 @@ body::after{content:"";position:fixed;left:0;right:0;bottom:0;height:calc(84px +
 .ilh-go{margin-left:auto;display:inline-flex;align-items:center;gap:2px;background:var(--a);color:#fff;border-radius:999px;padding:7px 10px 7px 14px;font:700 14px Outfit,sans-serif}
 .ilh-go svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
 .ilp{margin:14px 2px 4px;font-size:13.5px;color:var(--mute)}.ilp b{color:var(--ink);font-size:15px}
+.ilp-s{display:block;font-size:12.5px;margin-top:2px;opacity:.85}
 .ilp-b{height:6px;border-radius:9px;background:color-mix(in srgb,var(--ink) 9%,transparent);margin-top:7px;overflow:hidden}.ilp-b i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,#ff7a45,#e0a21c,#22c55e,#3b82f6,#a855f7);background-size:340px 100%}
 .il-fl{display:flex;gap:7px;overflow-x:auto;margin:14px -16px 2px;padding:4px 16px 6px;scrollbar-width:none}.il-fl::-webkit-scrollbar{display:none}
 .il-fl button{--a:var(--ink);flex:none;display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 13px;font:700 13.5px Outfit,sans-serif;cursor:pointer}
