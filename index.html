@@ -1886,7 +1886,7 @@ function rVd(){$('s-vd').innerHTML=vdHearts();$('s-vd').setAttribute('aria-label
   c.hidden=true;c.innerHTML=''}
 
 function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),3200)}
-function modal(ico,t,p,btn='Vamos lá',fn=null,cancel=false){if(!/cadastro|Bem-vindo ao Connect|nome de usuário\?$|Escolha seu nome de usuário/.test(t))$('m-names').hidden=true;$('m-no').hidden=!cancel;$('m-no').textContent=typeof cancel==='string'?cancel:'Cancelar';$('m-no').onclick=()=>$('modal').classList.remove('on');$('m-ico').innerHTML=ICON[ico]||'';$('m-t').textContent=t;$('m-p').textContent=p;$('m-ok').textContent=btn;$('modal').classList.add('on');$('m-ok').onclick=()=>{$('modal').classList.remove('on');fn&&fn()}}
+function modal(ico,t,p,btn='Vamos lá',fn=null,cancel=false){if(!/cadastro|Bem-vindo ao Connect|nome de usuário\?$|Escolha seu nome de usuário|^Complete seu perfil$/.test(t))$('m-names').hidden=true;$('m-no').hidden=!cancel;$('m-no').textContent=typeof cancel==='string'?cancel:'Cancelar';$('m-no').onclick=()=>$('modal').classList.remove('on');$('m-ico').innerHTML=ICON[ico]||'';$('m-t').textContent=t;$('m-p').textContent=p;$('m-ok').textContent=btn;$('modal').classList.add('on');$('m-ok').onclick=()=>{$('modal').classList.remove('on');fn&&fn()}}
 
 function setRead(i,v){setReadL([i],v)}
 function setReadL(L,v,f){
@@ -3996,7 +3996,7 @@ function genGarante(){if(GN_N[S.prof.genero]||isAdm)return;if(!booted||!S.prof.f
 setTimeout(genGarante,9000);
 function askName(next,completar){window.__askNext=next;$('m-rest').hidden=true;const T=window.__askTmp||{};window.__askTmp=null;
   $('m-names').hidden=false;$('m-full').value=T.f!=null?T.f:S.prof.full||(/\s/.test((S.prof.name||'').trim())?S.prof.name.trim():'')||(/\s/.test(gName)?gName:'');$('m-in').value=T.a!=null?T.a:S.prof.full?(S.prof.name||''):(nm()||acName||'');$('m-user').value=T.u!=null?T.u:(S.prof.user||'');gnSet('m-gn',T.g!=null?T.g:(S.prof.genero||''));
-  const soU=completar==='user',soG=completar==='genero';
+  const soU=completar==='user',soG=completar==='genero';$('m-names').classList.toggle('so-g',soG);
   const t=soG?'Complete seu perfil':soU?'Escolha seu nome de usuário':completar?'Complete seu cadastro':'Bem-vindo ao Connect in God 2027';
   const p=soG?'Agora o app pede também o seu gênero. Escolha uma opção abaixo e toque em Salvar.':soU?'Agora cada perfil tem um nome de usuário único, o @, que aparece ao lado do seu nome nos comentários. Ninguém mais no app pode usar o mesmo.':completar?'Agora o app pede também o seu nome completo e um nome de usuário (@). Preencha os campos abaixo.':'Um encontro diário com Deus, de uns 15 minutos, para ler a Bíblia inteira em 2027. Um projeto de Roger Oliveira. Seu nome, nível e leituras concluídas podem ser vistos pelo criador do app; o seu apelido e o seu @ aparecem para todos nos comentários.';
   modal('inicio',t,p,completar?'Salvar':'Começar',async()=>{
@@ -4303,6 +4303,7 @@ $('nt-l').addEventListener('click',async e=>{const b=e.target.closest('.nt-it');
 /* ---------- novidades (sininho) ---------- */
 // Para avisar algo novo: acrescente no topo desta lista e publique. id único; tipo 'att' (atualização) ou 'aviso'.
 const NOVIDADES=[
+  {id:'n20261220gn',d:'2026-12-20',tipo:'att',t:'Correção no pedido de gênero',l:['A janela "Complete seu perfil" agora mostra as opções Masculino e Feminino. Antes, as opções não apareciam e a janela voltava ao tocar em Salvar. Escolha uma e toque em Salvar.']},
   {id:'n20261220ib',d:'2026-12-20',tipo:'att',t:'Ilustração dentro da leitura mais visível',l:['Quando a leitura do dia tem uma ilustração, o botão agora mostra uma miniatura do desenho, a cor do tipo e uma seta para tocar.','Depois de ver, ele mostra um sinal de visto.']},
   {id:'n20261220iv',d:'2026-12-20',tipo:'att',t:'Ilustrações vistas no plano de leitura',l:['Na Bíblia ilustrada, o contador agora mostra as ilustrações vistas no plano de leitura: contam as que você abre pelo botão que aparece na leitura do dia.','Abrir pela lista continua livre, mas não conta. O contador começou do zero e zera de novo em 1º de janeiro, junto com as leituras do período de teste.']},
   {id:'n20261220po',d:'2026-12-20',tipo:'att',t:'Pedido de oração',l:['Na tela Hoje há um espaço novo para fazer o seu pedido de oração, escolhendo temas como Saúde, Libertação, Família, Área financeira ou Outros.','Você pode enviar com o seu nome ou de forma anônima. No anônimo, o seu nome não é enviado.','Em Meus pedidos você acompanha o andamento e recebe um aviso no sininho quando alguém orar pelo seu pedido.']},
@@ -4676,7 +4677,7 @@ $('o-list').addEventListener('click',e=>{const b=e.target.closest('button');if(!
 /* ---------- modo de teste e cópia de segurança ---------- */
 {let tx=false;try{tx=localStorage.getItem('cig-testb-x')==='1'}catch(e){}$('h-test').hidden=TI>=0||tx;$('h-test-x').onclick=()=>{$('h-test').hidden=true;try{localStorage.setItem('cig-testb-x','1')}catch(e){}}}
 /* ---------- atualização automática ---------- */
-const APP_V='20261221015637';
+const APP_V='20261221025859';
 async function checkUpd(){
   if(APP_V==='dev'||!/^https?:/.test(location.protocol))return;
   try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const {v}=await r.json();
@@ -5191,6 +5192,7 @@ body::after{content:"";position:fixed;left:0;right:0;bottom:0;height:calc(84px +
 /* gênero (20/12/2026) */
 .gn-l{display:block;margin-bottom:6px}
 .gn{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#m-names.so-g>label,#m-names.so-g>.req-n,#m-names.so-g>#m-rest{display:none!important}
 .gn button{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;border-radius:14px;border:1.5px solid var(--line);background:transparent;color:var(--ink);font:700 15px Outfit,sans-serif;cursor:pointer;transition:all .2s}
 .gn button svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;opacity:.7}
 .gn button[data-gn=M].on{--g:#3b82f6}.gn button[data-gn=F].on{--g:#ec4899}

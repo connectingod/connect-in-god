@@ -2,6 +2,10 @@
 
 Registro das mudanças já publicadas, por data. O guia de trabalho fica em `CLAUDE.md`; aqui fica o que já foi feito, para consulta. Cada nova publicação com mudança visível acrescenta uma entrada aqui e um item em `NOVIDADES` no index.html.
 
+## Correção de 20/12/2026 (janela de gênero sem as opções), sem mudança no Firestore
+
+- Um usuário ficou preso na janela "Complete seu perfil": ela pedia o gênero, mas as opções não apareciam, e Salvar só reabria a janela. Causa: `modal()` esconde `#m-names` quando o título não está na lista de títulos de cadastro, e "Complete seu perfil" (usado por `genGarante`) não estava. Correção: título incluído na expressão de `modal()`; no modo `genero`, `askName` põe a classe `.so-g` em `#m-names`, que mostra só o gênero (os outros campos já vêm preenchidos e ficam ocultos, com `!important` porque os rótulos têm `display:block` no próprio HTML). Novidade `n20261220gn`.
+
 ## Atualização de 20/12/2026 (botão da ilustração dentro da leitura), sem mudança no Firestore
 
 - Pedido do Roger, para deixar claro que é para tocar: o `il-link` virou o card `.il2` (`ilLink`), com miniatura do desenho, borda, brilho e etiqueta na cor do tipo (`ilTp`: "Bíblia ilustrada · <tipo>"), título, texto "Toque para ver. Conta nas suas ilustrações vistas." na leitura do plano (na leitura livre, "Toque para ver a ilustração"), seta num círculo que pulsa e um reflexo que passa a cada poucos segundos (sem animação com "reduzir movimento"). Depois de vista no plano, a seta vira um ✓ verde e o texto "Você já viu esta ilustração" (`ilVista` atualiza o botão na hora). Novidade `n20261220ib`.
