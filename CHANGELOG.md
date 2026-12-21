@@ -2,6 +2,11 @@
 
 Registro das mudanças já publicadas, por data. O guia de trabalho fica em `CLAUDE.md`; aqui fica o que já foi feito, para consulta. Cada nova publicação com mudança visível acrescenta uma entrada aqui e um item em `NOVIDADES` no index.html.
 
+## Correção de 21/12/2026 (gênero e @ cobrados ao abrir o app), sem mudança no Firestore
+
+- Relato do Roger: uma usuária sem gênero e sem @ usava o app normalmente; a janela só apareceu depois de fechar e abrir o app de novo. Causas: `uhGarante` rodava uma única vez, 2,5 s depois do login, e desistia sem tentar de novo se outra janela estivesse aberta (saudação do dia, backup, anúncio, passo a passo); `genGarante` esperava o @ existir e desistia depois de 20 tentativas (cerca de 2 min); e nada era conferido quando o app voltava do segundo plano (no iPhone o app costuma continuar aberto na memória, por isso só "fechar de verdade" resolvia).
+- Correção: uma rotina só, `perfilGarante` (`pgBloq`, `pgDepois`, `pgModo`, `pgPede`). `greet()` pede o que falta antes da saudação do dia (`greet2` só vem depois de salvar). Se outra janela ou folha estiver aberta, tenta de novo a cada 2,5 s, sem limite; roda também ao voltar para o app (`visibilitychange`) e a cada 45 s. Faltando os dois, pede gênero e @ numa janela só (modo `perfil` de `askName`, título "Complete seu perfil"). O anúncio espera o perfil estar completo. `uhGarante` agora só confere se o @ salvo pertence à conta (devolve 'ok', 'sem' ou 'off'). Sem internet, o @ não pode ser registrado: a janela volta quando a conexão voltar. Novidade `n20261221pg`.
+
 ## Ajuste de 21/12/2026 (Minhas anotações por livro), sem mudança no Firestore
 
 - Pedido do Roger: as anotações passaram a ser divididas por livro da Bíblia, e não por mês, na ordem da Bíblia (Gênesis primeiro). O dia do plano que pega dois livros (ex.: "Gênesis 49–50 · Êxodo 1–2") fica no livro em que a leitura começa (`PLAN[i][0][0]`), sem repetir. Cada divisão mostra o nome do livro e a contagem (`.ax-m`, `id="ax-b<livro>"`, `scroll-margin-top` para não ficar sob a barra fixa). Com 4 livros ou mais, uma fileira rolável de atalhos (`.ax-ch`, `data-axb`) leva direto a cada livro. A busca filtra e os atalhos seguem o resultado. Novidade `n20261221an` atualizada.

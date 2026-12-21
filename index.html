@@ -1538,7 +1538,7 @@ function fbStart(){const F=FB();if(!F||fbStart.ok)return;fbStart.ok=1;
     if(!u){fbUser=null;isAdm=false;if(!fbTried){fbTried=true;try{await F.signInAnonymously(F.auth)}catch(e){}}return}
     fbUser=u;isAdm=!u.isAnonymous&&(u.email||'').toLowerCase()===ADMIN_EMAIL;$('adm-btn').hidden=!isAdm;rCloud();rConta();gateEval();if(MOD&&MOD.uid&&MOD.uid!==u.uid&&!isAdm){MOD=null;try{localStorage.removeItem(MOD_C)}catch(e){}modUi()}if(isAdm){modUi();msgBadge()}else{mgRows=[];nvBadge();sgFetch(true);modFetch(true)}
     memIni=null;try{const ms=await wt(F.getDoc(F.doc(F.fs,'members',u.uid)),8000);if(ms)memIni=ms.exists()?(ms.data().inicio||Date.now()):Date.now()}catch(e){}
-    pushMem();if($('v-adm').classList.contains('on'))loadAdm();if(!u.isAnonymous){avSync();ntFetch()}setTimeout(uhGarante,2500);setTimeout(poSync,4000);setTimeout(genGarante,7000);
+    pushMem();if($('v-adm').classList.contains('on'))loadAdm();if(!u.isAnonymous){avSync();ntFetch()}pgDepois(2500);setTimeout(poSync,4000);
     if(!u.isAnonymous){clearTimeout(clAutoAsk.t);clAutoAsk.t=setTimeout(clAutoAsk,4000)}
   });
 }
@@ -4006,6 +4006,7 @@ function greet(){
   if(!S.prof.name)return askName(greet2);
   if(!S.prof.full)return askName(()=>{if(!tourVisto())return boasVindas(()=>greet2());greet2()},true);
   if(!tourVisto())return boasVindas(()=>greet2());
+  if(pgModo())return pgPede(()=>greet2());
   greet2();
 }
 /* gênero (20/12/2026, pedido do Roger): obrigatório, só Masculino ou Feminino; vai para members.genero ('M'|'F') */
@@ -4014,15 +4015,37 @@ const GN_IC={M:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="
 function gnSet(id,v){const w=$(id);if(!w)return;w.querySelectorAll('[data-gn]').forEach(b=>{const on=b.dataset.gn===v;b.classList.toggle('on',on);b.setAttribute('aria-checked',on)})}
 function gnGet(id){const b=$(id)&&$(id).querySelector('[data-gn].on');return b?b.dataset.gn:''}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-gn]');if(!b)return;const w=b.closest('.gn');gnSet(w.id,b.dataset.gn);if(w.id==='pf-gn')w._ed=1});
-let gnTent=0;
-function genGarante(){if(GN_N[S.prof.genero]||isAdm)return;if(!booted||!S.prof.full||!S.prof.name||!S.prof.user||$('modal').classList.contains('on')||$('tour').classList.contains('on')||document.querySelector('.sheet.on')){if(++gnTent<20)setTimeout(genGarante,6000);return}
-  window.__askTmp={f:S.prof.full,a:S.prof.name,u:S.prof.user,g:''};askName(()=>{pushMem()},'genero')}
-setTimeout(genGarante,9000);
+/* perfil obrigatório (21/12/2026, correção pedida pelo Roger): gênero e @ são cobrados assim que o app abre e de novo ao voltar para o app.
+   Se outra janela estiver aberta (saudação, anúncio, passo a passo, folha), espera ela fechar e tenta de novo, sem limite de tentativas. */
+let pgT=0,pgOn=false;
+function pgBloq(){return !booted||!gatePassed||!$('gate').hidden||!$('blq').hidden||!S.prof.full||!S.prof.name||$('modal').classList.contains('on')||$('tour').classList.contains('on')||$('an').classList.contains('on')||!!document.querySelector('.sheet.on')||!$('cal-skip').hidden}
+function pgDepois(ms){clearTimeout(pgT);pgT=setTimeout(perfilGarante,ms||2500)}
+async function perfilGarante(){clearTimeout(pgT);if(pgOn||document.hidden||isPainel())return;
+  if(pgBloq())return pgDepois();
+  pgOn=true;try{
+    const semG=!isAdm&&!GN_N[S.prof.genero];
+    if(S.prof.user&&!uhGarante.ok){const v=await uhGarante();if(v==='off'&&!semG)return pgDepois(15000)}
+    const semU=!S.prof.user;if(!semG&&!semU)return;
+    if(semU){if(!FB()||!fbUser)return pgDepois(5000);
+      try{await FB().getDoc(FB().doc(FB().fs,'usuarios','_teste'))}catch(e){if(e&&e.code==='permission-denied'){if(!semG)return;}}
+      let pd='';try{pd=localStorage.getItem('cig-uh-pend')||''}catch(e){}
+      if(pd){const r=await uhClaim(pd);if(r.ok&&!r.pend){try{localStorage.removeItem('cig-uh-pend')}catch(e){}if(!semG)return}}}
+    if(pgBloq())return pgDepois();
+    pgPede(()=>{});
+  }finally{pgOn=false}}
+const genGarante=perfilGarante;
+/* o que falta no perfil: '' (nada), 'perfil' (gênero e @), 'genero' ou 'user' */
+function pgModo(){const semG=!isAdm&&!GN_N[S.prof.genero],semU=!S.prof.user;return semG&&semU?'perfil':semG?'genero':semU?'user':''}
+function pgPede(next){const modo=pgModo();if(!modo)return next&&next();let pd='';try{pd=localStorage.getItem('cig-uh-pend')||''}catch(e){}
+  window.__askTmp={f:S.prof.full,a:S.prof.name,u:S.prof.user||pd,g:S.prof.genero||''};askName(()=>{pushMem();pgDepois(1500);next&&next()},modo)}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)pgDepois(1200)});
+setInterval(()=>{if(!document.hidden&&!pgOn)perfilGarante()},45000);
+setTimeout(perfilGarante,4000);
 function askName(next,completar){window.__askNext=next;$('m-rest').hidden=true;const T=window.__askTmp||{};window.__askTmp=null;
   $('m-names').hidden=false;$('m-full').value=T.f!=null?T.f:S.prof.full||(/\s/.test((S.prof.name||'').trim())?S.prof.name.trim():'')||(/\s/.test(gName)?gName:'');$('m-in').value=T.a!=null?T.a:S.prof.full?(S.prof.name||''):(nm()||acName||'');$('m-user').value=T.u!=null?T.u:(S.prof.user||'');gnSet('m-gn',T.g!=null?T.g:(S.prof.genero||''));
   const soU=completar==='user',soG=completar==='genero';$('m-names').classList.toggle('so-g',soG);
-  const t=soG?'Complete seu perfil':soU?'Escolha seu nome de usuário':completar?'Complete seu cadastro':'Bem-vindo ao Connect in God 2027';
-  const p=soG?'Agora o app pede também o seu gênero. Escolha uma opção abaixo e toque em Salvar.':soU?'Agora cada perfil tem um nome de usuário único, o @, que aparece ao lado do seu nome nos comentários. Ninguém mais no app pode usar o mesmo.':completar?'Agora o app pede também o seu nome completo e um nome de usuário (@). Preencha os campos abaixo.':'Um encontro diário com Deus, de uns 15 minutos, para ler a Bíblia inteira em 2027. Um projeto de Roger Oliveira. Seu nome, nível e leituras concluídas podem ser vistos pelo criador do app; o seu apelido e o seu @ aparecem para todos nos comentários.';
+  const soP=completar==='perfil';const t=soG||soP?'Complete seu perfil':soU?'Escolha seu nome de usuário':completar?'Complete seu cadastro':'Bem-vindo ao Connect in God 2027';
+  const p=soP?'Para continuar usando o app, escolha o seu gênero e um nome de usuário (@). O @ aparece ao lado do seu nome nos comentários, e ninguém mais no app pode usar o mesmo.':soG?'Agora o app pede também o seu gênero. Escolha uma opção abaixo e toque em Salvar.':soU?'Agora cada perfil tem um nome de usuário único, o @, que aparece ao lado do seu nome nos comentários. Ninguém mais no app pode usar o mesmo.':completar?'Agora o app pede também o seu nome completo e um nome de usuário (@). Preencha os campos abaixo.':'Um encontro diário com Deus, de uns 15 minutos, para ler a Bíblia inteira em 2027. Um projeto de Roger Oliveira. Seu nome, nível e leituras concluídas podem ser vistos pelo criador do app; o seu apelido e o seu @ aparecem para todos nos comentários.';
   modal('inicio',t,p,completar?'Salvar':'Começar',async()=>{
     const f=$('m-full').value.trim().replace(/\s+/g,' '),a=$('m-in').value.trim().replace(/\s+/g,' '),u=uhLimpa($('m-user').value),g=gnGet('m-gn'),volta=m=>{toast(m);window.__askTmp={f,a,u,g};setTimeout(()=>askName(next,completar),400)};
     if(f.split(' ').length<2)return volta('Escreva seu nome completo, com sobrenome.');
@@ -4033,7 +4056,7 @@ function askName(next,completar){window.__askNext=next;$('m-rest').hidden=true;c
     $('m-names').hidden=true;S.prof={...S.prof,full:f,name:a,genero:g,user:r.pend?'':u};if(r.pend)try{localStorage.setItem('cig-uh-pend',u)}catch(e){}save('perfil',100);render();
     if(completar)return next&&next();boasVindas(()=>next&&next(true))});
   uhCampo($('m-user'),$('m-user-st'));
-  if(!soG)setTimeout(()=>$(soU?'m-user':S.prof.full?'m-in':'m-full').focus(),50);
+  if(!soG)setTimeout(()=>$(soU||soP?'m-user':S.prof.full?'m-in':'m-full').focus(),50);
 }
 /* nome de usuário (@), 20/12/2026, pedido do Roger: único no app, obrigatório; letras minúsculas, números, ponto e _ (3 a 20, sem ponto no início, no fim ou repetido).
    A posse fica em usuarios/{handle} {uid, at}; as regras só deixam criar se ninguém tiver o nome. */
@@ -4063,12 +4086,9 @@ function uhCampo(inp,out){let n=0;const go=async()=>{const v=uhLimpa(inp.value);
     out.textContent=r.st==='ok'?`@${v} está disponível`:r.st==='meu'?`@${v} é o seu nome de usuário`:r.st==='existe'?`@${v} já existe. Escolha outro.`:r.st==='off'?'Sem conexão para verificar agora.':r.msg};
   inp.oninput=()=>{clearTimeout(inp._t);inp._t=setTimeout(go,350)};go()}
 /* quem já tinha cadastro sem @ escolhe o seu ao abrir o app (só com internet); se o @ salvo não for desta conta, pede outro */
-async function uhGarante(){if(!booted||!S.prof.full||!S.prof.name||$('modal').classList.contains('on')||$('tour').classList.contains('on'))return;
-  if(S.prof.user){if(uhGarante.ok)return;try{const F=FB();if(!F||!fbUser)return;const d=await wt(F.getDoc(F.doc(F.fs,'usuarios',S.prof.user)),8000);if(!d)return;uhGarante.ok=1;
-      if(!d.exists()){const r=await uhClaim(S.prof.user);if(r.ok)return}else if(d.data().uid===fbUser.uid)return;S.prof={...S.prof,user:''};save('perfil',100)}catch(e){return}}
-  if(!FB()||!fbUser)return;try{await FB().getDoc(FB().doc(FB().fs,'usuarios','_teste'))}catch(e){if(e&&e.code==='permission-denied')return}
-  let pd='';try{pd=localStorage.getItem('cig-uh-pend')||''}catch(e){}if(pd){const r=await uhClaim(pd);if(r.ok&&!r.pend){try{localStorage.removeItem('cig-uh-pend')}catch(e){}return}}
-  window.__askTmp={f:S.prof.full,a:S.prof.name,u:pd||''};askName(()=>{},'user')}
+async function uhGarante(){if(!S.prof.user||uhGarante.ok)return 'ok';
+  try{const F=FB();if(!F||!fbUser)return 'off';const d=await wt(F.getDoc(F.doc(F.fs,'usuarios',S.prof.user)),8000);if(!d)return 'off';uhGarante.ok=1;
+    if(!d.exists()){const r=await uhClaim(S.prof.user);if(r.ok)return 'ok'}else if(d.data().uid===fbUser.uid)return 'ok';S.prof={...S.prof,user:''};save('perfil',100);return 'sem'}catch(e){return 'off'}}
 
 function batGreet(){
   const b=S.prof.bat;if(!/^\d{4}-\d{2}-\d{2}$/.test(b||''))return false;const [y,m,d]=b.split('-').map(Number),n=now0();
@@ -4332,6 +4352,7 @@ $('nt-l').addEventListener('keydown',e=>{const b=e.target.closest('.ax-it');if(b
 /* ---------- novidades (sininho) ---------- */
 // Para avisar algo novo: acrescente no topo desta lista e publique. id único; tipo 'att' (atualização) ou 'aviso'.
 const NOVIDADES=[
+  {id:'n20261221pg',d:'2026-12-21',tipo:'att',t:'Perfil completo logo ao abrir',l:['Se faltar o seu gênero ou o seu nome de usuário (@), o app pede assim que abre, antes de qualquer outra mensagem, e também quando você volta para o app. Preencha e toque em Salvar para continuar.']},
   {id:'n20261221an',d:'2026-12-21',tipo:'att',t:'Minhas anotações de cara nova',l:['A tela mostra agora só as anotações das leituras do plano, separadas por livro da Bíblia, com a data em destaque. As anotações dos sermões continuam no Púlpito.','Com anotações em vários livros, aparece no topo um atalho para ir direto a cada livro.','Toque em uma anotação para abrir a leitura daquele dia.']},
   {id:'n20261220gn',d:'2026-12-20',tipo:'att',t:'Correção no pedido de gênero',l:['A janela "Complete seu perfil" agora mostra as opções Masculino e Feminino. Antes, as opções não apareciam e a janela voltava ao tocar em Salvar. Escolha uma e toque em Salvar.']},
   {id:'n20261220ib',d:'2026-12-20',tipo:'att',t:'Ilustração dentro da leitura mais visível',l:['Quando a leitura do dia tem uma ilustração, o botão agora mostra uma miniatura do desenho, a cor do tipo e uma seta para tocar.','Depois de ver, ele mostra um sinal de visto.']},
@@ -4707,7 +4728,7 @@ $('o-list').addEventListener('click',e=>{const b=e.target.closest('button');if(!
 /* ---------- modo de teste e cópia de segurança ---------- */
 {let tx=false;try{tx=localStorage.getItem('cig-testb-x')==='1'}catch(e){}$('h-test').hidden=TI>=0||tx;$('h-test-x').onclick=()=>{$('h-test').hidden=true;try{localStorage.setItem('cig-testb-x','1')}catch(e){}}}
 /* ---------- atualização automática ---------- */
-const APP_V='20261221033132';
+const APP_V='20261221145350';
 async function checkUpd(){
   if(APP_V==='dev'||!/^https?:/.test(location.protocol))return;
   try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const {v}=await r.json();
@@ -4725,7 +4746,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkUpd()
 const ANUNCIOS=[{id:'periodo-de-teste',img:'anuncios/periodo-de-teste.jpg',de:'2026-12-14T00:00:00-03:00',ate:'2026-12-30T10:00:00-03:00'}];
 function anuncio(){
   if(isPainel())return;
-  if(!gatePassed||!$('gate').hidden||!$('cal-skip').hidden||$('modal').classList.contains('on')||$('tour')&&$('tour').classList.contains('on'))return setTimeout(anuncio,1500);
+  if(!gatePassed||!$('gate').hidden||!$('cal-skip').hidden||(booted&&S.prof.full&&pgModo())||$('modal').classList.contains('on')||$('tour')&&$('tour').classList.contains('on'))return setTimeout(anuncio,1500);
   const t=Date.now(),a=ANUNCIOS.find(x=>t>=Date.parse(x.de)&&t<Date.parse(x.ate));if(!a)return;
   const k='cig-an-'+a.id+'-'+todayS;try{if(localStorage.getItem(k))return;localStorage.setItem(k,'1')}catch(e){}
   const im=$('an-img');im.onload=()=>$('an').classList.add('on');im.src=a.img;
