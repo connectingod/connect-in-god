@@ -245,8 +245,18 @@ service cloud.firestore {
             && request.resource.data.get('user', '') is string
             && request.resource.data.get('user', '').size() <= 20));
       allow update: if isAdmin()
-        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status','orei','oreiAt','quarta','arqAt'])
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status','orei','oreiAt','quarta','arqAt','sitVi'])
         && request.resource.data.status in ['novo','lido','orando','arquivado'];
+      // situação (21/12/2026): quem enviou conta como está o pedido; só muda sit, sitTx e sitAt.
+      // No anônimo vale quem tem o id do documento, que só existe no aparelho de quem enviou.
+      allow update: if request.auth != null
+        && !bloqueado()
+        && (resource.data.anon == true || resource.data.get('uid', '') == request.auth.uid)
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['sit','sitTx','sitAt'])
+        && request.resource.data.sit in ['bencao','cessou','melhora','continua']
+        && request.resource.data.sitTx is string
+        && request.resource.data.sitTx.size() <= 500
+        && request.resource.data.sitAt is int;
     }
     match /feedback/{id} {
       allow read: if isAdmin()

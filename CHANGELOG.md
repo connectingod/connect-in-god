@@ -2,6 +2,12 @@
 
 Registro das mudanças já publicadas, por data. O guia de trabalho fica em `CLAUDE.md`; aqui fica o que já foi feito, para consulta. Cada nova publicação com mudança visível acrescenta uma entrada aqui e um item em `NOVIDADES` no index.html.
 
+## Atualização de 21/12/2026 (situação do pedido de oração), COM mudança no Firestore
+
+- Pedido do Roger: quem enviou um pedido de oração pode contar como ele está, em Meus pedidos: Recebi a bênção, O problema cessou, Está melhorando ou Continuem orando, com mensagem opcional de até 500 caracteres. Pode atualizar quando quiser; a nova substitui a anterior. O anônimo continua anônimo.
+- No painel: situação dentro do pedido, aba Situação, contagem no sininho e botão Marcar situação como vista.
+- Regras: quem enviou pode mudar só `sit`, `sitTx` e `sitAt`; o admin ganhou `sitVi`. As regras não foram testadas em emulador (bloqueado no ambiente). Testado no navegador como usuário e admin, nos temas claro e escuro. Novidade `n20261221st`.
+
 ## Correção e atualização de 21/12/2026 (virada para 2027 e XP), sem mudança no Firestore
 
 - Falha corrigida: com o app aberto na memória, o dia não mudava e a leitura ficava com a data de ontem (em 1º/1 seria apagada na abertura seguinte). Agora `viraDia` recarrega o app no dia novo.
