@@ -2,6 +2,10 @@
 
 Registro das mudanças já publicadas, por data. O guia de trabalho fica em `CLAUDE.md`; aqui fica o que já foi feito, para consulta. Cada nova publicação com mudança visível acrescenta uma entrada aqui e um item em `NOVIDADES` no index.html.
 
+## Ajuste de 20/12/2026 (tema Saúde no pedido de oração), sem mudança no Firestore
+
+- Pedido do Roger: o tema "Cura" passou a se chamar "Saúde". Só o nome mudou; a chave continua `cura` em `PO_T` e nas regras de `oracoes`, então pedidos antigos aparecem como Saúde.
+
 ## Correção de 20/12/2026 (destaque da Bíblia ilustrada), sem mudança no Firestore
 
 - Relato do Roger: o "Em destaque hoje" trocava a cada ilustração aberta, porque era sorteado entre as não vistas a cada vez que a tela era desenhada. Agora a escolha do dia fica guardada em `S.ilDest` `{d, id}` (aparelho e backup) e só muda no dia seguinte. Nos dias com ilustração na leitura, continua aparecendo a da leitura de hoje.

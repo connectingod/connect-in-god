@@ -4302,7 +4302,7 @@ $('nt-l').addEventListener('click',async e=>{const b=e.target.closest('.nt-it');
 /* ---------- novidades (sininho) ---------- */
 // Para avisar algo novo: acrescente no topo desta lista e publique. id único; tipo 'att' (atualização) ou 'aviso'.
 const NOVIDADES=[
-  {id:'n20261220po',d:'2026-12-20',tipo:'att',t:'Pedido de oração',l:['Na tela Hoje há um espaço novo para fazer o seu pedido de oração, escolhendo temas como Cura, Libertação, Família, Área financeira ou Outros.','Você pode enviar com o seu nome ou de forma anônima. No anônimo, o seu nome não é enviado.','Em Meus pedidos você acompanha o andamento e recebe um aviso no sininho quando alguém orar pelo seu pedido.']},
+  {id:'n20261220po',d:'2026-12-20',tipo:'att',t:'Pedido de oração',l:['Na tela Hoje há um espaço novo para fazer o seu pedido de oração, escolhendo temas como Saúde, Libertação, Família, Área financeira ou Outros.','Você pode enviar com o seu nome ou de forma anônima. No anônimo, o seu nome não é enviado.','Em Meus pedidos você acompanha o andamento e recebe um aviso no sininho quando alguém orar pelo seu pedido.']},
   {id:'n20261220gn',d:'2026-12-20',tipo:'att',t:'Gênero no perfil',l:['O perfil agora pede o seu gênero, masculino ou feminino. O campo é obrigatório e você pode trocar em Meu perfil › Nome, gênero e usuário.']},
   {id:'n20261220il',d:'2026-12-20',tipo:'att',t:'Bíblia ilustrada mais bonita',l:['Cada ilustração ganhou a cor do seu tipo: Medidas, Mapa, Linha do tempo, Pessoas e números, Culto e símbolos.','No topo aparece a ilustração da sua leitura de hoje (ou uma em destaque), quantas você já viu e filtros por tipo e por Não vistas.','As ilustrações agora ficam por partes da Bíblia, em fileiras que você desliza para o lado.']},
   {id:'n20261220ob',d:'2026-12-20',tipo:'att',t:'Objetivos com visual novo',l:['Toque no círculo para marcar um objetivo como alcançado. Editar, Não alcançado e Excluir ficam nos três pontinhos.','Cada objetivo pode ter uma área (Espiritual, Família, Ministério e outras), um prazo e um versículo de apoio.','O topo mostra quanto você já alcançou, e os objetivos alcançados ficam dourados, com a data.']},
@@ -4506,7 +4506,7 @@ document.addEventListener('click',e=>{if(e.target.closest('[data-lp]'))lpOpen()}
    Anônimo de verdade: o documento não guarda nada que identifique a pessoa. O aparelho guarda o id em S.po para
    mostrar o andamento ("alguém orou por você"), lendo o documento pelo id. Só o admin lista, atualiza e apaga. */
 const PO_IC={cura:'<path d="M12 20.5s-7.5-4.6-9-9.4A4.8 4.8 0 0 1 12 7.6a4.8 4.8 0 0 1 9 3.5c-1.5 4.8-9 9.4-9 9.4z"/><path d="M12 10.5v5.5M9.3 13.2h5.4"/>',libertacao:'<rect x="4.5" y="11" width="15" height="10" rx="2.5"/><path d="M8 11V7.5a4 4 0 0 1 7.6-1.8"/><path d="M12 15v2.5"/>',familia:'<circle cx="8" cy="7" r="2.6"/><circle cx="16" cy="7" r="2.6"/><path d="M3.5 19v-2.5A3.5 3.5 0 0 1 7 13h2a3.5 3.5 0 0 1 3 1.7A3.5 3.5 0 0 1 15 13h2a3.5 3.5 0 0 1 3.5 3.5V19"/><circle cx="12" cy="17.5" r="1.8"/>',financas:'<circle cx="12" cy="12" r="8.5"/><path d="M14.8 9.2c-.6-.8-1.6-1.2-2.8-1.2-1.6 0-2.8.8-2.8 2s1.2 1.7 2.8 2 2.8.8 2.8 2-1.2 2-2.8 2c-1.2 0-2.3-.5-2.9-1.3M12 6.5v11"/>',espiritual:'<path d="M12 3c.8 3.6 5 5.4 5 10a5 5 0 0 1-10 0c0-2.6 1.4-3.7 2-5.3 1 1.5 2.2 2.1 2.2 2.1S10.6 6.4 12 3z"/>',trabalho:'<rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/>',salvacao:'<path d="M12 3v18M7 8h10"/>',outros:'<circle cx="6" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="18" cy="12" r="1.3"/>'};
-const PO_T=[['cura','Cura','#22c55e'],['libertacao','Libertação','#a855f7'],['familia','Família','#ec4899'],['financas','Área financeira','#e0a21c'],['espiritual','Vida espiritual','#ff7a45'],['trabalho','Trabalho e estudos','#3b82f6'],['salvacao','Salvação de alguém','#ef4444'],['outros','Outros','#64748b']];
+const PO_T=[['cura','Saúde','#22c55e'],['libertacao','Libertação','#a855f7'],['familia','Família','#ec4899'],['financas','Área financeira','#e0a21c'],['espiritual','Vida espiritual','#ff7a45'],['trabalho','Trabalho e estudos','#3b82f6'],['salvacao','Salvação de alguém','#ef4444'],['outros','Outros','#64748b']];
 const poT=k=>PO_T.find(x=>x[0]===k)||PO_T[7];
 const poSvg=k=>`<svg viewBox="0 0 24 24" aria-hidden="true">${PO_IC[k]||PO_IC.outros}</svg>`;
 const PO_MAOS='<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M23.2 5.5c-1.6.2-2.7 1.6-3 3.4l-2.4 13.6-4.4 6.2a3.2 3.2 0 0 0 .5 4.2l5.3 4.6V43h4V5.6z"/><path d="M24.8 5.5c1.6.2 2.7 1.6 3 3.4l2.4 13.6 4.4 6.2a3.2 3.2 0 0 1-.5 4.2l-5.3 4.6V43h-4V5.6z"/></svg>';
@@ -4673,7 +4673,7 @@ $('o-list').addEventListener('click',e=>{const b=e.target.closest('button');if(!
 /* ---------- modo de teste e cópia de segurança ---------- */
 {let tx=false;try{tx=localStorage.getItem('cig-testb-x')==='1'}catch(e){}$('h-test').hidden=TI>=0||tx;$('h-test-x').onclick=()=>{$('h-test').hidden=true;try{localStorage.setItem('cig-testb-x','1')}catch(e){}}}
 /* ---------- atualização automática ---------- */
-const APP_V='20261221010429';
+const APP_V='20261221012543';
 async function checkUpd(){
   if(APP_V==='dev'||!/^https?:/.test(location.protocol))return;
   try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const {v}=await r.json();
