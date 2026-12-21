@@ -2,6 +2,13 @@
 
 Registro das mudanças já publicadas, por data. O guia de trabalho fica em `CLAUDE.md`; aqui fica o que já foi feito, para consulta. Cada nova publicação com mudança visível acrescenta uma entrada aqui e um item em `NOVIDADES` no index.html.
 
+## Correção e atualização de 21/12/2026 (virada para 2027 e XP), sem mudança no Firestore
+
+- Falha corrigida: com o app aberto na memória, o dia não mudava e a leitura ficava com a data de ontem (em 1º/1 seria apagada na abertura seguinte). Agora `viraDia` recarrega o app no dia novo.
+- Falha corrigida: backup de dezembro restaurado em janeiro trazia de volta as leituras de teste e, na abertura seguinte, apagava também as de janeiro. Agora `viraAno` aplica a virada na restauração.
+- Pedido do Roger: o XP também zera em 1º/1 para todos (`S.xp0`). Os dados de dezembro continuam guardados. Textos do aviso de teste, da mensagem de 1º/1 e do sininho atualizados. Novidade `n20261221xp`.
+- Testado com relógio simulado: 47 verificações da virada e 51 de vidas e pedidos de oração.
+
 ## Atualização de 21/12/2026 (recuperação dividida das vidas), sem mudança no Firestore
 
 - Ideia do Roger: quem usa 2 ou 3 vidas não precisa mais ler tudo no mesmo dia. Com 2 leituras no dia da volta a sequência está salva e as vidas são descontadas; o resto do atraso é lido no mesmo dia ou dividido, 2 leituras por dia, até ficar em dia. Card "Recuperação: dia X de Y" na Hoje, com botão para adiantar.

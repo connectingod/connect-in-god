@@ -293,7 +293,7 @@ html.blq-on,html.blq-on body{overflow:hidden}
   <!-- HOJE -->
   <section class="view on" id="v-hoje">
     <p class="hi hi2" id="hello"></p>
-    <div class="testb" id="h-test" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><span><b>Modo de teste até 31/12.</b> Suas leituras marcadas serão zeradas em 1º de janeiro, quando o plano começa para valer.</span><button type="button" id="h-test-x" aria-label="Fechar aviso"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <div class="testb" id="h-test" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><span><b>Modo de teste até 31/12.</b> Suas leituras marcadas e seu XP serão zerados em 1º de janeiro, quando o plano começa para valer.</span><button type="button" id="h-test-x" aria-label="Fechar aviso"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
     <div class="card ora" id="h-ora" hidden></div>
     <div class="card hero">
       <div class="nd"><button class="nav-day" id="prev" aria-label="Dia anterior">‹</button><small id="h-date"></small><button class="nav-day" id="next" aria-label="Próximo dia">›</button></div>
@@ -1518,7 +1518,7 @@ try{const l=JSON.parse(localStorage.getItem(LK));if(l)S=Object.assign(S,l)}catch
 /* aparelho novo (sem dados, sem novidades vistas e sem conta registrada): usado para esconder as novidades enviadas antes da entrada (19/12/2026) */
 const NV_NOVO=(()=>{try{return !localStorage.getItem(LK)&&!localStorage.getItem('cig-nov')&&!localStorage.getItem('cig-acc')}catch(e){return false}})();
 let db=null,uid=null,cloud=false,acName='';
-const DOCS={progress:()=>({read:S.read,days:S.days,best:S.best,catchN:S.catchN||0,skip:S.skip||0,r27:!!S.r27,pv:S.pv||[],pvSalvos:S.pvSalvos||[],rcSalvos:S.rcSalvos||[],retro:S.retro||{},aj:S.aj||null,vd:S.vd||null,ini27:S.ini27===undefined?null:S.ini27}),notes:()=>({n:S.notes}),books:()=>({list:S.books}),pulpito:()=>({list:S.preg}),jejum:()=>({list:S.jej,live:S.live}),objetivos:()=>({list:S.goals}),perfil:()=>({capa:S.prof.capa||'',tr:S.prof.tr||'',name:S.prof.name,full:S.prof.full||'',photo:S.prof.photo,life:S.prof.life||null,bat:S.prof.bat||'',fs:S.prof.fs||18,pers:S.prof.pers||'',persW:S.prof.persW||'',som:S.prof.som!==false,user:S.prof.user||'',genero:S.prof.genero||''}),grifos:()=>({m:S.hl}),cartas:()=>({list:S.cartas||[]})};
+const DOCS={progress:()=>({read:S.read,days:S.days,best:S.best,catchN:S.catchN||0,skip:S.skip||0,r27:!!S.r27,pv:S.pv||[],pvSalvos:S.pvSalvos||[],rcSalvos:S.rcSalvos||[],retro:S.retro||{},aj:S.aj||null,vd:S.vd||null,ini27:S.ini27===undefined?null:S.ini27,xp0:S.xp0||null}),notes:()=>({n:S.notes}),books:()=>({list:S.books}),pulpito:()=>({list:S.preg}),jejum:()=>({list:S.jej,live:S.live}),objetivos:()=>({list:S.goals}),perfil:()=>({capa:S.prof.capa||'',tr:S.prof.tr||'',name:S.prof.name,full:S.prof.full||'',photo:S.prof.photo,life:S.prof.life||null,bat:S.prof.bat||'',fs:S.prof.fs||18,pers:S.prof.pers||'',persW:S.prof.persW||'',som:S.prof.som!==false,user:S.prof.user||'',genero:S.prof.genero||''}),grifos:()=>({m:S.hl}),cartas:()=>({list:S.cartas||[]})};
 const q={},busy={},again={};
 const saveLocal=()=>{try{localStorage.setItem(LK,JSON.stringify(S))}catch(e){}};
 async function push(name){
@@ -1832,9 +1832,9 @@ async function clLogin(){const F=FB();if(!F)throw 'off';const pv=new F.GoogleAut
   const r=await F.signInWithPopup(F.auth,pv);return r.user}
 async function clRestore(u,quiet){const F=FB();let snap=null;try{snap=await wt(F.getDoc(F.doc(F.fs,'backups',u.uid)),10000)}catch(e){}
   if(!snap||!snap.exists())return false;const x=snap.data();let d=null;try{d=await bkRead(x.data)}catch(e){return false}
-  const apply=()=>{nvVelho();S=Object.assign({read:[],days:[],best:0,notes:{},books:[],sermons:[],preg:[],jej:[],live:null,goals:[],prof:{name:'',photo:''},hl:{}},d);saveLocal();clLast=x.at;try{localStorage.setItem('cig-cloud-at',String(x.at))}catch(e){}render();rCloud()};
+  const apply=()=>{nvVelho();S=Object.assign({read:[],days:[],best:0,notes:{},books:[],sermons:[],preg:[],jej:[],live:null,goals:[],prof:{name:'',photo:''},hl:{}},d);viraAno();saveLocal();clLast=x.at;try{localStorage.setItem('cig-cloud-at',String(x.at))}catch(e){}render();rCloud()};
   if(quiet==='auto'&&!gtDados()){apply();toast('Dados recuperados da sua conta');return true}
-  return new Promise(res=>{modal('inicio','Encontramos seu backup',`Backup salvo ${quando(x.at)}. Se restaurar, os dados deste celular são substituídos por ele. Se mantiver os dados deste celular, eles passam a ser o seu backup.`,'Restaurar',()=>{nvVelho();S=Object.assign({read:[],days:[],best:0,notes:{},books:[],sermons:[],preg:[],jej:[],live:null,goals:[],prof:{name:'',photo:''},hl:{}},d);saveLocal();clLast=x.at;try{localStorage.setItem('cig-cloud-at',String(x.at))}catch(e){}render();rCloud();toast('Dados recuperados');res(true)},'Manter os dados deste celular');$('m-no').onclick=()=>{$('modal').classList.remove('on');res('nao')}})}
+  return new Promise(res=>{modal('inicio','Encontramos seu backup',`Backup salvo ${quando(x.at)}. Se restaurar, os dados deste celular são substituídos por ele. Se mantiver os dados deste celular, eles passam a ser o seu backup.`,'Restaurar',()=>{nvVelho();S=Object.assign({read:[],days:[],best:0,notes:{},books:[],sermons:[],preg:[],jej:[],live:null,goals:[],prof:{name:'',photo:''},hl:{}},d);viraAno();saveLocal();clLast=x.at;try{localStorage.setItem('cig-cloud-at',String(x.at))}catch(e){}render();rCloud();toast('Dados recuperados');res(true)},'Manter os dados deste celular');$('m-no').onclick=()=>{$('modal').classList.remove('on');res('nao')}})}
 function clConsent(go,no){setTimeout(()=>{$('m-no').onclick=()=>{$('modal').classList.remove('on');no&&no()}},0);modal('inicio','Ativar backup automático?','Seus dados do app (leituras, anotações, jejuns, livros e perfil) serão guardados no servidor do Connect in God, no Google Firebase. Só o criador do app tem acesso a esse servidor, e ele se compromete a não abrir seus dados. Você pode desativar e apagar o backup quando quiser.','Concordo e quero ativar',go,true)}
 async function clAtivar(fromWelcome){
   try{const u=await clLogin();clSet(true);fbUser=u;
@@ -2163,7 +2163,7 @@ async function openDay(i,ids,cs){
 }
 function closeDay(){ouStop();gtStop();chB=null;shIds=null;shCs=null;flushNote();$('sheet').classList.remove('on');document.body.style.overflow='';shDay=null;render();mfSaiu()}
 let nt;
-function flushNote(){if(shDay===null)return;clearTimeout(nt);const v=$('sh-note').value;if((S.notes[shDay]||'')!==v){if(v.trim())S.notes[shDay]=v;else delete S.notes[shDay];save('notes',100)}}
+function flushNote(){if(shDay===null)return;clearTimeout(nt);const v=$('sh-note').value;if((S.notes[shDay]||'')!==v){if(xpVelho('n',shDay))S.xp0={...S.xp0,n:S.xp0.n.filter(k=>k!==String(shDay))};if(v.trim())S.notes[shDay]=v;else delete S.notes[shDay];save('notes',100)}}
 $('sh-note').addEventListener('input',()=>{$('sh-saved').textContent='Salvando…';clearTimeout(nt);nt=setTimeout(()=>{flushNote();$('sh-saved').textContent='Anotação salva'},800)});
 $('sh-x').onclick=closeDay;
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(shDay!==null)closeDay();else if(serId!==null)closeSer()}});
@@ -2510,7 +2510,13 @@ const clk=setInterval(()=>{if(S.live)document.querySelectorAll('.jclk').forEach(
 
 /* ---------- níveis ---------- */
 const LEVELS=[[0,'Semeador'],[150,'Aprendiz'],[400,'Discípulo'],[800,'Servo fiel'],[1300,'Testemunha'],[2000,'Luz do mundo'],[3000,'Atalaia'],[4200,'Mensageiro'],[5000,'Embaixador'],[5800,'Bom soldado'],[6700,'Coluna da fé'],[8000,'Coroa da vida']];
-function xpParts(){const notes=Object.values(S.notes).filter(t=>t&&t.trim()).length,best=Math.max(S.best,streak());return [['Leituras concluídas',S.read.length,10],['Anotações',notes,5],['Livros lidos',S.books.filter(b=>b.s==='Lido').length,30],['Sermões criados',S.sermons.filter(x=>(x.t||'').trim()).length,15],['Pregações registradas',S.preg.length,20],['Jejuns concluídos',S.jej.length,25],['Objetivos alcançados',S.goals.filter(g=>g.st==='y').length,30],['Conquistas de sequência',MARCOS.filter(m=>best>=m[0]).length,50],['Livros da Bíblia concluídos',doneBooks().filter(Boolean).length,40],['Palavras da semana assistidas',(S.pv||[]).length,5]]}
+/* XP zera em 1º/1/2027 (21/12/2026, pedido do Roger): o que já existia no período de teste fica guardado, mas não dá XP.
+   S.xp0 = ids do que já contava no reset27 ({n anotações, b livros lidos, s sermões com título, p pregações, j jejuns, g objetivos alcançados}).
+   O que for concluído em 2027 conta, inclusive livro ou objetivo começado em dezembro e anotação antiga reescrita. */
+const xpLista=()=>({n:Object.keys(S.notes).filter(k=>(S.notes[k]||'').trim()),b:S.books.filter(b=>b.s==='Lido').map(x=>x.id),s:S.sermons.filter(x=>(x.t||'').trim()).map(x=>x.id),p:S.preg.map(x=>x.id),j:S.jej.map(x=>x.id),g:S.goals.filter(g=>g.st==='y').map(x=>x.id)});
+const xpVelho=(k,id)=>!!(S.xp0&&S.xp0[k]&&S.xp0[k].includes(String(id)));
+const xpNovos=()=>{const L=xpLista(),o={};Object.keys(L).forEach(k=>o[k]=L[k].filter(id=>!xpVelho(k,id)).length);return o};
+function xpParts(){const x0=xpNovos(),best=Math.max(S.best,streak());return [['Leituras concluídas',S.read.length,10],['Anotações',x0.n,5],['Livros lidos',x0.b,30],['Sermões criados',x0.s,15],['Pregações registradas',x0.p,20],['Jejuns concluídos',x0.j,25],['Objetivos alcançados',x0.g,30],['Conquistas de sequência',MARCOS.filter(m=>best>=m[0]).length,50],['Livros da Bíblia concluídos',doneBooks().filter(Boolean).length,40],['Palavras da semana assistidas',(S.pv||[]).length,5]]}
 const xpTot=()=>xpParts().reduce((a,[,n,p])=>a+n*p,0);
 /* níveis em 3 etapas (20/12/2026, pedido do Roger): medalha redonda (1 a 4), escudo (5 a 8) e medalha com borda dourada (9 a 12); degradê da cor e brilho suave; símbolos num padrão único */
 const LVW='#fff';
@@ -3930,7 +3936,7 @@ function retroData(m){
   const db=doneBooks(),ult={};PLAN.forEach((p,i)=>p.forEach(([b])=>{ult[b]=i}));const bib=db.filter((d,b)=>d&&ult[b]!==undefined&&dayDate(ult[b]).getMonth()===m).length;
   const pvm=(S.pv||[]).filter(v=>(v.at||'').startsWith(`2027-${pad(m+1)}`)).length,livros=S.books.filter(b=>b.m===m&&b.s==='Lido').length;
   const r={lid:lid.length,tot:ids.length,caps,notas,best,livros,bib,jej:jj.length,horas:Math.round(jj.reduce((a,j)=>a+(j.fim-j.ini),0)/36e5),preg:pr.length,dec:pr.reduce((a,p)=>a+(+p.ac||0),0)};
-  r.tp=S.preg.length>0;r.xp=r.lid*10+r.notas*5+r.livros*30+r.jej*25+r.preg*20+r.bib*40+pvm*5;return r;
+  r.tp=S.preg.length>0;r.xp=r.lid*10+ids.filter(i=>(S.notes[i]||'').trim()&&!xpVelho('n',i)).length*5+S.books.filter(b=>b.m===m&&b.s==='Lido'&&!xpVelho('b',b.id)).length*30+r.jej*25+r.preg*20+r.bib*40+pvm*5;return r;
 }
 /* retrospectiva (20/12/2026, pedido do Roger): sem números zerados; [rótulo, valor, ícone, número] */
 const retroStats=d=>[['Dias de leitura',`${d.lid}/${d.tot}`,'cal',1],['XP no mês',d.xp.toLocaleString('pt-BR'),'xp',d.xp],['Maior sequência',`${d.best} ${d.best===1?'dia':'dias'}`,'fogo',d.best],['Capítulos lidos',d.caps,'cap',d.caps],['Anotações',d.notas,'nota',d.notas],['Livros da Bíblia concluídos',d.bib,'selo',d.bib],['Livros lidos',d.livros,'livro',d.livros],['Jejuns',d.jej+(d.horas?` · ${d.horas} h`:''),'jej',d.jej],...((d.tp!==undefined?d.tp:S.preg.length)?[['Pregações',d.preg,'mic',d.preg],['Aceitaram Jesus',d.dec,'cruz',d.dec]]:[])].filter(x=>x[3]);
@@ -4390,6 +4396,7 @@ $('nt-l').addEventListener('keydown',e=>{const b=e.target.closest('.ax-it');if(b
 /* ---------- novidades (sininho) ---------- */
 // Para avisar algo novo: acrescente no topo desta lista e publique. id único; tipo 'att' (atualização) ou 'aviso'.
 const NOVIDADES=[
+  {id:'n20261221xp',d:'2026-12-21',tipo:'att',t:'Todos começam 2027 com XP zerado',l:['Em 1º de janeiro, além das leituras, o XP também volta a zero para todos.','Suas anotações, livros, sermões, jejuns e objetivos continuam guardados. O que você fizer a partir de 1º de janeiro volta a somar XP.','Se o app ficar aberto de um dia para o outro, ele agora atualiza sozinho para o dia certo.']},
   {id:'n20261221rc',d:'2026-12-21',tipo:'att',t:'Divida as leituras atrasadas',l:['Ao usar 2 ou 3 vidas, você não precisa mais ler tudo no mesmo dia. Faça 2 leituras hoje e a sequência continua.','As outras atrasadas você lê no mesmo dia ou divide, 2 leituras por dia, até ficar em dia. A tela Hoje mostra em que dia da recuperação você está.','Se num dia fizer só uma leitura, a que faltar passa para o dia seguinte. Isso pode acontecer uma vez; na segunda, a sequência recomeça.']},
   {id:'n20261221vd',d:'2026-12-21',tipo:'att',t:'3 vidas todo mês',l:['Agora você tem 3 vidas por mês. Na virada do mês elas voltam a 3, sem acumular.','Ficou 1 dia sem ler? Use 1 vida. Ficou 2 ou 3 dias seguidos? Use 2 ou 3 vidas de uma vez.','Para manter a sequência, faça 2 leituras no dia em que voltar, até a meia-noite.']},
   {id:'n20261221po',d:'2026-12-21',tipo:'att',t:'Exclua seus pedidos de oração',l:['Você agora recebe um aviso no sininho quando o seu pedido de oração for lido.','Depois de lido, ou quando alguém orar por você, dá para excluir o pedido em Pedido de oração › Meus pedidos. Ele sai só da sua conta; a liderança continua com o pedido para orar por você.']},
@@ -4474,7 +4481,7 @@ const NOVIDADES=[
   {id:'n20261218b',d:'2026-12-18',tipo:'att',t:'Fotos, anotações e um perfil com a sua cara',l:['Púlpito: agora dá para anexar fotos nos sermões e a foto do culto em que você pregou.','Minhas anotações: todas as anotações das leituras e dos sermões reunidas no menu, com busca.','Perfil com fundo colorido. Escolha o seu em Editar perfil, em "Fundo do perfil".','Meus livros: "Lido" aparece em verde e "Não lido" em vermelho.','Este sininho: aqui você fica sabendo das novidades do app e dos avisos do grupo.']},
   {id:'n20261218a',d:'2026-12-18',tipo:'att',t:'Menu novo e aba Perfil',l:['A aba Mais virou o menu das três barrinhas, no alto da tela.','A última aba agora é o seu Perfil, com seus números.','A engrenagem abre as Configurações: backup, sons, tamanho da letra e privacidade.']},
   {id:'n20261216a',d:'2026-12-16',tipo:'att',t:'Ler a Bíblia quando quiser',l:['No menu, em Bíblia, escolha qualquer livro e capítulo para ler fora do plano.','"Continuar de onde você parou" leva ao último capítulo lido.']},
-  {id:'n20261214a',d:'2026-12-14',tipo:'aviso',t:'Dezembro é o período de teste',p:'Use o app à vontade para conhecer as funções. No dia 1º de janeiro de 2027 as leituras marcadas voltam a zero e o plano começa de verdade. Anotações, grifos, livros e o resto continuam.'}
+  {id:'n20261214a',d:'2026-12-14',tipo:'aviso',t:'Dezembro é o período de teste',p:'Use o app à vontade para conhecer as funções. No dia 1º de janeiro de 2027 as leituras marcadas e o XP voltam a zero e o plano começa de verdade. Anotações, grifos, livros e o resto continuam guardados.'}
 ];
 let nvFrom='hoje';
 const nvSeen=()=>{try{return new Set(JSON.parse(localStorage.getItem('cig-nov')||'[]'))}catch(e){return new Set()}};
@@ -4793,7 +4800,7 @@ $('o-list').addEventListener('click',e=>{const b=e.target.closest('button');if(!
 /* ---------- modo de teste e cópia de segurança ---------- */
 {let tx=false;try{tx=localStorage.getItem('cig-testb-x')==='1'}catch(e){}$('h-test').hidden=TI>=0||tx;$('h-test-x').onclick=()=>{$('h-test').hidden=true;try{localStorage.setItem('cig-testb-x','1')}catch(e){}}}
 /* ---------- atualização automática ---------- */
-const APP_V='20261221214949';
+const APP_V='20261221215934';
 async function checkUpd(){
   if(APP_V==='dev'||!/^https?:/.test(location.protocol))return;
   try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const {v}=await r.json();
@@ -4806,6 +4813,16 @@ async function checkUpd(){
   }catch(e){}
 }
 setTimeout(checkUpd,1500);
+/* virada do dia com o app aberto na memória (no iPhone ele costuma ficar): todayS e TI são fixos desde a abertura, então recarrega.
+   Espera se a pessoa estiver digitando, com texto não enviado ou, com o app na frente, lendo. */
+let hidAt=0;
+function viraDia(voltou){if(!booted||ds(new Date())===todayS)return;
+  if(/INPUT|TEXTAREA/.test((document.activeElement||{}).tagName||''))return;
+  if([...document.querySelectorAll('textarea')].some(t=>t.offsetParent&&t.value.trim()&&t.id!=='sh-note'))return;
+  if(!voltou&&document.querySelector('.sheet.on,.modal.on,#tour.on'))return;
+  try{flushNote();saveLocal()}catch(e){}location.reload()}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)hidAt=Date.now();else viraDia(Date.now()-hidAt>6e5)});
+setInterval(()=>{if(!document.hidden)viraDia(false)},30000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkUpd()});
 /* ---------- anúncios de cultos ---------- */
 const ANUNCIOS=[{id:'periodo-de-teste',img:'anuncios/periodo-de-teste.jpg',de:'2026-12-14T00:00:00-03:00',ate:'2026-12-30T10:00:00-03:00'}];
@@ -5071,13 +5088,16 @@ function rOra(){
   el.hidden=false;
 }
 rOra();setInterval(rOra,60000);
+/* backup de dezembro restaurado em 2027: aplica a virada na hora, para as leituras de teste não voltarem nem levarem junto as de janeiro */
+function viraAno(){try{reset27();ajInit()}catch(e){}}
 function reset27(){
   if(TI<0||S.r27)return false;
   const pre=S.days.some(d=>d<'2027-01-01');S.r27=true;
-  if(pre){S.read=[];S.days=S.days.filter(d=>d>='2027-01-01');S.best=0;S.catchN=0;S.skip=0;try{localStorage.removeItem('cig-lv')}catch(e){}}
+  if(pre){S.read=[];S.days=S.days.filter(d=>d>='2027-01-01');S.best=0;S.catchN=0;S.skip=0}
+  const xa=xpTot();S.xp0=xpLista();Object.keys(S.xp0).forEach(k=>S.xp0[k]=S.xp0[k].map(String));try{localStorage.removeItem('cig-lv')}catch(e){}
   S.vd={n:VD_MAX,m:VD_M,uso:null,rec:null,hj:null,usos:[]};S.retro={};S.ilv=[];S.ilDest=null;
   S.pv=(S.pv||[]).filter(x=>x.at>='2027-01-01');const nc=(S.cartas||[]).length;S.cartas=(S.cartas||[]).filter(c=>c.escrita>='2027-01-01');if(S.cartas.length!==nc)save('cartas',100);
-  save('progress',100);return pre;
+  save('progress',100);return pre||xa>0;
 }
 const temDados=()=>S.read.length+S.books.length+S.sermons.length+S.preg.length+S.jej.length+S.goals.length+Object.keys(S.notes).length>0;
 const mesK=()=>'cig-bk-'+todayS.slice(0,7);
@@ -5163,7 +5183,7 @@ async function boot(){
     const names=Object.keys(DOCS);
     const snaps=await Promise.race([Promise.all(names.map(n=>db.doc(`data/users/${uid}/${n}`).get())),new Promise((_,r)=>setTimeout(()=>r(0),10000))]);
     cloud=true;
-    snaps.forEach((s,k)=>{const n=names[k];if(s.exists){const d=s.data();if(n==='progress'){S.read=[...(d.read||[])];S.days=[...(d.days||[])];S.best=d.best||0;S.catchN=d.catchN||0;S.skip=d.skip||0;S.r27=!!d.r27;S.pv=(d.pv||[]).map(x=>({...x}));S.pvSalvos=[...(d.pvSalvos||[])];S.rcSalvos=[...(d.rcSalvos||[])];S.retro=d.retro&&typeof d.retro==='object'?{...d.retro}:{};S.aj=d.aj||null;if(d.vd)S.vd=d.vd;if(d.ini27!==null&&d.ini27!==undefined)S.ini27=d.ini27}if(n==='notes')S.notes={...(d.n||{})};if(n==='books')S.books=(d.list||[]).map(b=>({...b}));if(n==='pulpito')S.preg=(d.list||[]).map(b=>({...b}));if(n==='jejum'){S.jej=(d.list||[]).map(b=>({...b}));S.live=d.live?{...d.live}:null}if(n==='objetivos')S.goals=(d.list||[]).map(b=>({...b}));if(n==='perfil')S.prof={name:d.name||'',full:d.full||'',photo:d.photo||'',life:d.life?{...d.life}:null,bat:d.bat||'',fs:d.fs||18,pers:d.pers||'',persW:d.persW||'',som:d.som!==false,user:d.user||'',genero:d.genero||''};if(n==='grifos')S.hl={...(d.m||{})};if(n==='cartas')S.cartas=(d.list||[]).map(c=>({...c}))}else if(!s.metadata.fromCache){const l=DOCS[n]();const has=n==='progress'?l.read.length||l.days.length:n==='notes'?Object.keys(l.n).length:n==='grifos'?Object.keys(l.m).length:n==='perfil'?l.name||l.photo:(l.list||[]).length||l.live;if(has)push(n)}});
+    snaps.forEach((s,k)=>{const n=names[k];if(s.exists){const d=s.data();if(n==='progress'){S.read=[...(d.read||[])];S.days=[...(d.days||[])];S.best=d.best||0;S.catchN=d.catchN||0;S.skip=d.skip||0;S.r27=!!d.r27;S.pv=(d.pv||[]).map(x=>({...x}));S.pvSalvos=[...(d.pvSalvos||[])];S.rcSalvos=[...(d.rcSalvos||[])];S.retro=d.retro&&typeof d.retro==='object'?{...d.retro}:{};S.aj=d.aj||null;if(d.vd)S.vd=d.vd;if(d.xp0)S.xp0=d.xp0;if(d.ini27!==null&&d.ini27!==undefined)S.ini27=d.ini27}if(n==='notes')S.notes={...(d.n||{})};if(n==='books')S.books=(d.list||[]).map(b=>({...b}));if(n==='pulpito')S.preg=(d.list||[]).map(b=>({...b}));if(n==='jejum'){S.jej=(d.list||[]).map(b=>({...b}));S.live=d.live?{...d.live}:null}if(n==='objetivos')S.goals=(d.list||[]).map(b=>({...b}));if(n==='perfil')S.prof={name:d.name||'',full:d.full||'',photo:d.photo||'',life:d.life?{...d.life}:null,bat:d.bat||'',fs:d.fs||18,pers:d.pers||'',persW:d.persW||'',som:d.som!==false,user:d.user||'',genero:d.genero||''};if(n==='grifos')S.hl={...(d.m||{})};if(n==='cartas')S.cartas=(d.list||[]).map(c=>({...c}))}else if(!s.metadata.fromCache){const l=DOCS[n]();const has=n==='progress'?l.read.length||l.days.length:n==='notes'?Object.keys(l.n).length:n==='grifos'?Object.keys(l.m).length:n==='perfil'?l.name||l.photo:(l.list||[]).length||l.live;if(has)push(n)}});
     try{const ss=await wt(serCol().get(),10000);if(ss){if(ss.docs.length){S.sermons=ss.docs.map(d=>({...d.data(),id:d.id}))}else if(!ss.metadata.fromCache){S.sermons.forEach(x=>pushSer(x.id))}}}catch(e){}
     saveLocal();
   }catch(e){cloud=false}
@@ -5172,7 +5192,7 @@ async function boot(){
   booted=true;setMode();render();fbStart();pushMem();
   gateNext=()=>{
   if(isPainel()){$('modal').classList.remove('on');show('adm');return}
-  if(zerou){try{localStorage.setItem('cig-msg-'+todayS,'1')}catch(e){}const N=nm();modal('inicio',`O plano de 2027 começou${N?', '+N:''}!`,'As leituras marcadas no período de teste foram zeradas. Agora é para valer: um encontro diário com Deus, de uns 15 minutos. Toque em "Ler agora" para começar.','Começar minha jornada',()=>{if(!tourVisto())boasVindas()})}
+  if(zerou){try{localStorage.setItem('cig-msg-'+todayS,'1')}catch(e){}const N=nm();modal('inicio',`O plano de 2027 começou${N?', '+N:''}!`,'As leituras e o XP do período de teste foram zerados, e todos começam juntos. Suas anotações, seus livros e o resto continuam guardados. Agora é para valer: um encontro diário com Deus, de uns 15 minutos. Toque em "Ler agora" para começar.','Começar minha jornada',()=>{if(!tourVisto())boasVindas()})}
   else if(ajNovo)ajAviso(()=>greet());
   else greet();
   /* aviso da retrospectiva agora é o card na tela Hoje (dias 1 a 3) */
