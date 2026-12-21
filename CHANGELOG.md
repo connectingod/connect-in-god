@@ -2,6 +2,10 @@
 
 Registro das mudanças já publicadas, por data. O guia de trabalho fica em `CLAUDE.md`; aqui fica o que já foi feito, para consulta. Cada nova publicação com mudança visível acrescenta uma entrada aqui e um item em `NOVIDADES` no index.html.
 
+## Correção de 20/12/2026 (destaque da Bíblia ilustrada), sem mudança no Firestore
+
+- Relato do Roger: o "Em destaque hoje" trocava a cada ilustração aberta, porque era sorteado entre as não vistas a cada vez que a tela era desenhada. Agora a escolha do dia fica guardada em `S.ilDest` `{d, id}` (aparelho e backup) e só muda no dia seguinte. Nos dias com ilustração na leitura, continua aparecendo a da leitura de hoje.
+
 ## Atualização de 20/12/2026 (gênero no perfil e pedido de oração), COM mudança no Firestore
 
 - Pedido do Roger. Gênero obrigatório (`GN_N`, `gnSet`, `gnGet`, botões `.gn` com `data-gn` M/F): no cadastro (`#m-gn` em `askName`, que agora exige o gênero em qualquer modo), no Perfil (`#pf-gn`, seção renomeada "Nome, gênero e usuário") e para quem já tem conta (`genGarante`: abre `askName(…,'genero')` "Complete seu perfil" depois do login ou 9 s após abrir; não roda para o admin). Fica em `S.prof.genero`, em `DOCS.perfil` e vai para `members.genero` (`pushMem`, nível `memV5`, que volta para `memV4` se as regras ainda não aceitarem). Painel: quadro "Homens e mulheres" (`#ad-gn`, `GN_IC`) com contagem, porcentagem, barra e "ainda não informaram"; linha Gênero na folha da pessoa.

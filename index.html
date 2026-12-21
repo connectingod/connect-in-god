@@ -3640,7 +3640,7 @@ function ilHoje(){if(TI<0||TI>=PLAN.length)return null;let cs=null;try{cs=ajHoje
   return ILORD.find(il=>chs.some(([b,c])=>b===il.b&&il.ch.includes(c)))||null}
 function rIlus(){const vs=ilVistas(),tot=ILUS.length,nv=ILUS.filter(x=>vs.has(x.id)).length;
   let hj=ilHoje(),tag='Da sua leitura de hoje';
-  if(!hj){const pool=ILORD.filter(x=>!vs.has(x.id)),L=pool.length?pool:ILORD,n=Math.floor(now0().getTime()/864e5);hj=L[n%L.length];tag='Em destaque hoje'}
+  if(!hj){const D=S.ilDest;hj=D&&D.d===todayS&&ILUS.find(x=>x.id===D.id);if(!hj){const pool=ILORD.filter(x=>!vs.has(x.id)),L=pool.length?pool:ILORD,n=Math.floor(now0().getTime()/864e5);hj=L[n%L.length];S.ilDest={d:todayS,id:hj.id};saveLocal()}tag='Em destaque hoje'}
   const [l,c,p]=ilTp(hj);
   $('il-top').innerHTML=`<button class="ilh" data-il="${hj.id}" style="--a:${c}"><span class="ilh-th">${ilSvg(hj)}</span><span class="ilh-tx"><span class="ilh-k">${tag}</span><b>${esc(ilG(hj,'t'))}</b><em>${esc(ilG(hj,'sub'))}</em><span class="ilh-f"><span class="ilc-tg">${ilIco(p)}${l}</span><small>${esc(ilG(hj,'ref'))}</small><span class="ilh-go">Ver ${ilIco('<path d="M9 6l6 6-6 6"/>')}</span></span></span></button>
   <div class="ilp"><div><b>${nv}</b> de ${tot} ilustrações vistas</div><div class="ilp-b"><i style="width:${tot?nv/tot*100:0}%"></i></div></div>`;
@@ -4673,7 +4673,7 @@ $('o-list').addEventListener('click',e=>{const b=e.target.closest('button');if(!
 /* ---------- modo de teste e cópia de segurança ---------- */
 {let tx=false;try{tx=localStorage.getItem('cig-testb-x')==='1'}catch(e){}$('h-test').hidden=TI>=0||tx;$('h-test-x').onclick=()=>{$('h-test').hidden=true;try{localStorage.setItem('cig-testb-x','1')}catch(e){}}}
 /* ---------- atualização automática ---------- */
-const APP_V='20261221010134';
+const APP_V='20261221010429';
 async function checkUpd(){
   if(APP_V==='dev'||!/^https?:/.test(location.protocol))return;
   try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const {v}=await r.json();
