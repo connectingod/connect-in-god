@@ -2,6 +2,10 @@
 
 Registro das mudanças já publicadas, por data. O guia de trabalho fica em `CLAUDE.md`; aqui fica o que já foi feito, para consulta. Cada nova publicação com mudança visível acrescenta uma entrada aqui e um item em `NOVIDADES` no index.html.
 
+## Atualização de 21/12/2026 (mensagem vista), sem mudança no Firestore
+
+- Pedido do Roger: quem conta como está o pedido de oração vê "Mensagem vista" em Meus pedidos e recebe um aviso no sininho depois que o admin marca a situação como vista ou faz outra ação no pedido. Uma atualização da situação zera a marca. Novidade `n20261221vi`.
+
 ## Atualização de 21/12/2026 (situação do pedido de oração), COM mudança no Firestore
 
 - Pedido do Roger: quem enviou um pedido de oração pode contar como ele está, em Meus pedidos: Recebi a bênção, O problema cessou, Está melhorando ou Continuem orando, com mensagem opcional de até 500 caracteres. Pode atualizar quando quiser; a nova substitui a anterior. O anônimo continua anônimo.

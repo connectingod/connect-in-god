@@ -4396,6 +4396,7 @@ $('nt-l').addEventListener('keydown',e=>{const b=e.target.closest('.ax-it');if(b
 /* ---------- novidades (sininho) ---------- */
 // Para avisar algo novo: acrescente no topo desta lista e publique. id único; tipo 'att' (atualização) ou 'aviso'.
 const NOVIDADES=[
+  {id:'n20261221vi',d:'2026-12-21',tipo:'att',t:'Saiba quando a sua mensagem foi vista',l:['Quando você conta como está um pedido de oração, aparece "Mensagem vista" em Meus pedidos depois que ela for vista, e chega um aviso no sininho.','Se você enviar uma atualização, a marca volta quando a nova mensagem for vista.']},
   {id:'n20261221st',d:'2026-12-21',tipo:'att',t:'Conte como está o seu pedido de oração',l:['Em Pedido de oração › Meus pedidos, cada pedido tem agora o botão "Contar como está a situação".','Escolha entre Recebi a bênção, O problema cessou, Está melhorando ou Continuem orando e, se quiser, escreva uma mensagem. Só a liderança lê.','Você pode atualizar quando algo mudar. Nos pedidos anônimos, o seu nome continua sem aparecer.']},
   {id:'n20261221xp',d:'2026-12-21',tipo:'att',t:'Todos começam 2027 com XP zerado',l:['Em 1º de janeiro, além das leituras, o XP também volta a zero para todos.','Suas anotações, livros, sermões, jejuns e objetivos continuam guardados. O que você fizer a partir de 1º de janeiro volta a somar XP.','Se o app ficar aberto de um dia para o outro, ele agora atualiza sozinho para o dia certo.']},
   {id:'n20261221rc',d:'2026-12-21',tipo:'att',t:'Divida as leituras atrasadas',l:['Ao usar 2 ou 3 vidas, você não precisa mais ler tudo no mesmo dia. Faça 2 leituras hoje e a sequência continua.','As outras atrasadas você lê no mesmo dia ou divide, 2 leituras por dia, até ficar em dia. A tela Hoje mostra em que dia da recuperação você está.','Se num dia fizer só uma leitura, a que faltar passa para o dia seguinte. Isso pode acontecer uma vez; na segunda, a sequência recomeça.']},
@@ -4621,7 +4622,7 @@ const PO={tm:[],anon:false,ok:false};
 const PO_S=[['bencao','Recebi a bênção','#d99a12','<path d="M12 3.5l2.6 5.3 5.9.9-4.2 4.1 1 5.8L12 16.9l-5.3 2.7 1-5.8-4.2-4.1 5.9-.9z"/>','Ex.: Deus respondeu! Consegui o emprego.'],['cessou','O problema cessou','#22a35a','<circle cx="12" cy="12" r="8.5"/><path d="M8 12.3l2.8 2.8L16 9.6"/>','Ex.: A situação foi resolvida esta semana.'],['melhora','Está melhorando','#3b82f6','<path d="M4 17l5.5-5.5 3.5 3.5L20 8"/><path d="M15 8h5v5"/>','Ex.: Já estou melhor, mas ainda em tratamento.'],['continua','Continuem orando','#8b5cf6','<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>','Ex.: Ainda não mudou. Preciso que continuem orando.']];
 const poS=k=>PO_S.find(x=>x[0]===k)||PO_S[3];
 const poSIc=k=>`<svg viewBox="0 0 24 24" aria-hidden="true">${poS(k)[3]}</svg>`;
-const poSitB=(x,nova)=>x.sit?`<div class="po-sit" style="--c:${poS(x.sit)[2]}"><b>${poSIc(x.sit)}${poS(x.sit)[1]}${nova?'<em>Nova</em>':''}<small>${poData(x.sitAt)}</small></b>${x.sitTx?`<p>${esc(x.sitTx)}</p>`:''}</div>`:'';
+const poSitB=(x,nova)=>x.sit?`<div class="po-sit" style="--c:${poS(x.sit)[2]}"><b>${poSIc(x.sit)}${poS(x.sit)[1]}${nova?'<em>Nova</em>':''}<small>${poData(x.sitAt)}</small></b>${x.sitTx?`<p>${esc(x.sitTx)}</p>`:''}${x.sitV===1?'<span class="po-vi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12.5l4.5 4.5L16 7.5M11.5 16.5l.8.5L21.5 7.5"/></svg>Mensagem vista</span>':''}</div>`:'';
 const PS={id:'',k:'',tx:''};
 const poData=at=>{const d=new Date(at);return `${pad(d.getDate())}/${pad(d.getMonth()+1)}`};
 const poHoje=()=>(S.po||[]).filter(x=>ds(new Date(x.at))===todayS).length;
@@ -4640,7 +4641,7 @@ async function poSitEnvia(){const x=(S.po||[]).find(y=>y.id===PS.id);if(!x||!PS.
   try{r=await Promise.race([F.setDoc(F.doc(F.fs,'oracoes',x.id),d,{merge:true}).then(()=>'ok'),new Promise(z=>setTimeout(()=>z('t'),12000))])}catch(e){r=e&&e.code==='permission-denied'?'regra':'erro'}
   if(r==='regra'){try{const s=await wt(F.getDoc(F.doc(F.fs,'oracoes',x.id)),8000);if(s&&!s.exists())r='fim'}catch(e){}}
   const y=(S.po||[]).find(z=>z.id===x.id);
-  if(r==='ok'||r==='fim'){if(y){if(r==='ok')Object.assign(y,d);else y.st='fim';S.po=[...S.po];saveLocal();clLater()}if(PS.id===x.id)PS.id='';rPoH();poHist();
+  if(r==='ok'||r==='fim'){if(y){if(r==='ok')Object.assign(y,d,{sitV:0});else y.st='fim';S.po=[...S.po];saveLocal();clLater()}if(PS.id===x.id)PS.id='';rPoH();poHist();
     if(r==='fim')return toast('Este pedido já foi encerrado e não recebe mais mensagens.');SOM.play('envio');return toast(d.sit==='bencao'||d.sit==='cessou'?'Enviado. Vamos agradecer a Deus com você.':'Enviado. A liderança vai ver como está.')}
   const g2=$('ps-go');if(g2){g2.disabled=false;g2.textContent='Enviar'}
   toast(r==='regra'?'Não foi possível enviar agora. Tente de novo mais tarde.':'Sem conexão para enviar. Verifique a internet e tente de novo.')}
@@ -4666,13 +4667,15 @@ async function poEnviar(){const tx=$('po-tx').value.trim(),ou=$('po-ou').value.t
   SOM.play('envio');$('po-f').hidden=true;$('po-ok').hidden=false;$('po-sh').scrollTop=0;rPoH();poHist()}
 let poSyncAt=0;
 async function poSync(){const F=FB();if(!F||!fbUser||Date.now()-poSyncAt<20000)return;poSyncAt=Date.now();
-  const L=(S.po||[]).filter(x=>x.st!=='orei'&&x.st!=='fim'&&Date.now()-x.at<120*864e5).slice(0,12);if(!L.length)return;let mud=false;
+  const L=(S.po||[]).filter(x=>x.st!=='fim'&&(x.st!=='orei'||(x.sit&&!x.sitV))&&Date.now()-Math.max(x.at,x.sitAt||0)<120*864e5).slice(0,12);if(!L.length)return;let mud=false;
   await Promise.all(L.map(async x=>{try{const s=await wt(F.getDoc(F.doc(F.fs,'oracoes',x.id)),8000);if(!s)return;const v=s.exists()?s.data():null,n=!v?'fim':v.orei?'orei':['lido','orando','arquivado'].includes(v.status)?v.status:'novo';
-    if(n!==x.st){const era=x.st;x.st=n;mud=true;if(era==='novo'&&n!=='orei'&&n!=='fim')avAdd('po-l-'+x.id,'Seu pedido de oração foi lido',`O pedido que você enviou em ${poData(x.at)} foi lido. Se quiser, você já pode excluí-lo em Pedido de oração › Meus pedidos.`);if(n==='orei')avAdd('po-'+x.id,'Alguém orou por você',`Seu pedido de oração de ${poData(x.at)} foi recebido e alguém orou por você. Quando tiver novidade, conte como está a situação em Pedido de oração › Meus pedidos. Lá você também pode excluir o pedido.`)}}catch(e){}}));
+    /* situação vista (21/12/2026, pedido do Roger): sitV 1 = vista, -1 = pedido apagado antes de ser vista */
+    if(x.sit&&!x.sitV){if(!v){x.sitV=-1;mud=true}else if((v.sitVi||0)>=x.sitAt){x.sitV=1;mud=true;avAdd('po-s-'+x.id+'-'+x.sitAt,'Mensagem vista',`A mensagem que você enviou sobre o seu pedido de oração de ${poData(x.at)} foi vista.`)}}
+    if(n!==x.st&&x.st!=='orei'){const era=x.st;x.st=n;mud=true;if(era==='novo'&&n!=='orei'&&n!=='fim')avAdd('po-l-'+x.id,'Seu pedido de oração foi lido',`O pedido que você enviou em ${poData(x.at)} foi lido. Se quiser, você já pode excluí-lo em Pedido de oração › Meus pedidos.`);if(n==='orei')avAdd('po-'+x.id,'Alguém orou por você',`Seu pedido de oração de ${poData(x.at)} foi recebido e alguém orou por você. Quando tiver novidade, conte como está a situação em Pedido de oração › Meus pedidos. Lá você também pode excluir o pedido.`)}}catch(e){}}));
   if(mud){S.po=[...S.po];saveLocal();clLater();rPoH();if($('po-sh').classList.contains('on')&&!PS.id)poHist()}}
 /* excluir um pedido enviado (21/12/2026, pedido do Roger): só depois de lido; sai só da conta da pessoa, o documento continua no painel do admin */
 function poTira(id){S.po=(S.po||[]).filter(x=>x.id!==id);saveLocal();clLater();
-  try{localStorage.setItem('cig-avisos',JSON.stringify(avLer().filter(a=>a.id!=='po-'+id&&a.id!=='po-l-'+id)))}catch(e){}
+  try{localStorage.setItem('cig-avisos',JSON.stringify(avLer().filter(a=>a.id!=='po-'+id&&a.id!=='po-l-'+id&&!String(a.id).startsWith('po-s-'+id+'-'))))}catch(e){}
   nvBadge();rPoH();poHist();toast('Pedido excluído')}
 function poExclui(id){const x=(S.po||[]).find(y=>y.id===id);if(x&&poPodeEx(x))poTira(id)}
 $('po-hist').addEventListener('input',e=>{if(e.target.id==='ps-tx'){PS.tx=e.target.value;$('ps-cn').textContent=PS.tx.length+'/500'}});
@@ -4732,7 +4735,7 @@ async function poApaga(id){const F=FB();if(!F||!isAdm)return;let ok=false;try{ok
 const poClique=async e=>{const b=e.target.closest('[data-poa]');if(!b)return;const id=b.dataset.pid,r=poRows.find(x=>x.id===id);if(!r)return;const a=b.dataset.poa,st=r.status||'novo';
   if(a==='ex')return modal('cf_lixo','Excluir este pedido?',`O pedido ${r.anon?'anônimo':'de '+(r.nome||'')} será apagado para sempre. Quem enviou passa a ver o pedido como ${r.orei?'"Alguém orou por você"':'"Encerrado"'}.`,'Excluir',()=>poApaga(id),true);
   b.disabled=true;
-  if(a==='visto'){if(await poAtual(id,{}))toast('Situação marcada como vista')}
+  if(a==='visto'){if(await poAtual(id,{}))toast('Marcada como vista. A pessoa será avisada.')}
   else if(a==='lido'){if(await poAtual(id,{status:'lido'}))toast('Marcado como lido. A pessoa será avisada.')}
   else 
   if(a==='orei'){if(r.orei){b.disabled=false;return toast('Este pedido já está marcado como orado.')}if(await poAtual(id,{orei:true,oreiAt:Date.now(),status:st==='arquivado'?st:'orando'}))toast('Marcado. A pessoa verá que alguém orou por ela.')}
@@ -4829,7 +4832,7 @@ $('o-list').addEventListener('click',e=>{const b=e.target.closest('button');if(!
 /* ---------- modo de teste e cópia de segurança ---------- */
 {let tx=false;try{tx=localStorage.getItem('cig-testb-x')==='1'}catch(e){}$('h-test').hidden=TI>=0||tx;$('h-test-x').onclick=()=>{$('h-test').hidden=true;try{localStorage.setItem('cig-testb-x','1')}catch(e){}}}
 /* ---------- atualização automática ---------- */
-const APP_V='20261221220926';
+const APP_V='20261221222727';
 async function checkUpd(){
   if(APP_V==='dev'||!/^https?:/.test(location.protocol))return;
   try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const {v}=await r.json();
@@ -5341,6 +5344,7 @@ body::after{content:"";position:fixed;left:0;right:0;bottom:0;height:calc(84px +
 .po-st{flex:none;display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:800;padding:3px 9px;border-radius:999px;background:color-mix(in srgb,var(--ink) 8%,transparent);color:var(--mute)}.po-st svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:2.2}
 .po-st.s-o{background:color-mix(in srgb,#6d3bd8 15%,transparent);color:#8b5cf6}.po-st.s-g{background:rgba(224,162,28,.18);color:#d99a12}
 .po-sit{margin:10px 0;padding:10px 12px;border-radius:14px;border-left:4px solid var(--c);background:color-mix(in srgb,var(--c) 11%,transparent)}.po-sit b{display:flex;align-items:center;gap:7px;font:800 14px/1.25 Outfit,sans-serif;color:color-mix(in srgb,var(--c) 75%,var(--ink))}.po-sit b svg{flex:none;width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}.po-sit b small{margin-left:auto;font-weight:600;font-size:12.5px;color:var(--mute)}.po-sit em{font-style:normal;font-size:11px;padding:2px 8px;border-radius:999px;background:#6d3bd8;color:#fff}.po-it .po-sit p,.apo-it .po-sit p{margin:6px 0 0;font:15px/1.5 Outfit,sans-serif}
+.po-vi{display:flex;align-items:center;gap:5px;margin-top:8px;font:700 12.5px Outfit,sans-serif;color:var(--ok)}.po-vi svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .po-sb{display:block;width:100%;margin-top:10px;min-height:44px;border-radius:14px;border:1.5px solid #7c4dff;background:transparent;color:#8b5cf6;font:700 14.5px Outfit,sans-serif}.po-sc{border-color:var(--line);color:var(--mute)}
 .po-sf{margin-top:12px;border-top:1px solid var(--line)}#ps-tx{width:100%;box-sizing:border-box;resize:vertical;min-height:88px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:16px;padding:12px 14px;font:16px/1.5 Outfit,sans-serif}
 .po-nt{font-size:12.5px;color:var(--mute);margin:10px 2px 0;line-height:1.4}
