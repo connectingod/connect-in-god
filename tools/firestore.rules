@@ -209,18 +209,14 @@ service cloud.firestore {
         && request.resource.data.data is string
         && request.resource.data.data.size() < 1000000;
     }
-    // pedidos de oração (20/12/2026): anônimo não guarda nada de quem enviou; só o admin lista e muda.
-    // 21/12/2026: status 'lido'; quem enviou pode apagar depois de lido (com nome: só o dono; anônimo: quem tem o id, que só o aparelho dele guarda).
+    // pedidos de oração (20/12/2026): anônimo não guarda nada de quem enviou; só o admin lista, muda e apaga.
+    // 21/12/2026: status 'lido'.
     // resource == null: pedido que já foi apagado (o app de quem enviou precisa saber que ele não existe mais)
     match /oracoes/{id} {
       allow get: if request.auth != null
         && (isAdmin() || resource == null || resource.data.anon == true || resource.data.get('uid', '') == request.auth.uid);
       allow list: if isAdmin();
-      allow delete: if isAdmin()
-        || (request.auth != null
-          && (resource == null
-            || (resource.data.status != 'novo'
-              && (resource.data.anon == true || resource.data.get('uid', '') == request.auth.uid))));
+      allow delete: if isAdmin();
       allow create: if request.auth != null
         && !bloqueado()
         && request.resource.data.keys().hasOnly(['temas','outro','texto','anon','at','status','uid','nome','apelido','user'])

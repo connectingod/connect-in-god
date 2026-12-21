@@ -2,6 +2,10 @@
 
 Registro das mudanças já publicadas, por data. O guia de trabalho fica em `CLAUDE.md`; aqui fica o que já foi feito, para consulta. Cada nova publicação com mudança visível acrescenta uma entrada aqui e um item em `NOVIDADES` no index.html.
 
+## Correção de 21/12/2026 (exclusão do pedido de oração por quem enviou), COM mudança no Firestore
+
+- Pedido do Roger: quando quem enviou exclui o pedido, ele sai só da conta da pessoa e continua no painel. A primeira versão apagava também no servidor. O app avisa isso na confirmação. As regras voltaram a permitir exclusão em `oracoes` só para o admin; continuam o status `lido` e a leitura de pedido já apagado.
+
 ## Atualização de 21/12/2026 (vidas por mês e pedidos de oração), COM mudança no Firestore
 
 - Vidas, pedido do Roger: 3 por mês, renovadas na virada do mês, sem acumular. Dá para usar 1, 2 ou 3 de uma vez, conforme os dias seguidos sem ler. Continua valendo ler no mesmo dia as leituras perdidas e a de hoje, e o desconto só acontece ao concluir. Saiu a recuperação de 1 vida a cada 30 dias seguidos. Na atualização, todos ficam com 3 em dezembro. Passo a passo (`TOUR`) atualizado.

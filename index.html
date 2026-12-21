@@ -4355,7 +4355,7 @@ $('nt-l').addEventListener('keydown',e=>{const b=e.target.closest('.ax-it');if(b
 // Para avisar algo novo: acrescente no topo desta lista e publique. id único; tipo 'att' (atualização) ou 'aviso'.
 const NOVIDADES=[
   {id:'n20261221vd',d:'2026-12-21',tipo:'att',t:'3 vidas todo mês',l:['Agora você tem 3 vidas por mês. Na virada do mês elas voltam a 3, sem acumular.','Ficou 1 dia sem ler? Use 1 vida. Ficou 2 ou 3 dias seguidos? Use 2 ou 3 vidas de uma vez.','Para manter a sequência, leia no mesmo dia as leituras perdidas e a de hoje, até a meia-noite. As vidas só são descontadas quando você concluir.']},
-  {id:'n20261221po',d:'2026-12-21',tipo:'att',t:'Exclua seus pedidos de oração',l:['Você agora recebe um aviso no sininho quando o seu pedido de oração for lido.','Depois de lido, ou quando alguém orar por você, dá para excluir o pedido em Pedido de oração › Meus pedidos. Ele sai do seu perfil e da lista de quem ora.']},
+  {id:'n20261221po',d:'2026-12-21',tipo:'att',t:'Exclua seus pedidos de oração',l:['Você agora recebe um aviso no sininho quando o seu pedido de oração for lido.','Depois de lido, ou quando alguém orar por você, dá para excluir o pedido em Pedido de oração › Meus pedidos. Ele sai só da sua conta; a liderança continua com o pedido para orar por você.']},
   {id:'n20261221pg',d:'2026-12-21',tipo:'att',t:'Perfil completo logo ao abrir',l:['Se faltar o seu gênero ou o seu nome de usuário (@), o app pede assim que abre, antes de qualquer outra mensagem, e também quando você volta para o app. Preencha e toque em Salvar para continuar.']},
   {id:'n20261221an',d:'2026-12-21',tipo:'att',t:'Minhas anotações de cara nova',l:['A tela mostra agora só as anotações das leituras do plano, separadas por livro da Bíblia, com a data em destaque. As anotações dos sermões continuam no Púlpito.','Com anotações em vários livros, aparece no topo um atalho para ir direto a cada livro.','Toque em uma anotação para abrir a leitura daquele dia.']},
   {id:'n20261220gn',d:'2026-12-20',tipo:'att',t:'Correção no pedido de gênero',l:['A janela "Complete seu perfil" agora mostra as opções Masculino e Feminino. Antes, as opções não apareciam e a janela voltava ao tocar em Salvar. Escolha uma e toque em Salvar.']},
@@ -4578,7 +4578,7 @@ function rPoH(){const e=$('h-po');if(!e)return;const u=(S.po||[])[0];
   const st=u&&Date.now()-u.at<30*864e5?poSt(u):null;
   e.innerHTML=`<span class="po-dec" aria-hidden="true"></span><span class="po-hi">${PO_MAOS}</span><span class="po-ht"><small>Pedido de oração</small><b>Podemos orar por você?</b><em>Conte o seu pedido, com o seu nome ou de forma anônima.</em>${st?`<span class="po-last s-${st[0]}">Seu pedido de ${poData(u.at)}: ${st[1]}</span>`:''}</span><span class="po-go">Fazer pedido</span>`}
 const poPodeEx=x=>!!x.st&&x.st!=='novo';
-function poHist(){const L=S.po||[];$('po-hist').innerHTML=L.length?'<h4 class="po-h4">Meus pedidos</h4>'+L.map(x=>{const st=poSt(x);return `<div class="po-it"><div class="po-ith"><span class="po-tgs">${x.temas.map(k=>{const t=poT(k);return `<i style="--c:${t[2]}">${k==='outros'&&x.outro?esc(x.outro):t[1]}</i>`}).join('')}</span><span class="po-st s-${st[0]}">${st[0]==='g'?poSvg('cura'):''}${st[1]}</span></div><p>${esc(x.texto)}</p><small>${poData(x.at)} · ${x.anon?'Anônimo':'Com o seu nome'}</small>${poPodeEx(x)?`<button type="button" class="po-ex" data-poex="${esc(x.id)}">Excluir pedido</button>`:'<small class="po-exn">Você poderá excluir depois que o pedido for lido.</small>'}</div>`}).join('')+'<p class="po-nt">Seus pedidos ficam guardados neste celular e no seu backup Google. Aqui você acompanha o andamento: Enviado, Lido, Em oração ou Alguém orou por você. Depois de lido, você pode excluir o pedido quando quiser: ele sai do seu perfil e também da lista de quem ora.</p>':''}
+function poHist(){const L=S.po||[];$('po-hist').innerHTML=L.length?'<h4 class="po-h4">Meus pedidos</h4>'+L.map(x=>{const st=poSt(x);return `<div class="po-it"><div class="po-ith"><span class="po-tgs">${x.temas.map(k=>{const t=poT(k);return `<i style="--c:${t[2]}">${k==='outros'&&x.outro?esc(x.outro):t[1]}</i>`}).join('')}</span><span class="po-st s-${st[0]}">${st[0]==='g'?poSvg('cura'):''}${st[1]}</span></div><p>${esc(x.texto)}</p><small>${poData(x.at)} · ${x.anon?'Anônimo':'Com o seu nome'}</small>${poPodeEx(x)?`<button type="button" class="po-ex" data-poex="${esc(x.id)}">Excluir pedido</button>`:'<small class="po-exn">Você poderá excluir depois que o pedido for lido.</small>'}</div>`}).join('')+'<p class="po-nt">Seus pedidos ficam guardados neste celular e no seu backup Google. Aqui você acompanha o andamento: Enviado, Lido, Em oração ou Alguém orou por você. Depois de lido, você pode excluir o pedido quando quiser: ele sai só da sua conta, e a liderança continua com ele para orar por você.</p>':''}
 function poTemas(){$('po-tm').innerHTML=PO_T.map(([k,l,c])=>`<button type="button" class="po-t${PO.tm.includes(k)?' on':''}" data-pt="${k}" style="--c:${c}" aria-pressed="${PO.tm.includes(k)}">${poSvg(k)}<span>${l}</span></button>`).join('');$('po-ow').hidden=!PO.tm.includes('outros')}
 function poAnon(){$('po-an').classList.toggle('on',PO.anon);$('po-an').setAttribute('aria-checked',PO.anon);$('po-an-s').textContent=PO.anon?'Seu nome não será enviado. Quem recebe vê só os temas e o pedido.':'Quem recebe vê seu nome junto com o pedido.'}
 function poCnt(){const n=$('po-tx').value.trim().length;$('po-cn').textContent=`${$('po-tx').value.length}/1000`;$('po-go').disabled=n<5||!PO.tm.length||(!S.poCons&&!$('po-cs').checked)}
@@ -4605,18 +4605,13 @@ async function poSync(){const F=FB();if(!F||!fbUser||Date.now()-poSyncAt<20000)r
   await Promise.all(L.map(async x=>{try{const s=await wt(F.getDoc(F.doc(F.fs,'oracoes',x.id)),8000);if(!s)return;const v=s.exists()?s.data():null,n=!v?'fim':v.orei?'orei':['lido','orando','arquivado'].includes(v.status)?v.status:'novo';
     if(n!==x.st){const era=x.st;x.st=n;mud=true;if(era==='novo'&&n!=='orei'&&n!=='fim')avAdd('po-l-'+x.id,'Seu pedido de oração foi lido',`O pedido que você enviou em ${poData(x.at)} foi lido. Se quiser, você já pode excluí-lo em Pedido de oração › Meus pedidos.`);if(n==='orei')avAdd('po-'+x.id,'Alguém orou por você',`Seu pedido de oração de ${poData(x.at)} foi recebido e alguém orou por você. Se quiser, você já pode excluí-lo em Pedido de oração › Meus pedidos.`)}}catch(e){}}));
   if(mud){S.po=[...S.po];saveLocal();clLater();rPoH();if($('po-sh').classList.contains('on'))poHist()}}
-/* excluir um pedido enviado (21/12/2026, pedido do Roger): só depois de lido; apaga no servidor e no perfil */
+/* excluir um pedido enviado (21/12/2026, pedido do Roger): só depois de lido; sai só da conta da pessoa, o documento continua no painel do admin */
 function poTira(id){S.po=(S.po||[]).filter(x=>x.id!==id);saveLocal();clLater();
   try{localStorage.setItem('cig-avisos',JSON.stringify(avLer().filter(a=>a.id!=='po-'+id&&a.id!=='po-l-'+id)))}catch(e){}
   nvBadge();rPoH();poHist();toast('Pedido excluído')}
-async function poExclui(id){const x=(S.po||[]).find(y=>y.id===id);if(!x||!poPodeEx(x))return;if(x.st==='fim')return poTira(id);
-  const F=FB();if(!F||!fbUser)return toast('Sem conexão com o servidor. Verifique a internet e tente de novo.');let r='';
-  try{r=await Promise.race([F.deleteDoc(F.doc(F.fs,'oracoes',id)).then(()=>'ok'),new Promise(z=>setTimeout(()=>z('t'),12000))])}catch(e){r=e&&e.code==='permission-denied'?'regra':'erro'}
-  if(r==='ok')return poTira(id);
-  if(r==='regra')return modal('cf_lixo','Não foi possível apagar no servidor','O pedido continua na lista de quem ora. Quer tirar só do seu perfil?','Tirar do meu perfil',()=>poTira(id),true);
-  toast('Sem conexão para excluir. Verifique a internet e tente de novo.')}
+function poExclui(id){const x=(S.po||[]).find(y=>y.id===id);if(x&&poPodeEx(x))poTira(id)}
 $('po-hist').addEventListener('click',e=>{const b=e.target.closest('[data-poex]');if(!b)return;const id=b.dataset.poex;
-  modal('cf_lixo','Excluir este pedido?','Ele sai do seu perfil e da lista de quem ora por você. Não dá para desfazer.','Excluir',()=>poExclui(id),true)});
+  modal('cf_lixo','Excluir este pedido?','Ele sai só da sua conta. A liderança continua com o pedido para orar por você, mas você não acompanha mais o andamento. Não dá para desfazer.','Excluir',()=>poExclui(id),true)});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)poSync()});
 $('h-po').onclick=poAbre;
 $('po-x').onclick=$('po-ok-x').onclick=()=>$('po-sh').classList.remove('on');
@@ -4761,7 +4756,7 @@ $('o-list').addEventListener('click',e=>{const b=e.target.closest('button');if(!
 /* ---------- modo de teste e cópia de segurança ---------- */
 {let tx=false;try{tx=localStorage.getItem('cig-testb-x')==='1'}catch(e){}$('h-test').hidden=TI>=0||tx;$('h-test-x').onclick=()=>{$('h-test').hidden=true;try{localStorage.setItem('cig-testb-x','1')}catch(e){}}}
 /* ---------- atualização automática ---------- */
-const APP_V='20261221213508';
+const APP_V='20261221213652';
 async function checkUpd(){
   if(APP_V==='dev'||!/^https?:/.test(location.protocol))return;
   try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const {v}=await r.json();
