@@ -2,6 +2,10 @@
 
 Registro das mudanças já publicadas, por data. O guia de trabalho fica em `CLAUDE.md`; aqui fica o que já foi feito, para consulta. Cada nova publicação com mudança visível acrescenta uma entrada aqui e um item em `NOVIDADES` no index.html.
 
+## Ajuste de 21/12/2026 (Minhas anotações por livro), sem mudança no Firestore
+
+- Pedido do Roger: as anotações passaram a ser divididas por livro da Bíblia, e não por mês, na ordem da Bíblia (Gênesis primeiro). O dia do plano que pega dois livros (ex.: "Gênesis 49–50 · Êxodo 1–2") fica no livro em que a leitura começa (`PLAN[i][0][0]`), sem repetir. Cada divisão mostra o nome do livro e a contagem (`.ax-m`, `id="ax-b<livro>"`, `scroll-margin-top` para não ficar sob a barra fixa). Com 4 livros ou mais, uma fileira rolável de atalhos (`.ax-ch`, `data-axb`) leva direto a cada livro. A busca filtra e os atalhos seguem o resultado. Novidade `n20261221an` atualizada.
+
 ## Atualização de 21/12/2026 (Minhas anotações), sem mudança no Firestore
 
 - Pedido do Roger: a tela Minhas anotações (`#v-notas`, `rNotas`) deixou de mostrar as anotações dos sermões, que já ficam no Púlpito. Saíram os filtros Todas, Leituras e Sermões (`#nt-f`, `ntF`). O texto do atalho no menu passou a dizer "nas leituras do plano".

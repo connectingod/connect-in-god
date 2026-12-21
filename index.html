@@ -231,7 +231,11 @@ html.blq-on,html.blq-on body{overflow:hidden}
   .ax-sb svg{flex:none;width:20px;height:20px;fill:none;stroke:var(--mute);stroke-width:2;stroke-linecap:round}
   .ax-sb input{flex:1;min-width:0;border:0!important;background:none!important;padding:0!important;margin:0;min-height:48px;box-shadow:none!important;font:inherit;font-size:16px;color:var(--ink);outline:0}
   .ax-c{margin:10px 2px 4px;font-size:13.5px;font-weight:700;color:var(--mute)}
-  .ax-m{margin:18px 2px 10px;font-size:12.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--hot)}
+  .ax-m{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:20px 2px 10px;font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--hot);scroll-margin-top:84px}
+  .ax-m span{font-size:12px;font-weight:700;letter-spacing:0;text-transform:none;color:var(--mute)}
+  .ax-ch{display:flex;gap:8px;overflow-x:auto;margin:12px -20px 4px;padding:2px 20px 6px;scrollbar-width:none;-webkit-overflow-scrolling:touch}.ax-ch::-webkit-scrollbar{display:none}
+  .ax-ch button{flex:none;display:inline-flex;align-items:center;gap:7px;min-height:38px;padding:0 13px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:700 14px Outfit,sans-serif;cursor:pointer}
+  .ax-ch button i{font-style:normal;font-size:12px;min-width:20px;height:20px;padding:0 6px;border-radius:999px;display:inline-grid;place-items:center;background:color-mix(in srgb,var(--hot) 16%,transparent);color:var(--hot)}
   .ax-it{display:flex;align-items:flex-start;gap:14px;width:100%;padding:14px 12px 14px 14px;margin-bottom:10px;border-radius:20px;background:var(--card);border:1px solid var(--line);cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .15s,border-color .2s}
   .ax-it:active{transform:scale(.985)}.ax-it:focus-visible{outline:2px solid var(--hot);outline-offset:2px}
   .ax-dt{flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;width:50px;height:56px;border-radius:14px;background:color-mix(in srgb,var(--hot) 14%,transparent);color:var(--hot);line-height:1}
@@ -4305,28 +4309,30 @@ function capaAbre(v){$('pf-capas').hidden=!v;$('pf-capa-bt').setAttribute('aria-
 $('pf-capa-bt').addEventListener('click',()=>capaAbre($('pf-capas').hidden));
 
 /* ---------- minhas anotações ---------- */
-/* Minhas anotações (21/12/2026, pedido do Roger): só as anotações das leituras do plano; as dos sermões ficam no Púlpito. Agrupadas por mês, mais recentes primeiro. */
+/* Minhas anotações (21/12/2026, pedido do Roger): só as anotações das leituras do plano; as dos sermões ficam no Púlpito. Agrupadas por livro da Bíblia, na ordem da Bíblia (o dia que pega dois livros fica no livro em que começa), com atalho por livro a partir de 4 livros. */
 const AX_MS=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
 function rNotas(){const q=$('nt-q').value.trim().toLowerCase();const it=[];
   Object.keys(S.notes).forEach(k=>{const i=+k,t=S.notes[k];if(!t||!String(t).trim()||isNaN(i)||!PLAN[i])return;it.push({i,d:dayDate(i),b:label(i),t:String(t).trim()})});
-  it.sort((a,b)=>b.i-a.i);
+  it.sort((a,b)=>a.i-b.i);
   const L=q?it.filter(x=>(x.b+' '+x.t).toLowerCase().includes(q)):it;
   const mk=v=>{let h=esc(v);if(q){const r=new RegExp(esc(q).replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'gi');h=h.replace(r,m=>`<mark>${m}</mark>`)}return h};
   $('nt-c').textContent=it.length?(q?`${L.length} ${L.length===1?'anotação encontrada':'anotações encontradas'}`:`${it.length} ${it.length===1?'anotação':'anotações'}`):'';
   $('nt-q').closest('.ax-sb').hidden=!it.length;
   if(!L.length){$('nt-l').innerHTML=it.length?`<div class="ax-vz"><p>Nenhuma anotação encontrada para essa busca.</p></div>`:`<div class="ax-vz"><span class="ax-vi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg></span><b>Nenhuma anotação ainda</b><p>No fim de cada leitura do dia há um espaço para anotar o que Deus falou com você. Tudo aparece aqui.</p><button type="button" class="btn hot" id="ax-go">Ir para a leitura de hoje</button></div>`;const g=$('ax-go');if(g)g.onclick=()=>show('hoje');return}
-  let h='',mes=-1;L.forEach(x=>{const m=x.d.getMonth();if(m!==mes){mes=m;h+=`<p class="ax-m">${MESES[m]} de 2027</p>`}
-    h+=`<div class="ax-it" role="button" tabindex="0" data-ntd="${x.i}"><span class="ax-dt"><b>${x.d.getDate()}</b><small>${AX_MS[m]}</small></span><span class="ax-bd"><small>Dia ${x.i+1} de 365</small><b>${esc(x.b)}</b><p>${mk(x.t)}</p></span><svg class="ax-ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></div>`});
+  const G=[];L.forEach(x=>{const lb=PLAN[x.i][0][0];let g=G.at(-1);if(!g||g.b!==lb){g={b:lb,l:[]};G.push(g)}g.l.push(x)});
+  let h=G.length>=4?`<div class="ax-ch" role="navigation" aria-label="Ir para o livro">${G.map(g=>`<button type="button" data-axb="${g.b}">${esc(NAMES[g.b])}<i>${g.l.length}</i></button>`).join('')}</div>`:'';
+  G.forEach(g=>{h+=`<p class="ax-m" id="ax-b${g.b}">${esc(NAMES[g.b])}<span>${g.l.length} ${g.l.length===1?'anotação':'anotações'}</span></p>`;g.l.forEach(x=>{const m=x.d.getMonth();
+    h+=`<div class="ax-it" role="button" tabindex="0" data-ntd="${x.i}"><span class="ax-dt"><b>${x.d.getDate()}</b><small>${AX_MS[m]}</small></span><span class="ax-bd"><small>Dia ${x.i+1} de 365</small><b>${esc(x.b)}</b><p>${mk(x.t)}</p></span><svg class="ax-ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></div>`})});
   $('nt-l').innerHTML=h}
 $('nt-q').addEventListener('input',rNotas);
 const axAbre=async b=>{await openDay(+b.dataset.ntd);setTimeout(()=>{const n=$('sh-note');if(n)n.scrollIntoView({block:'center'})},350)};
-$('nt-l').addEventListener('click',e=>{const b=e.target.closest('.ax-it');if(b)axAbre(b)});
+$('nt-l').addEventListener('click',e=>{const c=e.target.closest('[data-axb]');if(c){const t=$('ax-b'+c.dataset.axb);if(t)t.scrollIntoView({behavior:'smooth',block:'start'});return}const b=e.target.closest('.ax-it');if(b)axAbre(b)});
 $('nt-l').addEventListener('keydown',e=>{const b=e.target.closest('.ax-it');if(b&&(e.key==='Enter'||e.key===' ')){e.preventDefault();axAbre(b)}});
 
 /* ---------- novidades (sininho) ---------- */
 // Para avisar algo novo: acrescente no topo desta lista e publique. id único; tipo 'att' (atualização) ou 'aviso'.
 const NOVIDADES=[
-  {id:'n20261221an',d:'2026-12-21',tipo:'att',t:'Minhas anotações de cara nova',l:['A tela mostra agora só as anotações das leituras do plano, separadas por mês, com a data em destaque. As anotações dos sermões continuam no Púlpito.','Toque em uma anotação para abrir a leitura daquele dia.']},
+  {id:'n20261221an',d:'2026-12-21',tipo:'att',t:'Minhas anotações de cara nova',l:['A tela mostra agora só as anotações das leituras do plano, separadas por livro da Bíblia, com a data em destaque. As anotações dos sermões continuam no Púlpito.','Com anotações em vários livros, aparece no topo um atalho para ir direto a cada livro.','Toque em uma anotação para abrir a leitura daquele dia.']},
   {id:'n20261220gn',d:'2026-12-20',tipo:'att',t:'Correção no pedido de gênero',l:['A janela "Complete seu perfil" agora mostra as opções Masculino e Feminino. Antes, as opções não apareciam e a janela voltava ao tocar em Salvar. Escolha uma e toque em Salvar.']},
   {id:'n20261220ib',d:'2026-12-20',tipo:'att',t:'Ilustração dentro da leitura mais visível',l:['Quando a leitura do dia tem uma ilustração, o botão agora mostra uma miniatura do desenho, a cor do tipo e uma seta para tocar.','Depois de ver, ele mostra um sinal de visto.']},
   {id:'n20261220iv',d:'2026-12-20',tipo:'att',t:'Ilustrações vistas no plano de leitura',l:['Na Bíblia ilustrada, o contador agora mostra as ilustrações vistas no plano de leitura: contam as que você abre pelo botão que aparece na leitura do dia.','Abrir pela lista continua livre, mas não conta. O contador começou do zero e zera de novo em 1º de janeiro, junto com as leituras do período de teste.']},
@@ -4701,7 +4707,7 @@ $('o-list').addEventListener('click',e=>{const b=e.target.closest('button');if(!
 /* ---------- modo de teste e cópia de segurança ---------- */
 {let tx=false;try{tx=localStorage.getItem('cig-testb-x')==='1'}catch(e){}$('h-test').hidden=TI>=0||tx;$('h-test-x').onclick=()=>{$('h-test').hidden=true;try{localStorage.setItem('cig-testb-x','1')}catch(e){}}}
 /* ---------- atualização automática ---------- */
-const APP_V='20261221031328';
+const APP_V='20261221033132';
 async function checkUpd(){
   if(APP_V==='dev'||!/^https?:/.test(location.protocol))return;
   try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const {v}=await r.json();
