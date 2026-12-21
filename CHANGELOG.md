@@ -2,6 +2,13 @@
 
 Registro das mudanças já publicadas, por data. O guia de trabalho fica em `CLAUDE.md`; aqui fica o que já foi feito, para consulta. Cada nova publicação com mudança visível acrescenta uma entrada aqui e um item em `NOVIDADES` no index.html.
 
+## Atualização de 21/12/2026 (Minhas anotações), sem mudança no Firestore
+
+- Pedido do Roger: a tela Minhas anotações (`#v-notas`, `rNotas`) deixou de mostrar as anotações dos sermões, que já ficam no Púlpito. Saíram os filtros Todas, Leituras e Sermões (`#nt-f`, `ntF`). O texto do atalho no menu passou a dizer "nas leituras do plano".
+- Visual novo: frase curta abaixo do título (`.ax-in`), busca com ícone de lupa e borda laranja ao digitar (`.ax-sb`), contador, divisões por mês ("Fevereiro de 2027", `.ax-m`), mais recentes primeiro, e card `.ax-it` com a data em destaque (dia e mês abreviado, `.ax-dt`), "Dia N de 365", o trecho do plano, até 3 linhas da anotação em Literata e seta. Tela vazia com ícone, explicação e botão "Ir para a leitura de hoje" (`.ax-vz`, `#ax-go`); a busca some quando não há anotação.
+- Correção junto: no iPhone o card antigo, um `<button>` com parágrafo `-webkit-box`, punha rótulo, título e texto lado a lado. O card novo é um `div` com `role="button"` (abre com toque, Enter ou espaço).
+- As regras `.nt-it` continuam no CSS porque as notificações do sininho (`ntHtml`) usam a mesma classe. Novidade `n20261221an`.
+
 ## Correção de 20/12/2026 (janela de gênero sem as opções), sem mudança no Firestore
 
 - Um usuário ficou preso na janela "Complete seu perfil": ela pedia o gênero, mas as opções não apareciam, e Salvar só reabria a janela. Causa: `modal()` esconde `#m-names` quando o título não está na lista de títulos de cadastro, e "Complete seu perfil" (usado por `genGarante`) não estava. Correção: título incluído na expressão de `modal()`; no modo `genero`, `askName` põe a classe `.so-g` em `#m-names`, que mostra só o gênero (os outros campos já vêm preenchidos e ficam ocultos, com `!important` porque os rótulos têm `display:block` no próprio HTML). Novidade `n20261220gn`.

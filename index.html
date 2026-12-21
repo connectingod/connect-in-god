@@ -217,15 +217,35 @@ html.blq-on,html.blq-on body{overflow:hidden}
   #fv.on{display:flex}#fv img{max-width:100%;max-height:calc(100% - 80px);object-fit:contain;border-radius:10px}
   #fv .row{margin-top:14px;justify-content:center}
   .prg-fo{display:flex;gap:10px;margin-top:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}.prg-fo .fth{flex:0 0 auto;width:auto;height:150px;aspect-ratio:auto;scroll-snap-align:start}.prg-fo .fth img{height:150px;width:auto;max-width:78vw}
-  /* anotações */
+  /* .nt-it: usado pelas notificações do sininho (ntHtml) */
   .nt-it{display:block;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--hot);border-radius:18px;padding:14px 16px;margin-bottom:10px;color:inherit;font:inherit;cursor:pointer}
   .nt-it.s{border-left-color:var(--sun)}
   .nt-it small{display:block;font-size:12.5px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--mute)}
   .nt-it b{display:block;font-size:16.5px;line-height:1.3;margin:3px 0 6px}
   .nt-it p{margin:0;font:15px/1.55 Literata,Georgia,serif;white-space:pre-wrap;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
   .nt-it mark{background:color-mix(in srgb,var(--sun) 55%,transparent);color:inherit;border-radius:3px}
-  .nt-f{display:flex;gap:8px;margin:0 0 14px}.nt-f button{flex:1;min-height:44px;border-radius:999px;border:2px solid var(--line);background:var(--card);font-weight:700;font-size:14.5px;color:var(--ink)}
-  .nt-f button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+  /* anotações (21/12/2026) */
+  .ax-in{margin:-6px 0 16px;color:var(--mute);font-size:15px}
+  .ax-sb{display:flex;align-items:center;gap:10px;min-height:50px;padding:0 16px;margin-bottom:6px;border-radius:16px;background:var(--card);border:1.5px solid var(--line);transition:border-color .2s,box-shadow .2s}
+  .ax-sb:focus-within{border-color:var(--hot);box-shadow:0 0 0 4px color-mix(in srgb,var(--hot) 16%,transparent)}
+  .ax-sb svg{flex:none;width:20px;height:20px;fill:none;stroke:var(--mute);stroke-width:2;stroke-linecap:round}
+  .ax-sb input{flex:1;min-width:0;border:0!important;background:none!important;padding:0!important;margin:0;min-height:48px;box-shadow:none!important;font:inherit;font-size:16px;color:var(--ink);outline:0}
+  .ax-c{margin:10px 2px 4px;font-size:13.5px;font-weight:700;color:var(--mute)}
+  .ax-m{margin:18px 2px 10px;font-size:12.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--hot)}
+  .ax-it{display:flex;align-items:flex-start;gap:14px;width:100%;padding:14px 12px 14px 14px;margin-bottom:10px;border-radius:20px;background:var(--card);border:1px solid var(--line);cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .15s,border-color .2s}
+  .ax-it:active{transform:scale(.985)}.ax-it:focus-visible{outline:2px solid var(--hot);outline-offset:2px}
+  .ax-dt{flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;width:50px;height:56px;border-radius:14px;background:color-mix(in srgb,var(--hot) 14%,transparent);color:var(--hot);line-height:1}
+  .ax-dt b{font-size:22px;font-weight:800}.ax-dt small{margin-top:3px;font-size:11.5px;font-weight:800;text-transform:uppercase;letter-spacing:.06em}
+  .ax-bd{display:block;flex:1;min-width:0}
+  .ax-bd small{display:block;font-size:12px;font-weight:700;color:var(--mute)}
+  .ax-bd b{display:block;margin:2px 0 6px;font-size:16px;line-height:1.3;color:var(--ink)}
+  .ax-bd p{margin:0;font:15px/1.55 Literata,Georgia,serif;color:color-mix(in srgb,var(--ink) 86%,transparent);white-space:pre-wrap;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+  .ax-bd mark{background:color-mix(in srgb,var(--sun) 55%,transparent);color:inherit;border-radius:3px}
+  .ax-ar{flex:none;align-self:center;width:20px;height:20px;fill:none;stroke:var(--mute);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;opacity:.7}
+  .ax-vz{text-align:center;padding:34px 22px;border-radius:22px;background:var(--card);border:1px dashed var(--line);margin-top:8px}
+  .ax-vz p{margin:6px 0 0;color:var(--mute);font-size:15px;line-height:1.5}.ax-vz>b{display:block;font-size:18px}.ax-vz .btn{margin-top:18px}
+  .ax-vi{display:grid;place-items:center;width:58px;height:58px;margin:0 auto 14px;border-radius:50%;background:color-mix(in srgb,var(--hot) 14%,transparent)}
+  .ax-vi svg{width:28px;height:28px;fill:none;stroke:var(--hot);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
   .trsel{display:flex;gap:6px;padding:4px;border-radius:999px;background:var(--card);border:1px solid var(--line);width:max-content;max-width:100%}
   .trsel button{border:0;background:transparent;color:var(--mute);font:700 14px Outfit,sans-serif;min-height:38px;padding:0 14px;border-radius:999px;cursor:pointer}
   .trsel button.on{background:var(--hot);color:#fff}
@@ -920,9 +940,9 @@ html.blq-on,html.blq-on body{overflow:hidden}
 
   <section class="view" id="v-notas">
     <h2>Minhas anotações</h2>
-    <div class="nt-f" id="nt-f"><button data-nf="" class="on">Todas</button><button data-nf="l">Leituras</button><button data-nf="s">Sermões</button></div>
-    <input class="search" id="nt-q" type="search" placeholder="Buscar nas anotações" aria-label="Buscar nas anotações">
-    <p class="lbl" id="nt-c" style="margin:0 0 10px"></p>
+    <p class="ax-in">O que Deus falou com você em cada leitura.</p>
+    <label class="ax-sb"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg><input id="nt-q" type="search" placeholder="Buscar nas anotações" aria-label="Buscar nas anotações"></label>
+    <p class="ax-c" id="nt-c"></p>
     <div id="nt-l"></div>
   </section>
   <section class="view" id="v-nov">
@@ -937,7 +957,7 @@ html.blq-on,html.blq-on body{overflow:hidden}
   <section class="view" id="v-mais">
     <div class="vbar"><button class="ib" id="mn-x" aria-label="Fechar menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><button class="ib" data-go="cfg" aria-label="Configurações"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></div>
     <p class="msec">Minha vida com Deus</p>
-    <button class="srm" data-go="notas"><b>Minhas anotações</b><span>Tudo o que você anotou nas leituras e nos sermões, em um só lugar.</span></button>
+    <button class="srm" data-go="notas"><b>Minhas anotações</b><span>Tudo o que você anotou nas leituras do plano, em um só lugar.</span></button>
     <button class="srm" data-go="obj"><b>Objetivos para 2027</b><span>Seus alvos do ano e o que já foi alcançado.</span></button>
     <button class="srm" data-go="pvl"><b>Palavra da semana</b><span>Todos os vídeos semanais e os que você salvou.</span></button>
     <button class="srm" data-go="cartas"><b>Minhas cartas</b><span>As cartas que você escreveu para você mesmo e já abriu.</span></button>
@@ -4285,24 +4305,28 @@ function capaAbre(v){$('pf-capas').hidden=!v;$('pf-capa-bt').setAttribute('aria-
 $('pf-capa-bt').addEventListener('click',()=>capaAbre($('pf-capas').hidden));
 
 /* ---------- minhas anotações ---------- */
-let ntF='';
+/* Minhas anotações (21/12/2026, pedido do Roger): só as anotações das leituras do plano; as dos sermões ficam no Púlpito. Agrupadas por mês, mais recentes primeiro. */
+const AX_MS=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
 function rNotas(){const q=$('nt-q').value.trim().toLowerCase();const it=[];
-  if(ntF!=='s')Object.keys(S.notes).forEach(k=>{const i=+k,t=S.notes[k];if(!t||!String(t).trim()||isNaN(i)||!PLAN[i])return;const d=dayDate(i);it.push({k:'l',i,o:i,h:`Dia ${i+1} · ${pad(d.getDate())}/${pad(d.getMonth()+1)}/2027`,b:label(i),t:String(t)})});
-  if(ntF!=='l')S.sermons.forEach(x=>{if(!String(x.n||'').trim())return;it.push({k:'s',id:x.id,o:-(x.up||0),h:'Sermão'+(x.b?' · '+x.b:''),b:x.t||'Sermão sem título',t:String(x.n)})});
-  it.sort((a,b)=>a.k===b.k?(a.k==='l'?b.i-a.i:a.o-b.o):a.k==='l'?-1:1);
-  const L=q?it.filter(x=>(x.b+' '+x.t+' '+x.h).toLowerCase().includes(q)):it;
-  const mk=v=>{let h=esc(v);if(q){const r=new RegExp(q.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'gi');h=h.replace(r,m=>`<mark>${m}</mark>`)}return h};
-  $('nt-c').textContent=it.length?`${L.length} ${L.length===1?'anotação':'anotações'}${q?' encontrada'+(L.length===1?'':'s'):''}`:'';
-  $('nt-l').innerHTML=L.length?L.map(x=>`<button class="nt-it ${x.k}" ${x.k==='l'?`data-ntd="${x.i}"`:`data-nts="${esc(x.id)}"`}><small>${esc(x.h)}</small><b>${esc(x.b)}</b><p>${mk(x.t)}</p></button>`).join(''):`<div class="card"><p class="lbl" style="margin:0">${it.length?'Nenhuma anotação encontrada nessa busca.':ntF==='s'?'Nenhum sermão com anotações ainda. Escreva no campo Anotações do Púlpito.':'Você ainda não fez anotações. No fim de cada leitura do dia há um espaço para anotar o que Deus falou com você.'}</p></div>`}
+  Object.keys(S.notes).forEach(k=>{const i=+k,t=S.notes[k];if(!t||!String(t).trim()||isNaN(i)||!PLAN[i])return;it.push({i,d:dayDate(i),b:label(i),t:String(t).trim()})});
+  it.sort((a,b)=>b.i-a.i);
+  const L=q?it.filter(x=>(x.b+' '+x.t).toLowerCase().includes(q)):it;
+  const mk=v=>{let h=esc(v);if(q){const r=new RegExp(esc(q).replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'gi');h=h.replace(r,m=>`<mark>${m}</mark>`)}return h};
+  $('nt-c').textContent=it.length?(q?`${L.length} ${L.length===1?'anotação encontrada':'anotações encontradas'}`:`${it.length} ${it.length===1?'anotação':'anotações'}`):'';
+  $('nt-q').closest('.ax-sb').hidden=!it.length;
+  if(!L.length){$('nt-l').innerHTML=it.length?`<div class="ax-vz"><p>Nenhuma anotação encontrada para essa busca.</p></div>`:`<div class="ax-vz"><span class="ax-vi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg></span><b>Nenhuma anotação ainda</b><p>No fim de cada leitura do dia há um espaço para anotar o que Deus falou com você. Tudo aparece aqui.</p><button type="button" class="btn hot" id="ax-go">Ir para a leitura de hoje</button></div>`;const g=$('ax-go');if(g)g.onclick=()=>show('hoje');return}
+  let h='',mes=-1;L.forEach(x=>{const m=x.d.getMonth();if(m!==mes){mes=m;h+=`<p class="ax-m">${MESES[m]} de 2027</p>`}
+    h+=`<div class="ax-it" role="button" tabindex="0" data-ntd="${x.i}"><span class="ax-dt"><b>${x.d.getDate()}</b><small>${AX_MS[m]}</small></span><span class="ax-bd"><small>Dia ${x.i+1} de 365</small><b>${esc(x.b)}</b><p>${mk(x.t)}</p></span><svg class="ax-ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></div>`});
+  $('nt-l').innerHTML=h}
 $('nt-q').addEventListener('input',rNotas);
-$('nt-f').addEventListener('click',e=>{const b=e.target.closest('[data-nf]');if(!b)return;ntF=b.dataset.nf;$('nt-f').querySelectorAll('button').forEach(z=>z.classList.toggle('on',z===b));rNotas()});
-$('nt-l').addEventListener('click',async e=>{const b=e.target.closest('.nt-it');if(!b)return;
-  if(b.dataset.ntd!==undefined){await openDay(+b.dataset.ntd);setTimeout(()=>{const n=$('sh-note');if(n)n.scrollIntoView({block:'center'})},350)}
-  else{show('pulpito');seg('s');openSer(b.dataset.nts);setTimeout(()=>$('se-n').scrollIntoView({block:'center'}),200)}});
+const axAbre=async b=>{await openDay(+b.dataset.ntd);setTimeout(()=>{const n=$('sh-note');if(n)n.scrollIntoView({block:'center'})},350)};
+$('nt-l').addEventListener('click',e=>{const b=e.target.closest('.ax-it');if(b)axAbre(b)});
+$('nt-l').addEventListener('keydown',e=>{const b=e.target.closest('.ax-it');if(b&&(e.key==='Enter'||e.key===' ')){e.preventDefault();axAbre(b)}});
 
 /* ---------- novidades (sininho) ---------- */
 // Para avisar algo novo: acrescente no topo desta lista e publique. id único; tipo 'att' (atualização) ou 'aviso'.
 const NOVIDADES=[
+  {id:'n20261221an',d:'2026-12-21',tipo:'att',t:'Minhas anotações de cara nova',l:['A tela mostra agora só as anotações das leituras do plano, separadas por mês, com a data em destaque. As anotações dos sermões continuam no Púlpito.','Toque em uma anotação para abrir a leitura daquele dia.']},
   {id:'n20261220gn',d:'2026-12-20',tipo:'att',t:'Correção no pedido de gênero',l:['A janela "Complete seu perfil" agora mostra as opções Masculino e Feminino. Antes, as opções não apareciam e a janela voltava ao tocar em Salvar. Escolha uma e toque em Salvar.']},
   {id:'n20261220ib',d:'2026-12-20',tipo:'att',t:'Ilustração dentro da leitura mais visível',l:['Quando a leitura do dia tem uma ilustração, o botão agora mostra uma miniatura do desenho, a cor do tipo e uma seta para tocar.','Depois de ver, ele mostra um sinal de visto.']},
   {id:'n20261220iv',d:'2026-12-20',tipo:'att',t:'Ilustrações vistas no plano de leitura',l:['Na Bíblia ilustrada, o contador agora mostra as ilustrações vistas no plano de leitura: contam as que você abre pelo botão que aparece na leitura do dia.','Abrir pela lista continua livre, mas não conta. O contador começou do zero e zera de novo em 1º de janeiro, junto com as leituras do período de teste.']},
@@ -4677,7 +4701,7 @@ $('o-list').addEventListener('click',e=>{const b=e.target.closest('button');if(!
 /* ---------- modo de teste e cópia de segurança ---------- */
 {let tx=false;try{tx=localStorage.getItem('cig-testb-x')==='1'}catch(e){}$('h-test').hidden=TI>=0||tx;$('h-test-x').onclick=()=>{$('h-test').hidden=true;try{localStorage.setItem('cig-testb-x','1')}catch(e){}}}
 /* ---------- atualização automática ---------- */
-const APP_V='20261221025859';
+const APP_V='20261221031328';
 async function checkUpd(){
   if(APP_V==='dev'||!/^https?:/.test(location.protocol))return;
   try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const {v}=await r.json();
