@@ -1859,14 +1859,19 @@ const isRead=i=>S.read.includes(i);
 /* ---------- vidas da sequência (19/12/2026; regra mensal desde 21/12/2026, pedidos do Roger) ----------
    Cada pessoa tem 3 vidas por mês. Na virada do mês voltam a 3 (não acumulam).
    Quem ficou 1, 2 ou 3 dias seguidos sem ler, com 2 dias seguidos ou mais antes disso, pode usar hoje 1, 2 ou 3 vidas
-   de uma vez (uma por dia perdido): conclui hoje as leituras dos dias perdidos e a de hoje, e os dias perdidos entram em S.days.
-   No plano ajustado, a leitura de hoje cresce na mesma proporção (capítulos de 2, 3 ou 4 dias).
-   As vidas só são descontadas quando tudo é concluído; se passar da meia-noite, nada é descontado e a sequência quebra.
-   S.vd={n, m:'AAAA-MM' (mês a que n se refere), uso:{d:hoje, perd:[dias perdidos], seq, aj}|null, hj:{d, dias:[dias do plano concluídos hoje]}, usos:[{d,perd}]}.
+   de uma vez (uma por dia perdido). Precisa concluir 2 leituras hoje: aí as vidas são descontadas e os dias perdidos entram em S.days.
+   Se passar da meia-noite sem as 2, nada é descontado e a sequência quebra.
+   Recuperação (21/12/2026): as outras leituras atrasadas podem ser feitas no mesmo dia ou divididas, 2 leituras por dia (a do dia e uma
+   atrasada), até ficar em dia. S.vd.rec={d: último dia conferido, falta: atrasadas no começo desse dia, tot, tol: 1 se já houve um dia com só
+   1 leitura, perd:[dias recuperados], sus: true se ficou dia sem ler e espera novas vidas}. vdrRola confere na primeira abertura de cada dia:
+   1 leitura só é tolerada uma vez; na segunda, as atrasadas que faltam saem de S.days e a sequência recomeça do dia da volta.
+   Dia sem ler durante a recuperação: usa mais vidas e a recuperação cresce. No plano ajustado, cada leitura extra é uma porção do
+   tamanho da leitura do dia (vdAjExt; S.aj.hj.k = porções, S.aj.hj.w = peso da porção).
+   S.vd={n, m:'AAAA-MM' (mês a que n se refere), uso:{d:hoje, perd:[dias perdidos], seq, aj}|null, rec, hj:{d, dias:[dias do plano concluídos hoje], n: porções no plano ajustado}, usos:[{d,perd}]}.
    Fica só no aparelho e no backup Google; não passa pelo Firestore. */
 const VD_MAX=3,VD_M=todayS.slice(0,7);
 const dAtras=k=>{const t=now0();return ds(new Date(t.getFullYear(),t.getMonth(),t.getDate()-k))};
-const vd=()=>{const v=S.vd&&typeof S.vd==='object'?S.vd:{};return {n:v.m===VD_M&&typeof v.n==='number'?Math.max(0,Math.min(VD_MAX,v.n)):VD_MAX,m:VD_M,uso:v.uso||null,hj:v.hj||null,usos:v.usos||[]}};
+const vd=()=>{const v=S.vd&&typeof S.vd==='object'?S.vd:{};return {n:v.m===VD_M&&typeof v.n==='number'?Math.max(0,Math.min(VD_MAX,v.n)):VD_MAX,m:VD_M,uso:v.uso||null,rec:v.rec||null,hj:v.hj||null,usos:v.usos||[]}};
 const vdN=()=>vd().n;
 const vdV=n=>n===1?'1 vida':n+' vidas';
 const seqAte=s=>{const st=new Set(S.days);let d=new Date(s+'T00:00'),n=0;while(st.has(ds(d))){n++;d=new Date(d.getFullYear(),d.getMonth(),d.getDate()-1)}return n};
@@ -1875,41 +1880,68 @@ const vdUso=()=>{const u=vd().uso;return u&&u.d===todayS?{...u,perd:[].concat(u.
 const vdGap=()=>{for(let k=1;k<=VD_MAX+1;k++)if(S.days.includes(dAtras(k)))return k-1;return VD_MAX+1};
 const vdSeq=()=>{const g=vdGap();return g<1||g>VD_MAX?0:seqAte(dAtras(g+1))};
 const vdPode=()=>!vdUso()&&vdSeq()>=2&&vdN()>=vdGap();
-const vdHjN=()=>{const h=vd().hj;return h&&h.d===todayS?new Set(h.dias).size:0};
-const vdOk=()=>{const u=vdUso();if(!u)return false;if(u.aj)return ajOn()&&ajFeito(ajHoje()||[]);return vdHjN()>=u.perd.length+1};
+const vdHjD=d=>{const h=vd().hj;return h&&h.d===d?(ajOn()?h.n||0:new Set(h.dias).size):0};
+const vdHjN=()=>vdHjD(todayS);
+/* sem leitura atrasada nem de hoje a fazer: nada mais a cobrar */
+const vdEmDia=()=>{if(TI<0)return false;if(ajOn())return !ajPendC().length;for(let i=0;i<=Math.min(TI,DAYS-1);i++)if(!isRead(i))return false;return true};
+const vdRec=()=>{const r=vd().rec;return r&&!r.sus&&r.d===todayS?r:null};
+const vdRecF=r=>Math.max(0,r.falta-Math.max(0,vdHjN()-1));
+const vdDeve=()=>{const r=vd().rec;return vdGap()+(r&&r.sus?r.falta:0)};
+const vdLt=n=>n===1?'1 leitura atrasada':n+' leituras atrasadas';
+const vdOk=()=>{const u=vdUso();if(!u)return false;if(u.aj)return ajOn()&&ajFeito(ajHoje()||[]);return vdHjN()>=2||vdEmDia()};
 const vdRenova=()=>`1º de ${MESES[(now0().getMonth()+1)%12].toLowerCase()}`;
 const vdHeart=on=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21S2.5 15.2 2.5 8.6A5 5 0 0 1 12 6a5 5 0 0 1 9.5 2.6C21.5 15.2 12 21 12 21z" fill="${on?'#ff5a3c':'none'}" stroke="${on?'#ff5a3c':'var(--mute)'}" stroke-width="1.8" stroke-linejoin="round" opacity="${on?1:.55}"/></svg>`;
 const vdHearts=()=>{const n=vdN();return Array.from({length:VD_MAX},(_,i)=>vdHeart(i<n)).join('')};
-const vdComo=g=>`Leia hoje ${ajOn()?`os capítulos de ${g+1} dias (a leitura de hoje fica maior)`:`${g+1} leituras do plano, ${g===1?'a de ontem':`as dos ${g} dias perdidos`} e a de hoje`}, até a meia-noite, e a sequência continua. ${g===1?'A vida só é descontada':'As vidas só são descontadas'} quando você concluir tudo.`;
-const vdRegra=()=>`Todo mês você tem ${VD_MAX} vidas, que protegem sua sequência. Cada dia sem ler gasta uma: ficou 1 dia, usa 1; ficou 2 dias seguidos, usa 2 de uma vez; ficou 3, usa as 3. Para valer, leia no mesmo dia as leituras perdidas e a de hoje, até a meia-noite. Na virada do mês as vidas voltam a ${VD_MAX}, sem acumular.`;
-function vdLog(L){if(!L.length)return;const v=vd(),h=v.hj&&v.hj.d===todayS?v.hj.dias:[];S.vd={...v,hj:{d:todayS,dias:[...new Set([...h,...L])]}}}
-function vdAjExt(g){const h=ajHoje()||[],st=new Set(h),p=ajPendC().filter(k=>!st.has(k)),alvo=(h.reduce((a,k)=>a+chW(k),0)||1)*g;const ex=[];let acc=0;
-  for(const k of p){const w=chW(k);if(ex.length&&acc+w/2>alvo)break;ex.push(k);acc+=w}if(ex.length){S.aj={...S.aj,hj:{d:todayS,cs:[...h,...ex]}}}}
-function vdAbrir(){if(ajOn()){const cs=ajHoje()||[],st=chSet(),fal=cs.filter(k=>!st.has(k));if(fal.length)openDay(CHD.get(fal[0]),null,fal);return}
+const vdComo=g=>`Faça 2 leituras hoje, até a meia-noite, e a sequência continua.${g>1?` ${g===2?'A outra leitura atrasada você pode fazer':`As outras ${g-1} atrasadas você pode ler`} hoje mesmo ou dividir, 2 leituras por dia, até ficar em dia.`:''} ${vdGap()===1?'A vida só é descontada':'As vidas só são descontadas'} depois das 2 leituras de hoje.`;
+const vdRegra=()=>`Todo mês você tem ${VD_MAX} vidas, que protegem sua sequência. Cada dia sem ler gasta uma: ficou 1 dia, usa 1; ficou 2 dias seguidos, usa 2 de uma vez; ficou 3, usa as 3. Para valer, faça 2 leituras no dia em que voltar. O que ainda estiver atrasado você lê no mesmo dia ou divide, 2 por dia, até ficar em dia. Na virada do mês as vidas voltam a ${VD_MAX}, sem acumular.`;
+function vdLog(L){const k=ajOn()&&ajFeito(ajHoje()||[])?S.aj.hj.k||1:0;if(!L.length&&!k)return;const v=vd(),h=v.hj&&v.hj.d===todayS?v.hj:{dias:[]};S.vd={...v,hj:{d:todayS,dias:[...new Set([...h.dias,...L])],n:Math.max(h.n||0,k)}}}
+function vdAjExt(g){const h=ajHoje()||[],st=new Set(h),p=ajPendC().filter(k=>!st.has(k)),w0=S.aj.hj.w||h.reduce((a,k)=>a+chW(k),0)||1,alvo=w0*g;const ex=[];let acc=0;
+  for(const k of p){const w=chW(k);if(ex.length&&acc+w/2>alvo)break;ex.push(k);acc+=w}if(ex.length){S.aj={...S.aj,hj:{d:todayS,cs:[...h,...ex],w:w0,k:(S.aj.hj.k||1)+g}}}}
+function vdAbrir(){if(ajOn()){if(vdRec()&&ajFeito(ajHoje()||[])){vdAjExt(1);save('progress',100);rHoje()}const cs=ajHoje()||[],st=chSet(),fal=cs.filter(k=>!st.has(k));if(fal.length)openDay(CHD.get(fal[0]),null,fal);return}
   const h=new Set((vd().hj&&vd().hj.d===todayS)?vd().hj.dias:[]);let i=nextUnread();if(isRead(i)||h.has(i))return;cur=i;rHoje();openDay(i);toast(LEIA)}
-function vdUsar(){if(!vdPode())return;const v=vd(),a=ajOn(),g=vdGap(),perd=[];for(let k=g;k>=1;k--)perd.push(dAtras(k));S.vd={...v,uso:{d:todayS,perd,seq:vdSeq(),aj:a}};if(a)vdAjExt(g);save('progress',100);
+function vdUsar(){if(!vdPode())return;const v=vd(),a=ajOn(),g=vdGap(),perd=[];for(let k=g;k>=1;k--)perd.push(dAtras(k));S.vd={...v,uso:{d:todayS,perd,seq:vdSeq(),aj:a}};if(a)vdAjExt(1);save('progress',100);
   if(vdOk()){const Q=[];vdFim(Q);save('progress');render();if(Q.length)setTimeout(()=>celebrate(Q),350);return}
   render();vdAbrir()}
 function vdFim(Q){const u=vdUso();if(!u)return;const antes=Math.max(S.best||0,u.seq),v=vd();
-  const g=u.perd.length;S.days=[...new Set([...S.days,...u.perd])].sort();const n=streak();if(n>S.best)S.best=n;
-  S.vd={...v,n:Math.max(0,v.n-g),uso:null,usos:[...v.usos,{d:todayS,perd:u.perd}]};const r=vdN();
-  Q.push([ICON.falta,'Sequência mantida!',`Você usou ${vdV(g)} e seus ${n} dias seguidos continuam. ${r?`Neste mês ainda ${r===1?'resta 1 vida':'restam '+r+' vidas'}.`:`Suas vidas deste mês acabaram; em ${vdRenova()} você recebe ${VD_MAX} de novo.`}`,'Glória a Deus']);
+  const g=u.perd.length,o=v.rec&&v.rec.sus?v.rec:null,T=g+(o?o.falta:0),resto=vdEmDia()?0:Math.max(0,T-Math.max(0,vdHjN()-1));S.days=[...new Set([...S.days,...u.perd])].sort();const n=streak();if(n>S.best)S.best=n;
+  S.vd={...v,n:Math.max(0,v.n-g),uso:null,rec:resto?{d:todayS,falta:T,tot:T,tol:o&&o.tol||0,perd:[...(o?o.perd:[]),...u.perd]}:null,usos:[...v.usos,{d:todayS,perd:u.perd}]};const r=vdN();
+  Q.push([ICON.falta,'Sequência mantida!',`Você usou ${vdV(g)} e seus ${n} dias seguidos continuam. ${resto?`${resto===1?'Falta 1 leitura atrasada':`Faltam ${resto} leituras atrasadas`}: leia hoje mesmo ou, a partir de amanhã, faça 2 leituras por dia até ficar em dia. `:''}${r?`Neste mês ainda ${r===1?'resta 1 vida':'restam '+r+' vidas'}.`:`Suas vidas deste mês acabaram; em ${vdRenova()} você recebe ${VD_MAX} de novo.`}`,'Glória a Deus']);
   const m=MARCOS.filter(x=>x[0]>antes&&x[0]<=n).pop();
   if(m)Q.push([ICON[m[1]],`${m[2]}!`,`${nm()?nm()+', você':'Você'} chegou a ${n} dias seguidos lendo a Palavra. Este ícone fica com você até a próxima conquista.`,'Glória a Deus'])}
+/* passo da recuperação depois de cada leitura */
+function vdrPasso(Q){const r=vdRec();if(!r)return;const f=vdRecF(r),n=vdHjN();
+  if(!f||vdEmDia()){S.vd={...vd(),rec:null};Q.push([ICON.falta,'Você está em dia!',`Você terminou as leituras atrasadas e manteve seus ${streak()} dias seguidos.`,'Glória a Deus']);return}
+  toast(n>=2?`Recuperação de hoje feita. ${f===1?'Falta':'Faltam'} ${vdLt(f)}.`:'Leitura concluída. Falta a leitura atrasada de hoje.')}
+/* confere a recuperação na primeira abertura de cada dia */
+let vdAviso=null;
+function vdrRola(){let r=vd().rec;if(!r||r.d===todayS)return;const g=vdGap();r={...r};let fim=false;
+  if(!r.sus){const n=Math.max(vdHjD(r.d),S.days.includes(r.d)?1:0);
+    if(n>=2)r.falta-=n-1;
+    else if(n===1){if(r.tol){const tira=new Set([...r.perd].sort().slice(-r.falta));S.days=S.days.filter(d=>!tira.has(d));fim=true;
+        vdAviso=['Sua sequência recomeçou',`Pela segunda vez ficou só uma leitura no dia, e ${r.falta===1?'faltou 1 leitura atrasada':`faltaram ${r.falta} leituras atrasadas`}. A sequência agora conta desde o dia em que você voltou. Tudo o que você leu continua valendo no plano e no XP.`]}
+      else r.tol=1}
+    if(!fim&&(r.falta<=0||(n===0&&g===0)))fim=true}
+  else if(g===0)fim=true;
+  if(g>VD_MAX)fim=true;
+  if(g>0)r.sus=true;
+  r.d=todayS;S.vd={...vd(),rec:fim?null:r};save('progress',300)}
 const vdBtn=g=>g===1?'Usar uma vida':`Usar ${g} vidas`;
 function vdAsk(){const n=vdSeq(),N=nm(),r=vdN(),g=vdGap();
-  modal('falta',`Sua sequência está em risco${N?', '+N:''}`,`${g===1?'Ontem ficou sem leitura':`Você ficou ${g} dias sem leitura`} e seus ${n} dias seguidos iam recomeçar. Use ${vdV(g)} (você tem ${r} neste mês). ${vdComo(g)}`,vdBtn(g),vdUsar,'Agora não')}
+  modal('falta',`Sua sequência está em risco${N?', '+N:''}`,`${g===1?'Ontem ficou sem leitura':`Você ficou ${g} dias sem leitura`} e seus ${n} dias seguidos iam recomeçar. Use ${vdV(g)} (você tem ${r} neste mês). ${vdComo(vdDeve())}`,vdBtn(g),vdUsar,'Agora não')}
 document.addEventListener('click',e=>{if(!e.target.closest||!e.target.closest('#c-vd'))return;const v=vdN();modal('falta',`Você tem ${v} de ${VD_MAX} vidas neste mês`,vdRegra(),'Entendi')});
 /* o card da sequência e o card da vida são atualizados junto com a tela Hoje */
-rHoje=(f=>function(){const r=f.apply(this,arguments);rVd();hSubNb();try{$('h-ouv').hidden=$('h-open').hidden||!('speechSynthesis' in window)}catch(e){}return r})(rHoje);
+rHoje=(f=>function(){vdrRola();const r=f.apply(this,arguments);rVd();hSubNb();try{$('h-ouv').hidden=$('h-open').hidden||!('speechSynthesis' in window)}catch(e){}return r})(rHoje);
 function hSubNb(){const e=$('h-sub');if(!e)return;const t=e.textContent,k=t.indexOf(' · Novo livro: ');if(k<0)return;const nb=t.slice(k+3);e.innerHTML=esc(t.slice(0,k))+'<span class="nb">'+esc(nb)+'</span>'}
 function rVd(){$('s-vd').innerHTML=vdHearts();$('s-vd').setAttribute('aria-label',`${vdN()} de ${VD_MAX} vidas`);
   const c=$('h-vd'),u=vdUso();
   if(S.vd&&S.vd.uso&&!u)S.vd={...vd(),uso:null};
   if(u||vdPode()){const n=u?u.seq:vdSeq(),m=marco(n);$('s-ico').innerHTML=m?ICON[m[1]]:ICON.inicio;$('s-num').textContent=`${n} dias seguidos`;$('s-next').textContent=u?(u.perd.length===1?'Vida em uso: termine hoje':'Vidas em uso: termine hoje'):`Em risco: use ${vdV(vdGap())} hoje`}
-  if(u){let feito,tot,txt;if(u.aj){const cs=ajHoje()||[],st=chSet();tot=cs.length;feito=cs.filter(k=>st.has(k)).length;txt=`${feito} de ${tot} capítulos lidos hoje`}else{tot=u.perd.length+1;feito=Math.min(tot,vdHjN());txt=`${feito} de ${tot} leituras concluídas hoje`}
-    c.hidden=false;c.innerHTML=`<div class="vdt">${ICON.falta}<div><b>${u.perd.length===1?'Vida em uso':u.perd.length+' vidas em uso'}</b><span class="lbl">${txt}</span></div></div><p>Para chegar a ${u.seq+u.perd.length+1} dias seguidos, termine ${u.aj?'a leitura de hoje':`as ${u.perd.length+1} leituras`} até a meia-noite. ${u.perd.length===1?'A vida só é descontada':'As vidas só são descontadas'} quando você concluir.</p><div class="vdb"><i style="width:${Math.round(feito/Math.max(1,tot)*100)}%"></i></div><div class="row"><button class="btn hot" id="vd-ler">Ler agora</button></div>`;return}
-  if(vdPode()){const n=vdSeq(),r=vdN(),g=vdGap();c.hidden=false;c.innerHTML=`<div class="vdt">${ICON.falta}<div><b>Salve sua sequência de ${n} dias</b><span class="lbl">${g===1?'1 dia':g+' dias'} sem ler · você tem ${r} de ${VD_MAX} vidas neste mês</span></div></div><p>Use ${vdV(g)}. ${vdComo(g)}</p><div class="row"><button class="btn hot" id="vd-usar">${vdBtn(g)}</button></div>`;return}
+  if(u){let feito,tot,txt;if(u.aj){const cs=ajHoje()||[],st=chSet();tot=cs.length;feito=cs.filter(k=>st.has(k)).length;txt=`${feito} de ${tot} capítulos lidos hoje`}else{tot=2;feito=Math.min(tot,vdHjN());txt=`${feito} de ${tot} leituras concluídas hoje`}
+    c.hidden=false;c.innerHTML=`<div class="vdt">${ICON.falta}<div><b>${u.perd.length===1?'Vida em uso':u.perd.length+' vidas em uso'}</b><span class="lbl">${txt}</span></div></div><p>Para chegar a ${u.seq+u.perd.length+1} dias seguidos, faça 2 leituras até a meia-noite. ${vdDeve()>1?'O resto do atraso você lê hoje mesmo ou divide, 2 leituras por dia. ':''}${u.perd.length===1?'A vida só é descontada':'As vidas só são descontadas'} depois das 2 de hoje.</p><div class="vdb"><i style="width:${Math.round(feito/Math.max(1,tot)*100)}%"></i></div><div class="row"><button class="btn hot" id="vd-ler">Ler agora</button></div>`;return}
+  if(vdPode()){const n=vdSeq(),r=vdN(),g=vdGap();c.hidden=false;c.innerHTML=`<div class="vdt">${ICON.falta}<div><b>Salve sua sequência de ${n} dias</b><span class="lbl">${g===1?'1 dia':g+' dias'} sem ler · você tem ${r} de ${VD_MAX} vidas neste mês</span></div></div><p>Use ${vdV(g)}. ${vdComo(vdDeve())}</p><div class="row"><button class="btn hot" id="vd-usar">${vdBtn(g)}</button></div>`;return}
+  const rc=vdRec();
+  if(rc){const f=vdRecF(rc),n=vdHjN(),ok=n>=2,dia=rc.tot-rc.falta+1;if(!ok)$('s-next').textContent='Hoje: 2 leituras';
+    c.hidden=false;c.innerHTML=`<div class="vdt">${ICON.falta}<div><b>Recuperação: dia ${dia} de ${rc.tot}</b><span class="lbl">${Math.min(2,n)} de 2 leituras hoje · ${f===1?'falta':'faltam'} ${vdLt(f)}</span></div></div><p>${ok?'A parte de hoje está feita. Amanhã, faça mais 2 leituras. Se quiser terminar antes, leia outra agora.':'Faça 2 leituras hoje: a do dia e uma atrasada.'+(rc.tol?' Você já teve um dia com uma leitura só. Se acontecer de novo, a sequência recomeça.':' Se fizer só uma, a que faltar passa para o próximo dia, mas isso só pode acontecer uma vez.')}</p><div class="vdb"><i style="width:${Math.round((rc.tot-f)/rc.tot*100)}%"></i></div><div class="row"><button class="btn ${ok?'line':'hot'}" id="vd-ler"${ok?' style="color:var(--hot)"':''}>${ok?'Adiantar uma leitura':'Ler agora'}</button></div>`;return}
   c.hidden=true;c.innerHTML=''}
 
 function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),3200)}
@@ -1925,13 +1957,15 @@ function setReadL(L,v,f){
   }
   if(v)vdLog(L);
   if(v&&vdUso()){if(!S.days.includes(todayS))S.days=[...S.days,todayS];
-    if(vdOk())vdFim(Q);else toast(vdUso().aj?'Capítulos marcados. Termine a leitura de hoje até a meia-noite para manter a sequência.':(f=>`Leitura concluída. ${f===1?'Falta mais uma':'Faltam mais '+f} para manter a sequência.`)(vdUso().perd.length+1-vdHjN()))}
-  else if(v&&!S.days.includes(todayS)){
+    if(vdOk())vdFim(Q);else toast(vdUso().aj?'Capítulos marcados. Termine a leitura de hoje até a meia-noite para manter a sequência.':'Leitura concluída. Falta mais uma hoje para manter a sequência.')}
+  else if(v&&(!S.days.includes(todayS)||vdRec())){
+    if(S.days.includes(todayS))vdrPasso(Q);else{
     S.days=[...S.days,todayS];const n=streak();if(n>S.best)S.best=n;
     const m=MARCOS.find(x=>x[0]===n);
     if(m)Q.unshift([ICON[m[1]],`${m[2]}!`,`${nm()?nm()+', você':'Você'} chegou a ${n} dias seguidos lendo a Palavra. Este ícone fica com você até a próxima conquista.`,'Glória a Deus']);
     else if(n>=2)toast(`Parabéns${nm()?', '+nm():''}! ${n}º dia seguido lendo a Palavra.`);
     else toast('Leitura marcada. Sua sequência começou!');
+    vdrPasso(Q)}
   }
   save('progress');render();
   if(Q.length)setTimeout(()=>celebrate(Q),350);
@@ -2001,7 +2035,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button[data-cn],
   else modal('inicio','Recomeçar a partir de hoje?','As leituras atrasadas deixam de aparecer como pendentes, e você segue o plano a partir de hoje. Elas continuam no Plano, e você pode lê-las quando quiser.','Recomeçar',()=>{S.skip=Math.max(0,TI);S.catchN=0;save('progress');render();toast('Tudo certo! Vamos seguir a partir de hoje.')},true)});
 
 /* ---------- tour de boas-vindas ---------- */
-const TOUR=[['inicio','Sua leitura do dia','Na tela Hoje fica a leitura do dia, de uns 15 minutos. Toque em "Ler agora", leia até o fim e toque em "Concluí esta leitura". O botão libera depois que você chega ao fim do texto e fica um tempinho na leitura. Se preferir, toque em "Ouvir" e o celular lê em voz alta (no iPhone, tire do modo silencioso).'],['lampada','Toque nos versículos','No alto da leitura, escolha a tradução: Bíblia Livre ou King James Atualizada. Toque em um versículo para grifar com uma das 7 cores, criar um card para os stories, copiar ou definir seu versículo de vida. No fim da leitura há um espaço para anotar o que Deus falou com você. Os grifos e as anotações ficam reunidos no menu das três barrinhas.'],['estrela','Bíblia ilustrada','Em alguns dias, logo depois do capítulo, aparece uma ilustração com medidas, mapas ou linhas do tempo, como o tamanho da arca de Noé ou as viagens de Paulo. Todas ficam reunidas no menu, em Bíblia ilustrada.'],['chama','Sequência e vidas','Cada dia seguido de leitura aumenta sua sequência. Todo mês você tem 3 vidas para protegê-la: cada dia sem ler gasta uma, e dá para usar 2 ou 3 de uma vez se ficar 2 ou 3 dias seguidos sem ler. Para valer, leia no mesmo dia as leituras perdidas e a de hoje. Na virada do mês as vidas voltam a 3. Se acumular atraso, o app oferece ajustar o plano para você terminar a Bíblia até 31 de dezembro.'],['trofeu','Conquistas e retrospectiva','Na aba Conquistas ficam seu nível, seus números e os selos dos livros: suas atividades somam XP e cada livro concluído acende um selo. Na tela Plano, escolha um mês para ver e compartilhar sua retrospectiva.'],['carta','Carta para mim','Na tela Hoje, escreva uma carta para você mesmo. Ao selar, ela recebe um lacre e fica guardada por um mês, com a contagem de dias. No dia certo, você rompe o lacre, lê e escreve a próxima. As cartas lidas ficam no menu, em Minhas cartas.'],['deserto','Jejum, Púlpito e mais','Na aba Jejum, acompanhe seu jejum com o cronômetro. No menu das três barrinhas ficam os objetivos, a leitura livre, a pesquisa na Bíblia, Meus livros e o Púlpito, onde você prepara sermões, prega com o modo pregação e registra onde pregou. Lá também fica Fale com o suporte, para falar com o suporte do Connect in God. Na aba Perfil ficam sua foto, seu nome e seu versículo de vida; na engrenagem, as configurações. O sininho mostra as novidades do app.'],['coroa','Não perca nenhum dia','Crie um lembrete diário no calendário do celular (menu › Lembrete diário) e, nas Configurações, ative o backup com Google para não perder seus dados se trocar de celular. Às quartas, das 22h30 às 22h50, tem oração em grupo: a tela Hoje lembra você.']];
+const TOUR=[['inicio','Sua leitura do dia','Na tela Hoje fica a leitura do dia, de uns 15 minutos. Toque em "Ler agora", leia até o fim e toque em "Concluí esta leitura". O botão libera depois que você chega ao fim do texto e fica um tempinho na leitura. Se preferir, toque em "Ouvir" e o celular lê em voz alta (no iPhone, tire do modo silencioso).'],['lampada','Toque nos versículos','No alto da leitura, escolha a tradução: Bíblia Livre ou King James Atualizada. Toque em um versículo para grifar com uma das 7 cores, criar um card para os stories, copiar ou definir seu versículo de vida. No fim da leitura há um espaço para anotar o que Deus falou com você. Os grifos e as anotações ficam reunidos no menu das três barrinhas.'],['estrela','Bíblia ilustrada','Em alguns dias, logo depois do capítulo, aparece uma ilustração com medidas, mapas ou linhas do tempo, como o tamanho da arca de Noé ou as viagens de Paulo. Todas ficam reunidas no menu, em Bíblia ilustrada.'],['chama','Sequência e vidas','Cada dia seguido de leitura aumenta sua sequência. Todo mês você tem 3 vidas para protegê-la: cada dia sem ler gasta uma, e dá para usar 2 ou 3 de uma vez se ficar 2 ou 3 dias seguidos sem ler. Para valer, faça 2 leituras no dia em que voltar; o resto do atraso você lê no mesmo dia ou divide, 2 por dia, até ficar em dia. Na virada do mês as vidas voltam a 3. Se acumular atraso, o app oferece ajustar o plano para você terminar a Bíblia até 31 de dezembro.'],['trofeu','Conquistas e retrospectiva','Na aba Conquistas ficam seu nível, seus números e os selos dos livros: suas atividades somam XP e cada livro concluído acende um selo. Na tela Plano, escolha um mês para ver e compartilhar sua retrospectiva.'],['carta','Carta para mim','Na tela Hoje, escreva uma carta para você mesmo. Ao selar, ela recebe um lacre e fica guardada por um mês, com a contagem de dias. No dia certo, você rompe o lacre, lê e escreve a próxima. As cartas lidas ficam no menu, em Minhas cartas.'],['deserto','Jejum, Púlpito e mais','Na aba Jejum, acompanhe seu jejum com o cronômetro. No menu das três barrinhas ficam os objetivos, a leitura livre, a pesquisa na Bíblia, Meus livros e o Púlpito, onde você prepara sermões, prega com o modo pregação e registra onde pregou. Lá também fica Fale com o suporte, para falar com o suporte do Connect in God. Na aba Perfil ficam sua foto, seu nome e seu versículo de vida; na engrenagem, as configurações. O sininho mostra as novidades do app.'],['coroa','Não perca nenhum dia','Crie um lembrete diário no calendário do celular (menu › Lembrete diário) e, nas Configurações, ative o backup com Google para não perder seus dados se trocar de celular. Às quartas, das 22h30 às 22h50, tem oração em grupo: a tela Hoje lembra você.']];
 
 let tStep=0,tDone=null;
 function tourDraw(){const t=TOUR[tStep];$('tr-dots').innerHTML=TOUR.map((_,k)=>`<i class="${k===tStep?'on':''}"></i>`).join('');$('tr-ico').innerHTML=ICON[t[0]];$('tr-t').textContent=t[1];$('tr-p').textContent=t[2];$('tr-next').textContent=tStep===TOUR.length-1?'Começar':'Próximo';$('tr-skip').hidden=tStep===TOUR.length-1}
@@ -4101,11 +4135,13 @@ function batGreet(){
 }
 function greet2(skipWelcome){
   if(window.__onbLemb){window.__onbLemb=false;if(!calVisto())return lembOnb()}
+  if(vdAviso){const a=vdAviso;vdAviso=null;return modal('falta',a[0],a[1],'Continuar')}
   if(batGreet())return;
   const k='cig-msg-'+todayS;try{if(localStorage.getItem(k))return;localStorage.setItem(k,'1')}catch(e){}
   const n=streak(),ontem=S.days.includes(yestS),hoje=S.days.includes(todayS),N=nm();
   if(!S.days.length){if(skipWelcome===true)return;return modal('inicio',`Bem-vindo${N?', '+N:''}!`,'Um encontro diário com Deus, de uns 15 minutos. No fim de 2027, você terá lido a Bíblia inteira. Toque em "Ler agora" para começar.','Começar minha jornada')}
   if(hoje)return;
+  const rc=vdRec();if(rc)return modal('falta',`Recuperação: dia ${rc.tot-rc.falta+1} de ${rc.tot}`,`Hoje são 2 leituras: a do dia e uma atrasada. Assim você mantém seus ${n} dias seguidos e fica em dia aos poucos.${rc.tol?' Você já teve um dia com uma leitura só. Se acontecer de novo, a sequência recomeça.':''}`,'Ler agora',vdAbrir,'Depois');
   if(ontem&&n>=1)return modal(marco(n)?marco(n)[1]:'chama',`Parabéns${N?', '+N+',':''} pelo ${n+1}º dia seguido!`,`Que alegria ter você aqui de novo. Faça a leitura de hoje para manter sua sequência de ${n} ${n===1?'dia':'dias'} viva.`,'Ler agora',()=>$('h-open').click());
   if(vdPode())return vdAsk();
   const nu=nextUnread(),vg=vdGap(),vf=vdSeq()>=2?` Seriam necessárias ${vdV(vg)} e neste mês você tem ${vdN()}. Em ${vdRenova()} elas voltam a ${VD_MAX}.`:'';
@@ -4354,7 +4390,8 @@ $('nt-l').addEventListener('keydown',e=>{const b=e.target.closest('.ax-it');if(b
 /* ---------- novidades (sininho) ---------- */
 // Para avisar algo novo: acrescente no topo desta lista e publique. id único; tipo 'att' (atualização) ou 'aviso'.
 const NOVIDADES=[
-  {id:'n20261221vd',d:'2026-12-21',tipo:'att',t:'3 vidas todo mês',l:['Agora você tem 3 vidas por mês. Na virada do mês elas voltam a 3, sem acumular.','Ficou 1 dia sem ler? Use 1 vida. Ficou 2 ou 3 dias seguidos? Use 2 ou 3 vidas de uma vez.','Para manter a sequência, leia no mesmo dia as leituras perdidas e a de hoje, até a meia-noite. As vidas só são descontadas quando você concluir.']},
+  {id:'n20261221rc',d:'2026-12-21',tipo:'att',t:'Divida as leituras atrasadas',l:['Ao usar 2 ou 3 vidas, você não precisa mais ler tudo no mesmo dia. Faça 2 leituras hoje e a sequência continua.','As outras atrasadas você lê no mesmo dia ou divide, 2 leituras por dia, até ficar em dia. A tela Hoje mostra em que dia da recuperação você está.','Se num dia fizer só uma leitura, a que faltar passa para o dia seguinte. Isso pode acontecer uma vez; na segunda, a sequência recomeça.']},
+  {id:'n20261221vd',d:'2026-12-21',tipo:'att',t:'3 vidas todo mês',l:['Agora você tem 3 vidas por mês. Na virada do mês elas voltam a 3, sem acumular.','Ficou 1 dia sem ler? Use 1 vida. Ficou 2 ou 3 dias seguidos? Use 2 ou 3 vidas de uma vez.','Para manter a sequência, faça 2 leituras no dia em que voltar, até a meia-noite.']},
   {id:'n20261221po',d:'2026-12-21',tipo:'att',t:'Exclua seus pedidos de oração',l:['Você agora recebe um aviso no sininho quando o seu pedido de oração for lido.','Depois de lido, ou quando alguém orar por você, dá para excluir o pedido em Pedido de oração › Meus pedidos. Ele sai só da sua conta; a liderança continua com o pedido para orar por você.']},
   {id:'n20261221pg',d:'2026-12-21',tipo:'att',t:'Perfil completo logo ao abrir',l:['Se faltar o seu gênero ou o seu nome de usuário (@), o app pede assim que abre, antes de qualquer outra mensagem, e também quando você volta para o app. Preencha e toque em Salvar para continuar.']},
   {id:'n20261221an',d:'2026-12-21',tipo:'att',t:'Minhas anotações de cara nova',l:['A tela mostra agora só as anotações das leituras do plano, separadas por livro da Bíblia, com a data em destaque. As anotações dos sermões continuam no Púlpito.','Com anotações em vários livros, aparece no topo um atalho para ir direto a cada livro.','Toque em uma anotação para abrir a leitura daquele dia.']},
@@ -4756,7 +4793,7 @@ $('o-list').addEventListener('click',e=>{const b=e.target.closest('button');if(!
 /* ---------- modo de teste e cópia de segurança ---------- */
 {let tx=false;try{tx=localStorage.getItem('cig-testb-x')==='1'}catch(e){}$('h-test').hidden=TI>=0||tx;$('h-test-x').onclick=()=>{$('h-test').hidden=true;try{localStorage.setItem('cig-testb-x','1')}catch(e){}}}
 /* ---------- atualização automática ---------- */
-const APP_V='20261221213652';
+const APP_V='20261221214949';
 async function checkUpd(){
   if(APP_V==='dev'||!/^https?:/.test(location.protocol))return;
   try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const {v}=await r.json();
@@ -5038,7 +5075,7 @@ function reset27(){
   if(TI<0||S.r27)return false;
   const pre=S.days.some(d=>d<'2027-01-01');S.r27=true;
   if(pre){S.read=[];S.days=S.days.filter(d=>d>='2027-01-01');S.best=0;S.catchN=0;S.skip=0;try{localStorage.removeItem('cig-lv')}catch(e){}}
-  S.vd={n:VD_MAX,m:VD_M,uso:null,hj:null,usos:[]};S.retro={};S.ilv=[];S.ilDest=null;
+  S.vd={n:VD_MAX,m:VD_M,uso:null,rec:null,hj:null,usos:[]};S.retro={};S.ilv=[];S.ilDest=null;
   S.pv=(S.pv||[]).filter(x=>x.at>='2027-01-01');const nc=(S.cartas||[]).length;S.cartas=(S.cartas||[]).filter(c=>c.escrita>='2027-01-01');if(S.cartas.length!==nc)save('cartas',100);
   save('progress',100);return pre;
 }

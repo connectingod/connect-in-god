@@ -2,6 +2,12 @@
 
 Registro das mudanças já publicadas, por data. O guia de trabalho fica em `CLAUDE.md`; aqui fica o que já foi feito, para consulta. Cada nova publicação com mudança visível acrescenta uma entrada aqui e um item em `NOVIDADES` no index.html.
 
+## Atualização de 21/12/2026 (recuperação dividida das vidas), sem mudança no Firestore
+
+- Ideia do Roger: quem usa 2 ou 3 vidas não precisa mais ler tudo no mesmo dia. Com 2 leituras no dia da volta a sequência está salva e as vidas são descontadas; o resto do atraso é lido no mesmo dia ou dividido, 2 leituras por dia, até ficar em dia. Card "Recuperação: dia X de Y" na Hoje, com botão para adiantar.
+- Regras aprovadas pelo Roger: um dia com só 1 leitura é tolerado uma vez, na segunda a sequência recomeça do dia da volta; dia sem ler no meio usa outra vida, se houver; a virada do mês não interrompe. O que foi lido sempre conta no plano e no XP.
+- Testado no navegador com troca de dias simulada (plano normal e ajustado). Novidade `n20261221rc`.
+
 ## Correção de 21/12/2026 (exclusão do pedido de oração por quem enviou), COM mudança no Firestore
 
 - Pedido do Roger: quando quem enviou exclui o pedido, ele sai só da conta da pessoa e continua no painel. A primeira versão apagava também no servidor. O app avisa isso na confirmação. As regras voltaram a permitir exclusão em `oracoes` só para o admin; continuam o status `lido` e a leitura de pedido já apagado.
