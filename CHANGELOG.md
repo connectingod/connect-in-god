@@ -2,6 +2,13 @@
 
 Registro das mudanças já publicadas, por data. O guia de trabalho fica em `CLAUDE.md`; aqui fica o que já foi feito, para consulta. Cada nova publicação com mudança visível acrescenta uma entrada aqui e um item em `NOVIDADES` no index.html.
 
+## Atualização de 21/12/2026 (vidas por mês e pedidos de oração), COM mudança no Firestore
+
+- Vidas, pedido do Roger: 3 por mês, renovadas na virada do mês, sem acumular. Dá para usar 1, 2 ou 3 de uma vez, conforme os dias seguidos sem ler. Continua valendo ler no mesmo dia as leituras perdidas e a de hoje, e o desconto só acontece ao concluir. Saiu a recuperação de 1 vida a cada 30 dias seguidos. Na atualização, todos ficam com 3 em dezembro. Passo a passo (`TOUR`) atualizado.
+- Pedidos de oração, pedido do Roger: aba Oração no sininho do admin, com contador; botão Excluir no painel e no sininho; botão Marcar como lido e aba Lidos; quem enviou é avisado quando o pedido é lido e, depois de lido ou orado, pode excluir em Meus pedidos (sai do perfil e do servidor). Meus pedidos passou a listar todos (antes, 20).
+- Regras: `oracoes` aceita `status: 'lido'`, exclusão por quem enviou depois de lido e leitura de pedido já apagado. Sem as regras novas, Marcar como lido falha com aviso e a exclusão por quem enviou oferece tirar só do perfil.
+- Testes: 40 verificações no navegador, com Firebase simulado. As regras não foram executadas em emulador. Novidades `n20261221vd` e `n20261221po`.
+
 ## Correção de 21/12/2026 (gênero e @ cobrados ao abrir o app), sem mudança no Firestore
 
 - Relato do Roger: uma usuária sem gênero e sem @ usava o app normalmente; a janela só apareceu depois de fechar e abrir o app de novo. Causas: `uhGarante` rodava uma única vez, 2,5 s depois do login, e desistia sem tentar de novo se outra janela estivesse aberta (saudação do dia, backup, anúncio, passo a passo); `genGarante` esperava o @ existir e desistia depois de 20 tentativas (cerca de 2 min); e nada era conferido quando o app voltava do segundo plano (no iPhone o app costuma continuar aberto na memória, por isso só "fechar de verdade" resolvia).
