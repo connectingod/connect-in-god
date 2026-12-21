@@ -2,6 +2,10 @@
 
 Registro das mudanças já publicadas, por data. O guia de trabalho fica em `CLAUDE.md`; aqui fica o que já foi feito, para consulta. Cada nova publicação com mudança visível acrescenta uma entrada aqui e um item em `NOVIDADES` no index.html.
 
+## Atualização de 20/12/2026 (botão da ilustração dentro da leitura), sem mudança no Firestore
+
+- Pedido do Roger, para deixar claro que é para tocar: o `il-link` virou o card `.il2` (`ilLink`), com miniatura do desenho, borda, brilho e etiqueta na cor do tipo (`ilTp`: "Bíblia ilustrada · <tipo>"), título, texto "Toque para ver. Conta nas suas ilustrações vistas." na leitura do plano (na leitura livre, "Toque para ver a ilustração"), seta num círculo que pulsa e um reflexo que passa a cada poucos segundos (sem animação com "reduzir movimento"). Depois de vista no plano, a seta vira um ✓ verde e o texto "Você já viu esta ilustração" (`ilVista` atualiza o botão na hora). Novidade `n20261220ib`.
+
 ## Atualização de 20/12/2026 (ilustrações vistas no plano de leitura), sem mudança no Firestore
 
 - Pedido do Roger: o contador da Bíblia ilustrada, a marquinha de vista nos cards e o filtro "Não vistas" passaram a contar só as ilustrações abertas pelo botão `il-link` da leitura do plano (`ilLink(b,c,vis)` grava `data-ilp`; `openIl(id,pl)` só chama `ilVista` com `pl`). A leitura livre e a lista não contam. Texto "N de 77 ilustrações vistas no plano de leitura", com explicação curta (`.ilp-s`). As vistas antigas, contadas pela lista, foram zeradas uma vez (`S.ilv2`), e o `reset27` zera `S.ilv` e `S.ilDest` em 1º/1/2027. Novidade `n20261220iv`.
