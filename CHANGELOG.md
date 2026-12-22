@@ -2,6 +2,14 @@
 
 Registro das mudanças já publicadas, por data. O guia de trabalho fica em `CLAUDE.md`; aqui fica o que já foi feito, para consulta. Cada nova publicação com mudança visível acrescenta uma entrada aqui e um item em `NOVIDADES` no index.html.
 
+## Atualização de 22/12/2026 (casa do século I em 3D), sem mudança no Firestore
+
+- Pedido do Roger (terceira da mesma leva): 13ª ilustração em 3D, página `3d/casa-sec1.html`. Casa de Cafarnaum com paredes de basalto, pátio com forno, moinho e potes, escada de pedra por fora, teto de vigas, galhos e barro, parapeito e casas vizinhas, com a cena de Marcos 2:1-12.
+- A barra tem cinco momentos (a casa cheia, pela escada, abrindo o teto, descendo a maca, ele se levanta) e a câmera vai para o lugar certo de cada um. "Ver a história" passa tudo em sequência, com a câmera acompanhando; se a pessoa mexer na cena, a câmera para de acompanhar.
+- "Fechar a casa" põe de volta a parede da frente e a mureta; "Medidas"; "Por dentro" tem quatro lugares (no meio do povo, no terraço, de cima do buraco e no pátio).
+- Explicado na página: Marcos diz que cavaram o teto e Lucas fala em telhas (na KJA, "abertura no teto"); muitos pensam que era a casa de Pedro, mas o texto não diz; o parapeito da lei (Dt 22:8) e o terraço em Atos 10:9 (em Jope, outra casa). Marcado como desenho: as medidas aproximadas, o tamanho do buraco, a forma da maca, as cordas, o lugar de cada pessoa e a altura do parapeito.
+- Novidade `n20261222cs`. Testado como as anteriores, no navegador simulado; falta conferir em aparelho de verdade.
+
 ## Atualização de 22/12/2026 (barco da Galileia em 3D), sem mudança no Firestore
 
 - Pedido do Roger (mesma leva dos objetos): 12ª ilustração em 3D, página `3d/barco-galileia.html`. Barco de 8,3 x 2,3 x 1,3 m, no tamanho do achado de 1986, com Jesus e os doze a bordo, remos, vela, redes e a popa coberta.
