@@ -1,4 +1,4 @@
-import bpy,numpy as np,struct,json,sys,math,time
+import os,bpy,numpy as np,struct,json,sys,math,time
 from mathutils import Vector,Matrix
 def le(f):
     b=open(f,'rb').read();i=0;R=[]
@@ -72,4 +72,4 @@ if __name__=='__main__':
     E={'corpo':((-.03,1.03,0),12,7,7.6,640,860),'rosto':((c[0]*.9,c[1]+.0,c[2]*.3),J.get('azr',16),3,2.25,640,640),'perfil':((c[0]*.5,c[1],0),80,3,2.3,520,560),'costas':((0,1.02,0),200,10,6.2,480,640),'lado':((0,1.02,0),-50,10,6.2,480,640),'alto':((0,.9,0),30,40,6.2,480,640)}
     E['busto']={'davi':((-.03,1.55,.03),12,4,3.75,640,720),'moises':((-.02,1.53,.03),2,4,3.75,640,720),'ester':((.0,1.52,.03),-4,4,3.75,640,720)}[q];E['inteiro']=((-.04,1.0,0),{'davi':12,'moises':8,'ester':-6}[q],8,8.3,900,1200)
     for t in tipos:
-        a=E[t];foto(s,f'/tmp/p3/{q}_{t}.png',*a,am=int(sys.argv[3]) if len(sys.argv)>3 else 24)
+        a=E[t];foto(s,f'{os.getcwd()}/{q}_{t}.png',*a,am=int(sys.argv[3]) if len(sys.argv)>3 else 24)

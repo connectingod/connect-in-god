@@ -1,2 +1,4 @@
-cd /tmp/p3; g++ -O3 -march=native -ffast-math -fopenmp -std=c++17 main.cpp davi.cpp moises.cpp ester.cpp -o esc 2>&1 | grep error; mkdir -p site
+#!/bin/bash
+# gera.sh [personagens] : malha, versão leve e pacote em site/<id>.bin (rodar dentro da pasta de trabalho)
+cd "$(dirname "$0")"; g++ -O3 -march=native -ffast-math -fopenmp -std=c++17 main.cpp davi.cpp moises.cpp ester.cpp -o esc 2>&1 | grep error; mkdir -p site
 for q in ${@:-davi moises ester}; do ./esc $q $q.w.bin .9 "" $q.json 2>/dev/null; node web/simp.mjs $q.w.bin $q.s.bin .0011 '{"base":2.2,"capim":2.6,"tunica":0.9,"pele":0.34,"cabelo":0.62,"coroa":0.28,"barba":0.55,"manto":0.9,"vestido":0.9,"broche":0.4,"joias":0.55,"tabuas":0.6,"pontos":1.7,"debrum":1.0,"bordam":1.0,"barra":1.25,"folhas":2,"flores":1.8,"rejunte":1.6,"piso0":1.5,"piso1":1.5,"piso3":1.5,"sobr":0.6,"cilios":0.5,"pisca":0.5}' | tail -1; ./esc $q $q.p.bin 1 --pinta $q.s.bin; node web/empac.mjs $q.p.bin site/$q.bin $q.json; done
