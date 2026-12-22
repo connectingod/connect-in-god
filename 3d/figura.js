@@ -29,7 +29,7 @@ const figura=B=>{
   perna:(p,w,n)=>{const l=/E$/.test(n)?1:-1;pesoPerna(new V3(p.x*l,p.y,p.z),l,w,1)},
   calca:(p,w)=>{const r=ss(-.012,.012,p.x),a=ss(.93,.80,p.y);w[0]+=1-a;const y=new V3(p.x,p.y,p.z);pesoPerna(y,-1,w,a*(1-r),.01);pesoPerna(y,1,w,a*r,.01)},
   tronco:(p,w)=>{const c=ss(.90,1.06,p.y);w[1]+=c;w[0]+=1-c},
-  tunica:(p,w,n)=>{const l=p.x<0?-1:1,q=new V3(p.x*l,p.y,p.z),d1=segD(q,v(JS),v(JE))[0],d2=segD(q,v(JE),v(JW))[0],da=Math.min(d1,d2);let a=ss(-.03,.05,q.x-.2-Math.max(0,da-.085));if(q.y<.92&&n!=='blusa'||/SM$/.test(n))a=0;if(a>0)pesoBraco(q,l,w,a);const r=1-a,c=ss(.90,1.06,p.y);const f=n==='blusa'?0:ss(.88,.50,p.y)*.94*(1-c),e=ss(-.08,.08,p.x);
+  tunica:(p,w,n)=>{const l=p.x<0?-1:1,q=new V3(p.x*l,p.y,p.z),d1=segD(q,v(JS),v(JE))[0],d2=segD(q,v(JE),v(JW))[0],da=Math.min(d1,d2);let a=ss(-.03,.05,q.x-.2-Math.max(0,da-.085));if(q.y<.92&&da>.125&&n!=='blusa'||/SM$/.test(n))a=0;if(a>0)pesoBraco(q,l,w,a);const r=1-a,c=ss(.90,1.06,p.y);const f=n==='blusa'?0:ss(.88,.50,p.y)*.94*(1-c),e=ss(-.08,.08,p.x);
    const lo=ss(.42,.20,p.y);w[1]+=r*c;w[0]+=r*(1-c)*(1-f);const g=r*(1-c)*f;for(const [k,m] of[[-1,1-e],[1,e]]){const o=BR(k)+6;w[o]+=g*m*(1-lo);w[o+1]+=g*m*lo}}};
  const QUEM=n=>/^braco/.test(n)?'braco':/^(perna|sand|greva)/.test(n)?'perna':/^calca/.test(n)?'calca':/^(tunica|blusa|saiote)/.test(n)?'tunica':/^(tronco|cinto|botoes|couraca|alca)/.test(n)?'tronco':n==='cabeca'||n==='trancas'?'cabeca':'rigida';
  /* influências achatadas: para cada vértice, até 4 ossos */

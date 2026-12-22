@@ -2,6 +2,16 @@
 
 Registro das mudanças já publicadas, por data. O guia de trabalho fica em `CLAUDE.md`; aqui fica o que já foi feito, para consulta. Cada nova publicação com mudança visível acrescenta uma entrada aqui e um item em `NOVIDADES` no index.html.
 
+## Atualização de 22/12/2026 (estátua de Nabucodonosor em 3D), sem mudança no Firestore
+
+- Pedido do Roger: 19ª ilustração em 3D e a quinta das oito com ressalvas, página `3d/estatua.html` (ilustração `estatua`).
+- "A estátua": três formas possíveis com as mesmas medidas do texto, 26,7 x 2,7 m (pedestal alto, coluna com a figura no alto e figura alta e fina). O botão Comparar põe ao lado um prédio de 9 andares e uma pessoa.
+- "A história" e "Ver a história": a consagração, a música e a multidão que se prostra, os três em pé, a resposta ao rei, a fornalha, os quatro no fogo e a saída, sem queimadura nem cheiro de fogo.
+- "A fornalha": a barra aumenta o calor até "sete vezes mais" (Daniel 3:19).
+- Marcado como desenho ou incerto: toda a forma da estátua e quem ela representava, o lugar do campo de Dura, os instrumentos, as roupas e a forma da fornalha. O quarto homem aparece só como luz, com as duas leituras (anjo ou o próprio Cristo). A morte dos soldados (3:22) não é mostrada nem citada.
+- `figura.js`: mangas compridas agora acompanham o antebraço (partes de nome `tunica` abaixo da cintura, perto do braço).
+- Novidade `n20261222es`. Testado no navegador simulado; falta conferir em aparelho de verdade.
+
 ## Atualização de 22/12/2026 (Golias em 3D), sem mudança no Firestore
 
 - Pedido do Roger: 18ª ilustração em 3D e a quarta das oito com ressalvas, página `3d/golias.html` (ilustração `golias`).
