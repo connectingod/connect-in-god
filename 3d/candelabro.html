@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<title>O candelabro de ouro em 3D · Connect in God</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Literata:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="base.css?v=20261222040236">
+<script src="base.js?v=20261222040236"></script>
+</head><body>
+<main id="cena"><div id="aviso">Montando o candelabro...</div></main>
+<script src="three-0.188.0.js?v=2" onerror="falhou('rede')"></script>
+<script src="bichos.js?v=20261222040236" onerror="falhou('rede')"></script>
+<script>
+if(window.THREE&&window.bichos){
+/* Eixos: +z é o norte (a frente, onde ficava a mesa), +x é o oeste (o véu), y é a altura. Tudo em metros. */
+const VERSOS={
+ "25:31": "Farás também um candelabro de ouro puro; lavrado a martelo se fará o candelabro: seu pé, e sua cana, seus copos, seus botões, e suas flores, serão do mesmo:",
+ "25:32": "E sairão seis braços de seus lados: três braços do candelabro do um lado seu, e três braços do candelabro do outro seu lado:",
+ "25:33": "Três copos em forma de amêndoas em um braço, um botão e uma flor; e três copos, forma de amêndoas no outro braço, um botão e uma flor: assim, pois, nos seis braços que saem do candelabro:",
+ "25:34": "E no candelabro quatro copos em forma de amêndoas, seus botões e suas flores.",
+ "25:35": "Haverá um botão debaixo dos dois braços do mesmo, outro botão debaixo dos outros dois braços do mesmo, e outra botão debaixo dos outros dois braços do mesmo, em conformidade aos seis braços que saem do candelabro.",
+ "25:37": "E farás para ele sete lâmpadas, as quais acenderás para que iluminem à parte de sua dianteira:",
+ "25:38": "Também suas tenazes e seus apagadores, de ouro puro.",
+ "25:39": "De um talento de ouro fino o farás, com todos estes objetos.",
+ "25:40": "E olha, e faze-os conforme seu modelo, que te foi mostrado no monte.",
+ "26:35": "E porás a mesa fora do véu, e o candelabro em frente da mesa ao lado do tabernáculo ao sul; e porás a mesa ao lado do norte.",
+ "27:20": "E tu mandarás aos filhos de Israel que te tragam azeite puro de olivas, prensado, para a luminária, para fazer arder continuamente as lâmpadas."
+};
+const YT=1.25,RA=[.2,.385,.57],YK=RA.map(r=>YT-r-.03);     /* topo dos braços, raios e nós da haste (imaginados) */
+const ALTO=1.45;                                            /* altura escolhida: o texto não informa */
+const det=()=>['copos','botoes','flores','altura'].includes(X.peca());   /* detalhes: sem os outros nomes por cima */
+const PECAS={
+ altura:{n:'Altura',m:'O texto não informa',v:'25:40',r:'O modelo usa 1,45 m, perto da tradição judaica posterior, que fala em 18 palmos. Isso não está na Bíblia.',de:[1.15,1.2,2.35],pa:[-.05,.74,0],k:1.32},
+ pe:{n:'Pé e haste',m:'De ouro, batido a martelo',v:'25:31',r:'Era uma peça só, e não partes soldadas. O texto não descreve o formato do pé; este é imaginado.',p:[0,.3,.06],on:(d,s)=>s||!d&&!det(),de:[.5,.62,1.15],pa:[0,.27,0],k:1.25},
+ bracos:{n:'Seis braços',m:'Três de cada lado',v:'25:32',r:'O texto não diz se eram curvos ou retos. A forma curva é conhecida pelo Arco de Tito, em Roma (século I). Alguns rabinos medievais defenderam braços retos: toque em Braços retos para comparar.',p:()=>[-.5,reto?.97:.93,.02],on:(d,s)=>s||!d&&!det(),de:[.42,1.2,2.05],pa:[.07,1.0,0],k:1.28},
+ copos:{n:'Copos',m:'3 em cada braço e 4 na haste: 22',v:'25:33',r:'Destacados em laranja. Tinham a forma da amêndoa ou da flor da amendoeira.',de:[.62,1.3,1.35],pa:[.13,1.03,0],k:1.28},
+ botoes:{n:'Botões',m:'Debaixo de cada par de braços e nos braços',v:'25:35',r:'Destacados em laranja. O versículo 33 pode ser lido como um botão e uma flor em cada braço, como aqui, ou como um conjunto em cada copo.',de:[.52,1.25,1.4],pa:[.13,1.04,0],k:1.28},
+ flores:{n:'Flores',m:'Nos braços e na haste',v:'25:34',r:'Destacadas em laranja. A amendoeira é das primeiras árvores a florescer em Israel, no fim do inverno. O número de pétalas do modelo segue a flor real, que tem cinco.',de:[.45,1.55,1.2],pa:[.12,1.12,0],k:1.28},
+ lampadas:{n:'Sete lâmpadas',m:'Acesas da tarde até a manhã',v:'25:37',r:'Ficavam acesas durante a noite (Êxodo 27:21) e viradas para a frente (Números 8:2). O formato e a ordem de acender são imaginados.',p:[.2,YT+.27,.04],on:(d,s)=>s,de:[.4,1.52,1.5],pa:[0,1.22,0],k:1.3},
+ azeite:{n:'Azeite',m:'Puro, de olivas prensadas',v:'27:20',r:'O povo trazia o azeite. A jarra, a taça e o ramo de oliveira são ilustrativos.',p:[.62,.36,.42],on:(d,s)=>s||!d&&!det(),de:[1.05,.62,1.45],pa:[.62,.14,.42],k:1.2},
+ utens:{n:'Tenazes e apagadores',m:'Também de ouro puro',v:'25:38',r:'Serviam para cuidar dos pavios. O texto não descreve o formato. Nas viagens, tudo ia coberto com um pano azul (Números 4:9).',p:[-.6,.12,.46],on:(d,s)=>s||!d&&!det(),de:[-.42,.72,1.3],pa:[-.6,.03,.46],k:1.2},
+ talento:{n:'Um talento de ouro',m:'Entre 26 e 34 kg',v:'25:39',r:'Esse ouro, derretido, caberia num cubo de cerca de 12 cm de lado, como o da imagem. Por isso o candelabro devia ser fino ou oco.',p:[-.3,.17,.62],on:(d,s)=>s,de:[-.02,.6,1.72],pa:[-.2,.16,.4],k:1.2},
+ lugar:{n:'Lugar na tenda',m:'Lado sul, em frente da mesa',v:'26:35',r:'Ficava no Lugar Santo, antes do véu. No modelo, a mesa dos pães está do outro lado da sala, e o altar de incenso, perto do véu.',de:[-3.4,2.6,1.0],pa:[.8,.6,1.4],k:1.12}
+};
+if(KJA)Object.entries({
+ pe:{n:'Pedestal e haste'},
+ copos:{n:'Cálices',r:'Destacados em laranja. A KJA fala em flor de amêndoa; a palavra pode indicar a amêndoa ou a flor da amendoeira.'},
+ utens:{n:'Tesouras e apagadores'},
+ talento:{m:'35 kg (1 talento)',r:'Os estudiosos calculam o talento entre 26 e 34 kg. Esse ouro, derretido, caberia num cubo de cerca de 12 cm de lado, como o da imagem. Por isso o candelabro devia ser fino ou oco.'}
+}).forEach(([k,o])=>Object.assign(PECAS[k],o));
+
+const X=B3.inicia({nevoa:[12,60],longe:160,sombra:2.6}),{T,S,cam,ren,sol,hemi,tela,tecido,martelo,ale,graos,mat,malha,caixa,cil,somb,inst,grupo,uv,junta,liga}=X;
+let reto=false,compara=false,acesas=7,vAc=7,seq=-1,noite=false;
+const calmo=matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+/* ---- materiais ---- */
+const ouro=o=>mat({color:0xf6c25a,metalness:.96,roughness:.24,envMapIntensity:1.6,...o});
+const M={liso:ouro({bumpMap:martelo(3,1),bumpScale:.25}),copo:ouro(),botao:ouro(),flor:ouro(),lamp:ouro({roughness:.2}),vcor:mat({vertexColors:true,roughness:.8})};
+
+/* ---- o Lugar Santo: 20 x 10 x 10 côvados; as paredes só aparecem por dentro ---- */
+const ZS=-.75,ZN=ZS+c(10),XV=c(10),XE=-c(10),AL=c(10);
+const areia=malha(new T.PlaneGeometry(XV-XE,ZN-ZS),mat({color:0xcfb482,roughness:1,map:tela(256,256,(g,w,h)=>{g.fillStyle='#d9ba86';g.fillRect(0,0,w,h);graos(g,w,h,5200,['#a8854f','#f0dcb0','#c4a064'],.45)},8,4)}),0,0,(ZS+ZN)/2,S);areia.rotation.x=-Math.PI/2;areia.receiveShadow=true;areia.userData.passa=1;
+const paredes=[];
+{const tb=(n)=>tela(1024,512,(g,w,h)=>{const b=w/n;for(let i=0;i<n;i++){const q=g.createLinearGradient(i*b,0,(i+1)*b,0);q.addColorStop(0,'#8f6218');q.addColorStop(.03,'#d49b36');q.addColorStop(.5,'#dba53f');q.addColorStop(.97,'#cf9732');q.addColorStop(1,'#85591a');g.fillStyle=q;g.fillRect(i*b,0,b,h);g.fillStyle='rgba(60,36,8,.8)';g.fillRect(i*b-1.2,0,2.4,h)}graos(g,w,h,2600,['#fff3c8','#6e4710'],.08)}),mp=()=>mat({color:0xd3bb90,map:tb(13),metalness:.7,roughness:.55,envMapIntensity:.6,bumpMap:martelo(6,3),bumpScale:.5}),mt=(rx=1)=>{const t=tela(1024,1024,tecido(1),rx,1);return mat({map:t,roughness:.95})};
+ const f=(w,m,x,y,z,rx,ry)=>{const o=malha(new T.PlaneGeometry(w,AL),m,x,y,z,S);o.rotation.set(rx,ry,0);o.receiveShadow=true;o.userData.passa=1;paredes.push(o);return o};
+ f(XV-XE,mp(),0,AL/2,ZS,0,0);f(XV-XE,mp(),0,AL/2,ZN,0,Math.PI);f(AL,mt(),XV,AL/2,(ZS+ZN)/2,0,-Math.PI/2);f(AL,mt(),XE,AL/2,(ZS+ZN)/2,0,Math.PI/2);f(XV-XE,mt(2),0,AL,(ZS+ZN)/2,Math.PI/2,0);
+ const bs=[];for(let i=0;i<26;i++){const t=XE+(i+.5)*(XV-XE)/26;bs.push([t,.09,ZS-.06],[t,.09,ZN+.06])}inst(caixa(.25,.18,.25),mat({color:0xd9dde2,metalness:.9,roughness:.34}),bs,S);
+ inst(cil(.05,.055,AL*.96,14),M.liso,[-3.9,-1.3,1.3,3.9].map(k=>[XV-.12,AL*.48,(ZS+ZN)/2+c(k)]).concat([-4.4,-2.2,0,2.2,4.4].map(k=>[XE+.12,AL*.48,(ZS+ZN)/2+c(k)])),S)}
+
+/* ---- peças de enfeite: copo em forma de amêndoa, botão e flor (para cima, a partir de y = 0) ---- */
+const v2=(r,y)=>new T.Vector2(r,y),bola=new T.SphereGeometry(1,12,8),W0='#fff';
+const gCopo=(()=>{const L=[[new T.LatheGeometry([v2(.013,0),v2(.021,.004),v2(.0285,.018),v2(.0315,.034),v2(.0285,.048),v2(.0345,.058),v2(.0335,.061),v2(.027,.052),v2(.017,.046)],20),W0]];for(let i=0;i<5;i++){const a=i*Math.PI*.4;L.push([bola,W0,[Math.cos(a)*.0285,.029,Math.sin(a)*.0285],[0,-a,-.08],[.0062,.0225,.0102]],[bola,W0,[Math.cos(a+.628)*.0315,.055,Math.sin(a+.628)*.0315],[0,-a-.628,-.35],[.003,.011,.0095]])}return junta(L)})();
+const gBotao=(()=>{const e=new T.SphereGeometry(.0275,28,14),p=e.attributes.position;for(let i=0;i<p.count;i++){const x=p.getX(i),y=p.getY(i),z=p.getZ(i),a=Math.atan2(z,x),k=1+.07*Math.cos(a*8)*Math.cos(y/.0275*1.3);p.setXYZ(i,x*k,y*.84,z*k)}e.computeVertexNormals();return junta([[e,W0],[cil(.0205,.0175,.007,20),W0,[0,.0235,0]],[cil(.0175,.0205,.007,20),W0,[0,-.0235,0]]])})();
+const gFlor=(()=>{const L=[[bola,W0,[0,.006,0],0,[.0135,.012,.0135]]];for(let i=0;i<5;i++){const a=i*Math.PI*.4;L.push([bola,W0,[Math.cos(a)*.0265,.0135,Math.sin(a)*.0265],[0,-a,.48],[.0205,.0032,.0145]],[bola,W0,[Math.cos(a+.628)*.0195,.018,Math.sin(a+.628)*.0195],[0,-a-.628,.85],[.0125,.0026,.0085]])}return junta(L)})();
+/* cópias orientadas: [ponto, direção, escala] */
+const Y=new T.Vector3(0,1,0),poe=(g,m,L,pai)=>{const o=new T.InstancedMesh(g,m,L.length),d=new T.Object3D();L.forEach(([p,dir,e=1],i)=>{d.position.set(...p);d.quaternion.setFromUnitVectors(Y,new T.Vector3(...dir).normalize());d.scale.setScalar(e);d.updateMatrix();o.setMatrixAt(i,d.matrix)});o.computeBoundingSphere();pai.add(o);return o};
+
+/* ---- candelabro ---- */
+const cand=grupo('pe');
+{const pe=new T.LatheGeometry([v2(0,0),v2(.215,0),v2(.222,.012),v2(.215,.028),v2(.19,.032),v2(.188,.046),v2(.172,.056),v2(.148,.06),v2(.142,.074),v2(.1,.098),v2(.062,.135),v2(.04,.175),v2(.034,.2),v2(.042,.212),v2(.042,.222),v2(.03,.232),v2(0,.232)],60),p=pe.attributes.position;for(let i=0;i<p.count;i++){const x=p.getX(i),y=p.getY(i),z=p.getZ(i);if(y>.07&&y<.19){const a=Math.atan2(z,x),k=1+.05*Math.cos(a*12)*Math.sin((y-.07)/.12*Math.PI);p.setX(i,x*k);p.setZ(i,z*k)}}pe.computeVertexNormals();malha(pe,M.liso,0,.028,0,cand);
+ inst(new T.SphereGeometry(.03,14,10),M.liso,Array.from({length:6},(_,i)=>[Math.cos(i*Math.PI/3)*.185,.022,Math.sin(i*Math.PI/3)*.185]),cand);
+ inst(new T.SphereGeometry(.0075,8,6),M.liso,Array.from({length:44},(_,i)=>[Math.cos(i*Math.PI/22)*.181,.083,Math.sin(i*Math.PI/22)*.181]),cand);
+ malha(cil(.0165,.021,YT-.2,18),M.liso,0,.2+(YT-.2)/2,0,cand)}
+const gC=grupo('copos',cand),gB=grupo('botoes',cand),gF=grupo('flores',cand),up=[0,1,0];
+poe(gCopo,M.copo,[...YK.map(y=>[[0,y-.098,0],up,1.12]),[[0,YT-.098,0],up,1]],gC);
+poe(gBotao,M.botao,YK.map(y=>[[0,y,0],up,1.28]),gB);poe(gFlor,M.flor,YK.map(y=>[[0,y+.03,0],up,1.1]),gF);
+const xs=[-RA[2],-RA[1],-RA[0],0,RA[0],RA[1],RA[2]];
+poe(gBotao,M.botao,xs.map(x=>[[x,YT-.008,0],up,.95]),gB);poe(gFlor,M.flor,xs.map(x=>[[x,YT+.016,0],up,1.05]),gF);
+/* braços: curvos (meio círculo) e retos (inclinados) */
+const curvos=grupo('bracos',cand),retos=grupo('bracos',cand);retos.visible=false;
+RA.forEach((r,k)=>{for(const s of[-1,1]){const yk=YK[k],cu=t=>{const a=t*Math.PI/2;return [s*r*Math.sin(a),YT-.03-r*Math.cos(a),0]},re=t=>[s*r*t,yk+(YT-.03-yk)*t,0];
+ for(const [f,g] of[[cu,curvos],[re,retos]]){const pts=Array.from({length:f===cu?25:3},(_,i)=>new T.Vector3(...f(i/(f===cu?24:2))));malha(new T.TubeGeometry(new T.CatmullRomCurve3(pts),f===cu?44:6,.0128,12),M.liso,0,0,0,g);
+  const L=[.27,.51,.75].map((t,i)=>{const e=.0004,p=f(t),q=f(t+e),d=[q[0]-p[0],q[1]-p[1],0],n=Math.hypot(d[0],d[1]),h=.03;return [[p[0]-d[0]/n*h,p[1]-d[1]/n*h,0],d,k?1:.8]}),cg=grupo('copos',g);poe(gCopo,M.copo,L,cg)}}});
+/* lâmpadas, com o bico virado para a frente */
+const lamps=grupo('lampadas',cand);
+{const b=new T.LatheGeometry([v2(0,0),v2(.014,0),v2(.02,.004),v2(.036,.012),v2(.041,.021),v2(.037,.027),v2(.03,.025),v2(.02,.021),v2(0,.02)],26),g=junta([[b,W0],[bola,W0,[0,.0175,.043],[.12,0,0],[.0135,.0085,.026]],[cil(.008,.011,.012,12),W0,[0,.0,0]]]);poe(g,M.lamp,xs.map(x=>[[x,YT+.044,0],up,1.12]),lamps);
+ inst(cil(.0024,.0024,.018,6),mat({color:0x3a2c22,roughness:1}),xs.map(x=>[x,YT+.074,.064,0,1,.25]),lamps)}
+/* chamas: gota de luz, brilho em volta e duas luzes para a sala */
+const gCh=(()=>{const g=new T.LatheGeometry([v2(0,0),v2(.0075,.006),v2(.0108,.016),v2(.0092,.028),v2(.0052,.041),v2(.0018,.053),v2(0,.06)],14),p=g.attributes.position,k=[],a=new T.Color('#ff8a1e'),b=new T.Color('#fff2b8'),d=new T.Color('#ffb52e'),m=new T.Color();for(let i=0;i<p.count;i++){const t=p.getY(i)/.06;if(t<.35)m.copy(a).lerp(b,t/.35);else m.copy(b).lerp(d,(t-.35)/.65);k.push(m.r,m.g,m.b)}g.setAttribute('color',new T.Float32BufferAttribute(k,3));return g})();
+const chamas=xs.map(x=>{const o=malha(gCh,new T.MeshBasicMaterial({vertexColors:true,toneMapped:false,fog:false}),x,YT+.08,.067,lamps);o.userData.passa=1;return o});
+const brilho=(()=>{const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(xs.flatMap(x=>[x,YT+.108,.07]),3));g.setAttribute('color',new T.Float32BufferAttribute(new Array(21).fill(1),3));const o=new T.Points(g,new T.PointsMaterial({map:tela(128,128,(q,w)=>{const r=q.createRadialGradient(w/2,w/2,0,w/2,w/2,w/2);r.addColorStop(0,'rgba(255,214,130,.85)');r.addColorStop(.22,'rgba(255,170,70,.34)');r.addColorStop(.6,'rgba(255,140,40,.08)');r.addColorStop(1,'rgba(255,130,30,0)');q.fillStyle=r;q.fillRect(0,0,w,w)}),size:.42,transparent:true,depthWrite:false,blending:2,vertexColors:true,fog:false,toneMapped:false}));o.userData.passa=1;S.add(o);return o})();
+const luz=[-.42,.42].map(x=>{const l=new T.PointLight(0xffc98a,0,9,1.5);l.position.set(x,YT+.16,.42);S.add(l);return l});
+
+/* ---- azeite, utensílios, talento ---- */
+{const g=grupo('azeite'),j=new T.LatheGeometry([v2(0,0),v2(.05,0),v2(.056,.01),v2(.082,.07),v2(.092,.13),v2(.078,.19),v2(.044,.225),v2(.036,.25),v2(.05,.272),v2(.046,.274),v2(.032,.25),v2(0,.245)],30);malha(j,mat({color:0xb0683f,roughness:.75}),.66,0,.38,g);{const a=malha(new T.TorusGeometry(.045,.0085,8,20,Math.PI*1.1),mat({color:0xa05a34,roughness:.75}),.755,.2,.38,g);a.rotation.z=-1.7}
+ malha(new T.LatheGeometry([v2(0,0),v2(.03,0),v2(.034,.006),v2(.06,.03),v2(.066,.042),v2(.06,.042),v2(.045,.026),v2(0,.02)],26),M.lamp,.5,0,.52,g);const o=malha(new T.CircleGeometry(.055,24),mat({color:0xb9a62a,roughness:.08,metalness:.1,transparent:true,opacity:.92}),.5,.035,.52,g);o.rotation.x=-Math.PI/2;
+ const R=[],cu=new T.CatmullRomCurve3([[.56,.012,.66],[.64,.03,.63],[.74,.028,.6],[.84,.016,.62]].map(p=>new T.Vector3(...p)));R.push([new T.TubeGeometry(cu,20,.0042,6),'#6d5a3a']);for(let i=0;i<13;i++){const p=cu.getPointAt(.08+i*.072),s=i%2?1:-1;R.push([bola,i%3?'#7d8f5a':'#94a56d',[p.x+.014,p.y+.006,p.z+s*.022],[0,-s*.95,.12],[.03,.0022,.0075]]);if(i%3===1)R.push([bola,i%2?'#3f3a2a':'#6f7a2c',[p.x,p.y-.004,p.z-s*.017],0,[.0092,.0085,.0115]])}malha(junta(R),M.vcor,0,0,0,g)}
+{const g=grupo('utens');const q=malha(uv(caixa(.44,.008,.3),.2,.2),mat({roughness:.95,map:tela(128,128,(k,w,h)=>{k.fillStyle='#2b51a6';k.fillRect(0,0,w,h);k.globalAlpha=.2;for(let i=0;i<w;i+=4){k.fillStyle=i%8?'#0f2456':'#5c83d8';k.fillRect(i,0,2,h);k.fillRect(0,i,w,1.5)}})}),-.6,.004,.46,g);q.rotation.y=.18;
+ /* tenaz: duas hastes unidas numa ponta */
+ const t=new T.Group();t.position.set(-.64,.02,.4);t.rotation.y=.35;g.add(t);for(const s of[-1,1]){const cu=new T.CatmullRomCurve3([[-.15,0,0],[-.13,0,s*.013],[-.02,0,s*.017],[.08,0,s*.012],[.12,0,s*.004]].map(p=>new T.Vector3(...p)));malha(new T.TubeGeometry(cu,24,.0046,8),M.lamp,0,0,0,t);const f=malha(bola,M.lamp,.124,0,s*.004,t);f.scale.set(.014,.003,.005)}
+ /* apagadores: pequenos recipientes de cabo, para a cinza dos pavios */
+ for(const [x,z,r] of[[-.52,.5,-.5],[-.68,.53,.5]]){const k=new T.Group();k.position.set(x,.008,z);k.rotation.y=r;g.add(k);malha(new T.LatheGeometry([v2(0,.004),v2(.03,.004),v2(.036,.01),v2(.042,.026),v2(.038,.026),v2(.031,.012),v2(0,.009)],24),M.lamp,0,0,0,k);const a=malha(cil(.0045,.0055,.085,10),M.lamp,.078,.02,0,k);a.rotation.z=Math.PI/2;const e=malha(bola,M.lamp,.122,.02,0,k);e.scale.setScalar(.0085)}}
+const cubo=grupo('talento');{const o=malha(caixa(.12,.12,.12),ouro({color:0xffc658,metalness:.8,roughness:.36,bumpMap:martelo(1,1),bumpScale:.3,emissive:0x4a2c06,emissiveIntensity:.7}),-.3,.06,.62,cubo);o.rotation.y=.5}cubo.visible=false;
+
+/* ---- mesa e altar de incenso, do outro lado da sala ---- */
+const mz=(ZS+ZN)/2+c(3.4),mesaG=new T.Group();
+{const g=grupo('lugar'),w=c(2),d=c(1),h=c(1.5),t=mesaG;t.position.set(0,0,mz);g.add(t);malha(caixa(w,.045,d),M.liso,0,h-.022,0,t);malha(caixa(w-.06,.075,d-.06),M.lamp,0,h-.09,0,t);for(const x of[-1,1])for(const z of[-1,1])malha(caixa(.05,h-.05,.05),M.liso,x*(w/2-.05),(h-.05)/2,z*(d/2-.05),t);for(const [a,b,x,z] of[[w,.02,0,d/2],[w,.02,0,-d/2],[.02,d,w/2,0],[.02,d,-w/2,0]])malha(caixa(a,.05,b),M.lamp,x,h+.01,z,t);inst(cil(.17,.17,.045,22),mat({color:0xd49a4e,roughness:.9}),Array.from({length:12},(_,i)=>[(i%2?1:-1)*.21,h+.03+Math.floor(i/2)*.05,0]),t);
+ const a=c(1),k=c(2),i=new T.Group();i.position.set(c(7.5),0,(ZS+ZN)/2);g.add(i);malha(caixa(a,k,a),M.liso,0,k/2,0,i);for(const [x0,z0,x,z] of[[a+.06,.03,0,a/2],[a+.06,.03,0,-a/2],[.03,a+.06,a/2,0],[.03,a+.06,-a/2,0]])malha(caixa(x0,.06,z0),M.lamp,x,k-.02,z,i);for(const x of[-1,1])for(const z of[-1,1])malha(new T.ConeGeometry(.04,.12,4),M.lamp,x*(a/2-.03),k+.06,z*(a/2-.03),i).rotation.y=Math.PI/4;malha(new T.SphereGeometry(.1,14,8,0,7,0,1.2),mat({color:0x6b2a12,emissive:0xff5a1e,emissiveIntensity:.8}),0,k-.02,0,i)}
+
+/* ---- silhueta para comparar ---- */
+const B=bichos(X),pess=grupo('');pess.visible=false;{const o=malha(B.pessoa({cor:'#9aa0a8',pele:'#a9afb6',veu:'#8f959d',faixa:'#7f858d'}),M.vcor,-1.05,0,.1,pess);o.rotation.y=-1.15;o.userData.passa=1}
+S.traverse(o=>{if(o.isMesh&&!o.userData.passa){o.castShadow=o.receiveShadow=true}});pess.children[0].castShadow=true;
+
+/* ---- medida ---- */
+const cotas=grupo('');cotas.visible=false;
+{const m=new T.MeshBasicMaterial({color:0xff5a3c,toneMapped:false}),x=-.74,l=ALTO;malha(cil(.008,.008,l-.12,8),m,x,l/2,0,cotas);malha(new T.ConeGeometry(.026,.075,14),m,x,l-.0375,0,cotas);malha(new T.ConeGeometry(.026,.075,14),m,x,.0375,0,cotas).rotation.x=Math.PI;cotas.traverse(o=>o.userData.passa=1)}
+const COTAS={alt:{t:'1,45 m',p:[-.74,ALTO*.62,0],on:p=>p==='altura'}};
+
+/* ---- luz da sala conforme as lâmpadas acesas ---- */
+const pinta=()=>{const f=vAc/7,l=(a,b)=>a+(b-a)*f;X.pintaCeu(noite?'#1b1420':'#8f7a5c',noite?'#0d0a12':'#5b4a38');sol.color.set(noite?'#9fb0dc':'#ffeccc');sol.position.set(2.4,5.2,4.6);sol.intensity=noite?l(.32,.45):l(.8,.95);hemi.intensity=noite?l(.06,.12):l(.12,.2);S.environmentIntensity=noite?l(.13,.34):l(.24,.46);areia.material.color.set(noite?0xb39a6c:0xcfb482)};
+const barra=n=>{acesas=n};
+const troca=n=>{reto=n;curvos.visible=!n;retos.visible=n;const b=$('b-reto');b.setAttribute('aria-pressed',n);b.textContent=n?'Braços curvos':'Braços retos';ren.shadowMap.needsUpdate=true;X.pede()};
+const comparar=n=>{compara=n;pess.visible=n;$('b-comp').setAttribute('aria-pressed',n);ren.shadowMap.needsUpdate=true;X.pede()};
+const NOMES=['Apagadas','1 acesa',...[2,3,4,5,6,7].map(n=>n+' acesas')];
+const frente=ms=>{const k=X.emPe()?1.32:X.folga(1.25);X.voa(X.V([.8*k,.86+.36*k,2.1*k]),X.V(X.emPe()?[.06,.86,0]:[0,.76,0]),ms)};
+const VISTAS={
+ fora:{t:'De frente',vai:frente},
+ cima:{t:'De cima',vai(ms){X.voa(X.V([.01,3.5*X.folga(1.1),.95]),X.V([0,.8,.12]),ms)}},
+ dentro:{t:'No santuário',dentro:1,vai(ms){X.olha([-1.9,1.62,2.0],[1,-.24,-1],ms||1400)}}
+};
+let ultCh=0,dest='';
+const ordem=[3,2,4,1,5,0,6];                     /* do meio para as pontas */
+const chama=(t)=>{const k=brilho.geometry.attributes.color;ordem.forEach((i,n)=>{const e=Math.max(0,Math.min(1,vAc-n)),o=chamas[i],tr=calmo?0:Math.sin(t/90+i*2.1)*.06+Math.sin(t/37+i)*.035;o.visible=e>.02;o.scale.set(e*(1-tr*.5),e*(1+tr*1.4),e*(1-tr*.5));o.rotation.z=calmo?0:Math.sin(t/160+i*1.7)*.05;const b=e*(.92+tr);k.setXYZ(i,b,b,b)});k.needsUpdate=true;
+ const tr=calmo?0:Math.sin(t/110)*.03+Math.sin(t/47)*.02;for(const l of luz)l.intensity=(noite?3.6:3.1)*vAc/7*(1+tr)};
+X.monta({titulo:'O candelabro de ouro',ref:'Êxodo 25:31-40',livro:'Êxodo',versos:VERSOS,pecas:PECAS,cotas:COTAS,vistas:VISTAS,inicio:'fora',zoom:[.32,4.2],polar:1.55,giro:.1,
+ barra:{t:'Acender as lâmpadas',nomes:NOMES,muda:barra,inicio:7,toque(){seq=-1}},
+ botoes:[{id:'b-comp',t:'Comparar',fora:1,f(){comparar(!compara);if(compara)X.voa(X.V(X.emPe()?[.95,1.5,2.75]:[.5,1.25,2.35]),X.V([-.4,.86,0]));else X.ver('fora')}},
+  {id:'b-reto',t:'Braços retos',fora:1,f(){troca(!reto);if(!X.peca()&&!compara)X.escolhe('bracos')}}],
+ antes(id){if(compara&&id!=='altura')comparar(false);cubo.visible=id==='talento';ren.shadowMap.needsUpdate=true;
+  if(id==='lampadas'){if(calmo)X.barra(7);else{X.barra(0);seq=0}}else{seq=-1;if(X.nBarra()<7)X.barra(7)}},
+ intro:v=>v==='dentro'?{h:'No Lugar Santo',l:['Arraste para olhar em volta. O candelabro ficava ao sul, a mesa dos pães ao norte e o altar de incenso perto do véu.','A sala media 20 côvados de comprimento por 10 de largura (8,9 x 4,45 m), segundo o cálculo mais aceito.']}:
+  {h:'Gire com o dedo',l:['Aproxime com dois dedos e toque numa peça para ver o versículo e os detalhes. A barra acima acende as lâmpadas, uma por uma.','Em Comparar, a silhueta tem 1,70 m e só serve para dar o tamanho.']},
+ tema(n){noite=n;pinta()},
+ passo(dt,t){let r=0;
+  if(seq>=0){seq+=dt;const n=Math.min(7,Math.floor(seq/.42));if(n!==X.nBarra())X.barra(n);if(n===7)seq=-1}
+  const d=acesas-vAc;if(Math.abs(d)>.001){vAc+=Math.sign(d)*Math.min(Math.abs(d),dt*(Math.abs(d)>1.5?9:3.4));pinta();r=3}
+  /* a mesa sai da frente quando a pessoa olha por cima dela */
+  const mv=X.peca()==='lugar'||X.vista()==='dentro'||!(cam.position.z>mz-1.1&&Math.abs(cam.position.x)<1.7);if(mesaG.visible!==mv){mesaG.visible=mv;r=1}
+  if(X.peca()!=='talento'&&cubo.visible){cubo.visible=false;r=1}
+  const s=X.peca();if(s!==dest){dest=s;for(const [k,m] of[['copos',M.copo],['botoes',M.botao],['flores',M.flor]]){const on=s===k;m.color.set(on?0xff6a3a:0xf6c25a);m.metalness=on?.55:.96;m.emissive.set(on?0xff3c10:0);m.emissiveIntensity=on?.45:0}X.pede()}
+  const c_=s==='altura';if(cotas.visible!==c_){cotas.visible=c_;X.pede()}
+  /* as chamas tremem devagar, em poucos quadros por segundo, para poupar bateria */
+  if(r||t-ultCh>85){ultCh=t;chama(t);if(vAc>.02&&!calmo&&!r)return 2}
+  return r}
+});
+}
+</script>
+</body></html>

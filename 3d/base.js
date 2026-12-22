@@ -58,7 +58,7 @@ inicia(cfg){
 },
 
 /* cfg: titulo, ref, livro, versos, pecas {id:{n,m,v,r,p,de,pa,...}} (v de outro livro: '58/9:4' com ref:'Hebreus 9:4'), cotas {id:{t,p,on()}}, vistas {id:{t,dentro,vai()}}, inicio (vista),
-   botoes [{id,t,on,f}], barra {t,nomes,muda(n)}, intro(vista) -> {h,l:[...]}, passo(dt,t) -> 0 parado, 1 mudou (refaz a sombra), 3 mudou (sem refazer a sombra), 2 só animação contínua,
+   botoes [{id,t,on,f}], barra {t,nomes,muda(n),inicio}, intro(vista) -> {h,l:[...]}, passo(dt,t) -> 0 parado, 1 mudou (refaz a sombra), 3 mudou (sem refazer a sombra), 2 só animação contínua,
    antes(peca) para preparar a cena, tema(escuro) */
 monta(cfg){
  const this_=this,{T,cena,ren,S,cam,sol,hemi}=this,P=cfg.pecas,versos=KJA?APP.versos:cfg.versos,V=a=>new T.Vector3(...a);
@@ -139,7 +139,7 @@ monta(cfg){
   if(sujo>0||(r===2&&t-ultimo>30)){if(sujo>0)sujo--;if(seguido)ritmo(real);seguido=true;ultimo=t;this_.domo.position.copy(cam.position);ren.render(S,cam);rotula()}else if(r!==2){seguido=false;soma=conta=0}}
 
  Object.assign(this,{ctl,pede,para,voa,olha,ver,escolhe,barra,mostra,marca,folga,emPe,V,tema,vista:()=>vista,peca:()=>peca,nBarra:()=>nBarra,limpaPeca(){peca='';vista='';marca();mostra()}});
- tam();tema();barra(0);const v0=cfg.inicio;cfg.vistas[v0].vai();cam.position.copy(voo.p1);ctl.target.copy(voo.t1);voo=null;vista=v0;modo(false);marca();mostra();
+ tam();tema();barra(cfg.barra.inicio||0);const v0=cfg.inicio;cfg.vistas[v0].vai();cam.position.copy(voo.p1);ctl.target.copy(voo.t1);voo=null;vista=v0;modo(false);marca();mostra();
  $('aviso').remove();ren.shadowMap.needsUpdate=true;requestAnimationFrame(quadro);
  if(APP)requestAnimationFrame(()=>requestAnimationFrame(()=>APP.pronto()));
  addEventListener('keydown',e=>{if(e.key==='Escape'&&APP)APP.fecha()});

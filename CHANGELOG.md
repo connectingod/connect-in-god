@@ -2,6 +2,13 @@
 
 Registro das mudanças já publicadas, por data. O guia de trabalho fica em `CLAUDE.md`; aqui fica o que já foi feito, para consulta. Cada nova publicação com mudança visível acrescenta uma entrada aqui e um item em `NOVIDADES` no index.html.
 
+## Atualização de 22/12/2026 (candelabro em 3D), sem mudança no Firestore
+
+- Pedido do Roger: quarta ilustração em 3D, com página própria. Pé, haste, seis braços, 22 copos em forma de amêndoa, botões, flores e sete lâmpadas que acendem pela barra e iluminam a sala.
+- "Braços retos" troca a forma dos braços, que o texto não define; "Comparar" põe uma silhueta de 1,70 m; copos, botões e flores ficam em laranja quando escolhidos. Também: azeite, tenazes e apagadores, um cubo com o ouro de um talento e o lugar na tenda, em frente da mesa.
+- Marcado como reconstrução: altura (1,45 m), forma do pé e dos braços, formato das lâmpadas e dos utensílios. As duas leituras do versículo 33 (enfeite por braço ou por copo) estão explicadas.
+- Novidade `n20261222cd`. Testado como as anteriores, no navegador simulado; falta conferir em aparelho de verdade.
+
 ## Atualização de 22/12/2026 (arca da aliança em 3D), sem mudança no Firestore
 
 - Pedido do Roger: terceira ilustração em 3D, com página própria. Arca nas medidas de Êxodo 25:10, borda, anéis, varas, tampa com os dois querubins, parede em corte (ouro, acácia, ouro), tábuas, vaso de maná e vara de Arão.

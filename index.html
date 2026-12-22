@@ -3819,6 +3819,7 @@ $('il-x').onclick=closeIl;
    window.CIG3D passa tema, tradução e avisos; na KJA vão os versículos dela (v), e sem internet para a KJA a página fica toda na Bíblia Livre */
 const IL_3D={'arca-noe':{src:'3d/arca-noe.html',d:'Gire com o dedo, abra a arca, entre nela e veja as águas subirem',b:0,v:['6:14','6:15','6:16','6:19','6:21','7:13','7:16','7:17','8:11']},
  'arca-alianca':{src:'3d/arca-alianca.html',d:'Gire com o dedo, abra a arca e veja como ela era levada',b:1,v:['25:10','25:11','25:12','25:15','25:16','25:17','25:20','25:22','58/9:4','4/4:6']},
+ candelabro:{src:'3d/candelabro.html',d:'Gire com o dedo e acenda as sete lâmpadas',b:1,v:['25:31','25:32','25:33','25:34','25:35','25:37','25:38','25:39','25:40','26:35','27:20']},
  tabernaculo:{src:'3d/tabernaculo.html',d:'Gire com o dedo, tire as coberturas e entre na tenda',b:1,v:['25:10','25:23','25:31','26:16','26:33','27:1','27:16','27:18','30:2','30:18']}};
 let il3dNao=false,il3dT=0,il3dN=0;
 const il3dMsg=h=>{$('il-3w').innerHTML=h};
@@ -4518,6 +4519,7 @@ $('nt-l').addEventListener('keydown',e=>{const b=e.target.closest('.ax-it');if(b
 /* ---------- novidades (sininho) ---------- */
 // Para avisar algo novo: acrescente no topo desta lista e publique. id único; tipo 'att' (atualização) ou 'aviso'.
 const NOVIDADES=[
+  {id:'n20261222cd',d:'2026-12-22',tipo:'att',t:'O candelabro de ouro em 3D',l:['A quarta ilustração em 3D: o candelabro de Êxodo 25, com os braços, os copos, os botões e as flores. No menu, abra a Bíblia ilustrada, escolha "O candelabro de ouro" e toque em Ver em 3D.','Use a barra para acender as sete lâmpadas, uma por uma, e veja a sala se iluminar.','Toque em Braços retos para comparar as duas formas que os estudiosos discutem.','Veja também o tamanho de um talento de ouro e o lugar do candelabro na tenda.']},
   {id:'n20261222aa',d:'2026-12-22',tipo:'att',t:'A arca da aliança em 3D',l:['A terceira ilustração em 3D: a arca nas medidas de Êxodo 25, com as varas, os anéis e os dois querubins. No menu, abra a Bíblia ilustrada, escolha "Arca da aliança" e toque em Ver em 3D.','Erga a tampa, veja a parede de acácia coberta de ouro e o que a Bíblia diz que ficou guardado ali.','Toque em Carregar para ver a arca coberta com o pano azul, nos ombros dos levitas.','Cada peça avisa o que é do texto e o que é reconstrução.']},
   {id:'n20261222an',d:'2026-12-22',tipo:'att',t:'A arca de Noé em 3D',l:['A arca agora também abre em 3D, nas medidas de Gênesis 6. No menu, abra a Bíblia ilustrada, escolha "Arca de Noé" e toque em Ver em 3D.','Abra a arca por partes, ande pelos três andares e veja os animais entrando.','Toque em Subir as águas para ver a arca flutuar, e em Comparar para ver o tamanho dela ao lado de um campo de futebol e de um ônibus.','Cada peça mostra o versículo e avisa o que é do texto e o que é reconstrução.']},
   {id:'n20261222td',d:'2026-12-22',tipo:'att',t:'O tabernáculo em 3D',l:['Agora dá para girar o tabernáculo com o dedo, aproximar e olhar de qualquer lado. Abra a Bíblia ilustrada no menu, escolha "O tabernáculo e o átrio" e toque em Ver em 3D.','Tire as coberturas uma por uma, entre na tenda e abra as cortinas para chegar diante da arca.','Toque em cada peça para ver a medida, o versículo e o que é reconstrução.','É a primeira ilustração em 3D. Se ficar lenta no seu celular, conte para nós em Fale com o suporte.']},
@@ -4962,7 +4964,7 @@ $('o-list').addEventListener('click',e=>{const b=e.target.closest('button');if(!
 /* ---------- modo de teste e cópia de segurança ---------- */
 {let tx=false;try{tx=localStorage.getItem('cig-testb-x')==='1'}catch(e){}$('h-test').hidden=TI>=0||tx;$('h-test-x').onclick=()=>{$('h-test').hidden=true;try{localStorage.setItem('cig-testb-x','1')}catch(e){}}}
 /* ---------- atualização automática ---------- */
-const APP_V='20261222035246';
+const APP_V='20261222040236';
 async function checkUpd(){
   if(APP_V==='dev'||!/^https?:/.test(location.protocol))return;
   try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const {v}=await r.json();
