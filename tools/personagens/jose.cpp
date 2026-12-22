@@ -10,16 +10,11 @@ vector<Parte> jose(string&meta){vector<Parte>P;
  static M pe1=rotm(V(.110,.034,.180),14,0,0),pe2=rotm(V(-.110,.034,.180),-14,0,0);
  static C corM=[](V p,V n){V c=R.pele;return mix(c,V(c.x*1.02,c.y*.72,c.z*.62),max(ss(.085,.03,len(p-cE)),ss(.085,.03,len(p-cD)))*.35f)*(1+.06f*fbm(p*25.f));};
  static F pele=[](V p){float d=cabeca(H.in(p),R);d=min(d,cap(p,mix(oD,cD,.25f),cD,.060f,.0505f));d=min(d,bracoP(p,mix(oE,cE,.25f),cE,pE,mE,fE,-1,1.04));for(int s=-1;s<=1;s+=2){const M&m=s>0?pe1:pe2;d=min(d,smin(cap(p,V(s*.100,.32,.03),m.out(V(0,.085,-.002)),.054,.038),pe(m.in(p)),.03));}return d;};
- P.push_back({"pele","pele",V(-.62,0,-.32),V(.62,2.0,.56),.0042,pele,[](V p,V n){V q=H.in(p);if(len(q)<.42&&q.y>-.30)return corPele(q,n,R);return corM(p,n);}});
+ P.push_back({"pele","pele",V(-.62,0,-.32),V(.62,2.0,.56),.0042,pele,[](V p,V n){V q=H.in(p);if(len(q)<.42&&q.y>-.30){V c=corPele(q,n,R);float k=ss(-.010,.030,q.y-mix(-.10f,.165f,ss(-.02,.16,q.z)))*(fabsf(q.x)>.205f&&q.y<.07f?0:1);return mix(c,V(c.x*.80f,c.y*.78f,c.z*.80f),k*.45f);}return corM(p,n);}});
  P.push_back({"antebraco","pele",V(-.52,.92,-.04),V(-.08,1.44,.46),.0038,[](V p){float b=cap(p,cD,pD,.0500f,.0355f);return smin(b,mao(mD.in(p),fD,1),.03);},corM});
  olhosP(P,R,H,0x1a120e,0x1a110d,.0162,.006,.010);
- // cabelo liso e escuro, à moda egípcia, com aro de ouro
- static Mechas cb;if(cb.c.empty()){cb.k=.006f;auto pt=[](float g,float y,float o){g*=(float)M_PI/180;float yy=cl((y-.035f)/.232f,-1,1);float ra=y<.035f?1:sqrtf(1-yy*yy);return V(sinf(g)*(.222f*ra+o),y,-.02f+cosf(g)*(.232f*ra+o));};
-   for(int c=0;c<2;c++)for(int i=0;i<44;i++){float g=-180+360.f*(i+.5f*c)/44;float ag=fabsf(g);bool fr=ag<118;float o=.018f+.011f*c;float fim=(fr?mix(.150f-.006f*c,.045f,ss(46,66,ag)):mix(-.030f,-.135f,ss(118,150,ag)))+.008f*hsh(i*3.f);
-     vector<V>q{pt(g,.262f,.010f+.6f*o)*V(.35f,1,.35f)+V(0,.004f,-.008f),pt(g,.225f,o),pt(g,.165f,o+.004f)};if(ag>60)q.push_back(pt(g,.095f,o+.005f));if(!fr)q.push_back(pt(g,.000f,o+.003f));q.push_back(pt(g,fim,o+(fr?.002f:-.004f)));cb.c.push_back(curva(q,.0130f,.0185f,.0125f,fr?12:20,.0015f,9,i));}}
- static F cabelo=[](V p){V q=H.in(p);if(len(q)>.44f)return len(q)-.38f;float d=ell(q,V(0,.045,-.030),V(.228,.236,.238));d=smax(d,-(q.y-(q.z<-.06f?mix(-.120f,.040f,ss(-.16,-.05,q.z)):mix(.045f,.160f,ss(.0,.15,q.z)))),.02);return cb.d(q,d);};
- P.push_back({"cabelo","cabelo",V(-.38,1.40,-.38),V(.38,2.02,.36),.0043,cabelo,[](V p,V n){float t=cb.tom(H.in(p));return mix(hex(0x0f0b0b),hex(0x3f2f2a),cl(.10f+.45f*t+.35f*n.y));}});
- P.push_back({"aro","ouro",V(-.38,1.68,-.38),V(.38,1.98,.38),.0036,[](V p){V q=H.in(p);float a=atan2f(q.x,q.z);float e=ell(q,V(0,.045,-.028),V(.2535,.264,.262));float y=q.y-.150f;float d=smax(fabsf(e-.010f)-.0080f,fabsf(y)-.0175f,.004f);for(float k:{-.0165f,.0165f})d=smin(d,len(V(e-.016f,y-k,0))-.0058f,.003f);float u=a*26/(2*M_PI);u=(u-floorf(u)-.5f)*2*M_PI/26*.262f;d=min(d,len(V(e-.018f,y,u))-.0062f);return d*.8f;},[](V,V){return hex(0xf2b83e);}});
+ // cabeça rapada (pedido do Roger, 22/12/2026), com o aro de ouro
+ P.push_back({"aro","ouro",V(-.38,1.68,-.38),V(.38,1.98,.38),.0036,[](V p){V q=H.in(p);float a=atan2f(q.x,q.z);float y=q.y-.150f;if(len(q)>.36f)return len(q)-.30f;float e=cabeca(q,R)-.001f;float d=smax(fabsf(e-.005f)-.0060f,fabsf(y)-.0175f,.004f);for(float k:{-.0165f,.0165f})d=smin(d,len(V(e-.0095f,y-k,0))-.0058f,.003f);float u=a*26/(2*M_PI);u=(u-floorf(u)-.5f)*2*M_PI/26*.262f;d=min(d,len(V(e-.0105f,y,u))-.0062f);return d*.8f;},[](V,V){return hex(0xf2b83e);}});
  // linho finíssimo: túnica branca com pregas miúdas
  static Saia T;T.rx={{.12,.330},{.45,.284},{.93,.214},{1.12,.232},{1.27,.224},{1.35,.162},{1.42,.102}};T.rz={{.12,.300},{.45,.252},{.93,.172},{1.12,.184},{1.27,.162},{1.35,.130},{1.42,.098}};T.y0=.125;T.y1=1.412;
  T.dob=[](float th,float y){float w=th+.20f*sinf(2*th+1.1f);return ss(.97,.30,y)*.022f*prega(w,8,.4f+y*.6f)+.0052f*cosf(th*44)*ss(1.24,1.10,y)*ss(.10,.2,y);};

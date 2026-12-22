@@ -26,6 +26,7 @@ def mat(nome):
     elif nome=='olho':S('Roughness',.04);S('Coat Weight',1);S('Coat Roughness',.02)
     elif nome=='piso':S('Roughness',.16);S('Coat Weight',.4)
     elif nome=='fogo':S('Roughness',.5);n.links.new(a.outputs[0],p.inputs['Emission Color']);S('Emission Strength',1.5)
+    elif nome=='chama':n.links.new(a.outputs[0],p.inputs['Emission Color']);S('Emission Strength',.22)
     elif nome=='madeira':S('Roughness',.7)
     elif nome=='agua':S('Roughness',.06);S('Coat Weight',1);S('Alpha',.88)
     elif nome=='vento':S('Roughness',.8);S('Alpha',.60)
@@ -69,16 +70,18 @@ def foto(s,arq,al,az,el,dist,W,H,am=40,foco=70,transp=True):
 if __name__=='__main__':
     q=sys.argv[1];tipos=sys.argv[2].split(',');s=cena();J=json.load(open(q+'.json'))
     for r in le(q+'.bin'):
-        if r[0].startswith('pisca') or r[0] in('risoc','asaD','asaE','jorro'):continue
-        if r[0] in J.get('repete',{}): # tijolos: a mesma peça nos lugares do JSON
+        if r[0].startswith('pisca') or r[0].startswith('quebra') or r[0] in('risoc','asaD','asaE','jorro'):continue
+        if r[0]=='chama':r=(r[0],'chama',(r[2]-np.array(J['torcha']))*np.array([.84,.98,.84])+np.array(J['torcha']),r[3],np.array([1,.34,.008])+(np.array([.95,.075,.002])-np.array([1,.34,.008]))*np.clip((r[2][:,1:2]-J['torcha'][1]-.12)/.20,0,1),*r[5:]) # fogo dentro do cântaro
+        if r[0] in J.get('repete',{}): # peça repetida (tijolos, folhas, cevada): a mesma nos lugares do JSON
+            k=J['copa'] if r[0].startswith('palma') else (0,0,0)
             for x,y,z,g,a,b,c in J['repete'][r[0]]:
-                o=poe(*r);o.location=v((x,y,z));o.scale=(a,c,b);o.rotation_euler=(0,0,g)
+                o=poe(*r);o.location=v((x+k[0],y+k[1],z+k[2]));o.scale=(a,c,b);o.rotation_euler=(0,0,g)
             continue
         poe(*r)
     olhos(J);f=J['olhos'];c=[(f[0][i]+f[1][i])/2 for i in range(3)]
     E={'corpo':((-.03,1.03,0),12,7,7.6,640,860),'rosto':((c[0]*.9,c[1]+.0,c[2]*.3),J.get('azr',16),3,2.25,640,640),'perfil':((c[0]*.5,c[1],0),80,3,2.3,520,560),'costas':((0,1.02,0),200,10,6.2,480,640),'lado':((0,1.02,0),-50,10,6.2,480,640),'alto':((0,.9,0),30,40,6.2,480,640)}
     E['busto']={'davi':((-.03,1.55,.03),12,4,3.75,640,720),'moises':((-.02,1.53,.03),2,4,3.75,640,720),'ester':((.0,1.52,.03),-4,4,3.75,640,720),
         'noe':((-.075,1.545,.03),4,4,3.92,640,720),'abraao':((-.03,1.555,.03),0,2,3.75,640,720),'sara':((.02,1.53,.03),4,4,3.75,640,720),
-        'rebeca':((.03,1.50,.03),2,4,3.75,640,720),'jose':((.0,1.52,.03),4,4,3.80,640,720),'miria':((-.03,1.62,.03),4,3,4.15,640,720),'josue':((.03,1.52,.03),5,4,4.15,640,720),'raabe':((.045,1.50,.0),4,4,3.95,640,720),'jo':((.02,1.09,.0),4,4,4.0,640,720)}[q];E['inteiro']=((-.04,1.0,0),{'davi':12,'moises':8,'ester':-6,'noe':10,'abraao':4,'sara':8,'rebeca':6,'jose':6,'miria':6,'josue':8,'raabe':6,'jo':6}[q],8,8.3,900,1200)
+        'rebeca':((.03,1.50,.03),2,4,3.75,640,720),'jose':((.0,1.52,.03),4,4,3.80,640,720),'miria':((-.03,1.62,.03),4,3,4.15,640,720),'josue':((.03,1.52,.03),5,4,4.15,640,720),'raabe':((.045,1.50,.0),4,4,3.95,640,720),'jo':((.02,1.09,.0),4,4,4.0,640,720),'debora':((.03,1.385,.0),4,3,4.75,640,720),'gideao':((-.03,1.50,.03),3,3,4.55,640,720),'rute':((.0,1.50,.03),3,4,3.85,640,720)}[q];E['inteiro']=((-.04,1.0,0),{'davi':12,'moises':8,'ester':-6,'noe':10,'abraao':4,'sara':8,'rebeca':6,'jose':6,'miria':6,'josue':8,'raabe':6,'jo':6,'debora':8,'gideao':6,'rute':6}[q],8,8.3,900,1200)
     for t in tipos:
         a=E[t];foto(s,f'{os.getcwd()}/{q}_{t}.png',*a,am=int(sys.argv[3]) if len(sys.argv)>3 else 24)

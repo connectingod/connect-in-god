@@ -26,6 +26,8 @@ inline float mangaS(V p,V a,V b,V c,float r0,float r1,float r2,float queda,float
  return (d-g)*.85f;}
 // corte da boca da manga: vale só perto do antebraço (t = ponto do corte entre cotovelo e punho), para não cortar o braço dobrado
 inline float corteM(V p,V o,V c,V w,float t){float h;float d1=capt(p,o,c,h),d2=capt(p,c,w,h);return min(dot(p-mix(c,w,t),nor(w-c)),d1-d2+.035f);}
+// barrado da manga: distância até a boca, só onde o corte é o plano reto (fora dele devolve -1, para a faixa não virar mancha perto do cotovelo)
+inline float bandaM(V p,V o,V c,V w,float t){float h;float d1=capt(p,o,c,h),d2=capt(p,c,w,h),a=dot(p-mix(c,w,t),nor(w-c));return a<d1-d2+.035f&&d1-d2>.022f?a:-1.f;}
 // triângulo com espessura (pano esticado)
 inline float tri(V p,V a,V b,V c,float e){V ba=b-a,pa=p-a,cb=c-b,pb=p-b,ac=a-c,pc=p-c,n=cross(ba,ac);auto sg=[](float x){return x<0?-1.f:1.f;};auto d2=[](V v){return dot(v,v);};
  float s=sg(dot(cross(ba,n),pa))+sg(dot(cross(cb,n),pb))+sg(dot(cross(ac,n),pc));float r=s<2?min(min(d2(ba*cl(dot(ba,pa)/d2(ba))-pa),d2(cb*cl(dot(cb,pb)/d2(cb))-pb)),d2(ac*cl(dot(ac,pc)/d2(ac))-pc)):dot(n,pa)*dot(n,pa)/d2(n);return sqrtf(max(r,0.f))-e;}

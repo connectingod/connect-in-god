@@ -71,9 +71,9 @@ export class Palco{
   mede(){ const w = this.el.clientWidth, h = this.el.clientHeight; if(!w || !h) return; this.r.setPixelRatio(Math.min(devicePixelRatio || 1, 2)); this.r.setSize(w, h); this.cam.aspect = w / h; this.alto = 78; this.enquadra(h); this.cam.setViewOffset(w, h, 0, -this.alto / 2, w, h); this.cam.updateProjectionMatrix(); this.pede(); }
   enquadra(h){ const a = this.cam.aspect, alt = 2.62, larg = 1.72, tg = Math.tan(this.cam.fov * Math.PI / 360); this.dist = Math.max(alt / 2 / tg * h / (h - this.alto), larg / 2 / (tg * a)) + .55; this.o.minDistance = this.dist * .34; this.o.maxDistance = this.dist * 1.15; }
   mostra(M, cfg){
-    if(this.g) this.s.remove(this.g); const g = this.g = new T.Group(), corpo = this.corpo = new T.Group(); g.add(corpo); this.piscas = []; this.funda = null; this.fogo = null; this.luzF = null; this.ave = null; this.voo = 0; this.riso = null; this.ri = 0; this.jarro = null; this.jorro = null; this.serve = 0; this.repete = null; this.cai = 0; this.po = null; this.braco = null; this.mostraA = 0; this.vista0 = null; this.fw = 0; this.foco = new T.Vector3(); this.pand = null; this.danca = 0; this.corda = null; this.solta = 0; this.vento = null; this.sopra = 0; this.vv = 0; this.noiteA = 0; this.noite(0);
+    if(this.g) this.s.remove(this.g); const g = this.g = new T.Group(), corpo = this.corpo = new T.Group(); g.add(corpo); this.piscas = []; this.funda = null; this.fogo = null; this.luzF = null; this.ave = null; this.voo = 0; this.riso = null; this.ri = 0; this.jarro = null; this.jorro = null; this.serve = 0; this.reps = {}; this.cai = 0; this.po = null; this.braco = null; this.mostraA = 0; this.vista0 = null; this.fw = 0; this.foco = new T.Vector3(); this.pand = null; this.chama = null; this.luzT = null; this.danca = 0; this.corda = null; this.solta = 0; this.vento = null; this.sopra = 0; this.vv = 0; this.noiteA = 0; this.quebra = 0; this.cacosG = null; this.inteiro = null; this.colhe = 0; this.ergueA = 0; this.palmas = null; this.noite(0);
     cabeca.value.set(...M.olhos[0]).add(new T.Vector3(...M.olhos[1])).multiplyScalar(.5).addScaledVector(new T.Vector3(...M.frente), .02);
-    for(const p of M.partes){ const m = new T.Mesh(p.geo, mat(p.m)); m.name = p.n; const chao = /^(base\d?|capim|flores|pedras|piso\d|rejunte|la|cara|olhol|galhos|folhas|altar|casco|tarta|tartaol|varas|tenda|tendal|cortina|laco|tapete\d?|muro|janela|no|linho|linhol|conchas|poco|pocoagua|bebedouro|bebeagua|camelo|camelool|camelopa|carvao|cacos|sacos|graos)$/.test(p.n);
+    for(const p of M.partes){ const m = new T.Mesh(p.geo, mat(p.m)); m.name = p.n; const chao = /^(base\d?|capim|flores|pedras|piso\d|rejunte|la|cara|olhol|galhos|folhas|altar|casco|tarta|tartaol|varas|tenda|tendal|cortina|laco|tapete\d?|muro|janela|no|linho|linhol|conchas|poco|pocoagua|bebedouro|bebeagua|camelo|camelool|camelopa|carvao|cacos|sacos|graos|assento|tronco|tamaras|tamarac|velo|cestoc|cestog)$/.test(p.n);
       m.castShadow = p.m !== 'fogo' && !/^(base|piso|rejunte|flores)/.test(p.n); m.receiveShadow = p.m !== 'fogo';
       if(/^pisca/.test(p.n)){ m.visible = false; this.piscas.push(m); corpo.add(m); }
       else if(p.n === 'funda' || p.n === 'pedra0'){ if(!this.funda){ this.funda = new T.Group(); this.funda.position.set(...M.mao); corpo.add(this.funda); } m.position.set(-M.mao[0], -M.mao[1], -M.mao[2]); this.funda.add(m); }
@@ -81,10 +81,11 @@ export class Palco{
         if(!this.jarro){ this.jarro = new T.Group(); this.jarro.position.set(...M.jarro); corpo.add(this.jarro); } m.position.set(-M.jarro[0], -M.jarro[1], -M.jarro[2]); this.jarro.add(m); }
       else if(p.n === 'jorro'){ const q = this.jorro = new T.Group(); q.position.set(0, M.boca[1], 0); m.position.y = -M.boca[1]; m.castShadow = false; q.visible = false; q.add(m); g.add(q); }
       else if(M.repete && M.repete[p.n]){ // peça repetida (tijolos do muro): cada lugar é [x, y, z, giro, largura, altura, fundura]
-        const L = M.repete[p.n], q = this.repete = new T.InstancedMesh(p.geo, m.material, L.length), a = new T.Object3D(), k = new T.Color(); q.castShadow = q.receiveShadow = true; q.userData.L = L; q.frustumCulled = false;
-        L.forEach((l, i) => { a.position.set(l[0], l[1], l[2]); a.rotation.set(0, l[3], 0); a.scale.set(l[4], l[5], l[6]); a.updateMatrix(); q.setMatrixAt(i, a.matrix); const h = Math.sin(i * 12.9898) * 43758.5453; q.setColorAt(i, k.setScalar(.80 + .32 * (h - Math.floor(h)))); }); g.add(q); }
-      else if(/^ant/.test(p.n)){ // antebraço de José, com o anel: gira no cotovelo
-        if(!this.braco){ this.braco = new T.Group(); this.braco.position.set(...M.cotovelo); corpo.add(this.braco); this.braco.userData = {eixo: new T.Vector3(...M.giro), anel: new T.Vector3(...M.anel).sub(this.braco.position)}; }
+        const L = M.repete[p.n], q = this.reps[p.n] = new T.InstancedMesh(p.geo, m.material, L.length), a = new T.Object3D(), k = new T.Color(); q.castShadow = q.receiveShadow = true; q.userData.L = L; q.frustumCulled = false;
+        L.forEach((l, i) => { a.position.set(l[0], l[1], l[2]); a.rotation.set(0, l[3], 0); a.scale.set(l[4], l[5], l[6]); a.updateMatrix(); q.setMatrixAt(i, a.matrix); const h = Math.sin(i * 12.9898) * 43758.5453; q.setColorAt(i, k.setScalar(.80 + .32 * (h - Math.floor(h)))); });
+        if(/^palma/.test(p.n)){ if(!this.palmas){ this.palmas = new T.Group(); this.palmas.position.set(...M.copa); g.add(this.palmas); } this.palmas.add(q); } else g.add(q); } // folhas da palmeira de Débora: balançam juntas
+      else if(/^(ant|ergue)/.test(p.n)){ // antebraço de José, com o anel, e o de Débora: gira no cotovelo
+        if(!this.braco){ this.braco = new T.Group(); this.braco.position.set(...M.cotovelo); corpo.add(this.braco); this.braco.userData = {eixo: new T.Vector3(...M.giro), anel: M.anel && new T.Vector3(...M.anel).sub(this.braco.position)}; }
         m.position.set(-M.cotovelo[0], -M.cotovelo[1], -M.cotovelo[2]); this.braco.add(m); }
       else if(/^pandeiro/.test(p.n)){ // pandeiro de Miriã: balança na mão
         if(!this.pand){ this.pand = new T.Group(); this.pand.position.set(...M.pand); this.pand.userData.z = new T.Vector3(...M.pandz); corpo.add(this.pand); } m.position.set(-M.pand[0], -M.pand[1], -M.pand[2]); this.pand.add(m); }
@@ -95,8 +96,12 @@ export class Palco{
       else if(/^(pomba|pombaol|pombabi|asap|asaD|asaE|ramo)$/.test(p.n)){ // pomba de Noé: tudo num grupo com o meio do corpo na origem
         if(!this.ave){ this.ave = {g: new T.Group(), p: new T.Vector3(...M.pomba), z: new T.Vector3(...M.pombaz)}; this.ave.g.position.copy(this.ave.p); corpo.add(this.ave.g); }
         const asa = new T.Group(); m.position.copy(this.ave.p).negate(); asa.add(m); this.ave[p.n] = asa; asa.visible = !/^asa[DE]$/.test(p.n); this.ave.g.add(asa); }
+      else if(p.n === 'jarroi'){ this.inteiro = m; corpo.add(m); } // cântaro de Gideão: inteiro, ou em pedaços que voam
+      else if(/^quebra/.test(p.n)){ if(!this.cacosG){ this.cacosG = new T.Group(); this.cacosG.visible = false; g.add(this.cacosG); } const v = M.quebra[+p.n.slice(6)]; m.position.set(-v[0], -v[1], -v[2]); const e = new T.Group(); e.position.set(...v); e.userData = {v: new T.Vector3(...v), c: new T.Vector3(...M.jarroc)}; e.add(m); this.cacosG.add(e); }
+      else if(p.n === 'chama'){ this.chama = new T.Group(); this.chama.position.set(...M.torcha); m.position.set(-M.torcha[0], -M.torcha[1], -M.torcha[2]); this.chama.add(m); this.chama.scale.set(.84, .98, .84); corpo.add(this.chama); this.luzT = new T.PointLight('#ff9a3c', .25, 3.2, 1.6); this.luzT.position.set(M.torcha[0] - .02, M.torcha[1] + .22, M.torcha[2] + .12); g.add(this.luzT); }
       else if(p.n === 'fogo'){ this.fogo = m; g.add(m); this.luzF = new T.PointLight('#ff8a30', .55, 1.6, 1.8); this.luzF.position.set(M.fogo[0], M.fogo[1] + .05, M.fogo[2] + .06); g.add(this.luzF); }
       else (chao ? g : corpo).add(m); }
+    this.cesto = M.cesto || null;
     const z = new T.Vector3(...M.frente), y = new T.Vector3(...M.cima), x = new T.Vector3().crossVectors(y, z), tx = texOlho(M.iris), mo = new T.MeshPhysicalMaterial({map: tx, roughness: .12, clearcoat: 1, clearcoatRoughness: .03, envMapIntensity: .8});
     M.olhos.forEach((c, i) => { const d = z.clone().addScaledVector(x, M.olhar[0] + (i ? -.05 : .05)).addScaledVector(y, M.olhar[1]).normalize(), u = y.clone().addScaledVector(d, -y.dot(d)).normalize(), w = new T.Vector3().crossVectors(u, d);
       const e = new T.Mesh(new T.SphereGeometry(M.r, 48, 32), mo); e.quaternion.setFromRotationMatrix(new T.Matrix4().makeBasis(w, d, new T.Vector3().crossVectors(w, d))); e.position.set(...c); e.receiveShadow = true; corpo.add(e);
@@ -104,7 +109,7 @@ export class Palco{
     // clarão do rosto
     const cv = document.createElement('canvas'); cv.width = cv.height = 256; const q = cv.getContext('2d'), gr = q.createRadialGradient(128, 128, 0, 128, 128, 128); gr.addColorStop(0, 'rgba(255,226,160,.95)'); gr.addColorStop(.35, 'rgba(255,200,110,.45)'); gr.addColorStop(1, 'rgba(255,180,80,0)'); q.fillStyle = gr; q.fillRect(0, 0, 256, 256);
     this.halo = new T.Sprite(new T.SpriteMaterial({map: new T.CanvasTexture(cv), transparent: true, opacity: 0, depthWrite: false})); this.halo.scale.setScalar(1.7); this.halo.position.copy(cabeca.value).addScaledVector(z, -.22); g.add(this.halo);
-    if(this.braco){ // brilho em cruz do anel
+    if(M.anel){ // brilho em cruz do anel
       const e = document.createElement('canvas'); e.width = e.height = 256; const x2 = e.getContext('2d'); for(const [w, h] of [[256, 22], [22, 256], [110, 110]]){ const r = x2.createRadialGradient(0, 0, 0, 0, 0, 1); r.addColorStop(0, 'rgba(255,255,255,1)'); r.addColorStop(.18, 'rgba(255,236,170,.98)'); r.addColorStop(.45, 'rgba(255,190,40,.75)'); r.addColorStop(1, 'rgba(255,170,20,0)'); x2.save(); x2.translate(128, 128); x2.scale(w / 2, h / 2); x2.fillStyle = r; x2.beginPath(); x2.arc(0, 0, 1, 0, 7); x2.fill(); x2.restore(); }
       this.estrela = new T.Sprite(new T.SpriteMaterial({map: new T.CanvasTexture(e), transparent: true, depthWrite: false, depthTest: false, toneMapped: false})); this.estrela.visible = false; g.add(this.estrela); }
     this.s.add(g); brilho.value = 0; this.alvoB = 0; this.gira = 0; this.pisca = performance.now() / 1000 + 1.6; this.az0 = cfg.az || 0; this.volta = 0; this.entra = 1; this.mexeu = false; this.fim = null;
@@ -133,7 +138,14 @@ export class Palco{
     if(this.solta > 0 && this.corda){ // o cordão sobe, e desce de novo pela janela
       this.solta = Math.max(0, this.solta - dt / 3.4); const x = (1 - this.solta) * 3.4, S = T.MathUtils.smoothstep; let k = 1; if(x < .55) k = 1 - .95 * S(x, 0, .5); else if(x < .85) k = .05; else { const y = x - .85; k = y < .42 ? .05 + .95 * (y / .42) ** 2 : 1 + .10 * Math.exp(-3.2 * (y - .42)) * Math.sin((y - .42) * 15); }
       const a = x > .85 ? .13 * Math.exp(-1.5 * (x - .85)) * Math.sin((x - .85) * 6.5) : 0; this.corda.scale.y = this.solta ? k : 1; this.corda.rotation.z = this.solta ? a : 0; sombra = true; }
-    if(this.cai > 0 && this.repete){ this.cai = Math.max(0, this.cai - dt); this.muro(6.2 - this.cai); sombra = true; }
+    if(this.cai > 0 && this.reps.tijolo){ this.cai = Math.max(0, this.cai - dt); this.muro(6.2 - this.cai); sombra = true; }
+    if(this.chama){ // Gideão: cai a noite, o cântaro quebra e a tocha aparece (Jz 7:19-20); depois tudo volta
+      let a = 0; const S = T.MathUtils.smoothstep; if(this.quebra > 0){ this.quebra = Math.max(0, this.quebra - dt); const x = this.quebra ? 8.2 - this.quebra : 0; a = this.parte(x); if(this.quebra && x < 6.6) this.noiteA = 1; else if(this.noiteA) this.noiteA = 0; sombra = true; }
+      const f = quieto ? 1 : 1 + .06 * Math.sin(t * 9) + .04 * Math.sin(t * 15.3); this.chama.scale.set(.84 + .42 * a, (.98 + .30 * a) * f, .84 + .42 * a); this.chama.rotation.z = quieto ? 0 : .03 * Math.sin(t * 6.1); this.luzT.intensity = (.22 + 2.6 * a) * (quieto ? 1 : 1 + .10 * Math.sin(t * 11) + .07 * Math.sin(t * 17)); this.pede(); }
+    if(this.ergueA > 0 && this.braco){ // Débora levanta a mão: "Levanta-te" (Jz 4:14)
+      this.ergueA = Math.max(0, this.ergueA - dt / 4.4); const u = 1 - this.ergueA, S = T.MathUtils.smoothstep, v = S(u, .02, .16) * (1 - S(u, .84, .99)); this.braco.quaternion.setFromAxisAngle(this.braco.userData.eixo, .12 * v + .27 * v * Math.sin(Math.max(0, u - .16) * 21)); this.corpo.rotation.x = .030 * v; if(!this.ergueA){ this.braco.quaternion.identity(); this.corpo.rotation.x = 0; } sombra = true; }
+    if(this.palmas && !quieto){ const f = .012 + .045 * T.MathUtils.smoothstep(this.ergueA, 0, .25) * T.MathUtils.smoothstep(1 - this.ergueA, 0, .15); this.palmas.rotation.set(f * Math.sin(t * 1.9), .5 * f * Math.sin(t * 1.1), f * Math.sin(t * 1.5 + 1)); this.pede(); }
+    if(this.reps.espiga){ if(this.colhe > 0){ this.colhe = Math.max(0, this.colhe - dt); const x = this.colhe ? 7 - this.colhe : 0; this.junta(x); this.corpo.rotation.x = .055 * T.MathUtils.smoothstep(x, .1, 1) * (1 - T.MathUtils.smoothstep(x, 4.8, 5.8)); sombra = true; } if(!quieto) this.campo(t); }
     if(this.vento && !quieto){ this.sopra = Math.max(0, this.sopra - dt); this.vv += ((this.sopra > 0 ? 6.5 : .55) - this.vv) * Math.min(1, dt * 1.6); this.vento.rotation.y -= this.vv * dt; const f = Math.min(1, Math.max(0, (this.vv - .55) / 6)); this.vento.scale.set(1 + .14 * f, 1 + .03 * f, 1 + .14 * f); this.corpo.rotation.z = -.010 * f * (1 + .5 * Math.sin(t * 9)); }
     if(this.ri > 0){ this.ri = Math.max(0, this.ri - dt); const f = T.MathUtils.smoothstep(this.ri, 0, .5) * T.MathUtils.smoothstep(2.8 - this.ri, 0, .25), b = Math.abs(Math.sin(t * 11)); this.corpo.rotation.set(-.030 * f + .010 * f * b, 0, .012 * f * Math.sin(t * 5.5)); this.corpo.position.y = .010 * f * b; if(!this.ri){ this.corpo.rotation.set(0, 0, 0); this.corpo.position.y = 0; } sombra = true; }
     if(Math.abs(this.noiteV - this.noiteA) > .003){ this.noite(this.noiteV + (this.noiteA - this.noiteV) * Math.min(1, dt * 2.2)); this.pede(); }
@@ -154,12 +166,30 @@ export class Palco{
   }
   /* o muro de Jericó cai (Js 6:20) e depois se levanta de novo: x em segundos, de 0 a 6,2 */
   muro(x){
-    const q = this.repete, L = q.userData.L, S = T.MathUtils.smoothstep, a = this.obj ??= new T.Object3D(), h = n => { const s = Math.sin(n * 78.233) * 43758.5453; return s - Math.floor(s); }, volta = S(x, 4.5, 6.1);
+    const q = this.reps.tijolo, L = q.userData.L, S = T.MathUtils.smoothstep, a = this.obj ??= new T.Object3D(), h = n => { const s = Math.sin(n * 78.233) * 43758.5453; return s - Math.floor(s); }, volta = S(x, 4.5, 6.1);
     L.forEach((l, i) => { const ang = l[3], at = .12 + .55 * Math.abs(Math.sin(ang * 1.5 + 1)) + .22 * h(i), y1 = .030 + .050 * Math.floor(h(i + 7) * 2.7), queda = Math.min(1, Math.max(0, (x - at) / (.34 + .5 * Math.sqrt(Math.max(0, l[1] - y1))))), k = queda * queda * (1 - volta), z = queda * (1 - volta);
       const treme = x < at + .1 ? .006 * S(x, 0, .15) * Math.sin(x * 60 + i) : 0, r = Math.hypot(l[0], l[2]) + (-.10 + .20 * h(i + 3)) * z + treme; a.position.set(Math.sin(ang + .05 * (h(i + 5) - .5) * z) * r, l[1] + (y1 - l[1]) * k, Math.cos(ang) * r); a.rotation.set((h(i + 1) - .5) * 2.6 * z, ang + (h(i + 2) - .5) * 1.8 * z, (h(i + 4) - .5) * 2.2 * z); a.scale.set(l[4], l[5], l[6]); a.updateMatrix(); q.setMatrixAt(i, a.matrix); });
     q.instanceMatrix.needsUpdate = true;
     if(!this.po){ const cv = document.createElement('canvas'); cv.width = cv.height = 64; const c2 = cv.getContext('2d'), gr = c2.createRadialGradient(32, 32, 0, 32, 32, 32); gr.addColorStop(0, 'rgba(214,170,110,.80)'); gr.addColorStop(.5, 'rgba(206,160,100,.36)'); gr.addColorStop(1, 'rgba(200,150,90,0)'); c2.fillStyle = gr; c2.fillRect(0, 0, 64, 64); const tx = new T.CanvasTexture(cv); this.po = Array.from({length: 16}, () => new T.Sprite(new T.SpriteMaterial({map: tx, transparent: true, depthWrite: false, opacity: 0}))); this.po.forEach(s => this.g.add(s)); }
     this.po.forEach((s, i) => { const an = (75 + 210 * (i + .5) / 16) * Math.PI / 180, y = x - .35 - .55 * Math.abs(Math.sin(an * 1.5 + 1)), v = Math.max(0, y); s.visible = y > 0 && y < 2.2; if(!s.visible) return; const r = .64 + .06 * v; s.position.set(Math.sin(an) * r, .10 + .13 * v + .05 * h(i), Math.cos(an) * r); s.scale.setScalar(.20 + .24 * Math.min(1, v * 1.4)); s.material.opacity = .85 * S(v, 0, .15) * (1 - S(v, .5, 2.2)); });
+  }
+  /* o cântaro de Gideão: x em segundos, de 0 a 8,2; devolve quanto a tocha está descoberta */
+  parte(x){
+    const S = T.MathUtils.smoothstep, t0 = 1.35, volta = S(x, 6.5, 7.9), solto = x > t0 && x < 8.0; this.inteiro.visible = !solto; this.cacosG.visible = solto; this.inteiro.position.x = x > .9 && x < t0 ? .007 * Math.sin(x * 95) : 0; if(!solto) return 0;
+    this.cacosG.children.forEach((e, i) => { const h = n => { const s = Math.sin((i * 7 + n) * 78.233) * 43758.5453; return s - Math.floor(s); }, {v, c} = e.userData, y = x - t0, d = v.clone().sub(c), vx = d.x * 4.2 + (h(1) - .5) * .35 - .10, vz = d.z * 4.2 + (h(2) - .5) * .35 - .10, vy = 1.0 + d.y * 4 + .5 * h(3), g = 5.6, y1 = .035, tc = (vy + Math.sqrt(vy * vy + 2 * g * (v.y - y1))) / g, q = Math.min(y, tc);
+      const P = new T.Vector3(v.x + vx * q, v.y + vy * q - g * q * q / 2, v.z + vz * q), r = Math.hypot(P.x, P.z); if(r > .60){ const k = 1 + (.60 / r - 1) * (q / tc); P.x *= k; P.z *= k; } const R = [(h(4) - .5) * 9 * q, (h(5) - .5) * 6 * q, (h(6) - .5) * 9 * q]; e.position.copy(P).lerp(v, volta); e.position.y += .35 * Math.sin(Math.PI * volta) * (1 - volta); e.rotation.set(R[0] * (1 - volta), R[1] * (1 - volta), R[2] * (1 - volta)); });
+    return S(x, t0, t0 + .35) * (1 - S(x, 6.6, 7.8));
+  }
+  /* as espigas do chão vão para o cesto de Rute (Rt 2:3) e no fim voltam: x em segundos, de 0 a 7 */
+  junta(x){
+    const q = this.reps.espiga, L = q.userData.L, a = this.obj ??= new T.Object3D(), S = T.MathUtils.smoothstep, c = this.cesto, fim = S(x, 6.3, 7);
+    L.forEach((l, i) => { const u = x ? S(x, .15 + i * .42, 1.45 + i * .42) : 0, an = i * 2.4, bx = c[0] + .055 * Math.cos(an), bz = c[2] + .055 * Math.sin(an), k = x > 5.6 ? 1 - S(x, 5.6, 5.9) : 1, d = x > 6 ? fim : 0, m = x > 6 ? 0 : u;
+      a.position.set(l[0] + (bx - l[0]) * m, l[1] + (c[1] - l[1]) * m + .55 * Math.sin(Math.PI * m) * (1 - .25 * m), l[2] + (bz - l[2]) * m); a.rotation.set(-1.25 * S(m, .25, .9), l[3] + 2.4 * m, 0); a.scale.setScalar(l[4] * (x > 6 ? Math.max(.001, d) : Math.max(.001, k)) * (1 + .5 * Math.sin(Math.PI * m))); a.updateMatrix(); q.setMatrixAt(i, a.matrix); }); q.instanceMatrix.needsUpdate = true;
+  }
+  /* a cevada em pé balança de leve */
+  campo(t){
+    const q = this.reps.haste, L = q.userData.L, a = this.obj ??= new T.Object3D(), f = .022 + .05 * T.MathUtils.smoothstep(this.colhe, 0, 1.2) * T.MathUtils.smoothstep(7 - this.colhe, 0, .8);
+    L.forEach((l, i) => { const w = Math.sin(t * 1.7 + l[0] * 5 + l[2] * 3); a.position.set(l[0], l[1], l[2]); a.rotation.set(0, 0, 0); a.rotateZ(-f * (w + .4)); a.rotateX(f * .5 * Math.sin(t * 1.3 + l[0] * 4)); a.rotateY(l[3]); a.scale.set(l[4], l[5], l[6]); a.updateMatrix(); q.setMatrixAt(i, a.matrix); }); q.instanceMatrix.needsUpdate = true; this.pede();
   }
   /* noite de estrelas (Gn 15:5): v de 0 a 1 */
   noite(v){
