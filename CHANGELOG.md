@@ -5,7 +5,7 @@ Registro das mudanças já publicadas, por data. O guia de trabalho fica em `CLA
 ## Atualização de 22/12/2026 (Jerusalém no tempo de Jesus em 3D), sem mudança no Firestore
 
 - Pedido do Roger: 22ª ilustração em 3D e a última das oito com ressalvas, página `3d/jerusalem.html` (ilustração `jerusalem-jesus`).
-- "A cidade": Jerusalém inteira em tamanho real, com o relevo medido por satélite e os vales antigos refeitos, 2.495 casas, os muros com as 60 e as 14 torres da conta de Josefo e 22 lugares com versículo e explicação. A barra muda a hora do dia, do amanhecer à noite de lua cheia. O botão Muro de hoje mostra o muro de 1541 por cima.
+- "A cidade": Jerusalém inteira em tamanho real, com o relevo real, medido do espaço (SRTM, NASA e USGS), e os vales antigos refeitos, 2.495 casas, os muros com as 60 e as 14 torres da conta de Josefo e 22 lugares com versículo e explicação. A barra muda a hora do dia, do amanhecer à noite de lua cheia. O botão Muro de hoje mostra o muro de 1541 por cima.
 - "A última semana": onze passos, da chegada (Lucas 19:41) ao monte das Oliveiras (Atos 1:9), com o caminho aparecendo no chão, a luz de cada momento e o botão Percorrer. Pilatos e Gólgota mostram as duas hipóteses ao mesmo tempo: linha cheia (a mais aceita) e tracejada.
 - "No chão": seis lugares da altura dos olhos (monte das Oliveiras, pátio do Templo, rua ao pé do muro, Siloé, Getsêmani à noite e jardim do túmulo).
 - Sem cena de violência: um ponto de luz marca o caminho e as cruzes aparecem vazias, de longe.

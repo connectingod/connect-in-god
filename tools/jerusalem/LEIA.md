@@ -7,7 +7,7 @@ A página `3d/jerusalem.html` carrega três arquivos feitos aqui: `3d/jerusalem.
 - `lugares.py` tem a posição de tudo: esplanada, muros, ruas, caminhos, tanques, palácios, Gólgota. Os mesmos pontos aparecem na página (`MU1`, `MUN`, `MU2`, `PG`, `LU`, `lugar(...)`): mudou aqui, mudar lá.
 
 ## Passos
-1. `relevo.npz`: relevo de hoje em grade de 10 m, tirado das medições de satélite SRTM (NASA e USGS, dados públicos), pelo conjunto Terrain Tiles da AWS (elevation-tiles-prod). Conferido com seis altitudes conhecidas.
+1. `relevo.npz`: relevo de hoje em grade de 10 m, tirado das medições de radar feitas do ônibus espacial na missão SRTM (NASA e USGS, dados públicos), pelo conjunto Terrain Tiles da AWS (elevation-tiles-prod). Conferido com seis altitudes conhecidas.
 2. `antigo.py`: tira cerca de 8 m das casas de hoje e refaz os vales como eram (Tiropeon, Cedrom e Hinom) por pontos de altura estimados em escavações: rua ao pé do muro oeste perto de 727 m, Siloé perto de 635 m, nascente de Giom perto de 640 m. É aproximação.
 3. `aplaina.py`: nivela o palácio, os tanques e a pedreira do Gólgota e abaixa o terreno debaixo da esplanada.
 4. `cidade.py`: espalha as casas, primeiro em fileiras nas ruas, depois nos espaços livres, sem uma tocar a outra. Seis tipos (0 a 5), desenhados na página.
