@@ -2,6 +2,14 @@
 
 Registro das mudanças já publicadas, por data. O guia de trabalho fica em `CLAUDE.md`; aqui fica o que já foi feito, para consulta. Cada nova publicação com mudança visível acrescenta uma entrada aqui e um item em `NOVIDADES` no index.html.
 
+## Atualização de 22/12/2026 (barco da Galileia em 3D), sem mudança no Firestore
+
+- Pedido do Roger (mesma leva dos objetos): 12ª ilustração em 3D, página `3d/barco-galileia.html`. Barco de 8,3 x 2,3 x 1,3 m, no tamanho do achado de 1986, com Jesus e os doze a bordo, remos, vela, redes e a popa coberta.
+- A barra muda o mar (calmo, vento, tempestade, grande calmaria) e "Ver a travessia" conta Mateus 8 em sequência: Jesus dorme na popa, as ondas entram no barco, ele se levanta e o mar se aquieta. Na praia, a barra vira a hora do dia.
+- Três vistas: no mar, na praia (casco, redes, o achado de 1986 no lodo) e por dentro (três lugares, inclusive no meio da tempestade). "Medidas" e a comparação com dois carros populares.
+- Marcado como desenho: o lugar de cada pessoa, a cor das roupas, a vela e a altura das ondas. O texto diz que as ondas cobriam o barco, sem dar medida. Nada liga o barco achado a Jesus ou aos discípulos: ele só é da mesma época.
+- Novidade `n20261222bg`. Testado como as anteriores, no navegador simulado; no mar o desenho não para (as ondas se mexem), na praia e no achado para quando nada muda. Falta conferir em aparelho de verdade.
+
 ## Atualização de 22/12/2026 (objetos citados por Jesus em 3D), sem mudança no Firestore
 
 - Pedido do Roger (tirou o agendamento das 7h30 e mandou fazer na hora): 11ª ilustração em 3D, página `3d/objetos-jesus.html`. Um pátio da Galileia com nove objetos dos ensinos de Jesus, todos na mesma escala (no desenho em 2D cada um tem a sua): lâmpada, cesto e luminária; moeda perdida; fermento na massa; odre velho e novo; remendo; moinho de jumento; moinho de mão; jugo; trave e cisco.
