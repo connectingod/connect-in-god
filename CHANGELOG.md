@@ -2,6 +2,14 @@
 
 Registro das mudanças já publicadas, por data. O guia de trabalho fica em `CLAUDE.md`; aqui fica o que já foi feito, para consulta. Cada nova publicação com mudança visível acrescenta uma entrada aqui e um item em `NOVIDADES` no index.html.
 
+## Atualização de 22/12/2026 (objetos citados por Jesus em 3D), sem mudança no Firestore
+
+- Pedido do Roger (tirou o agendamento das 7h30 e mandou fazer na hora): 11ª ilustração em 3D, página `3d/objetos-jesus.html`. Um pátio da Galileia com nove objetos dos ensinos de Jesus, todos na mesma escala (no desenho em 2D cada um tem a sua): lâmpada, cesto e luminária; moeda perdida; fermento na massa; odre velho e novo; remendo; moinho de jumento; moinho de mão; jugo; trave e cisco.
+- A barra muda conforme o objeto: a lâmpada sai de debaixo do cesto e vai para a luminária (a casa escura clareia de verdade), a mulher acende, varre e acha a moeda, a massa cresce e vira 60 pães, o odre velho rasga, o remendo encolhe e repuxa a roupa, o moinho gira. Tocar no objeto já mostra a sequência; "Ver acontecer" repete. Sem objeto escolhido, a barra é a hora do dia.
+- Marcado como desenho: a casa, o pátio, as pessoas, a altura da luminária, a forma do jugo, o tamanho da viga e o canto da moeda. Contas aproximadas: pedra de cima do moinho com uns 400 kg (volume do modelo, basalto) e 18 kg de pão com 22 litros de farinha.
+- Pessoas novas em `3d/gente.js` (rosto, mãos, pregas na roupa, posições em pé, sentada, ajoelhada e no chão), para usar nas próximas páginas.
+- Novidade `n20261222oj`. Testado como as anteriores, no navegador simulado; falta conferir em aparelho de verdade.
+
 ## Atualização de 22/12/2026 (templo de Ezequiel em 3D), sem mudança no Firestore
 
 - Pedido do Roger: décima ilustração em 3D, feita sozinha, com página própria (`3d/templo-ezequiel.html`). O conjunto inteiro em escala, com o côvado longo de 52 cm: muro de 500 x 500 côvados, seis portas com três salas de cada lado, trinta câmaras, quatro cozinhas, pátio interno com altar, casa com câmaras laterais em três andares, câmaras dos sacerdotes e edifício do oeste, no alto de um monte.
