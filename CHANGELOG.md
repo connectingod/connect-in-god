@@ -2,6 +2,16 @@
 
 Registro das mudanças já publicadas, por data. O guia de trabalho fica em `CLAUDE.md`; aqui fica o que já foi feito, para consulta. Cada nova publicação com mudança visível acrescenta uma entrada aqui e um item em `NOVIDADES` no index.html.
 
+## Atualização de 22/12/2026 (Minha estante), sem mudança no Firestore
+
+- Ideia e pedido do Roger: em Meus livros, o botão Minha estante abre um escritório com a estante da pessoa. Ela começa vazia e recebe os livros marcados como Lido, com o nome na lombada, na ordem de leitura.
+- Escolhas da pessoa: 6 modelos de estante, 14 cores de parede, 4 acabamentos e 19 decorações, sendo 6 liberadas pelas medalhas de 1, 5, 10, 15, 20 e 25 livros. A janela e o relógio seguem a hora do celular; o quadro mostra a referência do versículo de vida e o porta-retrato, a foto do perfil.
+- Ao marcar um livro como Lido, abre a escolha da cor do livro, da cor do nome, do estilo da lombada, do nome curto e da data em que terminou. A espessura segue o número de páginas. O app avisa quando o nome não aparece na cor escolhida.
+- A estante ganha prateleiras conforme enche. Tocar em um livro mostra o nome inteiro e permite mudar as cores. O botão Compartilhar cria a imagem da estante.
+- `S.books` passou a guardar a data de conclusão (`fim`). Livros marcados antes ficam no começo da estante, sem data, e a pessoa pode informar.
+- Mudaram também o aviso das medalhas de livros (diz qual decoração foi liberada), a confirmação de excluir livro lido, a descrição de Meus livros no menu e o passo a passo.
+- Novidade `n20261222et`. Testado no navegador simulado em 320, 390 e 820 px, nos temas claro e escuro, com 0, 1, 5, 12 e 27 livros; falta conferir em aparelho de verdade.
+
 ## Atualização de 22/12/2026 (mais seis versículos), sem mudança no Firestore
 
 - Pedido do Roger: erros de digitação corrigidos na Bíblia Livre em Marcos 11:8 (ponto final repetido), Marcos 11:11 ("depois que ter visto" virou "depois de ter visto"), João 2:20 ("e tu o levantarás tu" virou "e tu o levantarás"), João 18:1 ("em que ele entrou ele" virou "em que ele entrou") e Apocalipse 2:24 ("quantos não tem" virou "quantos não têm"), e na KJA em João 8:59 ("apedre-já-lo" virou "apedrejá-lo").
