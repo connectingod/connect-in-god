@@ -1,0 +1,75 @@
+import bpy,numpy as np,struct,json,sys,math,time
+from mathutils import Vector,Matrix
+def le(f):
+    b=open(f,'rb').read();i=0;R=[]
+    while i<len(b):
+        nm=b[i:i+16].split(b'\0')[0].decode();mt=b[i+16:i+32].split(b'\0')[0].decode();nv,nt=struct.unpack('<II',b[i+32:i+40]);i+=40
+        A=[]
+        for _ in range(3):A.append(np.frombuffer(b,np.float32,nv*3,i).reshape(-1,3));i+=nv*12
+        t=np.frombuffer(b,np.uint32,nt*3,i).reshape(-1,3);i+=nt*12;R.append((nm,mt,*A,t))
+    return R
+ZU=lambda a:np.stack([a[:,0],-a[:,2],a[:,1]],1)
+v=lambda p:Vector((p[0],-p[2],p[1]))
+def lin(h):h=h.lstrip('#');return [((c/12.92) if c<=.04045 else ((c+.055)/1.055)**2.4) for c in (int(h[i:i+2],16)/255 for i in (0,2,4))]
+def mat(nome):
+    m=bpy.data.materials.get('m_'+nome)
+    if m:return m
+    m=bpy.data.materials.new('m_'+nome);m.use_nodes=True;n=m.node_tree;p=n.nodes['Principled BSDF'];a=n.nodes.new('ShaderNodeVertexColor');a.layer_name='cor';n.links.new(a.outputs[0],p.inputs['Base Color'])
+    S=lambda k,x:p.inputs[k].__setattr__('default_value',x)
+    if nome=='pele':S('Roughness',.48);S('Subsurface Weight',.22);S('Subsurface Radius',(.10,.04,.02));S('Subsurface Scale',.35);S('Specular IOR Level',.35)
+    elif nome=='pano':S('Roughness',.88);S('Sheen Weight',.35);S('Sheen Roughness',.5);S('Specular IOR Level',.2)
+    elif nome=='seda':S('Roughness',.42);S('Sheen Weight',.3);S('Specular IOR Level',.4)
+    elif nome=='cabelo':S('Roughness',.46);S('Specular IOR Level',.4)
+    elif nome=='couro':S('Roughness',.55)
+    elif nome=='ouro':S('Metallic',1);S('Roughness',.24)
+    elif nome=='gema':S('Roughness',.06);S('Coat Weight',1)
+    elif nome=='olho':S('Roughness',.04);S('Coat Weight',1);S('Coat Roughness',.02)
+    elif nome=='piso':S('Roughness',.16);S('Coat Weight',.4)
+    elif nome=='fogo':S('Roughness',.5);n.links.new(a.outputs[0],p.inputs['Emission Color']);S('Emission Strength',1.5)
+    elif nome=='madeira':S('Roughness',.7)
+    elif nome=='la':S('Roughness',.95);S('Sheen Weight',.4)
+    else:S('Roughness',.85);S('Specular IOR Level',.25)
+    return m
+def poe(nm,mt,P,N,C,T):
+    me=bpy.data.meshes.new(nm);me.from_pydata([],[],[]);me.vertices.add(len(P));me.vertices.foreach_set('co',ZU(P).astype(np.float32).ravel());k=len(T);me.loops.add(k*3);me.loops.foreach_set('vertex_index',T.astype(np.int32).ravel());me.polygons.add(k);me.polygons.foreach_set('loop_start',np.arange(0,k*3,3,dtype=np.int32));me.polygons.foreach_set('use_smooth',np.ones(k,bool));me.update()
+    a=me.color_attributes.new('cor','FLOAT_COLOR','POINT');a.data.foreach_set('color',np.c_[np.clip(C,0,1),np.ones(len(C))].astype(np.float32).ravel());me.normals_split_custom_set_from_vertices(ZU(N).astype(np.float32))
+    o=bpy.data.objects.new(nm,me);bpy.context.collection.objects.link(o);me.materials.append(mat(mt));return o
+def olhos(J):
+    z=v(J['frente']);y=v(J['cima']);x=y.cross(z)
+    for i,c in enumerate(J['olhos']):
+        g=(z+x*J['olhar'][0]+y*J['olhar'][1]+x*(.05 if i==0 else -.05)).normalized()
+        me=bpy.data.meshes.new('olho');n=160;P=[];Cc=[];Ir=np.array(lin(J['iris']))
+        u=(y-g*y.dot(g)).normalized();w=u.cross(g)
+        for a in range(n+1):
+            t=math.pi*a/n
+            for b in range(n):
+                f=2*math.pi*b/n;d=g*math.cos(t)+(u*math.sin(f)+w*math.cos(f))*math.sin(t);r=J['r'];P.append(v((0,0,0))+v(c)+d*r)
+                k=t/.62
+                if k<.46:q=np.array([.004,.003,.003])
+                elif k<1:
+                    s=(k-.46)/.54;q=Ir*(.55+1.1*s)*(1+.18*math.sin(f*23)*math.sin(f*7+1));q=q*(1.35 if math.sin(f)<-.2 else .8);q=q*(1-.75*max(0,(s-.80)/.20))
+                else:q=np.array([.86,.84,.80])*(1-.25*max(0,min(1,(t-.9)/1.)));q=q*(.45+.55*min(1,(k-1)/.05))
+                Cc.append(q)
+        F=[(a*n+b,(a+1)*n+b,(a+1)*n+(b+1)%n,a*n+(b+1)%n) for a in range(n) for b in range(n)]
+        me.from_pydata([tuple(p) for p in P],[],F);me.polygons.foreach_set('use_smooth',np.ones(len(F),bool));at=me.color_attributes.new('cor','FLOAT_COLOR','POINT');at.data.foreach_set('color',np.c_[np.array(Cc),np.ones(len(Cc))].astype(np.float32).ravel());me.materials.append(mat('olho'))
+        o=bpy.data.objects.new('olho',me);bpy.context.collection.objects.link(o)
+def cena(fundo='#efe4d8'):
+    bpy.ops.wm.read_factory_settings(use_empty=True);s=bpy.context.scene;s.render.engine='CYCLES';s.cycles.use_denoising=True;s.cycles.denoiser='OPENIMAGEDENOISE';s.render.threads_mode='AUTO';s.view_settings.view_transform='AgX';s.view_settings.look='AgX - Medium High Contrast'
+    w=bpy.data.worlds.new('w');s.world=w;w.use_nodes=True;w.node_tree.nodes['Background'].inputs[0].default_value=(.75,.82,1,1);w.node_tree.nodes['Background'].inputs[1].default_value=.55
+    def area(p,al,e,t,c,gl=True):
+        l=bpy.data.lights.new('l','AREA');l.energy=e;l.size=t;l.color=c;o=bpy.data.objects.new('l',l);bpy.context.collection.objects.link(o);o.visible_glossy=gl;o.location=v(p);o.rotation_euler=(v(al)-v(p)).to_track_quat('-Z','Y').to_euler()
+    area((2.2,3.6,3.2),(0,1.1,0),230,1.3,(1,.93,.84));area((-3,2.2,2.2),(0,1.1,0),55,2.5,(.80,.88,1),False);area((-1.4,3.2,-3),(0,1.3,0),190,1.2,(1,.86,.70))
+    return s
+def foto(s,arq,al,az,el,dist,W,H,am=40,foco=70,transp=True):
+    c=bpy.data.cameras.new('c');c.lens=foco;c.sensor_width=36;c.sensor_fit='HORIZONTAL' if W>=H else 'VERTICAL';o=bpy.data.objects.new('c',c);bpy.context.collection.objects.link(o);a=math.radians(az);e=math.radians(el)
+    p=Vector(v(al))+v((math.sin(a)*math.cos(e),math.sin(e),math.cos(a)*math.cos(e)))*dist;o.location=p;o.rotation_euler=(v(al)-p).to_track_quat('-Z','Y').to_euler();s.camera=o
+    s.render.resolution_x=W;s.render.resolution_y=H;s.cycles.samples=am;s.render.film_transparent=transp;s.render.filepath=arq;s.render.image_settings.file_format='PNG';s.render.image_settings.color_mode='RGBA';t=time.time();bpy.ops.render.render(write_still=True);print(arq,'%.1fs'%(time.time()-t))
+if __name__=='__main__':
+    q=sys.argv[1];tipos=sys.argv[2].split(',');s=cena();J=json.load(open(q+'.json'))
+    for r in le(q+'.bin'):
+        if not r[0].startswith('pisca'):poe(*r)
+    olhos(J);f=J['olhos'];c=[(f[0][i]+f[1][i])/2 for i in range(3)]
+    E={'corpo':((-.03,1.03,0),12,7,7.6,640,860),'rosto':((c[0]*.9,c[1]+.0,c[2]*.3),J.get('azr',16),3,2.25,640,640),'perfil':((c[0]*.5,c[1],0),80,3,2.3,520,560),'costas':((0,1.02,0),200,10,6.2,480,640),'lado':((0,1.02,0),-50,10,6.2,480,640),'alto':((0,.9,0),30,40,6.2,480,640)}
+    E['busto']={'davi':((-.03,1.55,.03),12,4,3.75,640,720),'moises':((-.02,1.53,.03),2,4,3.75,640,720),'ester':((.0,1.52,.03),-4,4,3.75,640,720)}[q];E['inteiro']=((-.04,1.0,0),{'davi':12,'moises':8,'ester':-6}[q],8,8.3,900,1200)
+    for t in tipos:
+        a=E[t];foto(s,f'/tmp/p3/{q}_{t}.png',*a,am=int(sys.argv[3]) if len(sys.argv)>3 else 24)

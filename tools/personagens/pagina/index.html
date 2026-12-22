@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Teste dos personagens em 3D</title>
+<meta name="claude:search" content="Teste de três personagens bíblicos em miniatura 3D para o perfil do aplicativo Connect in God: Davi, Moisés e Ester. A pessoa gira cada um com o dedo, troca de personagem, lê o que vem da Bíblia em cada desenho e compara com o desenho atual do perfil.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:ital@0;1&family=Outfit:wght@400;500;600;700;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff8f3,#16111a);--card:light-dark(#fff,#221b27);--ink:light-dark(#1d1724,#f7f1f5);--mute:light-dark(#6c6270,#b9abba);--line:light-dark(#f0e2da,#352a3a);--hot:#ff5a3c;--chao:light-dark(#bcd9ee,#1c3448);--chao2:light-dark(#e4f1f8,#122230)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+[data-p=moises]{--chao:light-dark(#efc59b,#4a2d1d);--chao2:light-dark(#fbe8d3,#2a1a12)}[data-p=ester]{--chao:light-dark(#d3bdea,#3a2458);--chao2:light-dark(#f0e6f9,#211434)}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.5 Outfit,system-ui,sans-serif;overflow-x:clip}
+h1,h2,p{margin:0}button{font:inherit;color:inherit;cursor:pointer}:focus-visible{outline:3px solid #ffc83a;outline-offset:3px}
+main{max-width:920px;margin:0 auto;padding:0 18px 56px}h2{font:800 26px/1.15 Outfit,sans-serif;letter-spacing:-.02em;margin:44px 0 14px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body data-p="davi">
+<style>
+.st{position:relative;height:min(74svh,760px);min-height:440px;background:linear-gradient(180deg,var(--chao),var(--chao2));transition:background .5s;overflow:hidden}
+#palco{position:absolute;inset:0}.st h1,.st .sub{pointer-events:none;z-index:1;transition:opacity .25s}.perto h1,.perto .sub{opacity:0!important}#palco canvas{display:block;touch-action:pan-y!important;cursor:grab}#palco canvas:active{cursor:grabbing}
+.st h1{position:absolute;left:0;right:0;top:20px;padding:0 18px;text-align:center;font:800 clamp(38px,11vw,56px)/1 Outfit,sans-serif;letter-spacing:-.035em}
+.st .sub{position:absolute;left:0;right:0;top:calc(26px + clamp(38px,11vw,56px));padding:0 18px;text-align:center;font-size:16px;font-weight:500;opacity:.8}
+.carga{position:absolute;left:50%;bottom:44%;width:180px;margin-left:-90px;text-align:center;font-weight:600}.carga i{display:block;height:6px;margin-top:10px;border-radius:9px;background:color-mix(in srgb,var(--ink) 16%,transparent);overflow:hidden}.carga i::after{content:"";display:block;height:100%;width:calc(var(--n,0)*100%);background:var(--hot);border-radius:9px}.carga[hidden]{display:none}
+.lin{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px 0 0;min-height:60px}
+.acao{flex:none;min-height:46px;padding:0 20px;border:0;border-radius:999px;background:var(--ink);color:var(--bg);font-weight:700}
+.dica{font-size:15px;line-height:1.35;color:var(--mute)}
+.foto{position:absolute;left:0;right:0;bottom:0;margin:auto;height:80%}
+.esc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:-1px;padding:14px 0 0}
+.esc button{position:relative;border:2px solid transparent;border-radius:18px;background:var(--card);padding:0 0 10px;overflow:hidden;font-weight:700;font-size:16px;box-shadow:0 1px 0 var(--line),0 6px 18px -12px rgba(0,0,0,.35)}
+.esc img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;object-position:50% 12%;margin-bottom:8px}
+.esc [aria-pressed=true]{border-color:var(--hot)}
+</style>
+<header class="st"><h1 id="nome">Davi</h1><p class="sub" id="sub">O pastor que enfrentou Golias</p><div id="palco"></div><div class="carga" id="carga" role="status">Carregando<i></i></div></header>
+<main>
+<div class="lin"><p class="dica" id="dica">Arraste para girar. Use dois dedos para aproximar.</p><button class="acao" id="acao" type="button" hidden>Girar a funda</button></div>
+<div class="esc" id="esc" role="group" aria-label="Escolher personagem"></div>
+<style>
+.bib{display:grid;gap:0}.bib div{padding:14px 0;border-top:1px solid var(--line)}.bib div:first-child{border-top:0;padding-top:0}.bib b{display:block;font-weight:700;font-size:18px}.bib q{display:block;font:italic 17px/1.55 Literata,Georgia,serif;margin-top:3px}.bib small{display:block;margin-top:4px;font-size:14px;color:var(--mute)}
+.im{margin-top:6px;padding:14px 16px;border-radius:16px;background:var(--card);color:var(--mute);font-size:16px}.im b{color:var(--ink)}
+</style>
+<h2>O que vem da Bíblia</h2><div class="bib" id="bib"></div><p class="im"><b>O resto é imaginação.</b> <span id="im"></span></p>
+<style>
+.ad{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px}.ad h3{margin:0 0 8px;font:600 16px Outfit,sans-serif;color:var(--mute)}
+.cd{display:flex;align-items:center;gap:16px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:14px 16px;height:148px}.cd svg{width:92px;height:105px;flex:none}.cd .ft{width:104px;height:116px;flex:none;border-radius:16px;overflow:hidden;background:linear-gradient(180deg,var(--chao),var(--chao2))}.cd .ft img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 0}.cd small{display:block;color:var(--mute);font-size:14px}.cd b{display:block;font:800 21px/1.2 Outfit,sans-serif}.cd p{font-size:15px;line-height:1.4;margin-top:4px}
+.nt{margin-top:14px;color:var(--mute);font-size:16px;max-width:64ch}
+</style>
+<h2>Como ficaria no perfil</h2><div class="ad"><div><h3>Hoje</h3><div class="cd"><span id="antes"></span><div><small>Personagem favorito</small><b class="nm">Davi</b></div></div></div><div><h3>Com o novo desenho</h3><div class="cd"><span class="ft"><img id="depois" src="davi.webp" alt="" width="480" height="540"></span><div><small>Personagem favorito</small><b class="nm">Davi</b><p>Toque para ver em 3D</p></div></div></div></div>
+<p class="nt">No perfil aparece uma imagem pronta, leve. O 3D só é baixado quando a pessoa toca. Na hora de escolher, a lista de nomes daria lugar a uma galeria como a de cima, com os 35 personagens.</p>
+<p class="nt">Este é um teste fora do aplicativo. Só Davi, Moisés e Ester foram feitos.</p>
+</main>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.188.0/examples/jsm/"}}</script>
+<script type="application/json" id="dados">[{"id": "davi", "nome": "Davi", "sub": "O pastor que enfrentou Golias", "az": 0.2, "x": -0.06, "y": 1.04, "acao": "Girar a funda", "alt": "Miniatura de Davi, jovem ruivo de túnica azul, com a funda na mão e um cordeiro ao lado", "b": [["Cabelo ruivo", "o qual era ruivo, de bela aparência e de belo aspecto", "1 Samuel 16:12"], ["Funda, bolsa e pedras lisas", "escolheu para si cinco pedras lisas do ribeiro, e as pôs no saco pastoril", "1 Samuel 17:40"]], "im": "O rosto, os cachos, a cor da roupa e o cordeiro. São cinco pedras: quatro no chão e uma na funda.", "svg": "<svg viewBox=\"0 0 84 96\" aria-hidden=\"true\"><path d=\"M12 96c0-22 12-38 28-38s28 16 28 38z\" fill=\"#2f6bff\"/><path d=\"M30 60l10 14 10-14\" fill=\"none\" stroke=\"#ffc83a\" stroke-width=\"4\" stroke-linejoin=\"round\"/><circle cx=\"40\" cy=\"31\" r=\"14\" fill=\"#e0a878\"/><path d=\"M26 28c0-10 6-16 14-16s14 6 14 16c-2-4-6-6-14-6s-12 2-14 6z\" fill=\"#a8521e\"/><circle cx=\"35\" cy=\"31\" r=\"1.7\" fill=\"#1d1724\"/><circle cx=\"45\" cy=\"31\" r=\"1.7\" fill=\"#1d1724\"/><path d=\"M36 37c2 2 6 2 8 0\" fill=\"none\" stroke=\"#1d1724\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><path d=\"M60 46c4 10 8 20 16 26\" fill=\"none\" stroke=\"#8a5a2b\" stroke-width=\"2\"/><ellipse cx=\"76\" cy=\"74\" rx=\"4\" ry=\"3\" fill=\"#9aa3ad\"/><\/svg>", "tam": 761407}, {"id": "moises", "nome": "Moisés", "sub": "O homem que falou com Deus no monte", "az": 0.1, "x": -0.03, "y": 1.02, "acao": "Fazer o rosto brilhar", "alt": "Miniatura de Moisés idoso, de barba branca e manto vermelho, com o cajado e as duas tábuas da lei", "b": [["Tábuas escritas dos dois lados", "as tábuas escritas por ambos os lados", "Êxodo 32:15"], ["Vara na mão", "tomou também Moisés a vara de Deus em sua mão", "Êxodo 4:20"], ["Rosto que brilhava", "a pele de seu rosto resplandecia", "Êxodo 34:29"], ["Idade", "E era Moisés de idade de oitenta anos", "Êxodo 7:7"]], "im": "O rosto, a barba, as cores da roupa e a escrita das tábuas. A sarça que queima no chão lembra Êxodo 3:2.", "svg": "<svg viewBox=\"0 0 84 96\" aria-hidden=\"true\"><path d=\"M12 96c0-22 12-38 28-38s28 16 28 38z\" fill=\"#7b4fc9\"/><path d=\"M30 60l10 14 10-14\" fill=\"none\" stroke=\"#ffc83a\" stroke-width=\"4\" stroke-linejoin=\"round\"/><circle cx=\"40\" cy=\"31\" r=\"14\" fill=\"#c98d62\"/><path d=\"M26 28c0-10 6-16 14-16s14 6 14 16c-2-4-6-6-14-6s-12 2-14 6z\" fill=\"#bfbfbf\"/><path d=\"M28 32c0 10 5 16 12 16s12-6 12-16c-2 4-6 6-12 6s-10-2-12-6z\" fill=\"#bfbfbf\"/><circle cx=\"35\" cy=\"31\" r=\"1.7\" fill=\"#1d1724\"/><circle cx=\"45\" cy=\"31\" r=\"1.7\" fill=\"#1d1724\"/><path d=\"M36 37c2 2 6 2 8 0\" fill=\"none\" stroke=\"#1d1724\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><path d=\"M70 40v52\" stroke=\"#8a5a2b\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><path d=\"M70 40c0-6 8-6 8 0\" fill=\"none\" stroke=\"#8a5a2b\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><path d=\"M4 66a5 5 0 0 1 10 0v16H4zM14 66a5 5 0 0 1 10 0v16H14z\" fill=\"#d8d2c4\" stroke=\"#8a8170\" stroke-width=\"1.5\"/><\/svg>", "tam": 880665}, {"id": "ester", "nome": "Ester", "sub": "A rainha que se arriscou pelo seu povo", "az": -0.06, "x": 0, "y": 0.98, "acao": "Dar uma volta", "alt": "Miniatura da rainha Ester, de cabelo escuro e comprido, com coroa de ouro, vestido claro e manto roxo", "b": [["Coroa de rainha", "ele pôs a coroa real em sua cabeça", "Ester 2:17"], ["Roupa real", "Ester se vestiu de vestes reais", "Ester 5:1"], ["Piso do palácio", "sobre um piso de pórfiro, mármore, madrepérola e pedras preciosas", "Ester 1:6"]], "im": "O rosto, o cabelo, as cores e o formato da coroa, inspirado nas coroas persas.", "svg": "<svg viewBox=\"0 0 84 96\" aria-hidden=\"true\"><path d=\"M12 96c0-22 12-38 28-38s28 16 28 38z\" fill=\"#7b2fa0\"/><path d=\"M30 60l10 14 10-14\" fill=\"none\" stroke=\"#ffc83a\" stroke-width=\"4\" stroke-linejoin=\"round\"/><path d=\"M20 30c0-15 9-24 20-24s20 9 20 24l2 30c-6 4-12 2-14 0l-2-26H34l-2 26c-2 2-8 4-14 0z\" fill=\"#ffc83a\" opacity=\".95\"/><path d=\"M22 30c0-14 8-22 18-22s18 8 18 22v26c-4 4-8 4-10 2V34H32v24c-2 2-6 2-10-2z\" fill=\"#1d1724\"/><circle cx=\"40\" cy=\"31\" r=\"14\" fill=\"#e0a878\"/><path d=\"M28 26c2-8 6-11 12-11s10 3 12 11c-4-3-8-4-12-4s-8 1-12 4z\" fill=\"#1d1724\"/><circle cx=\"35\" cy=\"31\" r=\"1.7\" fill=\"#1d1724\"/><circle cx=\"45\" cy=\"31\" r=\"1.7\" fill=\"#1d1724\"/><path d=\"M36 37c2 2 6 2 8 0\" fill=\"none\" stroke=\"#1d1724\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><path d=\"M28 16l4 6 4-8 4 8 4-8 4 8 4-6-2 10H30z\" fill=\"#ffc83a\" stroke=\"#c9821f\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><\/svg>", "tam": 941693}]</script>
+<script type="module">
+const P = JSON.parse(document.getElementById('dados').textContent), $ = i => document.getElementById(i), esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+let atual = '', palco = null, mod = null; const cache = {};
+$('esc').innerHTML = P.map(p => `<button type="button" data-id="${p.id}" aria-pressed="false"><img src="${p.id}.webp" alt="" width="480" height="540">${esc(p.nome)}</button>`).join('');
+function foto(p){ $('carga').hidden = true; $('palco').innerHTML = `<img class="foto" src="${p.id}.webp" alt="${esc(p.alt)}">`; $('dica').textContent = 'O 3D não abriu neste celular. Esta é a imagem do perfil.'; }
+async function vai(id){
+  if(id === atual) return; atual = id; const p = P.find(x => x.id === id); document.body.dataset.p = id; $('nome').textContent = p.nome; $('sub').textContent = p.sub; document.querySelectorAll('.nm').forEach(e => e.textContent = p.nome);
+  document.querySelectorAll('#esc button').forEach(b => b.setAttribute('aria-pressed', b.dataset.id === id)); $('antes').innerHTML = p.svg; $('depois').src = id + '.webp';
+  $('bib').innerHTML = p.b.map(b => `<div><b>${esc(b[0])}</b><q>${esc(b[1])}</q><small>${esc(b[2])}, Bíblia Livre</small></div>`).join(''); $('im').textContent = p.im; $('acao').hidden = true;
+  if(mod === false) return foto(p);
+  try{
+    if(!cache[id]) $('carga').hidden = false, $('carga').style.setProperty('--n', 0);
+    if(!mod){ mod = await import('./cena.js'); palco = new mod.Palco($('palco')); }
+    cache[id] ||= mod.baixa(id + '.bin#' + p.tam, n => { if(atual === id) $('carga').style.setProperty('--n', n); });
+    const M = await cache[id]; if(atual !== id) return; $('carga').hidden = true; palco.mostra(M, p); palco.r.domElement.setAttribute('aria-label', p.alt); $('acao').textContent = p.acao; $('acao').hidden = false;
+  }catch(e){ console.error(e); cache[id] = null; if(!palco) mod = false; if(atual === id) foto(p); }
+}
+$('esc').addEventListener('click', e => { const b = e.target.closest('button'); if(b){ vai(b.dataset.id); if(scrollY > 40) scrollTo({top: 0, behavior: 'smooth'}); } });
+$('acao').addEventListener('click', () => { if(!palco) return; if(atual === 'davi') palco.gira = 3.6; else if(atual === 'moises'){ palco.alvoB = palco.alvoB ? 0 : .30; $('acao').textContent = palco.alvoB ? 'Apagar o brilho' : 'Fazer o rosto brilhar'; } else palco.dar(); });
+vai('davi');
+</script>
+</body></html>
