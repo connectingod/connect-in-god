@@ -2,6 +2,12 @@
 
 Registro das mudanças já publicadas, por data. O guia de trabalho fica em `CLAUDE.md`; aqui fica o que já foi feito, para consulta. Cada nova publicação com mudança visível acrescenta uma entrada aqui e um item em `NOVIDADES` no index.html.
 
+## Correção de 21/12/2026 (erros de digitação da Bíblia Livre), sem mudança no Firestore
+
+- Pedido do Roger: corrigir os erros de digitação que vêm do próprio arquivo da Bíblia Livre. 573 versículos corrigidos, achados com dicionário, comparação de contexto e concordância: letras trocadas, palavras repetidas, coladas ou cortadas, gênero e número ("das mão", "todas os"), "a o SENHOR" em 1 Crônicas e colchetes separados da palavra. Regências antigas e escolhas de tradução ficaram como estavam.
+- Trechos que faltavam no arquivo, completados pelo sentido: Dt 5:14, Js 6:13, 2Sm 16:2, 1Rs 12:32 e 2Cr 28:9 (final cortado) e 1Jo 5:14 ("temos"). Gn 49:11 "veio" virou "vinho" e Jz 21:14 "escravo vivas" virou "guardado vivas".
+- `BOOK_CACHE` virou `cig-livros-v3`; citações de `ILUS` e `VERSES` acertadas; crédito da tradução avisa das correções (a licença CC BY pede). Novidade `n20261221dg`.
+
 ## Revisão geral de 21/12/2026 (teste do app inteiro), sem mudança no Firestore
 
 Pedido do Roger: testar tudo, corrigir e contar o que estava defeituoso. Novidade `n20261221rv`.
