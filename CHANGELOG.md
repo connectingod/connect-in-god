@@ -2,6 +2,13 @@
 
 Registro das mudanças já publicadas, por data. O guia de trabalho fica em `CLAUDE.md`; aqui fica o que já foi feito, para consulta. Cada nova publicação com mudança visível acrescenta uma entrada aqui e um item em `NOVIDADES` no index.html.
 
+## Atualização de 21/12/2026 (caixa de mensagens e pesquisa), sem mudança no Firestore
+
+- Pedido do Roger, aprovado por prévia. Caixa de mensagens do painel: cartões compactos que abrem ao tocar, com foto ou inicial, tipo e horário; filtro por tipo e "Sem resposta" (em Lidas); etiqueta Respondida; Responder, Lida e Arquivar juntos; Atualizar virou ícone no título e "Voltar ao painel" saiu (a seta já faz isso). O aviso da resposta cita "Fale com o suporte" (antes, "Enviar sugestão").
+- Pesquisar na Bíblia continua neutra, sem cores ou ícones nos temas: botão Buscar dentro do campo, "Palavra inteira" na mesma linha da tradução; mudar o testamento ou "Palavra inteira" refaz a pesquisa; apagar o texto volta aos temas. Novidade `n20261221bu`.
+- Meus livros: prévia de visual novo mostrada no mesmo dia; o Roger decidiu não publicar. A tela continua como estava.
+- Testado no navegador em 390 e 320 px, temas claro e escuro, com Firebase simulado.
+
 ## Atualização de 21/12/2026 (mensagem vista), sem mudança no Firestore
 
 - Pedido do Roger: quem conta como está o pedido de oração vê "Mensagem vista" em Meus pedidos e recebe um aviso no sininho depois que o admin marca a situação como vista ou faz outra ação no pedido. Uma atualização da situação zera a marca. Novidade `n20261221vi`.

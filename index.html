@@ -724,11 +724,9 @@ html.blq-on,html.blq-on body{overflow:hidden}
   <!-- PESQUISA -->
   <section class="view" id="v-busca">
     <h2>Pesquisar na Bíblia</h2>
-    <form class="card fm" id="f-bu"><label>Palavra, expressão ou referência<input id="bu-q" type="search" placeholder="Ex.: graça, não temas, João 3:16, Sl 23" required></label>
+    <form class="card fm" id="f-bu"><div class="bu-f"><input id="bu-q" type="search" enterkeyhint="search" autocomplete="off" aria-label="Palavra, expressão ou referência" placeholder="Palavra ou João 3:16" required><button class="bu-go">Buscar</button></div>
       <div class="seg" style="margin:0"><button type="button" class="on" data-bt="all">Tudo</button><button type="button" data-bt="at">Antigo T.</button><button type="button" data-bt="nt">Novo T.</button></div>
-      <label class="bu-w"><input type="checkbox" id="bu-w"> Só a palavra inteira <span class="lbl">(ex.: "Deus" sem "Deuses")</span></label>
-      <div class="bu-tr"><span class="lbl">Tradução</span><div class="trsel" id="trsel-bu" role="group" aria-label="Tradução da pesquisa"><button type="button" data-tr="blivre">Bíblia Livre</button><button type="button" data-tr="kja">KJA</button></div></div>
-      <button class="btn hot">Pesquisar</button></form>
+      <div class="bu-tr"><label class="bu-w"><input type="checkbox" id="bu-w">Palavra inteira</label><div class="trsel" id="trsel-bu" role="group" aria-label="Tradução da pesquisa"><button type="button" data-tr="blivre">Bíblia Livre</button><button type="button" data-tr="kja">KJA</button></div></div></form>
     <p class="lbl" id="bu-st"></p>
     <div id="bu-list"></div>
   </section>
@@ -1036,9 +1034,9 @@ html.blq-on,html.blq-on body{overflow:hidden}
   <section class="view" id="v-admsg">
     <h2>Caixa de mensagens</h2>
     <div class="seg" id="mg-f"><button class="on" data-mf="nova" type="button">Novas</button><button data-mf="lida" type="button">Lidas</button><button data-mf="arquivada" type="button">Arquivadas</button></div>
+    <div class="mg-tp" id="mg-tp" hidden></div>
     <div id="mg-list"></div>
-    <button class="btn" id="mg-up" style="width:100%;margin-top:6px">Atualizar mensagens</button>
-    <button class="btn line" data-go="adm" style="width:100%;margin-top:8px;color:var(--hot)">Voltar ao painel</button>
+    <button class="ib" id="mg-up" type="button" aria-label="Atualizar mensagens"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.7"/><path d="M20 3.5V8h-4.5"/></svg></button>
   </section>
 
   <section class="view" id="v-adpo">
@@ -1676,7 +1674,7 @@ $('sg-go').onclick=async()=>{if(sgBusy)return;const x=$('sg-x').value.trim(),ful
   $('sg-x').value='';sgTipo='sugestao';rSug();sgFetch(true);SOM.play('envio');if(!fxMsg())toast('Mensagem enviada ao suporte do Connect in God.')};
 let mgF='nova',mgRows=[];
 /* respostas (19/12/2026): o Roger responde a mensagem; a resposta fica no próprio documento (resp, respAt) e a pessoa vê em Enviar sugestão */
-function mgRespHTML(r){const id=esc(r.id);return `<div class="mgr" data-mgw="${id}">${r.resp?`<div class="mgr-t"><small>Sua resposta · ${esc(quando(r.respAt))}</small><p>${esc(r.resp)}</p></div>`:''}<button class="btn mgr-o t-${SG_T[r.tipo]?r.tipo:'elogio'}" data-mgr="${id}" type="button">${r.resp?'Editar resposta':'Responder'}</button><div class="mgr-f" hidden><textarea maxlength="1500" rows="4" placeholder="Escreva sua resposta para ${esc((r.apelido||r.nome||'a pessoa').split(' ')[0])}">${esc(r.resp||'')}</textarea><div class="row" style="gap:8px"><button class="btn line" data-mgc="${id}" type="button" style="flex:1;min-height:44px;font-size:14px;color:var(--mute)">Cancelar</button><button class="btn hot" data-mgs="${id}" type="button" style="flex:1;min-height:44px;font-size:14px">Enviar resposta</button></div><p class="lbl" style="margin:6px 0 0">Só ${esc((r.apelido||r.nome||'a pessoa').split(' ')[0])} vê a resposta, no app, em Enviar sugestão.</p></div></div>`}
+function mgRespHTML(r,extra=''){const id=esc(r.id);return `<div class="mgr" data-mgw="${id}">${r.resp?`<div class="mgr-t"><small>Sua resposta · ${esc(quando(r.respAt))}</small><p>${esc(r.resp)}</p></div>`:''}<div class="mgr-b"><button class="btn mgr-o t-${SG_T[r.tipo]?r.tipo:'elogio'}" data-mgr="${id}" type="button">${r.resp?'Editar resposta':'Responder'}</button>${extra}</div><div class="mgr-f" hidden><textarea maxlength="1500" rows="4" placeholder="Escreva sua resposta para ${esc((r.apelido||r.nome||'a pessoa').split(' ')[0])}">${esc(r.resp||'')}</textarea><div class="row" style="gap:8px"><button class="btn line" data-mgc="${id}" type="button" style="flex:1;min-height:44px;font-size:14px;color:var(--mute)">Cancelar</button><button class="btn hot" data-mgs="${id}" type="button" style="flex:1;min-height:44px;font-size:14px">Enviar resposta</button></div><p class="lbl" style="margin:6px 0 0">Só ${esc((r.apelido||r.nome||'a pessoa').split(' ')[0])} vê a resposta, no app, em Fale com o suporte.</p></div></div>`}
 document.addEventListener('click',async e=>{const o=e.target.closest('[data-mgr],[data-mgc]');if(o){const w=o.closest('.mgr'),f=w.querySelector('.mgr-f'),op=!!o.dataset.mgr;f.hidden=!op;w.querySelector('.mgr-o').hidden=op;if(op){const t=f.querySelector('textarea');t.focus();t.setSelectionRange(t.value.length,t.value.length)}return}
   const b=e.target.closest('[data-mgs]');if(!b)return;const F=FB(),id=b.dataset.mgs,w=b.closest('.mgr'),x=w.querySelector('textarea').value.trim();
   if(!F||!isAdm)return toast('Entre no painel com a conta autorizada.');if(x.length<1)return toast('Escreva a resposta antes de enviar.');
@@ -1690,18 +1688,28 @@ async function msgBadge(){poBadgeLoad();try{const [r]=await Promise.all([mgFetch
 async function loadMsg(){const L=$('mg-list');
   if(!FB()||!isAdm){L.innerHTML='<div class="card lbl">Entre no painel com a conta Google autorizada para ver as mensagens.</div>';return}
   L.innerHTML='<div class="card lbl">Carregando…</div>';
-  try{const [r]=await Promise.all([mgFetch(),modLoad()]);mgRows=r||[];rMsg()}catch(e){L.innerHTML='<div class="card lbl">Não foi possível carregar as mensagens agora. Tente de novo em instantes.</div>'}}
-function rMsg(){const L=$('mg-list'),st=r=>r.status||'nova',cnt=k=>mgRows.filter(r=>st(r)===k).length;mgBadgeSet();
-  const lab={nova:'Novas',lida:'Lidas',arquivada:'Arquivadas'};document.querySelectorAll('#mg-f button').forEach(b=>{const n=cnt(b.dataset.mf);b.classList.toggle('on',b.dataset.mf===mgF);b.textContent=lab[b.dataset.mf]+(n?` (${n})`:'')});
-  const rows=mgRows.filter(r=>st(r)===mgF);
-  if(!rows.length){L.innerHTML=`<div class="card lbl">${mgF==='nova'?'Nenhuma mensagem nova.':mgF==='lida'?'Nenhuma mensagem lida.':'Nenhuma mensagem arquivada.'}</div>`;return}
-  L.innerHTML=rows.map(r=>{const s=st(r);const t=SG_T[r.tipo]?r.tipo:'sugestao';
-    const bts=(s==='nova'?[['lida','Já li'],['arquivada','Arquivar']]:s==='lida'?[['nova','Voltar para novas'],['arquivada','Arquivar']]:[['lida','Desarquivar']]).map(([a,l])=>`<button class="btn line" data-mga="${a}" data-mgi="${esc(r.id)}" style="flex:1;min-height:44px;font-size:14px;color:var(--hot)">${l}</button>`).join('');
-    return `<div class="card${s==='nova'?' mgnova':''}"><div class="top2"><div><b>${esc(r.nome||'Sem nome')}</b>${r.apelido?`<div class="lbl">Chamado de: ${esc(r.apelido)}</div>`:''}</div><span class="sgk ${t}">${esc(SG_T[t])}</span></div><div class="lbl" style="margin-top:6px">${esc(quando(r.at))} · ${esc(r.aparelho||'–')}</div><p class="mgc">${esc(r.texto||'')}</p>${mgExtra(r)}${mgRespHTML(r)}<div class="row" style="gap:8px">${bts}</div>${s==='arquivada'?`<button class="btn line" data-mgx="${esc(r.id)}" style="width:100%;margin-top:8px;min-height:44px;font-size:14px;color:var(--mute)">Apagar mensagem</button>`:''}</div>`}).join('');
+  try{const [r]=await Promise.all([mgFetch(),modLoad()]);mgRows=r||[];rMsg();avLoad(mgRows.map(x=>x.uid))}catch(e){L.innerHTML='<div class="card lbl">Não foi possível carregar as mensagens agora. Tente de novo em instantes.</div>'}}
+const mgOpen=new Set();let mgTp='';
+const MG_IC={sugestao:'<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.8 10.6c.6.6.8 1.3.8 2.4h6c0-1.1.2-1.8.8-2.4A6 6 0 0 0 12 3z"/>',problema:'<path d="M12 4l9 16H3zM12 10v4M12 17.2v.1"/>',elogio:'<path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.4 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z"/>',denuncia:'<path d="M6 21V4M6 5h12l-3 4 3 4H6"/>',revisao:'<path d="M4 12a8 8 0 1 0 2.3-5.7M4 4v4h4"/>',lida:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',arquivada:'<path d="M4 5h16v4H4zM5.5 9v10h13V9M10 13h4"/>',nova:'<path d="M9 14l-4-4 4-4M5 10h9a5 5 0 0 1 0 10h-3"/>'};
+const mgSvg=k=>`<svg viewBox="0 0 24 24" aria-hidden="true">${MG_IC[k]}</svg>`;
+const mgNome=r=>{const p=String(r.nome||'Sem nome').trim().split(/\s+/);return p.length>2?p[0]+' '+p[p.length-1]:p.join(' ')};
+/* caixa de mensagens (21/12/2026, pedido do Roger): lista compacta que abre ao tocar, filtro por tipo e ações numa linha só */
+function rMsg(){const L=$('mg-list'),st=r=>r.status||'nova',cnt=k=>mgRows.filter(r=>st(r)===k).length,tp=r=>SG_T[r.tipo]?r.tipo:'sugestao';mgBadgeSet();
+  const lab={nova:'Novas',lida:'Lidas',arquivada:'Arquivadas'};document.querySelectorAll('#mg-f button').forEach(b=>{const n=cnt(b.dataset.mf);b.classList.toggle('on',b.dataset.mf===mgF);b.innerHTML=lab[b.dataset.mf]+(n?`<i>${n}</i>`:'')});
+  const all=mgRows.filter(r=>st(r)===mgF),tps=Object.keys(SG_T).filter(k=>all.some(r=>tp(r)===k)),sr=mgF==='lida'?all.filter(r=>!r.resp).length:0;
+  const ch=[['','Todas',all.length],...(sr&&sr<all.length?[['sr','Sem resposta',sr]]:[]),...(tps.length>1?tps.map(k=>[k,SG_T[k],all.filter(r=>tp(r)===k).length]):[])];
+  if(!ch.some(c=>c[0]===mgTp))mgTp='';$('mg-tp').hidden=ch.length<2;$('mg-tp').innerHTML=ch.map(([k,l,n])=>`<button type="button" class="${k===mgTp?'on':''}" data-mt="${k}">${l} <i>${n}</i></button>`).join('');
+  const rows=all.filter(r=>!mgTp||(mgTp==='sr'?!r.resp:tp(r)===mgTp));
+  if(!rows.length){L.innerHTML=`<div class="mg-vz">${mgSvg(mgF==='nova'?'lida':'arquivada')}<b>${mgF==='nova'?'Tudo em dia':mgF==='lida'?'Nenhuma mensagem lida':'Nenhuma mensagem arquivada'}</b><span>${mgF==='nova'?'Nenhuma mensagem nova.':mgF==='lida'?'As mensagens que você ler aparecem aqui.':'As mensagens que você arquivar aparecem aqui.'}</span></div>`;return}
+  L.innerHTML=rows.map(r=>{const s=st(r),t=tp(r),id=esc(r.id),o=mgOpen.has(r.id)||(rows.length===1&&s==='nova'&&!mgOpen.has('-'+r.id));
+    const ac=(s==='nova'?[['lida','Lida'],['arquivada','Arquivar']]:s==='lida'?[['nova','Não lida'],['arquivada','Arquivar']]:[['lida','Desarquivar']]).map(([a,l])=>`<button class="mg-a" type="button" data-mga="${a}" data-mgi="${id}">${mgSvg(a)}${l}</button>`).join('');
+    return `<article class="mg-i${o?' open':''}${s==='nova'?' new':''}" style="--t:var(--mt-${t})"><button type="button" class="mg-h" data-mgo="${id}" aria-expanded="${o}"><span class="mg-av">${avHtml(r)}<em>${mgSvg(t)}</em></span><span class="mg-m"><b>${esc(mgNome(r))}</b><small><u>${esc(SG_T[t])}</u> · ${esc(quando(r.at))}</small></span>${r.resp?'<span class="mg-ok">Respondida</span>':''}<svg class="mg-ch" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg><span class="mg-p">${esc(r.texto||'')}</span></button><div class="mg-d"${o?'':' hidden'}><p class="mgc">${esc(r.texto||'')}</p><p class="mg-inf">${esc(r.nome||'Sem nome')}${r.apelido?` · apelido: ${esc(r.apelido)}`:''} · ${esc(r.aparelho||'–')}</p>${mgExtra(r)}${mgRespHTML(r,ac)}${s==='arquivada'?`<button class="mg-x" type="button" data-mgx="${id}">Apagar mensagem</button>`:''}</div></article>`}).join('');
   L.querySelectorAll('[data-mga]').forEach(b=>b.onclick=async()=>{const F=FB(),id=b.dataset.mgi,a=b.dataset.mga;b.disabled=true;
     try{const ok=await Promise.race([F.setDoc(F.doc(F.fs,'feedback',id),{status:a},{merge:true}).then(()=>true),new Promise(r=>setTimeout(()=>r(false),10000))]);if(!ok)throw 0;const r=mgRows.find(x=>x.id===id);if(r)r.status=a;rMsg()}catch(e){b.disabled=false;toast('Não foi possível atualizar a mensagem.')}});
   L.querySelectorAll('[data-mgx]').forEach(b=>b.onclick=()=>modal('cf_mensagem','Apagar esta mensagem?','A mensagem será apagada para sempre.','Apagar',async()=>{const F=FB(),id=b.dataset.mgx;try{await F.deleteDoc(F.doc(F.fs,'feedback',id));mgRows=mgRows.filter(x=>x.id!==id);rMsg();toast('Mensagem apagada')}catch(e){toast('Não foi possível apagar.')}},true));}
-$('mg-f').onclick=e=>{const b=e.target.closest('button');if(b&&b.dataset.mf){mgF=b.dataset.mf;rMsg()}};
+$('mg-f').onclick=e=>{const b=e.target.closest('button');if(b&&b.dataset.mf){mgF=b.dataset.mf;mgTp='';rMsg()}};
+$('mg-tp').onclick=e=>{const b=e.target.closest('button');if(b){mgTp=b.dataset.mt;rMsg()}};
+$('mg-list').addEventListener('click',e=>{const b=e.target.closest('[data-mgo]');if(!b)return;const id=b.dataset.mgo,c=b.closest('.mg-i'),o=!c.classList.contains('open');if(o){mgOpen.add(id);mgOpen.delete('-'+id)}else{mgOpen.delete(id);mgOpen.add('-'+id)}c.classList.toggle('open',o);c.querySelector('.mg-d').hidden=!o;b.setAttribute('aria-expanded',o)});
 $('mg-up').onclick=loadMsg;
 /* ---------- moderação (20/12/2026, pedido do Roger) ----------
    moderacao/{uid}: {tipo:'bloqueio'|'silencio', alcance:'comentarios'|'tudo', motivo, at, ate (ms; 0 no bloqueio), nome}. Só o admin grava; a pessoa lê o seu.
@@ -2349,7 +2357,7 @@ const BK_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-
 const voltar=()=>{const k=curV,d=backFrom[k];if(k==='ler'&&!$('lr-chs').hidden){rLer();window.scrollTo(0,0);return}navBk=true;try{show(d&&d!==k?d:'mais')}finally{navBk=false}};
 {let stk=null;addEventListener('scroll',()=>{const o=scrollY>40;if(o!==stk){stk=o;document.body.classList.toggle('stk',o)}},{passive:true})}
 SUBV.forEach(k=>{const v=$('v-'+k);if(!v)return;const b=document.createElement('button');b.className='ib vbk';b.type='button';b.setAttribute('aria-label','Voltar');b.innerHTML=BK_SVG;b.onclick=voltar;
-  const h=v.querySelector(':scope>h2');if(h){const w=document.createElement('div');w.className='vbar';w.style.justifyContent='flex-start';h.before(w);w.append(b,h)}else{const lb=v.querySelector(':scope>.lb');b.classList.add(lb?'vbk-in':'vbk-f');(lb||v).prepend(b)}});
+  const h=v.querySelector(':scope>h2');if(h){const w=document.createElement('div');w.className='vbar';w.style.justifyContent='flex-start';h.before(w);w.append(b,h);if(k==='admsg')w.append($('mg-up'))}else{const lb=v.querySelector(':scope>.lb');b.classList.add(lb?'vbk-in':'vbk-f');(lb||v).prepend(b)}});
 
 document.addEventListener('click',e=>{
   const t=e.target.closest('button');if(!t)return;
@@ -3754,7 +3762,11 @@ $('gr-list').addEventListener('click',e=>{const b=e.target.closest('button[data-
 const norm=t=>String(t).normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
 let bt='all',BUQ='',BURES=[],BUW=false,BULIM=150,BUREF=null,BUTM=-1;
 function buTr(){if(BUTM>=0)abrirTema(BUTM);else if(BUQ&&$('bu-q').value.trim().length>=2)$('f-bu').requestSubmit()}
-$('f-bu').querySelectorAll('[data-bt]').forEach(x=>x.onclick=()=>{bt=x.dataset.bt;$('f-bu').querySelectorAll('[data-bt]').forEach(y=>y.classList.toggle('on',y===x))});
+$('f-bu').querySelectorAll('[data-bt]').forEach(x=>x.onclick=()=>{bt=x.dataset.bt;$('f-bu').querySelectorAll('[data-bt]').forEach(y=>y.classList.toggle('on',y===x));buRe()});
+/* mudar o filtro refaz a pesquisa aberta; apagar o texto volta aos temas (21/12/2026) */
+function buRe(){if(BUQ&&!BUREF&&BUTM<0&&$('bu-q').value.trim().length>=2)$('f-bu').requestSubmit()}
+$('bu-w').addEventListener('change',buRe);
+$('bu-q').addEventListener('input',()=>{if(!$('bu-q').value&&BUQ){BUQ='';BUREF=null;BURES=[];rTemas()}});
 /* Marca todas as ocorrências de q (já sem acento e minúscula) em t, mapeando as posições
    do texto sem acento de volta para o texto original, para o destaque não sair deslocado. */
 function marcar(t,q,whole){
@@ -3862,7 +3874,7 @@ const TEMAS=[["Ansiedade",[[49,3,5],[59,4,5,6],[39,5,33],[18,54,21],[18,93,18],[
 ["Cura",[[18,102,2],[23,16,13],[22,52,4],[58,4,14],[1,14,25],[18,106,19],[23,29,16],[39,3,22],[18,29,1]]]];
 TEMAS.sort((a,b)=>a[0].localeCompare(b[0],'pt-BR'));/* ordem alfabética */
 function rTemas(){BUTM=-1;
-  $('bu-st').textContent='Temas prontos. Toque em um tema para ver os versículos, ou pesquise uma palavra.';
+  $('bu-st').textContent='Ou escolha um tema';
   $('bu-list').innerHTML='<div class="tm-g">'+TEMAS.map(([t],i)=>`<button class="res tema" data-tm="${i}"><b>${esc(t)}</b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>`).join('')+'</div>';
 }
 async function abrirTema(i){
@@ -4396,6 +4408,7 @@ $('nt-l').addEventListener('keydown',e=>{const b=e.target.closest('.ax-it');if(b
 /* ---------- novidades (sininho) ---------- */
 // Para avisar algo novo: acrescente no topo desta lista e publique. id único; tipo 'att' (atualização) ou 'aviso'.
 const NOVIDADES=[
+  {id:'n20261221bu',d:'2026-12-21',tipo:'att',t:'Pesquisar na Bíblia mais prático',l:['O botão Buscar fica dentro do campo, e os temas aparecem mais acima na tela.','Trocar entre Antigo e Novo Testamento ou ligar "Palavra inteira" refaz a pesquisa na hora.','Apagar o texto da pesquisa traz os temas de volta.']},
   {id:'n20261221vi',d:'2026-12-21',tipo:'att',t:'Saiba quando a sua mensagem foi vista',l:['Quando você conta como está um pedido de oração, aparece "Mensagem vista" em Meus pedidos depois que ela for vista, e chega um aviso no sininho.','Se você enviar uma atualização, a marca volta quando a nova mensagem for vista.']},
   {id:'n20261221st',d:'2026-12-21',tipo:'att',t:'Conte como está o seu pedido de oração',l:['Em Pedido de oração › Meus pedidos, cada pedido tem agora o botão "Contar como está a situação".','Escolha entre Recebi a bênção, O problema cessou, Está melhorando ou Continuem orando e, se quiser, escreva uma mensagem. Só a liderança lê.','Você pode atualizar quando algo mudar. Nos pedidos anônimos, o seu nome continua sem aparecer.']},
   {id:'n20261221xp',d:'2026-12-21',tipo:'att',t:'Todos começam 2027 com XP zerado',l:['Em 1º de janeiro, além das leituras, o XP também volta a zero para todos.','Suas anotações, livros, sermões, jejuns e objetivos continuam guardados. O que você fizer a partir de 1º de janeiro volta a somar XP.','Se o app ficar aberto de um dia para o outro, ele agora atualiza sozinho para o dia certo.']},
@@ -4502,7 +4515,7 @@ let nvTab='nov',supAt=0;
 function rNov(){const adm=isAdm;$('nv-sup').hidden=$('nv-po').hidden=!adm;$('nv-tb').classList.toggle('adm',adm);if(!adm&&(nvTab==='sup'||nvTab==='po'))nvTab='nov';$('nv-h').textContent='Notificações';
   document.querySelectorAll('#nv-tb button').forEach(b=>b.classList.toggle('on',b.dataset.nt===nvTab));
   const c=nvCont(),bd=(id,n)=>{const e=$(id);e.hidden=!n;e.textContent=n>9?'9+':n};bd('nv-nb',nvTab==='nov'?0:c.nov);bd('nv-ab',nvTab==='av'?0:c.av);bd('nv-sb',c.sup);bd('nv-pb',c.po);
-  const sp=nvTab==='sup'||nvTab==='po';$('nv-l').hidden=sp;$('nv-s').hidden=!sp;$('nv-p').textContent=nvTab==='po'?'Pedidos de oração ainda não lidos e notícias de quem já pediu oração. Só você vê.':sp?'Mensagens que os usuários enviaram pelo Enviar sugestão. Só você vê.':nvTab==='av'?'Curtidas e respostas nos seus comentários, comunicados do grupo, respostas do suporte e avisos sobre a sua conta.':'Atualizações e funções novas do app.';
+  const sp=nvTab==='sup'||nvTab==='po';$('nv-l').hidden=sp;$('nv-s').hidden=!sp;$('nv-p').textContent=nvTab==='po'?'Pedidos de oração ainda não lidos e notícias de quem já pediu oração. Só você vê.':sp?'Mensagens que os usuários enviaram pelo Fale com o suporte. Só você vê.':nvTab==='av'?'Curtidas e respostas nos seus comentários, comunicados do grupo, respostas do suporte e avisos sobre a sua conta.':'Atualizações e funções novas do app.';
   if(nvTab==='po'){rPoN();if(Date.now()-poAt>20000){poAt=Date.now();poBadgeLoad()}}else if(sp){rSup();if(Date.now()-supAt>20000){supAt=Date.now();msgBadge()}}else rNovL()}
 function rSup(){const L=$('nv-s'),rows=mgRows.filter(r=>(r.status||'nova')==='nova');
   L.innerHTML=(rows.length?rows.map(r=>{const t=SG_T[r.tipo]?r.tipo:'sugestao';return `<article class="nv-it new"><div class="nv-tg"><span class="sgk ${t}">${esc(SG_T[t])}</span><span>${esc(quando(r.at))}</span><span>${esc(r.aparelho||'')}</span></div><h3>${esc(r.nome||'Sem nome')}</h3>${r.apelido?`<p class="lbl" style="margin:-2px 0 6px">Chamado de: ${esc(r.apelido)}</p>`:''}<p class="mgc">${esc(r.texto||'')}</p>${mgExtra(r)}${mgRespHTML(r)}<button class="btn line" data-sl="${esc(r.id)}" type="button" style="width:100%;min-height:44px;font-size:14px;color:var(--hot);margin-top:10px">Marcar como lida</button></article>`}).join(''):'<div class="card"><p class="lbl" style="margin:0">Nenhuma mensagem nova do suporte.</p></div>')+'<button class="btn hot" id="nv-cx" type="button" style="width:100%;margin-top:4px">Abrir caixa de mensagens</button>';
@@ -4832,7 +4845,7 @@ $('o-list').addEventListener('click',e=>{const b=e.target.closest('button');if(!
 /* ---------- modo de teste e cópia de segurança ---------- */
 {let tx=false;try{tx=localStorage.getItem('cig-testb-x')==='1'}catch(e){}$('h-test').hidden=TI>=0||tx;$('h-test-x').onclick=()=>{$('h-test').hidden=true;try{localStorage.setItem('cig-testb-x','1')}catch(e){}}}
 /* ---------- atualização automática ---------- */
-const APP_V='20261221222727';
+const APP_V='20261222002743';
 async function checkUpd(){
   if(APP_V==='dev'||!/^https?:/.test(location.protocol))return;
   try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const {v}=await r.json();
@@ -4972,7 +4985,7 @@ async function uhLoad(){const F=FB();if(!F||!F.query||!F.where)return;const us=[
   if($('pvc-sh').classList.contains('on'))rPvc()}
 async function avLoad(extra){uhLoad();const F=FB();if(!F||!F.getDoc)return;const us=[...new Set([...PVS.cm.map(c=>c.uid),...(extra||[])].filter(u=>u&&!(u in PVS.av)))];if(!us.length)return;
   await Promise.all(us.map(async u=>{try{const d=await wt(F.getDoc(F.doc(F.fs,'avatares',u)),8000);PVS.av[u]=d&&d.exists()?(d.data().foto||null):null}catch(e){PVS.av[u]=null}}));
-  if($('pvc-sh').classList.contains('on'))rPvc();if(curV==='nov'&&nvTab==='av')rNovL()}
+  if($('pvc-sh').classList.contains('on'))rPvc();if(curV==='nov'&&nvTab==='av')rNovL();if(curV==='admsg')document.querySelectorAll('#mg-list .mg-i').forEach(c=>{const r=mgRows.find(x=>x.id===c.querySelector('[data-mgo]').dataset.mgo),h=c.querySelector('.mg-av'),f=r&&PVS.av[r.uid];if(avOk(f)&&h.firstElementChild.tagName==='SPAN')h.firstElementChild.outerHTML=avHtml(r)})}
 /* foto automática: só fica de fora quem desligar a opção (cig-pvc-foto = '0') */
 const avPref=()=>'1';
 function avThumb(src){return new Promise(r=>{if(!src)return r('');const im=new Image();im.onload=()=>{try{const z=96,c=document.createElement('canvas');c.width=c.height=z;const m=Math.min(im.width,im.height);c.getContext('2d').drawImage(im,(im.width-m)/2,(im.height-m)/2,m,m,0,0,z,z);r(c.toDataURL('image/jpeg',.72))}catch(e){r('')}};im.onerror=()=>r('');im.src=src})}
@@ -5525,6 +5538,37 @@ body::after{content:"";position:fixed;left:0;right:0;bottom:0;height:calc(84px +
 .cfg-ln{width:100%;border:0;border-top:1px solid var(--line);background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}.cfg-cv{flex:none;width:18px;height:18px;fill:none;stroke:var(--mute);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .cfg-g>.cfg-ln:first-child{border-top:0}
 #cl-warn{margin-left:0!important}.kcr-d{margin-left:0}.cfg-fsp{margin-left:0}
+</style>
+<style>
+/* visual 21/12/2026: caixa de mensagens e pesquisa */
+:root{--mt-sugestao:light-dark(#2f6fd6,#7fa8f5);--mt-problema:light-dark(#c93a22,#ff8a72);--mt-elogio:light-dark(#0f8a5b,#4fd6a0);--mt-denuncia:light-dark(#7d2bcb,#c08cf5);--mt-revisao:light-dark(#8a6200,#e8b43c)}
+#v-admsg .vbar h2{font-size:clamp(19px,6vw,25px);white-space:nowrap}#mg-up{margin-left:auto;flex:none}#mg-up svg{width:21px;height:21px}
+#mg-f button{font-size:14.5px;padding:0 4px;white-space:nowrap}#mg-f i{font-style:normal;font-size:12px;font-weight:800;margin-left:6px;padding:1px 7px;border-radius:999px;background:color-mix(in srgb,var(--ink) 10%,transparent)}#mg-f .on i{background:rgba(255,255,255,.26)}
+.mg-tp{display:flex;gap:6px;overflow-x:auto;margin:0 -16px 12px;padding:0 16px;scrollbar-width:none}.mg-tp::-webkit-scrollbar{display:none}.mg-tp[hidden]{display:none}
+.mg-tp button{flex:none;min-height:36px;padding:0 13px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--mute);font:700 13.5px Outfit,sans-serif}.mg-tp button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}.mg-tp i{font-style:normal;opacity:.7;margin-left:2px}
+.mg-i{background:var(--card);border:1px solid var(--line);border-radius:20px;margin-bottom:8px;overflow:hidden}.mg-i.new{border-color:color-mix(in srgb,var(--hot) 45%,var(--line))}
+.mg-h{display:grid;grid-template-columns:46px minmax(0,1fr) auto 20px;gap:2px 12px;align-items:center;width:100%;padding:14px;border:0;background:transparent;color:inherit;font:inherit;text-align:left}
+.mg-av{position:relative;width:46px;height:46px}.mg-av>img,.mg-av>span{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;object-fit:cover;color:#fff;font-weight:800;font-size:18px}
+.mg-av em{position:absolute;right:-5px;bottom:-4px;width:23px;height:23px;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--t) 24%,var(--card));border:2px solid var(--card);color:var(--t)}
+.mg-av em svg,.mg-a svg,.mg-ch,.mg-vz svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.mg-m{min-width:0}.mg-m b{display:block;font-size:16px;line-height:1.25;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.mg-m small{display:block;font-size:13px;color:var(--mute);margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.mg-m u{text-decoration:none;font-weight:700;color:var(--t)}
+.mg-ok{font-size:11.5px;font-weight:800;color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,transparent);border-radius:999px;padding:3px 9px}
+.mg-ch{grid-column:4;width:19px;height:19px;color:var(--mute);transition:transform .2s}.open>.mg-h .mg-ch{transform:rotate(180deg)}
+.mg-p{grid-column:2/-1;font-size:14.5px;line-height:1.4;color:color-mix(in srgb,var(--ink) 82%,transparent);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere;margin-top:3px}.open>.mg-h .mg-p{display:none}
+.mg-d{padding:0 14px 14px}.mg-d[hidden]{display:none}.mg-d .mgc{margin:2px 0 8px;font-size:16px;overflow-wrap:anywhere}.mg-inf{margin:0 0 12px;font-size:12.5px;color:var(--mute);line-height:1.4}.mg-d .mgr{margin:0}
+.mgr-b{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.mgr-b:has(.mgr-o[hidden]){display:none}.mgr-b .mgr-o{flex:1 0 auto}
+#v-admsg .btn.mgr-o{width:auto;min-width:0;min-height:42px;padding:0 12px;border-radius:999px;font-size:14.5px;white-space:nowrap;background:var(--hot);color:#fff;box-shadow:none}
+#v-admsg .mgr-t~.mgr-b .mgr-o{flex-basis:100%}@media(max-width:359px){#v-admsg .mgr-b .mgr-o{flex-basis:100%}}.mg-a{flex:1 1 auto;justify-content:center;white-space:nowrap;display:inline-flex;align-items:center;gap:6px;min-height:42px;padding:0 13px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);font:700 13.5px Outfit,sans-serif}.mg-a svg{width:16px;height:16px;color:var(--mute)}
+.mg-x{display:block;margin:8px auto 0;min-height:40px;border:0;background:transparent;color:var(--late);font:700 13.5px Outfit,sans-serif}
+.mg-vz{text-align:center;padding:44px 20px;color:var(--mute)}.mg-vz svg{width:30px;height:30px;padding:13px;box-sizing:content-box;border-radius:50%;background:color-mix(in srgb,var(--ink) 7%,transparent)}.mg-vz b{display:block;color:var(--ink);font-size:17px;margin:12px 0 3px}.mg-vz span{font-size:14px}
+/* pesquisa */
+#f-bu{padding:14px;display:grid;gap:12px}.bu-f{position:relative}.bu-f input#bu-q{width:100%;margin:0;padding-right:92px!important;min-height:52px;border-radius:16px;text-overflow:ellipsis}#bu-q::-webkit-search-cancel-button{-webkit-appearance:none}
+.bu-go{position:absolute;right:6px;top:6px;bottom:6px;padding:0 15px;border:0;border-radius:12px;background:var(--hot);color:#fff;font:700 14.5px Outfit,sans-serif}
+#f-bu .seg{background:var(--bg)}#f-bu .seg button{min-height:40px;font-size:14.5px}
+#f-bu .bu-tr{flex-wrap:nowrap}#f-bu .bu-w{margin:0;gap:9px;font-size:14px;font-weight:600;flex-wrap:nowrap;white-space:nowrap}#f-bu .bu-w input{width:40px;height:24px}#f-bu .bu-w input::before{width:18px;height:18px}#f-bu .bu-w input:checked::before{transform:translateX(16px)}
+#trsel-bu button{min-height:34px;padding:0 11px;font-size:13px;white-space:nowrap}
+@media(max-width:359px){#f-bu .bu-tr{flex-wrap:wrap}}
+@media(max-width:359px){.tm-g .res.tema b{font-size:13.5px}}
 </style>
 </body>
 </html>
