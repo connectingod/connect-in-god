@@ -33,7 +33,8 @@ function mat(n){
     pano: {roughness: .92, sheen: .5, sheenRoughness: .5, sheenColor: new T.Color('#ffffff').multiplyScalar(.35), specularIntensity: .3},
     seda: {roughness: .48, sheen: .4, sheenRoughness: .4, sheenColor: new T.Color('#ffffff').multiplyScalar(.4)},
     cabelo: {roughness: .50, specularIntensity: .7}, couro: {roughness: .55}, madeira: {roughness: .72}, la: {roughness: .95, sheen: .6, sheenColor: new T.Color('#fff4e6')},
-    ouro: {metalness: 1, roughness: .26, envMapIntensity: 1.9}, gema: {roughness: .08, clearcoat: 1, envMapIntensity: 1.6}, olho: {roughness: .08, clearcoat: 1}, piso: {roughness: .20, clearcoat: .5}, escuro: {roughness: .6}
+    ouro: {metalness: 1, roughness: .26, envMapIntensity: 1.9}, gema: {roughness: .08, clearcoat: 1, envMapIntensity: 1.6}, olho: {roughness: .08, clearcoat: 1}, piso: {roughness: .20, clearcoat: .5}, escuro: {roughness: .6},
+    agua: {roughness: .10, clearcoat: 1, transparent: true, opacity: .82}, vento: {roughness: .7, transparent: true, opacity: .62, sheen: .5, sheenColor: new T.Color('#dfeaf6')}
   };
   const m = n === 'fogo' ? new T.MeshBasicMaterial({vertexColors: true, toneMapped: false}) : new T.MeshPhysicalMaterial({...O, ...(F[n] || {roughness: .88, specularIntensity: .35})});
   if(n === 'pele') m.onBeforeCompile = s => { s.uniforms.uB = brilho; s.uniforms.uC = cabeca;
@@ -70,12 +71,20 @@ export class Palco{
   mede(){ const w = this.el.clientWidth, h = this.el.clientHeight; if(!w || !h) return; this.r.setPixelRatio(Math.min(devicePixelRatio || 1, 2)); this.r.setSize(w, h); this.cam.aspect = w / h; this.alto = 78; this.enquadra(h); this.cam.setViewOffset(w, h, 0, -this.alto / 2, w, h); this.cam.updateProjectionMatrix(); this.pede(); }
   enquadra(h){ const a = this.cam.aspect, alt = 2.62, larg = 1.72, tg = Math.tan(this.cam.fov * Math.PI / 360); this.dist = Math.max(alt / 2 / tg * h / (h - this.alto), larg / 2 / (tg * a)) + .55; this.o.minDistance = this.dist * .34; this.o.maxDistance = this.dist * 1.15; }
   mostra(M, cfg){
-    if(this.g) this.s.remove(this.g); const g = this.g = new T.Group(), corpo = this.corpo = new T.Group(); g.add(corpo); this.piscas = []; this.funda = null; this.fogo = null; this.luzF = null; this.ave = null; this.voo = 0; this.riso = null; this.ri = 0; this.noiteA = 0; this.noite(0);
+    if(this.g) this.s.remove(this.g); const g = this.g = new T.Group(), corpo = this.corpo = new T.Group(); g.add(corpo); this.piscas = []; this.funda = null; this.fogo = null; this.luzF = null; this.ave = null; this.voo = 0; this.riso = null; this.ri = 0; this.jarro = null; this.jorro = null; this.serve = 0; this.feixes = null; this.sonho = 0; this.vento = null; this.sopra = 0; this.vv = 0; this.noiteA = 0; this.noite(0);
     cabeca.value.set(...M.olhos[0]).add(new T.Vector3(...M.olhos[1])).multiplyScalar(.5).addScaledVector(new T.Vector3(...M.frente), .02);
-    for(const p of M.partes){ const m = new T.Mesh(p.geo, mat(p.m)); m.name = p.n; const chao = /^(base\d?|capim|flores|pedras|piso\d|rejunte|la|cara|olhol|galhos|folhas|altar|casco|tarta|tartaol|varas|tenda|tendal|cortina|laco|tapete\d?)$/.test(p.n);
+    for(const p of M.partes){ const m = new T.Mesh(p.geo, mat(p.m)); m.name = p.n; const chao = /^(base\d?|capim|flores|pedras|piso\d|rejunte|la|cara|olhol|galhos|folhas|altar|casco|tarta|tartaol|varas|tenda|tendal|cortina|laco|tapete\d?|poco|pocoagua|bebedouro|bebeagua|camelo|camelool|camelopa|carvao|cacos)$/.test(p.n);
       m.castShadow = p.m !== 'fogo' && !/^(base|piso|rejunte|flores)/.test(p.n); m.receiveShadow = p.m !== 'fogo';
       if(/^pisca/.test(p.n)){ m.visible = false; this.piscas.push(m); corpo.add(m); }
       else if(p.n === 'funda' || p.n === 'pedra0'){ if(!this.funda){ this.funda = new T.Group(); this.funda.position.set(...M.mao); corpo.add(this.funda); } m.position.set(-M.mao[0], -M.mao[1], -M.mao[2]); this.funda.add(m); }
+      else if(/^cantaro/.test(p.n)){ // cântaro de Rebeca: vira para a frente apoiado na mão
+        if(!this.jarro){ this.jarro = new T.Group(); this.jarro.position.set(...M.jarro); corpo.add(this.jarro); } m.position.set(-M.jarro[0], -M.jarro[1], -M.jarro[2]); this.jarro.add(m); }
+      else if(p.n === 'jorro'){ const q = this.jorro = new T.Group(); q.position.set(0, M.boca[1], 0); m.position.y = -M.boca[1]; m.castShadow = false; q.visible = false; q.add(m); g.add(q); }
+      else if(/^feixe/.test(p.n)){ // doze feixes de José: a mesma peça repetida
+        if(!this.feixes) this.feixes = M.feixes.map(([x, z, e, r]) => { const f = new T.Group(); f.position.set(x, 0, z); const d = new T.Group(); d.rotation.y = r; d.scale.setScalar(e); f.add(d); f.userData = {d, x, z}; g.add(f); return f; });
+        this.feixes.forEach(f => { const c = new T.Mesh(p.geo, m.material); c.castShadow = c.receiveShadow = true; f.userData.d.add(c); }); }
+      else if(/^vento/.test(p.n)){ // redemoinho de Jó: gira em volta do próprio eixo
+        if(!this.vento){ this.vento = new T.Group(); this.vento.position.set(M.vento[0], 0, M.vento[1]); g.add(this.vento); } m.castShadow = m.receiveShadow = false; m.position.set(-M.vento[0], 0, -M.vento[1]); this.vento.add(m); }
       else if(p.n === 'risoc'){ m.visible = false; this.riso = m; corpo.add(m); }
       else if(/^(pomba|pombaol|pombabi|asap|asaD|asaE|ramo)$/.test(p.n)){ // pomba de Noé: tudo num grupo com o meio do corpo na origem
         if(!this.ave){ this.ave = {g: new T.Group(), p: new T.Vector3(...M.pomba), z: new T.Vector3(...M.pombaz)}; this.ave.g.position.copy(this.ave.p); corpo.add(this.ave.g); }
@@ -102,6 +111,11 @@ export class Palco{
     if(this.gira > 0 && this.funda){ this.gira = Math.max(0, this.gira - dt); const v = Math.min(1, this.gira / .9) * 9.5; this.funda.rotation.y -= v * dt; if(!this.gira){ const q = Math.PI * 2; this.fim = ((this.funda.rotation.y % q) + q) % q; } sombra = true; }
     if(this.fim){ this.fim *= Math.pow(.02, dt); if(this.fim < .01) this.fim = 0; this.funda.rotation.y = this.fim; sombra = true; }
     if(this.voo > 0 && this.ave){ this.voo = Math.max(0, this.voo - dt / 7.5); this.voa(1 - this.voo, t); sombra = true; }
+    if(this.serve > 0 && this.jarro){ this.serve = Math.max(0, this.serve - dt / 5.2); const u = 1 - this.serve, S = T.MathUtils.smoothstep, v = S(u, .02, .24) * (1 - S(u, .78, .97)), q = this.jorro; this.jarro.rotation.x = 1.86 * v; this.jarro.position.y = this.jarro.userData.y ??= this.jarro.position.y;
+      q.visible = u > .20 && u < .80; if(q.visible){ const cai = S(u, .20, .27), fim = S(u, .74, .80); q.scale.set(1 + .06 * Math.sin(t * 23), Math.max(.001, cai - fim), 1 + .06 * Math.cos(t * 19)); q.position.y = q.userData.y ??= q.position.y; q.position.y = q.userData.y - fim * 1.1; q.rotation.y = 0; } sombra = true; }
+    if(this.sonho > 0 && this.feixes){ this.sonho = Math.max(0, this.sonho - dt / 6); const u = 1 - this.sonho, S = T.MathUtils.smoothstep, [a, ...o] = this.feixes, ax = a.userData.x, az_ = a.userData.z; a.scale.setScalar(1 + .22 * S(u, .02, .22) * (1 - S(u, .82, .98))); a.position.y = 0;
+      o.forEach((f, i) => { const v = S(u, .20 + i * .022, .42 + i * .022) * (1 - S(u, .80, .98)), dx = ax - f.userData.x, dz = az_ - f.userData.z, l = Math.hypot(dx, dz); f.quaternion.setFromAxisAngle(new T.Vector3(dz / l, 0, -dx / l), .95 * v + .03 * v * Math.sin(t * 5 + i)); }); sombra = true; }
+    if(this.vento && !quieto){ this.sopra = Math.max(0, this.sopra - dt); this.vv += ((this.sopra > 0 ? 6.5 : .55) - this.vv) * Math.min(1, dt * 1.6); this.vento.rotation.y -= this.vv * dt; const f = Math.min(1, Math.max(0, (this.vv - .55) / 6)); this.vento.scale.set(1 + .14 * f, 1 + .03 * f, 1 + .14 * f); this.corpo.rotation.z = -.010 * f * (1 + .5 * Math.sin(t * 9)); }
     if(this.ri > 0){ this.ri = Math.max(0, this.ri - dt); const f = T.MathUtils.smoothstep(this.ri, 0, .5) * T.MathUtils.smoothstep(2.8 - this.ri, 0, .25), b = Math.abs(Math.sin(t * 11)); this.corpo.rotation.set(-.030 * f + .010 * f * b, 0, .012 * f * Math.sin(t * 5.5)); this.corpo.position.y = .010 * f * b; if(!this.ri){ this.corpo.rotation.set(0, 0, 0); this.corpo.position.y = 0; } sombra = true; }
     if(Math.abs(this.noiteV - this.noiteA) > .003){ this.noite(this.noiteV + (this.noiteA - this.noiteV) * Math.min(1, dt * 2.2)); this.pede(); }
     if(Math.abs(brilho.value - this.alvoB) > .002){ brilho.value += (this.alvoB - brilho.value) * Math.min(1, dt * 3); this.halo.material.opacity = brilho.value * 2.4; this.pede(); }

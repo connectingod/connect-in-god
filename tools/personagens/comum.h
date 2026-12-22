@@ -24,3 +24,8 @@ inline float mangaS(V p,V a,V b,V c,float r0,float r1,float r2,float queda,float
  float g=mix(G(nor(b-a),h1*.5f,a+(b-a)*h1),G(nor(c-b),.5f+h2*.5f,b+(c-b)*h2),ss(-.05f,.05f,d1-d2));float d=smin(d1-ra,d2-rb,.05);
  if(queda>0){V b2=b+V(0,-queda*.45f,0),c2=c+V(0,-queda,0);d=smin(d,cap(p,b2,c2,r1*.8f,r2*.62f),.09);}
  return (d-g)*.85f;}
+// corte da boca da manga: vale só perto do antebraço (t = ponto do corte entre cotovelo e punho), para não cortar o braço dobrado
+inline float corteM(V p,V o,V c,V w,float t){float h;float d1=capt(p,o,c,h),d2=capt(p,c,w,h);return min(dot(p-mix(c,w,t),nor(w-c)),d1-d2+.035f);}
+// triângulo com espessura (pano esticado)
+inline float tri(V p,V a,V b,V c,float e){V ba=b-a,pa=p-a,cb=c-b,pb=p-b,ac=a-c,pc=p-c,n=cross(ba,ac);auto sg=[](float x){return x<0?-1.f:1.f;};auto d2=[](V v){return dot(v,v);};
+ float s=sg(dot(cross(ba,n),pa))+sg(dot(cross(cb,n),pb))+sg(dot(cross(ac,n),pc));float r=s<2?min(min(d2(ba*cl(dot(ba,pa)/d2(ba))-pa),d2(cb*cl(dot(cb,pb)/d2(cb))-pb)),d2(ac*cl(dot(ac,pc)/d2(ac))-pc)):dot(n,pa)*dot(n,pa)/d2(n);return sqrtf(max(r,0.f))-e;}

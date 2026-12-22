@@ -12,8 +12,8 @@ ff=''.join("@font-face{font-family:Outfit;font-weight:%d;src:url(/f/outfit-latin
 os.makedirs('f',exist_ok=True)
 for x in glob.glob('web/node_modules/@fontsource/*/files/*-latin-[4-8]00-*.woff2'):
     if 'ext' not in x:os.system(f'cp {x} f/')
-IDS=sys.argv[1].split(',') if len(sys.argv)>1 else ['noe','abraao','sara','moises','davi','ester']
-MOV={'noe':(700,900,900,900,1500,2500,1500),'abraao':(3500,),'sara':(1100,),'moises':(3500,),'davi':(1500,),'ester':(1500,)}
+IDS=sys.argv[1].split(',') if len(sys.argv)>1 else ['noe','abraao','sara','rebeca','jose','jo','moises','davi','ester']
+MOV={'noe':(700,900,900,900,1500,2500,1500),'rebeca':(900,900,1000,1400,1500),'jose':(1500,1300,2200,1500),'jo':(1500,1500),'abraao':(3500,),'sara':(1100,),'moises':(3500,),'davi':(1500,),'ester':(1500,)}
 def pronto(g):g.wait_for_selector('#acao:not([hidden])',timeout=90000);g.wait_for_timeout(5000)
 with sync_playwright() as p:
     b=p.chromium.launch(args=['--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist'])

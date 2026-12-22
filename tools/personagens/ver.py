@@ -27,6 +27,8 @@ def mat(nome):
     elif nome=='piso':S('Roughness',.16);S('Coat Weight',.4)
     elif nome=='fogo':S('Roughness',.5);n.links.new(a.outputs[0],p.inputs['Emission Color']);S('Emission Strength',1.5)
     elif nome=='madeira':S('Roughness',.7)
+    elif nome=='agua':S('Roughness',.06);S('Coat Weight',1);S('Alpha',.88)
+    elif nome=='vento':S('Roughness',.8);S('Alpha',.60)
     elif nome=='la':S('Roughness',.95);S('Sheen Weight',.4)
     else:S('Roughness',.85);S('Specular IOR Level',.25)
     return m
@@ -67,10 +69,16 @@ def foto(s,arq,al,az,el,dist,W,H,am=40,foco=70,transp=True):
 if __name__=='__main__':
     q=sys.argv[1];tipos=sys.argv[2].split(',');s=cena();J=json.load(open(q+'.json'))
     for r in le(q+'.bin'):
-        if not r[0].startswith('pisca') and r[0] not in('risoc','asaD','asaE'):poe(*r)
+        if r[0].startswith('pisca') or r[0] in('risoc','asaD','asaE','jorro'):continue
+        if r[0].startswith('feixe'): # José: a mesma peça repetida nos lugares do JSON
+            for x,z,e,g in J['feixes']:
+                o=poe(*r);o.location=v((x,0,z));o.scale=(e,e,e);o.rotation_euler=(0,0,g)
+            continue
+        poe(*r)
     olhos(J);f=J['olhos'];c=[(f[0][i]+f[1][i])/2 for i in range(3)]
     E={'corpo':((-.03,1.03,0),12,7,7.6,640,860),'rosto':((c[0]*.9,c[1]+.0,c[2]*.3),J.get('azr',16),3,2.25,640,640),'perfil':((c[0]*.5,c[1],0),80,3,2.3,520,560),'costas':((0,1.02,0),200,10,6.2,480,640),'lado':((0,1.02,0),-50,10,6.2,480,640),'alto':((0,.9,0),30,40,6.2,480,640)}
     E['busto']={'davi':((-.03,1.55,.03),12,4,3.75,640,720),'moises':((-.02,1.53,.03),2,4,3.75,640,720),'ester':((.0,1.52,.03),-4,4,3.75,640,720),
-        'noe':((-.075,1.545,.03),4,4,3.92,640,720),'abraao':((-.03,1.555,.03),0,2,3.75,640,720),'sara':((.02,1.53,.03),4,4,3.75,640,720)}[q];E['inteiro']=((-.04,1.0,0),{'davi':12,'moises':8,'ester':-6,'noe':10,'abraao':4,'sara':8}[q],8,8.3,900,1200)
+        'noe':((-.075,1.545,.03),4,4,3.92,640,720),'abraao':((-.03,1.555,.03),0,2,3.75,640,720),'sara':((.02,1.53,.03),4,4,3.75,640,720),
+        'rebeca':((.03,1.50,.03),2,4,3.75,640,720),'jose':((.0,1.50,.03),6,4,3.85,640,720),'jo':((.02,1.09,.0),4,4,4.0,640,720)}[q];E['inteiro']=((-.04,1.0,0),{'davi':12,'moises':8,'ester':-6,'noe':10,'abraao':4,'sara':8,'rebeca':6,'jose':8,'jo':6}[q],8,8.3,900,1200)
     for t in tipos:
         a=E[t];foto(s,f'{os.getcwd()}/{q}_{t}.png',*a,am=int(sys.argv[3]) if len(sys.argv)>3 else 24)
