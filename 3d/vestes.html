@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<title>As vestes do sumo sacerdote em 3D · Connect in God</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Literata:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="base.css?v=20261222121159">
+<script src="base.js?v=20261222121159"></script>
+<style>@media (max-height:530px) and (max-width:480px){.lig{grid-template-columns:auto auto}}@media (max-width:345px){.vis button{padding:0 10px;font-size:13px}}.exp #b-sino,.exp #b-linho{display:none}</style>
+</head><body>
+<main id="cena"><div id="aviso">Preparando as vestes...</div></main>
+<script src="three-0.188.0.js?v=3" onerror="falhou('rede')"></script>
+<script>
+if(window.THREE){(async()=>{
+/* Arão e as peças de pano vêm prontos de arao.bin, esculpidos por tools/vestes (1 unidade = 88 cm; +z é a frente).
+   Pedras, engastes, correntes, sinos, romãs, placa e cenário são feitos aqui. */
+const PI=Math.PI,VERSOS={
+ "28:39": "E bordarás uma túnica de linho, e farás uma mitra de linho; farás também um cinto de obra de bordador.",
+ "28:42": "E lhes farás calções de linho para cobrir a carne vergonhosa; serão desde os lombos até as coxas:",
+ "39:29": "Também o cinto de linho torcido, e de material azul, e púrpura, e carmesim, de obra de bordador; como o SENHOR o mandou a Moisés.",
+ "28:31": "Farás o manto do éfode todo de material azul:",
+ "28:33": "E abaixo em suas orlas farás romãs de material azul, e púrpura, e carmesim, por suas bordas ao redor; e entre elas sinos de ouro ao redor.",
+ "28:6": "E farão o éfode de ouro e azul, e púrpura, e carmesim, e linho torcido de obra de bordador.",
+ "28:12": "E porás aquelas duas pedras sobre os ombros do éfode, para pedras de memória aos filhos de Israel; e Arão levará os nomes deles diante do SENHOR em seus dois ombros por memória.",
+ "28:17": "E o encherás de pedrarias com quatro ordens de pedras: uma ordem de uma pedra sárdio, um topázio, e um carbúnculo; será a primeira ordem;",
+ "28:18": "A segunda ordem, uma esmeralda, uma safira, e um diamante;",
+ "28:19": "A terceira ordem, um rubi, uma ágata, e uma ametista;",
+ "28:20": "E a quarta ordem, um berilo, um ônix, e um jaspe: estarão engastadas em ouro em seus encaixes.",
+ "28:28": "E juntarão o peitoral com seus anéis aos anéis do éfode com um cordão de azul, para que esteja sobre o cinto do éfode, e não se separe o peitoral do éfode.",
+ "28:30": "E porás no peitoral do juízo Urim e Tumim, para que estejam sobre o coração de Arão quando entrar diante do SENHOR: e levará sempre Arão o juízo dos filhos de Israel sobre seu coração diante do SENHOR.",
+ "39:28": "Também a mitra de linho fino, e os adornos das tiaras de linho fino, e os calções de linho, de linho torcido;",
+ "28:36": "Farás também uma prancha de ouro fino, e gravarás nela gravura de selo, SANTIDADE AO SENHOR.",
+ "28:35": "E estará sobre Arão quando ministrar; e se ouvirá seu som quando ele entrar no santuário diante do SENHOR e quando sair, porque não morra.",
+ "3/16:4": "A túnica santa de linho se vestirá, e sobre sua carne terá calções de linho, e se cingirá o cinto de linho; e com a mitra de linho se cobrirá: são as santas vestiduras: com elas, depois de lavar sua carne com água, se há de vestir.",
+ "3:5": "E disse: Não te aproximes daqui; tira teus calçados de teus pés, porque o lugar em que estás é terra santa.",
+ "58/4:14": "Visto que temos um grande Sumo Sacerdote, Jesus, o Filho de Deus, que penetrou nos céus, mantenhamos firme a [nossa] declaração de fé."
+};
+const PEDRA=KJA?[['Rubi','#c4122c'],['Topázio','#e2b23a'],['Berilo','#5cc7b6'],['Turquesa','#2fb0b8'],['Safira','#2350bc'],['Diamante','#e8f3fa'],['Jacinto','#d8702a'],['Ágata','#b98a5a'],['Ametista','#8a4cc0'],['Crisólito','#b7c53a'],['Ônix','#26262e'],['Jaspe','#8c3a28']]:[['Sárdio','#b8371e'],['Topázio','#e2b23a'],['Carbúnculo','#8a1026'],['Esmeralda','#129a58'],['Safira','#2350bc'],['Diamante','#e8f3fa'],['Rubi','#c4122c'],['Ágata','#b98a5a'],['Ametista','#8a4cc0'],['Berilo','#5cc7b6'],['Ônix','#26262e'],['Jaspe','#8c3a28']];
+const NASC=['Rúben','Simeão','Levi','Judá','Dã','Naftali','Gade','Aser','Issacar','Zebulom','José','Benjamim'];
+const EF=KJA?'colete':'éfode',MI=KJA?'turbante':'mitra';
+const PECAS={
+ tunica:{n:'A túnica',m:'De linho fino',v:'28:39',r:'Era a primeira peça por cima dos calções. A palavra traduzida por bordar pode indicar um tecido com trama em xadrez, como no modelo.',p:[-.3,1.2,.1],on:(d,s)=>s||vH<.6&&!lin,de:[1.2,1.3,4.2],pa:[0,.88,0],k:1,b:0,rack:1},
+ calcoes:{n:'Os calções',m:'Da cintura até as coxas',v:'28:42',r:'Eram a roupa de baixo, de linho, para o sacerdote não ficar descoberto ao servir. Aparecem no expositor, com as outras peças.',de:[0,1.2,0],pa:[0,1,0],k:1,b:0,rack:0,so:1},
+ cinto:{n:'O cinto',m:'De linho, com azul, púrpura e carmesim',v:'39:29',r:'Prendia a túnica e ficava escondido debaixo do manto. O texto não dá o tamanho; as pontas soltas são do desenho.',p:[.08,.98,.2],on:(d,s)=>s||vH>.6&&vH<1.5||lin,de:[.7,1.05,2.5],pa:[.04,.78,0],k:1,b:1,rack:2},
+ manto:{n:'O manto azul',m:'Todo de uma cor só',v:'28:31',r:'Entrava pela cabeça, e a abertura tinha uma borda tecida para não rasgar (28:32). O texto não fala em mangas: por isso, o modelo deixa ver as da túnica.',p:[.3,.5,.12],on:(d,s)=>s||vH>1.6&&!lin,de:[1.3,1.25,4.1],pa:[0,.88,0],k:1,b:2,rack:3},
+ sinos:{n:'Romãs e sinos',m:'Alternados em toda a barra',v:'28:33',r:'O texto não diz quantos eram. A tradição judaica fala em 72 sinos ou em 36; o modelo tem 36 sinos e 36 romãs. As romãs eram de fio, e os sinos, de ouro puro (39:24-25).',p:[-.22,.30,.24],on:(d,s)=>s||vH>1.6&&!lin,de:[.5,.5,1.35],pa:[.06,.285,.24],k:1,b:2},
+ efode:{n:'O éfode',m:'Ouro, azul, púrpura, carmesim e linho',v:'28:6',r:'Tinha ouro de verdade no pano: as placas eram batidas, cortadas em fios e tecidas com as outras cores (39:3). A forma exata não é conhecida: o modelo segue a ideia de um colete com duas ombreiras e um cinto da mesma obra. Os desenhos do tecido são nossos.',p:[-.16,.74,.27],on:(d,s)=>s||vH>2.6&&!lin,de:[.8,1.25,3.0],pa:[0,1.02,0],k:1,b:3,rack:4},
+ ombros:{n:'As pedras dos ombros',m:'Dois ônix, com seis nomes em cada um',v:'28:12',r:'Os nomes dos filhos de Israel vinham na ordem de nascimento (28:10). Aqui estão em português, para dar para ler; os da época eram em hebraico.',p:[.14,1.48,0],on:(d,s)=>s||vH>2.9&&!lin,de:[.50,1.76,.17],pa:[.14,1.435,.0],k:1,b:3},
+ peitoral:{n:'O peitoral',m:'',v:'28:17',r:'',p:[.12,1.13,.22],on:(d,s)=>s||vH>3.7&&!lin,de:[.1,1.2,1.28],pa:[0,1.112,.22],k:1,b:4,bar:'pedra',rack:5},
+ correntes:{n:'Correntes e cordão',m:'Para o peitoral não se soltar',v:'28:28',r:'Em cima, duas correntes de ouro trançado iam até os engastes dos ombros (28:22-25). Embaixo, um cordão azul ligava as argolas do peitoral às do '+EF+'.',de:[.5,1.56,1.2],pa:[.05,1.25,.14],k:1,b:4},
+ urim:{n:'Urim e Tumim',m:'Dentro do peitoral dobrado',v:'28:30',r:'Serviam para consultar a Deus (Números 27:21). A Bíblia não diz o que eram nem como funcionavam. Por isso, o modelo só abre o bolso do peitoral e não desenha nada dentro.',de:[.26,1.80,.86],pa:[0,1.19,.27],k:1,b:4},
+ mitra:{n:'A mitra',m:'Faixa de linho enrolada na cabeça',v:'39:28',r:'O texto não descreve a forma. A palavra hebraica vem de um verbo que quer dizer enrolar, e por isso o modelo mostra um turbante.',p:[-.12,1.90,.06],on:(d,s)=>s||vH>4.4,de:[.8,2.15,2.0],pa:[0,1.70,0],k:1,b:5,rack:6},
+ placa:{n:'A placa de ouro',m:'"SANTIDADE AO SENHOR"',v:'28:36',r:'Ficava na testa, presa por um cordão azul (28:37). Em hebraico, a frase tem só duas palavras.',p:[.12,1.765,.13],on:(d,s)=>s||vH>4.8&&!lin,de:[.14,1.88,1.12],pa:[0,1.725,.15],k:1,b:5,rack:7},
+ som:{n:'O som dos sinos',m:'Ouvido ao entrar e ao sair',v:'28:35',r:'A história de uma corda amarrada no pé do sacerdote não está na Bíblia: só aparece na Idade Média. Se não ouvir nada, confira o volume e o modo silencioso do celular.',de:[.9,1.15,4.2],pa:[0,.95,0],k:1,b:5},
+ linho:{n:'Só de linho',m:'No Dia da Expiação',v:'3/16:4',ref:'Levítico 16:4',r:'Uma vez por ano, para entrar no Santo dos Santos, Arão deixava o ouro e as cores e vestia só linho. Depois, tirava essa roupa e voltava a vestir as outras (Levítico 16:23-24).',de:[1.1,1.35,4.4],pa:[0,.98,0],k:1,b:5,li:1},
+ pes:{n:'Os pés descalços',m:'Nenhum calçado na lista',v:'3:5',r:'Êxodo 28 descreve a roupa inteira e não cita sandálias. A tradição judaica diz que os sacerdotes serviam descalços, e muitos lembram o que Deus disse a Moisés na sarça.',de:[.42,.34,1.3],pa:[0,.09,.22],k:1,b:5},
+ hebreus:{n:'Jesus, o sumo sacerdote',m:'Como o Novo Testamento lê estas vestes',v:'58/4:14',ref:'Hebreus 4:14',r:'O sumo sacerdote levava os nomes do povo nos ombros e no peito e entrava todo ano no Santo dos Santos. Hebreus diz que Jesus entrou uma vez por todas (9:12).',de:[-1.0,.8,4.5],pa:[0,1.03,0],k:1,b:5}
+};
+if(KJA)Object.entries({tunica:{r:'Era a primeira peça por cima dos calções. No hebraico, a palavra que a descreve pode indicar um tecido com trama em xadrez, como no modelo.'},cinto:{n:'O cinturão'},efode:{n:'O colete sacerdotal',r:'É o éfode, em hebraico. Tinha ouro de verdade no pano: as placas eram batidas, cortadas em filetes e bordadas com as outras cores (39:3). A forma exata não é conhecida: o modelo segue a ideia de um colete com duas ombreiras e um cinturão da mesma obra. Os desenhos do tecido são nossos.'},mitra:{n:'O turbante',r:'O texto não descreve a forma. A palavra hebraica vem de um verbo que quer dizer enrolar.'},placa:{n:'A flor de ouro',m:'"Consagrado ao SENHOR"',r:'Ficava na testa, presa por uma fita azul (28:37). A palavra hebraica pode ser flor ou placa: o modelo usa uma placa com flores gravadas.'}}).forEach(([k,o])=>Object.assign(PECAS[k],o));
+const conta_pedra=n=>{const l=Math.floor(n/3);PECAS.peitoral.m=`${l+1}ª fileira, pedra ${n%3+1}: ${PEDRA[n][0].toLowerCase()}`;PECAS.peitoral.v='28:'+(17+l);PECAS.peitoral.r='Era um quadrado de um palmo, cerca de 22 cm, dobrado como um bolso (28:16). '+(n%2?'Cada pedra tinha o nome de uma tribo (28:21), sem o texto dizer em que ordem: o modelo segue a de nascimento.':'Não se sabe ao certo quais eram as pedras: os nomes mudam de uma tradução para outra, e as cores são aproximadas.')};conta_pedra(0);
+const OITO=['calcoes','tunica','cinto','manto','efode','peitoral','mitra','placa'];OITO.forEach((k,i)=>PECAS[k].rk=i);
+
+const X=B3.inicia({nevoa:[14,70],perto:.05,longe:260,sombra:2}),{T,S,cam,ren,sol,hemi,tela,ale,graos,mat,malha,caixa,cil,inst,grupo,uv,junta,liga,une}=X,V3=T.Vector3,v2=(x,y)=>new T.Vector2(x,y);
+const calmo=matchMedia('(prefers-reduced-motion:reduce)').matches,sua=(a,b,x)=>{const t=Math.min(1,Math.max(0,(x-a)/(b-a)));return t*t*(3-2*t)},mi=(a,b,t)=>a+(b-a)*t;
+let vH=5,alvo=5,auto=false,espera=0,noite=false,lin=0,lz=0,modo='vestir',rack=0,rA=0,rT=0,pedra=-1,bolso=0,bolsoA=0,somT=0,conta_=false,segue=false,meio=false;
+
+/* ---- lê arao.bin: cabeçalho JSON e, por peça, posição em diferenças (16 bits), normal, cor, sombra e índices ---- */
+if(!window.DecompressionStream){falhou('3d');return}
+let ME;const GEO={};
+try{const r=await fetch('arao.bin'+(location.search||'?v=1'));if(!r.ok)throw 0;const buf=await new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer(),n0=new DataView(buf).getUint32(0,true);ME=JSON.parse(new TextDecoder().decode(new Uint8Array(buf,4,n0)));let i=4+n0;const sr=new Float32Array(256).map((_,k)=>{k/=255;return k<=.04045?k/12.92:((k+.055)/1.055)**2.4}),qt=[.42,.33,.33];
+ for(const p of ME.partes){const v=p.v,P=new Float32Array(v*3),N=new Float32Array(v*3),C=new Float32Array(v*3);for(let j=0;j<3;j++){const a=new Int16Array(buf.slice(i,i+v*2));i+=v*2;let q=0;const e=(p.hi[j]-p.lo[j])/32767;for(let k=0;k<v;k++){q+=a[k];P[k*3+j]=p.lo[j]+q*e}}
+  const n=new Int8Array(buf,i,v*3);i+=v*3;const c=new Uint8Array(buf,i,v*3);i+=v*3;const o=new Uint8Array(buf,i,v);i+=v;for(let k=0;k<v;k++){const s=o[k]/255,t=s*s*(3-2*s);for(let j=0;j<3;j++){N[k*3+j]=n[j*v+k]/127;C[k*3+j]=sr[c[j*v+k]]*(qt[j]+(1-qt[j])*t)}}i+=(4-(v*13)%4)%4;
+  const m=p.t*3,D=p.g?new Int16Array(buf.slice(i,i+m*2)):new Int32Array(buf.slice(i,i+m*4));i+=m*(p.g?2:4);if(p.g&&m*2%4)i+=2;const I=new Uint32Array(m);let u=0;for(let k=0;k<m;k++){u+=D[k];I[k]=u}
+  const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(P,3));g.setAttribute('normal',new T.Float32BufferAttribute(N,3));g.setAttribute('color',new T.Float32BufferAttribute(C,3));g.setIndex(v>65535?[...I]:Array.from(I));GEO[p.n]=g}}
+catch(e){falhou('rede');return}
+
+/* ---- tecidos ---- */
+const px=(g,w,h,f)=>{const I=g.createImageData(w,h);for(let y=0;y<h;y++)for(let x=0;x<w;x++){const [a,b,c]=f(x,y),i=(y*w+x)*4;I.data[i]=a;I.data[i+1]=b;I.data[i+2]=c;I.data[i+3]=255}g.putImageData(I,0,0)};
+const semCor=t=>{t.colorSpace='';return t};
+/* trama simples: fio por cima, fio por baixo */
+const trama=(n,k,bs)=>(g,w,h)=>px(g,w,h,(x,y)=>{const u=x/w*n,v=y/h*n,a=Math.floor(u),b=Math.floor(v),f=u-a-.5,q=v-b-.5,o=(a+b)%2,s=(o?1-f*f*3.2:1-q*q*3.2)*(1-.25*(o?Math.abs(q):Math.abs(f))),z=bs+k*(s-.62)+k*.25*(ale()-.5);return [z,z,z]});
+const tTr=tela(256,256,trama(32,46,236)),tTrB=semCor(tela(256,256,trama(32,190,128)));
+/* linho em xadrez: quadrados com o fio em direções diferentes */
+const xad=(k,bs)=>(g,w,h)=>px(g,w,h,(x,y)=>{const n=8,u=x/w*n,v=y/h*n,o=(Math.floor(u)+Math.floor(v))%2,f=u%1,q=v%1,e=Math.min(f,1-f,q,1-q),l=o?Math.sin((x+y)*.78):Math.sin((x-y)*.78),z=bs+k*(.30*l+(o?.22:-.22)-(e<.045?.5:0))+k*.18*(ale()-.5);return [z,z,z]});
+const tXa=tela(512,512,xad(24,240)),tXaB=semCor(tela(512,512,xad(120,128)));
+/* a obra do éfode: losangos de azul, púrpura e carmesim, com linho e fio de ouro */
+const COR=['#244aa8','#7a2470','#b5202e'],OURO='#eebb4e',LINHO='#e6d6b0';
+const obra=(g,w,h,so)=>{const n=4,l=w/n;g.fillStyle=so?'#000':'#4b1a4c';g.fillRect(0,0,w,h);const los=(x,y,r,c)=>{g.beginPath();g.moveTo(x,y-r);g.lineTo(x+r,y);g.lineTo(x,y+r);g.lineTo(x-r,y);g.closePath();g.fillStyle=c;g.fill()},ou=so?'#fff':OURO;
+ for(let j=-1;j<=n*2;j++)for(let i=-1;i<=n;i++){const x=(i+(j&1?.5:0))*l+l/2,y=j*l/2+l/2,k=((i+(j&1)*2+j*1)%3+3)%3;los(x,y,l*.5,ou);los(x,y,l*.46,so?'#000':LINHO);los(x,y,l*.44,so?'#000':COR[k]);
+  g.strokeStyle=ou;g.fillStyle=ou;g.lineWidth=l*.018;for(let a=0;a<4;a++){g.save();g.translate(x,y);g.rotate(a*PI/2);g.beginPath();g.moveTo(0,-l*.05);g.bezierCurveTo(l*.10,-l*.12,l*.07,-l*.24,0,-l*.31);g.bezierCurveTo(-l*.07,-l*.24,-l*.10,-l*.12,0,-l*.05);g.stroke();if(!so){g.fillStyle=k===1?'#c9d6f2':LINHO;g.beginPath();g.ellipse(0,-l*.17,l*.022,l*.06,0,0,7);g.fill();g.fillStyle=ou}g.restore()}g.beginPath();g.arc(x,y,l*.042,0,7);g.fill()}
+ if(!so){const I=g.getImageData(0,0,w,h),d=I.data;for(let y=0;y<h;y++)for(let x=0;x<w;x++){const i=(y*w+x)*4,o=((x>>2)+(y>>2))%2,z=(o?1.07:.90)*(1+.07*(ale()-.5));for(let c=0;c<3;c++)d[i+c]=Math.min(255,d[i+c]*z)}g.putImageData(I,0,0)}else{const I=g.getImageData(0,0,w,h),d=I.data;for(let y=0;y<h;y++)for(let x=0;x<w;x++){const i=(y*w+x)*4,m=d[i]/255,fio=(y%8<2)?.35:0,o=((x>>2)+(y>>2))%2;const me=Math.min(1,Math.max(m,fio));d[i]=255;d[i+1]=255*mi(.82,.30,me);d[i+2]=255*me;d[i+3]=255;void o}g.putImageData(I,0,0)}};
+const tOb=tela(1024,1024,(g,w,h)=>obra(g,w,h,0)),tObM=semCor(tela(1024,1024,(g,w,h)=>obra(g,w,h,1)));
+/* faixas: a do éfode (da mesma obra) e a do cinto de linho; v = 0 a 1 na altura da faixa */
+const faixa=(g,w,h,lh)=>{g.fillStyle=lh?LINHO:COR[1];g.fillRect(0,0,w,h);const F=(y,a,c)=>{g.fillStyle=c;g.fillRect(0,h*y,w,h*a)};if(lh){[[.10,.045,COR[0]],[.86,.045,COR[0]],[.18,.03,COR[2]],[.79,.03,COR[2]]].forEach(a=>F(...a));for(let i=0;i<8;i++){const x=(i+.5)*w/8;g.fillStyle=COR[i%3];g.beginPath();g.moveTo(x,h*.27);g.lineTo(x+w/18,h*.5);g.lineTo(x,h*.73);g.lineTo(x-w/18,h*.5);g.closePath();g.fill();g.fillStyle=LINHO;g.beginPath();g.arc(x,h*.5,h*.055,0,7);g.fill()}}
+ else{[[0,.07,OURO],[.93,.07,OURO],[.10,.08,COR[0]],[.82,.08,COR[0]],[.19,.025,LINHO],[.785,.025,LINHO]].forEach(a=>F(...a));for(let i=0;i<10;i++){const x=(i+.5)*w/10;g.fillStyle=OURO;g.beginPath();g.moveTo(x,h*.24);g.lineTo(x+w/21,h*.5);g.lineTo(x,h*.76);g.lineTo(x-w/21,h*.5);g.closePath();g.fill();g.fillStyle=COR[i%2?0:2];g.beginPath();g.moveTo(x,h*.31);g.lineTo(x+w/28,h*.5);g.lineTo(x,h*.69);g.lineTo(x-w/28,h*.5);g.closePath();g.fill()}}
+ const I=g.getImageData(0,0,w,h),d=I.data;for(let y=0;y<h;y++)for(let x=0;x<w;x++){const i=(y*w+x)*4,z=((((x>>1)+(y>>1))%2)?1.05:.92)*(1+.06*(ale()-.5));for(let c=0;c<3;c++)d[i+c]=Math.min(255,d[i+c]*z)}g.putImageData(I,0,0)};
+const tFe=tela(1024,128,(g,w,h)=>faixa(g,w,h,0)),tFl=tela(1024,128,(g,w,h)=>faixa(g,w,h,1));
+/* posição da textura: em volta do corpo; nas mangas da túnica, em volta do braço */
+const BR=[[.2,1.292,-.005],[.352,1.05,-.005],[.452,.868,.168]].map(a=>new V3(...a));
+const mapeia=(g,su,sv,y0=0,mg=0)=>{const p=g.attributes.position,n=p.count,U=new Float32Array(n*2),P=new V3(),D=new V3(),W=new V3();for(let i=0;i<n;i++){P.fromBufferAttribute(p,i);const ax=Math.abs(P.x);let u=Math.abs(Math.atan2(P.x,P.z))*.235,v=P.y-y0;if(mg&&ax>.232&&P.y>.72){P.x=ax;let b=9,ac=0;for(let k=0;k<2;k++){D.copy(BR[k+1]).sub(BR[k]);const L=D.length(),h=Math.min(1,Math.max(0,W.copy(P).sub(BR[k]).dot(D)/L/L)),d=W.copy(BR[k]).addScaledVector(D,h).distanceTo(P);if(d<b){b=d;const c=W.sub(P).negate();u=Math.abs(Math.atan2(c.z,c.x+c.y*.6))*.075;v=ac+h*L}ac+=L}}U[i*2]=u/su;U[i*2+1]=v/sv}g.setAttribute('uv',new T.Float32BufferAttribute(U,2));return g};
+mapeia(GEO.tunica,.16,.16,0,1);mapeia(GEO.calcoes,.16,.16);mapeia(GEO.cinto,.40,.092,.879);mapeia(GEO.manto,.075,.075);mapeia(GEO.mantob,.05,.05);mapeia(GEO.efode,.30,.30);mapeia(GEO.efodeb,.1,.1);mapeia(GEO.ecinto,.36,.082,.889);mapeia(GEO.mitra,.07,.07);
+
+/* ---- materiais: pano que se tece de cima para baixo (uL) e que torce de leve quando ele se vira (uS) ---- */
+const uS={value:0};
+const pano=(o,y0,y1)=>{const m=new T.MeshPhysicalMaterial({vertexColors:true,roughness:.9,sheen:.45,sheenRoughness:.5,sheenColor:new T.Color('#ffffff').multiplyScalar(.3),specularIntensity:.35,side:T.DoubleSide,...o});m.uL={value:1};m.onBeforeCompile=s=>{s.uniforms.uS=uS;s.uniforms.uL=m.uL;s.uniforms.uT={value:v2(y1+.04,y0-.05)};
+ s.vertexShader='varying vec3 vPp;uniform float uS;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvPp=position;{float k=smoothstep(.98,.20,position.y)*uS,c=cos(k),q=sin(k);transformed.xz=mat2(c,-q,q,c)*transformed.xz;}');
+ s.fragmentShader='varying vec3 vPp;uniform float uL;uniform vec2 uT;\n'+s.fragmentShader.replace('#include <clipping_planes_fragment>','#include <clipping_planes_fragment>\nfloat li=mix(uT.x,uT.y,uL)+.012*sin(vPp.x*60.+vPp.z*47.)*step(uL,.999);if(vPp.y<li)discard;').replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\nif(uL<.999)totalEmissiveRadiance+=vec3(1.,.66,.22)*1.6*smoothstep(.045,0.,vPp.y-li);')};m.customProgramCacheKey=()=>'pano';return m};
+const FAZ={tunica:()=>pano({map:tXa,bumpMap:tXaB,bumpScale:.7},.03,1.45),calcoes:()=>pano({map:tXa,bumpMap:tXaB,bumpScale:.6},.5,1.02),cinto:()=>pano({map:tFl,bumpMap:tTrB,bumpScale:.4},.22,1.0),cintoL:()=>pano({map:tTr,bumpMap:tTrB,bumpScale:.6},.22,1.0),manto:()=>pano({map:tTr,bumpMap:tTrB,bumpScale:.8,sheen:.8,sheenColor:new T.Color('#5f86ff').multiplyScalar(.5)},.24,1.46),mantob:()=>pano({map:tTr,bumpMap:tTrB,bumpScale:.8},.24,1.46),
+ efode:()=>pano({map:tOb,metalnessMap:tObM,roughnessMap:tObM,metalness:1,roughness:1,bumpMap:tTrB,bumpScale:.5,envMapIntensity:1.5},.57,1.46),efodeb:()=>pano({metalness:1,roughness:.3,envMapIntensity:1.7,sheen:0},.57,1.46),ecinto:()=>pano({map:tFe,roughness:.62,metalness:.25,bumpMap:tTrB,bumpScale:.5,envMapIntensity:1.2},.62,1.0),mitra:()=>pano({map:tTr,bumpMap:tTrB,bumpScale:.6},1.6,2.05)};
+const fis=o=>new T.MeshPhysicalMaterial(o),M={ouro:fis({color:0xf0b843,metalness:1,roughness:.24,envMapIntensity:1.7}),ouroE:fis({color:0xd99a2c,metalness:1,roughness:.38,envMapIntensity:1.5}),azul:fis({color:0x2348a6,roughness:.85,sheen:.6,sheenColor:new T.Color('#7f9cf0').multiplyScalar(.4)}),mad:null,
+ pele:fis({vertexColors:true,roughness:.5,sheen:.35,sheenRoughness:.6,sheenColor:new T.Color('#ff9a78'),specularIntensity:.5}),cab:fis({vertexColors:true,roughness:.52,specularIntensity:.7}),esc:fis({vertexColors:true,roughness:.6})};
+M.pele.onBeforeCompile=s=>{s.fragmentShader=s.fragmentShader.replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\ntotalEmissiveRadiance+=diffuseColor.rgb*vec3(.10,.045,.03);')};
+
+/* ---- Arão ---- */
+const gA=grupo(''),VG={},peca=(id,n,mt,pai=gA)=>{const o=malha(GEO[n],mt,0,0,0,grupo(id,pai));o.castShadow=o.receiveShadow=true;return o};
+const cor=grupo('pes',gA);const oPele=malha(GEO.pele,M.pele,0,0,0,cor),oCab=malha(GEO.cabelo,M.cab,0,0,0,cor);for(const n of['barba','sobr'])malha(GEO[n],M.cab,0,0,0,cor);malha(GEO.cilios,M.esc,0,0,0,cor);const PIS=[malha(GEO.pisca,M.pele,0,0,0,cor),malha(GEO.piscac,M.esc,0,0,0,cor)];PIS.forEach(o=>o.visible=false);cor.traverse(o=>{if(o.isMesh){o.castShadow=o.receiveShadow=true;o.userData.passa=1}});oPele.userData.passa=0;
+{const ir=new T.Color(ME.iris),R=[ir.r,ir.g,ir.b].map(v=>v**(1/2.2)),tx=tela(512,256,(g,W,H)=>px(g,W,H,(a,b)=>{const t=PI*b/(H-1),f=2*PI*a/W,q=t/.62;let p;if(q<.46)p=[.07,.05,.05];else if(q<1){const s=(q-.46)/.54,z=(.72+.55*s)*(1+.10*Math.sin(f*23)*Math.sin(f*7+1))*(Math.sin(f)<-.2?1.14:.92)*(1-.55*Math.max(0,(s-.80)/.20));p=R.map(v=>v*z)}else{const z=.62+.38*Math.min(1,(q-1)/.07);p=[.945*z,.935*z,.92*z]}return p.map(v=>Math.max(0,Math.min(255,v*255)))})),mo=fis({map:tx,roughness:.12,clearcoat:1,clearcoatRoughness:.03,envMapIntensity:.8});
+ const z=new V3(...ME.frente),y=new V3(...ME.cima),x=new V3().crossVectors(y,z);ME.olhos.forEach((c,i)=>{const d=z.clone().addScaledVector(x,ME.olhar[0]+(i?-.05:.05)).addScaledVector(y,ME.olhar[1]).normalize(),u=y.clone().addScaledVector(d,-y.dot(d)).normalize(),w=new V3().crossVectors(u,d),e=malha(new T.SphereGeometry(ME.r,40,28),mo,...c,cor);e.quaternion.setFromRotationMatrix(new T.Matrix4().makeBasis(w,d,new V3().crossVectors(w,d)));e.receiveShadow=true;e.userData.passa=1;for(const [a,b,r] of[[-.30,.34,.0078],[.26,-.24,.0036]]){const n=d.clone().addScaledVector(w,a*.9).addScaledVector(u,b).normalize(),l=malha(new T.CircleGeometry(r,18),new T.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:r>.006?.95:.6,toneMapped:false}),0,0,0,cor);l.position.set(...c).addScaledVector(n,ME.r+.001);l.lookAt(l.position.clone().add(n));l.userData.passa=1}})}
+const MT={};for(const n of['tunica','cinto','cintoL','manto','mantob','efode','efodeb','ecinto','mitra'])MT[n]=FAZ[n]();
+const oTun=peca('tunica','tunica',MT.tunica),oCin=peca('cinto','cinto',MT.cinto),oMan=peca('manto','manto',MT.manto),oMab=peca('manto','mantob',MT.mantob),oEfo=peca('efode','efode',MT.efode),oEfb=peca('efode','efodeb',MT.efodeb),oEci=peca('efode','ecinto',MT.ecinto),oMit=peca('mitra','mitra',MT.mitra);
+
+/* onde a superfície do pano está: raio de fora para dentro */
+const ray=new T.Raycaster(),bate=(L,o,d)=>{ray.set(o,d.clone().normalize());ray.far=4;const h=ray.intersectObjects(L,false)[0];return h?h.point:null};gA.updateMatrixWorld(true);
+
+/* ---- sinos e romãs: 36 de cada, na barra do manto ---- */
+const torno=(P,n=14)=>new T.LatheGeometry(P.map(a=>v2(...a)),n);
+const gRom=(()=>{const c=junta([[new T.SphereGeometry(.0125,14,10),'#ffffff',[0,-.0155,0],0,[1,.95,1]],[new T.CylinderGeometry(.0022,.0022,.008,6),'#ffffff',[0,-.002,0]],...Array.from({length:6},(_,i)=>{const a=i*PI/3;return [new T.ConeGeometry(.0026,.0062,5),'#ffffff',[Math.cos(a)*.0036,-.0295,Math.sin(a)*.0036],[PI+.28*Math.sin(a),0,-.28*Math.cos(a)]]})]);return c})();
+const gSin=une([torno([[.0002,-.004],[.0045,-.0052],[.0068,-.0100],[.0078,-.0175],[.0100,-.0245],[.0122,-.0272],[.0112,-.0275],[.0085,-.0240],[.0062,-.0150],[.0002,-.0080]],18),new T.TorusGeometry(.0026,.0009,6,12).translate(0,-.0022,0),new T.SphereGeometry(.0034,10,8).translate(0,-.0282,0)]);
+const D_=new T.Object3D(),mRom=mat({vertexColors:false,roughness:.92,bumpMap:tTrB,bumpScale:.6}),sinos=(pai)=>{const g=grupo('sinos',pai),a=new T.InstancedMesh(gRom,mRom,36),b=new T.InstancedMesh(gSin,M.ouro,36);const k=new T.Color();for(let i=0;i<36;i++)a.setColorAt(i,k.set(['#2f57bd','#7d2a86','#c02534'][i%3]));for(const o of[a,b]){o.castShadow=true;o.frustumCulled=false;g.add(o)}
+ g.poe=(t,amp,esc,tor)=>{const c=Math.cos(tor),s=Math.sin(tor);ME.barra.forEach(([x,z,an],i)=>{const w=amp*Math.sin(t*11+i*1.7),w2=amp*.6*Math.cos(t*9+i*2.3);D_.position.set(x*c-z*s,ME.by+.006,x*s+z*c);D_.rotation.set(w,an-tor,w2,'YXZ');D_.scale.setScalar(Math.max(.001,esc*1.28));D_.updateMatrix();(i%2?b:a).setMatrixAt(i>>1,D_.matrix)});a.instanceMatrix.needsUpdate=b.instanceMatrix.needsUpdate=true};g.poe(0,0,1,0);a.computeBoundingSphere();b.computeBoundingSphere();return g};
+const gSi=sinos(gA);
+
+/* ---- peças de ouro e pedra ---- */
+const arred=(w,h,r)=>{const s=new T.Shape(),a=w/2,b=h/2;s.moveTo(-a+r,-b);s.lineTo(a-r,-b);s.quadraticCurveTo(a,-b,a,-b+r);s.lineTo(a,b-r);s.quadraticCurveTo(a,b,a-r,b);s.lineTo(-a+r,b);s.quadraticCurveTo(-a,b,-a,b-r);s.lineTo(-a,-b+r);s.quadraticCurveTo(-a,-b,-a+r,-b);return s};
+const nomesT=(L,w,h,cor_,som,fs)=>tela(w,h*L.length,(g)=>{g.clearRect(0,0,w,h*L.length);g.textAlign='center';g.textBaseline='middle';L.forEach((n,i)=>{let f=fs;do g.font=`700 ${f}px Georgia,serif`;while(g.measureText(n).width>w*.94&&--f>10);g.fillStyle=som;g.fillText(n,w/2+1.4,h*(i+.5)+2.2);g.fillStyle=cor_;g.fillText(n,w/2,h*(i+.5))})});
+const patch=(w,h,i,n)=>{const g=new T.PlaneGeometry(w,h),u=g.attributes.uv;for(let k=0;k<4;k++)u.setY(k,1-(i+1-u.getY(k))/n);return g};
+/* pedras com o próprio desenho: ágata em faixas, jaspe manchado, ônix com um veio */
+const tPed=(n,c)=>tela(128,96,(g,w,h)=>{g.fillStyle=c;g.fillRect(0,0,w,h);if(n==='Ágata')for(let i=0;i<13;i++){g.strokeStyle=['#e9d3ae','#8f5d34','#d9b384','#6f4526'][i%4];g.lineWidth=3+ale()*3;g.beginPath();g.ellipse(w*.3,h*.9,10+i*9,7+i*8,.3,0,7);g.stroke()}else if(n==='Jaspe'){for(let i=0;i<60;i++){g.globalAlpha=.55;g.fillStyle=['#5f7a3e','#b9553a','#6d271b','#c98a4a'][i%4];g.beginPath();g.ellipse(ale()*w,ale()*h,3+ale()*11,2+ale()*6,ale()*3,0,7);g.fill()}g.globalAlpha=1}else if(n==='Ônix'){g.strokeStyle='#8d8c96';g.lineWidth=2.5;g.beginPath();g.moveTo(0,h*.78);g.quadraticCurveTo(w*.5,h*.6,w,h*.8);g.stroke()}else{const q=g.createRadialGradient(w*.36,h*.3,2,w*.5,h*.5,w*.62);q.addColorStop(0,'rgba(255,255,255,.5)');q.addColorStop(.35,'rgba(255,255,255,.08)');q.addColorStop(1,'rgba(0,0,0,.38)');g.fillStyle=q;g.fillRect(0,0,w,h);g.globalAlpha=.25;for(let i=0;i<9;i++){g.fillStyle=i%2?'#fff':'#000';g.beginPath();g.moveTo(ale()*w,ale()*h);g.lineTo(ale()*w,ale()*h);g.lineTo(ale()*w,ale()*h);g.fill()}g.globalAlpha=1}});
+const MP=PEDRA.map(([n,c])=>fis({map:tPed(n,c),roughness:.13,clearcoat:1,clearcoatRoughness:.06,envMapIntensity:n==='Diamante'?1.8:1.25,emissive:c,emissiveIntensity:/Ônix|Jaspe|Ágata/.test(n)?0:.16}));
+const tNP=nomesT(NASC,256,80,'#fff9e6','rgba(0,0,0,.85)',54),mNP=new T.MeshBasicMaterial({map:tNP,transparent:true,depthWrite:false,toneMapped:false,polygonOffset:true,polygonOffsetFactor:-2});
+const CURV=1.15,PW=.25,curva=g=>{const p=g.attributes.position;for(let i=0;i<p.count;i++)p.setZ(i,p.getZ(i)-CURV*p.getX(i)**2);g.computeVertexNormals();return g};
+const chapa=(w,h,e,z)=>{const g=new T.BoxGeometry(w,h,e,14,1,1);g.translate(0,h/2,z);const p=g.attributes.position,t=g.attributes.uv;for(let i=0;i<p.count;i++)t.setXY(i,p.getX(i)/.17+.5,p.getY(i)/.17);return curva(g)};
+const gGem=(()=>{const g=new T.ExtrudeGeometry(arred(.046,.033,.009),{depth:.002,bevelEnabled:true,bevelThickness:.0062,bevelSize:.0062,bevelSegments:5,curveSegments:5}),p=g.attributes.position,t=g.attributes.uv;for(let i=0;i<p.count;i++)t.setXY(i,p.getX(i)/.062+.5,p.getY(i)/.048+.5);return g})();
+const gEng=(()=>{const s=arred(.0655,.0525,.0145);s.holes.push(arred(.0565,.0435,.0125));return new T.ExtrudeGeometry(s,{depth:.0045,bevelEnabled:true,bevelThickness:.0016,bevelSize:.0014,bevelSegments:2,curveSegments:5})})();
+const mObra=fis({map:tOb,metalnessMap:tObM,roughnessMap:tObM,metalness:1,roughness:1,envMapIntensity:1.5}),mForro=fis({color:0x5a2358,roughness:.95,side:T.DoubleSide});
+const fazPeito=pai=>{const g=grupo('peitoral',pai),fr=grupo('',g),tr=grupo('',g);g.fr=fr;g.pd=[];fr.position.y=tr.position.y=-PW/2;malha(chapa(PW,PW,.005,-.0095),mObra,0,0,0,tr);malha(chapa(PW,PW,.006,0),mObra,0,0,0,fr);malha(chapa(PW-.012,PW-.004,.0012,-.0042),mForro,0,0,0,fr);malha(chapa(PW-.012,PW-.004,.0012,-.0064),mForro,0,0,0,tr);{const q=new T.BufferGeometry();q.setAttribute('position',new T.Float32BufferAttribute(new Array(18).fill(0),3));q.setIndex([0,1,2,3,5,4]);g.fole=malha(q,mForro,0,0,0,tr);g.fole.frustumCulled=false}
+ const lb=[];for(const y of[.003,PW-.003]){const b=new T.CylinderGeometry(.0048,.0048,PW+.006,8,14);b.rotateZ(PI/2);b.translate(0,y,0);lb.push([curva(b),'#fff'])}for(const s of[-1,1])lb.push([new T.CylinderGeometry(.0048,.0048,PW,8),'#fff',[s*PW/2,PW/2,-CURV*PW*PW/4]]);malha(junta(lb),M.ouro,0,0,0,fr);
+ PEDRA.forEach((q,i)=>{const c=i%3-1,l=Math.floor(i/3),x=c*.0775,y=PW-.034-l*.0607,e=grupo('peitoral',fr);e.position.set(x,y,-CURV*x*x+.0035);e.rotation.y=2*CURV*x;malha(gEng,M.ouro,0,0,0,e);const j=grupo('',e);malha(gGem,MP[i],0,0,.0045,j);const t=malha(patch(.0575,.0180,i,12),mNP,0,0,.0132,j);t.renderOrder=3;g.pd.push(j)});
+ {const L=[];PEDRA.forEach((q,i)=>{const c=i%3-1,l=Math.floor(i/3),x=c*.0775,y=PW-.034-l*.0607;for(let k=0;k<22;k++){const a=k/22*2*PI,co=Math.cos(a),si=Math.sin(a),px_=Math.sign(co)*Math.abs(co)**.45*.0352,py=Math.sign(si)*Math.abs(si)**.45*.0286,X_=x+px_;L.push([X_,y+py,-CURV*X_*X_+.0058])}});inst(new T.SphereGeometry(.0023,7,5),M.ouro,L,fr)}
+ for(const s of[-1,1]){const o=malha(new T.TorusGeometry(.0095,.0024,8,20),M.ouro,s*(PW/2-.004),PW+.006,-CURV*.0148-.009,tr);o.rotation.y=PI/2;const b=malha(new T.TorusGeometry(.0085,.0022,8,20),M.ouro,s*(PW/2-.004),-.004,-CURV*.0148-.008,tr);b.rotation.y=PI/2}
+ g.traverse(o=>{if(o.isMesh){o.castShadow=o.receiveShadow=true}});return g};
+const PY=1.108,PZ=.2465,gPe=fazPeito(gA);gPe.position.set(0,PY,PZ);gPe.rotation.x=-.075;
+
+/* ônix nos ombros, com seis nomes em cada um */
+const tOn=[0,6].map(k=>tela(384,320,(g,w,h)=>{g.clearRect(0,0,w,h);g.textAlign='center';g.textBaseline='middle';g.font='700 44px Georgia,serif';NASC.slice(k,k+6).forEach((n,i)=>{const y=h*(.13+i*.148);g.fillStyle='rgba(0,0,0,.8)';g.fillText(n,w/2+1.5,y+2);g.fillStyle='#f6dfae';g.fillText(n,w/2,y)})}));
+const fazOnix=(pai,k,x)=>{const g=grupo('ombros',pai),rx=.031,rz=.039,h=.0135;const d=new T.SphereGeometry(1,36,14,0,2*PI,0,PI/2).scale(rx,h,rz);malha(d,fis({color:0x2a2a33,roughness:.16,clearcoat:1,envMapIntensity:1.3}),0,.004,0,g);malha(new T.CylinderGeometry(1,1,.0075,40).scale(rx+.0055,1,rz+.0055),M.ouroE,0,.0008,0,g);const t=new T.TorusGeometry(1,.075,8,44).rotateX(PI/2).scale(rx+.0028,.045,rz+.0028);malha(t,M.ouro,0,.0052,0,g);const L=[];for(let i=0;i<34;i++){const a=i/34*2*PI;L.push([Math.cos(a)*(rx+.0062),.0042,Math.sin(a)*(rz+.0062)])}inst(new T.SphereGeometry(.0026,8,6),M.ouro,L,g);
+ const lado=Math.sign(x),q=new T.PlaneGeometry(rz*1.62,rx*1.86,14,12),p=q.attributes.position;for(let i=0;i<p.count;i++){const X_=p.getX(i),Y_=p.getY(i),r=Math.min(.999,(X_/rz)**2+(Y_/rx)**2);p.setXYZ(i,-lado*Y_,.0046+h*Math.sqrt(1-r),-lado*X_)}q.computeVertexNormals();const o=malha(q,new T.MeshBasicMaterial({map:tOn[k],transparent:true,depthWrite:false,toneMapped:false,polygonOffset:true,polygonOffsetFactor:-2}),0,0,0,g);o.renderOrder=3;
+ g.traverse(o=>{if(o.isMesh)o.castShadow=o.receiveShadow=true});g.position.set(x,(ME.ombro[1]+.0015),0);g.rotation.z=-Math.atan((ME.ombrox[0]-ME.ombrox[1])/.05)*Math.sign(x);return g};
+const gOn=[fazOnix(gA,0,.14),fazOnix(gA,1,-.14)];
+
+/* correntes de ouro trançado, dos engastes às argolas, e o cordão azul embaixo */
+const tranca=(P,r,volta,mt,pai,nf=3)=>{const c=new T.CatmullRomCurve3(P),n=120,L=[],fr=[];let N0=new V3(1,0,0);for(let i=0;i<=n;i++){const u=i/n,p=c.getPointAt(u),t=c.getTangentAt(u);N0.addScaledVector(t,-N0.dot(t)).normalize();fr.push([p,N0.clone(),new V3().crossVectors(t,N0)])}for(let k=0;k<nf;k++){const Q=fr.map(([p,a,b],i)=>{const w=i/n*volta*2*PI+k*2*PI/nf;return p.clone().addScaledVector(a,Math.cos(w)*r).addScaledVector(b,Math.sin(w)*r)});L.push(new T.TubeGeometry(new T.CatmullRomCurve3(Q),n*2,r*.86,5))}const o=malha(une(L),mt,0,0,0,pai);o.castShadow=o.receiveShadow=true;return o};
+const gCo=grupo('correntes',gA);{const alv=[oEfo,oEfb,oEci,oMan],V=(...a)=>new V3(...a);gPe.updateMatrixWorld(true);for(const s of[-1,1]){const an=gPe.localToWorld(V(s*(PW/2-.004),PW/2+.013,-CURV*.0148-.009)),P=[an.clone()];for(const f of[8,24,42,58]){const a=f*PI/180,d=V(0,Math.sin(a),Math.cos(a)),c0=V(s*(.126+.014*f/58),1.285,0),h=bate(alv,c0.clone().addScaledVector(d,.5),d.clone().negate());if(h&&h.y>an.y+.012)P.push(h.addScaledVector(d,.0085))}P.push(V(s*.14,ME.ombro[1]+.0065,.040));tranca(P,.0030,17,M.ouro,gCo);
+  const b=gPe.localToWorld(V(s*(PW/2-.004),-PW/2-.006,-CURV*.0148-.008)),q=bate(alv,V(s*.139,.985,1),V(0,0,-1))||b.clone(),e=V(s*.139,.985,q.z+.004);const o=malha(new T.TorusGeometry(.0085,.0022,8,20),M.ouro,e.x,e.y,e.z,gCo);o.rotation.y=PI/2;tranca([b.clone().add(V(0,.004,.004)),b.clone().add(V(s*.004,-.004,.012)),e.clone().add(V(s*.004,.006,.010)),e.clone().add(V(0,-.007,.003))],.0019,3,M.azul,gCo);const l=V(s*.143,.978,q.z+.013);for(const w of[-1,1]){const t=malha(new T.TorusGeometry(.0085,.0021,7,16),M.azul,l.x+w*.007,l.y,l.z,gCo);t.rotation.z=w*.6;t.scale.y=.6}}}
+
+/* placa de ouro na testa, presa por cordão azul */
+const fazPlaca=(pai)=>{const g=grupo('placa',pai),yc=1.7405,hh=.0205,A=.66,na=34,ny=6,R=a=>{let m=0;for(const y of[-.014,0,.014]){const d=new V3(Math.sin(a),0,Math.cos(a)),h=bate([oMit],new V3(0,yc+y,.012).addScaledVector(d,.6),d.clone().negate());if(h)m=Math.max(m,Math.hypot(h.x,h.z-.012))}return m||.19},cache={},rr=a=>{const k=Math.round(a*40);return cache[k]??=R(k/40)},rs=a=>{let s=0;for(let i=-3;i<=3;i++)s+=rr(a+i*.05);return s/7+.0055};
+ const P=[],U=[],I=[];for(let j=0;j<=ny;j++)for(let i=0;i<=na;i++){const a=(i/na*2-1)*A,v=j/ny*2-1,bo=Math.max(Math.abs(v),Math.abs(i/na*2-1)**8),r=rs(a)+.0028*(1-bo**6);P.push(Math.sin(a)*r,yc+v*hh,.012+Math.cos(a)*r);U.push(i/na,j/ny)}for(let j=0;j<ny;j++)for(let i=0;i<na;i++){const a=j*(na+1)+i;I.push(a,a+1,a+na+1,a+1,a+na+2,a+na+1)}
+ const q=new T.BufferGeometry();q.setAttribute('position',new T.Float32BufferAttribute(P,3));q.setAttribute('uv',new T.Float32BufferAttribute(U,2));q.setIndex(I);q.computeVertexNormals();
+ const des=b=>(c,w,h)=>{c.fillStyle=b?'#8a8a8a':'#ffffff';c.fillRect(0,0,w,h);const F=b?'#202020':'rgba(110,58,4,.88)',flor=(x,y,s)=>{for(let k=0;k<8;k++){c.save();c.translate(x,y);c.rotate(k*PI/4);c.beginPath();c.ellipse(0,-s*.55,s*.2,s*.42,0,0,7);c.fill();c.restore()}c.beginPath();c.arc(x,y,s*.16,0,7);c.fill()};c.strokeStyle=F;c.fillStyle=F;c.lineWidth=5;c.strokeRect(14,14,w-28,h-28);c.lineWidth=2;c.strokeRect(24,24,w-48,h-48);for(const x of[78,w-78])flor(x,h/2,36);const t=KJA?'CONSAGRADO AO SENHOR':'SANTIDADE AO SENHOR';let f=74;do c.font=`700 ${f}px Georgia,serif`;while(c.measureText(t).width>w-270&&--f>20);c.textAlign='center';c.textBaseline='middle';c.fillText(t,w/2,h/2+4)};
+ const o=malha(q,fis({color:0xf3bd4a,metalness:1,roughness:.25,envMapIntensity:1.7,map:tela(1024,168,des(0)),bumpMap:semCor(tela(1024,168,des(1))),bumpScale:2.2,side:T.DoubleSide}),0,0,0,g);
+ const C=[];for(let i=0;i<=40;i++){const a=A-.02+i/40*(2*PI-2*A+.04),r=rs(a)-.002;C.push(new V3(Math.sin(a)*r,yc,.012+Math.cos(a)*r))}tranca(C,.0024,46,M.azul,g);for(const s of[-1,1]){const a=s*(A-.015),r=rs(a)+.003,t=malha(new T.TorusGeometry(.0062,.0021,8,18),M.ouro,Math.sin(a)*r,yc,.012+Math.cos(a)*r,g);t.rotation.y=a+PI/2}
+ {const a=PI,r=rs(a);for(const w of[-1,1]){const t=malha(new T.TorusGeometry(.013,.0027,7,18),M.azul,w*.014,yc+.002,.012-r-.004,g);t.scale.y=.62;t.rotation.z=w*.35;tranca([new V3(w*.003,yc,.012-r-.005),new V3(w*.010,yc-.03,.012-r-.010),new V3(w*.016,yc-.072,.012-r-.012)],.0022,5,M.azul,g)}}
+ g.traverse(x=>{if(x.isMesh)x.castShadow=x.receiveShadow=true});return g};
+const gPl=fazPlaca(gA);
+
+/* ---- cenário: o pátio diante da Tenda. 10 côvados = 5,06 unidades ---- */
+const gF=grupo('');{const areia=(g,w,h)=>{g.fillStyle='#d8bd90';g.fillRect(0,0,w,h);for(let i=0;i<70;i++){const x=ale()*w,y=ale()*h,r=20+ale()*90;for(const a of[-w,0,w])for(const b of[-h,0,h]){const q=g.createRadialGradient(x+a,y+b,0,x+a,y+b,r);q.addColorStop(0,i%2?'rgba(255,238,205,.2)':'rgba(130,95,50,.12)');q.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=q;g.fillRect(x+a-r,y+b-r,2*r,2*r)}}graos(g,w,h,16000,['#a5824f','#f3e0b8','#bd9a66','#8d6c42'],.5)};
+ const ch=malha(new T.CircleGeometry(75,64),mat({map:tela(1024,1024,areia),roughness:1,envMapIntensity:.45}),0,0,0,gF);ch.rotation.x=-PI/2;{const p=ch.geometry.attributes.position,t=ch.geometry.attributes.uv;for(let i=0;i<p.count;i++)t.setXY(i,p.getX(i)/2.6,p.getY(i)/2.6)}ch.receiveShadow=true;
+ const W=5.06,Z=-4.6,q=(w,h,m,x,y,z,ry=0)=>{const o=malha(new T.PlaneGeometry(w,h,1,1),m,x,y,z,gF);o.rotation.y=ry;return o};
+ /* entrada da Tenda: cinco colunas de ouro e a cortina bordada */
+ const cort=(n,am,w,h)=>{const g=new T.PlaneGeometry(w,h,n*8,1),p=g.attributes.position;for(let i=0;i<p.count;i++)p.setZ(i,Math.sin(p.getX(i)/w*n*2*PI)*am);g.computeVertexNormals();return g};malha(cort(16,.05,W-.1,W-.2),mat({map:tela(1024,512,X.tecido(false)),roughness:.95,side:T.DoubleSide,envMapIntensity:.6}),0,W/2,Z-.18,gF);
+ const col=[];for(let i=0;i<5;i++){const x=(i-2)*(W-.35)/4;col.push([new T.CylinderGeometry(.085,.095,W,18),'#fff',[x,W/2,Z]],[new T.CylinderGeometry(.15,.10,.16,18),'#fff',[x,W-.1,Z]])}malha(junta(col),mat({color:0xe6ac3c,metalness:.95,roughness:.3,envMapIntensity:1.3}),0,0,0,gF);malha(junta(Array.from({length:5},(_,i)=>[new T.CylinderGeometry(.15,.19,.16,18),'#c08a4a',[(i-2)*(W-.35)/4,.08,Z]])),mat({vertexColors:true,metalness:.8,roughness:.42}),0,0,0,gF);
+ /* coberturas de couro por cima, com as cordas */
+ const cob=[];const pan=(x0,y0,x1,y1,z0,z1,c)=>{const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute([x0,y0,z0,x1,y1,z0,x1,y1,z1,x0,y0,z1],3));g.setIndex([0,1,2,0,2,3]);g.computeVertexNormals();cob.push([g,c])};const h=W+.12,l=W/2+.14;pan(-l,h,l,h,Z+.32,Z-15,'#8d6c50');pan(-l-1.5,.12,-l,h,Z+.32,Z-15,'#a5835f');pan(l,h,l+1.5,.12,Z+.32,Z-15,'#a5835f');pan(-l+.02,h-.04,l-.02,h-.04,Z+.40,Z+.2,'#8c3226');for(const s of[-1,1])for(const z of[.1,-3,-6,-9]){cob.push(liga([s*(l+.02),h-.1,Z+z],[s*(l+2.3),0,Z+z+.2],.016,.016,'#a08a62',6),liga([s*(l+2.3),.22,Z+z+.2],[s*(l+2.36),-.05,Z+z+.2],.03,.02,'#a9743c',6))}cob.push([new T.BoxGeometry(2*l,.34,.05),'#8d6c50',[0,h-.14,Z+.32]]);malha(junta(cob),mat({vertexColors:true,roughness:.95,side:T.DoubleSide,envMapIntensity:.5}),0,0,0,gF);
+ /* cerca de linho do pátio, colunas de bronze com topo de prata */
+ const li=mat({color:0xf2ecdf,roughness:1,side:T.DoubleSide,envMapIntensity:.6}),pos=[],top=[];for(const s of[-1,1]){const g=cort(46,.07,46,2.4);const o=malha(g,li,s*12.6,1.24,-7,gF);o.rotation.y=PI/2;for(let i=0;i<20;i++){const z=-29+i*2.5;pos.push([s*12.45,1.26,z]);top.push([s*12.45,2.6,z])}}malha(cort(50,.07,25.2,2.4),li,0,1.24,-29.5,gF);inst(cil(.055,.065,2.5,10),mat({color:0xb27a3c,metalness:.75,roughness:.45}),pos,gF);inst(new T.CylinderGeometry(.09,.07,.12,12),mat({color:0xe6e8ec,metalness:.9,roughness:.25}),top,gF);
+ /* bacia de bronze */
+ const br=mat({color:0xb87a38,metalness:.85,roughness:.32,envMapIntensity:1.2});malha(torno([[0,0],[.42,0],[.44,.06],[.2,.14],[.13,.3],[.14,.5],[.36,.66],[.52,.86],[.55,1.0],[.58,1.02],[.55,1.04],[.5,.98],[.3,.9],[0,.9]],40),br,4.1,0,-2.7,gF);const ag=malha(new T.CircleGeometry(.5,32),mat({color:0x7fb8cc,roughness:.08,envMapIntensity:1.4}),4.1,.96,-2.7,gF);ag.rotation.x=-PI/2;
+ /* serras do deserto */
+ const mo=[];for(let i=0;i<15;i++){const a=PI+(i/14)*PI+(ale()-.5)*.1,r=60+ale()*12;mo.push([new T.IcosahedronGeometry(1,2),['#b98f6a','#a97e5c','#c49d76'][i%3],[Math.cos(a)*r,-2,Math.sin(a)*r],[ale(),ale()*6,ale()],[13+ale()*12,5+ale()*9,10+ale()*8]])}malha(junta(mo),mat({vertexColors:true,roughness:1,flatShading:true}),0,0,0,gF);
+ gF.traverse(o=>{if(o.isMesh){o.userData.passa=1;if(o!==ch)o.castShadow=false}})}
+/* tapete redondo sob os pés */
+{const t=malha(new T.CylinderGeometry(.92,.94,.022,64),[mat({color:0x7a2f33,roughness:1}),mat({roughness:1,map:tela(1024,1024,(g,w)=>{const c=w/2,A=(r,k)=>{g.fillStyle=k;g.beginPath();g.arc(c,c,r*c,0,7);g.fill()};A(1,'#6b262c');A(.965,'#e2c793');A(.945,'#27407e');for(let i=0;i<48;i++){const a=i/48*2*PI;g.fillStyle=i%2?'#e2c793':'#b34a3a';g.beginPath();g.arc(c+Math.cos(a)*.87*c,c+Math.sin(a)*.87*c,.032*c,0,7);g.fill()}A(.80,'#e2c793');A(.785,'#8c3036');for(let i=0;i<24;i++){const a=i/24*2*PI;g.save();g.translate(c+Math.cos(a)*.66*c,c+Math.sin(a)*.66*c);g.rotate(a);g.fillStyle=i%2?'#e2c793':'#d59a4c';g.beginPath();g.moveTo(-.09*c,0);g.lineTo(0,.05*c);g.lineTo(.09*c,0);g.lineTo(0,-.05*c);g.fill();g.restore()}A(.52,'#e2c793');A(.505,'#27407e');A(.42,'#8c3036');A(.40,'#e2c793');A(.385,'#6b262c');graos(g,w,w,26000,['#000','#fff'],.13)})}),mat({color:0x5a2024})],0,.011,0,gA);t.receiveShadow=true;t.userData.passa=1}
+gA.children.forEach(o=>0);
+
+/* ---- expositor: as oito peças em roda ---- */
+const gR=grupo(''),RA=2.15,EX=[];gR.visible=false;let rackPronto=false;
+const montaExp=()=>{if(rackPronto)return;rackPronto=true;const md=mat({map:tela(256,512,(g,w,h)=>{g.fillStyle='#94673c';g.fillRect(0,0,w,h);for(let i=0;i<70;i++){g.strokeStyle=['#6b4524','#b98853','#7d5530'][i%3];g.globalAlpha=.35;g.lineWidth=1+ale()*2;const x=ale()*w,a=ale()*6;g.beginPath();for(let y=0;y<=h;y+=32)g.lineTo(x+Math.sin(y/70+a)*5,y);g.stroke()}g.globalAlpha=1}),roughness:.75}),pd=mat({color:0xcdbb9a,roughness:.95});
+ const baixo={mitra:.62,placa:.62,peitoral:0,cinto:0};OITO.forEach((k,i)=>{const g=grupo(k,gR),a=i/8*2*PI;g.position.set(Math.sin(a)*RA,0,Math.cos(a)*RA);g.rotation.y=a;EX.push(g);const b=malha(new T.CylinderGeometry(.44,.47,.09,48),pd,0,.045,0,g);malha(new T.TorusGeometry(.445,.012,8,48).rotateX(PI/2),pd,0,.09,0,g);
+  const c=grupo(k,g),dy=-(baixo[k]||0),V=(n,m)=>malha(GEO[n],m||FAZ[n](),0,0,0,c);c.position.y=dy+.03;const pau=(y,r=.017)=>malha(cil(r,r,y,12),md,0,y/2+.05,0,g);
+  if(k==='tunica'){V('tunica');pau(1.36)}else if(k==='calcoes'){V('calcoes');pau(.97);const t=malha(cil(.012,.012,.36,10),md,0,.95,0,g);t.rotation.z=PI/2}else if(k==='cinto'){V('cinto');pau(1.02);malha(cil(.115,.100,.34,28),md,0,.94,0,g)}else if(k==='manto'){V('manto');V('mantob');sinos(c);pau(1.40);const t=malha(cil(.014,.014,.40,10),md,0,1.33,0,g);t.rotation.z=PI/2}
+  else if(k==='efode'){V('efode');V('efodeb');V('ecinto');for(const [n,s] of[[0,1],[1,-1]])fazOnix(c,n,s*.14);malha(new T.SphereGeometry(1,30,20).scale(.170,.30,.125),mat({color:0xb39a78,roughness:.95}),0,1.12,0,c);malha(cil(.045,.07,.14,20),mat({color:0xb39a78,roughness:.95}),0,1.40,.005,c);pau(1.0)}
+  else if(k==='peitoral'){const p=fazPeito(c);p.position.set(0,1.05,.02);p.rotation.x=-.2;p.scale.setScalar(1.25);malha(caixa(.34,.36,.018),md,0,1.04,-.012,c).rotation.x=-.2;pau(.95);c.p=p}
+  else{V('mitra');malha(new T.SphereGeometry(1,26,18).scale(.150,.165,.158),mat({color:0xb39a78,roughness:.95}),0,1.745,.012,c);pau(1.02);if(k==='placa')fazPlaca(c)}
+  g.traverse(o=>{if(o.isMesh)o.castShadow=o.receiveShadow=true})})};
+
+/* ---- luz ---- */
+let foco=[0,1,0,1.7];
+const pinta=()=>{X.pintaCeu(noite?'#efb58c':'#dfe9ee',noite?'#65699f':'#6fabdd');sol.color.set(noite?'#ffb581':'#fff1dc');sol.intensity=noite?2.3:2.9;hemi.intensity=noite?.55:.62;S.environmentIntensity=noite?.42:.52;poeSol()};
+const poeSol=()=>{const [x,y,z,r]=foco,a=Math.atan2(cam.position.x-x,cam.position.z-z)+.62,d=[Math.sin(a)*.72,.92,Math.cos(a)*.72],n=Math.hypot(...d),e=r*3.2/n;sol.position.set(x+d[0]*e,y+d[1]*e,z+d[2]*e);sol.target.position.set(x,y,z);sol.target.updateMatrixWorld();if(!sol.target.parent)S.add(sol.target);const k=sol.shadow.camera;if(k.right!==r){k.left=k.bottom=-r;k.right=k.top=r;k.near=r*.4;k.far=r*7;k.updateProjectionMatrix();sol.shadow.normalBias=.012*r/1.6;sol.shadow.bias=-.0004}ren.shadowMap.needsUpdate=true};
+const contra=new T.DirectionalLight(0xffd9b0,1.1);contra.position.set(-2.5,3,-3.5);S.add(contra);
+
+/* ---- a roupa num ponto q: 0 túnica ... 5 mitra e placa; lz = 1 mostra só o linho ---- */
+const vis=(L,v,m)=>{for(const o of L)o.visible=v>.002;if(m)for(const k of m)MT[k].uL.value=v};let trocaCinto=false;
+const poe=()=>{const q=vH,f=1-sua(0,.62,lz),man=sua(1.08,1.9,q)*f,efo=sua(2.06,2.72,q)*f,eci=sua(2.55,3,q)*f,cin=Math.max(sua(.08,.9,q),lz>.02?1:0),mi_=Math.max(sua(4.08,4.62,q),lz>.02?sua(.5,1,lz):0);
+ const l=lz>.02;if(l!==trocaCinto){trocaCinto=l;oCin.material=l?MT.cintoL:MT.cinto}vis([oCin],man>=1?0:cin,['cinto','cintoL']);vis([oMan,oMab],man,['manto','mantob']);vis([oEfo,oEfb],efo,['efode','efodeb']);vis([oEci],eci,['ecinto']);
+ {const e=sua(1.8,2.05,q)*f;gSi.visible=e>.01;gSi.e=e;gSi.poe(relogio,balS,e,uS.value)}
+ {const e=sua(2.72,3,q)*f;gOn.forEach(g=>{g.visible=e>.01;g.scale.setScalar(Math.max(.01,e))})}
+ {const e=sua(3.1,3.68,q)*f;gPe.visible=e>.01;gPe.position.set(0,PY+.10*(1-e),PZ+.42*(1-e));gPe.scale.setScalar(.55+.45*e);gPe.rotation.x=-.075;gCo.visible=q>3.72&&f>.98}
+ {oMit.visible=mi_>.01;oMit.position.y=.42*(1-mi_);const s=.6+.4*mi_;oMit.scale.set(s,s,s);oMit.position.y+=(1-s)*1.72;oCab.visible=true;const e=sua(4.62,5,q)*f;gPl.visible=e>.01;gPl.position.z=.30*(1-e);gPl.scale.setScalar(1)}
+ {const b=.60*sua(0,1,bolso);gPe.fr.rotation.x=b;const p=gPe.fole.geometry.attributes.position,e=PW/2-.006,zz=-CURV*e*e,Y_=PW-.004;[-1,1].forEach((s,k)=>{p.setXYZ(k*3,s*e,.002,zz-.006);p.setXYZ(k*3+1,s*e,Y_,zz-.007);p.setXYZ(k*3+2,s*e,Y_*Math.cos(b)-zz*Math.sin(b)*0,zz-.004+Y_*Math.sin(b))});p.needsUpdate=true;gPe.fole.geometry.computeVertexNormals();gPe.fole.visible=b>.02}ren.shadowMap.needsUpdate=true};
+let relogio=0,balS=0;
+const poePedra=()=>{const L=[gPe,...(EX[5]?[EX[5].children.find(o=>o.p)?.p]:[])].filter(Boolean);for(const g of L)g.pd.forEach((o,i)=>{const s=pedra===i;o.position.z=s?.012:0;o.scale.setScalar(s?1.16:1)});MP.forEach((m,i)=>{m.emissiveIntensity=pedra===i?.5:/Ônix|Jaspe|Ágata/.test(PEDRA[i][0])?0:pedra>=0?.06:.16})};
+
+/* ---- som dos sinos, criado na hora ---- */
+let AC=null;const dim=(t,f,v,pan_)=>{const o=AC.createGain();o.gain.setValueAtTime(0,t);o.gain.linearRampToValueAtTime(v,t+.004);o.gain.exponentialRampToValueAtTime(.0001,t+.95);let fim=o;if(AC.createStereoPanner){const p=AC.createStereoPanner();p.pan.value=pan_;o.connect(p);fim=p}fim.connect(AC.destination);[[1,1,.95],[2.74,.42,.42],[5.36,.20,.20],[1.503,.10,.6]].forEach(([m,a,d])=>{const s=AC.createOscillator(),g=AC.createGain();s.frequency.value=f*m;g.gain.setValueAtTime(a,t);g.gain.exponentialRampToValueAtTime(.0008,t+d);s.connect(g);g.connect(o);s.start(t);s.stop(t+1)})};
+const toca=()=>{somT=3.4;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();const t0=AC.currentTime+.06;for(let i=0;i<46;i++){const u=i/46,t=t0+u*3.0+Math.random()*.09;dim(t,[2093,2349,2637,2794,3136,3520][Math.floor(Math.random()*6)]*(1+(Math.random()-.5)*.02),.034*(.45+.55*Math.random())*Math.sin(PI*Math.min(1,.12+u*.9)),(Math.random()-.5)*1.2)}}catch(e){}X.pede&&X.pede()};
+
+/* ---- barra ---- */
+const NO=KJA?['A túnica','O cinturão','O manto azul','O colete sacerdotal','O peitoral','O turbante e a flor de ouro']:['A túnica','O cinto','O manto azul','O éfode','O peitoral','A mitra e a placa'];
+const GUIA=KJA?['Moisés mandou Arão se banhar e pôs nele a túnica de linho (Levítico 8:6-7). Por baixo iam os calções.','Por cima da túnica, o cinturão de linho, com azul, púrpura e carmesim (Levítico 8:7; Êxodo 39:29).','O manto entra pela cabeça. Na barra, romãs e sinos de ouro (Levítico 8:7; Êxodo 28:31-34).','O colete vai por cima do manto e é preso com o próprio cinturão (Levítico 8:7).','O peitoral é preso no colete, com doze pedras na frente. Dentro dele vão o Urim e o Tumim (Levítico 8:8).','Por último, o turbante e, na frente dele, a placa de ouro (Levítico 8:9).']:
+ ['Moisés lavou Arão com água e pôs nele a túnica de linho (Levítico 8:6-7). Por baixo iam os calções.','Por cima da túnica, o cinto de linho, bordado de azul, púrpura e carmesim (Levítico 8:7; Êxodo 39:29).','O manto entra pela cabeça. Na barra, romãs e sinos de ouro (Levítico 8:7; Êxodo 28:31-34).','O éfode vai por cima do manto e é preso com o seu próprio cinto (Levítico 8:7).','O peitoral é preso no éfode, com doze pedras na frente. Dentro dele vão o Urim e o Tumim (Levítico 8:8).','Por último, a mitra e, na frente dela, a placa de ouro (Levítico 8:9).'];
+const BARS={vestir:['Vestindo Arão',NO],pedra:['As doze pedras',PEDRA.map(p=>p[0])],oito:['As oito peças',OITO.map(k=>PECAS[k].n)]};
+const FORA={de:[1.15,1.42,4.55],pa:[0,1.0,0]},COSTAS={de:[-1.1,1.45,-4.55],pa:[0,1.0,0]},CEN=[FORA,{de:[.95,1.3,3.7],pa:[0,.95,0]},FORA,{de:[.9,1.35,3.5],pa:[0,1.02,0]},{de:[.45,1.35,2.3],pa:[0,1.12,.1]},{de:[.75,1.75,2.7],pa:[0,1.42,0]}];
+const estr=()=>cam.aspect<.82?.82/cam.aspect:1,voaC=(c,ms)=>{const a=X.V(c.pa),p=X.V(c.de);X.voa(a.clone().add(p.sub(a).multiplyScalar(estr())),a,ms)};
+const RKC={calcoes:[.80,2.0],tunica:[.80,3.9],cinto:[.72,2.2],manto:[.88,3.6],efode:[1.06,2.3],peitoral:[1.09,1.25],mitra:[1.16,1.35],placa:[1.145,1.05]},camExp=(k,ms)=>{const [y,d]=RKC[k];voaC({de:[d*.10,y+d*.20,RA+d],pa:[0,y,RA]},ms)};
+let troca=false,cen=5;const poeBarra=(m,n)=>{modo=m;BAR.t=BARS[m][0];BAR.nomes=BARS[m][1];document.querySelector('.cob label').textContent=BAR.t;$('cob').max=BAR.nomes.length-1;troca=true;X.barra(n);troca=false;if(m!=='pedra'&&pedra>=0){pedra=-1;poePedra()}};
+const poeRack=v=>{if(v===!!rack)return;rack=v?1:0;if(v)montaExp();gA.visible=!v;gR.visible=!!v;document.body.classList.toggle('exp',!!v);foco=v?[0,.9,RA,1.35]:[0,1,0,1.7];if(!v&&lin)poeLinho(0)};
+const viraP=n=>{let d=(-n/8*2*PI-rT)%(2*PI);if(d>PI)d-=2*PI;if(d<-PI)d+=2*PI;rT+=d;if(calmo){rA=rT;gR.rotation.y=rA;ren.shadowMap.needsUpdate=true}};
+const BAR={t:BARS.vestir[0],nomes:NO,inicio:5,muda(n){if(troca)return;if(modo==='vestir'){if(!auto)alvo=n}else if(modo==='pedra'){pedra=n;conta_pedra(n);poePedra();X.mostra()}else X.escolhe(OITO[n])},toque(n){if(modo!=='vestir')return;auto=false;marca();conta_=true;if(lin)poeLinho(0);abre(0);if(X.peca())X.limpaPeca();setTimeout(()=>X.mostra(),0)}};
+const marca=()=>{const b=$('b-ver');if(b)b.setAttribute('aria-pressed',auto)},abre=v=>{bolsoA=v;if(calmo){bolso=v;poe()}X.pede&&X.pede()};
+const poeLinho=v=>{lin=v;const b=$('b-linho');b.textContent=v?'Roupa completa':'Só de linho';b.setAttribute('aria-pressed',!!v);if(calmo){lz=v;poe()}X.pede()};
+const fixa=n=>{auto=false;marca();alvo=n;if(calmo){vH=n;poe()}};
+const solta=()=>{segue=false;conta_=false;abre(0)};
+const VISTAS={
+ fora:{t:'De frente',vai(ms){solta();poeRack(0);if(modo!=='vestir'&&X.barra)poeBarra('vestir',Math.round(alvo));voaC(FORA,ms)}},
+ costas:{t:'De costas',vai(ms){solta();poeRack(0);if(modo!=='vestir')poeBarra('vestir',Math.round(alvo));voaC(COSTAS,ms)}},
+ oito:{t:'As oito peças',vai(ms){solta();fixa(5);poeRack(1);poeBarra('oito',1);viraP(1);camExp('tunica',ms)}}};
+const vP=()=>X.peca()==='peitoral',pc=(x,y)=>()=>{const g=rack?EX[5].children.find(o=>o.p).p:gPe;return g.localToWorld(new V3(x,y,.012)).toArray()};
+const COTAS={a:{t:'1 palmo: 22 cm',p:pc(0,-PW/2-.012),on:vP}};
+for(const [k,q] of Object.entries(PECAS))if(q.p){const f=q.on,fr=k==='peitoral'||k==='placa'||k==='cinto';q.on=(d,s)=>!rack&&(!fr||cam.position.z>.2)&&f(d,s)}
+$('cena').addEventListener('pointerdown',e=>{if(e.target.tagName==='CANVAS')segue=false});
+X.monta({titulo:'As vestes do sumo sacerdote',ref:'Êxodo 28',livro:'Êxodo',versos:VERSOS,pecas:PECAS,cotas:COTAS,vistas:VISTAS,inicio:'fora',zoom:[.42,8.5],polar:1.55,giro:.10,barra:BAR,
+ botoes:[{id:'b-ver',t:'Ver vestir',f(){if(auto){auto=false;alvo=Math.round(vH);poeBarra('vestir',alvo);marca();return}X.ver('fora');if(lin)poeLinho(0);conta_=segue=true;cen=0;if(calmo){alvo=vH=5;poe();poeBarra('vestir',5)}else{vH=0;lz=0;poe();alvo=5;auto=true;espera=.9;poeBarra('vestir',0)}marca();X.mostra()}},
+  {id:'b-sino',t:'Ouvir os sinos',f(){if(vH<2.05||lin){if(lin)poeLinho(0);fixa(5)}if(modo!=='vestir')poeBarra('vestir',5);toca()}},{id:'b-linho',t:'Só de linho',f(){if(lin)X.ver('fora');else X.escolhe('linho')}}],
+ antes(id,q){solta();const ex=q.so||rack&&q.rk!==undefined;poeRack(ex);if(ex){fixa(5);viraP(q.rk);poeBarra('oito',q.rk);const [y,d]=RKC[id];q.d0=q.d0||[q.de,q.pa];const e=estr();q.de=[d*.10*e,y+d*.20*e,RA+d*e];q.pa=[0,y,RA];if(id==='peitoral'){pedra=-1;conta_pedra(0);poePedra()}return}
+  if(q.d0&&!q.so){[q.de,q.pa]=q.d0}if(!!q.li!==!!lin)poeLinho(q.li?1:0);fixa(q.b);if(q.bar==='pedra'){pedra=0;conta_pedra(0);poeBarra('pedra',0);poePedra()}else poeBarra('vestir',q.b);if(id==='urim')abre(1);if(id==='som')toca()},
+ intro:v=>v==='oito'?{h:'As oito peças',l:[(KJA?'Calções, túnica, cinturão, manto, colete sacerdotal, peitoral, turbante e flor de ouro.':'Calções, túnica, cinto, manto, éfode, peitoral, mitra e placa de ouro.')+' A barra acima gira o expositor.','Os filhos de Arão usavam só quatro: calções, túnica, cinto e '+(KJA?'mitra':'tiara')+' de linho (28:40-42).']}:conta_?{h:NO[X.nBarra()],l:[GUIA[X.nBarra()]]}:{h:'Gire com o dedo',l:['A barra acima veste Arão peça por peça, na ordem de Levítico 8:7-9. Aproxime para ver as pedras, os sinos e a placa de ouro.','O texto descreve bem os materiais e as cores, mas quase não dá medidas nem formas. O corte das roupas, os desenhos do tecido e o rosto são do desenho.']},
+ tema(n){noite=n;pinta()},
+ passo(dt,t){let r=0,a=0;relogio+=dt;const F_=rack?30:30;if(cam.fov!==F_){cam.fov=F_;cam.updateProjectionMatrix();r=3}
+  if(espera>0&&auto){espera-=dt;r=r||3}else{const d=alvo-vH;if(Math.abs(d)>.0005){const n0=X.nBarra();vH+=Math.sign(d)*Math.min(Math.abs(d),dt*(auto?.30:Math.abs(d)>1.5?2.6:1.25));a=1;const n=Math.min(5,Math.max(0,Math.floor(vH+.93)));if(auto&&n!==n0&&modo==='vestir'){troca=true;X.barra(n);troca=false;X.mostra()}}else if(auto){auto=false;marca();if(segue)voaC(FORA,1600)}}
+  if(auto&&segue){const c=Math.min(5,Math.max(0,Math.floor(vH+.93)));if(c!==cen){cen=c;voaC(CEN[c],1500)}}
+  if(lz!==lin){lz=Math.max(0,Math.min(1,lz+Math.sign(lin-lz)*dt/1.6));a=1}
+  if(bolso!==bolsoA){bolso=Math.max(0,Math.min(1,bolso+Math.sign(bolsoA-bolso)*dt/.9));a=1}
+  if(somT>0){somT=Math.max(0,somT-dt);const e=Math.sin(PI*Math.min(1,(3.4-somT)/3.4))**.6;if(!calmo){gA.rotation.y=.20*e*Math.sin(relogio*4.2);uS.value=-.16*e*Math.cos(relogio*4.2);balS=.42*e}if(somT===0){gA.rotation.y=0;uS.value=0;balS=0}a=1}
+  if(rack&&Math.abs(rT-rA)>.0005){const d=rT-rA;rA+=d*(1-Math.exp(-dt*4.2));if(Math.abs(rT-rA)<.001)rA=rT;gR.rotation.y=rA;r=1}
+  if(a){poe();r=(meio=!meio)?1:3}
+  /* piscar */
+  if(!calmo&&!rack){const p=relogio%4.3<.13;if(PIS[0].visible!==p){PIS.forEach(o=>o.visible=p);r=r||3}}
+  const az=Math.atan2(cam.position.x,cam.position.z);if(X.az===undefined||Math.abs(az-X.az)>.05||X.fo!==foco){X.az=az;X.fo=foco;poeSol();r=1}
+  return r}
+});
+poe();poePedra();
+})()}
+</script>
+</body></html>

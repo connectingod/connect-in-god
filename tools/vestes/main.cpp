@@ -1,0 +1,22 @@
+#include "../personagens/gente.h"
+#include <map>
+vector<Parte> arao(string&);extern map<string,int> camadaDe;
+int main(int c,char**v){string q=v[1],meta;float esc=c>3?atof(v[3]):1;string so=c>4?v[4]:"";auto P=arao(meta);
+ if(so=="--pinta"){FILE*i=fopen(v[5],"rb"),*o=fopen(v[2],"wb");char nm[32];while(fread(nm,1,32,i)==32){uint32_t a[2];fread(a,4,2,i);vector<V>p(a[0]),n(a[0]),c(a[0]);vector<float>ao(a[0]);vector<uint32_t>t(a[1]*3);fread(p.data(),12,a[0],i);fread(t.data(),4,t.size(),i);Parte*Q=0;for(auto&x:P)if(x.nome==nm)Q=&x;
+   #pragma omp parallel for schedule(dynamic,256)
+   for(int k=0;k<(int)a[0];k++){n[k]=grad(Q->f,p[k],Q->h*.8f);c[k]=Q->c(p[k],n[k]);V u=nor(cross(n[k],fabsf(n[k].y)<.9f?V(0,1,0):V(1,0,0))),w=cross(n[k],u);float oc=0,ws=0;const float H[4]={.014f,.040f,.095f,.190f};for(int d=0;d<7;d++){V r=d==0?n[k]:nor(n[k]*.62f+u*(.78f*cosf(d*1.0472f))+w*(.78f*sinf(d*1.0472f)));for(int j=0;j<4;j++){V q=p[k]+r*H[j]+n[k]*.002f;float D=1e9;for(auto&x:P){int cx=camadaDe[x.nome],cq=camadaDe[Q->nome];if(x.nome.substr(0,5)=="pisca"||cx>max(cq,1)||(cx==9)!=(cq==9)||(cq==6&&cx>0&&cx<6))continue;float m=.0f;if(q.x<x.lo.x-m||q.y<x.lo.y-m||q.z<x.lo.z-m||q.x>x.hi.x+m||q.y>x.hi.y+m||q.z>x.hi.z+m)continue;D=min(D,x.f(q));if(D<0)break;}float e=(d?1.f:1.6f)*(j==0?.7f:1);oc+=e*cl((H[j]*.62f-D)/(H[j]*.62f));ws+=e;}}ao[k]=cl(1-1.25f*oc/ws);}
+   fwrite(nm,1,32,o);fwrite(a,4,2,o);fwrite(p.data(),12,a[0],o);fwrite(n.data(),12,a[0],o);fwrite(c.data(),12,a[0],o);fwrite(ao.data(),4,a[0],o);fwrite(t.data(),4,t.size(),o);}fclose(o);return 0;}
+ FILE*f=fopen(v[2],"wb");vector<Malha>MM;int k=0;for(auto&p:P)p.h*=esc;
+ for(auto&p:P){if(so.size()&&so.find(","+p.nome+",")==string::npos)continue;double t=omp_get_wtime();Malha m=malha(p);size_t t0=m.t.size()/3;
+  // tira o que fica escondido dentro das outras partes
+  vector<char>in(m.p.size(),0);
+  #pragma omp parallel for schedule(dynamic,512)
+  for(int i=0;i<(int)m.p.size();i++)for(auto&o:P){if(&o==&p||camadaDe[p.nome]>0||camadaDe[o.nome]>1||o.nome.substr(0,5)=="pisca"||p.nome.substr(0,5)=="pisca")continue;V a=m.p[i];if(a.x<o.lo.x||a.y<o.lo.y||a.z<o.lo.z||a.x>o.hi.x||a.y>o.hi.y||a.z>o.hi.z)continue;if(o.f(a)<-.012f){in[i]=1;break;}}
+  vector<int>mp(m.p.size(),-1);Malha n;for(size_t i=0;i<m.t.size();i+=3){uint32_t*x=&m.t[i];if(in[x[0]]&&in[x[1]]&&in[x[2]])continue;for(int j=0;j<3;j++){if(mp[x[j]]<0){mp[x[j]]=n.p.size();n.p.push_back(m.p[x[j]]);}n.t.push_back(mp[x[j]]);}}
+  m=n;m.n.resize(m.p.size());m.c.resize(m.p.size());
+  #pragma omp parallel for schedule(dynamic,512)
+  for(int i=0;i<(int)m.p.size();i++){m.n[i]=grad(p.f,m.p[i],p.h*.6f);m.c[i]=p.c(m.p[i],m.n[i]);}
+  char nm[32]={0};strncpy(nm,p.nome.c_str(),15);strncpy(nm+16,p.mat.c_str(),15);fwrite(nm,1,32,f);uint32_t a[2]={(uint32_t)m.p.size(),(uint32_t)m.t.size()/3};fwrite(a,4,2,f);fwrite(m.p.data(),12,a[0],f);fwrite(m.n.data(),12,a[0],f);fwrite(m.c.data(),12,a[0],f);fwrite(m.t.data(),4,m.t.size(),f);
+  fprintf(stderr,"%-10s %7u v %7u t (de %zu) %.1fs\n",p.nome.c_str(),a[0],a[1],t0,omp_get_wtime()-t);k++;}
+ fclose(f);if(c>5){f=fopen(v[5],"w");fputs(meta.c_str(),f);fclose(f);}
+}

@@ -2,6 +2,16 @@
 
 Registro das mudanças já publicadas, por data. O guia de trabalho fica em `CLAUDE.md`; aqui fica o que já foi feito, para consulta. Cada nova publicação com mudança visível acrescenta uma entrada aqui e um item em `NOVIDADES` no index.html.
 
+## Atualização de 22/12/2026 (vestes do sumo sacerdote em 3D), sem mudança no Firestore
+
+- Pedido do Roger: 15ª ilustração em 3D e a primeira das oito com ressalvas, página `3d/vestes.html` (ilustração `sumo-sacerdote`).
+- Arão e as roupas foram esculpidos com a mesma técnica dos personagens favoritos (`tools/vestes`), e cada peça é uma malha própria. Os desenhos dos tecidos, as pedras, as correntes, os 36 sinos e as 36 romãs são feitos na página.
+- A barra veste Arão na ordem de Levítico 8:7-9; "Ver vestir" passa tudo em sequência. No peitoral, a barra percorre as doze pedras, com o nome da tribo gravado; os dois ônix dos ombros trazem seis nomes cada um. "Ouvir os sinos" balança a barra do manto e toca o som (gerado no aparelho, só ao tocar no botão). "Só de linho" mostra a roupa do Dia da Expiação (Levítico 16:4). "As oito peças" põe cada peça num suporte, incluindo os calções.
+- Marcado como desenho ou incerto: corte das roupas, forma do éfode e da mitra, desenhos do tecido, quantidade de sinos, identificação e cor das pedras (os nomes seguem a tradução escolhida), ordem das tribos no peitoral, pés descalços. O Urim e o Tumim não são desenhados: o modelo só abre o bolso do peitoral. A história da corda no pé aparece como tradição tardia, fora da Bíblia.
+- Na KJA mudam os nomes das peças (colete sacerdotal, cinturão, turbante, flor de ouro) e das pedras.
+- A biblioteca `3d/three-0.188.0.js` ganhou uma parte (`MeshPhysicalMaterial`, para as pedras); as outras 14 páginas foram abertas com ela, sem erro.
+- Novidade `n20261222vs`. Testado como as anteriores, no navegador simulado; falta conferir em aparelho de verdade.
+
 ## Atualização de 22/12/2026 (Nova Jerusalém em 3D), sem mudança no Firestore
 
 - Pedido do Roger: 14ª ilustração em 3D, página `3d/nova-jerusalem.html`. Com ela terminam as ilustrações em 3D sem ressalva.
