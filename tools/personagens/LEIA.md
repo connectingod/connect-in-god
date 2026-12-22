@@ -6,14 +6,14 @@ Aprovado pelo Roger em 22/12/2026: ele gostou dos bonecos de Davi, Moisés e Est
 
 - Fazer **de 3 em 3**, quando ele pedir para voltar a este trabalho, e mostrar cada grupo a ele.
 - **Só publicar no app quando os 35 estiverem prontos**, todos de uma vez, para não misturar os dois estilos. Até lá, o app continua com os desenhos de `persSVG`.
-- Prontos: Davi, Moisés e Ester. Faltam 32.
+- Prontos (6): Davi, Moisés, Ester e, desde 22/12/2026, o grupo 1: Noé, Abraão e Sara. Faltam 29. Próximo: grupo 2 (Rebeca, José e Jó), quando ele pedir.
 
 ## Como será a troca (sugestões que ele aprovou)
 
 1. **Miniatura esculpida**, como um boneco de coleção, com luz, sombra e tecido. Não tentar rosto realista. Manter as proporções, os olhos e a luz dos três prontos.
 2. **Cada um com rosto, idade, pose, roupa e base próprios.** Nada de repetir o mesmo boneco com outra cor.
 3. **Galeria para escolher vendo**, no lugar da lista só com nomes: imagem e nome, homens e mulheres separados como hoje, o escolhido marcado.
-4. **Imagem pronta no perfil e 3D só ao tocar.** Nada do 3D é baixado antes do toque. Na tela do 3D: girar, aproximar (vai para o rosto), piscar e um movimento de cada personagem (Davi gira a funda, o rosto de Moisés brilha, Ester dá uma volta).
+4. **Imagem pronta no perfil e 3D só ao tocar.** Nada do 3D é baixado antes do toque. Na tela do 3D: girar, aproximar (vai para o rosto), piscar e um movimento de cada personagem (Davi gira a funda, o rosto de Moisés brilha, Ester dá uma volta; a pomba de Noé sai, voa e volta com o ramo; o céu de Abraão escurece e as estrelas aparecem; Sara ri de olhos fechados).
 5. **O que vem da Bíblia:** cada personagem mostra os versículos que serviram de base e avisa que o resto é imaginação.
 6. A escolha que cada pessoa já fez **continua salva** (`S.prof.pers` guarda a mesma chave). Sem mudança no Firestore.
 
@@ -23,9 +23,9 @@ Sugestão do Claude, na ordem da Bíblia; o Roger pode mudar. Os versículos for
 
 | Grupo | Personagem | Base no texto |
 |---|---|---|
-| 1 | Noé | Gn 7:6 (600 anos no dilúvio); arca |
-| 1 | Abraão | Gn 15:5 (estrelas) |
-| 1 | Sara | Gn 12:11 (bela à vista); tenda |
+| 1, pronto | Noé | Gn 8:11 (pomba com a folha), 6:14 (betume no convés), 6:20 (casal de animais), 7:6 (600 anos) |
+| 1, pronto | Abraão | Gn 15:5-6 (estrelas, creu), 12:8 (altar), 22:17 (areia). Em Gn 15 ainda se chamava Abrão (17:5) |
+| 1, pronto | Sara | Gn 21:6 (riso), 18:9 (tenda), 18:6 (pães), 18:11 (idosa), 12:11 (bela à vista) |
 | 2 | Rebeca | Gn 24:16 (muito bela, cântaro na fonte) |
 | 2 | José | Gn 37:3 (roupa de diversas cores), 39:6 (belo semblante) |
 | 2 | Jó | Jó 38:1 (redemoinho) |
@@ -61,12 +61,13 @@ Regra que já vale para a lista: sem Deus, Jesus e Espírito Santo.
 ## Como refazer e criar um novo
 
 1. `tools/personagens/prepara.sh /tmp/p3` copia as fontes para uma pasta de trabalho e instala Blender em módulo (`bpy`), `meshoptimizer` e `three`.
-2. Novo personagem: criar `<id>.cpp` a partir do mais parecido, com `vector<Parte> <id>(string& meta)`; declarar em `main.cpp` e acrescentar na compilação e na lista de `gera.sh`. Usar o mesmo `<id>` da lista `PERS` do app.
-3. Ver durante o trabalho: `./esc <id> <id>.bin 1.5 "" <id>.json` e `v/bin/python ver.py <id> corpo,rosto,costas 20`. Fotos finais: tipos `busto` (imagem do perfil) e `inteiro`, com 72 amostras; a imagem do perfil é o busto em 480x540, `.webp`, qualidade 86. Acrescentar o enquadramento do novo id em `E['busto']` e `E['inteiro']`.
-4. Versão leve: `./gera.sh <id>` cria `site/<id>.bin` (0,7 a 0,9 MB). Conferido em 22/12/2026: refaz os três arquivos iguais, byte a byte.
-5. Página de teste em `site/` (artefato privado `06f56609-2174-46d5-b64e-c3aba04252d6`): acrescentar o personagem em `#dados` e atualizar o mesmo artefato. Conferir com `testa.py`.
+2. Novo personagem: criar `<id>.cpp` a partir do mais parecido, com `vector<Parte> <id>(string& meta)`, e pôr `X(<id>)` em `lista.h`. Usar o mesmo `<id>` da lista `PERS` do app. `gera.sh` compila só o que mudou.
+3. Ver durante o trabalho, sem Blender (uns 10 segundos): `python3 -m http.server 8790` na pasta de trabalho, `./gera.sh <id>` e `python3 olha.py <id> corpo,rosto,lado,costas` (sai em `o_<id>.png`; há também vistas de perto, como `mao` e `pes`).
+4. Imagem do perfil, com Blender (o download do `bpy`, 430 MB, pode levar 20 minutos: começar por ele): acrescentar o enquadramento do id em `E['busto']` e `E['inteiro']` de `ver.py`, `./esc <id> <id>.bin .85 "" <id>.json` e `v/bin/python ver.py <id> busto 72`; reduzir para 480x540, `.webp`, qualidade 86.
+5. Versão leve: `./gera.sh <id>` cria `site/<id>.bin` (0,7 a 0,95 MB, até uns 128 mil triângulos). O erro da simplificação por parte fica em `erro-novos.json` (`erro.json` é só dos três primeiros, para não mudarem). Peça que pesa demais: subir o número dela; peça que perde a forma ou a cor: baixar.
+6. Página de teste em `site/` (artefato privado `06f56609-2174-46d5-b64e-c3aba04252d6`): acrescentar o personagem em `#dados` (com `tam`, o tamanho do `.bin`, e `at`, o movimento), as cores `[data-p=<id>]`, o movimento em `#acao` e em `site/cena.js`, e atualizar o mesmo artefato. Conferir com `testa.py` (as fotos de cada movimento saem em `v_390_light.png`) e as citações com `books/`.
 
-Peças: `nuc.h` (formas por distância, mechas, malha), `gente.h` (rosto com idade, sexo, sorriso, pálpebras e sardas; mãos; pés; piscar), `roupa.h` (túnica, pregas, mangas). Partes com o nome `funda`, `pedra0`, `fogo` e `pisca*` têm tratamento próprio em `site/cena.js`.
+Peças: `nuc.h` (formas por distância, mechas, malha), `gente.h` (rosto com idade, sexo, sorriso, pálpebras e sardas; mãos; pés; piscar), `roupa.h` (túnica, pregas, mangas), `comum.h` (olhos, cachos, `maoCima`, `bracoP`, `mangaS`, que é a manga sem emenda no cotovelo e a que deve ser usada nos novos, pedra solta e `metaJ`). `Mao.ind` perto de 0 estica o indicador (mão que aponta). As rugas da testa crescem com `Rosto.velho` (cheias a partir de 0,75); figura de `tools/figuras` com valor menor muda um pouco se for refeita. Partes com o nome `funda`, `pedra0`, `fogo`, `pisca*`, `risoc`, `pomba*`, `asa*` e `ramo` têm tratamento próprio em `site/cena.js`. O que fica parado enquanto o corpo respira ou ri (base, tenda, altar, animais) precisa estar na lista `chao` de lá. Cor desenhada no tecido borra na versão leve: listra, bordado e costura vão como peça separada, um pouco acima do pano.
 
 ## Quando os 35 estiverem prontos
 

@@ -1,0 +1,5 @@
+<!DOCTYPE html><meta charset=utf-8><style>body{margin:0;background:linear-gradient(#cfe3ee,#f3ece2)}#p{position:fixed;inset:0}</style><div><div id=p></div></div>
+<script type="importmap">{"imports":{"three":"/web/node_modules/three/build/three.module.js","three/addons/":"/web/node_modules/three/examples/jsm/"}}</script>
+<script type=module>import {baixa,Palco} from './site/cena.js';const q=new URLSearchParams(location.search).get('q');const P=window.P=new Palco(document.getElementById('p'));P.alto=0;const M=window.M=await baixa('site/'+q+'.bin',()=>{});P.mostra(M,{az:.1});P.entra=0;
+window.vista=(az,el,d,al)=>{P.passo=()=>{};P.o.target.set(...al);P.o.minDistance=0;P.o.enableDamping=false;const p=Math.PI/2-el;P.cam.clearViewOffset();P.cam.near=.05;P.cam.updateProjectionMatrix();P.cam.position.set(Math.sin(az)*Math.sin(p),Math.cos(p),Math.cos(az)*Math.sin(p)).multiplyScalar(d).add(P.o.target);P.cam.lookAt(P.o.target);
+ const L=(l,a,y,r)=>{l.position.set(Math.sin(az+a)*r,y,Math.cos(az+a)*r);l.target.position.set(0,.95,0)};L(P.k,.62,4,3.2);L(P.b,3.5,3,3.2);P.r.shadowMap.needsUpdate=true;P.r.render(P.s,P.cam)};window.ok=1</script>

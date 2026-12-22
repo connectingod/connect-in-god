@@ -28,7 +28,7 @@ inline float cabeca(V p,const Rosto&R){float ax=fabsf(p.x);V q(ax,p.y,p.z);float
  // orelhas
  {V e=q-V(.222,-.008,-.012);float an=.28;V r(e.x*cosf(an)-e.z*sinf(an),e.y,e.x*sinf(an)+e.z*cosf(an));float o=ell(r,V(0,0,0),V(.020,.058,.038));o=smax(o,-ell(r,V(.018,.006,.006),V(.016,.036,.021)),.012);o=smin(o,sph(r,V(.002,-.048,.012),.013),.012);d=smin(d,o,.014);}
  // idade
- if(v>0){for(int i=0;i<3;i++){float y=.118+.030*i;V c0(0,y-.004,.215-.020*i),c1(.085-.012*i,y+.004,.186-.024*i);d=smax(d,-(cap(q,c0,c1,.0036,.0015)),.012);}
+ if(v>0){float kv=ss(0,.75,v);auto rr=[&](float r){return r*kv-.0022f*(1-kv);};for(int i=0;i<3;i++){float y=.118+.030*i;V c0(0,y-.004,.215-.020*i),c1(.085-.012*i,y+.004,.186-.024*i);d=smax(d,-(cap(q,c0,c1,rr(.0036f),rr(.0015f))),.012);}
   d=smax(d,-cap(q,V(.052,-.070,.214),V(.088,-.128,.176),.0040,.0015),.022);
   d=smax(d,-cap(q,V(.128,.016,.186),V(.160,.030,.152),.0022,.0010),.010);d=smax(d,-cap(q,V(.128,-.004,.184),V(.160,-.012,.150),.0022,.0010),.010);
   d=smin(d,cap(q,V(.052,-.056,.205),V(.112,-.050,.188),.008,.007),.014);}
@@ -56,10 +56,10 @@ inline float sobr(V p,const Rosto&R,float g,float alto=0,float arco=.012){V q(fa
 inline float pisca(V p,const Rosto&R){float d=1e9;for(int s=-1;s<=1;s+=2){V e=p-OE(s);float re=len(e);float ex=e.x*s;float c=fabsf(re-(RO+.0030f))-.0040f;c=smax(c,-(e.z-.012f),.006f);c=smax(c,e.y-palpY(ex,R)-.008f,.006f);c=smax(c,-(e.y+RO*.74f-6.5f*ex*ex),.006f);d=min(d,c);}return d;}
 inline float piscaC(V p,const Rosto&R){float d=1e9;for(int s=-1;s<=1;s+=2){V e=p-OE(s);e.x*=s;float r=RO+.0070f;auto L=[&](float t){float x=t*r*.90f,y=-RO*.50f+5.0f*x*x;return V(x,y,sqrtf(max(r*r-x*x-y*y,0.f)));};V a=L(-.9);for(int i=1;i<=8;i++){V b=L(-.9+1.8*i/8);d=min(d,cap(e,a,b,R.fem>.5?.0040f:.0026f,R.fem>.5?.0040f:.0026f));a=b;}if(R.fem>.5){V o=L(.86);d=min(d,cap(e,o,o+V(.015,-.010,-.004),.0040,.0010));}}return d;}
 // ---------- mão: punho na origem, dedos para +y, palma para +z, polegar para +x*lado
-struct Mao{float c1=.5,c2=.5,c3=.4;float pol=.3;float abre=.10;float esc=1;};
+struct Mao{float c1=.5,c2=.5,c3=.4;float pol=.3;float abre=.10;float esc=1;float ind=1;};
 inline float mao(V p,const Mao&H,float lado){p=p*(1/H.esc);p.x*=lado;float d=box(p-V(0,.052,0),V(.040,.044,.0165),.0165);d=smin(d,cap(p,V(0,-.05,0),V(0,.03,0),.027,.030),.03);d=smin(d,sph(p,V(.026,.030,.010),.020),.022);
  const float L[4]={.034,.040,.037,.029},X[4]={.031,.0105,-.0105,-.0305},Y[4]={.096,.101,.098,.090};
- for(int i=0;i<4;i++){float tot=0;V a(X[i],Y[i]-.012,0);float ab=(1.5f-i)*H.abre;float r=.0128-.0008*(i==3);float g[3]={H.c1,H.c2,H.c3};float seg=1e9;for(int s=0;s<3;s++){tot+=g[s];float l=L[i]*(s==0?1.05:s==1?.80:.62);V dr(sinf(ab)*cosf(tot),cosf(ab)*cosf(tot),sinf(tot));V b=a+dr*l;seg=smin(seg,cap(p,a,b,r,r*.92f),.006);a=b;r*=.94;}d=smin(d,seg,.0095);}
+ for(int i=0;i<4;i++){float tot=0;V a(X[i],Y[i]-.012,0);float ab=(1.5f-i)*H.abre;float r=.0128-.0008*(i==3);float g[3]={H.c1,H.c2,H.c3};float seg=1e9;for(int s=0;s<3;s++){tot+=g[s]*(i==0?H.ind:1);float l=L[i]*(s==0?1.05:s==1?.80:.62);V dr(sinf(ab)*cosf(tot),cosf(ab)*cosf(tot),sinf(tot));V b=a+dr*l;seg=smin(seg,cap(p,a,b,r,r*.92f),.006);a=b;r*=.94;}d=smin(d,seg,.0095);}
  {V a(.030,.018,.008);float t=H.pol;V d1=nor(V(.80*cosf(t),.55,.75*sinf(t)+.12));V b=a+d1*.040;V d2=nor(V(.35*cosf(t),.75,.95*sinf(t)));V c=b+d2*.034;float s=smin(cap(p,a,b,.0165,.0142),cap(p,b,c,.0142,.0118),.006);d=smin(d,s,.013);}
  return d*H.esc;}
 // pé de sandália: calcanhar na origem, ponta para +z

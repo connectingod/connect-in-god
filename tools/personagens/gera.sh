@@ -1,4 +1,7 @@
 #!/bin/bash
-# gera.sh [personagens] : malha, versão leve e pacote em site/<id>.bin (rodar dentro da pasta de trabalho)
-cd "$(dirname "$0")"; g++ -O3 -march=native -ffast-math -fopenmp -std=c++17 main.cpp davi.cpp moises.cpp ester.cpp -o esc 2>&1 | grep error; mkdir -p site
-for q in ${@:-davi moises ester}; do ./esc $q $q.w.bin .9 "" $q.json 2>/dev/null; node web/simp.mjs $q.w.bin $q.s.bin .0011 '{"base":2.2,"capim":2.6,"tunica":0.9,"pele":0.34,"cabelo":0.62,"coroa":0.28,"barba":0.55,"manto":0.9,"vestido":0.9,"broche":0.4,"joias":0.55,"tabuas":0.6,"pontos":1.7,"debrum":1.0,"bordam":1.0,"barra":1.25,"folhas":2,"flores":1.8,"rejunte":1.6,"piso0":1.5,"piso1":1.5,"piso3":1.5,"sobr":0.6,"cilios":0.5,"pisca":0.5}' | tail -1; ./esc $q $q.p.bin 1 --pinta $q.s.bin; node web/empac.mjs $q.p.bin site/$q.bin $q.json; done
+# gera.sh [personagens] : compila só o que mudou, faz a malha, a versão leve e o pacote em site/<id>.bin (rodar dentro da pasta de trabalho)
+cd "$(dirname "$0")"; mkdir -p site o; G="g++ -O3 -march=native -ffast-math -fopenmp -std=c++17"
+T=$(grep -o 'X([a-z0-9]*)' lista.h | sed 's/X(\(.*\))/\1/' | grep -v '^n$'); n=0
+for f in main $T; do if [ ! -e o/$f.o ] || [ -n "$(find $f.cpp nuc.h gente.h roupa.h comum.h $([ $f = main ] && echo lista.h) -newer o/$f.o)" ]; then $G -w -c $f.cpp -o o/$f.o & n=$((n+1)); [ $((n%2)) = 0 ] && wait; fi; done; wait
+$G $(for f in main $T; do echo o/$f.o; done) -o esc || exit 1
+for q in ${@:-$T}; do ./esc $q $q.w.bin ${ESC:-.9} "" $q.json 2>/dev/null; node web/simp.mjs $q.w.bin $q.s.bin .0011 "$(case $q in davi|moises|ester) cat erro.json;; *) cat erro-novos.json;; esac)" | tail -${LOG:-1}; ./esc $q $q.p.bin 1 --pinta $q.s.bin; node web/empac.mjs $q.p.bin site/$q.bin $q.json; done

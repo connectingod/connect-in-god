@@ -1,0 +1,2 @@
+// nomes dos personagens já esculpidos (o mesmo <id> da lista PERS do app)
+#define PERSONAGENS X(davi) X(moises) X(ester) X(noe) X(abraao) X(sara)

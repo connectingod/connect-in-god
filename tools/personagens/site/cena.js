@@ -59,7 +59,7 @@ export class Palco{
     const s = this.s = new T.Scene(), pm = new T.PMREMGenerator(r); s.environment = pm.fromScene(new RoomEnvironment(), .04).texture; s.environmentIntensity = .42;
     this.cam = new T.PerspectiveCamera(26, 1, .1, 40);
     const o = this.o = new OrbitControls(this.cam, r.domElement); o.enableDamping = true; o.dampingFactor = .08; o.enablePan = false; o.minPolarAngle = .55; o.maxPolarAngle = 1.62; o.rotateSpeed = .8; o.addEventListener('change', () => this.pede()); o.addEventListener('start', () => { this.volta = 0; this.mexeu = true; });
-    s.add(new T.HemisphereLight('#dfeaff', '#8a6a50', .75));
+    s.add(this.h = new T.HemisphereLight('#dfeaff', '#8a6a50', .75));
     const k = this.k = new T.DirectionalLight('#fff0dc', 2.7); k.castShadow = true; k.shadow.mapSize.set(2048, 2048); Object.assign(k.shadow.camera, {left: -1.3, right: 1.3, top: 1.6, bottom: -1.5, near: .5, far: 9}); k.shadow.bias = -.0006; k.shadow.normalBias = .012; k.shadow.radius = 3; s.add(k, k.target);
     const b = this.b = new T.DirectionalLight('#ffd2a4', 1.5); s.add(b, b.target); this.g = null; this.sujo = true; this.t0 = performance.now(); this.ativo = true;
     new ResizeObserver(() => this.mede()).observe(el); this.mede();
@@ -70,12 +70,16 @@ export class Palco{
   mede(){ const w = this.el.clientWidth, h = this.el.clientHeight; if(!w || !h) return; this.r.setPixelRatio(Math.min(devicePixelRatio || 1, 2)); this.r.setSize(w, h); this.cam.aspect = w / h; this.alto = 78; this.enquadra(h); this.cam.setViewOffset(w, h, 0, -this.alto / 2, w, h); this.cam.updateProjectionMatrix(); this.pede(); }
   enquadra(h){ const a = this.cam.aspect, alt = 2.62, larg = 1.72, tg = Math.tan(this.cam.fov * Math.PI / 360); this.dist = Math.max(alt / 2 / tg * h / (h - this.alto), larg / 2 / (tg * a)) + .55; this.o.minDistance = this.dist * .34; this.o.maxDistance = this.dist * 1.15; }
   mostra(M, cfg){
-    if(this.g) this.s.remove(this.g); const g = this.g = new T.Group(), corpo = this.corpo = new T.Group(); g.add(corpo); this.piscas = []; this.funda = null; this.fogo = null; this.luzF = null;
+    if(this.g) this.s.remove(this.g); const g = this.g = new T.Group(), corpo = this.corpo = new T.Group(); g.add(corpo); this.piscas = []; this.funda = null; this.fogo = null; this.luzF = null; this.ave = null; this.voo = 0; this.riso = null; this.ri = 0; this.noiteA = 0; this.noite(0);
     cabeca.value.set(...M.olhos[0]).add(new T.Vector3(...M.olhos[1])).multiplyScalar(.5).addScaledVector(new T.Vector3(...M.frente), .02);
-    for(const p of M.partes){ const m = new T.Mesh(p.geo, mat(p.m)); const chao = /^(base|capim|flores|pedras|piso\d|rejunte|la|cara|olhol|galhos|folhas)$/.test(p.n);
+    for(const p of M.partes){ const m = new T.Mesh(p.geo, mat(p.m)); m.name = p.n; const chao = /^(base\d?|capim|flores|pedras|piso\d|rejunte|la|cara|olhol|galhos|folhas|altar|casco|tarta|tartaol|varas|tenda|tendal|cortina|laco|tapete\d?)$/.test(p.n);
       m.castShadow = p.m !== 'fogo' && !/^(base|piso|rejunte|flores)/.test(p.n); m.receiveShadow = p.m !== 'fogo';
       if(/^pisca/.test(p.n)){ m.visible = false; this.piscas.push(m); corpo.add(m); }
       else if(p.n === 'funda' || p.n === 'pedra0'){ if(!this.funda){ this.funda = new T.Group(); this.funda.position.set(...M.mao); corpo.add(this.funda); } m.position.set(-M.mao[0], -M.mao[1], -M.mao[2]); this.funda.add(m); }
+      else if(p.n === 'risoc'){ m.visible = false; this.riso = m; corpo.add(m); }
+      else if(/^(pomba|pombaol|pombabi|asap|asaD|asaE|ramo)$/.test(p.n)){ // pomba de Noé: tudo num grupo com o meio do corpo na origem
+        if(!this.ave){ this.ave = {g: new T.Group(), p: new T.Vector3(...M.pomba), z: new T.Vector3(...M.pombaz)}; this.ave.g.position.copy(this.ave.p); corpo.add(this.ave.g); }
+        const asa = new T.Group(); m.position.copy(this.ave.p).negate(); asa.add(m); this.ave[p.n] = asa; asa.visible = !/^asa[DE]$/.test(p.n); this.ave.g.add(asa); }
       else if(p.n === 'fogo'){ this.fogo = m; g.add(m); this.luzF = new T.PointLight('#ff8a30', .55, 1.6, 1.8); this.luzF.position.set(M.fogo[0], M.fogo[1] + .05, M.fogo[2] + .06); g.add(this.luzF); }
       else (chao ? g : corpo).add(m); }
     const z = new T.Vector3(...M.frente), y = new T.Vector3(...M.cima), x = new T.Vector3().crossVectors(y, z), tx = texOlho(M.iris), mo = new T.MeshPhysicalMaterial({map: tx, roughness: .12, clearcoat: 1, clearcoatRoughness: .03, envMapIntensity: .8});
@@ -97,11 +101,32 @@ export class Palco{
     { const d = this.cam.position.distanceTo(this.o.target), q = T.MathUtils.smoothstep(d, this.dist * .45, this.dist * .95), a = this.rosto.clone().lerp(this.meio, q).sub(this.o.target); if(a.lengthSq() > 1e-8){ this.o.target.add(a); this.cam.position.add(a); this.pede(); } this.el.parentNode.classList.toggle('perto', q < .6); }
     if(this.gira > 0 && this.funda){ this.gira = Math.max(0, this.gira - dt); const v = Math.min(1, this.gira / .9) * 9.5; this.funda.rotation.y -= v * dt; if(!this.gira){ const q = Math.PI * 2; this.fim = ((this.funda.rotation.y % q) + q) % q; } sombra = true; }
     if(this.fim){ this.fim *= Math.pow(.02, dt); if(this.fim < .01) this.fim = 0; this.funda.rotation.y = this.fim; sombra = true; }
+    if(this.voo > 0 && this.ave){ this.voo = Math.max(0, this.voo - dt / 7.5); this.voa(1 - this.voo, t); sombra = true; }
+    if(this.ri > 0){ this.ri = Math.max(0, this.ri - dt); const f = T.MathUtils.smoothstep(this.ri, 0, .5) * T.MathUtils.smoothstep(2.8 - this.ri, 0, .25), b = Math.abs(Math.sin(t * 11)); this.corpo.rotation.set(-.030 * f + .010 * f * b, 0, .012 * f * Math.sin(t * 5.5)); this.corpo.position.y = .010 * f * b; if(!this.ri){ this.corpo.rotation.set(0, 0, 0); this.corpo.position.y = 0; } sombra = true; }
+    if(Math.abs(this.noiteV - this.noiteA) > .003){ this.noite(this.noiteV + (this.noiteA - this.noiteV) * Math.min(1, dt * 2.2)); this.pede(); }
     if(Math.abs(brilho.value - this.alvoB) > .002){ brilho.value += (this.alvoB - brilho.value) * Math.min(1, dt * 3); this.halo.material.opacity = brilho.value * 2.4; this.pede(); }
-    if(!quieto){ this.corpo.scale.y = 1 + .0022 * Math.sin(t * 1.7); this.pede(); const p = t > this.pisca && t < this.pisca + .13; for(const m of this.piscas) m.visible = p; if(t > this.pisca + .13) this.pisca = t + 2.2 + Math.random() * 3.4;
+    if(!quieto){ this.corpo.scale.y = 1 + .0022 * Math.sin(t * 1.7); this.pede(); const p = t > this.pisca && t < this.pisca + .13; const ri = this.ri > .15 && this.ri < 2.7; for(const m of this.piscas) m.visible = this.riso && ri ? /pisca$/.test(m.name) : p; if(this.riso) this.riso.visible = ri; if(t > this.pisca + .13) this.pisca = t + 2.2 + Math.random() * 3.4;
       if(this.fogo){ const f = 1 + .05 * Math.sin(t * 9) + .035 * Math.sin(t * 15.3); this.fogo.scale.set(1, f, 1); this.fogo.position.x = .004 * Math.sin(t * 7); this.luzF.intensity = .5 + .16 * Math.sin(t * 11) + .1 * Math.sin(t * 17); } }
     const az = Math.atan2(this.cam.position.x - this.o.target.x, this.cam.position.z - this.o.target.z); if(this.azL === undefined || Math.abs(az - this.azL) > .02 || sombra){ this.azL = az; const p = (l, a, y, r) => { l.position.set(Math.sin(az + a) * r, y, Math.cos(az + a) * r); l.target.position.set(0, .95, 0); }; p(this.k, .62, 4.0, 3.2); p(this.b, 3.5, 3.0, 3.2); this.r.shadowMap.needsUpdate = true; this.pede(); }
+    if(this.ceu && this.ceu.visible){ this.ceu.rotation.y = az; if(!quieto){ this.ceuM.forEach((m, i) => m.opacity = this.noiteV * (.78 + .22 * Math.sin(t * (1.3 + i * .7) + i * 2))); this.pede(); } }
     if(this.sujo){ this.sujo = false; this.r.render(this.s, this.cam); }
+  }
+  /* a pomba sai sem o ramo, dá duas voltas e volta com ele (Gn 8:10-11) */
+  voa(u, t){
+    const a = this.ave, S = T.MathUtils.smoothstep, s = S(u, .02, .16) * (1 - S(u, .84, .985)), th0 = Math.atan2(a.p.x, a.p.z), r0 = Math.hypot(a.p.x, a.p.z), e = S(u, 0, 1) * .35 + u * .65, th = th0 + e * Math.PI * 4;
+    const r = r0 + (.50 - r0) * s; a.g.position.set(Math.sin(th) * r, a.p.y + (.60 + .05 * Math.sin(e * 15)) * s, Math.cos(th) * r);
+    const y0 = Math.atan2(a.z.x, a.z.z); let d = th0 + Math.PI / 2 - y0; d = Math.atan2(Math.sin(d), Math.cos(d)); a.g.rotation.set(0, d * s + (th - th0), 0);
+    const voando = u > .015 && u < .985, bate = Math.sin(t * 19) * .75 * (.35 + .65 * Math.max(1 - S(u, .3, .4) + S(u, .5, .6), .0)) + .12; a.asap.visible = !voando; a.asaD.visible = a.asaE.visible = voando; a.asaD.quaternion.setFromAxisAngle(a.z, -bate); a.asaE.quaternion.setFromAxisAngle(a.z, bate); a.ramo.visible = u < .015 || u > .42;
+    if(u >= 1){ a.g.position.copy(a.p); a.g.rotation.set(0, 0, 0); }
+  }
+  /* noite de estrelas (Gn 15:5): v de 0 a 1 */
+  noite(v){
+    this.noiteV = v; if(v && !this.ceu){ const cv = document.createElement('canvas'); cv.width = cv.height = 64; const q = cv.getContext('2d'), gr = q.createRadialGradient(32, 32, 0, 32, 32, 32); gr.addColorStop(0, '#fff'); gr.addColorStop(.16, 'rgba(255,250,232,.95)'); gr.addColorStop(.36, 'rgba(190,210,255,.28)'); gr.addColorStop(1, 'rgba(150,180,255,0)'); q.fillStyle = gr; q.fillRect(0, 0, 64, 64); const tx = new T.CanvasTexture(cv);
+      this.ceuM = [0, 1, 2, 3].map(() => new T.SpriteMaterial({map: tx, transparent: true, opacity: 0, depthWrite: false, toneMapped: false})); this.ceu = new T.Group(); const h = n => { const s = Math.sin(n * 12.9898) * 43758.5453; return s - Math.floor(s); };
+      for(let i = 0; i < 150; i++){ const s = new T.Sprite(this.ceuM[i % 4]), g = h(i * 3.1) ** 4; s.position.set((h(i + 1) - .5) * 4.4, -.15 + h(i * 1.7 + 5) * 3.5, -1.5 - h(i * 2.3) * .5); s.userData.e = .035 + .085 * g; s.userData.n = h(i * 5.3); this.ceu.add(s); } this.s.add(this.ceu); }
+    if(this.ceu){ this.ceu.visible = v > .004; for(const s of this.ceu.children) s.scale.setScalar(s.userData.e * T.MathUtils.smoothstep(v, s.userData.n * .75, s.userData.n * .75 + .22) + 1e-4); for(const m of this.ceuM) m.opacity = v; }
+    this.k.intensity = 2.7 - 1.35 * v; this.k.color.set('#fff0dc').lerp(new T.Color('#b9ccff'), v); this.b.intensity = 1.5 - .5 * v; this.b.color.set('#ffd2a4').lerp(new T.Color('#8fb0ff'), v); this.h.intensity = .75 - .33 * v; this.s.environmentIntensity = .42 - .17 * v;
+    this.el.parentNode.classList.toggle('noite', this.noiteA > 0);
   }
   dar(){ const p = this.cam.position.clone().sub(this.o.target); this.vd = p.length(); this.vp = Math.acos(p.y / this.vd); this.va = Math.atan2(p.x, p.z); this.volta = 1; this.entra = 0; }
 }
