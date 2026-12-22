@@ -2,6 +2,10 @@
 
 Registro das mudanças já publicadas, por data. O guia de trabalho fica em `CLAUDE.md`; aqui fica o que já foi feito, para consulta. Cada nova publicação com mudança visível acrescenta uma entrada aqui e um item em `NOVIDADES` no index.html.
 
+## Atualização de 22/12/2026 (três versículos da Bíblia Livre), sem mudança no Firestore
+
+- Pedido do Roger: erros de digitação corrigidos em Gênesis 26:29 ("y como" virou "e como"), 1 Samuel 17:47 ("é la guerra" virou "é a guerra") e Hebreus 11:34 ("tonaram-se" virou "tornaram-se"). `BOOK_CACHE` subiu para `cig-livros-v5`, para quem já tinha lido esses livros receber o texto certo.
+
 ## Atualização de 22/12/2026 (estátua de Nabucodonosor em 3D), sem mudança no Firestore
 
 - Pedido do Roger: 19ª ilustração em 3D e a quinta das oito com ressalvas, página `3d/estatua.html` (ilustração `estatua`).
