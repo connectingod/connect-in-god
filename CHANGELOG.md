@@ -2,6 +2,16 @@
 
 Registro das mudanças já publicadas, por data. O guia de trabalho fica em `CLAUDE.md`; aqui fica o que já foi feito, para consulta. Cada nova publicação com mudança visível acrescenta uma entrada aqui e um item em `NOVIDADES` no index.html.
 
+## Atualização de 22/12/2026 (armadura de Deus em 3D), sem mudança no Firestore
+
+- Pedido do Roger: 21ª ilustração em 3D e a sétima das oito com ressalvas, página `3d/armadura.html` (ilustração `armadura`).
+- "A armadura" e "Vestir tudo": as peças saem do suporte e vestem o soldado na ordem de Efésios 6:14-18 (cinturão, couraça, calçados, escudo, capacete, espada e, por fim, a oração, de joelhos).
+- "As flechas" ("As setas" na KJA): as flechas inflamadas cravam no escudo e se apagam (6:16). O texto lembra que a luta não é contra pessoas (6:12).
+- "Paulo em Roma": a casa alugada, a corrente até o soldado e a carta (Atos 28:16; Efésios 6:20-21).
+- Marcado como desenho ou incerto: cores, penacho, desenho do escudo, tipo de couraça (muitos usavam cota de malha), rosto de Paulo, a casa, a forma da corrente, o lugar e a data da carta. A origem da imagem em Isaías 59:17 também aparece.
+- Pessoas novas em `tools/figuras`: `legionario.cpp` e `paulo.cpp`. A couraça, o talabarte, o escudo e a espada são feitos na própria página.
+- Novidade `n20261222ar`. Testado no navegador simulado; falta conferir em aparelho de verdade.
+
 ## Atualização de 22/12/2026 (moedas da Bíblia em 3D), sem mudança no Firestore
 
 - Pedido do Roger: 20ª ilustração em 3D e a sexta das oito com ressalvas, página `3d/moedas.html` (ilustração `moedas`).
