@@ -1,0 +1,23 @@
+// guarda filisteu, com o adorno de penas dos relevos egípcios de Medinet Habu, couraça e saiote
+#include "corpo.h"
+vector<Parte> filisteu(string&meta){vector<Parte>P;auto poe=[&](int cam,Parte q){camadaDe[q.nome]=cam;P.push_back(q);};
+ static Corpo B;B.f=1.10f;Rosto&R=B.R;R.velho=.12;R.pele=hex(0xc0885f);R.labio=hex(0xa6624f);R.iris=hex(0x54402a);R.palp=.30;R.sorri=.55;R.maxi=1.05;
+ B.mD=B.mE=Mao{.85,1.05,.70,.75,.03,1.02};
+ poePele(B,poe,.0056f,false);
+ poe(0,{"cabelo","cabelo",V(-.22,1.48,-.24),V(.22,1.74,.14),.0050,[](V p){V q=B.hd(p);float an=atan2f(q.x,q.z+.026f),c=cosf(an);float d=ell(q,V(0,.045,-.030),V(.228,.236,.240))-.004f*sinf(an*30);float lm=c>0?mix(-.02f,.150f,ss(.1f,.7f,c)):mix(-.02f,-.180f,ss(0,.6f,-c));d=smax(d,lm-q.y,.015f);d=smax(d,q.y-.12f,.01f);return d*B.KH*.85f;},[](V p,V){return hex(0x2a1b12);}});
+ poe(0,{"sobr","cabelo",V(-.24,1.4,-.1),V(.24,1.9,.34),.0026,[](V p){return sobr(B.hd(p),B.R,.0140,.000,.008)*B.KH;},[](V,V){return hex(0x24160e);}});
+ static M W=rotm(V(0,.118f,-.026f),0,-7,0);
+ static F elmo=[](V p){V u=W.in(B.hd(p));float a=atan2f(u.x,u.z*.978f),r=sqrtf(u.x*u.x+u.z*u.z*.957f);float b=max(fabsf(r-.250f)-.012f,fabsf(u.y)-.042f);for(float y:{-.040f,.040f})b=min(b,sqrtf((r-.258f)*(r-.258f)+(u.y-y)*(u.y-y))-.0095f);{const int n=26;float k=a*n/(2*M_PI);k=(k-floorf(k)-.5f)*2*M_PI/n*r;b=min(b,sqrtf(k*k+u.y*u.y+(r-.262f)*(r-.262f))-.0125f);}
+   const int n=42;float k=a*n/(2*M_PI);int i=(int)floorf(k);k=(k-floorf(k)-.5f)*2*M_PI/n*r;float h=.205f+.012f*hsh(i*1.9f),y=u.y-.03f,rr=.248f+.20f*y;float wd=.0172f*(1+.30f*cl(y/h))*sqrtf(max(0.f,1-powf(cl(y/h),6.f)));float pe_=max(max(fabsf(r-rr)-.0065f-.004f*(1-cl(fabsf(k)/.024f)),fabsf(k)-wd),max(-y,y-h));float d=min(b,pe_*.7f);
+   float cop=max(ell(u,V(0,-.02f,0),V(.246f,.17f,.250f)),-u.y);d=min(d,cop);V q=B.hd(p);V s(fabsf(q.x),q.y,q.z);d=min(d,cap(s,V(.226f,.10f,.02f),V(.205f,-.09f,.055f),.012f,.012f));d=min(d,cap(s,V(.205f,-.09f,.055f),V(.05f,-.236f,.150f),.010f,.010f));return d*B.KH*.8f;};
+ poe(6,{"elmo","pano",V(-.30,1.42,-.30),V(.30,2.06,.32),.0044,elmo,[](V p,V){V u=W.in(B.hd(p));if(u.y>.045f&&u.x*u.x+u.z*u.z>.0530f){float a=atan2f(u.x,u.z*.978f)*42/(2*M_PI);int i=(int)floorf(a);float y=(u.y-.03f)/.21f;V c=mix(hex(0xb98f5a),hex(0xd6b684),hsh(i*2.3f));return mix(c,hex(0x4a3020),ss(.72f,.92f,y));}float b=fabsf(u.y);if(u.y<-.055f||u.y>.045f)return hex(0x5d3a22);return b>.032f?hex(0xb27a34):hex(0x7d4a24);}});
+ // couraça de faixas
+ static Saia T;T.rx={{.86,.190},{1.0,.192},{1.12,.214},{1.24,.212},{1.32,.168},{1.41,.094}};T.rz={{.86,.150},{1.0,.150},{1.12,.166},{1.24,.156},{1.32,.128},{1.41,.090}};T.y0=.87;T.y1=1.40;
+ static F cou=[](V p){float d=T.d(p);d=smin(d,cap(V(fabsf(p.x),p.y,p.z),V(.05f,1.345f,-.005f),V(.170f,1.330f,-.006f),.062f,.062f),.05f);float y=p.y-.045f*cl(1-fabsf(p.x)*4.5f)*(p.z>0?-1.f:-.6f);float s=y*22;d-=.0065f*powf(fabsf(sinf(s*M_PI)),.5f)*ss(1.30f,1.24f,p.y);d=smax(d,-cap(p,V(0,1.350,.025),V(0,1.62,.06),.080,.104),.010);V q(fabsf(p.x),p.y,p.z);d=smax(d,-cap(q,V(.262f,1.285f,-.005f),V(.50f,1.08f,-.005f),.092f,.115f),.010f);return d*.9f;};
+ poe(1,{"couraca","couro",V(-.28,.84,-.22),V(.28,1.46,.24),.0056,cou,[](V p,V){float y=p.y-.045f*cl(1-fabsf(p.x)*4.5f)*(p.z>0?-1.f:-.6f);float s=y*22;return mix(hex(0x5a3a26),hex(0xb0824e),ss(.25f,.6f,fabsf(sinf(s*M_PI))));}});
+ // saiote com franjas
+ static Saia S;S.rx={{.50,.272},{.70,.236},{.94,.192}};S.rz={{.50,.232},{.70,.196},{.94,.152}};S.y0=.52;S.y1=.945;S.dob=[](float th,float y){return ss(.94f,.55f,y)*(.020f*prega(th+.2f*sinf(2*th),10,1.f+y)+.008f*prega(th,17,y*2));};
+ poe(1,{"saiote","pano",V(-.33,.47,-.29),V(.33,.97,.31),.0056,[](V p){float th=S.ang(p);float bar=.545f+.050f*fabsf(sinf(th*1.f))-.0f;float d=S.d(p);d=smax(d,-max(S.d(p,-.018f),p.y-.70f),.01f);return smax(d,bar-p.y,.010f);},[](V p,V){float th=S.ang(p);float bar=.545f+.050f*fabsf(sinf(th));float y=p.y-bar;V a=hex(0x2f5d73);if(y<.022f)return hex(0xd9b36a);if(y>.036f&&y<.050f)return hex(0xe8dcc0);float k=th*6/M_PI;k-=floorf(k);return k<.10f?hex(0xd9b36a):a;}});
+ poe(2,{"cinto","couro",V(-.26,.86,-.22),V(.26,1.0,.24),.0050,[](V p){float o=min(T.d(p),S.d(p));float d=max(fabsf(o-.010f)-.010f,fabsf(p.y-.925f)-.034f);return d*.8f;},[](V p,V){return hex(0x4e2f1c);}});
+ for(int l=-1;l<=1;l+=2)poe(0,{l<0?"sandD":"sandE","couro",l<0?V(-.24,-.02,-.12):V(.02,-.02,-.12),l<0?V(-.02,.16,.22):V(.24,.16,.22),.0050,[l](V p){V t=(l>0?B.pE:B.pD).in(p);float a=peA(t,l>0?-1.f:1.f)-.0045f;float t1=fabsf(t.z-.088+.25*t.y)-.009,t2=fabsf(t.y-.082)-.008,t3=fabsf(t.z-.046+.55*(t.y-.03))-.008;return min(sola(t),max(a,min(t1,min(t2,t3))));},[](V p,V){return hex(0x5b3a24);}});
+ meta="{"+B.olhos("#54402a")+"}";return P;}

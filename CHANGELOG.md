@@ -2,6 +2,16 @@
 
 Registro das mudanças já publicadas, por data. O guia de trabalho fica em `CLAUDE.md`; aqui fica o que já foi feito, para consulta. Cada nova publicação com mudança visível acrescenta uma entrada aqui e um item em `NOVIDADES` no index.html.
 
+## Atualização de 22/12/2026 (portas de Gaza em 3D), sem mudança no Firestore
+
+- Pedido do Roger: 17ª ilustração em 3D e a terceira das oito com ressalvas, página `3d/portas-gaza.html` (ilustração `sansao-gaza`).
+- A barra segue Juízes 16:2-3 em seis momentos: a cidade fechada, meia-noite, a porta arrancada, nos ombros, monte acima e no alto do monte. "Ver a história" passa tudo em sequência, da noite ao nascer do sol, com a câmera acompanhando; se a pessoa mexer na cena, a câmera para de acompanhar.
+- Sansão (com as sete tranças) e os guardas filisteus foram esculpidos em `tools/figuras`. A porta tem duas folhas, dois pilares em encaixes de pedra e o ferrolho, e sai inteira do lugar.
+- "O caminho": mapa em relevo com as duas leituras do texto, um morro perto de Gaza (Muntar, a uns 2 km) ou um monte perto de Hebrom (60 km e quase 900 m de subida).
+- Marcado como desenho ou incerto: medidas e forma da porta (a de Gaza daquele tempo não é conhecida), roupas e rostos, como ele passou pelos espias, hora da chegada, o que fez com as portas no fim e o caminho, encurtado na cena. Juízes 16:1 não é citado; a página só diz que Sansão estava em Gaza.
+- Fontes das medidas: Jack M. Sasson, estudo sobre a porta de Gaza (Vanderbilt), para a construção e a largura das portas.
+- Na cama de Ogue, os olhos das pessoas ficaram mais nítidos (`figura.js`). Novidade `n20261222pg`. Testado no navegador simulado; falta conferir em aparelho de verdade.
+
 ## Atualização de 22/12/2026 (cama de Ogue em 3D), sem mudança no Firestore
 
 - Pedido do Roger: 16ª ilustração em 3D e a segunda das oito com ressalvas, página `3d/cama-ogue.html`.

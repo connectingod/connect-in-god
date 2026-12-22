@@ -18,7 +18,7 @@ int main(int c,char**v){string q=v[1],meta;float esc=c>3?atof(v[3]):1;string so=
   // tira o que fica escondido dentro das outras partes
   vector<char>in(m.p.size(),0);
   #pragma omp parallel for schedule(dynamic,512)
-  for(int i=0;i<(int)m.p.size();i++)for(auto&o:P){if(&o==&p||camadaDe[p.nome]>0||camadaDe[o.nome]>1||o.nome.substr(0,5)=="pisca"||p.nome.substr(0,5)=="pisca")continue;V a=m.p[i];if(a.x<o.lo.x||a.y<o.lo.y||a.z<o.lo.z||a.x>o.hi.x||a.y>o.hi.y||a.z>o.hi.z)continue;if(o.f(a)<-.012f){in[i]=1;break;}}
+  for(int i=0;i<(int)m.p.size();i++)for(auto&o:P){if(&o==&p||p.nome.substr(0,5)=="braco"||camadaDe[p.nome]>0||camadaDe[o.nome]>1||o.nome.substr(0,5)=="pisca"||p.nome.substr(0,5)=="pisca")continue;V a=m.p[i];if(a.x<o.lo.x||a.y<o.lo.y||a.z<o.lo.z||a.x>o.hi.x||a.y>o.hi.y||a.z>o.hi.z)continue;if(o.f(a)<-.012f){in[i]=1;break;}}
   vector<int>mp(m.p.size(),-1);Malha n;for(size_t i=0;i<m.t.size();i+=3){uint32_t*x=&m.t[i];if(in[x[0]]&&in[x[1]]&&in[x[2]])continue;for(int j=0;j<3;j++){if(mp[x[j]]<0){mp[x[j]]=n.p.size();n.p.push_back(m.p[x[j]]);}n.t.push_back(mp[x[j]]);}}
   m=n;m.n.resize(m.p.size());m.c.resize(m.p.size());
   #pragma omp parallel for schedule(dynamic,512)

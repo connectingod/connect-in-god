@@ -1,3 +1,5 @@
 DE(medidor)
 DE(jovem)
 DE(cama)
+DE(sansao)
+DE(filisteu)
