@@ -78,7 +78,7 @@ inicia(cfg){
 },
 
 /* cfg: titulo, ref, livro, versos, pecas {id:{n,m,v,r,p,de,pa,...}} (v de outro livro: '58/9:4' com ref:'Hebreus 9:4'), cotas {id:{t,p,on()}}, vistas {id:{t,dentro,vai()}}, inicio (vista),
-   botoes [{id,t,on,f}], barra {t,nomes,muda(n),inicio}, intro(vista) -> {h,l:[...]}, passo(dt,t) -> 0 parado, 1 mudou (refaz a sombra), 3 mudou (sem refazer a sombra), 2 só animação contínua,
+   botoes [{id,t,on,f}], barra {t,nomes,muda(n),inicio}, intro(vista) -> {h,l:[...]}, texto(vista) -> peça {n,m,v,r} para mostrar quando nenhuma está escolhida (opcional), passo(dt,t) -> 0 parado, 1 mudou (refaz a sombra), 3 mudou (sem refazer a sombra), 2 só animação contínua,
    antes(peca) para preparar a cena, tema(escuro), toca(ponto) -> false para ignorar um toque em parte escondida */
 monta(cfg){
  const this_=this,{T,cena,ren,S,cam,sol,hemi}=this,P=cfg.pecas,versos=KJA?APP.versos:cfg.versos,V=a=>new T.Vector3(...a);
@@ -113,7 +113,7 @@ monta(cfg){
  function marca(){document.querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===vista));
   $('pecas').querySelectorAll('button').forEach(b=>{const s=b.dataset.p===peca;b.setAttribute('aria-pressed',s);if(s)b.parentElement.scrollTo({left:b.offsetLeft-b.parentElement.offsetLeft-60,behavior:'smooth'})});
   const d=!!(cfg.vistas[vista]||{}).dentro;cfg.botoes.forEach(b=>{$(b.id).hidden=b.dentro?!d:b.fora?d:false})}
- function mostra(){const q=P[peca],i=$('info');i.replaceChildren();i.scrollTop=0;
+ function mostra(){const q=P[peca]||(cfg.texto?cfg.texto(vista):null),i=$('info');i.replaceChildren();i.scrollTop=0;
   if(!q){const x=cfg.intro(vista);i.append(el('h2','',x.h),...x.l.map(t=>el('p','rec',t)));return}
   i.append(el('h2','',q.n),el('p','md',q.m));if(q.v)i.append(el('cite','',(q.ref||cfg.livro+' '+q.v)+' · '+TRAD),el('blockquote','',versos[q.v]));i.append(el('p','rec',q.r));if(KJA&&q.v&&APP.credito)i.append(el('p','kcr',APP.credito))}
  document.addEventListener('click',e=>{const p=e.target.closest('[data-p]'),v=e.target.closest('[data-v]');if(p)escolhe(p.dataset.p);if(v)ver(v.dataset.v)});
