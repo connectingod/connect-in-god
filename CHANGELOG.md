@@ -2,6 +2,13 @@
 
 Registro das mudanças já publicadas, por data. O guia de trabalho fica em `CLAUDE.md`; aqui fica o que já foi feito, para consulta. Cada nova publicação com mudança visível acrescenta uma entrada aqui e um item em `NOVIDADES` no index.html.
 
+## Atualização de 21/12/2026 (níveis), sem mudança no Firestore
+
+- Pedido do Roger, aprovado por prévia: bordas de metal nos ícones dos níveis, bronze (1 a 4), prata (5 a 8) e ouro (9 a 12, como já era). Vale em todo lugar que usa `lvIcon`. A chama do Luz do mundo foi afastada da borda.
+- Escala de XP mais regular: Luz do mundo 2.000 para 1.950, Atalaia 3.000 para 2.750, Mensageiro 4.200 para 3.600, Embaixador 5.000 para 4.550, Bom soldado 5.800 para 5.600 e Coluna da fé 6.700 para 6.750. Os outros não mudaram. Só o plano completo (cerca de 6.900 XP) continua chegando ao nível 11.
+- Lista de níveis: abre no nível da pessoa, título e botão Fechar sempre à vista, e tocar num nível mostra o versículo e de onde vem o nome (`LVV`, `lvVer`), na tradução escolhida.
+- Novidade `n20261221nv`. Testado em 390 e 320 px, claro e escuro, Bíblia Livre e KJA.
+
 ## Correção de 21/12/2026 (erros de digitação da Bíblia Livre), sem mudança no Firestore
 
 - Pedido do Roger: corrigir os erros de digitação que vêm do próprio arquivo da Bíblia Livre. 573 versículos corrigidos, achados com dicionário, comparação de contexto e concordância: letras trocadas, palavras repetidas, coladas ou cortadas, gênero e número ("das mão", "todas os"), "a o SENHOR" em 1 Crônicas e colchetes separados da palavra. Regências antigas e escolhas de tradução ficaram como estavam.

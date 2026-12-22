@@ -580,11 +580,15 @@ html.blq-on,html.blq-on body{overflow:hidden}
   .lvname{display:block;color:var(--ink);font-size:22px;font-weight:800;letter-spacing:-.01em;line-height:1.1;margin:1px 0 4px}
   .lvchip{display:inline-block;color:#fff;font-weight:700;font-size:12.5px;border-radius:999px;padding:2px 9px}
   .lvli{width:42px;height:42px;flex:none}.lvli svg{width:100%;height:100%;display:block}.lvli.fut svg{filter:grayscale(1);opacity:.55}
-.lvr{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:16px;margin-bottom:8px;background:var(--bg);border:1px solid var(--line)}
-.lvr.cur{border:1.5px solid var(--sun);background:color-mix(in srgb,var(--sun) 8%,var(--bg))}.lvr.fut b{color:var(--mute)}
+.mbox.lvs-b{text-align:left;max-width:440px;max-height:88vh;max-height:88dvh;padding:22px 0 0;display:flex;flex-direction:column;overflow:hidden}.mbox.lvs-b>h3{margin:0;padding:0 18px 12px;font-size:21px;flex:none;border-bottom:1px solid var(--line)}.lvs-c{flex:1 1 auto;min-height:0;overflow:auto;padding:12px 16px;position:relative;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}.lvs-f{flex:none;padding:12px 16px 16px;border-top:1px solid var(--line)}
+.lvr-b{display:flex;align-items:center;gap:10px;width:100%;padding:12px;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer;border-radius:inherit}.lvr-t{flex:1;min-width:0}.lvr-t b{display:block;font-size:16px}.lvr-t small{display:block;font-size:13px;color:var(--mute);white-space:nowrap}
+.lvr-s{flex:none;width:7px;height:7px;border:solid var(--mute);border-width:0 2px 2px 0;transform:rotate(45deg) translate(-2px,-2px);transition:transform .2s}.lvr.ab .lvr-s{transform:rotate(225deg) translate(-2px,-2px)}
+.lvs-b .lvli{display:block}.lvs-b .lvli svg{width:42px;height:42px}.lvr-v{padding:0 14px 14px}.lvr-v[hidden]{display:none}.lvr-v .il-q{background:var(--card)}.lvs-b .lvr-v p{margin:0;font-size:14.5px;line-height:1.5}.lvs-b .lvr-v p.kcr{margin-top:10px}
+.lvr{border-radius:16px;margin-bottom:8px;background:var(--bg);border:1px solid var(--line)}
+.lvr.cur{border:1.5px solid var(--sun);background:color-mix(in srgb,var(--sun) 8%,var(--bg))}.lvr.fut .lvr-t b{color:var(--mute)}
 .lvr-ck{flex:none;width:26px;height:26px;border-radius:50%;background:var(--ok);color:#fff;display:grid;place-items:center;font-weight:800;font-size:14px}
 .lvr-tg{flex:none;background:var(--sun);color:#241a04;border-radius:999px;padding:3px 10px;font-size:12.5px;font-weight:700}
-.lvr-lk{flex:none;font-size:12.5px;color:var(--mute);text-align:right}
+.lvr-lk{flex:none;font-size:12.5px;color:var(--mute);text-align:right}@media(max-width:374px){.mbox.lvs-b>h3{font-size:18px}.lvs-b .lvr-lk{width:58px;line-height:1.25}.lvs-b .lvr-tg{padding:3px 8px;font-size:11.5px}.lvs-b .lvr-t b{font-size:15px}.lvs-b .lvr-t small{font-size:12px}.lvs-b .lvr-b{gap:8px;padding:12px 10px}}
   .hretro{display:flex;align-items:center;gap:14px;width:100%;text-align:left;border:2px solid var(--sun);font:inherit;color:inherit;cursor:pointer}.hretro .hr-ico svg{width:48px;height:48px;display:block}.hretro b{display:block;font-size:17px}.hretro small{display:block;color:var(--mute);font-size:14px;margin-top:2px}
   .pfrow{display:flex;align-items:flex-end;justify-content:center;gap:4px}.pfrow .pf{margin:6px 0 12px}
   .pfp{width:92px;text-align:center;margin-bottom:6px}.pfp svg{width:92px;height:105px;display:block}.pfp small{display:block;font-size:12px;font-weight:700;color:var(--hot);line-height:1.2}
@@ -1311,11 +1315,12 @@ body:has(.sheet.ou.on) .toast{bottom:calc(158px + env(safe-area-inset-bottom))}
 <div class="sheet" id="il-sh" role="dialog" aria-modal="true" aria-label="Bíblia ilustrada"><div class="sh-top"><div><small>Bíblia ilustrada · <span id="il-k"></span></small><h3>Como era</h3></div><button class="x" id="il-x" aria-label="Fechar">×</button></div><div class="read"><div id="il-b"></div></div></div>
 <div class="sheet" id="prg-sh" role="dialog" aria-modal="true" aria-label="Modo pregação"><div class="sh-top"><div><small>Púlpito</small><h3>Modo pregação</h3></div><button class="x" id="prg-x" aria-label="Fechar">×</button></div><div class="read"><div id="prg-b"></div></div></div>
 <div class="modal tour" id="tour"><div class="mbox"><div class="dots" id="tr-dots"></div><div id="tr-ico"></div><h3 id="tr-t"></h3><p id="tr-p"></p><div class="row" style="justify-content:center"><button class="btn line" id="tr-skip" style="color:var(--mute)">Pular</button><button class="btn hot" id="tr-next">Próximo</button></div></div></div>
-<div class="modal" id="lvs"><div class="mbox" style="text-align:left;max-width:440px;max-height:88vh;overflow:auto">
-  <h3 style="margin:0 0 4px">Os níveis do Connect in God</h3><p class="lbl" style="margin:0 0 14px">Você sobe de nível ganhando XP com leituras, anotações, livros, jejuns, objetivos, sequências de dias e a Palavra da semana.</p>
+<div class="modal" id="lvs"><div class="mbox lvs-b" role="dialog" aria-modal="true" aria-labelledby="lvs-h">
+  <h3 id="lvs-h">Os níveis do Connect in God</h3>
+  <div class="lvs-c" id="lvs-c"><p class="lbl" style="margin:0 0 14px">Você sobe de nível ganhando XP com leituras, anotações, livros, jejuns, objetivos, sequências de dias e a Palavra da semana. Toque em um nível para ver de onde vem o nome.</p>
   <div id="lvs-l"></div>
-  <details style="margin:6px 0 14px"><summary style="cursor:pointer;font-weight:700;color:var(--hot)">Como ganhar XP</summary><div class="lbl" style="line-height:1.8;margin-top:8px">Leitura concluída: 10 XP<br>Anotação: 5 XP<br>Livro lido: 30 XP<br>Sermão criado: 15 XP<br>Pregação registrada: 20 XP<br>Jejum concluído: 25 XP<br>Objetivo alcançado: 30 XP<br>Conquista de sequência: 50 XP<br>Livro da Bíblia concluído: 40 XP<br>Palavra da semana assistida: 5 XP</div></details>
-  <button class="btn hot" id="lvs-x" style="width:100%">Fechar</button>
+  <details style="margin:6px 0 4px"><summary style="cursor:pointer;font-weight:700;color:var(--hot)">Como ganhar XP</summary><div class="lbl" style="line-height:1.8;margin-top:8px">Leitura concluída: 10 XP<br>Anotação: 5 XP<br>Livro lido: 30 XP<br>Sermão criado: 15 XP<br>Pregação registrada: 20 XP<br>Jejum concluído: 25 XP<br>Objetivo alcançado: 30 XP<br>Conquista de sequência: 50 XP<br>Livro da Bíblia concluído: 40 XP<br>Palavra da semana assistida: 5 XP</div></details></div>
+  <div class="lvs-f"><button class="btn hot" id="lvs-x" style="width:100%">Fechar</button></div>
 </div></div>
 <div class="sheet" id="po-sh" role="dialog" aria-modal="true" aria-label="Pedido de oração"><div class="sh-top"><div><small>Connect in God</small><h3>Pedido de oração</h3></div><button class="x" id="po-x" aria-label="Fechar">×</button></div>
 <div class="po-b">
@@ -2545,7 +2550,7 @@ $('j-reg').addEventListener('toggle',()=>{if(!$('j-reg').open)return;const d=new
 const clk=setInterval(()=>{if(S.live)document.querySelectorAll('.jclk').forEach(c=>c.textContent=hm(Date.now()-S.live.ini))},30000);
 
 /* ---------- níveis ---------- */
-const LEVELS=[[0,'Semeador'],[150,'Aprendiz'],[400,'Discípulo'],[800,'Servo fiel'],[1300,'Testemunha'],[2000,'Luz do mundo'],[3000,'Atalaia'],[4200,'Mensageiro'],[5000,'Embaixador'],[5800,'Bom soldado'],[6700,'Coluna da fé'],[8000,'Coroa da vida']];
+const LEVELS=[[0,'Semeador'],[150,'Aprendiz'],[400,'Discípulo'],[800,'Servo fiel'],[1300,'Testemunha'],[1950,'Luz do mundo'],[2750,'Atalaia'],[3600,'Mensageiro'],[4550,'Embaixador'],[5600,'Bom soldado'],[6750,'Coluna da fé'],[8000,'Coroa da vida']];
 /* XP zera em 1º/1/2027 (21/12/2026, pedido do Roger): o que já existia no período de teste fica guardado, mas não dá XP.
    S.xp0 = ids do que já contava no reset27 ({n anotações, b livros lidos, s sermões com título, p pregações, j jejuns, g objetivos alcançados}).
    O que for concluído em 2027 conta, inclusive livro ou objetivo começado em dezembro e anotação antiga reescrita. */
@@ -2587,15 +2592,16 @@ const LVG=[
 const LVS=LVG.map((g,i)=>[["#3fbf6f", "#1d9bd1", "#c2338f", "#2f6bff", "#0e8f8a", "#e0a412", "#7b4fc9", "#e8701c", "#c62f45", "#5b6b7d", "#8a6a4a", "#1f2b5c"][i],g]);
 const lvMix=(h,t,p)=>{const a=[1,3,5].map(i=>parseInt(h.substr(i,2),16)),b=[1,3,5].map(i=>parseInt(t.substr(i,2),16));return '#'+a.map((v,i)=>Math.round(v+(b[i]-v)*p).toString(16).padStart(2,'0')).join('')};
 let LVID=0;
-function lvIcon(k,cur){k=LVS[k]?k:0;const c=LVS[k][0],id='lvi'+(LVID++),t=k<4?0:k<8?1:2;
- const g=`<linearGradient id="${id}g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${lvMix(c,'#ffffff',.22)}"/><stop offset="1" stop-color="${lvMix(c,'#000000',.18)}"/></linearGradient><linearGradient id="${id}o" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe08a"/><stop offset=".5" stop-color="#f5b82e"/><stop offset="1" stop-color="#d99412"/></linearGradient>`;
- let base,sc=1,dy=0;
- if(t===0)base=`<circle cx="32" cy="32" r="29" fill="url(#${id}g)"/>`;
- else if(t===1){base=`<path d="M32 2.5l25 8.5v19c0 16-10.5 26-25 31.5C17.5 56 7 46 7 30V11z" fill="url(#${id}g)"/>`;sc=.86;dy=-1.5}
- else{base=`<circle cx="32" cy="32" r="30.5" fill="url(#${id}o)"/><circle cx="32" cy="32" r="25.5" fill="url(#${id}g)"/>`;sc=.84}
- const hi=t===1?`<path d="M32 5l22 7.5v7c-7-3-14-4-22-4s-15 1-22 4v-7z" fill="#fff" opacity=".14"/>`:`<path d="M${t===2?9:5} 30a${t===2?23:27} ${t===2?23:27} 0 0 1 ${t===2?46:54} 0c-7-5-15-7-23-7s-16 2-23 7z" fill="#fff" opacity=".14"/>`;
- const ring=cur?(t===1?`<path class="glow" d="M32 2.5l25 8.5v19c0 16-10.5 26-25 31.5C17.5 56 7 46 7 30V11z" fill="none" stroke="#ffc83a" stroke-width="2.5"/>`:`<circle class="glow" cx="32" cy="32" r="${t===2?30:28}" fill="none" stroke="${t===2?'#fff':'#ffc83a'}" stroke-width="${t===2?1.5:2.5}"/>`):'';
- return `<svg viewBox="0 0 64 64" aria-hidden="true"><defs>${g}</defs>${base}${hi}${ring}<g transform="translate(32 ${32+dy}) scale(${sc}) translate(-32 -32)"><g${cur?' class="pulse"':''}>${LVS[k][1](lvMix(c,'#000000',.1))}</g></g></svg>`}
+/* bordas de metal (21/12/2026, pedido do Roger): bronze nos níveis 1 a 4 (redondo), prata nos 5 a 8 (escudo), ouro nos 9 a 12 (redondo) */
+const LVMET=[['#f0b58a','#c07a45','#8a4f28'],['#ffffff','#c3cad4','#8b95a3'],['#ffe08a','#f5b82e','#d99412']];
+const LVSH='M32 2.5l25 8.5v19c0 16-10.5 26-25 31.5C17.5 56 7 46 7 30V11z';
+function lvIcon(k,cur){k=LVS[k]?k:0;const c=LVS[k][0],id='lvi'+(LVID++),t=k<4?0:k<8?1:2,m=LVMET[t];
+ const g=`<linearGradient id="${id}g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${lvMix(c,'#ffffff',.22)}"/><stop offset="1" stop-color="${lvMix(c,'#000000',.18)}"/></linearGradient><linearGradient id="${id}o" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${m[0]}"/><stop offset=".5" stop-color="${m[1]}"/><stop offset="1" stop-color="${m[2]}"/></linearGradient>`;
+ const es=t===1,sc=es?(k===5?.7:.76):.84,dx=k===5?-1:0,dy=es?-1.5:0;
+ const base=es?`<path d="${LVSH}" fill="url(#${id}o)"/><path d="M32 7.4l20.4 7v15.8c0 13-8.3 21.4-20.4 26.2-12.1-4.8-20.4-13.2-20.4-26.2V14.4z" fill="url(#${id}g)"/>`:`<circle cx="32" cy="32" r="30.5" fill="url(#${id}o)"/><circle cx="32" cy="32" r="25.5" fill="url(#${id}g)"/>`;
+ const hi=es?`<path d="M32 9.6l18.3 6.2v5.5c-6-2.6-12-3.4-18.3-3.4s-12.3.8-18.3 3.4v-5.5z" fill="#fff" opacity=".14"/>`:`<path d="M9 30a23 23 0 0 1 46 0c-7-5-15-7-23-7s-16 2-23 7z" fill="#fff" opacity=".14"/>`;
+ const ring=cur?(es?`<path class="glow" d="${LVSH}" fill="none" stroke="#fff" stroke-width="1.5"/>`:`<circle class="glow" cx="32" cy="32" r="30" fill="none" stroke="#fff" stroke-width="1.5"/>`):'';
+ return `<svg viewBox="0 0 64 64" aria-hidden="true"><defs>${g}</defs>${base}${hi}${ring}<g transform="translate(${32+dx} ${32+dy}) scale(${sc}) translate(-32 -32)"><g${cur?' class="pulse"':''}>${LVS[k][1](lvMix(c,'#000000',.1))}</g></g></svg>`}
 
 const lvOf=x=>{let k=0;LEVELS.forEach((l,i)=>{if(x>=l[0])k=i});return k};
 function rLvl(){
@@ -2615,12 +2621,40 @@ function rLvl(){
 }
 let cqXpOpen=false;const cqGrpOpen={};
 document.addEventListener('toggle',e=>{if(e.target.classList&&e.target.classList.contains('cq-xp'))cqXpOpen=e.target.open},true);
-function lvlsOpen(){const x=xpTot(),k=lvOf(x);
+/* de onde vem o nome de cada nível (21/12/2026): [livro, capítulo, versículo, texto exato da Bíblia Livre, explicação]; na KJA o texto vem de books-kja */
+const LVV=[[40,4,14,"O semeador semeia a palavra.","Na parábola do semeador, o que se semeia é a Palavra. Aqui começa a caminhada de leitura."],
+ [39,11,29,"Tomai sobre vós o meu jugo e aprendei de mim, porque sou manso e humilde de coração; e encontrareis descanso para as vossas almas.","É o convite de Jesus para aprender com ele."],
+ [42,8,31,"Dizia, pois, Jesus aos judeus que criam nele: Se vós permanecerdes em minha palavra, verdadeiramente sereis meus discípulos.","No grego do Novo Testamento, discípulo quer dizer aluno. Para Jesus, é quem permanece na sua palavra."],
+ [39,25,21,"E o seu senhor lhe disse: “ [Muito] bem, servo bom e fiel! Sobre o pouco foste fiel, sobre o muito te porei; entra na alegria do teu senhor”.","Na parábola dos talentos, é o elogio a quem cuidou bem do que recebeu."],
+ [43,1,8,"Mas vós recebereis poder do Espírito Santo, que virá sobre vós; e vós sereis minhas testemunhas, tanto em Jerusalém como em toda a Judeia, e Samaria, e até ao último [lugar] da terra.","Jesus diz isso aos apóstolos pouco antes de subir ao céu."],
+ [39,5,14,"Vós sois a luz do mundo; não se pode esconder uma cidade fundada sobre o monte;","É do Sermão do Monte: Jesus chama assim os seus discípulos. Em João 8:12, ele diz de si mesmo que é a luz do mundo."],
+ [25,33,7,"A ti, pois, filho do homem, eu te pus como vigilante para casa de Israel; por isso ouvirás a palavra de minha boca, e os alerta de minha parte.","Atalaia é o vigia que fica no alto para avisar do perigo. Deus dá essa tarefa ao profeta Ezequiel."],
+ [22,52,7,"Como são agradáveis sobre os montes os pés daquele que dá boas notícias, que anuncia a paz; que fala notícias do bem; que anuncia a salvação; do que diz a Sião: Teu Deus reina!","Isaías descreve o mensageiro que chega pelos montes com boas notícias. Paulo cita esse texto em Romanos 10:15."],
+ [46,5,20,"Assim, pois, nós somos embaixadores da parte de Cristo, como se Deus rogasse por nós; [por isso], rogamos em Cristo: Reconciliai-vos com Deus.","O embaixador fala em nome de quem o enviou. Paulo usa essa imagem para quem anuncia a reconciliação com Deus."],
+ [54,2,3,"Tu, pois, sofre as aflições como bom soldado de Jesus Cristo.","Paulo escreve a Timóteo para encorajá-lo a não desistir nas dificuldades."],
+ [65,3,12,"Ao que vencer, eu o farei coluna no templo do meu Deus; e dele nunca mais sairá; e sobre ele escreverei o nome do meu Deus, e o nome da cidade do meu Deus, Nova Jerusalém, que desce do céu do meu Deus, e [também] meu novo nome.","É a promessa de Jesus, na carta à igreja de Filadélfia, a quem vencer. O nome do nível se inspira nessa imagem."],
+ [65,2,10,"Nada temas das coisas que virás a sofrer; eis que o diabo está para lançar [alguns] de vós em prisão, para que sejais tentados; e vós tereis aflição de dez dias. Sê fiel até a morte, e eu te darei a coroa da vida.","É a promessa de Jesus à igreja de Esmirna, que passava por perseguição. A coroa aqui é a de vitória, como a de louros."]];
+let lvAb=-1;
+function lvlsOpen(){const x=xpTot(),k=lvOf(x);lvAb=-1;
   $('lvs-l').innerHTML=LEVELS.map(([min,nome],i)=>{const st=i<k?'ok':i===k?'cur':'fut';
-    return `<div class="lvr ${st}">
-      <div class="lvli ${st}" style="width:42px;height:42px;flex:none">${lvIcon(i,st==='cur').replace('<svg ','<svg style="width:42px;height:42px;display:block" ')}</div>
-      <div style="flex:1;min-width:0"><b style="display:block;font-size:16px">${nome}</b><span style="font-size:13.5px;color:var(--mute)">Nível ${i+1} · ${min.toLocaleString('pt-BR')} XP</span></div>${st==='ok'?'<span class="lvr-ck" aria-label="alcançado">✓</span>':st==='cur'?'<span class="lvr-tg">Seu nível</span>':'<span class="lvr-lk">faltam '+(min-x).toLocaleString('pt-BR')+' XP</span>'}</div>`}).join('');
-  $('lvs').classList.add('on')}
+    return `<div class="lvr ${st}" id="lvr-${i}"><button type="button" class="lvr-b" data-lvv="${i}" aria-expanded="false" aria-controls="lvv-${i}">
+      <span class="lvli ${st}">${lvIcon(i,st==='cur')}</span>
+      <span class="lvr-t"><b>${nome}</b><small>Nível ${i+1} · ${min.toLocaleString('pt-BR')} XP</small></span>${st==='ok'?'<span class="lvr-ck" role="img" aria-label="alcançado">✓</span>':st==='cur'?'<span class="lvr-tg">Seu nível</span>':'<span class="lvr-lk">faltam '+(min-x).toLocaleString('pt-BR')+' XP</span>'}<i class="lvr-s" aria-hidden="true"></i></button><div class="lvr-v" id="lvv-${i}" hidden></div></div>`}).join('');
+  $('lvs').classList.add('on');
+  const c=$('lvs-c'),r=$('lvr-'+k);c.scrollTop=k?r.offsetTop-(c.clientHeight-r.offsetHeight)/2:0}
+async function lvVer(i){const fecha=n=>{const r=$('lvr-'+n);if(!r)return;r.classList.remove('ab');r.querySelector('.lvr-b').setAttribute('aria-expanded','false');$('lvv-'+n).hidden=true};
+  if(lvAb===i){fecha(i);lvAb=-1;return}
+  const c=$('lvs-c'),r=$('lvr-'+i),y0=r.getBoundingClientRect().top;
+  if(lvAb>=0)fecha(lvAb);lvAb=i;
+  c.scrollTop+=r.getBoundingClientRect().top-y0;
+  const [b,ch,n,bl,pq]=LVV[i];let t=bl,kja=trCur()==='kja';
+  if(kja){try{t=(await book(b,'kja'))[ch-1][n-1];if(!t)throw 0}catch(e){t=bl;kja=false}if(lvAb!==i)return}
+  $('lvv-'+i).innerHTML=`<blockquote class="il-q">${fmtV(t)}<cite>${esc(NAMES[b])} ${ch}:${n} · ${kja?'KJA':'Bíblia Livre'}</cite></blockquote><p>${esc(pq)}</p>${kja?`<p class="kcr">${KJA_CR}</p>`:''}`;
+  $('lvv-'+i).hidden=false;r.classList.add('ab');r.querySelector('.lvr-b').setAttribute('aria-expanded','true');
+  const a=r.getBoundingClientRect(),q=c.getBoundingClientRect();
+  if(a.top<q.top+8)c.scrollBy({top:a.top-q.top-8,behavior:'smooth'});
+  else if(a.bottom>q.bottom-8)c.scrollBy({top:Math.min(a.bottom-q.bottom+12,a.top-q.top-8),behavior:'smooth'})}
+$('lvs-l').addEventListener('click',e=>{const b=e.target.closest('[data-lvv]');if(b)lvVer(+b.dataset.lvv)});
 document.addEventListener('click',e=>{if(e.target.closest('[data-lvls]')){e.stopPropagation();e.preventDefault();lvlsOpen()}},true);
 let booted=false;
 function lvCheck(){if(!booted)return;const k=lvOf(xpTot());let prev=null;try{prev=localStorage.getItem('cig-lv')}catch(e){}try{localStorage.setItem('cig-lv',k)}catch(e){}if(prev!==null&&k>+prev)setTimeout(()=>celebrate([[lvIcon(k,true),`Você subiu de nível${nm()?', '+nm():''}!`,`Agora você é ${LEVELS[k][1]} (nível ${k+1}). Continue firme na caminhada.`,'Glória a Deus']]),500)}
@@ -4451,6 +4485,7 @@ $('nt-l').addEventListener('keydown',e=>{const b=e.target.closest('.ax-it');if(b
 /* ---------- novidades (sininho) ---------- */
 // Para avisar algo novo: acrescente no topo desta lista e publique. id único; tipo 'att' (atualização) ou 'aviso'.
 const NOVIDADES=[
+  {id:'n20261221nv',d:'2026-12-21',tipo:'att',t:'Níveis com bronze, prata e ouro',l:['Os ícones dos níveis ganharam bordas de metal: bronze do 1 ao 4, prata do 5 ao 8 e ouro do 9 ao 12.','Toque em um nível, em Conquistas › Todos os níveis, para ler o versículo e saber de onde vem o nome.','A lista abre no seu nível, e o botão Fechar fica sempre à vista.','A quantidade de XP de alguns níveis mudou, para cada um pedir um pouco mais que o anterior. Seu XP não foi alterado.']},
   {id:'n20261221dg',d:'2026-12-21',tipo:'att',t:'Texto da Bíblia Livre corrigido',l:['Corrigimos erros de digitação em 573 versículos da Bíblia Livre, como letras trocadas, palavras repetidas e palavras cortadas.','O sentido dos versículos não mudou. A King James Atualizada não foi alterada.']},
   {id:'n20261221rv',d:'2026-12-21',tipo:'att',t:'Revisão geral do app',l:['O app inteiro foi testado e várias falhas foram corrigidas, principalmente no backup da conta, na retrospectiva e na leitura com o plano ajustado.','Mais de mil versículos tinham palavras coladas ou espaços sobrando. O texto foi arrumado nas duas traduções.','O versículo do dia agora muda todos os dias também em dezembro.','A página Privacidade e dados foi atualizada. Vale a pena ler: Configurações › Privacidade e dados.']},
   {id:'n20261221bu',d:'2026-12-21',tipo:'att',t:'Pesquisar na Bíblia mais prático',l:['O botão Buscar fica dentro do campo, e os temas aparecem mais acima na tela.','Trocar entre Antigo e Novo Testamento ou ligar "Palavra inteira" refaz a pesquisa na hora.','Apagar o texto da pesquisa traz os temas de volta.']},
@@ -4890,7 +4925,7 @@ $('o-list').addEventListener('click',e=>{const b=e.target.closest('button');if(!
 /* ---------- modo de teste e cópia de segurança ---------- */
 {let tx=false;try{tx=localStorage.getItem('cig-testb-x')==='1'}catch(e){}$('h-test').hidden=TI>=0||tx;$('h-test-x').onclick=()=>{$('h-test').hidden=true;try{localStorage.setItem('cig-testb-x','1')}catch(e){}}}
 /* ---------- atualização automática ---------- */
-const APP_V='20261222014410';
+const APP_V='20261222015813';
 async function checkUpd(){
   if(APP_V==='dev'||!/^https?:/.test(location.protocol))return;
   try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const {v}=await r.json();
