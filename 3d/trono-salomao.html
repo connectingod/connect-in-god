@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<title>O trono de Salomão em 3D · Connect in God</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Literata:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="base.css?v=20261222045252">
+<script src="base.js?v=20261222045252"></script>
+</head><body>
+<main id="cena"><div id="aviso">Montando o trono...</div></main>
+<script src="three-0.188.0.js?v=2" onerror="falhou('rede')"></script>
+<script src="bichos.js?v=20261222045252" onerror="falhou('rede')"></script>
+<script>
+if(window.THREE&&window.bichos){
+/* Eixos: +z é a frente do trono, x é a largura, y é a altura. Em metros, mas o texto não dá nenhuma medida: todas são do desenho. */
+const VERSOS={
+ "7:7": "Fez também o pórtico do trono em que havia de julgar, o pórtico do juízo, e revestiu-o de cedro do chão ao teto.",
+ "10:18": "Fez também o rei um grande trono de marfim, o qual cobriu de ouro puríssimo.",
+ "10:19": "Seis degraus tinha o trono, e o alto dele era redondo pelo recosto: e da uma parte e da outra tinha apoios próximo do assento, junto aos quais estavam colocados dois leões.",
+ "10:20": "Estavam também doze leões postos ali sobre os seis degraus, da uma parte e da outra: em nenhum outro reino se havia feito trono semelhante.",
+ "10:22": "Porque o rei tinha a frota que saía ao mar, a Társis, com a frota de Hirão: uma vez em cada três anos vinha a frota de Társis, e trazia ouro, prata, marfim, macacos e pavões.",
+ "14/9:18": "E havia seis degraus ao trono, com um estrado de ouro ao mesmo, e braços da uma parte e da outra ao lugar do assento, e dois leões que estavam junto aos braços.",
+ "14/9:19": "Havia também ali doze leões sobre os seis degraus da uma parte e da outra. Jamais foi feito outro semelhante em reino algum.",
+ "20/20:8": "O rei, ao se sentar no trono do juízo, com seus olhos dissipa todo mal."
+};
+const EG=.2,PG=.6,Y0=6*EG,LG=4.1,XL=1.72,FU=-2.3;            /* altura e fundo do degrau, patamar, largura, leões, fundo do patamar */
+const zDe=k=>(6-k)*PG;                                        /* beirada da frente do degrau k (1 a 6) */
+const PECAS={
+ geral:{n:'Todo o trono',m:'Marfim coberto de ouro',v:'10:18',r:'O texto não dá nenhuma medida. No modelo, o alto do encosto fica a 3,1 m do chão. O tamanho, os enfeites e a forma dos leões são do desenho.',de:[2.9,2.5,8.4],pa:[0,1.42,.3],k:.98},
+ encosto:{n:'Encosto',m:'Redondo no alto',v:'10:19',r:'É a leitura do texto hebraico tradicional. A antiga tradução grega, a Septuaginta, fala em cabeças de bezerro atrás do trono.',p:[0,Y0+2.02,-1.5],de:[1.25,3.0,2.5],pa:[0,2.42,-1.4],k:1.12},
+ bracos:{n:'Braços e dois leões',m:'Um leão junto de cada braço',v:'10:19',r:'Com os doze dos degraus, eram 14 leões. O texto não diz o tamanho nem a posição exata deles.',p:[-.98,Y0+1.02,-.75],de:[-2.5,2.75,1.75],pa:[-.35,1.72,-.95],k:1.15},
+ leoes:{n:'Doze leões',m:'Dois em cada degrau, um de cada lado',v:'10:20',r:'Muitos veem neles as doze tribos, mas o texto não diz isso. O leão também era o símbolo de Judá, a tribo de Salomão (Gênesis 49:9).',p:[XL,1.22,2.1],de:[1.5,3.5,7.0],pa:[.05,1.2,1.0],k:1.03},
+ degraus:{n:'Seis degraus',m:'O assento ficava no alto deles',v:'14/9:19',ref:'2 Crônicas 9:19',r:'O texto não diz de que eram feitos os degraus e os leões. No modelo, seguem o material do trono.',p:[0,.5,2.4],de:[2.3,2.2,6.4],pa:[0,.7,1.6],k:1.2},
+ estrado:{n:'Estrado de ouro',m:'Apoio para os pés do rei',v:'14/9:18',ref:'2 Crônicas 9:18',r:'Só o livro de 2 Crônicas cita esta peça, e diz que era de ouro.',p:[0,Y0+.24,-.4],on:(d,s)=>s,de:[.95,2.35,1.7],pa:[0,1.42,-.6],k:1.1},
+ marfim:{n:'Marfim',m:'Vinha de longe, nos navios',v:'10:22',r:'Era tirado das presas de elefante. O texto não diz se o ouro cobria tudo ou se deixava partes do marfim à mostra.',p:[-2.95,.62,3.5],on:(d,s)=>s,de:[-3.9,2.3,8.2],pa:[-1.35,1.0,2.0],k:1.12},
+ sala:{n:'Sala do trono',m:'Revestida de cedro, do chão ao teto',v:'7:7',r:'Ali Salomão julgava o povo. O tamanho, as colunas e o piso de pedra são reconstrução.',de:[1.6,2.7,12.6],pa:[0,2.2,0],k:1.05},
+ rei:{n:'O rei no trono',m:'Lugar de governar e de julgar',v:'20/20:8',ref:'Provérbios 20:8',r:'Este provérbio está na coleção de Salomão (Provérbios 10:1). O rosto e as roupas são do desenho.',p:[0,Y0+1.72,-.85],on:(d,s)=>s,de:[1.5,2.55,4.1],pa:[0,1.85,-.8],k:1.12}
+};
+if(KJA)PECAS.marfim.r='Era tirado das presas de elefante. O texto não diz se o ouro revestia tudo ou se deixava partes do marfim à mostra.';
+
+const X=B3.inicia({nevoa:[26,90],longe:170,sombra:7}),{T,S,cam,ren,sol,hemi,tela,ale,graos,mat,malha,caixa,cil,somb,inst,grupo,uv,junta,liga,martelo}=X,v2=(x,y)=>new T.Vector2(x,y);
+let noite=false,rei=false,onde=0,alvoO=9,dest='-';
+
+/* ---- marfim que vira ouro de baixo para cima: a cor do vértice ou da textura só dá o claro e o escuro ---- */
+const uO={value:9};
+const dour=(o={})=>{const m=mat({roughness:.4,metalness:0,envMapIntensity:1.5,...o});m.onBeforeCompile=s=>{s.uniforms.uO=uO;
+ s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 vMu;').replace('#include <begin_vertex>','#include <begin_vertex>\nvec4 mu=vec4(transformed,1.);\n#ifdef USE_INSTANCING\nmu=instanceMatrix*mu;\n#endif\nvMu=(modelMatrix*mu).xyz;');
+ s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nuniform float uO;varying vec3 vMu;')
+  .replace('#include <color_fragment>','#include <color_fragment>\nfloat on=sin(vMu.x*7.+vMu.z*5.)*.03+sin(vMu.x*19.-vMu.z*13.)*.013,au=1.-smoothstep(uO-.012,uO+.012,vMu.y+on),sb=diffuseColor.r;\ndiffuseColor.rgb=mix(vec3(.56,.405,.215)*mix(vec3(.6,.46,.3),vec3(1.),sb),vec3(1.,.545,.1)*mix(.34,1.,sb),au);')
+  .replace('#include <roughnessmap_fragment>','#include <roughnessmap_fragment>\nroughnessFactor=mix(.46,.3,au);')
+  .replace('#include <metalnessmap_fragment>','#include <metalnessmap_fragment>\nmetalnessFactor=mix(0.,.92,au);')
+  .replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\ntotalEmissiveRadiance+=vec3(.055,.024,.002)*au*sb;')};return m};
+const M={liso:dour(),degrau:dour({bumpMap:martelo(1,1),bumpScale:.55}),cor:dour({vertexColors:true}),
+ ouro:mat({color:0xf6c25a,metalness:.95,roughness:.26,envMapIntensity:1.6,emissive:0x4a2c06,emissiveIntensity:.35}),
+ vcor:mat({vertexColors:true,roughness:.82})};
+
+/* ---- entalhes: palmeiras, palmetas e rosetas ---- */
+const petala=(g,x,y,a,l,w)=>{g.save();g.translate(x,y);g.rotate(a);g.beginPath();g.moveTo(0,0);g.quadraticCurveTo(w,-l*.55,0,-l);g.quadraticCurveTo(-w,-l*.55,0,0);g.fill();g.stroke();g.restore()};
+const pinc=(g,e)=>{g.fillStyle='#fff';g.strokeStyle='#4a4a4a';g.lineWidth=e;g.lineJoin='round'};
+const palmeta=(g,x,y,s,n=9)=>{pinc(g,s*.035);for(const k of[...Array(n).keys()].sort((a,b)=>Math.abs(b-(n-1)/2)-Math.abs(a-(n-1)/2))){const a=(k/(n-1)-.5)*2.7;petala(g,x,y,a,s*(1-.22*Math.abs(a)/1.35),s*.17)}for(const f of[-1,1]){g.beginPath();g.arc(x+f*s*.2,y+s*.07,s*.13,0,7);g.fill();g.stroke()}};
+const roseta=(g,x,y,r)=>{pinc(g,r*.07);for(let k=0;k<10;k++)petala(g,x,y,k*.6283,r,r*.24);g.beginPath();g.arc(x,y,r*.24,0,7);g.fill();g.stroke()};
+const palmeira=(g,x,y,h)=>{pinc(g,h*.012);const t=h*.055;g.beginPath();g.moveTo(x-t*1.25,y);g.lineTo(x-t*.8,y-h*.62);g.lineTo(x+t*.8,y-h*.62);g.lineTo(x+t*1.25,y);g.closePath();g.fill();g.stroke();for(let i=1;i<9;i++){g.beginPath();g.moveTo(x-t*1.2,y-h*.069*i);g.quadraticCurveTo(x,y-h*.069*i+t*.8,x+t*1.2,y-h*.069*i);g.stroke()}for(const k of[-4,4,-3,3,-2,2,-1,1,0]){const a=k*.44;petala(g,x,y-h*.62,a,h*(.38-.02*Math.abs(k)),h*.05)}for(const f of[-1,1]){g.beginPath();g.arc(x+f*t*1.7,y-h*.58,t*.9,0,7);g.fill();g.stroke()}};
+const fundoE=(g,w,h,c='#a9a9a9')=>{g.fillStyle=c;g.fillRect(0,0,w,h);graos(g,w,h,w*h/90,['#8d8d8d','#c4c4c4'],.3)};
+const moldura=(g,w,h,e)=>{g.lineWidth=e;g.strokeStyle='#fff';g.strokeRect(e*.6,e*.6,w-e*1.2,h-e*1.2);g.lineWidth=e*.22;g.strokeStyle='#4a4a4a';g.strokeRect(e*1.25,e*1.25,w-e*2.5,h-e*2.5)};
+const entalhe=(w,h,f,rx,ry)=>{const t=tela(w,h,f,rx,ry);return dour({map:t,bumpMap:t,bumpScale:2.2})};
+const mFriso=n=>entalhe(256,128,(g,w,h)=>{fundoE(g,w,h);palmeta(g,w*.25,h*.78,h*.62,7);roseta(g,w*.75,h*.5,h*.33);g.fillStyle='#fff';g.fillRect(0,0,w,7);g.fillRect(0,h-7,w,7);g.fillStyle='#555';g.fillRect(0,8,w,3);g.fillRect(0,h-11,w,3)},n,1);
+const mPainel=entalhe(1024,384,(g,w,h)=>{fundoE(g,w,h);for(const k of[0,1,2]){palmeira(g,w*(.2+.3*k),h*.87,h*.78)}for(const k of[0,1])palmeta(g,w*(.35+.3*k),h*.84,h*.36,7);for(const k of[0,1])roseta(g,w*(.35+.3*k),h*.25,h*.12);moldura(g,w,h,22)});
+const mLado=entalhe(512,256,(g,w,h)=>{fundoE(g,w,h);palmeira(g,w*.5,h*.9,h*.8);for(const k of[.2,.8])palmeta(g,w*k,h*.8,h*.52,7);moldura(g,w,h,15)});
+
+/* ---- sala de cedro: paredes e teto só aparecem por dentro ---- */
+const SX=6.2,SZ=14,SF=-4.6,SH=6.6;
+{const veio=(g,x,y,w,h,vert)=>{g.save();g.beginPath();g.rect(x,y,w,h);g.clip();for(let i=0;i<(vert?w:h)/3;i++){g.strokeStyle=['#5f3118','#9c5e34','#6f3b1e','#ad6f42'][i%4];g.globalAlpha=.2+ale()*.3;g.lineWidth=.6+ale()*1.8;const q=ale()*(vert?w:h),a=ale()*7;g.beginPath();for(let t=0;t<=(vert?h:w);t+=28){const d=Math.sin(t/80+a)*3;vert?g.lineTo(x+q+d,y+t):g.lineTo(x+t,y+q+d)}g.stroke()}g.restore();g.globalAlpha=1};
+ const cedro=(rx,ry,oy=0)=>{const t=tela(512,1024,(g,w,h)=>{g.fillStyle='#7d4524';g.fillRect(0,0,w,h);for(let i=0;i<4;i++){const x=i*w/4;g.fillStyle=['#84492a','#784020','#8b502d','#7a4323'][i];g.fillRect(x,0,w/4,h);veio(g,x,0,w/4,h,1);g.fillStyle='rgba(30,13,4,.75)';g.fillRect(x-1.5,0,3,h)}
+   for(const [y,a] of[[0,46],[h*.62,38],[h-60,60]]){g.fillStyle='#6b371a';g.fillRect(0,y,w,a);veio(g,0,y,w,a);g.fillStyle='rgba(255,205,150,.35)';g.fillRect(0,y,w,3);g.fillStyle='rgba(25,10,3,.7)';g.fillRect(0,y+a,w,4)}
+   for(let k=0;k<4;k++){g.save();g.globalAlpha=.42;g.translate(k*w/4+w/8,h*.62+31);g.fillStyle='#e0a56c';for(let j=0;j<8;j++){g.rotate(.785);g.beginPath();g.ellipse(0,-7,3,7,0,0,7);g.fill()}g.restore()}},rx,ry);return mat({map:t,roughness:.72,envMapIntensity:.55})};
+ const pl=(w,h,m,x,y,z,rx,ry,id='sala')=>{const g=grupo(id),o=malha(new T.PlaneGeometry(w,h),m,x,y,z,g);o.rotation.set(rx,ry,0);o.receiveShadow=true;return o};
+ pl(SX*2,SH,cedro(5,1),0,SH/2,SF,0,0);const ml=cedro(7.5,1);pl(SZ-SF,SH,ml,-SX,SH/2,(SZ+SF)/2,0,Math.PI/2);pl(SZ-SF,SH,ml,SX,SH/2,(SZ+SF)/2,0,-Math.PI/2);
+ pl(SX*2,SZ-SF,mat({roughness:.8,envMapIntensity:.45,map:tela(512,512,(g,w,h)=>{g.fillStyle='#6a3819';g.fillRect(0,0,w,h);veio(g,0,0,w,h);for(let i=0;i<2;i++)for(let j=0;j<2;j++){const x=i*w/2+34,y=j*h/2+34,l=w/2-68;g.fillStyle='rgba(20,8,2,.62)';g.fillRect(x-9,y-9,l+18,l+18);g.fillStyle='#7c4726';g.fillRect(x,y,l,l);veio(g,x,y,l,l,1)}},3.5,5)}),0,SH,(SZ+SF)/2,Math.PI/2,0);
+ /* piso de pedra */
+ const piso=pl(SX*2,SZ-SF,mat({color:0xe2cda4,roughness:.58,envMapIntensity:.36,map:tela(512,512,(g,w,h)=>{for(let i=0;i<2;i++)for(let j=0;j<2;j++){g.fillStyle=['#cbbda3','#d6cab2','#c2b398','#d0c2a8'][i*2+j];g.fillRect(i*w/2,j*h/2,w/2,h/2);g.save();g.beginPath();g.rect(i*w/2,j*h/2,w/2,h/2);g.clip();for(let k=0;k<9;k++){g.strokeStyle=k%2?'#a99a7e':'#e6ddc9';g.globalAlpha=.3;g.lineWidth=1+ale()*2;g.beginPath();let x=i*w/2+ale()*w/2,y=j*h/2;g.moveTo(x,y);while(y<(j+1)*h/2){x+=(ale()-.5)*60;y+=26;g.lineTo(x,y)}g.stroke()}g.restore();g.globalAlpha=1;g.strokeStyle='rgba(90,74,50,.8)';g.lineWidth=3;g.strokeRect(i*w/2,j*h/2,w/2,h/2)}},4.4,6.6)}),0,0,(SZ+SF)/2,-Math.PI/2,0);piso.userData.piso=1;
+ const ch=malha(new T.CircleGeometry(80,48),mat({color:0xe3cfa4,roughness:1}),0,-.03,0,S);ch.rotation.x=-Math.PI/2;ch.userData.passa=1;M.areia=ch.material;
+ /* do lado de fora: pátio murado e montes */
+ M.fora=mat({color:0xd9c39a,roughness:1,flatShading:true});const f=(g,x,y,z)=>{const o=malha(g,M.fora,x,y,z,S);o.userData.passa=1;return o};f(caixa(46,3.1,.8),0,1.55,31);for(const s of[-1,1])f(caixa(.8,3.1,17),s*23,1.55,22.5);for(let i=-11;i<=11;i++)f(caixa(1.1,.7,.8),i*2.05,3.4,31);for(const s of[-1,1])f(caixa(4.2,5.6,2.4),s*5.2,2.8,31);
+ for(let i=0;i<9;i++){const o=f(new T.IcosahedronGeometry(1,2),(i-4)*13+ale()*5,-2,58+ale()*9);o.scale.set(11+ale()*5,6+ale()*6,8)}}
+/* colunas de cedro: somem do lado em que a câmera sai da sala */
+const COLX=4.65,colunas=[-1,1].map(s=>{const g=grupo('sala'),zs=[-2.2,2.4,7,11.6],fu=new T.LatheGeometry([v2(.33,.34),v2(.3,.6),v2(.27,3),v2(.25,5.3)],22),tx=tela(256,512,(q,w,h)=>{q.fillStyle='#87502c';q.fillRect(0,0,w,h);for(let i=0;i<70;i++){q.strokeStyle=['#6a3819','#a5673b','#74401f'][i%3];q.globalAlpha=.35;q.lineWidth=1+ale()*2;const x=ale()*w,a=ale()*7;q.beginPath();for(let y=0;y<=h;y+=32)q.lineTo(x+Math.sin(y/90+a)*4,y);q.stroke()}},2,1);
+ inst(fu,mat({map:tx,roughness:.7,envMapIntensity:.6}),zs.map(z=>[s*COLX,0,z]),g);
+ inst(junta([[new T.LatheGeometry([v2(0,0),v2(.46,0),v2(.46,.13),v2(.4,.16),v2(.43,.22),v2(.4,.3),v2(.33,.35)],24),'#cdbfa5']]),M.vcor,zs.map(z=>[s*COLX,0,z]),g);
+ const cp=[[new T.LatheGeometry([v2(.25,5.24),v2(.29,5.28),v2(.29,5.36),v2(.25,5.4),v2(.27,5.62),v2(.36,5.86),v2(.5,6.02),v2(.52,6.1)],24),'#9c5f35'],[caixa(1.08,.2,1.08),'#7b4524',[0,6.2,0]]];for(let i=0;i<12;i++){const a=i*.5236;cp.push([new T.SphereGeometry(1,8,6),'#b57643',[Math.cos(a)*.35,5.76,Math.sin(a)*.35],[0,-a,-.5],[.03,.2,.075]])}inst(junta(cp),M.vcor,zs.map(z=>[s*COLX,0,z]),g);
+ malha(caixa(.62,.32,SZ-SF),mat({color:0x6d3a1c,roughness:.75}),s*COLX,SH-.16,(SZ+SF)/2,g);return g});
+
+/* ---- degraus ---- */
+const trono=grupo('geral');
+{const g=grupo('degraus',trono),fr=mFriso(16),la=mFriso(1);la.map=la.map.clone();la.map.repeat.set(12,1);la.map.needsUpdate=true;la.bumpMap=la.map;const L=[];
+ for(let k=1;k<=6;k++){const z=zDe(k),d=z-FU;malha(uv(caixa(LG,EG,d),.7,.7),M.degrau,0,(k-.5)*EG,z-d/2,g);
+  const e=malha(new T.PlaneGeometry(LG-.05,EG-.045),fr,0,(k-.5)*EG-.012,z+.003,g);for(const s of[-1,1]){const o=malha(new T.PlaneGeometry(d-.03,EG-.045),la,s*(LG/2+.003),(k-.5)*EG-.012,z-d/2,g);o.rotation.y=s*Math.PI/2}
+  L.push([caixa(LG+.05,.03,.05),'#fff',[0,k*EG-.012,z+.006]],...[-1,1].map(s=>[caixa(.05,.03,d),'#fff',[s*(LG/2+.006),k*EG-.012,z-d/2+.02]]))}
+ malha(junta(L),M.cor,0,0,0,g)}
+
+/* ---- leão em pé, virado para +x: corpo em seções lisas, juba em mechas ---- */
+const loft=(P,n=18,m=16)=>{const V=T.Vector3,c=new T.CatmullRomCurve3(P.map(p=>new V(p[0],p[1],p[2]))),R=new T.CatmullRomCurve3(P.map(p=>new V(p[3],p[4],0))),Q=[],I=[],Z=new V(0,0,1),N=new V(),L=new V();
+ for(let j=0;j<=n;j++){const u=j/n,p=c.getPoint(u),t=c.getTangent(u),r=R.getPoint(u);N.crossVectors(Z,t).normalize();L.crossVectors(t,N).normalize();for(let i=0;i<m;i++){const a=i/m*6.28319,q=p.clone().addScaledVector(N,Math.cos(a)*r.x).addScaledVector(L,Math.sin(a)*r.y);Q.push(q.x,q.y,q.z)}}
+ for(let j=0;j<n;j++)for(let i=0;i<m;i++){const a=j*m+i,b=j*m+(i+1)%m;I.push(a,b,a+m,b,b+m,a+m)}
+ const pt=[c.getPoint(0),c.getPoint(1)],k=Q.length/3;for(const p of pt)Q.push(p.x,p.y,p.z);for(let i=0;i<m;i++){const b=(i+1)%m;I.push(k,b,i,k+1,n*m+i,n*m+b)}
+ const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(Q,3));g.setIndex(I);g.computeVertexNormals();
+ /* vira as faces se tiverem saído para dentro */
+ const nn=g.attributes.normal,meio=Math.floor(n/2),p=c.getPoint(meio/n),i0=meio*m;if((Q[i0*3]-p.x)*nn.getX(i0)+(Q[i0*3+1]-p.y)*nn.getY(i0)+(Q[i0*3+2]-p.z)*nn.getZ(i0)<0){for(let i=0;i<I.length;i+=3){const a=I[i];I[i]=I[i+1];I[i+1]=a}g.setIndex(I);g.computeVertexNormals()}
+ return g};
+const leao=(()=>{const bo=new T.SphereGeometry(1,16,12),bx=new T.SphereGeometry(1,8,6),P=[],el=(c,x,y,z,a,b,d,r)=>P.push([bo,c,[x,y,z],r||0,[a,b,d]]);
+ P.push([loft([[-.275,.335,0,.02,.02],[-.245,.33,0,.066,.056],[-.17,.325,0,.088,.074],[-.06,.322,0,.076,.066],[.04,.325,0,.088,.076],[.12,.345,0,.104,.086],[.175,.41,0,.092,.074],[.21,.47,0,.06,.055]],26,18),'#fff']);
+ for(const s of[-1,1]){
+  P.push([loft([[.105,.35,s*.052,.05,.03],[.112,.26,s*.06,.045,.034],[.12,.16,s*.06,.029,.025],[.112,.09,s*.06,.024,.022],[.118,.03,s*.06,.026,.025]],16,12),'#fff']);
+  P.push([loft([[-.2,.35,s*.045,.055,.028],[-.18,.27,s*.058,.074,.04],[-.165,.2,s*.062,.05,.033],[-.205,.135,s*.062,.027,.022],[-.212,.08,s*.062,.023,.021],[-.195,.03,s*.062,.025,.024]],18,12),'#fff']);
+  for(const x of[.14,-.172]){el('#fff',x,.024,s*.061,.05,.024,.034);for(const k of[-1,0,1])el('#f2f2f2',x+.04,.018,s*.061+k*.0195,.021,.0165,.0105)}
+  el('#fff',.285,.505,s*.026,.024,.011,.017,[0,0,-.25]);el('#2a2a2a',.302,.488,s*.031,.009,.0085,.008);el('#e8e8e8',.236,.548,s*.046,.013,.024,.02,[s*.35,0,.2]);el('#777',.243,.549,s*.047,.007,.014,.011,[s*.35,0,.2])}
+ el('#fff',.255,.485,0,.062,.058,.056);el('#fff',.314,.463,0,.044,.032,.036);el('#ededed',.303,.432,0,.036,.015,.028);el('#3a3a3a',.316,.4435,0,.036,.0045,.0325);el('#5a5a5a',.352,.476,0,.0105,.011,.0165);el('#fff',.318,.491,0,.042,.012,.0155,[0,0,-.32]);
+ /* juba: anéis de mechas do rosto até o peito */
+ const A=new T.Vector3(.232,.492,0),D=new T.Vector3(-.135,-.17,0),t=D.clone().normalize(),N=new T.Vector3(0,0,1).cross(t).normalize(),L=new T.Vector3(0,0,1),ex=new T.Vector3(1,0,0),d=new T.Vector3();
+ for(let i=0;i<7;i++){const f=i/6,n=13+i,r=.068+.05*Math.sin(f*2.2);for(let k=0;k<n;k++){const a=(k+(i%2)/2)/n*6.28319,rad=N.clone().multiplyScalar(Math.cos(a)).addScaledVector(L,Math.sin(a)*.86),p=A.clone().addScaledVector(D,f*.92).addScaledVector(rad,r);d.copy(t).multiplyScalar(.92).addScaledVector(rad,.42-.2*f).normalize();P.push([bx,(k+i)%2?'#fff':'#c9c9c9',p.toArray(),0,[.04+.008*f,.0135,.0165],new T.Quaternion().setFromUnitVectors(ex,d)])}}
+ for(let i=0;i<4;i++)for(let k=-2;k<=2;k++){if(Math.abs(k)+i>4)continue;P.push([bx,(k+i)%2?'#fff':'#cfcfcf',[.212-.008*i,.35-.036*i,k*.026],[0,0,-1.45],[.034,.013,.0155]])}
+ /* cauda */
+ const cu=new T.CatmullRomCurve3([[-.265,.35,0],[-.32,.33,0],[-.335,.24,.004],[-.318,.14,.012],[-.33,.075,.02]].map(p=>new T.Vector3(...p)));P.push([new T.TubeGeometry(cu,22,.0115,8),'#fff']);el('#dcdcdc',-.333,.062,.022,.02,.036,.018,[0,0,.2]);
+ P.push([caixa(.62,.03,.24),'#e6e6e6',[-.015,-.015,0]]);return junta(P)})();
+const LEO=[];for(let k=1;k<=6;k++)for(const s of[-1,1])LEO.push([s*XL,k*EG+.03,zDe(k)-.3,-Math.PI/2,.86]);
+inst(leao,M.cor,LEO,grupo('leoes',trono));
+
+/* ---- assento, encosto e braços ---- */
+const ZT=-1.12,LS=1.16,HS=.54,YS=Y0+HS;                        /* centro do trono, largura e altura do assento */
+{const g=grupo('geral',trono);malha(caixa(1.36,.07,1.06),M.liso,0,Y0+.035,ZT,g);malha(caixa(LS,HS-.07,.9),M.liso,0,Y0+.07+(HS-.07)/2,ZT,g);
+ malha(new T.PlaneGeometry(LS-.12,HS-.15),mPainel,0,Y0+.07+(HS-.07)/2,ZT+.453,g);for(const s of[-1,1]){const o=malha(new T.PlaneGeometry(.8,HS-.15),mLado,s*(LS/2+.003),Y0+.07+(HS-.07)/2,ZT,g);o.rotation.y=s*Math.PI/2}
+ malha(junta([[caixa(LS+.05,.035,.95),'#fff',[0,YS-.016,ZT]]]),M.cor,0,0,0,g);
+ /* pés em forma de pata, nos cantos da frente */
+ inst(junta([[new T.LatheGeometry([v2(0,0),v2(.05,0),v2(.045,.08),v2(.06,.3),v2(.052,.46),v2(0,.47)],14),'#fff'],...[-1,0,1].map(k=>[new T.SphereGeometry(1,8,6),'#eee',[k*.032,.026,.05],0,[.02,.026,.04]])]),M.cor,[-1,1].map(s=>[s*(LS/2-.015),Y0+.07,ZT+.455]),g);
+ /* almofada */
+ const sh=new T.Shape(),w=.44,h=.33,r=.09;sh.moveTo(-w+r,-h);sh.lineTo(w-r,-h);sh.quadraticCurveTo(w,-h,w,-h+r);sh.lineTo(w,h-r);sh.quadraticCurveTo(w,h,w-r,h);sh.lineTo(-w+r,h);sh.quadraticCurveTo(-w,h,-w,h-r);sh.lineTo(-w,-h+r);sh.quadraticCurveTo(-w,-h,-w+r,-h);
+ const al=malha(new T.ExtrudeGeometry(sh,{depth:.012,bevelEnabled:true,bevelThickness:.032,bevelSize:.035,bevelSegments:5,curveSegments:6}),mat({color:0x7b1f3f,roughness:.92}),0,YS+.032,ZT+.03,g);al.rotation.x=-Math.PI/2}
+/* encosto com o alto redondo */
+const RE=LS/2,HE=.8,ZE=ZT-.4,arco=(e)=>{const s=new T.Shape(),r=RE-e;s.moveTo(-r,e?e*.6:0);s.lineTo(r,e?e*.6:0);s.lineTo(r,HE);s.absarc(0,HE,r,0,Math.PI,false);s.lineTo(-r,e?e*.6:0);return s};
+{const g=grupo('encosto',trono);malha(new T.ExtrudeGeometry(arco(0),{depth:.09,bevelEnabled:true,bevelThickness:.012,bevelSize:.012,bevelSegments:3,curveSegments:40}),M.liso,0,YS-.02,ZE-.045,g);
+ const H=HE+RE,cen=[0,HE],mA=entalhe(1024,1400,(k,w,h)=>{const e=w/(LS-.2),Y=y=>h-(y)*e;fundoE(k,w,h);const cx=w/2,cy=Y(HE-.06);
+   /* leque no alto redondo */
+   pinc(k,5);for(let i=0;i<=16;i++){const a=(i/16-.5)*Math.PI;petala(k,cx,cy,a,e*.42,e*.056)}k.beginPath();k.arc(cx,cy,e*.15,Math.PI,0);k.closePath();k.fill();k.stroke();for(let i=0;i<=8;i++)petala(k,cx,cy,(i/8-.5)*Math.PI*.92,e*.13,e*.022);
+   k.fillStyle='#fff';k.fillRect(0,cy,w,e*.035);k.fillStyle='#4a4a4a';k.fillRect(0,cy+e*.035,w,5);
+   for(const x of[.2,.5,.8])palmeira(k,w*x,Y(.075),e*.56);for(const x of[.35,.65]){palmeta(k,w*x,Y(.13),e*.2,7);roseta(k,w*x,Y(.52),e*.055)}});
+ const pn=new T.ShapeGeometry(arco(.1),40),p=pn.attributes.position,t=pn.attributes.uv,w=LS-.2;for(let i=0;i<p.count;i++)t.setXY(i,p.getX(i)/w+.5,p.getY(i)/(w*1400/1024));
+ malha(pn,mA,0,YS-.02,ZE+.059,g);const tr=malha(pn,mA,0,YS-.02,ZE-.059,g);tr.rotation.y=Math.PI;
+ /* contas e friso em volta */
+ const pts=[],bd=[],rr=RE-.05;for(let i=0;i<=17;i++)pts.push([-rr,.1+i*(HE-.1)/17],[rr,.1+i*(HE-.1)/17]);for(let i=1;i<38;i++){const a=Math.PI*i/38;pts.push([Math.cos(a)*rr,HE+Math.sin(a)*rr])}
+ inst(new T.SphereGeometry(.0165,10,8),M.liso,pts.flatMap(([x,y])=>[[x,YS-.02+y,ZE+.06],[x,YS-.02+y,ZE-.06]]),g);
+ const cv=[];for(let i=0;i<=8;i++)cv.push([RE-.095,.07+i*(HE-.07)/8]);for(let i=1;i<24;i++){const a=Math.PI*i/24;cv.push([Math.cos(a)*(RE-.095),HE+Math.sin(a)*(RE-.095)])}for(let i=8;i>=0;i--)cv.push([-RE+.095,.07+i*(HE-.07)/8]);
+ malha(new T.TubeGeometry(new T.CatmullRomCurve3(cv.map(([x,y])=>new T.Vector3(x,y,0))),110,.0115,8),M.liso,0,YS-.02,ZE+.06,g);
+ /* remate no alto: uma palmeta */
+ const rm=[];for(let k=-3;k<=3;k++)rm.push([new T.SphereGeometry(1,10,8),k%2?'#ddd':'#fff',[Math.sin(k*.42)*.075,.02+Math.cos(k*.42)*.085,0],[0,0,-k*.42],[.021,.082-.005*Math.abs(k),.014]]);rm.push([new T.SphereGeometry(.032,12,10),'#fff',[0,.01,0]]);malha(junta(rm),M.cor,0,YS-.02+H,ZE,g)}
+{const g=grupo('bracos',trono),L=[],xb=LS/2-.005;for(const s of[-1,1]){L.push([caixa(.085,.27,.74),'#fff',[s*xb,YS+.135,ZT+.02]],[caixa(.12,.05,.84),'#fff',[s*xb,YS+.29,ZT+.02]],[cil(.058,.058,.13,22),'#fff',[s*xb,YS+.268,ZT+.43],[0,0,Math.PI/2]],[cil(.032,.032,.142,18),'#9a9a9a',[s*xb,YS+.268,ZT+.43],[0,0,Math.PI/2]],[cil(.018,.018,.15,14),'#fff',[s*xb,YS+.268,ZT+.43],[0,0,Math.PI/2]],[cil(.04,.048,.24,16),'#fff',[s*xb,YS+.12,ZT+.4]])
+  ;const o=malha(new T.PlaneGeometry(.66,.2),mLado,s*(xb+.0445),YS+.14,ZT,g);o.rotation.y=s*Math.PI/2}
+ malha(junta(L),M.cor,0,0,0,g);inst(leao,M.cor,[-1,1].map(s=>[s*1.0,Y0+.045,ZT+.12,-Math.PI/2,1.42]),g)}
+/* estrado: sempre de ouro */
+{const g=grupo('estrado',trono);malha(junta([[caixa(.68,.03,.4),'#fff',[0,.155,0]],[caixa(.6,.11,.33),'#fff',[0,.085,0]],[caixa(.66,.03,.38),'#fff',[0,.015,0]]]),M.ouro,0,Y0,ZT+.72,g);
+ const t=tela(512,96,(k,w,h)=>{fundoE(k,w,h,'#9a9a9a');for(let i=0;i<8;i++)i%2?roseta(k,w*(i+.5)/8,h/2,h*.36):palmeta(k,w*(i+.5)/8,h*.82,h*.66,7)});malha(new T.PlaneGeometry(.58,.1),mat({color:0xf6c25a,map:t,bumpMap:t,bumpScale:2,metalness:.9,roughness:.3,envMapIntensity:1.8,emissive:0x4a2c06,emissiveIntensity:.4}),0,Y0+.085,ZT+.72+.167,g)}
+
+/* ---- marfim: presas e placa entalhada, só quando a peça é escolhida ---- */
+const presas=grupo('marfim');presas.visible=false;
+{const pr=(e)=>loft([[0,.09,0,.075,.075],[.4,.1,0,.072,.072],[.8,.2,0,.058,.058],[1.12,.42,0,.038,.038],[1.3,.68,0,.012,.012]].map(([x,y,z,a,b])=>[x*e,y*e,z,a*e,b*e]),30,16),mm=mat({color:0xdcc698,roughness:.38,envMapIntensity:.8});
+ const P=[[pr(1),-3.5,0,3.15,.12],[pr(.9),-3.55,0,3.55,-.05],[pr(.78),-3.3,0,3.95,-.22]];for(const [g,x,y,z,r] of P){const o=malha(g,mm,x,y,z,presas);o.rotation.set(0,r,0);const b=malha(new T.SphereGeometry(1,16,10),mat({color:0xb9a27a,roughness:.9}),x,y,z,presas);b.visible=false}
+ const t=tela(384,512,(k,w,h)=>{fundoE(k,w,h,'#c2b08c');palmeira(k,w/2,h*.88,h*.76);for(const x of[.2,.8]){palmeta(k,w*x,h*.84,h*.2,7);roseta(k,w*x,h*.2,h*.07)}moldura(k,w,h,20)});const pc=malha(caixa(.42,.56,.03),mm,-2.35,.3,3.75,presas),fc=malha(new T.PlaneGeometry(.41,.55),mat({map:t,bumpMap:t,bumpScale:2,roughness:.42,color:0xfff0d4,envMapIntensity:.7}),0,0,.0165,pc);fc.userData.id='marfim';pc.rotation.set(-.24,-.22,0)}
+
+/* ---- o rei sentado ---- */
+const B=bichos(X),corte=grupo('');corte.visible=false;const reiG=grupo('rei',corte);
+{const P=[],bo=new T.SphereGeometry(1,16,12),el=(c,x,y,z,a,b,d,r)=>P.push([bo,c,[x,y,z],r||0,[a,b,d]]),R1='#f0e6d2',R2='#5b2a7c',PL='#b98459',CB='#2b1a12',OU='#e5b23f';
+ P.push([loft([[-.03,.0,0,.13,.17],[-.03,.12,0,.14,.18],[-.02,.3,0,.118,.165],[-.01,.43,0,.128,.2],[-.01,.52,0,.1,.19],[0,.575,0,.055,.08],[.012,.65,0,.044,.045]],24,20),R1]);
+ P.push([loft([[-.06,.07,0,.1,.18],[.14,.085,0,.112,.2],[.33,.09,0,.108,.2],[.445,.045,0,.108,.198],[.482,-.08,0,.09,.195],[.488,-.22,0,.092,.2],[.49,-.345,0,.108,.212]],30,22),R1]);
+ P.push([loft([[.489,-.315,0,.111,.2155],[.49,-.348,0,.1125,.2175]],2,22),OU]);
+ /* manto sobre os ombros, aberto na frente, e que cai dos lados */
+ for(const s of[-1,1]){P.push([loft([[.02,.545,s*.1,.05,.075],[-.01,.51,s*.18,.09,.06],[.02,.38,s*.245,.088,.062],[.07,.27,s*.285,.08,.06],[.2,.255,s*.3,.068,.055],[.3,.27,s*.303,.062,.05]],22,14),R2]);P.push([loft([[.296,.27,s*.303,.066,.054],[.312,.272,s*.303,.067,.055]],2,14),OU]);el(PL,.36,.275,s*.302,.055,.024,.036);for(let k=0;k<4;k++)el(PL,.405,.262,s*.302+(k-1.5)*.017,.028,.012,.0085,[0,0,-.35]);
+  P.push([loft([[.06,.5,s*.075,.03,.03],[.105,.36,s*.09,.028,.034],[.09,.2,s*.1,.03,.04],[.2,.19,s*.135,.024,.05],[.36,.19,s*.15,.022,.05],[.5,.1,s*.15,.02,.05],[.565,-.08,s*.15,.02,.05],[.578,-.3,s*.155,.022,.052]],30,10),R2]);
+  el('#7a5230',.6,-.375,s*.085,.1,.014,.042);el(PL,.605,-.35,s*.085,.085,.026,.034)}
+ P.push([loft([[-.12,.52,0,.02,.12],[-.15,.4,0,.035,.21],[-.15,.2,0,.035,.24],[-.13,.03,0,.03,.26]],14,14),R2]);
+ el(OU,.1,.215,0,.05,.028,.15);el(OU,.118,.4,0,.02,.02,.02);el(PL,.045,.76,0,.092,.115,.088);el(PL,.14,.755,0,.017,.026,.0135,[0,0,.25]);el(CB,-.005,.79,0,.1,.108,.1);el(CB,-.05,.69,0,.062,.1,.088);el(CB,.085,.672,0,.054,.08,.066);el(CB,.12,.712,0,.02,.012,.036);el('#8a4b3a',.1305,.697,0,.009,.006,.018);
+ for(const s of[-1,1]){el('#f6efe2',.124,.783,s*.034,.0105,.0085,.0135);el('#2a1a10',.1325,.783,s*.034,.006,.0072,.0072);el(CB,.126,.805,s*.035,.011,.0048,.0195);el(PL,.04,.757,s*.09,.014,.024,.009)}
+ const g=new T.Group();g.position.set(0,YS+.07,ZT+.03);g.rotation.y=-Math.PI/2;reiG.add(g);malha(junta(P),M.vcor,0,0,0,g);
+ const C=[[new T.LatheGeometry([v2(.1,0),v2(.108,.0),v2(.112,.026),v2(.108,.05),v2(.1,.05)],32),'#fff']];for(let i=0;i<10;i++){const a=i*.6283;C.push([new T.ConeGeometry(.02,.06,6),'#fff',[Math.cos(a)*.105,.075,Math.sin(a)*.105]],[new T.SphereGeometry(.0085,8,6),'#fff',[Math.cos(a)*.105,.108,Math.sin(a)*.105]])}
+ const co=malha(junta(C),M.ouro,.014,.832,0,g);co.rotation.z=-.06;
+ const ce=malha(junta([[cil(.0105,.0105,1.05,10),'#fff',[0,.22,0]],[new T.SphereGeometry(.034,14,10),'#fff',[0,.76,0]],[new T.TorusGeometry(.0165,.005,6,16),'#fff',[0,.715,0],[Math.PI/2,0,0]]]),M.ouro,.395,.05,-.305,g);ce.rotation.z=.05}
+/* gente na sala */
+{const c_=(o,L)=>inst(B.pessoa(o),M.vcor,L,corte);c_({cor:'#7d8f5a',barba:'#3a2417',veu:'#d9c9a8',bracos:1},[[.45,0,5.3,Math.PI/2+.12]]);c_({mulher:1,cor:'#8b4a4a',veu:'#e2c9a4'},[[-.4,0,5.55,Math.PI/2-.1]]);c_({cor:'#4f6d95',barba:'#8d8478',veu:'#efe6d2'},[[-2.75,0,4.1,.25],[2.75,0,2.3,Math.PI-.3]]);c_({cor:'#efe3ca',barba:'#2a1c14',faixa:'#8a2f3a'},[[2.8,0,4.2,Math.PI-.15],[-2.75,0,2.3,.3]])}
+
+/* ---- lâmpadas em pé, acesas no tema escuro ---- */
+const tochas=grupo('');{const g=junta([[new T.LatheGeometry([v2(0,0),v2(.2,0),v2(.18,.03),v2(.05,.07),v2(.026,.16),v2(.024,1.35),v2(.05,1.4),v2(.13,1.47),v2(.145,1.52),v2(.12,1.51),v2(0,1.45)],22),'#8a5a2c']]);inst(g,mat({vertexColors:true,metalness:.75,roughness:.4,envMapIntensity:1.4}),[-1,1].map(s=>[s*3.5,0,3.6]),tochas);const f=new T.LatheGeometry([v2(0,0),v2(.026,.02),v2(.034,.05),v2(.018,.11),v2(0,.17)],12);inst(f,new T.MeshBasicMaterial({color:0xffc56a,toneMapped:false}),[-1,1].map(s=>[s*3.5,1.5,3.6]),tochas)}
+const luz=[-1,1].map(s=>{const l=new T.PointLight(0xffb066,0,15,1.5);l.position.set(s*3.2,2.1,3.1);S.add(l);return l});
+
+S.traverse(o=>{if(o.isMesh&&!o.userData.passa){o.receiveShadow=true;o.castShadow=!(o.geometry.type==='PlaneGeometry')}});tochas.children[1].castShadow=false;
+
+/* ---- números dos leões e dos degraus ---- */
+const COTAS={};for(let k=1;k<=6;k++){const p=[k%2?-.6:.6,k*EG+.06,zDe(k)-.05];COTAS['d'+k]={t:String(k),p,on:q=>q==='degraus'};COTAS['l'+k]={t:`${2*k-1} e ${2*k}`,p,on:q=>q==='leoes'}}
+
+const pinta=()=>{X.pintaCeu(noite?'#1c1826':'#e9dfc8',noite?'#0b0b16':'#a9c6de');sol.color.set(noite?'#aebbe0':'#fff0d6');sol.position.set(4.6,8.4,10.5);sol.target.position.set(0,.9,.4);sol.target.updateMatrixWorld();sol.intensity=noite?.55:2.1;hemi.intensity=noite?.16:.5;S.environmentIntensity=noite?.34:.62;for(const l of luz)l.intensity=noite?15:0;tochas.children[1].visible=noite;M.areia.color.set(noite?0x4a4038:0xe3cfa4);M.fora.color.set(noite?0x4d4a5c:0xd9c39a)};
+const comRei=n=>{rei=n;corte.visible=n;const b=$('b-rei');b.setAttribute('aria-pressed',n);b.textContent=n?'Sem o rei':'Com o rei';ren.shadowMap.needsUpdate=true;X.pede()};
+
+const LUG=[{t:'Ao pé dos degraus',p:[.2,1.62,6.3],d:[-.03,.03,-1],l:'É a vista de quem chegava para ser julgado. O rei ficava no alto, acima de todos.'},{t:'No meio da escada',p:[0,.8+1.62,1.15],d:[0,-.17,-1],l:'Você está no quarto degrau, entre os leões.'},{t:'No lugar do rei',p:[0,YS+.86,-.62],d:[0,-.36,1],l:'É a vista de quem se sentava no trono, com os leões dos dois lados da escada e o povo embaixo.'}];
+const VISTAS={
+ fora:{t:'De frente',vai(ms){const k=X.emPe()?.98:X.folga(1.2);X.voa(X.V([2.9*k,1.35+1.15*k,.3+8.1*k]),X.V([0,X.emPe()?1.42:1.5,.3]),ms)}},
+ lado:{t:'De lado',vai(ms){const k=X.emPe()?1.24:X.folga(1.2);X.voa(X.V([7.4*k,2.3,1.9*k]),X.V([0,1.4,X.emPe()?.35:.6]),ms)}},
+ dentro:{t:'Por dentro',dentro:1,vai(ms){X.olha(LUG[onde].p,LUG[onde].d,ms||1500)}}
+};
+const NIVEL=[-.1,Y0+.01,YS+.02,YS+.62,9];let oV=9;
+X.monta({titulo:'O trono de Salomão',ref:'1 Reis 10:18-20',livro:'1 Reis',versos:VERSOS,pecas:PECAS,cotas:COTAS,vistas:VISTAS,inicio:'fora',zoom:[1.5,14],polar:1.54,giro:.11,
+ barra:{t:'Cobrir de ouro',nomes:['Só marfim','Ouro nos degraus','Ouro até o assento','Quase todo coberto','Coberto de ouro'],inicio:4,muda(n){alvoO=NIVEL[n]}},
+ botoes:[{id:'b-rei',t:'Com o rei',fora:1,f(){if(rei){comRei(false);if(X.peca()==='rei')X.ver('fora')}else X.escolhe('rei')}},
+  {id:'b-lugar',t:'Mudar de lugar',dentro:1,f(){onde=(onde+1)%LUG.length;X.olha(LUG[onde].p,LUG[onde].d,1800);X.mostra()}}],
+ antes(id){if(id==='rei'&&!rei)comRei(true);if(rei&&['estrado','encosto','marfim'].includes(id))comRei(false);if(id==='marfim')X.barra(0);else if(X.peca()&&dest==='marfim')X.barra(4)},
+ intro:v=>v==='dentro'?{h:LUG[onde].t,l:[LUG[onde].l,'Arraste para olhar em volta e toque em Mudar de lugar para ir a outro ponto.']}:
+  {h:'Gire com o dedo',l:['Aproxime com dois dedos e toque numa peça para ver o versículo e os detalhes. A barra acima mostra o trono só de marfim e depois coberto de ouro.','O texto não dá medidas. Em Com o rei, dá para comparar o trono com uma pessoa.']},
+ tema(n){noite=n;pinta()},
+ passo(dt){let r=0;
+  if(Math.abs(alvoO-uO.value)>.001){const a=Math.min(alvoO,3.45),b=Math.min(uO.value,3.45),p=dt*1.5;uO.value=Math.abs(a-b)<=p?alvoO:b+Math.sign(a-b)*p;r=3}
+  /* colunas e gente saem da frente da câmera */
+  const dn=X.vista()==='dentro';colunas.forEach((g,i)=>{const s=i?1:-1,v=dn||cam.position.x*s<COLX-1.1;if(g.visible!==v){g.visible=v;r=1}});
+  const s=X.peca();if(presas.visible!==(s==='marfim')){presas.visible=s==='marfim';r=1}
+  /* no lugar do rei, só ele some */
+  const lr=dn&&onde===2,vr=!lr;if(corte.visible!==(rei||lr)){corte.visible=rei||lr;r=1}if(reiG.visible!==vr){reiG.visible=vr;r=1}
+  dest=s;return r}
+});
+}
+</script>
+</body></html>

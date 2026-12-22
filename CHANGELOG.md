@@ -2,6 +2,13 @@
 
 Registro das mudanças já publicadas, por data. O guia de trabalho fica em `CLAUDE.md`; aqui fica o que já foi feito, para consulta. Cada nova publicação com mudança visível acrescenta uma entrada aqui e um item em `NOVIDADES` no index.html.
 
+## Atualização de 22/12/2026 (trono de Salomão em 3D), sem mudança no Firestore
+
+- Pedido do Roger: sexta ilustração em 3D, com página própria. Seis degraus, 12 leões nos degraus e 2 junto aos braços, encosto redondo no alto, estrado de ouro (2 Crônicas 9:18) e a sala revestida de cedro (1 Reis 7:7).
+- A barra mostra o trono só de marfim e o ouro subindo dos degraus ao encosto; "Com o rei" põe Salomão sentado e gente na sala; "Por dentro" tem três lugares: ao pé dos degraus, no meio da escada e no lugar do rei.
+- O texto não dá nenhuma medida: tamanho, enfeites, forma e posição dos leões, colunas, piso, almofada e roupas estão marcados como desenho. A leitura da Septuaginta (cabeças de bezerro atrás do trono) está citada no encosto.
+- Novidade `n20261222ts`. Testado como as anteriores, no navegador simulado; falta conferir em aparelho de verdade.
+
 ## Atualização de 22/12/2026 (acampamento das tribos em 3D), sem mudança no Firestore
 
 - Pedido do Roger: quinta ilustração em 3D, com página própria. O tabernáculo no tamanho real, no centro; Moisés e Arão a leste, coatitas ao sul, gersonitas a oeste e meraritas ao norte (Números 3); as 12 tribos de Números 2, com uma tenda para cada 500 homens contados (1.207 tendas) e a bandeira de cada grupo.
