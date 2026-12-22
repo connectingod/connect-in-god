@@ -2,6 +2,10 @@
 
 Registro das mudanças já publicadas, por data. O guia de trabalho fica em `CLAUDE.md`; aqui fica o que já foi feito, para consulta. Cada nova publicação com mudança visível acrescenta uma entrada aqui e um item em `NOVIDADES` no index.html.
 
+## Atualização de 22/12/2026 (mais sete versículos da Bíblia Livre), sem mudança no Firestore
+
+- Pedido do Roger: erros de digitação corrigidos em Levítico 25:29 ("cidade cercado" virou "cidade cercada"), Números 8:7 ("face passar" virou "faze passar"), 1 Samuel 24:11 ("tua manto" virou "teu manto"), Oseias 1:2 ("munto" virou "muito"), Zacarias 1:6 ("nossos antos" virou "nossos atos"), Efésios 6:13 ("dia mal" virou "dia mau") e Apocalipse 2:24 ("dourina" virou "doutrina"). `BOOK_CACHE` subiu para `cig-livros-v6`.
+
 ## Atualização de 22/12/2026 (armadura de Deus em 3D), sem mudança no Firestore
 
 - Pedido do Roger: 21ª ilustração em 3D e a sétima das oito com ressalvas, página `3d/armadura.html` (ilustração `armadura`).
