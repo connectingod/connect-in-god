@@ -11,6 +11,7 @@ P='{"cabeca":0.45,"cabelo":0.9,"barba":0.6,"trancas":0.8,"sobr":0.6,"cilios":0.5
 [ "$q" = amigo ] && { P="${P%\}},\"tunicap\":1.2,\"tunica\":1.3,\"calca\":1.4,\"turbante\":1.1}"; ERRO=.0020; }
 [ "$q" = rei ] && { P="${P%\}},\"tunica\":1.1,\"chapeu\":0.9}"; ERRO=.0019; }
 [ "$q" = idolo ] && { P='{"idolo":0.7}'; ERRO=.0016; ESC=1.0; }
+case "$q" in palma|bolsa) P='{"manga":0.45,"bolsa":1.5,"corda":1.2}'; ERRO=.00035; ESC=1.0;; peixe) P='{}'; ERRO=.00028; ESC=1.0;; esac
 [ "$q" = filisteu ] && { P='{"cabeca":0.6,"cabelo":1.0,"sobr":0.8,"cilios":0.8,"pisca":0.8,"piscac":0.8,"bracoD":0.9,"bracoE":0.9,"pernaD":0.9,"pernaE":0.9,"elmo":0.9}'; ERRO=.0040; }
 g++ -O3 -march=native -ffast-math -fopenmp -std=c++17 -w "$A"/*.cpp "$A/../personagens/moises.cpp" -o esc
 ./esc "$q" "$q.w.bin" $ESC "" "$q.json" 2>/dev/null

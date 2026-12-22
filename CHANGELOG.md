@@ -2,6 +2,16 @@
 
 Registro das mudanças já publicadas, por data. O guia de trabalho fica em `CLAUDE.md`; aqui fica o que já foi feito, para consulta. Cada nova publicação com mudança visível acrescenta uma entrada aqui e um item em `NOVIDADES` no index.html.
 
+## Atualização de 22/12/2026 (moedas da Bíblia em 3D), sem mudança no Firestore
+
+- Pedido do Roger: 20ª ilustração em 3D e a sexta das oito com ressalvas, página `3d/moedas.html` (ilustração `moedas`).
+- "A mesa": tudo na mesma escala, com oito histórias na barra (a oferta da viúva, a César, um dia de trabalho, a moeda perdida, a moeda do peixe, as trinta moedas, os cambistas e o perfume).
+- "De perto": lepto, denário e siclo de Tiro de pé, com os dois lados em relevo. A barra ou o botão Virar vira as moedas; o botão Com 1 real compara os tamanhos.
+- "Quanto valia": de 128 leptos até 300 denários, em pilhas de dez, contados em dias de trabalho.
+- Relevo das moedas desenhado em código (`tools/moedas`), sem foto de terceiros. Mão, peixe e bolsa em `tools/figuras/coisas.cpp`.
+- Marcado como desenho ou incerto: qual era a moeda da viúva, qual denário Jesus viu, quem é a mulher no verso do denário, o tipo das trinta moedas, a espécie do peixe, a caixa de ofertas e os valores, que são aproximados. A morte de Judas não é citada, porque o app tem menores.
+- Novidade `n20261222mo`. Testado no navegador simulado; falta conferir em aparelho de verdade.
+
 ## Atualização de 22/12/2026 (três versículos da Bíblia Livre), sem mudança no Firestore
 
 - Pedido do Roger: erros de digitação corrigidos em Gênesis 26:29 ("y como" virou "e como"), 1 Samuel 17:47 ("é la guerra" virou "é a guerra") e Hebreus 11:34 ("tonaram-se" virou "tornaram-se"). `BOOK_CACHE` subiu para `cig-livros-v5`, para quem já tinha lido esses livros receber o texto certo.
