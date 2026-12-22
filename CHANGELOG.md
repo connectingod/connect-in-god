@@ -2,6 +2,16 @@
 
 Registro das mudanças já publicadas, por data. O guia de trabalho fica em `CLAUDE.md`; aqui fica o que já foi feito, para consulta. Cada nova publicação com mudança visível acrescenta uma entrada aqui e um item em `NOVIDADES` no index.html.
 
+## Atualização de 22/12/2026 (Golias em 3D), sem mudança no Firestore
+
+- Pedido do Roger: 18ª ilustração em 3D e a quarta das oito com ressalvas, página `3d/golias.html` (ilustração `golias`).
+- "A altura": Golias ao lado de uma pessoa de 1,70 m, de uma porta de 2,10 m, de uma cesta de basquete (3,05 m) e de uma régua em côvados. A barra troca entre as duas medidas dos manuscritos, 2,9 m e 2,0 m.
+- "As armas": ele se arma na ordem de 1 Samuel 17:5-7 (capacete, couraça, caneleiras, bronze às costas, lança, escudeiro) e, por fim, a espada (17:45, 17:51).
+- "O desafio" e "Ver a história": o vale de Elá com os dois exércitos, os quarenta dias, as cinco pedras, Davi diante de Golias, a funda e a queda. O desenho para em 17:49-51a, sem sangue e sem a morte pela espada, porque o app tem menores.
+- Marcado como desenho ou incerto: forma do capacete e do escudo, rosto e roupa, altura de Davi (1,60 m no modelo), sentido da palavra kidon (17:6), haste "como peça de tear" e tamanho do vale, encurtado. Em 17:6, a Bíblia Livre diz caneleiras de ferro; o hebraico diz bronze, e a página avisa.
+- Pessoas novas em `tools/figuras`: Golias, Davi moço e uma pessoa de hoje.
+- Novidade `n20261222go`. Testado no navegador simulado; falta conferir em aparelho de verdade.
+
 ## Atualização de 22/12/2026 (portas de Gaza em 3D), sem mudança no Firestore
 
 - Pedido do Roger: 17ª ilustração em 3D e a terceira das oito com ressalvas, página `3d/portas-gaza.html` (ilustração `sansao-gaza`).

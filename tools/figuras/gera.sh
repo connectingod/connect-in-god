@@ -7,6 +7,7 @@ P='{"cabeca":0.45,"cabelo":0.9,"barba":0.6,"trancas":0.8,"sobr":0.6,"cilios":0.5
 [ "$q" = jovem ] && P='{"cabeca":0.45,"cabelo":0.9,"sobr":0.6,"cilios":0.5,"pisca":0.5,"piscac":0.5,"bracoD":0.8,"bracoE":0.8,"pernaD":0.9,"pernaE":0.9}'
 [ "$q" = cama ] && { P='{"pata":0.6,"colchao":1.2,"travesseiro":0.8,"manta":0.9,"sarc":0.9,"tampa":0.9,"dolmen":2.2,"lata":0.9,"rodas":1.0}'; ERRO=.0016; ESC=1.0; }
 [ "$q" = sansao ] && P="${P%\}},\"tronco\":1.5}"
+[ "$q" = golias ] && P="${P%\}},\"capacete\":0.9,\"tunicac\":1.3,\"tunicad\":0.6,\"cinto\":1.0,\"tunica\":1.4}"; ERRO=.0019
 [ "$q" = filisteu ] && { P='{"cabeca":0.6,"cabelo":1.0,"sobr":0.8,"cilios":0.8,"pisca":0.8,"piscac":0.8,"bracoD":0.9,"bracoE":0.9,"pernaD":0.9,"pernaE":0.9,"elmo":0.9}'; ERRO=.0040; }
 g++ -O3 -march=native -ffast-math -fopenmp -std=c++17 -w "$A"/*.cpp "$A/../personagens/moises.cpp" -o esc
 ./esc "$q" "$q.w.bin" $ESC "" "$q.json" 2>/dev/null
