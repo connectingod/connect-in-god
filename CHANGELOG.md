@@ -2,6 +2,17 @@
 
 Registro das mudanças já publicadas, por data. O guia de trabalho fica em `CLAUDE.md`; aqui fica o que já foi feito, para consulta. Cada nova publicação com mudança visível acrescenta uma entrada aqui e um item em `NOVIDADES` no index.html.
 
+## Atualização de 22/12/2026 (sons e sugestão de personagem), sem mudança no Firestore
+
+- Defeito relatado pelo Roger: nenhum som saía (nível, conquista, leitura, grifo). Causa mais provável: no iPhone, o `AudioContext` fica mudo depois que o app vai para segundo plano, da voz do Ouvir, de vídeo ou de ligação, às vezes dizendo que está `running` (WebKit 291892, 263627, 283419). O app criava um só e o usava até ser fechado. O teste que imita esse comportamento deixou a versão anterior muda em tudo e a nova com som.
+- `SOM` refeito: fecha o `AudioContext` ao sair do app, cria outro no próximo toque, confere meio segundo depois do toque se ele acordou (`vigia`) e recria se estiver suspeito (`velho`) ou parado há 15 s. `SOM.renova()` é chamado pelo Ouvir, pelo instrumental, pelos vídeos e pelo 3D. Som pedido com o áudio acordando espera até 1,5 s, em vez de se acumular.
+- Concluir a leitura com o Ouvir ligado para a voz antes de tocar o som.
+- Configurações › Sons do app: botão "Testar os sons" (`#som-tt`, `SOM_N`), um som por toque, com o nome.
+- Ideia do Roger: no fim da lista de personagens do Perfil, "Sugerir outro personagem" abre um campo (`#ps-sg`) e manda o nome como `feedback` tipo `sugestao`, com o começo `PS_TX`. O painel reconhece (`psDe`), mostra o filtro Personagens e o quadro "Personagens mais pedidos", que conta pessoas diferentes em todas as abas.
+- O campo avisa se o personagem já está na lista, se a pessoa já o sugeriu e que Deus, Jesus e o Espírito Santo não entram.
+- `sgEnvia(tipo, texto)` passou a ser o envio comum do suporte e da sugestão.
+- Novidade `n20261222so`. Testado no navegador simulado; falta o Roger confirmar no iPhone.
+
 ## Atualização de 22/12/2026 (Minha estante), sem mudança no Firestore
 
 - Ideia e pedido do Roger: em Meus livros, o botão Minha estante abre um escritório com a estante da pessoa. Ela começa vazia e recebe os livros marcados como Lido, com o nome na lombada, na ordem de leitura.

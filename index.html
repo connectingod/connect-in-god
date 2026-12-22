@@ -723,6 +723,7 @@ html.blq-on,html.blq-on body{overflow:hidden}
       <summary><svg class="pxi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l2.5 5 5.5.8-4 3.9.9 5.5L12 14.6 7.1 17.2l.9-5.5-4-3.9 5.5-.8z"/></svg><span><b>Personagem favorito</b><small id="pfx-s3"></small></span><svg class="pxc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
       <div class="pfx-b fm">
         <label>Meu personagem favorito da Bíblia<select id="pf-pers-sel"><option value="">Escolher personagem</option></select></label>
+        <div class="ps-sg" id="ps-sg" hidden><label>Qual personagem da Bíblia você procurou?<input id="ps-sg-x" maxlength="40" placeholder="Escreva o nome" autocomplete="off" enterkeyhint="send"></label><p class="lbl">A sugestão vai com o seu nome para o suporte do Connect in God. Se o personagem entrar na lista, você poderá escolhê-lo aqui.</p><div class="row" style="gap:8px"><button class="btn line" id="ps-sg-n" type="button" style="flex:1;min-height:46px;color:var(--mute)">Cancelar</button><button class="btn hot" id="ps-sg-go" type="button" style="flex:1;min-height:46px">Enviar</button></div></div>
         <label>Por que esse personagem?<textarea id="pf-pers-w" rows="3" maxlength="300" placeholder="Conte o que esse personagem ensina a você"></textarea></label>
         <button class="btn hot pf-sv" type="button">Salvar</button>
       </div>
@@ -1007,7 +1008,8 @@ html.blq-on,html.blq-on body{overflow:hidden}
     <p class="msec">App</p>
     <div class="card cfg-g">
       <div class="cfg-r"><div class="cfg-h"><i class="ci" style="--ic:#5b5fd6"><svg viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></i><div><b>Aparência</b><small>No automático, segue o ajuste do celular.</small></div></div><div class="trsel" id="tema-sel" role="group" aria-label="Aparência do app"><button data-tema="auto">Automático</button><button data-tema="light">Claro</button><button data-tema="dark">Escuro</button></div></div>
-      <label class="cfg-r cfg-h cfg-sw"><i class="ci" style="--ic:#f2609f"><svg id="som-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="#fff"/><g id="som-on" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M16 9.5a3.5 3.5 0 0 1 0 5"/><path d="M18.5 7a7 7 0 0 1 0 10"/></g><g id="som-off" hidden stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M16 9.5l5 5M21 9.5l-5 5"/></g></svg></i><div><b>Sons do app</b><small>Ao concluir a leitura, ganhar conquistas, subir de nível e em outros momentos. No silencioso, pode não tocar.</small></div><input type="checkbox" id="pf-som" role="switch"></label>
+      <label class="cfg-r cfg-h cfg-sw"><i class="ci" style="--ic:#f2609f"><svg id="som-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="#fff"/><g id="som-on" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M16 9.5a3.5 3.5 0 0 1 0 5"/><path d="M18.5 7a7 7 0 0 1 0 10"/></g><g id="som-off" hidden stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M16 9.5l5 5M21 9.5l-5 5"/></g></svg></i><div><b>Sons do app</b><small>Ao concluir a leitura, ganhar conquistas, subir de nível e em outros momentos. No silencioso, o celular pode calar estes sons.</small></div><input type="checkbox" id="pf-som" role="switch"></label>
+      <div class="cfg-r som-t" id="som-t"><button class="btn line" id="som-tt" type="button">Testar os sons</button><small id="som-tn" role="status"></small></div>
     </div>
     <p class="msec">Privacidade</p>
     <div class="card cfg-g">
@@ -1735,6 +1737,8 @@ const SG_PH={sugestao:'Qual é a sua ideia para o app?',problema:'O que acontece
 const sgOpen=new Set();
 function sgCnt(){const t=$('sg-x'),n=t.value.length,c=$('sg-c');c.textContent=n.toLocaleString('pt-BR')+' / 1.500';c.classList.toggle('lim',n>=1400);$('sg-go').disabled=sgBusy||t.value.trim().length<3;t.style.height='auto';t.style.height=Math.min(320,Math.max(96,t.scrollHeight+4))+'px'}
 let sgTipo='sugestao',sgBusy=false;
+/* sugestão de personagem: psNm tira acentos e maiúsculas; psDe devolve o nome sugerido, ou '' se a mensagem é outra */
+const PS_TX='Personagem que não encontrei na lista: ',psNm=x=>String(x||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/\s+/g,' ').trim(),psDe=x=>String(x||'').startsWith(PS_TX)?psNm(String(x).slice(PS_TX.length)):'';
 const sgHist=()=>{try{const h=JSON.parse(localStorage.getItem('cig-sug')||'[]');return Array.isArray(h)?h:[]}catch(e){return []}};
 const sgFull=()=>{const f=String(S.prof.full||'').trim();return f.split(/\s+/).length>=2?f:''};
 const aparelhoNm=()=>{const ua=navigator.userAgent;return /iPhone|iPad/.test(ua)?'iPhone':/Android/.test(ua)?'Android':'Computador'};
@@ -1759,14 +1763,17 @@ $('sg-hist').addEventListener('click',e=>{const b=e.target.closest('[data-sgo]')
 function fxMsg(){try{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return false}catch(e){}const o=document.createElement('div');o.className='fxd';o.setAttribute('aria-hidden','true');let r='';for(let k=0;k<12;k++)r+=`<i style="--a:${k*30}deg;--c:${['var(--hot)','var(--sun)','#3fb37f'][k%3]}"></i>`;o.innerHTML=`<div class="fxc">${r}<svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="24"/><path d="M15 27l7 7 15-16"/></svg></div><b>Enviada ao suporte</b><small>O suporte do Connect in God vai ler a sua mensagem.</small>`;document.body.appendChild(o);setTimeout(()=>o.remove(),1900);return true}
 $('sg-go').onclick=async()=>{if(sgBusy)return;const x=$('sg-x').value.trim(),full=sgFull();
   if(!full)return rSug();if(x.length<3)return toast('Escreva sua mensagem antes de enviar.');
-  const F=FB();if(!F||!fbUser)return toast('Sem conexão com o servidor. Verifique a internet e tente de novo.');
-  sgBusy=true;const b=$('sg-go');b.disabled=true;b.textContent='Enviando…';
-  const d={uid:fbUser.uid,nome:full.slice(0,60),apelido:String(S.prof.name||'').trim().slice(0,30),tipo:sgTipo,texto:x.slice(0,1500),at:Date.now(),aparelho:aparelhoNm(),versao:String(APP_V).slice(0,20),status:'nova'};
+  const b=$('sg-go');b.disabled=true;b.textContent='Enviando…';const r=await sgEnvia(sgTipo,x);b.textContent='Enviar';sgCnt();if(r!=='ok')return;
+  $('sg-x').value='';sgTipo='sugestao';rSug();SOM.play('envio');if(!fxMsg())toast('Mensagem enviada ao suporte do Connect in God.')};
+/* grava a mensagem em feedback; usado pelo suporte e pela sugestão de personagem. Devolve 'ok' ou mostra o motivo */
+async function sgEnvia(tipo,texto){const full=sgFull(),F=FB();if(!F||!fbUser){toast('Sem conexão com o servidor. Verifique a internet e tente de novo.');return 'rede'}
+  sgBusy=true;
+  const d={uid:fbUser.uid,nome:full.slice(0,60),apelido:String(S.prof.name||'').trim().slice(0,30),tipo,texto:texto.slice(0,1500),at:Date.now(),aparelho:aparelhoNm(),versao:String(APP_V).slice(0,20),status:'nova'};
   let ok=false;try{ok=await Promise.race([F.setDoc(F.doc(F.collection(F.fs,'feedback')),d).then(()=>true),new Promise(r=>setTimeout(()=>r(false),12000))])}catch(e){ok=false}
-  sgBusy=false;b.textContent='Enviar';sgCnt();
-  if(!ok)return toast('Não foi possível enviar agora. Verifique a internet e tente de novo.');
-  const h=sgHist();h.push({t:sgTipo,x:d.texto,at:d.at});try{localStorage.setItem('cig-sug',JSON.stringify(h.slice(-30)))}catch(e){}
-  $('sg-x').value='';sgTipo='sugestao';rSug();sgFetch(true);SOM.play('envio');if(!fxMsg())toast('Mensagem enviada ao suporte do Connect in God.')};
+  sgBusy=false;
+  if(!ok){toast('Não foi possível enviar agora. Verifique a internet e tente de novo.');return 'erro'}
+  const h=sgHist();h.push({t:tipo,x:d.texto,at:d.at});try{localStorage.setItem('cig-sug',JSON.stringify(h.slice(-30)))}catch(e){}
+  sgFetch(true);return 'ok'}
 let mgF='nova',mgRows=[];
 /* respostas (19/12/2026): o Roger responde a mensagem; a resposta fica no próprio documento (resp, respAt) e a pessoa vê em Enviar sugestão */
 function mgRespHTML(r,extra=''){const id=esc(r.id);return `<div class="mgr" data-mgw="${id}">${r.resp?`<div class="mgr-t"><small>Sua resposta · ${esc(quando(r.respAt))}</small><p>${esc(r.resp)}</p></div>`:''}<div class="mgr-b"><button class="btn mgr-o t-${SG_T[r.tipo]?r.tipo:'elogio'}" data-mgr="${id}" type="button">${r.resp?'Editar resposta':'Responder'}</button>${extra}</div><div class="mgr-f" hidden><textarea maxlength="1500" rows="4" placeholder="Escreva sua resposta para ${esc((r.apelido||r.nome||'a pessoa').split(' ')[0])}">${esc(r.resp||'')}</textarea><div class="row" style="gap:8px"><button class="btn line" data-mgc="${id}" type="button" style="flex:1;min-height:44px;font-size:14px;color:var(--mute)">Cancelar</button><button class="btn hot" data-mgs="${id}" type="button" style="flex:1;min-height:44px;font-size:14px">Enviar resposta</button></div><p class="lbl" style="margin:6px 0 0">Só ${esc((r.apelido||r.nome||'a pessoa').split(' ')[0])} vê a resposta, no app, em Fale com o suporte.</p></div></div>`}
@@ -1789,16 +1796,20 @@ const MG_IC={sugestao:'<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.8 10.6c.6.6.8 1
 const mgSvg=k=>`<svg viewBox="0 0 24 24" aria-hidden="true">${MG_IC[k]}</svg>`;
 const mgNome=r=>{const p=String(r.nome||'Sem nome').trim().split(/\s+/);return p.length>2?p[0]+' '+p[p.length-1]:p.join(' ')};
 /* caixa de mensagens (21/12/2026, pedido do Roger): lista compacta que abre ao tocar, filtro por tipo e ações numa linha só */
+/* personagens mais pedidos: junta as sugestões de todas as abas e conta pessoas diferentes */
+function mgPers(){const m=new Map();mgRows.forEach(r=>{const k=psDe(r.texto);if(!k)return;const o=m.get(k)||{n:String(r.texto).slice(PS_TX.length).trim(),u:new Set()};o.u.add(r.uid||r.id);m.set(k,o)});
+  const L=[...m.values()].sort((a,b)=>b.u.size-a.u.size||a.n.localeCompare(b.n));return `<div class="card mg-ps"><b>Personagens mais pedidos</b><small>Todas as sugestões, também as lidas e arquivadas.</small>${L.map(o=>`<div><span>${esc(o.n)}</span><i>${o.u.size} ${o.u.size===1?'pessoa':'pessoas'}</i></div>`).join('')}</div>`}
 function rMsg(){const L=$('mg-list'),st=r=>r.status||'nova',cnt=k=>mgRows.filter(r=>st(r)===k).length,tp=r=>SG_T[r.tipo]?r.tipo:'sugestao';mgBadgeSet();
   const lab={nova:'Novas',lida:'Lidas',arquivada:'Arquivadas'};document.querySelectorAll('#mg-f button').forEach(b=>{const n=cnt(b.dataset.mf);b.classList.toggle('on',b.dataset.mf===mgF);b.innerHTML=lab[b.dataset.mf]+(n?`<i>${n}</i>`:'')});
   const all=mgRows.filter(r=>st(r)===mgF),tps=Object.keys(SG_T).filter(k=>all.some(r=>tp(r)===k)),sr=mgF==='lida'?all.filter(r=>!r.resp).length:0;
-  const ch=[['','Todas',all.length],...(sr&&sr<all.length?[['sr','Sem resposta',sr]]:[]),...(tps.length>1?tps.map(k=>[k,SG_T[k],all.filter(r=>tp(r)===k).length]):[])];
+  const pe=all.filter(r=>psDe(r.texto)).length;
+  const ch=[['','Todas',all.length],...(pe?[['pe','Personagens',pe]]:[]),...(sr&&sr<all.length?[['sr','Sem resposta',sr]]:[]),...(tps.length>1?tps.map(k=>[k,SG_T[k],all.filter(r=>tp(r)===k).length]):[])];
   if(!ch.some(c=>c[0]===mgTp))mgTp='';$('mg-tp').hidden=ch.length<2;$('mg-tp').innerHTML=ch.map(([k,l,n])=>`<button type="button" class="${k===mgTp?'on':''}" data-mt="${k}">${l} <i>${n}</i></button>`).join('');
-  const rows=all.filter(r=>!mgTp||(mgTp==='sr'?!r.resp:tp(r)===mgTp));
+  const rows=all.filter(r=>!mgTp||(mgTp==='sr'?!r.resp:mgTp==='pe'?psDe(r.texto):tp(r)===mgTp));
   if(!rows.length){L.innerHTML=`<div class="mg-vz">${mgSvg(mgF==='nova'?'lida':'arquivada')}<b>${mgF==='nova'?'Tudo em dia':mgF==='lida'?'Nenhuma mensagem lida':'Nenhuma mensagem arquivada'}</b><span>${mgF==='nova'?'Nenhuma mensagem nova.':mgF==='lida'?'As mensagens que você ler aparecem aqui.':'As mensagens que você arquivar aparecem aqui.'}</span></div>`;return}
-  L.innerHTML=rows.map(r=>{const s=st(r),t=tp(r),id=esc(r.id),o=mgOpen.has(r.id)||(rows.length===1&&s==='nova'&&!mgOpen.has('-'+r.id));
+  L.innerHTML=(mgTp==='pe'?mgPers():'')+rows.map(r=>{const s=st(r),t=tp(r),id=esc(r.id),o=mgOpen.has(r.id)||(rows.length===1&&s==='nova'&&!mgOpen.has('-'+r.id));
     const ac=(s==='nova'?[['lida','Lida'],['arquivada','Arquivar']]:s==='lida'?[['nova','Não lida'],['arquivada','Arquivar']]:[['lida','Desarquivar']]).map(([a,l])=>`<button class="mg-a" type="button" data-mga="${a}" data-mgi="${id}">${mgSvg(a)}${l}</button>`).join('');
-    return `<article class="mg-i${o?' open':''}${s==='nova'?' new':''}" style="--t:var(--mt-${t})"><button type="button" class="mg-h" data-mgo="${id}" aria-expanded="${o}"><span class="mg-av">${avHtml(r)}<em>${mgSvg(t)}</em></span><span class="mg-m"><b>${esc(mgNome(r))}</b><small><u>${esc(SG_T[t])}</u> · ${esc(quando(r.at))}</small></span>${r.resp?'<span class="mg-ok">Respondida</span>':''}<svg class="mg-ch" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg><span class="mg-p">${esc(r.texto||'')}</span></button><div class="mg-d"${o?'':' hidden'}><p class="mgc">${esc(r.texto||'')}</p><p class="mg-inf">${esc(r.nome||'Sem nome')}${r.apelido?` · apelido: ${esc(r.apelido)}`:''} · ${esc(r.aparelho||'–')}</p>${mgExtra(r)}${mgRespHTML(r,ac)}${s==='arquivada'?`<button class="mg-x" type="button" data-mgx="${id}">Apagar mensagem</button>`:''}</div></article>`}).join('');
+    return `<article class="mg-i${o?' open':''}${s==='nova'?' new':''}" style="--t:var(--mt-${t})"><button type="button" class="mg-h" data-mgo="${id}" aria-expanded="${o}"><span class="mg-av">${avHtml(r)}<em>${mgSvg(t)}</em></span><span class="mg-m"><b>${esc(mgNome(r))}</b><small><u>${psDe(r.texto)?'Personagem':esc(SG_T[t])}</u> · ${esc(quando(r.at))}</small></span>${r.resp?'<span class="mg-ok">Respondida</span>':''}<svg class="mg-ch" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg><span class="mg-p">${esc(r.texto||'')}</span></button><div class="mg-d"${o?'':' hidden'}><p class="mgc">${esc(r.texto||'')}</p><p class="mg-inf">${esc(r.nome||'Sem nome')}${r.apelido?` · apelido: ${esc(r.apelido)}`:''} · ${esc(r.aparelho||'–')}</p>${mgExtra(r)}${mgRespHTML(r,ac)}${s==='arquivada'?`<button class="mg-x" type="button" data-mgx="${id}">Apagar mensagem</button>`:''}</div></article>`}).join('');
   L.querySelectorAll('[data-mga]').forEach(b=>b.onclick=async()=>{const F=FB(),id=b.dataset.mgi,a=b.dataset.mga;b.disabled=true;
     try{const ok=await Promise.race([F.setDoc(F.doc(F.fs,'feedback',id),{status:a},{merge:true}).then(()=>true),new Promise(r=>setTimeout(()=>r(false),10000))]);if(!ok)throw 0;const r=mgRows.find(x=>x.id===id);if(r)r.status=a;rMsg()}catch(e){b.disabled=false;toast('Não foi possível atualizar a mensagem.')}});
   L.querySelectorAll('[data-mgx]').forEach(b=>b.onclick=()=>modal('cf_mensagem','Apagar esta mensagem?','A mensagem será apagada para sempre.','Apagar',async()=>{const F=FB(),id=b.dataset.mgx;try{await F.deleteDoc(F.doc(F.fs,'feedback',id));mgRows=mgRows.filter(x=>x.id!==id);rMsg();toast('Mensagem apagada')}catch(e){toast('Não foi possível apagar.')}},true));}
@@ -2098,10 +2109,20 @@ function setReadL(L,v,f){
   if(Q.length)setTimeout(()=>celebrate(Q),350);
 }
 const CQ=[];let cqOn=false;
-/* ---------- sons (gerados no próprio app, sem arquivos) ---------- */
-const SOM=(()=>{let ac=null;
-  const ctx=()=>{if(!ac){const A=window.AudioContext||window.webkitAudioContext;if(!A)return null;ac=new A()}if(ac.state!=='running')ac.resume().catch(()=>{});return ac};
+/* ---------- sons (gerados no próprio app, sem arquivos) ----------
+   22/12/2026: no iPhone, o AudioContext fica mudo depois que o app vai para segundo plano, da voz do Ouvir, de vídeo ou de ligação; às vezes diz
+   'running' e não sai som (WebKit 291892, 263627, 283419). Por isso ele não é mais reaproveitado: fecha ao sair do app e, quando fica suspeito
+   (velho), o próximo toque da pessoa cria outro. Som pedido com o áudio ainda acordando espera em pend por até 1,5 s, para não tocar atrasado. */
+const SOM=(()=>{let ac=null,velho=false,ult=0,pend=null,vig=0;
+  const A=window.AudioContext||window.webkitAudioContext,ja=()=>performance.now();
   const on=()=>S.prof.som!==false;
+  const solta=()=>{const c=ac,p=pend;if(!p||!c||c.state!=='running')return;pend=null;if(ja()-p.t<1500)try{P[p.k](c)}catch(e){}};
+  const acorda=c=>{try{const r=c.resume();if(r&&r.then)r.then(solta).catch(()=>{})}catch(e){}};
+  const fecha=()=>{const c=ac;ac=null;velho=false;clearTimeout(vig);if(!c)return;c.onstatechange=null;try{const r=c.close&&c.close();if(r&&r.catch)r.catch(()=>{})}catch(e){}};
+  const novo=()=>{fecha();if(!A)return null;try{ac=new A()}catch(e){ac=null;return null}const c=ac;c.onstatechange=solta;
+    try{const b=c.createBuffer(1,1,22050),x=c.createBufferSource();x.buffer=b;x.connect(c.destination);x.start(0)}catch(e){}if(c.state!=='running')acorda(c);return c};
+  /* confere, meio segundo depois do toque, se o áudio acordou e se o relógio dele anda */
+  const vigia=()=>{const c=ac;if(!c)return;const t0=c.currentTime;clearTimeout(vig);vig=setTimeout(()=>{if(ac===c&&!document.hidden&&(c.state!=='running'||c.currentTime===t0))velho=true},500)};
   const tone=(c,f,t,d,type='sine',g=.18,f2=null)=>{const o=c.createOscillator(),v=c.createGain();o.type=type;o.frequency.setValueAtTime(f,c.currentTime+t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,c.currentTime+t+d);v.gain.setValueAtTime(0,c.currentTime+t);v.gain.linearRampToValueAtTime(g,c.currentTime+t+.012);v.gain.exponentialRampToValueAtTime(.0008,c.currentTime+t+d);o.connect(v).connect(c.destination);o.start(c.currentTime+t);o.stop(c.currentTime+t+d+.05)};
   const sw=(c,t,d,g=.06)=>{const n=c.createBuffer(1,Math.floor(c.sampleRate*d),c.sampleRate),a=n.getChannelData(0);for(let i=0;i<a.length;i++)a[i]=(Math.random()*2-1)*(1-i/a.length);const b=c.createBufferSource(),fl=c.createBiquadFilter(),v=c.createGain();b.buffer=n;fl.type='bandpass';fl.frequency.setValueAtTime(900,c.currentTime+t);fl.frequency.linearRampToValueAtTime(3200,c.currentTime+t+d);v.gain.value=g;b.connect(fl).connect(v).connect(c.destination);b.start(c.currentTime+t)};
   const P={
@@ -2118,8 +2139,12 @@ const SOM=(()=>{let ac=null;
       const b=c.createBufferSource(),hp=c.createBiquadFilter(),bp=c.createBiquadFilter(),v=c.createGain();b.buffer=n;hp.type='highpass';hp.frequency.value=650;bp.type='bandpass';bp.Q.value=1.2;bp.frequency.setValueAtTime(1400,t0);bp.frequency.linearRampToValueAtTime(2600,t0+d);v.gain.value=.3;
       b.connect(hp).connect(bp).connect(v).connect(c.destination);b.start(t0)}
   };
-  let mudo=false;const unlock=()=>{if(!on())return;const c=ctx();if(c&&!mudo){try{const b=c.createBuffer(1,1,22050),s=c.createBufferSource();s.buffer=b;s.connect(c.destination);s.start(0);mudo=true}catch(e){}}};['touchstart','touchend','pointerdown','pointerup','click','keydown'].forEach(e=>document.addEventListener(e,unlock,{passive:true}));document.addEventListener('visibilitychange',()=>{if(!document.hidden&&ac&&ac.state!=='running')ac.resume().catch(()=>{})});
-  return {play:k=>{try{if(!on())return;const c=ctx();if(c&&P[k])P[k](c)}catch(e){}},P};
+  /* só eventos que o iPhone aceita como toque da pessoa; na captura, para vir antes do botão tocado */
+  const toque=()=>{const t=ja(),parado=t-ult;ult=t;if(!on())return;if(!ac||velho||ac.state==="closed"||parado>15000)novo();else if(ac.state!=='running')acorda(ac);vigia()};
+  ['touchend','pointerup','click','keydown'].forEach(e=>document.addEventListener(e,toque,{passive:true,capture:true}));
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)fecha()});window.addEventListener('pagehide',fecha);
+  const renova=()=>{velho=true};window.addEventListener('focus',renova);['play','pause','ended'].forEach(e=>document.addEventListener(e,renova,true));
+  return {play:k=>{try{if(!on()||!P[k])return;let c=ac;if(!c||c.state==='closed')c=novo();if(!c)return;if(c.state==='running')P[k](c);else{pend={k,t:ja()};acorda(c)}}catch(e){}},renova,P};
 })();
 function nextC(){const x=CQ.shift();if(!x){cqOn=false;return}cqOn=true;SOM.play(/subiu de nível/.test(x[1])?'nivel':'conquista');modalSvg(x[0],x[1],x[2],x[3],()=>setTimeout(nextC,250))}
 function celebrate(Q){Q.forEach(x=>CQ.push(x));if(!cqOn)nextC()}
@@ -2320,7 +2345,7 @@ function gtBtn(){const b=$('sh-done');if(shDay===null)return;if(shLido()){b.text
   else if(!GT.fim)t='Leia até o fim para concluir';
   else{const f=gtMin()-gtNow();if(f>0)t=`Concluir em ${mmss(f)}`;else off=false}
   b.textContent=t;b.classList.toggle('off',off)}
-$('sh-done').onclick=()=>{if(shLido()){const d0=shDay;return modal('cf_leitura','Desmarcar esta leitura?','Ela deixa de contar na sua sequência e no seu XP. Depois você pode concluir de novo.','Desmarcar',()=>{if(shDay!==d0||!shLido())return;if(shCs)ajMark(false);else setReadL(shIds||[shDay],false);gtBtn();toast('Leitura desmarcada')},'Cancelar')}else{const w=gtWhy();if(w)return toast(w);let d0=[];try{d0=doneBooks()}catch(e){}if(shCs)ajMark(true);else setReadL(shIds||[shDay],true);if(shLido()){let nv=[];try{const d1=doneBooks();nv=d1.map((x,b)=>x&&!d0[b]?b:-1).filter(b=>b>=0)}catch(e){}fxDone(nv)}}gtBtn()};
+$('sh-done').onclick=()=>{if(shLido()){const d0=shDay;return modal('cf_leitura','Desmarcar esta leitura?','Ela deixa de contar na sua sequência e no seu XP. Depois você pode concluir de novo.','Desmarcar',()=>{if(shDay!==d0||!shLido())return;if(shCs)ajMark(false);else setReadL(shIds||[shDay],false);gtBtn();toast('Leitura desmarcada')},'Cancelar')}else{const w=gtWhy();if(w)return toast(w);if(OU.on)ouStop();let d0=[];try{d0=doneBooks()}catch(e){}if(shCs)ajMark(true);else setReadL(shIds||[shDay],true);if(shLido()){let nv=[];try{const d1=doneBooks();nv=d1.map((x,b)=>x&&!d0[b]?b:-1).filter(b=>b>=0)}catch(e){}fxDone(nv)}}gtBtn()};
 function fxDone(nv){try{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return}catch(e){}const o=document.createElement('div');o.className='fxd';o.setAttribute('aria-hidden','true');let r='';for(let k=0;k<12;k++)r+=`<i style="--a:${k*30}deg;--c:${['var(--hot)','var(--sun)','#3fb37f'][k%3]}"></i>`;o.innerHTML=`<div class="fxc">${r}<svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="24"/><path d="M15 27l7 7 15-16"/></svg></div><b>Leitura concluída</b>${nv&&nv.length?`<small>Selo conquistado: ${nv.map(b=>esc(NAMES[b])).join(', ')}</small>`:''}`;document.body.appendChild(o);setTimeout(()=>o.remove(),nv&&nv.length?2300:1500)}
 const LEIA='Leia até o fim e toque em "Concluí esta leitura".';
 /* ouvir a leitura (19/12/2026, pedido do Roger): voz do próprio aparelho (speechSynthesis), só na Bíblia Livre.
@@ -2356,7 +2381,7 @@ function rVz(){const c=$('vz-card');if(!c)return;if(!ouOk()){c.hidden=true;retur
   const vzIOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
   if(vzIOS){$('vz-hs').textContent='Por que não aparecem outras vozes?';$('vz-ajuda').innerHTML='<p>No iPhone e no iPad, a Apple só libera para apps da web, como este, as vozes que já vêm no aparelho. As vozes baixadas em Ajustes (inclusive as Aprimoradas e Premium) e as vozes da Siri não aparecem aqui, mesmo depois de instaladas. Isso é uma limitação do próprio iPhone, e não do app.</p><p>Por isso, use uma das vozes desta lista. Toque em Testar para ouvir cada uma e escolher a que soa melhor para você.</p>'}
   else{$('vz-hs').textContent=L.length<=1?'Como ter outras vozes em português':'Quer outra voz?';$('vz-ajuda').innerHTML='<ol><li>Abra as <b>Configurações</b> do celular e procure por <b>Saída de texto para fala</b> (ou "conversão de texto em voz").</li><li>No serviço do Google, toque em <b>Instalar dados de voz</b> › <b>Português (Brasil)</b> e baixe as vozes. Use o Wi-Fi.</li><li>Feche o app e abra de novo. As vozes novas aparecem nesta lista.</li></ol><p>Os nomes dos menus mudam um pouco conforme a marca do celular.</p>'}}
-function vzTesta(id){try{speechSynthesis.cancel()}catch(e){}const v=id?vzLista().find(x=>x.voiceURI===id):ouVoz();const u=new SpeechSynthesisUtterance('No princípio criou Deus os céus e a terra.');u.lang=v?v.lang:'pt-BR';if(v)u.voice=v;u.rate=ouR;speechSynthesis.speak(u)}
+function vzTesta(id){try{speechSynthesis.cancel()}catch(e){}const v=id?vzLista().find(x=>x.voiceURI===id):ouVoz();const u=new SpeechSynthesisUtterance('No princípio criou Deus os céus e a terra.');u.lang=v?v.lang:'pt-BR';if(v)u.voice=v;u.rate=ouR;u.onend=u.onerror=()=>SOM.renova();speechSynthesis.speak(u)}
 document.addEventListener('click',e=>{const s=e.target.closest('[data-vz]'),t=e.target.closest('[data-vzt]'),h=e.target.closest('#vz-hd');
   if(h){const ab=h.getAttribute('aria-expanded')!=='true';h.setAttribute('aria-expanded',ab);$('vz-bx').hidden=!ab;return}
   if(s){const id=s.dataset.vz;try{id?localStorage.setItem('cig-ou-vz',id):localStorage.removeItem('cig-ou-vz')}catch(e){}OU.v=null;rVz();if(OU.on&&OU.play)ouFala();toast('Voz do narrador escolhida')}
@@ -2385,10 +2410,10 @@ function ouFala(){const g=++OU.g,it=OU.q[OU.i];if(!it)return ouFim();ouMarca();o
   u.onerror=e=>{if(g!==OU.g||!OU.play||/interrupted|canceled/.test(e.error||''))return;OU.play=false;ouSolta();ouUi();toast('O áudio parou. Toque no play para continuar.')};
   const go=()=>{if(g===OU.g&&OU.play)speechSynthesis.speak(u)};
   if(speechSynthesis.speaking||speechSynthesis.pending){speechSynthesis.cancel();setTimeout(go,80)}else go()}
-function ouFim(){OU.play=false;OU.g++;mfOu(false);ouSolta();if(OU.cur)OU.cur.classList.remove('ou-cur');OU.cur=null;OU.i=OU.q.length;ouUi();
+function ouFim(){SOM.renova();OU.play=false;OU.g++;mfOu(false);ouSolta();if(OU.cur)OU.cur.classList.remove('ou-cur');OU.cur=null;OU.i=OU.q.length;ouUi();
   if(shDay!==null){$('sh-done').scrollIntoView({block:'center',behavior:'smooth'});setTimeout(()=>{gtFim();gtBtn()},700);if(!shLido())toast('Fim da leitura. Toque em "Concluí esta leitura".')}
   else if(chB!==null)$('sh-chnav').scrollIntoView({block:'center',behavior:'smooth'})}
-function ouPausa(){OU.play=false;OU.g++;mfOu(false);try{speechSynthesis.cancel()}catch(e){}ouSolta();ouUi()}
+function ouPausa(){SOM.renova();OU.play=false;OU.g++;mfOu(false);try{speechSynthesis.cancel()}catch(e){}ouSolta();ouUi()}
 function ouToca(){if(OU.i>=OU.q.length)OU.i=0;OU.play=true;mfOu(true);ouLock();ouFala()}
 function ouStop(){if(!OU.on)return;ouPausa();if(OU.cur)OU.cur.classList.remove('ou-cur');OU.cur=null;OU.on=false;OU.q=[];ouUi()}
 function ouGo(){if(trCur()==='kja'&&!OU_KJA)return toast('O áudio usa a Bíblia Livre. Para ouvir, troque a tradução para Bíblia Livre no alto da leitura.');
@@ -2421,8 +2446,8 @@ const MF_T=[['amanhecer','Amanhecer','Piano e cordas'],['quietude','Quietude','T
 const MF={on:false,id:'',a:null,load:false,ouv:false,saiu:false,fd:0};
 const mfNome=id=>(MF_T.find(t=>t[0]===id)||MF_T[0])[1];
 function mfEl(){if(MF.a)return MF.a;const a=new Audio();a.loop=true;a.preload='auto';a.setAttribute('playsinline','');
-  a.addEventListener('playing',()=>{MF.load=false;mfUi()});a.addEventListener('waiting',()=>{if(MF.on){MF.load=true;mfUi()}});
-  a.addEventListener('pause',()=>mfUi());
+  a.addEventListener('playing',()=>{SOM.renova();MF.load=false;mfUi()});a.addEventListener('waiting',()=>{if(MF.on){MF.load=true;mfUi()}});
+  a.addEventListener('pause',()=>{SOM.renova();mfUi()});
   a.addEventListener('error',()=>{if(!MF.on)return;MF.on=false;MF.load=false;mfUi();toast('Não foi possível tocar o fundo instrumental agora. Verifique sua conexão.')});
   return MF.a=a}
 function mfFade(to,ms,fim){const a=MF.a;if(!a)return fim&&fim();const g=++MF.fd,v0=a.volume,t0=performance.now();
@@ -3928,7 +3953,7 @@ async function il3dAbre(){const il=ilAtual,D=il&&IL_3D[il.id];if(!D)return;const
   window.CIG3D={tema:document.documentElement.dataset.theme||'',versos:vs,credito:vs?KJA_CR.replace('&amp;','&'):'',pronto(){if(n!==il3dN)return;clearTimeout(il3dT);il3dMsg('')},falhou:falha,fecha:il3dFecha};
   const f=document.createElement('iframe');f.title=`${ilG(il,'t')} em 3D`;f.src=`${D.src}?v=${APP_V}`;$('il-3f').appendChild(f);
   clearTimeout(il3dT);il3dT=setTimeout(()=>falha('rede'),30000)}
-function il3dFecha(){il3dN++;clearTimeout(il3dT);const f=$('il-3f').querySelector('iframe');try{f&&f.contentWindow.fim3d&&f.contentWindow.fim3d()}catch(e){}$('il-3f').innerHTML='';il3dMsg('');window.CIG3D=null;$('il-3d').classList.remove('on');const b=$('il-3b');if(b)b.focus({preventScroll:true})}
+function il3dFecha(){SOM.renova();il3dN++;clearTimeout(il3dT);const f=$('il-3f').querySelector('iframe');try{f&&f.contentWindow.fim3d&&f.contentWindow.fim3d()}catch(e){}$('il-3f').innerHTML='';il3dMsg('');window.CIG3D=null;$('il-3d').classList.remove('on');const b=$('il-3b');if(b)b.focus({preventScroll:true})}
 $('il-3x').onclick=il3dFecha;
 $('il-3w').addEventListener('click',e=>{const b=e.target.closest('[data-il3]');if(b)b.dataset.il3==='r'?il3dAbre():il3dFecha()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('il-3d').classList.contains('on'))il3dFecha()});
@@ -4475,7 +4500,7 @@ function persSVG(k){const c=PERS.find(x=>x[0]===k);if(!c)return '';const[,,sx,sk
  const crown=cr?`<path d="M28 16l4 6 4-8 4 8 4-8 4 8 4-6-2 10H30z" fill="#ffc83a" stroke="#c9821f" stroke-width="1.5" stroke-linejoin="round"/>`:'';
  return `<svg viewBox="0 0 84 96" aria-hidden="true"><path d="M12 96c0-22 12-38 28-38s28 16 28 38z" fill="${rb}"/><path d="M30 60l10 14 10-14" fill="none" stroke="${sh}" stroke-width="4" stroke-linejoin="round"/>${veil}${hairBack}<circle cx="40" cy="31" r="14" fill="${sk}"/>${hairTop}${beard}<circle cx="35" cy="31" r="1.7" fill="#1d1724"/><circle cx="45" cy="31" r="1.7" fill="#1d1724"/><path d="M36 37c2 2 6 2 8 0" fill="none" stroke="#1d1724" stroke-width="1.4" stroke-linecap="round"/>${crown}${PERS_IT[it]||''}</svg>`}
 
-$('pf-pers-sel').innerHTML+=[['m','Homens'],['f','Mulheres']].map(([g,l])=>`<optgroup label="${l}">${PERS.filter(c=>c[2]===g).map(c=>`<option value="${c[0]}">${c[1]}</option>`).join('')}</optgroup>`).join('');
+$('pf-pers-sel').innerHTML+=[['m','Homens'],['f','Mulheres']].map(([g,l])=>`<optgroup label="${l}">${PERS.filter(c=>c[2]===g).map(c=>`<option value="${c[0]}">${c[1]}</option>`).join('')}</optgroup>`).join('')+'<optgroup label="Não encontrou?"><option value="__sug">Sugerir outro personagem</option></optgroup>';
 function persNome(k){const c=PERS.find(x=>x[0]===k);return c?c[1]:''}
 function rPers(){rPfAb();const k=S.prof.pers,e=$('pf-pers');if(!k||!persNome(k)){e.hidden=true;e.innerHTML='';return}e.hidden=false;e.innerHTML=persSVG(k)+`<small>${esc(persNome(k))}</small>`}
 /* Perfil organizado (19/12/2026): "Sobre mim" mostra versículo de vida, personagem e batismo; a edição fica em seções que abrem uma de cada vez */
@@ -4489,7 +4514,7 @@ function rPfAb(){const k=S.prof.pers,pn=persNome(k),b=/^\d{4}-\d{2}-\d{2}$/.test
   Object.entries(sm).forEach(([i,t])=>{const e=$(i);if(e)e.textContent=t})}
 $('pf-ab').addEventListener('click',e=>{const b=e.target.closest('[data-pfx]');if(!b)return;const d=document.querySelectorAll('.pfx')[+b.dataset.pfx-1];if(d){d.open=true;d.scrollIntoView({behavior:'smooth',block:'center'})}});
 document.querySelectorAll('.pfx').forEach(d=>d.addEventListener('toggle',()=>{if(d.open)document.querySelectorAll('.pfx').forEach(o=>{if(o!==d)o.open=false})}));
-function rProf(){temaAp();document.documentElement.style.setProperty('--rfs',(S.prof.fs||18)+'px');$('fs-prev').style.fontSize=(S.prof.fs||18)+'px';if(document.activeElement!==$('pf-bat'))$('pf-bat').value=S.prof.bat||'';const L=S.prof.life;$('pf-life').innerHTML=L?`<div class="life"><small>Meu versículo de vida · ${NAMES[L.b]} ${L.c}:${L.n}${L.tr==='kja'?' · KJA':''}</small><p>${esc(L.t)}</p><div class="row" style="gap:8px"><button class="btn hot pfb" id="life-card" type="button">Criar card</button><button class="pfl" data-lp="1" type="button">Trocar versículo</button></div></div>`:`<div class="life"><small>Meu versículo de vida</small><p style="font-style:normal;font-family:Outfit,sans-serif;font-size:15px">Escolha o versículo que marca a sua vida com Deus.</p><button class="btn hot" data-lp="1" style="min-height:42px">Escolher versículo</button></div>`;avatar($('tav'));$('tav').style.setProperty('--lvc',(LVS[lvOf(xpTot())]||LVS[0])[0]);avatar($('pf'));rPfHd();const n=nm()||acName;{const H=new Date().getHours(),g=H<5?'Boa noite':H<12?'Bom dia':H<18?'Boa tarde':'Boa noite';$('hello').innerHTML=`<b>${g}${n?', '+esc(n):''}!</b><small>${new Date().toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'})}</small>`;}if(document.activeElement!==$('pf-name'))$('pf-name').value=S.prof.name||'';if(document.activeElement!==$('pf-full'))$('pf-full').value=S.prof.full||'';if(!$('pf-gn')._ed)gnSet('pf-gn',S.prof.genero||'');if(document.activeElement!==$('pf-user')&&!$('pf-user')._ed)$('pf-user').value=S.prof.user||'';if(document.activeElement!==$('pf-pers-sel'))$('pf-pers-sel').value=S.prof.pers||'';if(document.activeElement!==$('pf-pers-w'))$('pf-pers-w').value=S.prof.persW||'';$('pf-som').checked=S.prof.som!==false;$('som-on').hidden=S.prof.som===false;$('som-off').hidden=S.prof.som!==false;rPers()}
+function rProf(){temaAp();document.documentElement.style.setProperty('--rfs',(S.prof.fs||18)+'px');$('fs-prev').style.fontSize=(S.prof.fs||18)+'px';if(document.activeElement!==$('pf-bat'))$('pf-bat').value=S.prof.bat||'';const L=S.prof.life;$('pf-life').innerHTML=L?`<div class="life"><small>Meu versículo de vida · ${NAMES[L.b]} ${L.c}:${L.n}${L.tr==='kja'?' · KJA':''}</small><p>${esc(L.t)}</p><div class="row" style="gap:8px"><button class="btn hot pfb" id="life-card" type="button">Criar card</button><button class="pfl" data-lp="1" type="button">Trocar versículo</button></div></div>`:`<div class="life"><small>Meu versículo de vida</small><p style="font-style:normal;font-family:Outfit,sans-serif;font-size:15px">Escolha o versículo que marca a sua vida com Deus.</p><button class="btn hot" data-lp="1" style="min-height:42px">Escolher versículo</button></div>`;avatar($('tav'));$('tav').style.setProperty('--lvc',(LVS[lvOf(xpTot())]||LVS[0])[0]);avatar($('pf'));rPfHd();const n=nm()||acName;{const H=new Date().getHours(),g=H<5?'Boa noite':H<12?'Bom dia':H<18?'Boa tarde':'Boa noite';$('hello').innerHTML=`<b>${g}${n?', '+esc(n):''}!</b><small>${new Date().toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'})}</small>`;}if(document.activeElement!==$('pf-name'))$('pf-name').value=S.prof.name||'';if(document.activeElement!==$('pf-full'))$('pf-full').value=S.prof.full||'';if(!$('pf-gn')._ed)gnSet('pf-gn',S.prof.genero||'');if(document.activeElement!==$('pf-user')&&!$('pf-user')._ed)$('pf-user').value=S.prof.user||'';if(document.activeElement!==$('pf-pers-sel'))$('pf-pers-sel').value=S.prof.pers||'';if(document.activeElement!==$('pf-pers-w'))$('pf-pers-w').value=S.prof.persW||'';$('pf-som').checked=S.prof.som!==false;$('som-t').hidden=S.prof.som===false;$('som-on').hidden=S.prof.som===false;$('som-off').hidden=S.prof.som!==false;rPers()}
 
 
 /* ---------- plano ajustado ----------
@@ -4640,6 +4665,7 @@ $('nt-l').addEventListener('keydown',e=>{const b=e.target.closest('.ax-it');if(b
 /* ---------- novidades (sininho) ---------- */
 // Para avisar algo novo: acrescente no topo desta lista e publique. id único; tipo 'att' (atualização) ou 'aviso'.
 const NOVIDADES=[
+  {id:'n20261222so',d:'2026-12-22',tipo:'att',t:'Sons de volta e sugestão de personagem',l:['Corrigimos um defeito que deixava o app mudo: em alguns celulares, os sons paravam depois que o app ia para segundo plano. Concluir a leitura, grifar, ganhar conquista e subir de nível voltam a ter som.','Em Configurações, em Sons do app, o botão Testar os sons toca um por vez. Com o celular no silencioso, eles podem não sair.','Não achou o seu personagem favorito? No Perfil, abra Personagem favorito e escolha, no fim da lista, Sugerir outro personagem. A sugestão vai para o suporte.']},
   {id:'n20261222et',d:'2026-12-22',tipo:'att',t:'Minha estante de livros',l:['Em Meus livros há agora um escritório com a sua estante. Escolha o modelo da estante, a cor da parede e a decoração. Ela começa vazia e enche conforme você lê.','Ao marcar um livro como Lido, escolha a cor do livro, a cor do nome e o estilo da lombada, para ficar parecido com o seu. A espessura segue o número de páginas. Toque em um livro para mudar quando quiser.','Com 1, 5, 10, 15, 20 e 25 livros lidos, você libera decorações novas, como o globo e o varal de luzes. O botão Compartilhar cria uma imagem da sua estante.']},
   {id:'n20261222dg',d:'2026-12-22',tipo:'att',t:'Mais acertos no texto da Bíblia',l:['Corrigimos erros de digitação em mais 14 versículos da Bíblia Livre e em um da King James Atualizada, como palavra repetida e letra trocada.','São acertos de escrita. O sentido dos versículos é o mesmo.']},
   {id:'n20261222je',d:'2026-12-22',tipo:'att',t:'Jerusalém no tempo de Jesus em 3D',l:['A 22ª ilustração em 3D é a maior de todas: a cidade inteira, com o relevo real. No menu, abra a Bíblia ilustrada, escolha "Jerusalém no tempo de Jesus" e toque em Ver em 3D.','Em A última semana, siga o caminho de Jesus dia a dia, da chegada ao túmulo vazio. O botão Percorrer mostra a sequência inteira.','Em No chão, veja seis lugares da altura dos olhos, como o pátio do Templo, o Getsêmani à noite e o jardim do túmulo. A barra Hora do dia muda a luz da cidade.']},
@@ -4804,8 +4830,23 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden){if(isAdm)
 nvBadge();
 $('mn').onclick=()=>show(curV==='mais'?menuFrom:'mais');$('mn-x').onclick=()=>show(menuFrom);$('cfg-x').onclick=()=>show(cfgFrom);
 function rPfHd(){try{rPfVs()}catch(e){}const x=xpTot(),k=lvOf(x),c=(LVS[k]||LVS[0])[0];rCapa(c);$('pfh-n').innerHTML=esc((S.prof.full||'').trim()||nm()||'Seu nome')+(S.prof.user?` <small class="pfh-u">${uhTag(S.prof.user)}</small>`:'');const l=$('pfh-l');l.textContent=`${LEVELS[k][1]} · Nível ${k+1} · ${x.toLocaleString('pt-BR')} XP`;l.style.color=c;const sq=streak(),b=Math.max(S.best||0,sq);$('pfh-st').innerHTML=`<div><b>${sq}</b><span>${sq===1?'dia seguido':'dias seguidos'}</span></div><div><b>${b}</b><span>maior sequência</span></div><div><b>${S.read.length}</b><span>leituras de 365</span></div>`}
-$('pf-som').onchange=()=>{S.prof={...S.prof,som:$('pf-som').checked};$('som-on').hidden=!S.prof.som;$('som-off').hidden=!!S.prof.som;save('perfil',300);if(S.prof.som)SOM.play('conquista')};
-$('pf-pers-sel').onchange=()=>{const k=$('pf-pers-sel').value,e=$('pf-pers');if(!k){e.hidden=true;return}e.hidden=false;e.innerHTML=persSVG(k)+`<small>${esc(persNome(k))}</small>`};
+$('pf-som').onchange=()=>{S.prof={...S.prof,som:$('pf-som').checked};$('som-on').hidden=!S.prof.som;$('som-off').hidden=!!S.prof.som;save('perfil',300);$('som-t').hidden=!S.prof.som;$('som-tn').textContent='';if(S.prof.som)SOM.play('conquista')};
+/* teste (22/12/2026): toca um som por vez, com o nome */
+const SOM_N=[['leitura','Leitura concluída'],['grifo','Versículo grifado'],['conquista','Conquista'],['nivel','Subiu de nível'],['jejum','Jejum encerrado'],['objetivo','Objetivo alcançado'],['carta','Carta selada'],['envio','Mensagem enviada'],['xp','XP ganho']];let somI=0;
+$('som-tt').onclick=()=>{const [k,n]=SOM_N[somI];somI=(somI+1)%SOM_N.length;SOM.play(k);$('som-tt').textContent='Ouvir o próximo';$('som-tn').textContent=`${n}. Não ouviu? Tire o celular do silencioso e aumente o volume.`};
+/* personagem que não está na lista (22/12/2026, ideia do Roger): vai para a caixa de mensagens como sugestão, com o começo PS_TX, que o painel reconhece */
+const psDef=k=>{$('pf-pers-sel').value=k||'';const e=$('pf-pers');e.hidden=!k;e.innerHTML=k?persSVG(k)+`<small>${esc(persNome(k))}</small>`:''};let psAnt='';
+function psAbre(){psDef(psAnt||S.prof.pers||'');if(modSilT())return toast('Você não pode enviar mensagens ao suporte agora.');$('ps-sg').hidden=false;$('ps-sg-x').focus()}
+function psFecha(){$('ps-sg').hidden=true;$('ps-sg-x').value=''}
+$('ps-sg-n').onclick=psFecha;$('ps-sg-x').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('ps-sg-go').click()}});
+$('ps-sg-go').onclick=async()=>{if(sgBusy)return;const x=$('ps-sg-x').value.trim().replace(/\s+/g,' '),n=psNm(x);if(n.replace(/[^a-z]/g,'').length<2)return toast('Escreva o nome do personagem.');
+  const ja=PERS.find(c=>psNm(c[1])===n);if(ja){psFecha();psAnt=ja[0];psDef(ja[0]);return toast(`${ja[1]} já está na lista. Toque em Salvar para escolher.`)}
+  if(/^(o )?(senhor )?(deus|jesus|jesus cristo|cristo|espirito santo|jeova|jave|messias)$/.test(n))return toast('A lista traz só personagens humanos. Deus, Jesus e o Espírito Santo não entram nela.');
+  if(sgHist().some(h=>psDe(h.x)===n)||(sgRows||[]).some(r=>psDe(r.texto)===n)){psFecha();return toast('Você já sugeriu esse personagem. Obrigado!')}
+  if(!sgFull())return toast('Antes, preencha seu nome completo em Nome, gênero e usuário.');
+  const b=$('ps-sg-go');b.disabled=true;b.textContent='Enviando…';const r=await sgEnvia('sugestao',PS_TX+x);b.disabled=false;b.textContent='Enviar';if(r!=='ok')return;
+  psFecha();SOM.play('envio');toast('Sugestão enviada. Obrigado por ajudar!')};
+$('pf-pers-sel').onchange=()=>{const k=$('pf-pers-sel').value,e=$('pf-pers');if(k==='__sug')return psAbre();psAnt=k;psFecha();if(!k){e.hidden=true;return}e.hidden=false;e.innerHTML=persSVG(k)+`<small>${esc(persNome(k))}</small>`};
 document.querySelectorAll('.pf-sv').forEach(b=>b.onclick=async()=>{const d=b.closest('details');if(b.id==='pf-sv-n'){const f=$('pf-full').value.trim().replace(/\s+/g,' '),a=$('pf-name').value.trim(),u=uhLimpa($('pf-user').value);if(f.split(' ').length<2)return toast('Escreva seu nome completo, com sobrenome.');if(!gnGet('pf-gn'))return toast('Escolha seu gênero: masculino ou feminino.');if(!a)return toast('Escreva como quer ser chamado.');const e=uhErro(u);if(e)return toast(e);if(u!==S.prof.user){b.disabled=true;const r=await uhClaim(u);b.disabled=false;if(!r.ok)return toast(r.msg)}$('pf-user')._ed=0;$('pf-gn')._ed=0}S.prof={...S.prof,full:$('pf-full').value.trim().replace(/\s+/g,' ')||S.prof.full||'',name:$('pf-name').value.trim()||S.prof.name||'',genero:gnGet('pf-gn')||S.prof.genero||'',bat:$('pf-bat').value,pers:$('pf-pers-sel').value,persW:$('pf-pers-w').value.trim().slice(0,300)};save('perfil',100);pushMem();render();if(d)d.open=false;toast('Perfil salvo')});
 {const pu=$('pf-user');pu.addEventListener('focus',()=>{pu._ed=1;if(!pu._uh){pu._uh=1;uhCampo(pu,$('pf-user-st'))}})}
 $('fs-m').onclick=()=>{S.prof={...S.prof,fs:Math.max(14,(S.prof.fs||18)-2)};save('perfil',300);rProf()};
@@ -5355,7 +5396,7 @@ $('o-list').addEventListener('click',e=>{const b=e.target.closest('button');if(!
 /* ---------- modo de teste e cópia de segurança ---------- */
 {let tx=false;try{tx=localStorage.getItem('cig-testb-x')==='1'}catch(e){}$('h-test').hidden=TI>=0||tx;$('h-test-x').onclick=()=>{$('h-test').hidden=true;try{localStorage.setItem('cig-testb-x','1')}catch(e){}}}
 /* ---------- atualização automática ---------- */
-const APP_V='20261222205508';
+const APP_V='20261222223923';
 async function checkUpd(){
   if(APP_V==='dev'||!/^https?:/.test(location.protocol))return;
   try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const {v}=await r.json();
@@ -6057,6 +6098,9 @@ body::after{content:"";position:fixed;left:0;right:0;bottom:0;height:calc(84px +
 :root{--mt-sugestao:light-dark(#2f6fd6,#7fa8f5);--mt-problema:light-dark(#c93a22,#ff8a72);--mt-elogio:light-dark(#0f8a5b,#4fd6a0);--mt-denuncia:light-dark(#7d2bcb,#c08cf5);--mt-revisao:light-dark(#8a6200,#e8b43c)}
 #v-admsg .vbar h2{font-size:clamp(19px,6vw,25px);white-space:nowrap}#mg-up{margin-left:auto;flex:none}#mg-up svg{width:21px;height:21px}
 #mg-f button{font-size:14.5px;padding:0 4px;white-space:nowrap}#mg-f i{font-style:normal;font-size:12px;font-weight:800;margin-left:6px;padding:1px 7px;border-radius:999px;background:color-mix(in srgb,var(--ink) 10%,transparent)}#mg-f .on i{background:rgba(255,255,255,.26)}
+.cfg-r.som-t{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.cfg-r.som-t[hidden]{display:none}.som-t .btn{color:var(--hot);min-height:44px;padding:0 16px;font-size:15px;flex:none}.som-t small{flex:1 1 170px;color:var(--mute);font-size:13.5px;line-height:1.35}
+.ps-sg{border:1px solid var(--line);border-radius:16px;padding:14px;margin:2px 0 12px}.ps-sg[hidden]{display:none}.ps-sg .lbl{margin:8px 0 12px}
+.mg-ps{margin-bottom:12px}.mg-ps>b{display:block;font-size:16px}.mg-ps>small{display:block;color:var(--mute);font-size:13px;margin:2px 0 8px}.mg-ps div{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-top:1px solid var(--line);font-size:15px}.mg-ps span{font-weight:600;overflow-wrap:anywhere}.mg-ps i{font-style:normal;color:var(--mute);flex:none}
 .mg-tp{display:flex;gap:6px;overflow-x:auto;margin:0 -16px 12px;padding:0 16px;scrollbar-width:none}.mg-tp::-webkit-scrollbar{display:none}.mg-tp[hidden]{display:none}
 .mg-tp button{flex:none;min-height:36px;padding:0 13px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--mute);font:700 13.5px Outfit,sans-serif}.mg-tp button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}.mg-tp i{font-style:normal;opacity:.7;margin-left:2px}
 .mg-i{background:var(--card);border:1px solid var(--line);border-radius:20px;margin-bottom:8px;overflow:hidden}.mg-i.new{border-color:color-mix(in srgb,var(--hot) 45%,var(--line))}
