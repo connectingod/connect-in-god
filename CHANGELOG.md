@@ -2,6 +2,26 @@
 
 Registro das mudanças já publicadas, por data. O guia de trabalho fica em `CLAUDE.md`; aqui fica o que já foi feito, para consulta. Cada nova publicação com mudança visível acrescenta uma entrada aqui e um item em `NOVIDADES` no index.html.
 
+## Revisão geral de 21/12/2026 (teste do app inteiro), sem mudança no Firestore
+
+Pedido do Roger: testar tudo, corrigir e contar o que estava defeituoso. Novidade `n20261221rv`.
+
+- Backup (grave): se a nuvem não respondesse na hora de entrar com o Google, o app tratava como "sem backup" e gravava um vazio por cima do bom. Agora `clRestore` devolve `'erro'`, a marca `cig-cl-pend` bloqueia `clPush` e `clConfere` tenta de novo sozinho. Backup que não abre só é trocado se a pessoa escolher.
+- @ que sumiu do servidor: `uhGarante` não recriava `usuarios/{@}`; a pessoa não conseguia comentar e outra podia pegar o nome. Sem internet, o @ não é mais apagado do perfil.
+- Plano ajustado: trocar a tradução durante a leitura perdia os capítulos do dia; a retrospectiva e o relatório do painel mostravam 0 dias (contavam pelo calendário do plano). Novos `S.aj.log` e `S.aj.nt`.
+- Desmarcar a leitura de hoje não tirava o dia da sequência, como o aviso promete (`diaDesfaz`).
+- Quem reinstalava em 2027 e restaurava o backup do plano normal recebia "Seu plano foi ajustado".
+- Atualização automática recarregava o app no meio da leitura, do sermão ou do modo pregação.
+- Textos da Bíblia: 1.180 versículos da Bíblia Livre e 75 da KJA com palavras coladas, espaços sobrando ou hífen perdido (só espaços e hifens mudaram). `BOOK_CACHE` virou `cig-livros-v2` e o cache antigo é apagado.
+- Bíblia ilustrada: citações da Bíblia Livre mostravam colchetes crus. Card do Jejum citava Mt 6:18 fora do texto da Bíblia Livre.
+- Grifo em versículo que só existe na outra tradução (ex.: Jz 5:32) abria "undefined". Versículo de vida escolhido na KJA era guardado como Bíblia Livre.
+- Versículo do dia ficava parado em dezembro. Sininho listava todas as novidades antigas (não seguia os 10 dias nem o corte de 30/12).
+- Comentários do vídeo anterior podiam aparecer ao abrir outro vídeo depressa. Busca em Minhas anotações quebrava textos com "&".
+- Topo de Minha retrospectiva contava dias que ainda não chegaram. Depois do fim do plano (2028) a saudação ainda cobrava leitura.
+- Visual: barra vazia no cartão do nível e rolagem lateral de 4 px em Minhas anotações.
+- Textos do pedido de nova avaliação citavam o Roger; agora citam o Suporte. Privacidade e dados reescrita (e-mail, foto, gênero e @ no painel, pedidos de oração, notificações de curtida e resposta, moderação).
+- Testes no navegador com Firebase simulado e relógio simulado: 24 telas e 14 folhas (390 claro/escuro e 320), cadastro, leitura, vidas, virada do ano, três anos completos (leitor perfeito, quem entra em junho, quem falta), três contas ao mesmo tempo (comentários, oração, suporte, moderação, painel), 77 ilustrações nas duas traduções, uso sem internet e 3.600 toques ao acaso. As regras do Firestore foram conferidas num interpretador próprio, não no emulador oficial.
+
 ## Atualização de 21/12/2026 (caixa de mensagens e pesquisa), sem mudança no Firestore
 
 - Pedido do Roger, aprovado por prévia. Caixa de mensagens do painel: cartões compactos que abrem ao tocar, com foto ou inicial, tipo e horário; filtro por tipo e "Sem resposta" (em Lidas); etiqueta Respondida; Responder, Lida e Arquivar juntos; Atualizar virou ícone no título e "Voltar ao painel" saiu (a seta já faz isso). O aviso da resposta cita "Fale com o suporte" (antes, "Enviar sugestão").

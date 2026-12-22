@@ -233,7 +233,7 @@ html.blq-on,html.blq-on body{overflow:hidden}
   .ax-c{margin:10px 2px 4px;font-size:13.5px;font-weight:700;color:var(--mute)}
   .ax-m{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:20px 2px 10px;font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--hot);scroll-margin-top:84px}
   .ax-m span{font-size:12px;font-weight:700;letter-spacing:0;text-transform:none;color:var(--mute)}
-  .ax-ch{display:flex;gap:8px;overflow-x:auto;margin:12px -20px 4px;padding:2px 20px 6px;scrollbar-width:none;-webkit-overflow-scrolling:touch}.ax-ch::-webkit-scrollbar{display:none}
+  .ax-ch{display:flex;gap:8px;overflow-x:auto;margin:12px -16px 4px;padding:2px 16px 6px;scrollbar-width:none;-webkit-overflow-scrolling:touch}.ax-ch::-webkit-scrollbar{display:none}
   .ax-ch button{flex:none;display:inline-flex;align-items:center;gap:7px;min-height:38px;padding:0 13px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:700 14px Outfit,sans-serif;cursor:pointer}
   .ax-ch button i{font-style:normal;font-size:12px;min-width:20px;height:20px;padding:0 6px;border-radius:999px;display:inline-grid;place-items:center;background:color-mix(in srgb,var(--hot) 16%,transparent);color:var(--hot)}
   .ax-it{display:flex;align-items:flex-start;gap:14px;width:100%;padding:14px 12px 14px 14px;margin-bottom:10px;border-radius:20px;background:var(--card);border:1px solid var(--line);cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .15s,border-color .2s}
@@ -353,7 +353,7 @@ html.blq-on,html.blq-on body{overflow:hidden}
 .lv2-bt button{display:flex;align-items:center;justify-content:center;gap:7px;border-radius:14px;padding:12px 8px;min-height:46px;font:700 14.5px Outfit,sans-serif;color:var(--ink);background:color-mix(in srgb,var(--ink) 6%,transparent);border:1px solid var(--line);cursor:pointer}
 .lv2-bt button[aria-expanded=true]{border-color:color-mix(in srgb,var(--lc) 60%,var(--line));background:color-mix(in srgb,var(--lc) 16%,transparent)}
 .lv2-bt svg{width:18px;height:18px;flex:none}
-.cq-hero .cq-xp{border-top:0;margin-top:10px;padding:12px 14px;background:color-mix(in srgb,var(--ink) 5%,transparent);border-radius:14px}.cq-hero .cq-xp summary{display:none}
+.cq-hero .cq-xp{border-top:0;margin-top:10px;padding:12px 14px;background:color-mix(in srgb,var(--ink) 5%,transparent);border-radius:14px}.cq-hero .cq-xp summary{display:none}.cq-hero .cq-xp:not([open]){display:none}
 .cq-vd{display:flex;align-items:center;gap:10px;width:100%;margin-top:14px;padding:12px 0 0;border:0;border-top:1px solid var(--line);background:none;font:inherit;color:inherit;text-align:left;cursor:pointer}.cq-vd .vdb-h{display:flex;gap:4px;flex:none}.cq-vd .vdb-h svg{width:24px;height:24px;display:block}.cq-vd span.t{flex:1;min-width:0;display:flex;flex-direction:column}.cq-vd b{font-size:15px}.cq-vd small{font-size:12.5px;color:var(--mute)}.cq-vd i{font-style:normal;color:var(--mute);font-size:20px}
 .cq-xp{margin-top:12px;border-top:1px solid var(--line);padding-top:10px}.cq-xp summary{list-style:none;cursor:pointer;font-weight:700;font-size:14.5px;display:flex;justify-content:space-between;align-items:center;min-height:32px}.cq-xp summary::-webkit-details-marker{display:none}.cq-xp summary::after{content:"›";font-size:20px;color:var(--mute);transition:transform .2s}.cq-xp[open] summary::after{transform:rotate(90deg)}
 .cq-kpi{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 14px}.cq-kpi>div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px 10px 9px}.cq-kpi b{display:block;font-size:22px;font-weight:800;letter-spacing:-.02em;line-height:1.1}.cq-kpi span{display:block;font-size:12px;color:var(--mute);margin-top:2px;line-height:1.2}.cq-kpi>div.z b{color:var(--mute);opacity:.7}
@@ -1005,15 +1005,18 @@ html.blq-on,html.blq-on body{overflow:hidden}
     <h2>Privacidade e dados</h2>
     <p class="lbl" style="margin:-4px 0 14px">Como o Connect in God cuida das suas informações. Atualizado em dezembro de 2026.</p>
     <div class="card pv-c"><h3>Quem é o responsável</h3><p>O app foi criado e é mantido por Roger Oliveira, líder de jovens, para o grupo de leitura bíblica de 2027. Não tem fins lucrativos e não mostra propaganda.</p></div>
-    <div class="card pv-c"><h3>Sua conta</h3><p>Para usar o app é preciso entrar com uma conta Google. O login é feito pelo Firebase, serviço do Google, que guarda o nome e o e-mail da sua conta Google para identificar você. O criador do app pode ver esse e-mail na área de administração do Firebase, mas ele não aparece no painel nem para outros usuários. Você pode sair da conta em Configurações.</p></div>
-    <div class="card pv-c"><h3>O que fica só no seu celular</h3><p>Anotações, grifos, cartas, jejuns, sermões do Púlpito, fotos anexadas no Púlpito, objetivos, livros, sua foto e o motivo do personagem favorito. Ninguém mais vê esses dados.</p></div>
-    <div class="card pv-c"><h3>O que o líder vê no painel</h3><p>Nome completo, como você quer ser chamado, nível, XP, leituras concluídas, sequência, personagem favorito, tipo de aparelho, versão do app, se a conta Google já está conectada, data de início e último acesso. Serve para acompanhar o grupo e incentivar a leitura.</p></div>
+    <div class="card pv-c"><h3>Sua conta</h3><p>Para usar o app é preciso entrar com uma conta Google. O login é feito pelo Firebase, serviço do Google, que guarda o nome e o e-mail da sua conta para identificar você. O e-mail é visto só pelo administrador do app e não aparece para outros usuários. Você pode sair da conta em Configurações.</p></div>
+    <div class="card pv-c"><h3>O que é só seu</h3><p>Anotações, grifos, cartas, jejuns, sermões do Púlpito, objetivos, livros, versículo de vida e o motivo do personagem favorito. Esses dados ficam no seu celular e na cópia de segurança da sua conta. Não aparecem no painel nem para outras pessoas. As fotos anexadas no Púlpito ficam só neste celular.</p></div>
+    <div class="card pv-c"><h3>O que aparece para outras pessoas</h3><p>Seu apelido, seu nome de usuário (@) e sua foto de perfil aparecem nos comentários dos vídeos, se você comentar. A foto é enviada ao servidor do app em tamanho pequeno. Se não quiser que ela apareça, toque em Remover foto, em Meu perfil.</p></div>
+    <div class="card pv-c"><h3>O que o líder vê no painel</h3><p>Nome completo, apelido, nome de usuário (@), foto, e-mail da conta Google, gênero, nível, XP, leituras concluídas, dias lidos por mês, sequência, personagem favorito, tipo de aparelho, versão do app, data de início e último acesso. Serve para acompanhar o grupo, dar suporte e incentivar a leitura.</p></div>
     <div class="card pv-c"><h3>Backup na sua conta</h3><p>Ao entrar com o Google, o backup automático é ligado (você concorda com isso na tela de entrada): uma cópia dos seus dados fica guardada no servidor do app, ligada à sua conta Google, para recuperar ao trocar de celular. Ela não aparece no painel do líder. Você pode desativar e apagar a cópia quando quiser em Configurações, na engrenagem do menu ou do perfil. As fotos anexadas no Púlpito não entram no backup e ficam só neste celular.</p></div>
-    <div class="card pv-c"><h3>Sugestões</h3><p>Quando você fala com o suporte, o suporte do Connect in God recebe a mensagem com o seu nome. A resposta aparece só para você, em Fale com o suporte, junto com a sua mensagem.</p></div>
-    <div class="card pv-c"><h3>Palavra da semana</h3><p>Quando você assiste ao vídeo, o app conta uma visualização ligada à sua conta, sem mostrar quem foi. Curtidas também são contadas sem mostrar quem curtiu. Os comentários aparecem para todos que usam o app, com o seu apelido, e você pode apagar os seus quando quiser. O criador do app pode apagar qualquer comentário, e qualquer pessoa pode denunciar um comentário. Não escreva dados pessoais, como telefone ou endereço.</p></div>
+    <div class="card pv-c"><h3>Mensagens ao suporte</h3><p>Quando você fala com o suporte, o suporte do Connect in God recebe a mensagem com o seu nome. A resposta aparece só para você, em Fale com o suporte, junto com a sua mensagem.</p></div>
+    <div class="card pv-c"><h3>Pedidos de oração</h3><p>Só o administrador do app lê os pedidos. Com nome, o pedido vai com seu nome completo, apelido e @. Anônimo, nada que identifique você é guardado junto. A lista que o app prepara para a oração do grupo sai sem nomes. Se você excluir um pedido em Meus pedidos, ele sai da sua conta, mas continua com a liderança; para apagar também de lá, peça ao suporte. Pedidos arquivados são apagados depois de 90 dias.</p></div>
+    <div class="card pv-c"><h3>Vídeos e comentários</h3><p>Quando você assiste a um vídeo, o app conta uma visualização ligada à sua conta, sem mostrar quem foi. As curtidas do vídeo também aparecem só como número. Os comentários aparecem para todos que usam o app. Se você curtir ou responder um comentário, quem escreveu recebe um aviso com o seu apelido. Você pode apagar os seus comentários quando quiser, e qualquer pessoa pode denunciar um comentário. Não escreva dados pessoais, como telefone ou endereço.</p></div>
+    <div class="card pv-c"><h3>Moderação</h3><p>O administrador pode apagar comentários e silenciar ou bloquear quem desrespeitar outras pessoas. Ficam guardados o motivo e as datas, vistos só por você e pelo administrador. Você pode pedir nova avaliação pelo próprio app.</p></div>
     <div class="card pv-c"><h3>Onde os dados ficam</h3><p>No Firebase, serviço do Google, com servidores em São Paulo. Só o administrador do app tem acesso ao banco de dados. Nada é vendido ou repassado a outras pessoas ou empresas.</p></div>
     <div class="card pv-c"><h3>Menores de idade</h3><p>Quem tem menos de 18 anos deve usar o app com o conhecimento dos pais ou responsáveis. Contas Google de crianças com menos de 13 anos são supervisionadas pelos pais (Family Link), e pode ser preciso a autorização deles para entrar.</p></div>
-    <div class="card pv-c"><h3>Seus direitos</h3><p>Você pode pedir para ver, corrigir ou apagar seus dados do painel a qualquer momento. É só mandar uma mensagem pelo botão abaixo.</p><button class="btn hot" data-go="sug" type="button" style="width:100%;margin-top:10px">Pedir pelo app</button></div>
+    <div class="card pv-c"><h3>Seus direitos</h3><p>Você pode pedir para ver, corrigir ou apagar qualquer dado seu que esteja no servidor do app. É só mandar uma mensagem pelo botão abaixo.</p><button class="btn hot" data-go="sug" type="button" style="width:100%;margin-top:10px">Pedir pelo app</button></div>
   </section>
 
   <section class="view" id="v-sug">
@@ -1543,7 +1546,7 @@ function fbStart(){const F=FB();if(!F||fbStart.ok)return;fbStart.ok=1;
 window.addEventListener('fbx',()=>{fbStart();if($('v-adm').classList.contains('on'))loadAdm()});
 const isPainel=()=>/painel/i.test(location.hash);
 window.addEventListener('hashchange',()=>{if(isPainel()){$('modal').classList.remove('on');show('adm')}});
-function memMeses(){const out={},hoje=now0();for(let m=0;m<12;m++){const r=retroData(m);const ids=[];for(let i=0;i<DAYS;i++)if(dayDate(i).getMonth()===m)ids.push(i);const e=ids.filter(i=>dayDate(i)<=hoje).length;const d=[...new Set(S.days)].filter(x=>x.startsWith(`2027-${pad(m+1)}`)).length;if(r.lid||d)out[String(m+1)]={l:r.lid,f:ids.length,e,c:r.caps,d,s:r.best}}return out}
+function memMeses(){const out={},hoje=now0();for(let m=0;m<12;m++){const r=S.aj&&S.aj.on&&rtFim(m)&&(S.retro||{})[m]||retroData(m);const ids=[];for(let i=0;i<DAYS;i++)if(dayDate(i).getMonth()===m)ids.push(i);const e=ids.filter(i=>dayDate(i)<=hoje).length;const d=[...new Set(S.days)].filter(x=>x.startsWith(`2027-${pad(m+1)}`)).length;if(r.lid||d)out[String(m+1)]={l:r.lid,f:ids.length,e,c:r.caps,d,s:r.best}}return out}
 function memData(){const x=xpTot(),ua=navigator.userAgent;return {meses:memMeses(),nome:String(S.prof.full||S.prof.name||'').slice(0,60),apelido:String(S.prof.full?(S.prof.name||''):'').slice(0,30),ultimo:Date.now(),leituras:S.read.length,dias:S.days.length,seq:streak(),xp:x,nivel:lvOf(x)+1,aparelho:/iPhone|iPad/.test(ua)?'iPhone':/Android/.test(ua)?'Android':'Computador',...(persNome(S.prof.pers)?{personagem:persNome(S.prof.pers).slice(0,30)}:{})}}
 /* versao e conta (19/12/2026): mostram no painel quem já recebeu a última versão e quem já conectou a conta Google. Se as regras do Firestore ainda não tiverem esses campos, grava sem eles. */
 let memV2=true,memV3=true,memV4=true,memV5=true;
@@ -1559,7 +1562,7 @@ async function pushMem(){const F=FB();if(!F||!fbUser||isAdm||!memIni||!booted||m
 async function clAutoAsk(){const u=clUser();if(!u||isAdm||clOn())return;try{if(localStorage.getItem('cig-cloud-no')||localStorage.getItem('cig-cloud-ask'))return}catch(e){return}
   if(!gatePassed||!$('gate').hidden||$('modal').classList.contains('on')||$('tour').classList.contains('on')||!$('cal-skip').hidden){clearTimeout(clAutoAsk.t);clAutoAsk.t=setTimeout(clAutoAsk,3000);return}
   try{localStorage.setItem('cig-cloud-ask','1')}catch(e){}
-  clConsent(async()=>{let rest=false;try{rest=await clRestore(u,'auto')}catch(e){}clSet(true);const ok=await clPush();rCloud();if(ok&&rest!==true)toast('Tudo o que você já fez está salvo na sua conta')})}
+  clConsent(async()=>{let rest='erro';try{rest=await clRestore(u,'auto')}catch(e){}clSet(true);if(rest==='erro'){clFail=true;rCloud();setTimeout(clConfere,30000);return toast('Não foi possível conferir o backup da sua conta agora. O app tenta de novo sozinho.')}const ok=await clPush();rCloud();if(ok&&rest!==true)toast('Tudo o que você já fez está salvo na sua conta')})}
 async function admLogin(){const F=FB();if(!F)return toast('Sem conexão com o servidor. Tente de novo.');try{await F.signInWithPopup(F.auth,new F.GoogleAuthProvider())}catch(e){toast('Não foi possível entrar com o Google.')}}
 async function admSair(){const F=FB();if(!F)return;try{await F.signOut(F.auth)}catch(e){}isAdm=false;$('adm-btn').hidden=true;fbTried=false;loadAdm()}
 let admM=null;
@@ -1763,7 +1766,7 @@ function rvHTML(k){const rows=rvRows(),pend=rows.find(r=>!r.resp&&(r.status||'no
   const hist=rows.length?'<p class="rv-h">Seus pedidos</p>'+rows.map(r=>`<div class="rv-it"><small>Enviado ${esc(quando(r.at))}${r.resp?'':((r.status||'nova')==='nova'?' · aguardando':' · lido pelo suporte')}</small><p>${esc(r.texto||'')}</p>${r.resp?`<div class="sg-r"><small><span class="sup-id"><img src="icon.png" alt="" width="22" height="22">Suporte do Connect in God</span> · ${esc(quando(r.respAt))}</small><p>${esc(r.resp)}</p></div>`:''}</div>`).join(''):'';
   const form=pend?`<div class="rv-pd">Seu pedido foi enviado ${esc(quando(pend.at))}. Aguarde a resposta do suporte do Connect in God: ela aparece aqui e no sininho.</div>`:`<textarea id="rv-x-${k}" maxlength="1500" placeholder="Explique o que aconteceu e por que você pede uma nova avaliação."></textarea><div class="rv-r"><span class="lbl" id="rv-n-${k}">0 / 1.500</span><button class="btn hot" type="button" data-rvgo="${k}">Enviar pedido</button></div>`;
   return `<div class="rv">${form}${hist}</div>`}
-function rRv(){const m=MOD;$('rv-b').innerHTML=(m&&(modBlq()||modSil())?`<div class="mdm s" style="margin-bottom:14px"><small>${m.tipo==='bloqueio'?'Acesso suspenso':'Silenciado até '+esc(dataHora(m.ate))}</small>${m.tipo==='silencio'?`Você não pode ${esc(modAlc(m.alcance))}.<br>`:''}Motivo: ${esc(m.motivo||'')}</div>`:'')+'<p class="lbl" style="margin:0 0 12px">Escreva para o Roger. Ele lê o seu pedido, avalia de novo e responde por aqui.</p>'+rvHTML('sh')}
+function rRv(){const m=MOD;$('rv-b').innerHTML=(m&&(modBlq()||modSil())?`<div class="mdm s" style="margin-bottom:14px"><small>${m.tipo==='bloqueio'?'Acesso suspenso':'Silenciado até '+esc(dataHora(m.ate))}</small>${m.tipo==='silencio'?`Você não pode ${esc(modAlc(m.alcance))}.<br>`:''}Motivo: ${esc(m.motivo||'')}</div>`:'')+'<p class="lbl" style="margin:0 0 12px">Escreva para o Suporte do Connect in God. O seu pedido é lido, avaliado de novo e respondido por aqui.</p>'+rvHTML('sh')}
 function rvAbrir(){if(!fbUser)return toast('Sem conexão com o servidor. Verifique a internet e tente de novo.');rRv();$('rv-sh').classList.add('on');$('rv-sh').scrollTop=0;sgFetch(true)}
 $('rv-x').onclick=()=>$('rv-sh').classList.remove('on');
 document.addEventListener('input',e=>{const t=e.target;if(t.id&&t.id.startsWith('rv-x-')){const n=$('rv-n-'+t.id.slice(5));if(n)n.textContent=t.value.length.toLocaleString('pt-BR')+' / 1.500'}});
@@ -1775,7 +1778,7 @@ document.addEventListener('click',async e=>{if(e.target.closest('[data-rv]'))ret
   g.disabled=true;g.textContent='Enviando…';const ref=F.doc(F.collection(F.fs,'feedback'));
   let ok=false;try{ok=await Promise.race([F.setDoc(ref,d).then(()=>true),new Promise(r=>setTimeout(()=>r(false),12000))])}catch(er){ok=false}
   if(!ok){g.disabled=false;g.textContent='Enviar pedido';return toast('Não foi possível enviar agora. Verifique a internet e tente de novo.')}
-  sgRows=[{id:ref.id,...d},...(sgRows||[])];SOM.play('envio');toast('Pedido enviado. O Roger vai avaliar.');if(modBlq())rBlq();if($('rv-sh').classList.contains('on'))rRv();setTimeout(()=>sgFetch(true),1500)});
+  sgRows=[{id:ref.id,...d},...(sgRows||[])];SOM.play('envio');toast('Pedido enviado. O suporte vai avaliar.');if(modBlq())rBlq();if($('rv-sh').classList.contains('on'))rRv();setTimeout(()=>sgFetch(true),1500)});
 /* ---------- moderação no painel (admin) ---------- */
 let modRows={},modOk=false;
 async function modLoad(){const F=FB();if(!F||!isAdm)return;try{const ss=await wt(F.getDocs(F.collection(F.fs,'moderacao')),10000);if(!ss)return;const o={};ss.docs.forEach(d=>o[d.id]=d.data());modRows=o;modOk=true}catch(e){modOk=false}}
@@ -1820,11 +1823,22 @@ const clOn=()=>{try{return localStorage.getItem('cig-cloud')==='1'}catch(e){retu
 const clSet=v=>{try{if(v){localStorage.setItem('cig-cloud','1');localStorage.removeItem('cig-cloud-no')}else localStorage.removeItem('cig-cloud')}catch(e){}};
 let clT=0,clLast=0,clBusy=false,bkOpen=false,clFail=false;
 addEventListener('online',()=>{if(clOn())clLater()});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&clPend())setTimeout(clConfere,1500)});setTimeout(()=>clConfere(),9000);
 const clUser=()=>fbUser&&!fbUser.isAnonymous?fbUser:null;
-async function clPush(){const F=FB(),u=clUser();if(!F||!u||!clOn()||clBusy)return false;clBusy=true;
-  try{let code=await bkMake();if(code.length>900000){const S0=S;S={...S,prof:{...S.prof,photo:''}};code=await bkMake();S=S0}
+/* conferência pendente (21/12/2026): se a nuvem não respondeu, ou se a pessoa ainda não escolheu entre os dados da conta e os do celular,
+   nada é enviado. Assim um celular recém-instalado nunca grava um backup vazio por cima do backup bom. */
+const clPend=()=>{try{return localStorage.getItem('cig-cl-pend')==='1'}catch(e){return false}};
+const clPendSet=v=>{try{if(v)localStorage.setItem('cig-cl-pend','1');else localStorage.removeItem('cig-cl-pend')}catch(e){}};
+let clDnv=false,clRest=false,clCk=false;
+async function clConfere(){clearTimeout(clConfere.t);const u=clUser();if(!clPend()||!clOn()||!u||clCk||gBusy)return;
+  if(!booted||!gatePassed||document.hidden||!$('gate').hidden||!$('cal-skip').hidden||!$('blq').hidden||document.querySelector('.modal.on,.sheet.on,#tour.on,#an.on')){clConfere.t=setTimeout(clConfere,4000);return}
+  clCk=true;let x='erro';try{x=await clRestore(u,'auto')}catch(e){}clCk=false;
+  if(x==='erro'){clFail=true;rCloud();clConfere.t=setTimeout(clConfere,60000);return}
+  await clPush();rCloud()}
+async function clPush(){const F=FB(),u=clUser();if(!F||!u||!clOn())return false;if(clPend()){clConfere();return false}if(clBusy){clDnv=true;return false}clBusy=true;
+  try{let code=await bkMake();if(code.length>900000)code=await bkMake({...S,prof:{...S.prof,photo:''}});
     const at=Date.now();await F.setDoc(F.doc(F.fs,'backups',u.uid),{data:code,at,v:1});clLast=at;clFail=false;try{localStorage.setItem('cig-cloud-at',String(at))}catch(e){}rCloud();return true}
-  catch(e){clFail=true;rCloud();return false}finally{clBusy=false}}
+  catch(e){clFail=true;rCloud();return false}finally{clBusy=false;if(clDnv){clDnv=false;clLater()}}}
 const clLater=()=>{if(!clOn())return;clearTimeout(clT);clT=setTimeout(clPush,4000)};
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&clOn()){clearTimeout(clT);clPush()}});
 function rCloud(){const on=clOn()&&clUser();bkOpen=false;$('bk-show').hidden=true;$('bk-card').hidden=true;$('cl-warn').hidden=!!on;$('cl-on').hidden=!!on;$('cl-now').hidden=true;$('cl-off').hidden=!on;
@@ -1838,15 +1852,20 @@ async function clLogin(){const F=FB();if(!F)throw 'off';const pv=new F.GoogleAut
       if(c==='auth/credential-already-in-use'||c==='auth/email-already-in-use'){const cr=F.GoogleAuthProvider.credentialFromError(e);if(cr){const r=await F.signInWithCredential(F.auth,cr);return r.user}}
       throw e}}
   const r=await F.signInWithPopup(F.auth,pv);return r.user}
-async function clRestore(u,quiet){const F=FB();let snap=null;try{snap=await wt(F.getDoc(F.doc(F.fs,'backups',u.uid)),10000)}catch(e){}
-  if(!snap||!snap.exists())return false;const x=snap.data();let d=null;try{d=await bkRead(x.data)}catch(e){return false}
-  const apply=()=>{nvVelho();S=Object.assign({read:[],days:[],best:0,notes:{},books:[],sermons:[],preg:[],jej:[],live:null,goals:[],prof:{name:'',photo:''},hl:{}},d);viraAno();saveLocal();clLast=x.at;try{localStorage.setItem('cig-cloud-at',String(x.at))}catch(e){}render();rCloud()};
+/* devolve true (restaurou), 'nao' (ficou com os dados do celular), false (a conta não tem backup) ou 'erro' (não deu para conferir) */
+async function clRestore(u,quiet){const F=FB();clPendSet(true);let snap=null;
+  for(let k=0;k<2&&!snap;k++){if(k)await new Promise(r=>setTimeout(r,1500));try{snap=await wt(F.getDoc(F.doc(F.fs,'backups',u.uid)),10000)}catch(e){snap=null}}
+  if(!snap)return 'erro';if(!snap.exists()){clPendSet(false);return false}const x=snap.data();let d=null;
+  try{d=await bkRead(x.data);if(!d||typeof d!=='object')throw 0}catch(e){d=null}
+  if(!d)return new Promise(res=>{modal('inicio','Não foi possível abrir o seu backup',`Existe um backup desta conta, salvo ${quando(x.at)}, mas este celular não conseguiu abrir. Ele continua guardado. Você pode tentar de novo depois ou começar um backup novo com os dados deste celular, que substitui o antigo.`,'Tentar depois',()=>res('erro'),'Substituir pelo deste celular');$('m-no').onclick=()=>{$('modal').classList.remove('on');clPendSet(false);res('nao')}});
+  const apply=()=>{clPendSet(false);clRest=true;nvVelho();S=Object.assign({read:[],days:[],best:0,notes:{},books:[],sermons:[],preg:[],jej:[],live:null,goals:[],prof:{name:'',photo:''},hl:{}},d);viraAno();saveLocal();clLast=x.at;try{localStorage.setItem('cig-cloud-at',String(x.at))}catch(e){}render();rCloud()};
   if(quiet==='auto'&&!gtDados()){apply();toast('Dados recuperados da sua conta');return true}
-  return new Promise(res=>{modal('inicio','Encontramos seu backup',`Backup salvo ${quando(x.at)}. Se restaurar, os dados deste celular são substituídos por ele. Se mantiver os dados deste celular, eles passam a ser o seu backup.`,'Restaurar',()=>{nvVelho();S=Object.assign({read:[],days:[],best:0,notes:{},books:[],sermons:[],preg:[],jej:[],live:null,goals:[],prof:{name:'',photo:''},hl:{}},d);viraAno();saveLocal();clLast=x.at;try{localStorage.setItem('cig-cloud-at',String(x.at))}catch(e){}render();rCloud();toast('Dados recuperados');res(true)},'Manter os dados deste celular');$('m-no').onclick=()=>{$('modal').classList.remove('on');res('nao')}})}
+  return new Promise(res=>{modal('inicio','Encontramos seu backup',`Backup salvo ${quando(x.at)}. Se restaurar, os dados deste celular são substituídos por ele. Se mantiver os dados deste celular, eles passam a ser o seu backup.`,'Restaurar',()=>{apply();toast('Dados recuperados');res(true)},'Manter os dados deste celular');$('m-no').onclick=()=>{$('modal').classList.remove('on');clPendSet(false);res('nao')}})}
 function clConsent(go,no){setTimeout(()=>{$('m-no').onclick=()=>{$('modal').classList.remove('on');no&&no()}},0);modal('inicio','Ativar backup automático?','Seus dados do app (leituras, anotações, jejuns, livros e perfil) serão guardados no servidor do Connect in God, no Google Firebase. Só o criador do app tem acesso a esse servidor, e ele se compromete a não abrir seus dados. Você pode desativar e apagar o backup quando quiser.','Concordo e quero ativar',go,true)}
 async function clAtivar(fromWelcome){
   try{const u=await clLogin();clSet(true);fbUser=u;
     const ok=await clRestore(u);
+    if(ok==='erro'){clFail=true;rCloud();setTimeout(clConfere,30000);toast('Não foi possível conferir o backup da sua conta agora. O app tenta de novo sozinho.');return !fromWelcome}
     if(ok==='nao'){if(fromWelcome){clSet(false);return false}await clPush();toast('Backup automático ativado');rCloud();return true}
     if(!ok){if(fromWelcome){toast('Nenhum backup encontrado nesta conta.');clSet(false);return false}await clPush();toast('Backup automático ativado')}
     else await clPush();
@@ -1887,7 +1906,8 @@ const vdUso=()=>{const u=vd().uso;return u&&u.d===todayS?{...u,perd:[].concat(u.
 /* dias seguidos sem leitura até ontem: 0 (leu ontem), 1, 2, 3 ou 4 (4 ou mais, sem como recuperar) */
 const vdGap=()=>{for(let k=1;k<=VD_MAX+1;k++)if(S.days.includes(dAtras(k)))return k-1;return VD_MAX+1};
 const vdSeq=()=>{const g=vdGap();return g<1||g>VD_MAX?0:seqAte(dAtras(g+1))};
-const vdPode=()=>!vdUso()&&vdSeq()>=2&&vdN()>=vdGap();
+const planoFim=()=>TI>=DAYS||S.read.length>=DAYS;
+const vdPode=()=>!planoFim()&&!vdUso()&&vdSeq()>=2&&vdN()>=vdGap();
 const vdHjD=d=>{const h=vd().hj;return h&&h.d===d?(ajOn()?h.n||0:new Set(h.dias).size):0};
 const vdHjN=()=>vdHjD(todayS);
 /* sem leitura atrasada nem de hoje a fazer: nada mais a cobrar */
@@ -1955,11 +1975,18 @@ function rVd(){$('s-vd').innerHTML=vdHearts();$('s-vd').setAttribute('aria-label
 function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),3200)}
 function modal(ico,t,p,btn='Vamos lá',fn=null,cancel=false){if(!/cadastro|Bem-vindo ao Connect|nome de usuário\?$|Escolha seu nome de usuário|^Complete seu perfil$/.test(t))$('m-names').hidden=true;$('m-no').hidden=!cancel;$('m-no').textContent=typeof cancel==='string'?cancel:'Cancelar';$('m-no').onclick=()=>$('modal').classList.remove('on');$('m-ico').innerHTML=ICON[ico]||'';$('m-t').textContent=t;$('m-p').textContent=p;$('m-ok').textContent=btn;$('modal').classList.add('on');$('m-ok').onclick=()=>{$('modal').classList.remove('on');fn&&fn()}}
 
+/* desmarcar uma leitura concluída hoje tira o dia de hoje da sequência, se não sobrar outra leitura feita hoje (21/12/2026).
+   L: dias do plano desmarcados; null: a porção inteira de hoje do plano ajustado. */
+const maxSeq=()=>{let b=0,n=0,a=null;[...new Set(S.days)].sort().forEach(d=>{const t=Date.parse(d+'T12:00:00Z');n=a!==null&&t-a===864e5?n+1:1;a=t;if(n>b)b=n});return b};
+function diaDesfaz(L){const v=vd(),h=v.hj;if(!h||h.d!==todayS||(L&&!h.dias.some(i=>L.includes(i))))return;
+  const dias=L?h.dias.filter(i=>!L.includes(i)):[],n=!L?0:ajOn()&&!ajFeito(ajHoje()||[])?Math.min(h.n||0,(S.aj.hj.k||1)-1):h.n||0,s0=streak();
+  S.vd={...v,hj:{d:todayS,dias,n}};if((ajOn()?n:dias.length)||!S.days.includes(todayS))return;
+  S.days=S.days.filter(d=>d!==todayS);if(S.best<=s0)S.best=maxSeq()}
 function setRead(i,v){setReadL([i],v)}
 function setReadL(L,v,f){
   L=L.filter(i=>isRead(i)!==v);if(!L.length&&!f)return;
-  const before=doneBooks();
-  S.read=v?[...S.read,...L]:S.read.filter(x=>!L.includes(x));if(v)SOM.play('leitura');
+  const before=doneBooks(),aj0=ajOn()&&!ajNest?ajFoto():null;
+  S.read=v?[...S.read,...L]:S.read.filter(x=>!L.includes(x));if(v)SOM.play('leitura');else if(!ajNest)diaDesfaz(L);if(aj0)ajLog(aj0);
   const Q=[];
   if(v){const after=doneBooks();GRUPOS.forEach(g=>{let a1=true,b1=true;for(let b=g[1];b<=g[2];b++){a1=a1&&after[b];b1=b1&&before[b]}if(a1&&!b1)Q.push([grupoSVG(g),`${g[0]} completo!`,`${nm()?nm()+', você':'Você'} concluiu ${g[1]===g[2]?'o livro':'todos os livros'} desta divisão da Bíblia. Um selo especial agora brilha nas suas conquistas.`,'Glória a Deus'])});after.forEach((d,b)=>{if(d&&!before[b])Q.push([sealSVG(b,true),`Você concluiu ${NAMES[b]}!`,`${nm()?nm()+', você':'Você'} leu os ${CH[b]} ${CH[b]===1?'capítulo':'capítulos'} de ${NAMES[b]}. O selo deste livro agora brilha nas suas conquistas.`,'Glória a Deus']);});
   }
@@ -2035,7 +2062,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button[data-qa]'
 const lateList=()=>{if(ajOn())return [];const L=[];for(let i=Math.max(0,S.skip||0);i<Math.min(TI,DAYS);i++)if(!isRead(i))L.push(i);return L};
 function catchHTML(late){
   if(ajOn())return ajHTML();
-  if(late.length>5)return `<div class="card catch"><h3>Você tem ${late.length} leituras atrasadas</h3><p class="lbl" style="margin:6px 0 12px">Acontece com todo mundo. O app pode dividir o que falta por igual entre os ${ajLeft()} dias até 31 de dezembro (${ritmoTxt(ajInfo())}), e você continua podendo ganhar todo o XP das leituras.</p><button class="btn hot" data-aj="1">Distribuir até 31 de dezembro</button></div>`;
+  if(late.length>5&&TI<DAYS-1)return `<div class="card catch"><h3>Você tem ${late.length} leituras atrasadas</h3><p class="lbl" style="margin:6px 0 12px">Acontece com todo mundo. O app pode dividir o que falta por igual entre os ${ajLeft()} dias até 31 de dezembro (${ritmoTxt(ajInfo())}), e você continua podendo ganhar todo o XP das leituras.</p><button class="btn hot" data-aj="1">Distribuir até 31 de dezembro</button></div>`;
   return late.length?`<div class="card"><h3>Leituras pendentes <span class="cnt">${late.length}</span></h3><p class="lbl">Toque para ler. Ler as atrasadas também conta para a sequência.</p>${late.slice(0,4).map(item).join('')}</div>`:'';
 }
 document.addEventListener('click',e=>{const b=e.target.closest('button[data-cn],button[data-sk]');if(!b)return;
@@ -2122,7 +2149,8 @@ function render(){calCard();prefSync();rGrifos();rProf();rObj();rHoje();rPlano()
 
 /* ---------- leitura ---------- */
 const cache={};
-const BOOK_CACHE='cig-livros-v1';/* mude o nome se os arquivos books/ mudarem */
+const BOOK_CACHE='cig-livros-v2';/* mude o nome se os arquivos books/ mudarem */
+try{if(typeof caches!=='undefined')caches.keys().then(L=>L.forEach(k=>{if(/^cig-livros-/.test(k)&&k!==BOOK_CACHE)caches.delete(k)})).catch(()=>{})}catch(e){}
 const TRS={blivre:['Bíblia Livre','BLIVRE'],kja:['King James Atualizada','KJA']};
 const trCur=()=>S.prof&&S.prof.tr==='kja'?'kja':'blivre',trNome=t=>TRS[t||trCur()][0];
 const KT={};/* títulos das seções da KJA, por livro: {"c:v":"título"} */
@@ -2141,7 +2169,7 @@ const trFoot=()=>trCur()==='kja'?`<p class="kcr">${KJA_CR}</p>`:'';
 const vrParse=r=>{const m=String(r).match(/^(.+) (\d+):(\d+)(?:-(\d+))?$/);if(!m)return null;const b=NAMES.indexOf(m[1]);return b<0?null:{b,c:+m[2],v1:+m[3],v2:+(m[4]||m[3])}};
 async function vrText(ref,tr){const p=vrParse(ref);if(!p)return null;const bk=await book(p.b,tr),ch=bk[p.c-1];if(!ch)return null;const out=[];for(let n=p.v1;n<=p.v2;n++){if(!ch[n-1])return null;out.push(clean(ch[n-1]))}return out.join(' ')}
 const VV_TR={};let vvCur=null;
-function vvShow(){const v=VERSES[(Math.max(0,TI)+VERSES.length*100)%VERSES.length],tr=trCur();
+function vvShow(){const v=VERSES[((TI%VERSES.length)+VERSES.length)%VERSES.length],tr=trCur();
   const put=(t,r,k)=>{$('vv').textContent=t;$('vr').textContent=`${r} · ${k==='kja'?'KJA':'Bíblia Livre'}`;$('vv-cr').hidden=k!=='kja';vvCur={t,r,tr:k}};
   if(tr!=='kja')return put(v[0],v[1],'blivre');
   const key=v[1]+'|kja';if(VV_TR[key])return put(VV_TR[key],v[1],'kja');
@@ -2171,7 +2199,7 @@ async function openDay(i,ids,cs){
 }
 function closeDay(){ouStop();gtStop();chB=null;shIds=null;shCs=null;flushNote();$('sheet').classList.remove('on');document.body.style.overflow='';shDay=null;render();mfSaiu()}
 let nt;
-function flushNote(){if(shDay===null)return;clearTimeout(nt);const v=$('sh-note').value;if((S.notes[shDay]||'')!==v){if(xpVelho('n',shDay))S.xp0={...S.xp0,n:S.xp0.n.filter(k=>k!==String(shDay))};if(v.trim())S.notes[shDay]=v;else delete S.notes[shDay];save('notes',100)}}
+function flushNote(){if(shDay===null)return;clearTimeout(nt);const v=$('sh-note').value;if((S.notes[shDay]||'')!==v){if(xpVelho('n',shDay))S.xp0={...S.xp0,n:S.xp0.n.filter(k=>k!==String(shDay))};if(v.trim())S.notes[shDay]=v;else delete S.notes[shDay];if(ajOn()&&v.trim()&&(S.aj.nt||{})[shDay]===undefined){S.aj={...S.aj,nt:{...(S.aj.nt||{}),[shDay]:now0().getMonth()}};save('progress',300)}save('notes',100)}}
 $('sh-note').addEventListener('input',()=>{$('sh-saved').textContent='Salvando…';clearTimeout(nt);nt=setTimeout(()=>{flushNote();$('sh-saved').textContent='Anotação salva'},800)});
 $('sh-x').onclick=closeDay;
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(shDay!==null)closeDay();else if(serId!==null)closeSer()}});
@@ -2506,7 +2534,7 @@ const DS=['domingo','segunda','terça','quarta','quinta','sexta','sábado'];
 function rJej(){
   const L=S.live,hj=$('h-jej');
   hj.hidden=!L;
-  if(L){const d=new Date(L.ini);hj.innerHTML=`<div class="lbl" style="color:var(--hot);font-weight:700">Jejum ${esc(String(L.tipo).toLowerCase())} em andamento</div><div class="clock jclk">${hm(Date.now()-L.ini)}</div><div class="lbl">desde ${DS[d.getDay()]}, ${pad(d.getDate())}/${pad(d.getMonth()+1)}, às ${pad(d.getHours())}h${pad(d.getMinutes())}</div><p>"...e teu Pai, que vê em secreto, te recompensará." Mateus 6.18</p><div class="row"><button class="btn hot" id="j-stop">Encerrar jejum</button><button class="btn line" style="color:var(--hot)" data-go="jejum">Ver detalhes</button></div>`}else hj.innerHTML='';
+  if(L){const d=new Date(L.ini);hj.innerHTML=`<div class="lbl" style="color:var(--hot);font-weight:700">Jejum ${esc(String(L.tipo).toLowerCase())} em andamento</div><div class="clock jclk">${hm(Date.now()-L.ini)}</div><div class="lbl">desde ${DS[d.getDay()]}, ${pad(d.getDate())}/${pad(d.getMonth()+1)}, às ${pad(d.getHours())}h${pad(d.getMinutes())}</div><p>"...e teu Pai, que vê em segredo, ele te recompensará em público." Mateus 6:18 · Bíblia Livre</p><div class="row"><button class="btn hot" id="j-stop">Encerrar jejum</button><button class="btn line" style="color:var(--hot)" data-go="jejum">Ver detalhes</button></div>`}else hj.innerHTML='';
   $('j-live').innerHTML=L?`<div class="lbl">Jejum ${esc(String(L.tipo).toLowerCase())} em andamento</div><div class="clock jclk">${hm(Date.now()-L.ini)}</div><div class="lbl">desde ${dt(L.ini)}</div><div class="row" style="justify-content:center;margin-top:16px"><button class="btn hot" id="j-stop">Encerrar jejum</button></div>`:`<div class="lbl">Pronto para se consagrar?</div><div class="clock">0h 00min</div><div class="row" style="justify-content:center;margin-top:10px"><button class="btn hot" data-js="Total">Iniciar jejum total</button><button class="btn line" style="color:inherit" data-js="Parcial">Iniciar parcial</button></div>`;
   const tot=S.jej.reduce((a,j)=>a+(j.fim-j.ini),0),mx=S.jej.reduce((a,j)=>Math.max(a,j.fim-j.ini),0);
   $('j-n').textContent=S.jej.length;$('j-h').innerHTML=Math.round(tot/36e5)+'<small>h</small>';$('j-m').innerHTML=(S.jej.length?Math.round(mx/36e5):0)+'<small>h</small>';
@@ -2682,7 +2710,10 @@ $('cm-copy').onclick=async()=>{try{await navigator.clipboard.writeText(cardText)
 
 /* ---------- versículo: grifar, card, copiar ---------- */
 let VS=null;
-async function openVs(b,c,n,fromList){const bk=await book(b);const t=clean(bk[c-1][n-1]);VS={b,c,n,t,tr:trCur()};const h=S.hl[`${b}-${c}-${n}`];$('vsm-r').textContent=`${NAMES[b]} ${c}:${n}`;$('vsm-t').textContent=t;document.querySelectorAll('#vsm .sw button').forEach(x=>x.classList.toggle('on',!!h&&x.dataset.hc===h.c));$('vsm-ch').hidden=!fromList;$('vsm').classList.add('on')}
+/* em Jz 5, 1Sm 20, 3Jo 1 e Ap 12 a numeração muda entre as traduções: se o versículo não existe na atual, mostra o da outra (21/12/2026) */
+async function openVs(b,c,n,fromList){const h=S.hl[`${b}-${c}-${n}`],pega=async q=>{try{const v=(await book(b,q))[c-1][n-1];return v?clean(v):''}catch(e){return ''}};
+  let tr=trCur(),t=await pega(tr);if(!t){const o=tr==='kja'?'blivre':'kja',x=await pega(o);if(x){t=x;tr=o}else t=h&&h.t||''}
+  if(!t)return toast('Não foi possível abrir o versículo agora. Verifique a internet e tente de novo.');VS={b,c,n,t,tr};$('vsm-r').textContent=`${NAMES[b]} ${c}:${n}`;$('vsm-t').textContent=t;document.querySelectorAll('#vsm .sw button').forEach(x=>x.classList.toggle('on',!!h&&x.dataset.hc===h.c));$('vsm-ch').hidden=!fromList;$('vsm').classList.add('on')}
 const closeVs=()=>$('vsm').classList.remove('on');
 $('vsm-x').onclick=closeVs;
 document.querySelectorAll('#vsm .sw button').forEach(x=>x.onclick=()=>{if(!VS)return;const k=`${VS.b}-${VS.c}-${VS.n}`;if(x.dataset.hc){S.hl={...S.hl,[k]:{c:x.dataset.hc,t:VS.t,at:Date.now()}};SOM.play('grifo');toast('Versículo grifado')}else{const {[k]:_,...rest}=S.hl;S.hl=rest;toast('Grifo removido')}save('grifos');closeVs();const sp=document.querySelector(`.vs[data-vb="${VS.b}"][data-vc="${VS.c}"][data-vn="${VS.n}"]`);if(sp){Object.keys(HLC).forEach(h=>sp.classList.remove('hl-'+h));if(S.hl[k])sp.classList.add('hl-'+S.hl[k].c)}rGrifos();rBusca()});
@@ -2839,7 +2870,7 @@ const ILUS=[
   ${ILPES(332,214,85,'#8f8aa0')}${ILT(332,120,'1,70 m','text-anchor="middle" class="xs mu"')}
   ${ILT(151,228,'Sobre 12 bois de bronze (altura não informada)','text-anchor="middle" class="xs mu"')}`)}},
 {id:'rio-ezequiel',b:25,ch:[47],t:'O rio que saía do templo',ref:'Ezequiel 47:3-5',sub:'A água que vai ficando cada vez mais funda.',
- txt:[['Ezequiel 47:3','E quando aquele homem saiu para o oriente, tinha em sua mão um cordel de medir; ele mediu mil côvados, e me fez passar pelas águas, que [chegavam] aos tornozelos.'],['Ezequiel 47:4','E mediu mil [côvados] , e me fez passar pelas águas, que [chegavam] aos joelhos. Mediu [mais] mil, e me fez passar pelas águas, que [chegavam] à cintura.'],['Ezequiel 47:5','E mediu [mais] mil, e já era um rio que eu não podia passar, porque as águas eram tão profundas que o rio não se podia atravessar a pé, somente a nado.']],
+ txt:[['Ezequiel 47:3','E quando aquele homem saiu para o oriente, tinha em sua mão um cordel de medir; ele mediu mil côvados, e me fez passar pelas águas, que [chegavam] aos tornozelos.'],['Ezequiel 47:4','E mediu mil [côvados], e me fez passar pelas águas, que [chegavam] aos joelhos. Mediu [mais] mil, e me fez passar pelas águas, que [chegavam] à cintura.'],['Ezequiel 47:5','E mediu [mais] mil, e já era um rio que eu não podia passar, porque as águas eram tão profundas que o rio não se podia atravessar a pé, somente a nado.']],
  med:[['Primeira medição','1.000','445 m','520 m'],['Segunda','2.000 no total','890 m','1,04 km'],['Terceira','3.000 no total','1,3 km','1,6 km'],['Quarta','4.000 no total','1,8 km','2,1 km']],
  cmp:['Em menos de 2 km, a água vai do tornozelo até um rio que só se atravessa a nado.','É mais ou menos a distância de uma caminhada de 20 minutos.','O rio desce até o mar Morto e torna suas águas saudáveis (Ezequiel 47:8-9).'],
  nota:'A visão de Ezequiel é profética e simbólica: muitos a leem como imagem da vida que flui da presença de Deus e cresce cada vez mais. As distâncias aqui apenas ajudam a visualizar a cena; as alturas da água no corpo são as descritas no texto.',
@@ -2893,7 +2924,7 @@ const ILUS=[
   G.forEach(([n,v,c])=>{for(let i=0;i<v;i++,k++){const x=20+(k%15)*13.6,y=26+Math.floor(k/15)*13.6;q+=`<rect x="${x}" y="${y}" width="11" height="11" rx="2" fill="${c}"${n==='Sem nome'?' opacity=".5"':''}/>`}});
   return ILSVG(q+G.map(([n,v,c],i)=>`<rect x="236" y="${30+i*24}" width="11" height="11" rx="2" fill="${c}"${n==='Sem nome'?' opacity=".5"':''}/>${ILT(253,40+i*24,`${n}: ${v}`,'class="xs"')}`).join('')+ILT(20,180,'Cada quadradinho = 1 salmo','class="xs mu"'))}},
 {id:'salmo-119',b:18,ch:[119],t:'O salmo 119, de A a Z',ref:'Salmo 119',sub:'O maior capítulo da Bíblia, montado sobre o alfabeto hebraico.',
- txt:[['Salmos 119:1','[Álefe] :Bem-aventurados são os puros em [seus] caminhos, os que andam na lei do SENHOR.'],['Salmos 119:9','[Bete] : Com que um rapaz purificará o seu caminho? Sendo obediente conforme a tua palavra.'],['Salmos 119:105','[Nun] :Tua palavra é lâmpada para meus pés e luz para meu caminho.']],
+ txt:[['Salmos 119:1','[Álefe]: Bem-aventurados são os puros em [seus] caminhos, os que andam na lei do SENHOR.'],['Salmos 119:9','[Bete]: Com que um rapaz purificará o seu caminho? Sendo obediente conforme a tua palavra.'],['Salmos 119:105','[Nun]: Tua palavra é lâmpada para meus pés e luz para meu caminho.']],
  med:[['Letras do alfabeto hebraico','22'],['Versículos por letra','8'],['Total de versículos','176']],
  cmp:['No hebraico, os 8 versículos de cada bloco começam com a mesma letra.','É o capítulo mais longo da Bíblia; o salmo 117, dois antes, é o mais curto.','Quase todos os versículos falam da Palavra de Deus, com nomes como lei, testemunhos, preceitos e mandamentos.'],
  nota:'Esse tipo de poema, em que cada parte começa com uma letra do alfabeto, se chama acróstico. O efeito se perde na tradução, por isso muitas Bíblias, como a Bíblia Livre, colocam o nome da letra (Álefe, Bete...) no início de cada bloco.',
@@ -3116,7 +3147,7 @@ const ILUS=[
   return ILSVG(`<path d="M30 200h305" stroke="var(--mute)" stroke-width="1.5"/>`+[50,55,60,65].map(y=>`<path d="M${X(y)} 196v8" class="ln"/>${ILT(X(y),218,y+' d.C.','text-anchor="middle" class="xs mu"')}`).join('')+
   C.map(([n,y,c],k)=>{const yy=16+k*13.6;return `<path d="M${X(y)} ${yy+5}V198" stroke="${c}" stroke-width="1" opacity=".35"/><circle cx="${X(y)}" cy="${yy+4}" r="4" fill="${c}"/>${ILT(X(y)+(y>60?-8:8),yy+8,n,`text-anchor="${y>60?'end':'start'}" class="xs" style="paint-order:stroke;stroke:var(--card);stroke-width:3px;stroke-linejoin:round"`)}`}).join(''))}},
 {id:'hebreus-11',b:57,ch:[11],t:'A galeria da fé',ref:'Hebreus 11',sub:'Os heróis da fé citados em Hebreus 11, em ordem.',
- txt:[['Hebreus 11:1','Ora, a fé é a certeza das coisas que se esperam, e a prova das coisas que não se veem.'],['Hebreus 11:6','Ora, sem fé é impossível agradar [a Deus] . Pois é necessário que aquele que se aproxima de Deus creia que ele existe, e que ele é recompensador dos que o buscam.'],['Hebreus 12:1','Portanto nós também, posto que estamos rodeados por uma tão grande nuvem de testemunhas, deixemos toda sobrecarga, e o pecado que facilmente nos envolve, e corramos com perseverança a corrida que nos está proposta,']],
+ txt:[['Hebreus 11:1','Ora, a fé é a certeza das coisas que se esperam, e a prova das coisas que não se veem.'],['Hebreus 11:6','Ora, sem fé é impossível agradar [a Deus]. Pois é necessário que aquele que se aproxima de Deus creia que ele existe, e que ele é recompensador dos que o buscam.'],['Hebreus 12:1','Portanto nós também, posto que estamos rodeados por uma tão grande nuvem de testemunhas, deixemos toda sobrecarga, e o pecado que facilmente nos envolve, e corramos com perseverança a corrida que nos está proposta,']],
  med:[['Antes do dilúvio','Abel, Enoque e Noé'],['Patriarcas','Abraão, Sara, Isaque, Jacó e José'],['Saída do Egito e conquista','os pais de Moisés, Moisés, o povo no mar Vermelho, Jericó e Raabe'],['Juízes, reis e profetas','Gideão, Baraque, Sansão, Jefté, Davi, Samuel e os profetas']],
  cmp:['Mais de 15 pessoas são citadas pelo nome, e muitas outras sem nome no fim do capítulo.','Raabe, uma estrangeira de Jericó, está na lista ao lado de Abraão e Moisés.','O capítulo seguinte chama todos eles de "uma tão grande nuvem de testemunhas" (Hebreus 12:1).'],
  nota:'A ordem do desenho segue o texto de Hebreus 11, que acompanha a história do Antigo Testamento. Nos versículos 32 a 38, o autor menciona juízes e profetas de forma resumida, sem seguir a ordem cronológica exata (Baraque, por exemplo, viveu antes de Gideão).',
@@ -3148,7 +3179,7 @@ const ILUS=[
  svg:()=>{const R=[['1 denário','1 dia',1],['100 denários','~4 meses',100],['1 talento','~20 anos',6000],['5 talentos','~100 anos',30000],['10.000 talentos','~200 mil anos',6e7]];const W=d=>Math.max(6,Math.log10(d*10)/Math.log10(6e8)*165);
   return ILSVG(ILT(20,22,'Em dias de trabalho (escala logarítmica)','class="sm"')+R.map(([n,t,d],k)=>{const y=40+k*32,w=W(d);return `${ILT(20,y+13,n,'class="xs"')}<rect x="112" y="${y+2}" width="${w}" height="16" rx="3" fill="${k===4?'#ff5a3c':k>=2?'#e8b83a':'#3fd49a'}"/>${ILT(118+w,y+14,t,'class="xs mu"')}`}).join('')+ILT(20,212,'Cada passo da barra multiplica o valor muitas vezes;','class="xs mu"')+ILT(20,224,'a escala comum não caberia na tela','class="xs mu"'))}},
 {id:'sete-sinais',b:42,ch:[2],t:'Os sete sinais de João',ref:'João 2 a 11 e 20:30-31',sub:'Os milagres que João escolheu para mostrar quem é Jesus.',
- txt:[['João 2:11','Este princípio de sinais Jesus fez em Caná da Galileia, e manifestou sua glória; e seus discípulos creram nele.'],['João 4:54','Este segundo sinal Jesus voltou a fazer, quando ele veio d [a] Judeia a Galileia.'],['João 20:31','Porém estes estão escritos, para que creiais que Jesus é o Cristo, o Filho de Deus; e para que crendo, tenhais vida em seu nome.']],
+ txt:[['João 2:11','Este princípio de sinais Jesus fez em Caná da Galileia, e manifestou sua glória; e seus discípulos creram nele.'],['João 4:54','Este segundo sinal Jesus voltou a fazer, quando ele veio d[a] Judeia a Galileia.'],['João 20:31','Porém estes estão escritos, para que creiais que Jesus é o Cristo, o Filho de Deus; e para que crendo, tenhais vida em seu nome.']],
  med:[['1. Água transformada em vinho','João 2:1-11'],['2. Cura do filho do oficial','João 4:46-54'],['3. Cura do paralítico de Betesda','João 5:1-15'],['4. Multiplicação dos pães','João 6:1-14'],['5. Jesus anda sobre as águas','João 6:16-21'],['6. Cura do cego de nascença','João 9:1-41'],['7. Ressurreição de Lázaro','João 11:1-44']],
  cmp:['João mesmo numera os dois primeiros: "princípio de sinais" e "segundo sinal".','Vários sinais vêm ligados a uma frase "Eu sou": o pão da vida (6), a luz do mundo (9), a ressurreição e a vida (11).','O livro diz por que esses sinais foram escritos: "para que creiais que Jesus é o Cristo" (João 20:31).'],
  nota:'A lista de sete é a mais usada, mas não é unânime: alguns não contam a caminhada sobre as águas e incluem a pesca de 153 peixes (João 21), e outros consideram a ressurreição de Jesus o sinal maior. João usa a palavra "sinal" porque cada milagre aponta para algo além dele mesmo.',
@@ -3294,7 +3325,7 @@ const ILUS=[
  ${ILT(243,104,'603.550','text-anchor="middle" class="sm dk"')}${ILT(243,120,'homens contados','text-anchor="middle" class="xs dk"')}
  ${ILT(30,40,'Áreas na','class="xs mu"')}${ILT(30,52,'mesma escala','class="xs mu"')}${ILT(180,224,'Entre os dois: 430 anos no Egito','text-anchor="middle" class="xs"')}`)},
 {id:'moises-40',b:1,ch:[2],t:'Moisés em 3 x 40 anos e o número 40',ref:'Atos 7:23-36 e Deuteronômio 34:7',sub:'A vida de Moisés em três partes e outros 40 da Bíblia.',
- txt:[['Atos 7:23','E quando lhe foi completado o tempo de quarenta anos [de idade] , veio ao seu coração [o desejo] de visitar a seus irmãos, os filhos de Israel.'],['Atos 7:30','E completados quarenta anos, um anjo do Senhor lhe apareceu no deserto do monte Sinai, em uma sarça inflamada.'],['Êxodo 7:7','E era Moisés de idade de oitenta anos, e Arão de idade de oitenta e três, quando falaram a Faraó.'],['Deuteronômio 34:7','E era Moisés de idade de cento e vinte anos quando morreu: seus olhos nunca se escureceram, nem perdeu o seu vigor.']],
+ txt:[['Atos 7:23','E quando lhe foi completado o tempo de quarenta anos [de idade], veio ao seu coração [o desejo] de visitar a seus irmãos, os filhos de Israel.'],['Atos 7:30','E completados quarenta anos, um anjo do Senhor lhe apareceu no deserto do monte Sinai, em uma sarça inflamada.'],['Êxodo 7:7','E era Moisés de idade de oitenta anos, e Arão de idade de oitenta e três, quando falaram a Faraó.'],['Deuteronômio 34:7','E era Moisés de idade de cento e vinte anos quando morreu: seus olhos nunca se escureceram, nem perdeu o seu vigor.']],
  med:[['No Egito, criado no palácio','0 a 40 anos (At 7:23)'],['Em Midiã, como pastor','40 a 80 anos (At 7:30; Êx 7:7)'],['No deserto, guiando o povo','80 a 120 anos (Dt 34:7; At 7:36)'],['Chuva do dilúvio','40 dias e 40 noites (Gn 7:12)'],['Moisés no monte','40 dias e 40 noites (Êx 24:18)'],['Peregrinação no deserto','40 anos, um ano por dia de espionagem (Nm 14:34)'],['Elias até o Horebe','40 dias e 40 noites (1Rs 19:8)'],['Aviso a Nínive','40 dias (Jn 3:4)'],['Jejum de Jesus','40 dias e 40 noites (Mt 4:2)'],['Jesus ressuscitado com os discípulos','40 dias (At 1:3)']],
  cmp:['Moisés passou 40 anos aprendendo no palácio, 40 anos aprendendo no deserto e só então 40 anos liderando.','O número 40 aparece muitas vezes ligado a tempos de prova, espera e preparação.','A divisão em três partes vem do discurso de Estêvão em Atos 7; o livro de Êxodo dá a idade de 80 e Deuteronômio a de 120.'],
  nota:'Êxodo não diz com que idade Moisés fugiu para Midiã; os 40 anos vêm de Atos 7, que segue a tradição judaica da época. Ver no número 40 um símbolo de prova e preparação é uma leitura comum, tirada da repetição do número, e não uma regra dada pelo texto: em muitos casos o 40 é simplesmente a contagem do tempo.',
@@ -3511,7 +3542,7 @@ const ILUS=[
  ${ILT(287,186,'Pedra de moinho','text-anchor="middle" class="xs"')}${ILT(287,198,'centenas de quilos','text-anchor="middle" class="xs mu"')}
  ${ILT(20,26,'Os desenhos não estão na mesma escala','class="xs mu"')}`)},
 {id:'casa-sec1',b:40,ch:[2],t:'A casa israelita do século I',ref:'Marcos 2:1-5',sub:'Como os amigos do paralítico desceram a maca pelo teto.',
- txt:[['Marcos 2:2','Logo juntaram-se tantos, que nem mesmo perto da porta cabiam; e ele lhes falava a palavra.'],['Marcos 2:4','Como não podiam se aproximar dele por causa da multidão, descobriram o telhado onde ele estava, fizeram um buraco, e baixaram [por ele] o leito em que jazia o paralítico.'],['Lucas 5:19','Como não acharam por onde pudessem levá-lo para dentro, por causa da multidão, subiram ao telhado, e pelas telhas o baixaram com o leito para o meio [do povo] , diante de Jesus.'],['Deuteronômio 22:8','Quando edificares casa nova, farás parapeito em teu terraço, para que não ponhas sangue em tua casa, se dele cair alguém.']],
+ txt:[['Marcos 2:2','Logo juntaram-se tantos, que nem mesmo perto da porta cabiam; e ele lhes falava a palavra.'],['Marcos 2:4','Como não podiam se aproximar dele por causa da multidão, descobriram o telhado onde ele estava, fizeram um buraco, e baixaram [por ele] o leito em que jazia o paralítico.'],['Lucas 5:19','Como não acharam por onde pudessem levá-lo para dentro, por causa da multidão, subiram ao telhado, e pelas telhas o baixaram com o leito para o meio [do povo], diante de Jesus.'],['Deuteronômio 22:8','Quando edificares casa nova, farás parapeito em teu terraço, para que não ponhas sangue em tua casa, se dele cair alguém.']],
  med:[['Paredes','pedra (na Galileia, muitas vezes basalto escuro)'],['Teto','vigas de madeira, galhos e uma camada de barro batido'],['Altura do cômodo','cerca de 2,5 a 3 m'],['Acesso ao terraço','escada por fora da casa'],['Proteção','parapeito em volta do terraço (Dt 22:8)']],
  cmp:['O terraço era usado como mais um cômodo: para secar coisas, dormir no calor e até orar (Atos 10:9).','Abrir um buraco num teto de barro e galhos era possível com as mãos e depois podia ser consertado.','A casa enchia rápido: muitas tinham um só cômodo principal, aberto para um pátio.'],
  nota:'Marcos descreve o teto sendo cavado, como num telhado de barro e galhos; Lucas fala em "telhas", talvez adaptando a cena para leitores gregos, que conheciam casas com telhas, ou porque aquela casa tinha uma cobertura diferente. As medidas vêm de casas escavadas em Cafarnaum e em outras cidades da Galileia e são aproximadas.',
@@ -3590,7 +3621,7 @@ const ILUS=[
   `<path d="M290 50c10 30 10 100 0 130" fill="none" stroke="#3fd49a" stroke-width="2.5" stroke-dasharray="4 4"/>${ILT(306,104,'At 5 e 6:','class="xs"')}${ILT(306,116,'multidões','class="xs mu"')}
   ${ILT(20,24,'Números citados por Lucas','class="sm"')}${ILT(20,222,'Barras na mesma escala','class="xs mu"')}`)}},
 {id:'naufragio',b:43,ch:[27],t:'O naufrágio de Paulo até Malta',ref:'Atos 27 e 28',sub:'A viagem de prisioneiro de Cesareia até Roma.',
- txt:[['Atos 27:14','Mas não muito depois houve contra ela um vento violento, chamado Euroaquilão.'],['Atos 27:20','E não aparecendo ainda o sol, nem estrelas havia muitos dias, e sendo afligidos por não pouca tempestade, desde então tínhamos perdido toda a esperança de sermos salvos.'],['Atos 27:27','E quando veio a décima quarta noite, sendo lançados de um lado para o outro no [mar] Adriático, por volta da meia noite os marinheiros suspeitaram de que estavam se aproximando de alguma terra [firme] .'],['Atos 27:37','E éramos todos no navio duzentas e setenta e seis almas.'],['Atos 28:1','E tendo sobrevivido, então souberam que a ilha se chamava Malta.']],
+ txt:[['Atos 27:14','Mas não muito depois houve contra ela um vento violento, chamado Euroaquilão.'],['Atos 27:20','E não aparecendo ainda o sol, nem estrelas havia muitos dias, e sendo afligidos por não pouca tempestade, desde então tínhamos perdido toda a esperança de sermos salvos.'],['Atos 27:27','E quando veio a décima quarta noite, sendo lançados de um lado para o outro no [mar] Adriático, por volta da meia noite os marinheiros suspeitaram de que estavam se aproximando de alguma terra [firme].'],['Atos 27:37','E éramos todos no navio duzentas e setenta e seis almas.'],['Atos 28:1','E tendo sobrevivido, então souberam que a ilha se chamava Malta.']],
  med:[['Cesareia a Bons Portos, em Creta','cerca de 1.400 km, com paradas, passando ao norte de Chipre e ao sul de Creta (Atos 27:4-8)'],['Bons Portos a Malta, na tempestade','cerca de 950 km em 14 dias'],['Malta a Roma','cerca de 780 km, depois de 3 meses na ilha'],['Total','cerca de 3.100 km em trechos retos'],['Pessoas no navio','276, e todas se salvaram']],
  cmp:['Na tempestade, o navio andou à deriva quase 70 km por dia, sem ver sol nem estrelas.','O "mar Adriático" da época incluía o mar entre a Grécia, a Itália e a Sicília, não só o Adriático de hoje.','Paulo animou a todos e disse que ninguém morreria, e assim aconteceu (Atos 27:22 e 44).'],
  nota:'A rota exata da deriva é uma reconstrução. A maioria aceita que a ilha seja a Malta de hoje, onde há uma baía chamada de São Paulo; alguns estudiosos propuseram outras ilhas, como Mljet, no Adriático, ou Cefalônia, na Grécia. As distâncias somam trechos em linha reta e o mapa tem litorais simplificados.',
@@ -3729,8 +3760,8 @@ const ilLink=(b,c,vis)=>ILUS.filter(x=>x.b===b&&x.ch.includes(c)).map(il=>{if(vi
   return `<button class="il-link il2${vi?' vi':''}" data-il="${il.id}"${vis?' data-ilp="1"':''} style="--a:${co}"><span class="il2-th">${ilSvg(il)}</span><span class="il2-tx"><span class="il2-k">${ilIco(p)}Bíblia ilustrada · ${l}</span><b>${esc(ilG(il,'t'))}</b><small>${vi?'Você já viu esta ilustração':vis?'Toque para ver. Conta nas suas ilustrações vistas.':'Toque para ver a ilustração'}</small></span><span class="il2-go" aria-hidden="true">${vi?ilIco('<path d="M5 12.5l4.5 4.5L19 7.5"/>'):ilIco('<path d="M9 6l6 6-6 6"/>')}</span></button>`}).join('');
 let ilAtual=null;
 async function openIl(id,pl){const il=ILUS.find(x=>x.id===id);if(!il)return;ilAtual=il;
-  let K=ilK(il),tx=il.txt.map(([r,t])=>[r,esc(t),'Bíblia Livre']);
-  if(K){try{tx=await Promise.all((K.txt||il.txt.map(x=>x[0])).map(async r=>{const m=r.match(/^(.+?) (\d+):(\d+)$/),b=NAMES.indexOf(m[1]);if(b<0)throw 0;const v=(await book(b,'kja'))[+m[2]-1][+m[3]-1];if(!v)throw 0;return [r,fmtV(v),'KJA']}))}catch(e){K=null;tx=il.txt.map(([r,t])=>[r,esc(t),'Bíblia Livre'])}}
+  let K=ilK(il),tx=il.txt.map(([r,t])=>[r,fmtV(t),'Bíblia Livre']);
+  if(K){try{tx=await Promise.all((K.txt||il.txt.map(x=>x[0])).map(async r=>{const m=r.match(/^(.+?) (\d+):(\d+)$/),b=NAMES.indexOf(m[1]);if(b<0)throw 0;const v=(await book(b,'kja'))[+m[2]-1][+m[3]-1];if(!v)throw 0;return [r,fmtV(v),'KJA']}))}catch(e){K=null;tx=il.txt.map(([r,t])=>[r,fmtV(t),'Bíblia Livre'])}}
   if(ilAtual!==il)return;const G=k=>ilG(il,k,K),med=G('med');
   const temLongo=med.some(m=>m[3]),temHoje=med.some(m=>m[2]);
   $('il-b').innerHTML=`<h2 class="il-h">${esc(G('t'))}</h2><span class="il-ref">${esc(G('ref'))}</span><div class="il-fig">${ilSvg(il,K)}</div>
@@ -3941,14 +3972,18 @@ calCard();
 let rm=Math.max(0,Math.min(11,now0().getFullYear()===2027?now0().getMonth():0));
 function retroData(m){
   const ids=[];for(let i=0;i<DAYS;i++)if(dayDate(i).getMonth()===m)ids.push(i);
-  const lid=ids.filter(isRead),caps=lid.reduce((a,i)=>a+PLAN[i].length,0),notas=ids.filter(i=>(S.notes[i]||'').trim()).length;
+  /* plano ajustado (21/12/2026): conta o que a pessoa leu no mês (S.days e S.aj.log), e não os dias do calendário do plano; dias cobertos por vidas não entram */
+  const mk=`2027-${pad(m+1)}`,aj=!!(S.aj&&S.aj.on)&&(S.aj.por==='inicio'||ids.at(-1)>=(S.aj.de||0)),lg=aj&&(S.aj.log||{})[m]||{c:0,d:0,b:0},an=aj&&S.aj.nt||{};
+  const vda=new Set((S.vd&&S.vd.usos||[]).flatMap(u=>[].concat(u.perd||[])));
+  const nid=(aj?Object.keys(S.notes).map(Number).filter(i=>PLAN[i]&&(an[i]===undefined?ids.includes(i):an[i]===m)):ids).filter(i=>(S.notes[i]||'').trim());
+  const lp=ids.filter(isRead),dl=aj?new Set(S.days.filter(d=>d.startsWith(mk)&&!vda.has(d))).size:lp.length,dp=aj?lg.d:lp.length,caps=aj?lg.c:lp.reduce((a,i)=>a+PLAN[i].length,0),notas=nid.length;
   const ds=[...new Set(S.days)].filter(d=>d.startsWith(`2027-${pad(m+1)}`)).sort();let best=0,run=0,prev=null;ds.forEach(d=>{const t=new Date(d+'T12:00').getTime();run=prev&&t-prev<1.5*864e5?run+1:1;best=Math.max(best,run);prev=t});
   const jj=S.jej.filter(j=>{const d=new Date(j.ini);return d.getFullYear()===2027&&d.getMonth()===m});
   const pr=S.preg.filter(p=>(p.data||'').startsWith(`2027-${pad(m+1)}`));
-  const db=doneBooks(),ult={};PLAN.forEach((p,i)=>p.forEach(([b])=>{ult[b]=i}));const bib=db.filter((d,b)=>d&&ult[b]!==undefined&&dayDate(ult[b]).getMonth()===m).length;
+  const db=doneBooks(),ult={};PLAN.forEach((p,i)=>p.forEach(([b])=>{ult[b]=i}));const bib=aj?lg.b:db.filter((d,b)=>d&&ult[b]!==undefined&&dayDate(ult[b]).getMonth()===m).length;
   const pvm=(S.pv||[]).filter(v=>(v.at||'').startsWith(`2027-${pad(m+1)}`)).length,livros=S.books.filter(b=>b.m===m&&b.s==='Lido').length;
-  const r={lid:lid.length,tot:ids.length,caps,notas,best,livros,bib,jej:jj.length,horas:Math.round(jj.reduce((a,j)=>a+(j.fim-j.ini),0)/36e5),preg:pr.length,dec:pr.reduce((a,p)=>a+(+p.ac||0),0)};
-  r.tp=S.preg.length>0;r.xp=r.lid*10+ids.filter(i=>(S.notes[i]||'').trim()&&!xpVelho('n',i)).length*5+S.books.filter(b=>b.m===m&&b.s==='Lido'&&!xpVelho('b',b.id)).length*30+r.jej*25+r.preg*20+r.bib*40+pvm*5;return r;
+  const r={lid:dl,tot:ids.length,caps,notas,best,livros,bib,jej:jj.length,horas:Math.round(jj.reduce((a,j)=>a+(j.fim-j.ini),0)/36e5),preg:pr.length,dec:pr.reduce((a,p)=>a+(+p.ac||0),0)};
+  r.tp=S.preg.length>0;r.xp=dp*10+nid.filter(i=>!xpVelho('n',i)).length*5+S.books.filter(b=>b.m===m&&b.s==='Lido'&&!xpVelho('b',b.id)).length*30+r.jej*25+r.preg*20+r.bib*40+pvm*5;return r;
 }
 /* retrospectiva (20/12/2026, pedido do Roger): sem números zerados; [rótulo, valor, ícone, número] */
 const retroStats=d=>[['Dias de leitura',`${d.lid}/${d.tot}`,'cal',1],['XP no mês',d.xp.toLocaleString('pt-BR'),'xp',d.xp],['Maior sequência',`${d.best} ${d.best===1?'dia':'dias'}`,'fogo',d.best],['Capítulos lidos',d.caps,'cap',d.caps],['Anotações',d.notas,'nota',d.notas],['Livros da Bíblia concluídos',d.bib,'selo',d.bib],['Livros lidos',d.livros,'livro',d.livros],['Jejuns',d.jej+(d.horas?` · ${d.horas} h`:''),'jej',d.jej],...((d.tp!==undefined?d.tp:S.preg.length)?[['Pregações',d.preg,'mic',d.preg],['Aceitaram Jesus',d.dec,'cruz',d.dec]]:[])].filter(x=>x[3]);
@@ -3998,9 +4033,9 @@ const rtRing=(p,big)=>`<svg class="rt-rg" viewBox="0 0 52 52" aria-hidden="true"
 function rRtAno(){const n=now0();let ld=0,td=0;
   $('rt-g').innerHTML=MESES.map((nm0,m)=>{const ab=rtAberto(m),cur=n.getFullYear()===2027&&n.getMonth()===m;
     if(!ab)return `<button class="rt-m fut" type="button" data-rtm="${m}"><span class="rt-lk"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span><b>${nm0}</b><small>Começa em 1º de ${nm0.toLowerCase()}</small></span></button>`;
-    const d=retroGet(m),p=d.tot?Math.round(d.lid/d.tot*100):0;ld+=d.lid;td+=d.tot;
+    const d=retroGet(m),p=d.tot?Math.round(d.lid/d.tot*100):0,dc=cur?n.getDate():d.tot,de=S.aj&&S.aj.on&&S.aj.por==='inicio'?dayDate(S.aj.de||0):null,an=!de||de.getMonth()<m?0:de.getMonth()>m?d.tot:de.getDate()-1;ld+=d.lid;td+=Math.max(0,dc-an);
     return `<button class="rt-m ${cur?'cur':'ok'}" type="button" data-rtm="${m}" style="--mc:${CORES[m]}">${rtRing(p)}<span><b>${nm0}</b><small>${d.lid} de ${d.tot} dias lidos${d.xp?` · ${d.xp.toLocaleString('pt-BR')} XP`:''}</small><em>${cur?'Em andamento':'Salva'}</em></span></button>`}).join('');
-  const p=td?Math.round(ld/td*100):0;
+  const p=td?Math.min(100,Math.round(ld/td*100)):0;
   $('rt-top').innerHTML=n.getFullYear()<2027?`<span style="margin:0"><b>Seu 2027 com Deus</b><span>A retrospectiva começa em 1º de janeiro de 2027. Cada mês aparece aqui em andamento e fica salvo quando termina.</span></span>`
    :`${rtRing(p)}<span><b>Seu 2027 com Deus</b><span>${ld} de ${td} dias lidos até agora. Toque em um mês para ver os números e criar a imagem.</span></span>`}
 function rtAbre(m){if(!rtAberto(m))return toast(`A retrospectiva de ${MESES[m].toLowerCase()} começa em 1º de ${MESES[m].toLowerCase()}.`);
@@ -4099,7 +4134,7 @@ function askName(next,completar){window.__askNext=next;$('m-rest').hidden=true;c
   $('m-names').hidden=false;$('m-full').value=T.f!=null?T.f:S.prof.full||(/\s/.test((S.prof.name||'').trim())?S.prof.name.trim():'')||(/\s/.test(gName)?gName:'');$('m-in').value=T.a!=null?T.a:S.prof.full?(S.prof.name||''):(nm()||acName||'');$('m-user').value=T.u!=null?T.u:(S.prof.user||'');gnSet('m-gn',T.g!=null?T.g:(S.prof.genero||''));
   const soU=completar==='user',soG=completar==='genero';$('m-names').classList.toggle('so-g',soG);
   const soP=completar==='perfil';const t=soG||soP?'Complete seu perfil':soU?'Escolha seu nome de usuário':completar?'Complete seu cadastro':'Bem-vindo ao Connect in God 2027';
-  const p=soP?'Para continuar usando o app, escolha o seu gênero e um nome de usuário (@). O @ aparece ao lado do seu nome nos comentários, e ninguém mais no app pode usar o mesmo.':soG?'Agora o app pede também o seu gênero. Escolha uma opção abaixo e toque em Salvar.':soU?'Agora cada perfil tem um nome de usuário único, o @, que aparece ao lado do seu nome nos comentários. Ninguém mais no app pode usar o mesmo.':completar?'Agora o app pede também o seu nome completo e um nome de usuário (@). Preencha os campos abaixo.':'Um encontro diário com Deus, de uns 15 minutos, para ler a Bíblia inteira em 2027. Um projeto de Roger Oliveira. Seu nome, nível e leituras concluídas podem ser vistos pelo criador do app; o seu apelido e o seu @ aparecem para todos nos comentários.';
+  const p=soP?'Para continuar usando o app, escolha o seu gênero e um nome de usuário (@). O @ aparece ao lado do seu nome nos comentários, e ninguém mais no app pode usar o mesmo.':soG?'Agora o app pede também o seu gênero. Escolha uma opção abaixo e toque em Salvar.':soU?'Agora cada perfil tem um nome de usuário único, o @, que aparece ao lado do seu nome nos comentários. Ninguém mais no app pode usar o mesmo.':completar?'Agora o app pede também o seu nome completo e um nome de usuário (@). Preencha os campos abaixo.':'Um encontro diário com Deus, de uns 15 minutos, para ler a Bíblia inteira em 2027. Um projeto de Roger Oliveira. Seu nome, e-mail, gênero, nível e leituras concluídas podem ser vistos pelo criador do app; o seu apelido, o seu @ e a sua foto aparecem para todos nos comentários.';
   modal('inicio',t,p,completar?'Salvar':'Começar',async()=>{
     const f=$('m-full').value.trim().replace(/\s+/g,' '),a=$('m-in').value.trim().replace(/\s+/g,' '),u=uhLimpa($('m-user').value),g=gnGet('m-gn'),volta=m=>{toast(m);window.__askTmp={f,a,u,g};setTimeout(()=>askName(next,completar),400)};
     if(f.split(' ').length<2)return volta('Escreva seu nome completo, com sobrenome.');
@@ -4124,12 +4159,13 @@ function uhErro(h){if(!h)return 'Escolha um nome de usuário.';if(/[^a-z0-9._]/.
 async function uhFb(ms){const t0=Date.now();while(Date.now()-t0<(ms||8000)){if(FB()&&fbUser)return true;await new Promise(r=>setTimeout(r,300))}return false}
 async function uhCheck(h){const e=uhErro(h);if(e)return {st:'inv',msg:e};if(h===S.prof.user)return {st:'meu'};if(!await uhFb(4000))return {st:'off'};
   try{const F=FB(),d=await wt(F.getDoc(F.doc(F.fs,'usuarios',h)),8000);if(!d)return {st:'off'};if(!d.exists())return {st:'ok'};return d.data().uid===fbUser.uid?{st:'meu'}:{st:'existe'}}catch(e){return {st:'off'}}}
-async function uhClaim(h){const e=uhErro(h);if(e)return {ok:false,msg:e};if(h===S.prof.user&&!h.startsWith('_'))return {ok:true};if(!await uhFb())return {ok:false,msg:'Sem conexão. Conecte-se à internet para salvar o seu nome de usuário.'};
+/* novo=true: o @ já está no perfil, mas o registro dele não existe no servidor (uhGarante); sem isso a função saía antes de gravar */
+async function uhClaim(h,novo){const e=uhErro(h);if(e)return {ok:false,msg:e};if(!novo&&h===S.prof.user&&!h.startsWith('_'))return {ok:true};if(!await uhFb())return {ok:false,off:true,msg:'Sem conexão. Conecte-se à internet para salvar o seu nome de usuário.'};
   const F=FB(),old=S.prof.user;
   try{await F.getDoc(F.doc(F.fs,'usuarios',h))}catch(er){if(er&&er.code==='permission-denied')return {ok:true,pend:true}}
   try{const d=await wt(F.getDoc(F.doc(F.fs,'usuarios',h)),8000);if(d&&d.exists()&&d.data().uid!==fbUser.uid)return {ok:false,msg:`@${h} já existe. Escolha outro nome de usuário.`};
-    if(!d||!d.exists()){const ok=await Promise.race([F.setDoc(F.doc(F.fs,'usuarios',h),{uid:fbUser.uid,at:Date.now()}).then(()=>true),new Promise(r=>setTimeout(()=>r(false),10000))]);if(!ok)return {ok:false,msg:'Não foi possível salvar agora. Tente de novo.'}}}
-  catch(er){return {ok:false,msg:er&&er.code==='permission-denied'?`@${h} já existe. Escolha outro nome de usuário.`:'Não foi possível salvar agora. Tente de novo.'}}
+    if(!d||!d.exists()){const ok=await Promise.race([F.setDoc(F.doc(F.fs,'usuarios',h),{uid:fbUser.uid,at:Date.now()}).then(()=>true),new Promise(r=>setTimeout(()=>r(false),10000))]);if(!ok)return {ok:false,off:true,msg:'Não foi possível salvar agora. Tente de novo.'}}}
+  catch(er){const pd=er&&er.code==='permission-denied';return {ok:false,off:!pd,msg:pd?`@${h} já existe. Escolha outro nome de usuário.`:'Não foi possível salvar agora. Tente de novo.'}}
   if(old&&old!==h)try{await F.deleteDoc(F.doc(F.fs,'usuarios',old))}catch(er){}
   S.prof={...S.prof,user:h};save('perfil',100);pushMem();return {ok:true}}
 /* campo com @ fixo e aviso ao vivo: disponível, já existe ou formato errado */
@@ -4141,8 +4177,8 @@ function uhCampo(inp,out){let n=0;const go=async()=>{const v=uhLimpa(inp.value);
   inp.oninput=()=>{clearTimeout(inp._t);inp._t=setTimeout(go,350)};go()}
 /* quem já tinha cadastro sem @ escolhe o seu ao abrir o app (só com internet); se o @ salvo não for desta conta, pede outro */
 async function uhGarante(){if(!S.prof.user||uhGarante.ok)return 'ok';
-  try{const F=FB();if(!F||!fbUser)return 'off';const d=await wt(F.getDoc(F.doc(F.fs,'usuarios',S.prof.user)),8000);if(!d)return 'off';uhGarante.ok=1;
-    if(!d.exists()){const r=await uhClaim(S.prof.user);if(r.ok)return 'ok'}else if(d.data().uid===fbUser.uid)return 'ok';S.prof={...S.prof,user:''};save('perfil',100);return 'sem'}catch(e){return 'off'}}
+  try{const F=FB();if(!F||!fbUser)return 'off';const d=await wt(F.getDoc(F.doc(F.fs,'usuarios',S.prof.user)),8000);if(!d)return 'off';
+    if(!d.exists()){const r=await uhClaim(S.prof.user,true);if(r.off)return 'off';uhGarante.ok=1;if(r.ok)return 'ok'}else{uhGarante.ok=1;if(d.data().uid===fbUser.uid)return 'ok'}S.prof={...S.prof,user:''};save('perfil',100);return 'sem'}catch(e){return 'off'}}
 
 function batGreet(){
   const b=S.prof.bat;if(!/^\d{4}-\d{2}-\d{2}$/.test(b||''))return false;const [y,m,d]=b.split('-').map(Number),n=now0();
@@ -4158,7 +4194,7 @@ function greet2(skipWelcome){
   const k='cig-msg-'+todayS;try{if(localStorage.getItem(k))return;localStorage.setItem(k,'1')}catch(e){}
   const n=streak(),ontem=S.days.includes(yestS),hoje=S.days.includes(todayS),N=nm();
   if(!S.days.length){if(skipWelcome===true)return;return modal('inicio',`Bem-vindo${N?', '+N:''}!`,'Um encontro diário com Deus, de uns 15 minutos. No fim de 2027, você terá lido a Bíblia inteira. Toque em "Ler agora" para começar.','Começar minha jornada')}
-  if(hoje)return;
+  if(hoje||planoFim())return;
   const rc=vdRec();if(rc)return modal('falta',`Recuperação: dia ${rc.tot-rc.falta+1} de ${rc.tot}`,`Hoje são 2 leituras: a do dia e uma atrasada. Assim você mantém seus ${n} dias seguidos e fica em dia aos poucos.${rc.tol?' Você já teve um dia com uma leitura só. Se acontecer de novo, a sequência recomeça.':''}`,'Ler agora',vdAbrir,'Depois');
   if(ontem&&n>=1)return modal(marco(n)?marco(n)[1]:'chama',`Parabéns${N?', '+N+',':''} pelo ${n+1}º dia seguido!`,`Que alegria ter você aqui de novo. Faça a leitura de hoje para manter sua sequência de ${n} ${n===1?'dia':'dias'} viva.`,'Ler agora',()=>$('h-open').click());
   if(vdPode())return vdAsk();
@@ -4293,7 +4329,14 @@ function ajHoje(){if(!ajOn())return null;const h=S.aj.hj;if(h&&h.d===todayS&&Arr
 const ajDias=cs=>[...new Set(cs.map(k=>CHD.get(k)))];
 const ajDiasHoje=()=>ajOn()?ajDias(ajHoje()||[]):[];
 const ajFeito=cs=>{const st=chSet();return cs.length>0&&cs.every(k=>st.has(k))};
-function ajMark(v){const cs=ajHoje()||[];if(!cs.length)return;const rc=ajRc(),dias=ajDias(cs);
+/* registro por mês do que foi lido no plano ajustado (21/12/2026): S.aj.log = {mês 0 a 11: {c: capítulos, d: dias do plano completos, b: livros da Bíblia concluídos}}
+   e S.aj.nt = {dia do plano: mês em que a anotação foi escrita}. A retrospectiva usa isto, porque no plano ajustado
+   o dia em que a pessoa lê não é o dia do calendário do plano. */
+let ajNest=false;
+const ajFoto=()=>[chSet().size,S.read.length,doneBooks().filter(Boolean).length];
+function ajLog(a){if(!S.aj)return;const b=ajFoto(),m=now0().getMonth(),l=(S.aj.log||{})[m]||{c:0,d:0,b:0},f=(k,i)=>Math.max(0,l[k]+b[i]-a[i]);S.aj={...S.aj,log:{...(S.aj.log||{}),[m]:{c:f('c',0),d:f('d',1),b:f('b',2)}}}}
+function ajMark(v){if(!(ajHoje()||[]).length)return;const a=ajFoto();ajNest=true;try{ajMark0(v)}finally{ajNest=false}if(!v)diaDesfaz(null);ajLog(a);save('progress');render()}
+function ajMark0(v){const cs=ajHoje()||[];if(!cs.length)return;const rc=ajRc(),dias=ajDias(cs);
   if(v){cs.forEach(k=>rc.add(k));const done=dias.filter(i=>!isRead(i)&&PLAN[i].every(([b,c])=>rc.has(b*1000+c))),ds=new Set(done);
     S.aj={...S.aj,rc:[...rc].filter(k=>!ds.has(CHD.get(k)))};setReadL(done,true,true)}
   else{const cset=new Set(cs),lidos=dias.filter(isRead);lidos.forEach(i=>PLAN[i].forEach(([b,c])=>{const k=b*1000+c;if(!cset.has(k))rc.add(k)}));cs.forEach(k=>rc.delete(k));
@@ -4319,7 +4362,7 @@ function ajInit(){if(TI<0||TI>=DAYS||S.aj||(S.ini27!==undefined&&S.ini27!==null)
 function ajAviso(fn){const N=nm();ajHoje();modal('inicio',`Seu plano foi ajustado${N?', '+N:''}!`,`Você está começando depois de 1º de janeiro. Para ler a Bíblia inteira até 31 de dezembro, o app divide os capítulos que faltam por igual entre os dias até 31 de dezembro: serão ${ritmoTxt(ajInfo())}. Cada dia do plano que você completa vale 10 XP, então você pode chegar à mesma pontuação de quem começou no início do ano.`,'Começar',fn)}
 document.addEventListener('click',e=>{const b=e.target.closest('button[data-aj],button[data-ajoff]');if(!b)return;
   if(b.dataset.ajoff){return modal('inicio','Voltar ao plano normal?','As leituras que ainda faltam voltam para os dias originais do plano, e as que já passaram aparecem como atrasadas.','Voltar',()=>{S.aj=null;save('progress');render();toast('Plano normal ativado')},true)}
-  modal('inicio','Distribuir até 31 de dezembro?',`Os capítulos das ${lateList().length} leituras atrasadas e de todas as que ainda faltam serão divididos por igual entre os ${ajLeft()} dias até 31/12: ${ritmoTxt(ajInfo())}. Você continua podendo ganhar todo o XP das leituras.`,'Distribuir',()=>{S.aj={on:true,por:'atraso',de:TI};S.catchN=0;S.skip=0;save('progress');render();toast('Plano ajustado até 31 de dezembro')},true)});
+  modal('inicio','Distribuir até 31 de dezembro?',`Os capítulos das ${lateList().length} leituras atrasadas e de todas as que ainda faltam serão divididos por igual entre os ${ajLeft()} dias até 31/12: ${ritmoTxt(ajInfo())}. Você continua podendo ganhar todo o XP das leituras.`,'Distribuir',()=>{rtFixa();const m=now0().getMonth(),r0=retroData(m);S.aj={on:true,por:'atraso',de:TI,log:{[m]:{c:r0.caps,d:r0.lid,b:r0.bib}}};S.catchN=0;S.skip=0;save('progress');render();toast('Plano ajustado até 31 de dezembro')},true)});
 
 /* ---------- tradução ---------- */
 /* ---------- aparência (claro, escuro ou automático) ---------- */
@@ -4329,8 +4372,8 @@ function temaAp(){const t=temaCur(),r=document.documentElement;if(t==='auto')del
 function temaSet(t){if(t===temaCur())return;S.prof={...S.prof,tema:t};save('perfil',300);temaAp();toast(t==='auto'?'Aparência: automática':t==='light'?'Modo claro ligado':'Modo escuro ligado')}
 document.addEventListener('click',e=>{const b=e.target.closest('#tema-sel [data-tema]');if(b)temaSet(b.dataset.tema)});
 function trSel(){if(typeof ouBtn==='function')ouBtn();document.querySelectorAll('#trsel button,#trsel-cfg button,#trsel-bu button').forEach(b=>{const on=b.dataset.tr===trCur();b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});const l=$('sh-trl');if(l)l.textContent=trCur()==='kja'?'King James Atualizada (KJA), sob permissão da Sociedade Bíblica Ibero-Americana e da Abba Press.':'Bíblia Livre (BLIVRE), revisão de 2018 da Almeida de 1819. Licença CC BY 4.0 Brasil.'}
-function trSet(t){if(t===trCur())return;S.prof={...S.prof,tr:t};save('perfil',300);trSel();toast(`Tradução: ${trNome(t)}`);vvShow();lifeTr(t);
-  if($('sheet').classList.contains('on')){const y=$('sheet').scrollTop;const done=()=>setTimeout(()=>$('sheet').scrollTop=y,30);if(shDay!==null)openDay(shDay,shIds).then(done);else if(chB!==null)openChap(chB,chC).then(done)}
+function trSet(t){if(t===trCur())return;flushNote();S.prof={...S.prof,tr:t};save('perfil',300);trSel();toast(`Tradução: ${trNome(t)}`);vvShow();lifeTr(t);
+  if($('sheet').classList.contains('on')){const y=$('sheet').scrollTop;const done=()=>setTimeout(()=>$('sheet').scrollTop=y,30);if(shDay!==null)openDay(shDay,shIds,shCs&&shCs.map(([b,c])=>b*1000+c)).then(done);else if(chB!==null)openChap(chB,chC).then(done)}
   buTr()}
 document.addEventListener('click',e=>{const b=e.target.closest('#trsel [data-tr],#trsel-cfg [data-tr],#trsel-bu [data-tr]');if(b)trSet(b.dataset.tr)});
 trSel();setTimeout(()=>lifeTr(trCur()),2500);
@@ -4391,7 +4434,7 @@ function rNotas(){const q=$('nt-q').value.trim().toLowerCase();const it=[];
   Object.keys(S.notes).forEach(k=>{const i=+k,t=S.notes[k];if(!t||!String(t).trim()||isNaN(i)||!PLAN[i])return;it.push({i,d:dayDate(i),b:label(i),t:String(t).trim()})});
   it.sort((a,b)=>a.i-b.i);
   const L=q?it.filter(x=>(x.b+' '+x.t).toLowerCase().includes(q)):it;
-  const mk=v=>{let h=esc(v);if(q){const r=new RegExp(esc(q).replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'gi');h=h.replace(r,m=>`<mark>${m}</mark>`)}return h};
+  const mk=v=>{if(!q)return esc(v);const r=new RegExp(q.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'gi');let o='',k=0;v.replace(r,(m,i)=>{o+=esc(v.slice(k,i))+`<mark>${esc(m)}</mark>`;k=i+m.length;return m});return o+esc(v.slice(k))};
   $('nt-c').textContent=it.length?(q?`${L.length} ${L.length===1?'anotação encontrada':'anotações encontradas'}`:`${it.length} ${it.length===1?'anotação':'anotações'}`):'';
   $('nt-q').closest('.ax-sb').hidden=!it.length;
   if(!L.length){$('nt-l').innerHTML=it.length?`<div class="ax-vz"><p>Nenhuma anotação encontrada para essa busca.</p></div>`:`<div class="ax-vz"><span class="ax-vi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg></span><b>Nenhuma anotação ainda</b><p>No fim de cada leitura do dia há um espaço para anotar o que Deus falou com você. Tudo aparece aqui.</p><button type="button" class="btn hot" id="ax-go">Ir para a leitura de hoje</button></div>`;const g=$('ax-go');if(g)g.onclick=()=>show('hoje');return}
@@ -4408,6 +4451,7 @@ $('nt-l').addEventListener('keydown',e=>{const b=e.target.closest('.ax-it');if(b
 /* ---------- novidades (sininho) ---------- */
 // Para avisar algo novo: acrescente no topo desta lista e publique. id único; tipo 'att' (atualização) ou 'aviso'.
 const NOVIDADES=[
+  {id:'n20261221rv',d:'2026-12-21',tipo:'att',t:'Revisão geral do app',l:['O app inteiro foi testado e várias falhas foram corrigidas, principalmente no backup da conta, na retrospectiva e na leitura com o plano ajustado.','Mais de mil versículos tinham palavras coladas ou espaços sobrando. O texto foi arrumado nas duas traduções.','O versículo do dia agora muda todos os dias também em dezembro.','A página Privacidade e dados foi atualizada. Vale a pena ler: Configurações › Privacidade e dados.']},
   {id:'n20261221bu',d:'2026-12-21',tipo:'att',t:'Pesquisar na Bíblia mais prático',l:['O botão Buscar fica dentro do campo, e os temas aparecem mais acima na tela.','Trocar entre Antigo e Novo Testamento ou ligar "Palavra inteira" refaz a pesquisa na hora.','Apagar o texto da pesquisa traz os temas de volta.']},
   {id:'n20261221vi',d:'2026-12-21',tipo:'att',t:'Saiba quando a sua mensagem foi vista',l:['Quando você conta como está um pedido de oração, aparece "Mensagem vista" em Meus pedidos depois que ela for vista, e chega um aviso no sininho.','Se você enviar uma atualização, a marca volta quando a nova mensagem for vista.']},
   {id:'n20261221st',d:'2026-12-21',tipo:'att',t:'Conte como está o seu pedido de oração',l:['Em Pedido de oração › Meus pedidos, cada pedido tem agora o botão "Contar como está a situação".','Escolha entre Recebi a bênção, O problema cessou, Está melhorando ou Continuem orando e, se quiser, escreva uma mensagem. Só a liderança lê.','Você pode atualizar quando algo mudar. Nos pedidos anônimos, o seu nome continua sem aparecer.']},
@@ -4527,13 +4571,13 @@ function nvDia(d){if(!d)return '';const [y,m,dd]=d.split('-').map(Number),t=now0
 function rNovL(){const v=nvSeen(),av=nvTab==='av';
   const nvArt=(n,ix,L)=>{const nw=!v.has(n.id),aviso=n.tipo!=='att';const hd=(ix===0||L[ix-1].d!==n.d)?`<p class="nv-dt">${esc(nvDia(n.d))}</p>`:'';return hd+`<article class="nv-it${nw?' new':''}">${(av&&aviso)||nw?`<div class="nv-tg">${av&&aviso?'<span class="k kav">Aviso</span>':''}${nw?'<span class="nw">Nova</span>':''}</div>`:''}<h3>${esc(n.t)}</h3>${n.p?`<p>${esc(n.p)}</p>`:''}${n.l?`<ul>${n.l.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}</article>`};
   let html='',ids=[];
-  if(av){const rn=respNovas(),loc=avList(),N=NOVIDADES.filter(n=>n.tipo!=='att');ids=[...N.map(n=>n.id),...loc.map(a=>a.id),...(NT||[]).map(n=>n.id)];
+  if(av){const rn=respNovas(),loc=avList(),N=nvList().filter(n=>n.tipo!=='att');ids=[...N.map(n=>n.id),...loc.map(a=>a.id),...(NT||[]).map(n=>n.id)];
     html=((NT||[]).length?`<p class="nv-dt">Curtidas e respostas</p>${ntHtml(v)}`:'')+rn.map(r=>`<article class="nv-it new"><div class="nv-tg"><span class="k kav">Resposta</span><span>${esc(quando(r.respAt))}</span><span class="nw">Nova</span></div><div class="sup-hd"><img src="icon.png" alt="" width="36" height="36"><h3>O Suporte do Connect in God respondeu ${r.tipo==='revisao'?'seu pedido de nova avaliação':'sua mensagem'}</h3></div><p>${esc(String(r.resp).length>140?String(r.resp).slice(0,140)+'…':r.resp)}</p><button class="btn hot" type="button" ${r.tipo==='revisao'?'data-rv':'data-go="sug"'} style="width:100%;margin-top:10px;min-height:44px">Ver resposta</button></article>`).join('')
       +loc.map(a=>{const nw=!v.has(a.id);return `<article class="nv-it${nw?' new':''}"><div class="nv-tg"><span class="k kav">Sua conta</span><span>${esc(quando(a.at))}</span>${nw?'<span class="nw">Nova</span>':''}</div><h3>${esc(a.t)}</h3>${a.p?`<p>${esc(a.p)}</p>`:''}</article>`}).join('')
       +N.map((n,ix)=>nvArt(n,ix,N)).join('');
     if(!html)html='<div class="card"><p class="lbl" style="margin:0">Nenhum aviso por enquanto.</p></div>';
     if(rn.length&&sgRows){const vv=rsSeen();rn.forEach(r=>{vv[r.id]=r.respAt});try{localStorage.setItem('cig-resp',JSON.stringify(vv))}catch(e){}}}
-  else{const N=NOVIDADES.filter(n=>n.tipo==='att');ids=N.map(n=>n.id);html=N.length?N.map((n,ix)=>nvArt(n,ix,N)).join(''):'<div class="card"><p class="lbl" style="margin:0">Nenhuma novidade por enquanto.</p></div>'}
+  else{const N=nvList().filter(n=>n.tipo==='att');ids=N.map(n=>n.id);html=N.length?N.map((n,ix)=>nvArt(n,ix,N)).join(''):'<div class="card"><p class="lbl" style="margin:0">Nenhuma novidade por enquanto.</p></div>'}
   $('nv-l').innerHTML=html;
   try{localStorage.setItem('cig-nov',JSON.stringify([...new Set([...v,...ids])]))}catch(e){}nvBadge();
   const c=nvCont(),bd=(id,n)=>{const e=$(id);e.hidden=!n;e.textContent=n>9?'9+':n};bd('nv-nb',av?c.nov:0);bd('nv-ab',av?0:c.av)}
@@ -4549,9 +4593,9 @@ document.querySelectorAll('.pf-sv').forEach(b=>b.onclick=async()=>{const d=b.clo
 $('fs-m').onclick=()=>{S.prof={...S.prof,fs:Math.max(14,(S.prof.fs||18)-2)};save('perfil',300);rProf()};
 $('fs-p').onclick=()=>{S.prof={...S.prof,fs:Math.min(28,(S.prof.fs||18)+2)};save('perfil',300);rProf()};
 document.addEventListener('click',e=>{if(e.target.id==='life-card'&&S.prof.life){const L=S.prof.life;verseCard(L.t,`${NAMES[L.b]} ${L.c}:${L.n}`,trNome(L.tr),'Meu versículo de vida')}});
-$('vsm-life').onclick=()=>{if(!VS)return;S.prof={...S.prof,life:{b:VS.b,c:VS.c,n:VS.n,t:VS.t}};save('perfil',100);closeVs();rProf();toast('Versículo de vida definido')};
+$('vsm-life').onclick=()=>{if(!VS)return;S.prof={...S.prof,life:{b:VS.b,c:VS.c,n:VS.n,t:VS.t,tr:VS.tr}};save('perfil',100);closeVs();rProf();toast('Versículo de vida definido')};
 const b64e=t=>btoa(unescape(encodeURIComponent(t))),b64d=t=>decodeURIComponent(escape(atob(t)));
-async function bkMake(){const j=JSON.stringify(S);try{if(window.CompressionStream){const st=new Blob([j]).stream().pipeThrough(new CompressionStream('deflate-raw'));const u=new Uint8Array(await new Response(st).arrayBuffer());let b='';for(let i=0;i<u.length;i+=8192)b+=String.fromCharCode.apply(null,u.subarray(i,i+8192));return 'CIG2:'+btoa(b)}}catch(e){}return 'CIG1:'+b64e(j)}
+async function bkMake(o){const j=JSON.stringify(o||S);try{if(window.CompressionStream){const st=new Blob([j]).stream().pipeThrough(new CompressionStream('deflate-raw'));const u=new Uint8Array(await new Response(st).arrayBuffer());let b='';for(let i=0;i<u.length;i+=8192)b+=String.fromCharCode.apply(null,u.subarray(i,i+8192));return 'CIG2:'+btoa(b)}}catch(e){}return 'CIG1:'+b64e(j)}
 async function bkRead(raw){
   let t=String(raw||'').replace(/[\u200b-\u200d\ufeff]/g,'');const i=t.search(/CIG[12]:/i);if(i<0)throw 'pref';t=t.slice(i);
   const v=t[3],body=t.slice(5).replace(/ /g,'+').replace(/\s/g,'').replace(/-/g,'+').replace(/_/g,'/').replace(/[^A-Za-z0-9+/=]/g,'');
@@ -4845,13 +4889,13 @@ $('o-list').addEventListener('click',e=>{const b=e.target.closest('button');if(!
 /* ---------- modo de teste e cópia de segurança ---------- */
 {let tx=false;try{tx=localStorage.getItem('cig-testb-x')==='1'}catch(e){}$('h-test').hidden=TI>=0||tx;$('h-test-x').onclick=()=>{$('h-test').hidden=true;try{localStorage.setItem('cig-testb-x','1')}catch(e){}}}
 /* ---------- atualização automática ---------- */
-const APP_V='20261222002743';
+const APP_V='20261222011629';
 async function checkUpd(){
   if(APP_V==='dev'||!/^https?:/.test(location.protocol))return;
   try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const {v}=await r.json();
     if(!v||v===APP_V)return;
     const k='cig-upd-'+v;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');
-    const busy=!$('gate').hidden||$('modal').classList.contains('on')||$('tour').classList.contains('on')||/INPUT|TEXTAREA/.test((document.activeElement||{}).tagName||'');
+    const busy=!$('gate').hidden||$('modal').classList.contains('on')||!!document.querySelector('.modal.on,.sheet.on,#tour.on')||MF.on||/INPUT|TEXTAREA/.test((document.activeElement||{}).tagName||'')||[...document.querySelectorAll('textarea')].some(t=>t.offsetParent&&t.value.trim());
     if(busy)return sessionStorage.removeItem(k);
     try{saveLocal()}catch(e){}
     location.replace(location.pathname+'?v='+encodeURIComponent(v)+location.hash);
@@ -4864,7 +4908,7 @@ let hidAt=0;
 function viraDia(voltou){if(!booted||ds(new Date())===todayS)return;
   if(/INPUT|TEXTAREA/.test((document.activeElement||{}).tagName||''))return;
   if([...document.querySelectorAll('textarea')].some(t=>t.offsetParent&&t.value.trim()&&t.id!=='sh-note'))return;
-  if(!voltou&&document.querySelector('.sheet.on,.modal.on,#tour.on'))return;
+  if(document.querySelector('#prg-sh.on')||(!voltou&&document.querySelector('.sheet.on,.modal.on,#tour.on')))return;
   try{flushNote();saveLocal()}catch(e){}location.reload()}
 document.addEventListener('visibilitychange',()=>{if(document.hidden)hidAt=Date.now();else viraDia(Date.now()-hidAt>6e5)});
 setInterval(()=>{if(!document.hidden)viraDia(false)},30000);
@@ -4938,7 +4982,7 @@ function pvPlayFecha(){const v=$('pvp-b').querySelector('video');if(v)v.pause();
 function rPfVs(){const b=$('pf-vs');if(!b)return;const n=pvSalvos().length+(()=>{try{return rcSalvos().length}catch(e){return 0}})();$('pf-vs-n').textContent=n?`${n} ${n===1?'vídeo salvo':'vídeos salvos'}`:'Nenhum vídeo salvo ainda'}
 document.addEventListener('click',e=>{const sv=e.target.closest('[data-pvsv]');if(sv){e.stopPropagation();return pvSalvar(sv.dataset.pvsv)}
   const pl=e.target.closest('#pvl-l [data-pvp],#vs-l [data-pvp]');if(pl)return pvPlay(pl.dataset.pvp);
-  const cm=e.target.closest('[data-pvcm]');if(cm){const id=cm.dataset.pvcm;PVS.id=id;PVS.rp=null;rPvc();$('pvc-sh').classList.add('on');$('pvc-sh').scrollTop=0;pvSoLoad(id,true);return}
+  const cm=e.target.closest('[data-pvcm]');if(cm){const id=cm.dataset.pvcm;pvTroca(id);PVS.rp=null;rPvc();$('pvc-sh').classList.add('on');$('pvc-sh').scrollTop=0;pvSoLoad(id,true);return}
   const f=e.target.closest('#pvl-f [data-pf]');if(f){pvlF=f.dataset.pf;return rPvl()}
   if(e.target.closest('#pf-vs')){vsF=null;return show('vsal')}
   if(e.target.closest('[data-pvall]')){pvlF='todos';return show('pvl')}});
@@ -4950,13 +4994,15 @@ $('pvp-x').onclick=pvPlayFecha;
 const PVS={id:null,ok:false,lk:[],vw:0,cm:[],busy:false,at:0,cl:{},cok:false,av:{},rp:null,uh:{}};
 const pvCol=(id,c)=>{const F=FB();return F.collection(F.fs,'palavras',id,c)};
 const pvMe=()=>fbUser&&!fbUser.isAnonymous?fbUser.uid:null;
+function pvTroca(id){if(PVS.id===id)return;PVS.id=id;PVS.lk=[];PVS.vw=0;PVS.cm=[];PVS.cl={};PVS.at=0}
 async function pvSoLoad(id,force){const F=FB();if(!F||!fbUser){clearTimeout(pvSoLoad.t);pvSoLoad.t=setTimeout(()=>pvSoLoad(id,force),3000);return}
-  if(PVS.busy||(!force&&PVS.id===id&&Date.now()-PVS.at<60000))return pvSoDraw();PVS.busy=true;
+  /* um pedido por vez: se outro vídeo for aberto durante a busca, ele é buscado logo em seguida */
+  if(PVS.busy){if(PVS.bid!==id)PVS.prox=id;return pvSoDraw()}if(!force&&PVS.id===id&&Date.now()-PVS.at<60000)return pvSoDraw();PVS.busy=true;PVS.bid=id;
   try{const [a,b,c]=await Promise.all(['curtidas','vistas','comentarios'].map(k=>wt(F.getDocs(pvCol(id,k)),10000)));if(!a||!b||!c)throw 0;
     PVS.id=id;PVS.ok=true;PVS.lk=a.docs.map(d=>d.id);PVS.vw=b.docs.length;PVS.cm=c.docs.map(d=>({id:d.id,...d.data()})).sort((x,y)=>(x.at||0)-(y.at||0));PVS.at=Date.now();
     const q=await wt(F.getDocs(pvCol(id,'ccurtidas')).catch(()=>null),8000);PVS.cok=!!q;PVS.cl={};if(q)q.docs.forEach(d=>{const x=d.data(),u=d.id.slice(String(x.cid).length+1);(PVS.cl[x.cid]=PVS.cl[x.cid]||[]).push(u)});avLoad()}
   catch(e){if(e&&e.code==='permission-denied')PVS.ok=false}
-  finally{PVS.busy=false}pvSoDraw();if($('pvc-sh').classList.contains('on'))rPvc()}
+  finally{PVS.busy=false}const px=PVS.prox;PVS.prox=null;if(px&&px!==id){pvTroca(px);return pvSoLoad(px,true)}pvSoDraw();if($('pvc-sh').classList.contains('on'))rPvc()}
 const nfmt=n=>n.toLocaleString('pt-BR');
 function pvBarH(){const me=pvMe(),eu=me&&PVS.lk.includes(me),nl=PVS.lk.length,nc=pvVis().length;
   return `<button class="pvs-b${eu?' on':''}" data-pvs="lk" aria-pressed="${!!eu}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-7.5-10.3A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.6c0 5.7-7.5 10.3-7.5 10.3z"/></svg><span>${nl?nfmt(nl):'Curtir'}</span></button><button class="pvs-b" data-pvs="cm" aria-label="Comentários"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg><span>${nc?nfmt(nc):'Comentar'}</span></button><span class="pvs-v"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span>${nfmt(PVS.vw)} ${PVS.vw===1?'visualização':'visualizações'}</span></span>`}
@@ -5041,7 +5087,7 @@ function ntHtml(v){return ntGrupos().map(g=>{const n=g.L[0],nw=g.L.some(x=>!v.ha
   const tit=g.tipo==='resposta'?`${quem} respondeu seu comentário`:`${quem} ${qt===1?'curtiu':'curtiram'} seu comentário`;
   return `<article class="nv-it nt-it${nw?' new':''}" data-ntp="${esc(n.pid)}" data-ntc="${esc(n.rid||n.cid)}"><div class="pvc-av nt-av">${avHtml({uid:n.de,nome:n.nome})}<i class="nt-k ${g.tipo==='resposta'?'r':'c'}">${g.tipo==='resposta'?'<svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg>':SVG_LK}</i></div><div class="nt-bd"><p class="nt-t">${tit}</p>${n.trecho?`<p class="nt-x">${g.tipo==='resposta'?'':'Seu comentário: '}“${esc(n.trecho)}${String(n.trecho).length>=90?'…':''}”</p>`:''}<span class="nt-q">${esc(quando(n.at))}${nw?' · <span class="nw">Nova</span>':''}</span></div></article>`}).join('')}
 document.addEventListener('click',e=>{const a=e.target.closest('#nv-l [data-ntp]');if(!a)return;const pid=a.dataset.ntp,p=vidAch(pid);
-  if(!p)return toast('Este vídeo não está mais disponível.');PVS.id=pid;PVS.alvo=a.dataset.ntc;rPvc();$('pvc-sh').classList.add('on');$('pvc-sh').scrollTop=0;pvSoLoad(pid,true)});
+  if(!p)return toast('Este vídeo não está mais disponível.');pvTroca(pid);PVS.alvo=a.dataset.ntc;rPvc();$('pvc-sh').classList.add('on');$('pvc-sh').scrollTop=0;pvSoLoad(pid,true)});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)ntFetch()});setInterval(()=>{if(!document.hidden)ntFetch()},120000);setTimeout(ntFetch,3000);
 
 $('pvc-x').onclick=()=>$('pvc-sh').classList.remove('on');
@@ -5202,9 +5248,10 @@ async function gLogin(){
     try{localStorage.setItem('cig-cons',String(Date.now()))}catch(e){}
     if(u.displayName){gName=String(u.displayName).trim().replace(/\s+/g,' ');if(!acName)acName=gName.split(' ')[0]}
     gateHide();window.__intro.hide();
-    let rest=false;try{rest=await clRestore(u,'auto')}catch(e){}
+    clSet(true);let rest='erro';try{rest=await clRestore(u,'auto')}catch(e){}
     /* desde 19/12/2026 o backup liga junto com a conta (o consentimento está na tela de entrada) e já salva tudo o que a pessoa fez */
-    clSet(true);clPush().then(ok=>{if(ok&&rest!==true)toast('Tudo o que você já fez está salvo na sua conta')});
+    if(rest==='erro'){clFail=true;setTimeout(clConfere,30000);toast('Não foi possível conferir o backup da sua conta agora. O app tenta de novo sozinho.')}
+    else clPush().then(ok=>{if(ok&&rest!==true)toast('Tudo o que você já fez está salvo na sua conta')});
     if(novo&&!S.prof.name)window.__onbLemb=true;
     gBusy=false;rCloud();rConta();
     if(!gatePassed)gatePass();else{render();if(!S.prof.full)greet()}
@@ -5238,7 +5285,7 @@ async function boot(){
   gateNext=()=>{
   if(isPainel()){$('modal').classList.remove('on');show('adm');return}
   if(zerou){try{localStorage.setItem('cig-msg-'+todayS,'1')}catch(e){}const N=nm();modal('inicio',`O plano de 2027 começou${N?', '+N:''}!`,'As leituras e o XP do período de teste foram zerados, e todos começam juntos. Suas anotações, seus livros e o resto continuam guardados. Agora é para valer: um encontro diário com Deus, de uns 15 minutos. Toque em "Ler agora" para começar.','Começar minha jornada',()=>{if(!tourVisto())boasVindas()})}
-  else if(ajNovo)ajAviso(()=>greet());
+  else if(ajNovo&&ajOn()&&!clRest)ajAviso(()=>greet());
   else greet();
   /* aviso da retrospectiva agora é o card na tela Hoje (dias 1 a 3) */
   if(!$('modal').classList.contains('on'))bkPrompt();
