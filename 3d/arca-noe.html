@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<title>A arca de Noé em 3D · Connect in God</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Literata:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="base.css?v=20261222033409">
+<script src="base.js?v=20261222033409"></script>
+</head><body>
+<main id="cena"><div id="aviso">Montando a arca...</div></main>
+<script src="three-0.188.0.js?v=2" onerror="falhou('rede')"></script>
+<script src="bichos.js?v=20261222033409" onerror="falhou('rede')"></script>
+<script>
+if(window.THREE&&window.bichos){
+/* Eixos: x no comprimento da arca, z na largura (a porta fica no lado +z, de frente para quem abre), y é a altura. Tudo em metros. */
+const VERSOS={
+ "6:14": "Faze-te uma arca de madeira de gôfer: farás aposentos na arca e a selarás com betume por dentro e por fora.",
+ "6:15": "E desta maneira a farás: de trezentos côvados o comprimento da arca, de cinquenta côvados sua largura, e de trinta côvados sua altura.",
+ "6:16": "Uma janela farás à arca, e a acabarás a um côvado de elevação pela parte de cima: e porás a porta da arca a seu lado; e lhe farás piso abaixo, segundo e terceiro.",
+ "6:19": "E de tudo o que vive, de toda carne, dois de cada espécie porás na arca, para que tenham vida contigo; macho e fêmea serão.",
+ "6:21": "E toma contigo de toda comida que se come, e traga-a a ti; servirá de alimento para ti e para eles.",
+ "7:13": "Neste mesmo dia entrou Noé, e Sem, e Cam e Jafé, filhos de Noé, a mulher de Noé, e as três mulheres de seus filhos com ele na arca;",
+ "7:16": "E os que vieram, macho e fêmea de toda carne vieram, como lhe havia mandado Deus: e o SENHOR lhe fechou a porta",
+ "7:17": "E foi o dilúvio quarenta dias sobre a terra; e as águas cresceram, e levantaram a arca, e se elevou sobre a terra.",
+ "8:11": "E a pomba voltou a ele à hora da tarde; e eis que trazia uma folha de oliveira tomada em seu bico; então Noé entendeu que as águas haviam se retirado de sobre a terra."
+};
+const L=c(300),W=c(50),H=c(30);                 /* Gênesis 6:15 */
+const BASE=.9;                                  /* a arca fica sobre toras, em terra */
+const P1=.35,P2=c(9.6),P3=c(18.8);              /* pisos dos três andares: divisão igual, imaginada */
+const TOPO=c(28),TETO=c(29);                    /* parede até 28, abertura de 1 côvado, teto até 30 */
+const PX=c(40),PL=c(10),PA=3.7;                 /* porta: lugar e tamanho imaginados */
+const NIVEL=BASE+c(15);                         /* metade da altura dentro da água */
+
+const PECAS={
+ tamanho:{n:'Tamanho',m:'300 x 50 x 30 côvados · 133,5 x 22,3 x 13,4 m',v:'6:15',r:'O texto não descreve a forma do casco. A caixa é a leitura mais simples. Com o côvado longo, de 52 cm, o comprimento passaria a 156 m.',de:[104,41,92],pa:[12,6,0],k:1.18},
+ porta:{n:'Porta',m:'O texto não dá o tamanho',v:'7:16',r:'Ficava "a seu lado" (Gênesis 6:16). O tamanho, a altura e a rampa são reconstrução.',p:[PX,BASE+P1+PA+.8,W/2+.4],on:d=>!d&&agua<.02,de:[PX-3,8.5,W/2+21],pa:[PX,3,W/2],k:1.15},
+ janela:{n:'Janela',m:'1 côvado · 44,5 cm',v:'6:16',r:'A palavra hebraica é rara e pode ser janela, claraboia ou teto. O modelo une as ideias: uma abertura de 1 côvado em volta, debaixo do teto.',p:[-22,BASE+H+.5,W/2],on:d=>!d&&nAbre<2,de:[-10,17.5,W/2+14],pa:[-22,BASE+TOPO,W/2]},
+ andares:{n:'Três andares',m:'Primeiro, segundo e terceiro',v:'6:16',r:'O texto não diz a altura de cada andar nem o que ficava em cada um. No modelo, cada um tem cerca de 4 m.',p:[-46,BASE+P2+3,W/2],on:(d,s)=>s,de:[-14,13,W/2+25],pa:[-22,BASE+5,0],k:1.1},
+ aposentos:{n:'Aposentos',m:'Divisões por dentro da arca',v:'6:14',r:'O texto não diz quantos eram nem como eram. A divisão do modelo é imaginada.',p:[-6.6,BASE+P1+3,W/2-3],on:(d,s)=>s,de:[-2,5.2,W/2+13],pa:[-7,3,W/2-6],k:1.3},
+ betume:{n:'Madeira e betume',m:'Betume por dentro e por fora',v:'6:14',r:'Ninguém sabe ao certo que madeira era a de gôfer: a palavra só aparece aqui em toda a Bíblia. O betume é escuro e não deixa a água entrar.',p:[-3,8,W/2+.2],on:(d,s)=>s,de:[4,8,W/2+9],pa:[-3,6,W/2],k:1.2},
+ animais:{n:'Animais',m:'Dois de cada espécie',v:'6:19',r:'Dos animais limpos e das aves, de sete em sete (Gênesis 7:2-3). Aqui aparecem só alguns exemplos, em tamanho aproximado.',p:[PX+22,5.2,33],on:d=>!d&&fora.visible,de:[PX+31,7,50],pa:[PX+11,1,26],k:1.05},
+ alimento:{n:'Alimento',m:'Para a família e para os animais',v:'6:21',r:'O texto não diz quanto era nem onde ficava. Os sacos, os jarros e o feno são imaginados.',p:[33,BASE+P3+3.4,W/2-3],on:(d,s)=>s,de:[37,BASE+P3+5.2,W/2+11],pa:[31,BASE+P3+.8,W/2-6],k:1.3},
+ familia:{n:'A família de Noé',m:'Oito pessoas',v:'7:13',r:'Noé, a mulher, os três filhos e as mulheres deles. 1 Pedro 3:20 também fala em oito. Rostos e roupas são ilustrativos.',p:[PX-7.5,3.4,W/2+7],on:d=>!d&&fora.visible,de:[PX-5,3.2,W/2+14.5],pa:[PX-7.3,1.1,W/2+6],k:1.05},
+ pomba:{n:'Pomba',m:'Voltou com uma folha de oliveira',v:'8:11',r:'Antes dela, Noé tinha soltado um corvo (Gênesis 8:7). O texto não diz de que lado ficava a janela.',p:()=>[pombaG.position.x,pombaG.position.y+.55,pombaG.position.z],on:()=>agua>.9,de:[-15.9,BASE+TOPO+1.25,W/2+3.6],pa:[-18.3,BASE+TOPO+.45,W/2+1.1],k:1.1},
+ aguas:{n:'As águas',m:'Quarenta dias de dilúvio',v:'7:17',r:'No modelo, metade da altura da arca fica dentro da água, 15 côvados. É uma suposição comum, ligada aos 15 côvados de Gênesis 7:20.',de:[92,22,72],pa:[15,6,0],k:1.3},
+ campo:{n:'Campo de futebol · 105 m',solta:1,m:'105 x 68 m',r:'A arca passava 14 m de cada ponta de um campo oficial: era 28,5 m mais comprida.',p:[0,.5,33],on:()=>compara,de:[70,88,76],pa:[0,0,8]},
+ onibus:{n:'Ônibus · 12 m',solta:1,m:'12 m de comprimento',r:'Cabem 11 ônibus em fila no comprimento da arca.',p:[-34,4,W/2+7],on:()=>compara,de:[-18,9,W/2+30],pa:[-34,3,W/2+3]}
+};
+if(KJA)Object.entries({
+ porta:{r:'Ficava "pelo lado" (Gênesis 6:16). O tamanho, a altura e a rampa são reconstrução.'},
+ janela:{n:'Teto e abertura',r:'A palavra hebraica é rara. A KJA traduz como teto; outras traduções, como janela ou claraboia. O modelo une as ideias: um teto erguido 1 côvado, com abertura em volta.'},
+ aposentos:{n:'Compartimentos',r:'A KJA lê "caniços". Outras traduções leem aposentos ou compartimentos, porque a palavra hebraica admite as duas leituras. A divisão do modelo é imaginada.'},
+ betume:{r:'"Resinosa" é uma tentativa de tradução: a palavra hebraica, gôfer, só aparece aqui em toda a Bíblia. O betume é escuro e não deixa a água entrar.'},
+ animais:{r:'Dos animais puros e das aves, sete pares (Gênesis 7:2-3). Aqui aparecem só alguns exemplos, em tamanho aproximado.'}
+}).forEach(([k,o])=>Object.assign(PECAS[k],o));
+
+const X=B3.inicia({nevoa:[170,430],longe:1000,sombra:86}),{T,S,cam,ren,sol,hemi,tela,ale,graos,mat,malha,caixa,cil,somb,inst,grupo,uv,junta,liga}=X;
+let quadros=0,agua=0,alvoAgua=0,compara=false,nAbre=0;
+
+/* ---- madeira ---- */
+const tabuas=(base,tons,junta_,pregos,manchas)=>tela(1024,512,(g,w,h)=>{const n=8,a=h/n;for(let i=0;i<n;i++){let x=-ale()*300;while(x<w){const l=380+ale()*420;g.fillStyle=tons[Math.floor(ale()*tons.length)];g.fillRect(x,i*a,l,a);for(let k=0;k<16;k++){g.globalAlpha=.05+ale()*.12;g.fillStyle=ale()>.5?'#000':base;g.fillRect(x,i*a+ale()*a,l,1+ale()*2.4)}g.globalAlpha=1;g.fillStyle=junta_;g.fillRect(x-1.5,i*a,3,a);if(pregos){g.fillStyle='#120b07';for(const yy of[.25,.75])for(const xx of[9,l-9]){g.beginPath();g.arc(x+xx,(i+yy)*a,2.4,0,7);g.fill()}}x+=l}g.fillStyle=junta_;g.fillRect(0,i*a-2,w,4)}
+ if(manchas)for(let i=0;i<46;i++){const x=ale()*w,y=Math.floor(ale()*n)*a,l=20+ale()*100;const q=g.createLinearGradient(0,y,0,y+l);q.addColorStop(0,'rgba(12,7,4,.55)');q.addColorStop(1,'rgba(12,7,4,0)');g.fillStyle=q;g.fillRect(x,y,3+ale()*9,l)}
+ graos(g,w,h,3000,['#000','#fff'],.07)});
+const tFora=tabuas('#5a3a23',['#5f3f27','#5a3b24','#64442b','#573822'],'#1d1109',1,1),tDentro=tabuas('#8f6337',['#a2754a','#9c7045','#a87b4e','#966b41'],'#3a2412',1),tPiso=tabuas('#b98f5c',['#bd9562','#b78f5c','#c39b68','#b18956'],'#5b3f22'),tTeto=tabuas('#4c3322',['#553b28','#503725','#5a402b','#4c3423'],'#140c07',0,1);
+const TU=16,TV=4.4;  /* cada textura cobre 16 x 4,4 m */
+const M={fora:mat({map:tFora,roughness:.82}),dentro:mat({map:tDentro,roughness:.9}),piso:mat({map:tPiso,roughness:.95}),teto:mat({map:tTeto,roughness:.88}),viga:mat({color:0x4a2f1c,roughness:.85}),clara:mat({color:0xa9773f,roughness:.9}),bicho:mat({vertexColors:true,roughness:.86}),palha:mat({roughness:1,map:tela(256,256,(g,w,h)=>{g.fillStyle='#b8925a';g.fillRect(0,0,w,h);for(let i=0;i<1500;i++){g.strokeStyle=['#e2c06a','#d0a84f','#f0d58a','#a9843f'][i%4];g.lineWidth=1+ale()*1.6;const x=ale()*w,y=ale()*h,a=ale()*6.3,l=8+ale()*20;g.beginPath();g.moveTo(x,y);g.lineTo(x+Math.cos(a)*l,y+Math.sin(a)*l);g.stroke()}})}),tora:mat({color:0x6d4a2e,roughness:.95})};
+
+/* ---- terra: chão, montes, árvores, canteiro da obra ---- */
+const terra=grupo('');
+{const ch=malha(new T.CircleGeometry(520,64),mat({color:0xffffff,roughness:1,map:tela(256,256,(g,w,h)=>{g.fillStyle='#c4ae78';g.fillRect(0,0,w,h);graos(g,w,h,5200,['#8f7c46','#dcc994','#a59a5a','#7f8a48'],.55)},130,130)}),0,0,0,terra);ch.rotation.x=-Math.PI/2;ch.receiveShadow=true;
+ const mm=mat({color:0xa58a62,roughness:1,flatShading:true});for(let i=0;i<26;i++){const a=i/26*Math.PI*2+ale()*.2,r=300+ale()*110,o=malha(new T.IcosahedronGeometry(1,1),mm,Math.cos(a)*r,-4,Math.sin(a)*r,terra);o.scale.set(58+ale()*40,24+ale()*34,46+ale()*36);o.rotation.y=ale()*6}
+ const arv=junta([liga([0,0,0],[.1,2.6,0],.28,.2,'#6b4a2f',7),[new T.IcosahedronGeometry(1,1),'#5c7a3a',[0,4.1,0],0,[2.1,1.9,2.1]],[new T.IcosahedronGeometry(1,1),'#6b8a45',[1.1,3.6,.6],0,[1.3,1.15,1.3]],[new T.IcosahedronGeometry(1,1),'#526e33',[-1,3.5,-.5],0,[1.35,1.2,1.35]]]),
+  cip=junta([liga([0,0,0],[0,1,0],.22,.2,'#5d412b',6),[new T.ConeGeometry(1,1,8),'#3f5c33',[0,5,0],0,[1.25,8.6,1.25]]]),mv=mat({vertexColors:true,roughness:1,flatShading:true}),A=[],B=[];
+ for(let i=0;A.length+B.length<74&&i<600;i++){const a=ale()*6.283,r=72+ale()*170,x=Math.cos(a)*r*1.1,z=Math.sin(a)*r;if(Math.abs(x)<84&&z>-30&&z<82||z>30&&x>0&&x<120&&z<110)continue;(ale()>.4?A:B).push([x,0,z,ale()*6,.8+ale()*.9])}
+ somb(inst(arv,mv,A,terra),1,0);somb(inst(cip,mv,B,terra),1,0);
+ /* toras e tocos */
+ const T1=[];[[ -58,20],[-62,25]].forEach(([x,z],k)=>{for(let i=0;i<5;i++)T1.push([x+k,.35,z+i*.72,0,1,0,Math.PI/2]);for(let i=0;i<4;i++)T1.push([x+k,.97,z+.36+i*.72,0,1,0,Math.PI/2])});
+ somb(inst(cil(.35,.35,11,10),M.tora,T1,terra));somb(inst(cil(.4,.48,.55,9),M.tora,Array.from({length:12},()=>[-52-ale()*34,.27,32+ale()*26]),terra));
+ /* apoios debaixo da arca */
+ somb(inst(cil(BASE/2,BASE/2,W+1.6,10),M.tora,Array.from({length:19},(_,i)=>[-L/2+4+i*(L-8)/18,BASE/2,0,0,1,Math.PI/2]),terra))}
+
+/* ---- casco ---- */
+const arca=grupo('tamanho');arca.position.y=BASE;
+const E=.32,zF=W/2-.14;                         /* a face das vigas fica em W/2, a das tábuas um pouco atrás */
+const bloco=(x0,x1,y0,y1,z0,z1,m,pai,u=TU,v=TV)=>malha(uv(caixa(x1-x0,y1-y0,z1-z0),u,v,(x0+x1)/2,(y0+y1)/2),m,(x0+x1)/2,(y0+y1)/2,(z0+z1)/2,pai);
+const parede=(s,pai,vaos)=>{ /* parede comprida: lado de fora e lado de dentro com texturas próprias */
+ const T0=vaos?[[-L/2,PX-PL/2,0,TOPO],[PX+PL/2,L/2,0,TOPO],[PX-PL/2,PX+PL/2,P1+PA,TOPO],[PX-PL/2,PX+PL/2,0,P1]]:[[-L/2,L/2,0,TOPO]];
+ for(const [a,b,y0,y1] of T0){const zo=s*zF,zi=s*(zF-E/2),zz=s*(zF-E);bloco(a,b,y0,y1,Math.min(zo,zi),Math.max(zo,zi),M.fora,pai);bloco(a,b,y0,y1,Math.min(zi,zz),Math.max(zi,zz),M.dentro,pai)}
+ const R=[];for(let i=0;i<=30;i++){const x=-L/2+.16+i*(L-.32)/30;if(vaos&&Math.abs(x-PX)<PL/2+.1)continue;R.push([x,TOPO/2,s*(W/2-.1)])}inst(caixa(.3,TOPO,.2),M.viga,R,pai);
+ for(const y of[P1+.05,P2-.1,P3-.1,TOPO-.16]){if(vaos&&y<P2-.2){for(const [a,b] of[[-L/2,PX-PL/2-.15],[PX+PL/2+.15,L/2]])malha(caixa(b-a,.32,.17),M.viga,(a+b)/2,y,s*(W/2-.085),pai)}else malha(caixa(L,.32,.17),M.viga,0,y,s*(W/2-.085),pai)}
+ if(vaos)for(const x of[PX-PL/2-.12,PX+PL/2+.12])malha(caixa(.26,PA+.5,.26),M.viga,x,P1+PA/2,s*(W/2-.05),pai)};
+const fixo=grupo('betume',arca),lateral=grupo('betume',arca),tetoG=grupo('janela',arca);
+parede(-1,fixo);parede(1,lateral,1);
+for(const s of[-1,1]){const xo=s*(L/2-.02),xi=s*(L/2-.02-E/2),xx=s*(L/2-.02-E);bloco(Math.min(xo,xi),Math.max(xo,xi),0,TOPO,-zF+E,zF-E,M.fora,fixo);bloco(Math.min(xi,xx),Math.max(xi,xx),0,TOPO,-zF+E,zF-E,M.dentro,fixo);
+ inst(caixa(.18,TOPO,.3),M.viga,[-.4,-.2,0,.2,.4].map(k=>[s*(L/2+.05),TOPO/2,k*W]),fixo)}
+/* abertura de um côvado: só colunas curtas entre a parede e o teto */
+{const J=[];for(let i=0;i<=60;i++)J.push([-L/2+.2+i*(L-.4)/60,(TOPO+TETO)/2,-(W/2-.2)]);for(const s of[-1,1])for(let i=1;i<10;i++)J.push([s*(L/2-.2),(TOPO+TETO)/2,-W/2+i*W/10]);inst(caixa(.2,TETO-TOPO,.2),M.viga,J,fixo);
+ const K=[];for(let i=0;i<=60;i++)K.push([-L/2+.2+i*(L-.4)/60,(TOPO+TETO)/2,W/2-.2]);inst(caixa(.2,TETO-TOPO,.2),M.viga,K,tetoG);
+ const f=new T.Shape();f.moveTo(-W/2,0);f.lineTo(W/2,0);f.lineTo(0,H-TETO);f.closePath();const g=new T.ExtrudeGeometry(f,{depth:L,bevelEnabled:false});g.rotateY(Math.PI/2);g.translate(-L/2,0,0);
+ malha(uv(g,TV,TU,0,0,1),M.teto,0,TETO,0,tetoG);
+ const R=[],an=Math.atan2(H-TETO,W/2);for(let i=0;i<=30;i++)for(const s of[-1,1])R.push([-L/2+.15+i*(L-.3)/30,TETO+(H-TETO)/2+.02,s*W/4,0,1,s*an]);inst(caixa(.26,.1,W/2/Math.cos(an)),M.viga,R,tetoG);malha(caixa(L,.14,.5),M.viga,0,H-.03,0,tetoG)}
+/* porta: gira na base e vira rampa */
+const porta=grupo('porta',arca);porta.position.set(PX,P1,W/2-.12);
+{malha(uv(caixa(PL-.1,PA,.16),TU,TV),M.fora,0,PA/2,0,porta);for(const y of[.4,PA/2,PA-.4])malha(caixa(PL-.2,.2,.08),M.viga,0,y,.1,porta);inst(caixa(PL-.6,.07,.07),M.clara,Array.from({length:9},(_,i)=>[0,.3+i*.4,-.1]),porta)}
+const ABRE=Math.PI/2+Math.asin((BASE+P1)/PA)-.02;
+
+/* ---- andares ---- */
+const B=bichos(X),andar=[1,2,3].map(()=>grupo('andares',arca)),Z0=3.1,Zp=zF-E,conteudo=andar.map(g=>grupo('',g));
+/* cada andar tem cópias dos materiais, para sumir sozinho */
+const MA=andar.map(()=>({piso:M.piso.clone(),viga:M.clara.clone(),bicho:M.bicho.clone(),palha:M.palha.clone(),esc:M.viga.clone()}));
+const chao=(i,y)=>{const m=MA[i],g=andar[i],e=.22,x=L/2-.4;
+ const FU=9,FV=2.6;bloco(-x,x,y-e,y,Z0,Zp,m.piso,g,FU,FV);bloco(-x,x,y-e,y,-Zp,-Z0,m.piso,g,FU,FV);
+ if(!i)bloco(-x,x,y-e,y,-Z0,Z0,m.piso,g,FU,FV);else{const a=i===1?-52:44,b=a+13;bloco(-x,a,y-e,y,-Z0,Z0,m.piso,g,FU,FV);bloco(b,x,y-e,y,-Z0,Z0,m.piso,g,FU,FV);bloco(a,b,y-e,y,0,Z0,m.piso,g,FU,FV);
+  const y0=[P1,P2][i-1],d=y-y0,l=Math.hypot(13,d),r=malha(caixa(l,.14,2.5),m.viga,(a+b)/2,(y0+y)/2-.05,-1.5,g);r.rotation.z=Math.atan2(d,13)*(i===1?1:-1)}
+ /* bordas claras no corte */
+ malha(caixa(2*x,.24,.06),m.viga,0,y-e/2,Zp+.02,g)};
+chao(0,P1);chao(1,P2);chao(2,P3);
+/* divisões: n por lado, com meia-parede e grade no corredor */
+const ALT=.8;
+const divisoes=(i,y,n,x0,x1,topo)=>{const m=MA[i],g=andar[i],p=(x1-x0)/n,D=[],K=[],G=[],Q=[];
+ for(let k=0;k<=n;k++)for(const s of[-1,1]){const x=x0+k*p;D.push([x,y+ALT/2,s*(Z0+Zp)/2]);K.push([x,(y+topo)/2,s*Z0]);if(k<n){for(const h of[.55,1.1])G.push([x+p/2,y+h,s*Z0]);Q.push([x+p/2,y+.03,s*(Z0+Zp)/2])}}
+ inst(uv(caixa(.12,ALT,Zp-Z0),TU,TV),m.piso,D,g);inst(caixa(.08,.1,Zp-Z0),m.viga,D.flatMap(([x,q,z])=>[[x,y+1.1,z],[x,y+1.45,z]]),g);inst(caixa(.26,topo-y,.26),m.viga,K,g);inst(caixa(p-.3,.1,.08),m.viga,G,g);inst(uv(caixa(p-1.2,.05,Zp-Z0-1.4),2.4,2.4),m.palha,Q,g);return k=>x0+(k+.5)*p};
+const c1=divisoes(0,P1,10,-L/2+.6,L/2-.6,P2-.22),c2=divisoes(1,P2,15,-L/2+.6,L/2-.6,P3-.22);
+/* colunas do terceiro andar: vão até o teto e saem com ele fora */
+inst(caixa(.24,TOPO-P3,.24),MA[2].viga,Array.from({length:22},(_,k)=>[-L/2+.6+Math.floor(k/2)*(L-1.2)/10,(P3+TOPO)/2,k%2?Z0:-Z0]),andar[2]);
+/* casal numa divisão: um olhando para o corredor e outro de lado */
+const casal=(i,y,x,s,f,m,esp=1.6)=>{const zc=s*(Z0+Zp)/2,g=conteudo[i];inst(f,MA[i].bicho,[[x-esp,y,zc-s*.5,s*Math.PI/2+.35]],g);inst(m||f,MA[i].bicho,[[x+esp,y,zc+s*.4,s*Math.PI/2-.9]],g)};
+const muitos=(i,y,x,s,f,n,dx,dz)=>inst(f,MA[i].bicho,Array.from({length:n},(_,k)=>[x+((k%5)-2)*dx+ale()*.3,y,s*(Z0+1.6+Math.floor(k/5)*dz+ale()*.3),s*Math.PI/2+(ale()-.5)*1.4]),conteudo[i]);
+const feno=junta([[caixa(1.3,.6,.7),'#d8b04f'],[caixa(1.32,.05,.72),'#a57f2f',[0,.12,0]],[caixa(1.32,.05,.72),'#a57f2f',[0,-.12,0]]]);
+const saco=junta([[new T.SphereGeometry(1,10,8),'#c9ad7d',[0,.38,0],0,[.34,.42,.3]],[new T.ConeGeometry(1,1,8),'#b5986a',[0,.84,0],[Math.PI,0,0],[.13,.18,.13]]]);
+const jarro=(()=>{const v=(r,y)=>new T.Vector2(r,y);return junta([[new T.LatheGeometry([v(0,0),v(.16,0),v(.32,.3),v(.34,.55),v(.2,.82),v(.13,.92),v(.19,1.02),v(.16,1.02),v(0,.9)],14),'#b0623a'],[new T.TorusGeometry(.3,.015,6,18),'#8a4526',[0,.62,0],[Math.PI/2,0,0]]])})();
+const cesto=(()=>{const v=(r,y)=>new T.Vector2(r,y);return junta([[new T.LatheGeometry([v(0,0),v(.3,0),v(.4,.42),v(.42,.44),v(.36,.42),v(0,.36)],14),'#a9803f'],...Array.from({length:9},(_,i)=>[new T.SphereGeometry(1,7,5),i%3?'#b9502f':'#c9a03a',[Math.cos(i*2.4)*.05*i**.8,.44,Math.sin(i*2.4)*.05*i**.8],0,.075])])})();
+const pilha=(i,y,x,s,g,n,dx,dy,dz,col=4)=>inst(g,MA[i].bicho,Array.from({length:n},(_,k)=>{const a=k%col,b=Math.floor(k/col)%3,h=Math.floor(k/(col*3));return [x+(a-(col-1)/2)*dx,y+h*dy,s*(Z0+1.4+b*dz),(ale()-.5)*.2]}),conteudo[i]);
+
+/* primeiro andar: os maiores */
+casal(0,P1,c1(8),1,B.elefante(),0,2.7);casal(0,P1,c1(8),-1,B.girafa(),0,2.4);casal(0,P1,c1(5),1,B.rinoceronte(),0,2.4);casal(0,P1,c1(7),-1,B.hipopotamo(),0,2.4);casal(0,P1,c1(4),1,B.leao(),B.leao(1),1.7);casal(0,P1,c1(7),1,B.camelo(),0,2);casal(0,P1,c1(3),1,B.cavalo(),0,1.8);casal(0,P1,c1(2),1,B.urso(),0,1.8);casal(0,P1,c1(3),-1,B.jumento(),0,1.5);
+muitos(0,P1,c1(1),1,B.boi(),14,2.3,2.4);muitos(0,P1,c1(9),-1,B.boi('#5f4636'),1,2.3,2.4);
+for(const [k,s] of[[0,1],[0,-1],[9,1],[4,-1],[5,-1]])pilha(0,P1+.3,c1(k),s,feno,36,1.4,.62,1.1);
+/* segundo andar: médios e pequenos */
+muitos(1,P2,c2(12),1,B.ovelha(),14,1.35,1.9);muitos(1,P2,c2(11),1,B.cabra(),14,1.35,1.9);muitos(1,P2,c2(6),1,B.gazela(),14,1.35,1.9);casal(1,P2,c2(9),1,B.cervo(),B.cervo(1),1.3);casal(1,P2,c2(8),1,B.avestruz(),B.avestruz(1),1.3);casal(1,P2,c2(7),1,B.lobo(),0,1.1);casal(1,P2,c2(5),1,B.leopardo(),0,1.2);casal(1,P2,c2(4),1,B.javali(),0,1.1);casal(1,P2,c2(3),1,B.raposa(),0,.8);
+casal(1,P2,c2(10),1,B.tartaruga(),0,.7);casal(1,P2,c2(2),1,B.lagarto(),0,.9);casal(1,P2,c2(1),1,B.coelho(),0,.4);
+casal(1,P2,c2(10),-1,B.cervo(),B.cervo(1),1.3);
+for(const [k,s] of[[0,1],[14,1],[0,-1],[14,-1],[4,-1],[8,-1]])pilha(1,P2+.3,c2(k),s,feno,24,1.35,.62,1.1);for(const [k,s] of[[13,1],[2,-1],[6,-1],[12,-1]]){pilha(1,P2,c2(k),s,jarro,12,1,.0,1.2);}
+/* terceiro andar: mantimentos (x > 0), aves e o canto da família (x < 0) */
+{const g=conteudo[2],m=MA[2];
+ for(const x of[24,40]){pilha(2,P3,x,1,saco,24,.85,.62,.95);pilha(2,P3,x+6.5,1,jarro,12,.95,0,1.2);pilha(2,P3,x-6,1,cesto,9,1.1,0,1.3,3);pilha(2,P3,x,-1,saco,24,.85,.62,.95);pilha(2,P3+.3,x+7,-1,feno,24,1.35,.62,1.1)}pilha(2,P3+.3,57,1,feno,36,1.4,.62,1.1);pilha(2,P3+.3,57,-1,feno,36,1.4,.62,1.1);
+ /* viveiros das aves */
+ const br=[],pq=[],av=[],cv=[];for(let k=0;k<5;k++){const x=-2+k*3.4;for(const s of[1,-1]){for(let i=0;i<9;i++)br.push([x-1.3+i*.325,P3+1.35,s*(Z0+1)]);pq.push([x,P3+.25,s*(Z0+2.2)],[x,P3+2.5,s*(Z0+2.2)]);for(let i=0;i<5;i++)(k%2&&s>0?cv:av).push([x-1+i*.5,P3+(i%2?1.42:.32),s*(Z0+1.7+(i%3)*.4),ale()*6,1.5]);pq.push([x,P3+1.32,s*(Z0+2.4)])}}
+ inst(cil(.025,.025,2.3,6),m.esc,br,g);inst(caixa(2.9,.08,2.5),m.viga,pq,g);inst(B.ave('#f6f3ee'),m.bicho,av,g);inst(B.ave('#8d8f99'),m.bicho,cv,g);
+ /* família: tapetes, mesa baixa, camas, lâmpadas */
+ const cor=['#a5402f','#3d5c86','#c08a35','#5f7a4a'];const it=[];cor.forEach((cr,k)=>{const x=-58+k*9;it.push([caixa(4.4,.05,3),cr,[x,P3+.03,Z0+3.6]],[caixa(3.8,.03,2.4),'#ead9b5',[x,P3+.05,Z0+3.6]],[caixa(3.2,.03,1.8),cr,[x,P3+.065,Z0+3.6]],[caixa(2,.26,.95),'#d9c49a',[x-.2,P3+.16,Z0+6.2]],[caixa(.5,.16,.8),'#f2ead8',[x-.95,P3+.36,Z0+6.2]],[caixa(.1,2.1,4.4),'#b98f5c',[x+4.4,P3+1.05,Z0+5]])});
+ it.push([cil(1.1,1.1,.08,20),'#8a5a33',[-22,P3+.5,Z0+3.4]],[cil(.12,.3,.46,10),'#6d4526',[-22,P3+.23,Z0+3.4]],...Array.from({length:6},(_,i)=>[new T.SphereGeometry(1,8,6),'#d49a4e',[-22+Math.cos(i)*.55,P3+.58,Z0+3.4+Math.sin(i)*.55],0,[.15,.06,.15]]));
+ const o=malha(junta(it),m.bicho,0,0,0,g);o.userData.id='familia'}
+
+/* ---- a família e a fila dos animais, do lado de fora ---- */
+const fora=grupo('',terra),famFora=grupo('familia',fora),famDentro=grupo('familia',conteudo[2]);
+{const F=[[{cor:'#f3ecdc',barba:'#ece8df',bracos:1,veu:'#d9c9a8'},0],[{mulher:1,cor:'#7d4a5c',veu:'#d8c0b8',h:.95},0],[{cor:'#4f7698',barba:'#2a1c14',veu:'#e9dcc4'},1],[{mulher:1,cor:'#a8623c',veu:'#ead4b0',h:.95},1],[{cor:'#5f7a4a',barba:'#3a2417',veu:'#d6c7a2'},2],[{mulher:1,cor:'#c08a35',veu:'#f0e3cb',h:.94},2],[{cor:'#8a5a33',barba:'#1f1511',veu:'#cbb489'},3],[{mulher:1,cor:'#5c6f8c',veu:'#e3d3c4',h:.95},3]];
+ const pf=[[-4.4,5.2,-.5],[-5.4,6.3,-.4],[-7.0,5.0,-.6],[-7.9,5.9,-.7],[-9.4,5.4,-.4],[-10.2,6.3,-.6],[-8.6,8.0,-.5],[-9.7,8.5,-.6]],pd=[[-23.6,3.0,0],[-22,1.5,-1.57],[-20.4,3.6,3.1],[-21,5.0,1.9],[-40,3.4,-1.2],[-41.2,4,.4],[-49,3.6,-1.4],[-50,2.8,-.4]];
+ F.forEach(([o],i)=>{const g=B.pessoa(o);inst(g,M.bicho,[[PX+pf[i][0],0,W/2+pf[i][1],pf[i][2]-.6]],famFora);inst(g,MA[2].bicho,[[pd[i][0],P3+.04,Z0+pd[i][1],pd[i][2]]],famDentro)})}
+{const cam_=new T.CatmullRomCurve3([[PX,W/2+4.6],[PX+.3,W/2+10],[PX+4,W/2+16],[PX+12,W/2+20],[PX+24,W/2+22],[PX+38,W/2+21],[PX+56,W/2+23],[PX+78,W/2+30]].map(([x,z])=>new T.Vector3(x,0,z))),tot=cam_.getLength(),fila=grupo('animais',fora);
+ const E_=[['ovelha',0,1.9,.55],['cabra',0,2,.55],['leao',1,2.9,.7],['jumento',0,2.6,.6],['cervo',1,2.8,.7],['elefante',0,5.2,1.35],['lobo',0,2.6,.5],['camelo',0,3.9,.85],['urso',0,3.2,.7],['cavalo',0,3.4,.7],['girafa',0,4,.9],['boi',0,3.6,.75],['leopardo',0,2.6,.5],['rinoceronte',0,4.6,1.05],['avestruz',1,2.8,.7],['hipopotamo',0,4.6,1.1],['gazela',0,2.4,.5]];
+ let d=.6;for(const [n,dif,l,a] of E_){d+=l/2;const u=Math.min(.995,d/tot),p=cam_.getPointAt(u),t=cam_.getTangentAt(u),ry=Math.atan2(-t.z,t.x)+Math.PI,nx=-t.z,nz=t.x;d+=l/2+.5;
+  const g1=n==='boi'?B.boi():B[n](),g2=dif?B[n](1):null,y=d-l/2-.5<0?0:0;const um=[p.x+nx*a,y,p.z+nz*a,ry+.06],dois=[p.x-nx*a-t.x*.35,y,p.z-nz*a-t.z*.35,ry-.05];if(g2){inst(g1,M.bicho,[um],fila);inst(g2,M.bicho,[dois],fila)}else inst(g1,M.bicho,[um,dois],fila)}
+ /* um casal já na rampa */
+ inst(B.raposa(),M.bicho,[[PX-.9,1.02,W/2+1.0,Math.PI/2,1,0,0],[PX+.9,.98,W/2+1.25,Math.PI/2+.1]],fila);
+ inst(B.ave('#f6f3ee',1),M.bicho,Array.from({length:12},(_,i)=>[PX+6+i*3.1+ale()*2,8.5+ale()*4.5,W/2+9+ale()*9,Math.PI*.82+ale()*.4,1.9]),fila);
+ const r=junta([[caixa(2.2,.03,60),'#b39a63',[0,0,0]]]);r.dispose()}
+/* trilha até a porta */
+{const c_=document.createElement('canvas');c_.width=c_.height=64}
+for(const g of[arca,terra])somb(g);andar.forEach(g=>somb(g));terra.children[0].castShadow=false;
+
+/* ---- pomba ---- */
+const pombaG=grupo('pomba');const pombaM=malha(B.ave('#fbf8f2',1,1),M.bicho,0,0,0,pombaG);pombaM.scale.setScalar(2.1);pombaM.castShadow=true;pombaG.position.set(-18.4,BASE+TOPO+.5,W/2+1.5);pombaG.rotation.y=1.05;
+
+/* ---- comparações ---- */
+const cmp=grupo('campo');cmp.visible=false;
+{const g=tela(1050,680,(k,w,h)=>{for(let i=0;i<14;i++){k.fillStyle=i%2?'#4f9a45':'#5aa84e';k.fillRect(i*w/14,0,w/14+1,h)}k.strokeStyle='#fff';k.lineWidth=5;const R=(x,y,a,b)=>k.strokeRect(x*10,y*10,a*10,b*10);R(.3,.3,104.4,67.4);R(0,13.84,16.5,40.32);R(88.5,13.84,16.5,40.32);R(0,24.84,5.5,18.32);R(99.5,24.84,5.5,18.32);k.beginPath();k.moveTo(525,0);k.lineTo(525,680);k.stroke();k.beginPath();k.arc(525,340,91.5,0,7);k.stroke()});
+ const p=malha(new T.PlaneGeometry(105,68),mat({map:g,roughness:1}),0,.06,0,cmp);p.rotation.x=-Math.PI/2;p.receiveShadow=true;
+ const gol=mat({color:0xffffff,roughness:.5});for(const s of[-1,1]){inst(cil(.07,.07,2.44,8),gol,[[s*52.5,1.22,-3.66],[s*52.5,1.22,3.66]],cmp);const t=malha(cil(.07,.07,7.4,8),gol,s*52.5,2.44,0,cmp);t.rotation.x=Math.PI/2}
+ const on=grupo('onibus',cmp);on.position.set(-34,0,W/2+7);const vd='#23303c';
+ malha(junta([[caixa(12,2.45,2.5),'#e8552f',[0,1.75,0]],[caixa(12.02,.28,2.52),'#f6efe4',[0,1.35,0]],[caixa(11.2,.85,2.53),vd,[-.1,2.25,0]],[caixa(.06,1.2,2.2),vd,[6.0,2.1,0]],[caixa(11.6,.16,2.3),'#d8d2c8',[0,3.05,0]],...[-3.9,3.6].flatMap(x=>[-1.12,1.12].map(z=>[cil(.5,.5,.3,18),'#1b1b1d',[x,.5,z],[Math.PI/2,0,0]])),...[-4.6,-2.8,-1,.8,2.6,4.4].map(x=>[caixa(.09,.86,2.54),'#e8552f',[x,2.25,0]])]),M.bicho,0,0,0,on);somb(on)}
+
+/* ---- setas de medida ---- */
+const cotas=grupo('');cotas.visible=false;
+{const m=new T.MeshBasicMaterial({color:0xff5a3c,toneMapped:false}),seta=(a,b)=>{const A=new T.Vector3(...a),D=new T.Vector3(...b).sub(A),l=D.length(),u=D.clone().normalize(),q=new T.Quaternion().setFromUnitVectors(new T.Vector3(0,1,0),u);const o=malha(cil(.28,.28,l-3,8),m,0,0,0,cotas);o.position.copy(A).addScaledVector(D,.5);o.quaternion.copy(q);for(const [t,s] of[[1.3,-1],[l-1.3,1]]){const k=malha(new T.ConeGeometry(.95,2.6,14),m,0,0,0,cotas);k.position.copy(A).addScaledVector(u,t);k.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),u.clone().multiplyScalar(s))}};
+ seta([-L/2,BASE+H+2.4,W/2],[L/2,BASE+H+2.4,W/2]);seta([L/2+2.2,BASE+H+1.2,-W/2],[L/2+2.2,BASE+H+1.2,W/2]);seta([L/2+2.2,BASE,W/2+1],[L/2+2.2,BASE+H,W/2+1]);cotas.traverse(o=>o.userData.passa=1)}
+const COTAS={comp:{t:'133,5 m',p:[-10,BASE+H+4.4,W/2],on:p=>p==='tamanho'},larg:{t:'22,3 m',p:[L/2+2.2,BASE+H+3.4,-2],on:p=>p==='tamanho'},alt:{t:'13,4 m',p:[L/2+7.4,BASE+H/2,W/2+1],on:p=>p==='tamanho'}};
+
+/* ---- água: ondas calculadas na placa de vídeo ---- */
+const tempo={value:0},mar=(()=>{const g=new T.PlaneGeometry(960,960,150,150);g.rotateX(-Math.PI/2);const m=mat({color:0x2b5160,roughness:.24,metalness:.05,envMapIntensity:.55});
+ m.onBeforeCompile=s=>{s.uniforms.uT=tempo;const fn='uniform float uT;varying vec2 vW;float onda(vec2 p){return .42*sin(p.x*.105+uT*.9)+.3*sin(p.y*.14-uT*.75+p.x*.05)+.2*sin((p.x+p.y)*.21+uT*1.35);}\n';
+  s.vertexShader=fn+s.vertexShader.replace('#include <beginnormal_vertex>','vec2 q=position.xz;float e0=onda(q);vec3 objectNormal=normalize(vec3(e0-onda(q+vec2(1.,0.)),1.,e0-onda(q+vec2(0.,1.))));').replace('#include <begin_vertex>','vec3 transformed=vec3(position.x,position.y+e0,position.z);vW=q;');
+  s.fragmentShader='uniform float uT;varying vec2 vW;\n'+s.fragmentShader.replace('#include <normal_fragment_maps>','float dd=clamp(1.-length(vViewPosition)/210.,0.,1.);vec2 w=vW;float ax=cos(w.x*1.3+uT*1.7+sin(w.y*.6))*.6+cos(w.x*.55-w.y*.9+uT*1.2);float az=cos(w.y*1.5-uT*1.5+sin(w.x*.7))*.6+cos(w.y*.6+w.x*.8-uT*1.1);normal=normalize(normal+(viewMatrix*vec4(ax,0.,az,0.)).xyz*.075*dd);')};
+ const o=malha(g,m,0,-3,0,S);o.visible=false;o.receiveShadow=true;o.userData.id='aguas';return o})();
+
+/* ---- abrir a arca, por partes ---- */
+const ABRIR=['Fechada','Lateral aberta','Sem o teto','Até o segundo andar','Só o primeiro andar'];
+const partes=[{g:lateral,f:(g,e)=>{g.position.z=e*9}},{g:tetoG,f:(g,e)=>{g.position.y=e*9}},{g:andar[2],f:(g,e)=>{g.position.y=e*9}},{g:andar[1],f:(g,e)=>{g.position.y=e*9}}].map(p=>({...p,v:0,alvo:0}));
+/* materiais próprios do que some */
+for(const p of partes.slice(0,2))p.g.traverse(o=>{if(o.isMesh){o.material=o.material.clone()}});
+const some=(g,e)=>{g.traverse(o=>{if(o.isMesh){const m=o.material;m.transparent=e>0;m.opacity=1-e}});g.visible=e<.995};
+const portaV={v:1};porta.rotation.x=ABRE;
+const enche=n=>{alvoAgua=n;const b=$('b-agua');b.setAttribute('aria-pressed',!!n);b.textContent=n?'Baixar as águas':'Subir as águas';if(n&&compara)comparar(false);X.pede()};
+const comparar=n=>{compara=n;cmp.visible=n;$('b-comp').setAttribute('aria-pressed',n);fora.visible=!n&&agua<.02;if(n){alvoAgua=0;$('b-agua').setAttribute('aria-pressed',false);$('b-agua').textContent='Subir as águas'}ren.shadowMap.needsUpdate=true;X.pede()};
+const abre=n=>{nAbre=n;partes.forEach((p,i)=>p.alvo=i<n?1:0)};
+
+/* cores do céu: dia, fim de tarde e dilúvio */
+const CEU={claro:{h:'#d6e4ea',z:'#7fb3df',s:'#fff0d2',i:3,m:.62,a:.6,p:[34,62,58]},escuro:{h:'#7a6480',z:'#2f2f5a',s:'#ffb27a',i:2.2,m:.5,a:.5,p:[70,38,52]},chuva:{h:'#9aa9b2',z:'#56656f',s:'#dfe8ee',i:1.7,m:.75,a:.6},chuvaN:{h:'#4e5666',z:'#232a3a',s:'#b9c6dc',i:1.3,m:.6,a:.42}};
+const cA=new T.Color(),cB=new T.Color(),mis=(a,b,t)=>'#'+cA.set(a).lerp(cB.set(b),t).getHexString();let noite=false,ceuT=-1;
+const pinta=t=>{const a=noite?CEU.escuro:CEU.claro,b=noite?CEU.chuvaN:CEU.chuva,l=(x,y)=>x+(y-x)*t;X.pintaCeu(mis(a.h,b.h,t),mis(a.z,b.z,t));sol.color.set(mis(a.s,b.s,t));sol.intensity=l(a.i,b.i);hemi.intensity=l(a.m,b.m);S.environmentIntensity=l(a.a,b.a);sol.position.set(...a.p);ceuT=t};
+/* luz que acompanha quem anda por dentro */
+const lamp=new T.PointLight(0xffc27a,0,26,1.3);S.add(lamp);
+
+/* por dentro */
+let piso=0;const PISOS=[P1,P2,P3],INI=[[53.5,[-1,-.02,.75]],[48,[-1,-.06,.62]],[-12,[-1,-.1,.66]]];let ondeX=INI[0][0],rumo=INI[0][1];
+const entra=ms=>{X.olha([ondeX,BASE+PISOS[piso]+1.65,[-.9,.9,.4][piso]],rumo,ms)};
+const olhando=()=>{const d=X.ctl.target.clone().sub(cam.position).normalize();return [d.x,Math.max(-.3,Math.min(.3,d.y)),d.z]};
+const VISTAS={
+ fora:{t:'De fora',vai(ms){const e=X.emPe(),k=e?Math.max(1,.95/cam.aspect)**.8:X.folga(1.6);X.voa(X.V(e?[108*k,42*k,70*k]:[84*k,36*k,78*k]),X.V(e?[17,1,6]:[8,2,8]),ms)}},
+ cima:{t:'De cima',vai(ms){const e=X.emPe();X.voa(X.V(e?[1.2,Math.max(150,128/cam.aspect),6]:[0,118*Math.max(1,1.6/cam.aspect),9]),X.V(e?[0,0,6]:[0,0,8]),ms)}},
+ dentro:{t:'Por dentro',dentro:1,vai(ms){if(compara)comparar(false);if(nAbre)X.barra(0);piso=0;[ondeX,rumo]=INI[0];entra(ms||1500)}}
+};
+X.monta({titulo:'A arca de Noé',ref:'Gênesis 6 a 8',livro:'Gênesis',versos:VERSOS,pecas:PECAS,cotas:COTAS,vistas:VISTAS,inicio:'fora',zoom:[2.4,235],polar:1.52,giro:.09,
+ barra:{t:'Abrir a arca',nomes:ABRIR,muda:abre,toque(){if(X.vista()==='dentro')X.ver('fora')}},
+ botoes:[
+  {id:'b-comp',t:'Comparar',fora:1,f(){comparar(!compara);if(compara)X.escolhe('campo');else X.ver('fora')}},
+  {id:'b-agua',t:'Subir as águas',fora:1,f(){const n=alvoAgua?0:1;if(n)X.escolhe('aguas');else{enche(0);X.ver('fora')}}},
+  {id:'b-anda',t:'Avançar',dentro:1,f(){rumo=olhando();const s=rumo[0]>=0?1:-1,p=piso===1?8.8:13.2;ondeX=cam.position.x+s*p;if(Math.abs(ondeX)>L/2-2.5){ondeX=s*(L/2-2.5);rumo=[-rumo[0],rumo[1],rumo[2]]}entra(1300)}},
+  {id:'b-piso',t:'Mudar de andar',dentro:1,f(){piso=(piso+1)%3;[ondeX,rumo]=INI[piso];entra(1500);X.mostra()}}],
+ antes(id){const n={andares:1,aposentos:1,alimento:1}[id];if(n){if(nAbre<1||nAbre>2)X.barra(1)}else if(id!=='tamanho'&&id!=='campo'&&id!=='onibus'&&nAbre)X.barra(0);if(id==='tamanho'&&nAbre)X.barra(0);
+  if(id==='aguas'||id==='pomba')enche(1);else if(id!=='tamanho'&&id!=='janela'&&alvoAgua)enche(0);
+  if((id==='campo'||id==='onibus')!==compara)comparar(!compara)},
+ intro:v=>v==='dentro'?{h:['Primeiro andar','Segundo andar','Terceiro andar'][piso],l:['Arraste para olhar em volta. Toque em Avançar para andar pelo corredor e em Mudar de andar para subir.','O texto fala em três andares, mas não diz o que havia em cada um. As divisões e a distribuição são imaginadas.']}:
+  {h:'Gire com o dedo',l:['Aproxime com dois dedos e toque numa peça para ver a medida e o versículo. A barra acima abre a arca por partes.','Medidas em comprimento x largura x altura, com o côvado de 44,5 cm. As pessoas têm 1,70 m.']},
+ tema(n){noite=n;pinta(Math.min(1,agua*1.4))},
+ passo(dt,t){let r=0;
+  for(const p of partes){const d=p.alvo-p.v;if(Math.abs(d)>.001){p.v+=Math.sign(d)*Math.min(Math.abs(d),dt*2);const e=p.v*p.v*(3-2*p.v);p.f(p.g,e);some(p.g,e);r=1}}
+  /* o que está dentro só é desenhado quando dá para ver */
+  const v=X.vista()==='dentro'||partes.some(p=>p.v>.01);const dn=X.vista()==='dentro';conteudo.forEach((g,i)=>{const q=dn?i===piso||Math.abs(cam.position.y-BASE-PISOS[i]-1.65)<1.2:v;if(g.visible!==q){g.visible=q;r=1}});
+  const li=X.vista()==='dentro'?14:0;if(Math.abs(lamp.intensity-li)>.2){lamp.intensity+=(li-lamp.intensity)*Math.min(1,dt*4);X.pede()}else if(li!==lamp.intensity){lamp.intensity=li;X.pede()}if(li)lamp.position.set(cam.position.x+(X.ctl.target.x-cam.position.x)*9,cam.position.y+.9,0);
+  const c_=X.peca()==='tamanho'&&!compara;if(cotas.visible!==c_){cotas.visible=c_;X.pede()}
+  /* águas: a porta fecha, a água sobe e a terra desce para longe */
+  const pv=alvoAgua||agua>.02?0:1,dp=pv-portaV.v;if(Math.abs(dp)>.001){portaV.v+=Math.sign(dp)*Math.min(Math.abs(dp),dt*1.3);porta.rotation.x=ABRE*portaV.v*portaV.v*(3-2*portaV.v);r=1}
+  const da=alvoAgua-agua;if(Math.abs(da)>.0005&&(alvoAgua===0||portaV.v<.3)){agua+=Math.sign(da)*Math.min(Math.abs(da),dt/4.2);const e=agua*agua*(3-2*agua);mar.visible=agua>.004;mar.position.y=-2.4+(NIVEL+2.4)*Math.min(1,e*1.35);terra.position.y=-92*Math.max(0,(agua-.42)/.58)**1.6;terra.visible=agua<.995;pinta(Math.min(1,agua*1.4));r=++quadros%5&&alvoAgua!==agua?3:1}
+  const f=!compara&&!alvoAgua&&agua<.02;if(fora.visible!==f){fora.visible=f;r=1}
+  famDentro.visible=!f;pombaG.visible=agua>.9&&X.vista()!=='dentro';
+  if(agua>.004){tempo.value=t/1000;const k=Math.max(0,(agua-.7)/.3);arca.rotation.z=Math.sin(t/2300)*.0045*k;arca.rotation.x=Math.sin(t/1700)*.009*k;arca.position.y=BASE+Math.sin(t/1900)*.22*k;
+   if(pombaG.visible){pombaG.position.y=BASE+TOPO+.55+Math.sin(t/420)*.16;pombaG.rotation.z=Math.sin(t/420+1)*.09}return r||2}
+  if(arca.rotation.x){arca.rotation.set(0,0,0);arca.position.y=BASE}
+  return r}
+});
+}
+</script>
+</body></html>

@@ -2,6 +2,14 @@
 
 Registro das mudanças já publicadas, por data. O guia de trabalho fica em `CLAUDE.md`; aqui fica o que já foi feito, para consulta. Cada nova publicação com mudança visível acrescenta uma entrada aqui e um item em `NOVIDADES` no index.html.
 
+## Atualização de 22/12/2026 (arca de Noé em 3D), sem mudança no Firestore
+
+- Pedido do Roger: segunda ilustração em 3D. A arca nas medidas de Gênesis 6:15 (133,5 x 22,3 x 13,4 m), com porta que vira rampa, abertura de um côvado debaixo do teto, três andares com divisões, 24 tipos de animais, mantimentos e a família de Noé.
+- A barra "Abrir a arca" tira a lateral, o teto e os andares; "Por dentro" deixa andar pelos corredores e mudar de andar; "Subir as águas" fecha a porta e faz a arca flutuar; "Comparar" mostra um campo de futebol e um ônibus em tamanho real; "Tamanho" mostra as três medidas.
+- Bíblia Livre e KJA: na KJA, "janela" vira teto e "aposentos" vira caniços, e a explicação avisa. O que o texto não diz (forma do casco, porta, divisão dos andares, distribuição dos animais, nível da água) está marcado como reconstrução.
+- Base comum para as próximas ilustrações em 3D: `3d/base.css`, `3d/base.js` e `3d/bichos.js`; `tools/publicar.sh` carimba a versão delas.
+- Novidade `n20261222an`; o passo a passo cita as duas ilustrações em 3D. Testado em 390, 320, celular deitado e computador, claro e escuro, nas duas traduções, no navegador simulado; falta conferir em aparelho de verdade.
+
 ## Atualização de 22/12/2026 (tabernáculo em 3D), sem mudança no Firestore
 
 - Pedido do Roger, depois de aprovar um teste fora do app: a ilustração "O tabernáculo e o átrio" ganhou o botão "Ver em 3D". A pessoa gira com o dedo, aproxima, tira as quatro coberturas, entra na tenda, abre as cortinas até a arca e toca em 10 peças para ver medida, versículo e o que é reconstrução.

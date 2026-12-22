@@ -10,6 +10,11 @@ import re,sys
 v=sys.argv[1];s=open('index.html',encoding='utf-8').read()
 s2,n=re.subn(r"const APP_V='[^']*';",f"const APP_V='{v}';",s)
 assert n==1,'APP_V não encontrado';open('index.html','w',encoding='utf-8').write(s2)
+# arquivos comuns das páginas em 3D: a versão muda junto, para ninguém ficar com o antigo
+import glob
+for p in glob.glob('3d/*.html'):
+    h=open(p,encoding='utf-8').read();h2=re.sub(r'((?:base\.css|base\.js|bichos\.js)\?v=)\w+',r'\g<1>'+v,h)
+    if h2!=h:open(p,'w',encoding='utf-8').write(h2)
 PY
 python3 -c "
 import re;s=open('index.html',encoding='utf-8').read();open('/tmp/_cig.js','w').write(re.findall(r'<script>(.*?)</script>',s,re.S)[-1])"
