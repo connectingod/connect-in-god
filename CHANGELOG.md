@@ -2,6 +2,13 @@
 
 Registro das mudanças já publicadas, por data. O guia de trabalho fica em `CLAUDE.md`; aqui fica o que já foi feito, para consulta. Cada nova publicação com mudança visível acrescenta uma entrada aqui e um item em `NOVIDADES` no index.html.
 
+## Atualização de 22/12/2026 (Minhas cartas e aviso "Não tem Gmail?"), sem mudança no Firestore
+
+- Minhas cartas (pedido do Roger, a partir de uma prévia; ele pediu um visual mais moderno): cada carta aberta virou um envelope na cor do mês em que foi escrita (`CORES`), com a carta aparecendo; mês sem carta, entre a primeira e a última, fica em tracejado. No alto, um envelope de papel com o lacre mostra quantos dias faltam, e a faixa de correio aéreo se pinta conforme o dia chega; sem carta selada, convida a escrever; carta pronta leva para abrir na Hoje, onde o lacre se rompe.
+- A lista não mostra trechos do texto (antes aparecia tudo aberto). A carta abre numa folha, com as datas e os meses anterior e seguinte. Ordem de janeiro a dezembro (antes, da mais nova para a mais antiga).
+- Tela de entrada: "Não tem Gmail?" abaixo do botão do Google explica como criar conta Google com o e-mail que a pessoa já tem, com link para a página do Google.
+- Novidade `n20261222ct`. Testado no navegador simulado, em seis situações (sem carta, selada, pronta, meio do ano com meses vazios, ano cheio e 31/12), claro e escuro, de 320 a 844 px.
+
 ## Atualização de 22/12/2026 (mar de fundição em 3D), sem mudança no Firestore
 
 - Pedido do Roger: nona ilustração em 3D, com página própria. Tanque de 10 x 5 côvados com borda de lírio, duas fileiras de 300 enfeites, parede de um palmo em corte, doze bois de bronze e o pátio do templo em esquema ao fundo.
