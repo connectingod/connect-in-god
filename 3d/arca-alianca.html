@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<title>A arca da aliança em 3D · Connect in God</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Literata:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="base.css?v=20261222035246">
+<script src="base.js?v=20261222035246"></script>
+</head><body>
+<main id="cena"><div id="aviso">Montando a arca da aliança...</div></main>
+<script src="three-0.188.0.js?v=2" onerror="falhou('rede')"></script>
+<script src="bichos.js?v=20261222035246" onerror="falhou('rede')"></script>
+<script>
+if(window.THREE&&window.bichos){
+/* Eixos: x no comprimento da arca, +z na direção do véu (leste, de onde vinha o sumo sacerdote), y é a altura. Tudo em metros. */
+const VERSOS={
+ "25:10": "Farão também uma arca de madeira de acácia, cujo comprimento será de dois côvados e meio, e sua largura de côvado e meio, e sua altura de côvado e meio.",
+ "25:11": "E a cobrirás de ouro puro; por dentro e por fora a cobrirás; e farás sobre ela uma borda de ouro ao redor.",
+ "25:12": "E para ela farás de fundição quatro anéis de ouro, que porás a seus quatro cantos; dois anéis ao um lado dela, e dois anéis ao outro lado.",
+ "25:15": "As varas se estarão nos anéis da arca: não se tirarão dela.",
+ "25:16": "E porás na arca o testemunho que eu te darei.",
+ "25:17": "E farás uma coberta de ouro fino, cujo comprimento será de dois côvados e meio, e sua largura de côvado e meio.",
+ "25:20": "E os querubins estenderão por encima as asas, cobrindo com suas asas o propiciatório: suas faces a uma em frente da outra, olhando ao propiciatório as faces dos querubins.",
+ "25:22": "E dali me declararei a ti, e falarei contigo de sobre o propiciatório, dentre os dois querubins que estão sobre a arca do testemunho, tudo o que eu te mandarei para os filhos de Israel.",
+ "58/9:4": "que tinha o incensário de ouro, e a arca do pacto, toda coberta de ouro. Nela estavam: o vaso de ouro contendo o maná, a vara de Arão que florescera, e as tábuas do pacto.",
+ "4/4:6": "E porão sobre ela a coberta de peles finas, e estenderão encima o pano todo de azul, e lhe porão suas varas."
+};
+const L=c(2.5),W=c(1.5),H=c(1.5);               /* Êxodo 25:10 */
+const E1=.007,E2=.034,E=E1*2+E2,PE=.05;         /* parede: ouro, acácia, ouro (espessuras imaginadas) e pés */
+const TP=.045,VC=3.1,VY=.105,VZ=W/2+.045;       /* tampa, comprimento e lugar das varas */
+const S0=c(5);                                  /* meia largura do Santo dos Santos: 10 x 10 x 10 côvados */
+const OMBRO=1.445;
+
+const PECAS={
+ tamanho:{n:'Tamanho',m:'2,5 x 1,5 x 1,5 côvados · 111 x 67 x 67 cm',v:'25:10',r:'Era menor do que muita gente imagina: a altura fica perto da de uma mesa de jantar. O texto não dá a altura dos querubins.',de:[1.55,1.2,2.35],pa:[0,.45,0],k:1.3},
+ ouro:{n:'Madeira e ouro',m:'Acácia coberta de ouro por dentro e por fora',v:'25:11',r:'A parede aparece cortada para mostrar as três camadas. A espessura de cada uma é imaginada.',p:[-.1,.44,W/2+.02],on:(d,s)=>s,de:[-.15,.72,1.75],pa:[-.05,.36,.2],k:1.25},
+ borda:{n:'Borda',m:'De ouro, ao redor da arca',v:'25:11',r:'O texto não diz a altura nem o enfeite da borda. O desenho é imaginado.',p:[.34,H+.07,W/2+.02],on:(d,s)=>s,de:[.62,.98,1.15],pa:[.26,H-.02,W/2-.05],k:1.2},
+ aneis:{n:'Anéis',m:'Quatro, de ouro fundido',v:'25:12',r:'A palavra traduzida como cantos pode querer dizer pés. Por isso, no modelo, os anéis ficam embaixo.',p:[L/2-.09,.22,VZ],on:(d,s)=>s||!d&&!leva&&nAbre<2,de:[1.05,.55,1.45],pa:[L/2-.16,.19,W/2],k:1.2},
+ varas:{n:'Varas',m:'De acácia, cobertas de ouro',v:'25:15',r:'O texto não dá o comprimento nem diz se elas iam ao longo do lado maior ou do menor. Números 4:6 fala em pôr as varas na hora da viagem; alguns entendem que era só ajustá-las.',p:[1.12,.2,VZ],on:d=>!d&&!leva,de:[2.0,.95,1.95],pa:[.35,.2,.2],k:1.3},
+ tampa:{n:'Propiciatório',m:'2,5 x 1,5 côvados · 111 x 67 cm',v:'25:17',r:'Era a tampa da arca, de ouro puro. Ali o sangue era aspergido no Dia da Expiação (Levítico 16:14). A espessura é imaginada.',p:()=>[-.28,H+TP+tampa.position.y+.02,W/2],on:(d,s)=>s,de:[.75,1.5,2.05],pa:[0,.72,0],k:1.3},
+ querubins:{n:'Querubins',m:'Dois, de uma só peça com a tampa',v:'25:20',r:'O texto fala das asas e dos rostos, mas não descreve o corpo nem o tamanho. A forma deles aqui é imaginada.',p:()=>[-(L/2-.1),H+TP+.56+tampa.position.y+levanta(),0],on:d=>!d&&!leva,de:[.42,1.42,1.5],pa:[0,.93,0],k:1.22},
+ encontro:{n:'Lugar do encontro',m:'Entre os dois querubins',v:'25:22',r:'Em Levítico 16:2, Deus diz que apareceria na nuvem sobre o propiciatório. O modelo deixa esse espaço vazio de propósito.',p:()=>[0,H+TP+.17+tampa.position.y,0],on:(d,s)=>s,de:[0,1.0,1.55],pa:[0,.9,0],k:1.15},
+ tabuas:{n:'Tábuas',m:'O testemunho, em duas tábuas de pedra',v:'25:16',r:'Eram escritas dos dois lados (Êxodo 32:15). O texto não dá o tamanho nem o formato; o topo arredondado das pinturas é uma tradição posterior.',p:[-.2,.57,.1],on:(d,s)=>s,de:[-.22,.72,1.5],pa:[-.1,.33,0],k:1.2},
+ mana:{n:'Maná e vara de Arão',m:'O vaso de ouro e a vara que floresceu',v:'58/9:4',ref:'Hebreus 9:4',r:'Êxodo 16:33 e Números 17:10 dizem que os dois foram guardados diante do SENHOR e do testemunho. No tempo de Salomão, só as duas tábuas estavam na arca (1 Reis 8:9).',p:[.33,.44,.05],on:(d,s)=>s,de:[.42,.68,1.42],pa:[.12,.26,.05],k:1.2},
+ viagem:{n:'Nas viagens',m:'Coberta e levada nos ombros',v:'4/4:6',ref:'Números 4:6',r:'Antes do couro e do pano azul vinha o véu (Números 4:5). Os filhos de Coate a levavam nos ombros, sem tocar nela (Números 4:15 e 7:9). O texto não diz quantos eram.',de:[3.3,2.0,4.0],pa:[0,1.05,0],k:1.25}
+};
+if(KJA)Object.entries({
+ tamanho:{m:'110 x 70 x 70 cm (2,5 x 1,5 x 1,5 côvados)'},
+ borda:{n:'Moldura',r:'O texto não diz a altura nem o enfeite da moldura. O desenho é imaginado.'},
+ aneis:{n:'Argolas',r:'A KJA fala em cantos inferiores: a palavra hebraica pode querer dizer pés. Por isso, no modelo, as argolas ficam embaixo.'},
+ varas:{n:'Varais',r:'O texto não dá o comprimento nem diz se eles iam ao longo do lado maior ou do menor. Números 4:6 fala em colocar os varais na hora da viagem; alguns entendem que era só ajustá-los.'},
+ tampa:{m:'110 x 70 cm (2,5 x 1,5 côvados)'}
+}).forEach(([k,o])=>Object.assign(PECAS[k],o));
+
+const X=B3.inicia({nevoa:[9,46],longe:220,sombra:3.4}),{T,S,cam,ren,sol,hemi,tela,tecido,martelo,ale,graos,mat,malha,caixa,cil,somb,inst,grupo,uv,junta,liga}=X;
+sol.shadow.radius=3;
+let leva=0,vLeva=0,compara=false,nAbre=0;
+
+/* ---- materiais ---- */
+const bump=martelo(1,1);
+const M={ouro:mat({color:0xffc658,metalness:.9,roughness:.34,bumpMap:bump,bumpScale:.4,envMapIntensity:1.9,emissive:0x4a2c06,emissiveIntensity:.5}),
+ liso:mat({color:0xf6c25a,metalness:.96,roughness:.24,envMapIntensity:1.6}),
+ dentro:mat({color:0xe2a53b,metalness:.9,roughness:.42,envMapIntensity:1.25}),
+ madeira:mat({roughness:.72,map:tela(512,256,(g,w,h)=>{g.fillStyle='#8a4f2a';g.fillRect(0,0,w,h);for(let i=0;i<150;i++){g.strokeStyle=['#6d3a1c','#a5663a','#7a4322','#b87a48'][i%4];g.globalAlpha=.35+ale()*.4;g.lineWidth=.6+ale()*2;const y=ale()*h,a=ale()*7;g.beginPath();g.moveTo(0,y);for(let x=0;x<=w;x+=32)g.lineTo(x,y+Math.sin(x/70+a)*3.5);g.stroke()}g.globalAlpha=1})}),
+ pedra:mat({roughness:.95,map:tela(256,360,(g,w,h)=>{g.fillStyle='#a79f92';g.fillRect(0,0,w,h);graos(g,w,h,3800,['#6d665c','#d2cabd','#8b8377'],.5);g.fillStyle='rgba(45,38,32,.75)';for(let y=0;y<9;y++){let x=26;while(x<w-34){const l=6+ale()*15;g.fillRect(x,30+y*35,l,3.2);if(ale()>.45)g.fillRect(x+l*.4,30+y*35-6,3,13);x+=l+6}}})}),
+ vcor:mat({vertexColors:true,roughness:.86})};
+
+/* ---- lugar: no Santo dos Santos (só as paredes do fundo aparecem) ou no deserto ---- */
+const areia=malha(new T.CircleGeometry(110,56),mat({color:0xf0d9ae,roughness:1,map:tela(256,256,(g,w,h)=>{g.fillStyle='#d9ba86';g.fillRect(0,0,w,h);graos(g,w,h,5200,['#a8854f','#f0dcb0','#c4a064'],.45)},90,90)}),0,0,0,S);areia.rotation.x=-Math.PI/2;areia.receiveShadow=true;areia.userData.passa=1;
+const sala=grupo(''),deserto=grupo('');deserto.visible=false;
+{const a=2*S0,tb=tela(1024,512,(g,w,h)=>{const n=7,b=w/n;for(let i=0;i<n;i++){const q=g.createLinearGradient(i*b,0,(i+1)*b,0);q.addColorStop(0,'#8f6218');q.addColorStop(.025,'#d49b36');q.addColorStop(.5,'#dba53f');q.addColorStop(.975,'#cf9732');q.addColorStop(1,'#85591a');g.fillStyle=q;g.fillRect(i*b,0,b,h);g.fillStyle='rgba(60,36,8,.8)';g.fillRect(i*b-1.5,0,3,h)}graos(g,w,h,2600,['#fff3c8','#6e4710'],.08)}),mp=mat({map:tb,metalness:.72,roughness:.55,envMapIntensity:.62,side:T.FrontSide,bumpMap:martelo(3,3),bumpScale:.5}),pl=()=>new T.PlaneGeometry(a,a);
+ const f=(m,x,y,z,rx,ry)=>{const o=malha(pl(),m,x,y,z,sala);o.rotation.set(rx,ry,0);o.receiveShadow=true;o.userData.passa=1;return o};
+ f(mp,0,S0,-S0,0,0);f(mp,-S0,S0,0,0,Math.PI/2);f(mp,S0,S0,0,0,-Math.PI/2);
+ f(mat({map:tela(1024,1024,tecido(1)),roughness:.95}),0,S0,S0,0,Math.PI);f(mat({map:tela(1024,1024,tecido(1)),roughness:.95}),0,a,0,Math.PI/2,0);
+ /* bases de prata */
+ const bs=[];for(let i=0;i<14;i++){const t=-S0+(i+.5)*a/14;bs.push([t,.09,-S0-.06],[-S0-.06,.09,t],[S0+.06,.09,t])}inst(caixa(.25,.18,.25),mat({color:0xd9dde2,metalness:.9,roughness:.34}),bs,sala);
+ const mm=mat({color:0xb98f63,roughness:1,flatShading:true});for(let i=0;i<18;i++){const t=i/18*6.283+ale()*.2,r=38+ale()*16,o=malha(new T.IcosahedronGeometry(1,1),mm,Math.cos(t)*r,-1,Math.sin(t)*r,deserto);o.scale.set(8+ale()*6,3+ale()*5,6+ale()*5);o.rotation.y=ale()*6;o.userData.passa=1}}
+
+/* ---- a arca ---- */
+const arca=grupo('tamanho'),caixaG=grupo('tamanho',arca);
+const yb=PE,ha=H-PE,ym=PE+ha/2;                 /* o corpo vai dos pés até 1,5 côvado */
+const ch=(w,h,d,m,x,y,z,pai,u=.5)=>malha(uv(caixa(w,h,d),u,u,x+z,y),m,x,y,z,pai);
+/* fundo, traseira e pontas */
+ch(L-.004,E,W-.004,M.ouro,0,yb+E/2,0,caixaG);
+ch(L-2*E,ha,E,M.ouro,0,ym,-W/2+E/2,caixaG);for(const s of[-1,1])ch(E,ha,W,M.ouro,s*(L/2-E/2),ym,0,caixaG);
+ch(L-2*E+.002,ha-.01,.002,M.dentro,0,ym,-W/2+E+.0012,caixaG);
+/* frente em três camadas, cada uma em três pedaços, para o corte */
+const frente=[[],[],[]],zf=W/2;
+[[E1,zf-E1/2,'ouro'],[E2,zf-E1-E2/2,'madeira'],[E1,zf-E+E1/2,'dentro']].forEach(([e,z,m],i)=>{for(let k=0;k<3;k++){const w=(L-2*E)/3,g=grupo('ouro',caixaG);ch(w,ha,e,M[m].clone(),-L/2+E+(k+.5)*w,ym,z,g,m==='madeira'?.9:.5);frente[i].push(g)}});
+/* moldura das faces: filetes de ouro liso */
+{const fl=[],t=.014;for(const s of[-1,1]){for(const y of[yb+.035,H-.045])fl.push([caixa(L-.05,t,t),'#fff',[0,y,s*(W/2+.004)]]),fl.push([caixa(t,t,W-.05),'#fff',[s*(L/2+.004),y,0]]);for(const k of[-1,1])fl.push([caixa(t,ha-.09,t),'#fff',[k*(L/2-.035),ym,s*(W/2+.004)]],[caixa(t,ha-.09,t),'#fff',[s*(L/2+.004),ym,k*(W/2-.035)]])}
+ const o=malha(junta(fl),M.liso,0,0,0,caixaG)}
+/* pés */
+inst(caixa(.075,PE+.02,.075),M.liso,[-1,1].flatMap(a=>[-1,1].map(b=>[a*(L/2-.045),(PE+.02)/2,b*(W/2-.045)])),caixaG);
+/* borda: friso, contas e pontas em volta do alto da caixa */
+{const g=grupo('borda',arca),y=H,ct=[],pt=[],x1=L/2+.008,z1=W/2+.008,volta=(p,f)=>{const nx=Math.round(2*x1/p),nz=Math.round(2*z1/p);for(let i=0;i<nx;i++)for(const s of[-1,1])f(-x1+(i+.5)*2*x1/nx,s*z1,s>0?0:Math.PI);for(let i=0;i<nz;i++)for(const s of[-1,1])f(s*x1,-z1+(i+.5)*2*z1/nz,s*Math.PI/2)};
+ const fr=[];for(const s of[-1,1])for(const [yy,h,e] of[[y-.016,.012,.012],[y+.014,.02,.009]])fr.push([caixa(2*x1+e*2,h,e*1.6),'#fff',[0,yy,s*(z1+e/2-.004)]],[caixa(e*1.6,h,2*z1+e*2),'#fff',[s*(x1+e/2-.004),yy,0]]);malha(junta(fr),M.liso,0,0,0,g);
+ volta(.0235,(x,z)=>ct.push([x+(Math.abs(x)>x1-.001?Math.sign(x)*.005:0),y-.001,z+(Math.abs(z)>z1-.001?Math.sign(z)*.005:0)]));inst(new T.SphereGeometry(.0098,8,6),M.liso,ct,g);
+ volta(.034,(x,z,r)=>pt.push([x,y+.036,z,r]));const fo=new T.SphereGeometry(1,8,6);fo.scale(.0145,.023,.0055);inst(fo,M.liso,pt,g)}
+/* anéis e varas */
+{const g=grupo('aneis',arca);inst(new T.TorusGeometry(.036,.0105,10,24),M.liso,[-1,1].flatMap(a=>[-1,1].map(b=>[a*(L/2-.09),VY,b*VZ,Math.PI/2])),g);inst(caixa(.034,.034,.03),M.liso,[-1,1].flatMap(a=>[-1,1].map(b=>[a*(L/2-.09),VY+.036,b*(W/2+.012)])),g);
+ const v=grupo('varas',arca);for(const s of[-1,1]){const o=malha(new T.CylinderGeometry(.0225,.0225,VC,18),M.ouro,0,VY,s*VZ,v);o.rotation.z=Math.PI/2}
+ inst(new T.SphereGeometry(.031,14,10),M.liso,[-1,1].flatMap(a=>[-1,1].map(b=>[a*VC/2,VY,b*VZ])),v)}
+
+/* ---- tampa com os querubins ---- */
+const tampa=grupo('tampa',arca);
+ch(L,TP,W,M.ouro,0,H+TP/2,0,tampa);{const t=[];for(const s of[-1,1])t.push([caixa(L-.06,.008,.012),'#fff',[0,H+TP+.002,s*(W/2-.03)]],[caixa(.012,.008,W-.06),'#fff',[s*(L/2-.03),H+TP+.002,0]]);malha(junta(t),M.liso,0,0,0,tampa)}
+const querub=(()=>{ /* virado para +x, ajoelhado, com a cabeça inclinada para a tampa */
+ const bo=new T.SphereGeometry(1,18,14),bx=new T.SphereGeometry(1,9,6),v=(r,y)=>new T.Vector2(r,y),G='#fff',P=[];
+ const sa=new T.LatheGeometry([v(0,0),v(.098,0),v(.104,.012),v(.1,.05),v(.083,.11),v(.062,.17),v(.05,.205),v(.047,.225)],44),q=sa.attributes.position;for(let i=0;i<q.count;i++){const x=q.getX(i),z=q.getZ(i),y=q.getY(i),a=Math.atan2(z,x),k=1+.055*Math.sin(a*13)*Math.max(0,1-y/.2);q.setXYZ(i,x*k*1.12,y,z*k)}sa.computeVertexNormals();
+ P.push([sa,G],[bo,G,[-.075,.03,0],0,[.1,.032,.078]]);
+ P.push([bo,G,[.006,.25,0],[0,0,-.2],[.046,.062,.058]],[bo,G,[.012,.292,0],[0,0,-.2],[.038,.03,.064]],[cil(.056,.056,.012,20),G,[0,.215,0],[0,0,-.12]]);
+ P.push(liga([.018,.3,0],[.034,.345,0],.018,.016,G,12),[bo,G,[.05,.372,0],[0,0,-.42],[.033,.041,.031]],[bo,G,[.038,.38,0],[0,0,-.42],[.037,.041,.0355]],[bo,G,[.022,.352,0],[0,0,-.2],[.026,.04,.034]],[new T.ConeGeometry(.0065,.017,6),G,[.083,.362,0],[0,0,-1.2]],[new T.TorusGeometry(.0385,.0032,6,26),G,[.04,.386,0],[Math.PI/2+.0,.42,0]]);
+ for(const s of[-1,1])P.push(liga([.016,.295,s*.056],[.062,.232,s*.066],.019,.016,G,10),liga([.062,.232,s*.066],[.128,.262,s*.016],.0155,.011,G,10),[bo,G,[.062,.232,s*.066],0,[.0165,.0165,.0165]],[bo,G,[.142,.272,s*.009],[0,0,.5],[.021,.009,.0065]]);
+ /* asas: um osso curvo e três camadas de penas, da mais longa à mais curta */
+ const osso=new T.CatmullRomCurve3([[-.02,.27],[-.062,.37],[-.035,.49],[.085,.56],[.235,.556],[.335,.515]].map(([x,y])=>new T.Vector3(x,y,0))),asa=[[new T.TubeGeometry(osso,30,.0095,8),G]];
+ [[19,.17,.26,.021,0],[17,.115,.17,.02,.0055],[16,.07,.09,.0175,.0105]].forEach(([n,l0,l1,lg,z],c_)=>{for(let i=0;i<n;i++){const t=.04+.96*i/(n-1),p=osso.getPointAt(t),an=(-132+122*t**.92)*Math.PI/180,vale=Math.exp(-(((t-.42)/.17)**2)),l=(l0+(l1-l0)*Math.max(0,(t-.35)/.65)**.7)*(1-.42*vale)*(t>.93?.86:1);asa.push([bx,G,[p.x+Math.cos(an)*l/2,p.y+Math.sin(an)*l/2,z+(i%2)*.0018],[0,0,an],[l/2,lg*(.72+.4*t),.0042]])}});
+ const wa=junta(asa);const D=new T.Object3D(),out=[junta(P)];for(const s of[-1,1]){const g=wa.clone();D.position.set(-.018,.012,s*.026);D.rotation.set(0,0,0);D.scale.set(1,1,s);D.updateMatrix();g.applyMatrix4(D.matrix);
+  /* abre para os lados e tomba para fora, como um telhado sobre a tampa */
+  const m=new T.Matrix4().makeRotationX(-s*.6),m2=new T.Matrix4().makeRotationY(-s*.13),pv=new T.Matrix4().makeTranslation(0,.54,0),pi=new T.Matrix4().makeTranslation(0,-.54,0);g.applyMatrix4(pi).applyMatrix4(m).applyMatrix4(pv).applyMatrix4(m2);if(s<0){const I=g.index;for(let i=0;i<I.count;i+=3){const a=I.getX(i);I.setX(i,I.getX(i+1));I.setX(i+1,a)}}out.push(g)}
+ return out})();
+{const g=grupo('querubins',tampa);for(const s of[-1,1]){const k=new T.Group();k.position.set(s*(L/2-.125),H+TP,0);k.rotation.y=s>0?Math.PI:0;g.add(k);querub.forEach(q=>malha(q,M.liso,0,0,0,k))}}
+
+/* ---- o que havia dentro ---- */
+const B=bichos(X),miolo=grupo('',arca),yi=PE+E;
+{const t=grupo('tabuas',miolo),g=caixa(.29,.42,.045);for(const [x,ry] of[[-.3,.1],[.03,-.06]]){const o=malha(g,M.pedra,x,yi+.215,-.14,t);o.rotation.set(-.2,ry,0)}
+ const m=grupo('mana',miolo),v=(r,y)=>new T.Vector2(r,y),j=new T.LatheGeometry([v(0,0),v(.05,0),v(.055,.012),v(.04,.024),v(.068,.07),v(.088,.13),v(.082,.18),v(.05,.215),v(.04,.235),v(.053,.25),v(.05,.255),v(0,.255)],30);malha(j,M.liso,.35,yi,-.02,m);malha(new T.LatheGeometry([v(.054,.252),v(.052,.262),v(.03,.285),v(.012,.292),v(.014,.305),v(0,.314)],24),M.liso,.35,yi,-.02,m);for(const s of[-1,1]){const a=malha(new T.TorusGeometry(.034,.0065,8,18,Math.PI*1.25),M.liso,.35+s*.066,yi+.19,-.02,m);a.rotation.z=s>0?-Math.PI*.62:Math.PI*.37}
+ /* vara de Arão com botões, flores e amêndoas (Números 17:8) */
+ const pts=[[-.46,.03,.17],[-.3,.045,.18],[-.1,.034,.165],[.12,.05,.18],[.3,.04,.17],[.45,.06,.165]].map(p=>new T.Vector3(p[0],yi+p[1],p[2])),cu=new T.CatmullRomCurve3(pts),R=[[new T.TubeGeometry(cu,40,.0125,9),'#7a5230']],bo=new T.SphereGeometry(1,8,6);
+ for(let i=0;i<9;i++){const p=cu.getPointAt(.34+i*.075),a=1.1+i*2.4,d=[.012+.016*Math.abs(Math.cos(a)),.038+(i%3)*.012,.022*Math.sin(a)],q=[p.x+d[0],p.y+d[1],p.z+d[2]];R.push(liga(p.toArray(),q,.0045,.003,'#6d7a35',6));
+  if(i%3===2)R.push([bo,'#8a9a45',q,[0,0,.6],[.011,.019,.009]]);else{for(let k=0;k<5;k++){const b=k*1.257;R.push([bo,'#fbe9ec',[q[0]+Math.cos(b)*.0125,q[1]+.004,q[2]+Math.sin(b)*.0125],[0,-b,.25],[.0125,.0035,.009]])}R.push([bo,'#d9798b',[q[0],q[1]+.006,q[2]],0,[.005,.005,.005]])}
+  R.push([bo,'#5f7f35',[p.x-.02,p.y+.024,p.z+(i%2?.02:-.02)],[0,i,.8],[.02,.003,.0075]])}
+ malha(junta(R),M.vcor,0,0,0,m)}
+
+/* ---- pessoa para comparar: silhueta cinza, só para dar o tamanho ---- */
+const pess=grupo('');pess.visible=false;{const o=malha(B.pessoa({cor:'#9aa0a8',pele:'#a9afb6',veu:'#8f959d',faixa:'#7f858d'}),M.vcor,-1.35,0,.25,pess);o.rotation.y=-.5;o.userData.passa=1}
+
+/* ---- viagem: pano azul e levitas ---- */
+const viagem=grupo('viagem');viagem.visible=false;
+const matP=mat({roughness:.92,side:T.DoubleSide,map:tela(256,256,(g,w,h)=>{g.fillStyle='#2b51a6';g.fillRect(0,0,w,h);g.globalAlpha=.16;for(let i=0;i<w;i+=3){g.fillStyle=i%2?'#0f2456':'#5c83d8';g.fillRect(i,0,1.4,h);g.fillRect(0,i,w,1.2)}g.globalAlpha=1},10,10)});
+const pano=(()=>{const N=72,g=new T.PlaneGeometry(2,2,N,N),p=g.attributes.position,u=g.attributes.uv,x0=L/2+.03,z0=W/2+.03,r0=.52,cai=.6;
+ const alto=(x,z)=>{const a=Math.min(1,Math.max(0,(.6-Math.abs(x))/.2)),s=a*a*(3-2*a),k=Math.max(0,1-(Math.abs(z)/.37)**2);return H+TP+.03+(.55+.025*Math.cos(x*9))*(k**.62)*s};
+ for(let i=0;i<p.count;i++){const a=p.getX(i),b=p.getY(i),r=Math.max(Math.abs(a),Math.abs(b),1e-6);let x,y,z;if(r<=r0){x=a/r0*x0;z=b/r0*z0;y=alto(x,z)}else{const ea=a/r,eb=b/r,t=(r-r0)/(1-r0),ang=Math.atan2(eb*z0,ea*x0),f=1+.05*t+.0*ang,on=Math.sin((Math.abs(ea)>Math.abs(eb)?eb*z0:ea*x0)*46+1)*.017*t;x=ea*x0*f+(Math.abs(ea)>=Math.abs(eb)?Math.sign(ea)*(.03*t+on):0);z=eb*z0*f+(Math.abs(eb)>=Math.abs(ea)?Math.sign(eb)*(.03*t+on):0);y=alto(ea*x0,eb*z0)*(1-t)+(H+TP-cai)*t+Math.sin(ang*9)*.008*t}p.setXYZ(i,x,y,z);u.setXY(i,(a+1)/2,(b+1)/2)}
+ g.computeVertexNormals();return malha(g,matP,0,0,0,arca)})();
+pano.visible=false;pano.userData.id='viagem';
+{const cores=['#f3ecdc','#e9dfc8','#f0e6d2','#e6dcc6'],bb=['#2a1c14','#3a2417','#54402f','#1f1511'];[[1,1],[1,-1],[-1,1],[-1,-1]].forEach(([a,b],i)=>{const o=malha(B.pessoa({cor:cores[i],barba:bb[i],veu:'#d9cba9',faixa:'#7a4a28',carrega:-b}),M.vcor,a*(VC/2-.32)-.02,0,b*(VZ+.176),viagem);o.rotation.y=0})}
+const levanta=()=>{const t=Math.max(0,(vLeva-.42)/.58);return t*t*(3-2*t)*(OMBRO-VY)};
+
+for(const g of[arca,viagem,pess])somb(g);somb(sala,0,1);
+
+/* ---- setas de medida ---- */
+const cotas=grupo('');cotas.visible=false;
+{const m=new T.MeshBasicMaterial({color:0xff5a3c,toneMapped:false}),seta=(a,b)=>{const A=new T.Vector3(...a),D=new T.Vector3(...b).sub(A),l=D.length(),u=D.clone().normalize(),y=new T.Vector3(0,1,0),o=malha(cil(.009,.009,l-.1,8),m,0,0,0,cotas);o.position.copy(A).addScaledVector(D,.5);o.quaternion.setFromUnitVectors(y,u);for(const [t,s] of[[.04,-1],[l-.04,1]]){const k=malha(new T.ConeGeometry(.028,.08,14),m,0,0,0,cotas);k.position.copy(A).addScaledVector(u,t);k.quaternion.setFromUnitVectors(y,u.clone().multiplyScalar(s))}};
+ seta([-L/2,.012,W/2+.17],[L/2,.012,W/2+.17]);seta([L/2+.13,.012,W/2],[L/2+.13,.012,-W/2]);seta([-L/2-.07,0,W/2+.1],[-L/2-.07,H,W/2+.1]);cotas.traverse(o=>{o.userData.passa=1;o.castShadow=false})}
+const COTAS={comp:{t:'111 cm',p:[0,.0,W/2+.2],on:p=>p==='tamanho'},larg:{t:'67 cm',p:[L/2+.3,.03,-.02],on:p=>p==='tamanho'},alt:{t:'67 cm',p:[-L/2-.16,H/2+.1,W/2+.1],on:p=>p==='tamanho'}};
+if(KJA){COTAS.comp.t='110 cm';COTAS.larg.t=COTAS.alt.t='70 cm'}
+
+/* ---- abrir, por partes ---- */
+const ABRIR=['Fechada','Tampa erguida','Parede em corte','Sem a frente'];
+const some=(g,e)=>{g.traverse(o=>{if(o.isMesh){o.material.transparent=e>0;o.material.opacity=1-e}});g.visible=e<.99};
+const passos=[{v:0,alvo:0,f:e=>{tampa.position.y=e*.62}},{v:0,alvo:0,f:e=>{for(const g of[frente[0][0],frente[0][1],frente[1][0]])some(g,e)}},{v:0,alvo:0,f:e=>{for(const g of[frente[0][2],frente[1][1],frente[1][2],...frente[2]])some(g,e)}}];
+const abre=n=>{nAbre=n;passos.forEach((p,i)=>p.alvo=i<n?1:0)};
+const viaja=n=>{leva=n;const b=$('b-leva');b.setAttribute('aria-pressed',!!n);b.textContent=n?'Pôr no chão':'Carregar';if(n&&compara)comparar(false);X.pede()};
+const comparar=n=>{compara=n;pess.visible=n;$('b-comp').setAttribute('aria-pressed',n);ren.shadowMap.needsUpdate=true;X.pede()};
+
+/* luz e fundo: por dentro da tenda ou no deserto */
+let noite=false;const pinta=()=>{const d=deserto.visible;
+ if(d){X.pintaCeu(noite?'#7a6480':'#dbe6ea',noite?'#2f2f5a':'#86b7e0');sol.color.set(noite?'#ffb27a':'#fff0d2');sol.intensity=noite?2.2:3;hemi.intensity=noite?.5:.7;S.environmentIntensity=noite?.5:.62}
+ else{X.pintaCeu(noite?'#2a2028':'#ecdcc0',noite?'#17111a':'#cfb48a');sol.color.set(noite?'#ffcf96':'#fff0d6');sol.intensity=noite?1.9:2.3;hemi.intensity=noite?.2:.32;S.environmentIntensity=noite?.5:.68}
+ areia.material.color.set(d?0xf0d9ae:noite?0xa58d64:0xcfb482);sol.position.set(d?5:3.2,7.4,d?4:4.6);ren.shadowMap.needsUpdate=true;X.pede()};
+
+const VISTAS={
+ fora:{t:'De fora',vai(ms){const k=X.emPe()?1.32:X.folga(1.3);X.voa(X.V(leva?[3.3*k,2*k,4*k]:[1.5*k,1.28*k,2.15*k]),X.V(leva?[0,1.05,0]:[0,.5,0]),ms)}},
+ cima:{t:'De cima',vai(ms){const h=leva?6.2:3.5;X.voa(X.V([.01,h*X.folga(1.2),leva?.9:.5]),X.V([0,leva?1:.4,0]),ms)}},
+ dentro:{t:'No santuário',dentro:1,vai(ms){if(leva)viaja(0);if(nAbre)X.barra(0);X.olha([.5,1.62,2.0],[-.2,-.44,-1],ms||1400)}}
+};
+X.monta({titulo:'A arca da aliança',ref:'Êxodo 25:10-22',livro:'Êxodo',versos:VERSOS,pecas:PECAS,cotas:COTAS,vistas:VISTAS,inicio:'fora',zoom:[.55,13],polar:1.55,giro:.12,
+ barra:{t:'Abrir a arca',nomes:ABRIR,muda:abre,toque(){if(leva)viaja(0);if(X.vista()==='dentro'||X.peca()==='viagem')X.ver('fora')}},
+ botoes:[{id:'b-comp',t:'Comparar',fora:1,f(){if(leva)viaja(0);comparar(!compara);X.voa(X.V(compara?(X.emPe()?[1.5,1.75,4.6]:[1.1,1.55,3.6]):[1.5*1.32,1.28*1.32,2.15*1.32]),X.V(compara?[-.42,.8,0]:[0,.5,0]))}},
+  {id:'b-leva',t:'Carregar',fora:1,f(){if(leva){viaja(0);X.ver('fora')}else X.escolhe('viagem')}}],
+ antes(id){const n={ouro:2,tabuas:3,mana:3,tampa:1}[id]||0;if(id!=='viagem'&&leva)viaja(0);if(nAbre!==n)X.barra(n);if(id==='viagem')viaja(1);if(compara&&id!=='tamanho')comparar(false)},
+ intro:v=>v==='dentro'?{h:'No Santo dos Santos',l:['Arraste para olhar em volta. Era uma sala de 10 côvados de cada lado, separada pelo véu (Êxodo 26:33).','Só o sumo sacerdote entrava ali, uma vez por ano (Levítico 16:34 e Hebreus 9:7).']}:
+  {h:'Gire com o dedo',l:['Aproxime com dois dedos e toque numa peça para ver a medida e o versículo. A barra acima abre a arca por partes.','O modelo usa o côvado de 44,5 cm. Em Comparar, a silhueta tem 1,70 m e só serve para dar o tamanho.']},
+ tema(n){noite=n;pinta()},
+ passo(dt){let r=0;
+  for(const p of passos){const d=p.alvo-p.v;if(Math.abs(d)>.001){p.v+=Math.sign(d)*Math.min(Math.abs(d),dt*2);p.f(p.v*p.v*(3-2*p.v));r=1}}
+  const c_=X.peca()==='tamanho';if(cotas.visible!==c_){cotas.visible=c_;X.pede()}
+  const d=leva-vLeva;if(Math.abs(d)>.001&&(leva===0||passos[0].v<.05)){vLeva+=Math.sign(d)*Math.min(Math.abs(d),dt/(d>0?1.9:1.1));r=1;
+   const e=Math.min(1,vLeva/.3);pano.visible=vLeva>.01;matP.transparent=e<1;matP.opacity=e;pano.position.y=(1-e)*.5;arca.position.y=levanta();
+   const v=vLeva>.36;if(viagem.visible!==v){viagem.visible=deserto.visible=v;sala.visible=!v;pinta()}miolo.visible=tampa.visible=vLeva<.3}
+  return r}
+});
+}
+</script>
+</body></html>

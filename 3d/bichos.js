@@ -58,10 +58,10 @@ function bichos({T,junta,liga,caixa,cil}){
    if(folha)L.push(liga([.2,.16,-.11],[.21,.15,.12],.006,.005,'#5b4a26',5),...[-.09,-.055,-.02,.015,.05,.085,.12].map((z,i)=>el2(i%2?'#5f8a34':'#7da345',.21+(i%2?.045:-.02),.155,z,.05,.008,.018,0,i%2?-.6:.6)));return junta(L)}
  };
  /* pessoa de 1,70 m (homem) ou 1,62 m (mulher), com véu, barba e faixa */
- const pessoa=({cor='#f6f0e2',mulher,barba,faixa='#7a4a28',veu,bracos=0,h=1}={})=>{const v=(r,y)=>new T.Vector2(r,y),pl='#b98459',L=[[new T.LatheGeometry([v(0,.02),v(.25,.02),v(.23,.5),v(.165,1),v(.195,1.32),v(.155,1.42),v(.06,1.47),v(0,1.48)],16),cor]];
+ const pessoa=({cor='#f6f0e2',mulher,barba,faixa='#7a4a28',veu,bracos=0,carrega=0,pele,h=1}={})=>{const v=(r,y)=>new T.Vector2(r,y),pl=pele||'#b98459',L=[[new T.LatheGeometry([v(0,.02),v(.25,.02),v(.23,.5),v(.165,1),v(.195,1.32),v(.155,1.42),v(.06,1.47),v(0,1.48)],16),cor]];
   L.push(el(pl,.012,1.585,0,.1,.12,.095),[lata,faixa,[0,1.02,0],0,[.182,.05,.182]]);
   if(mulher){const k=veu||'#d8c4b0';L.push(el(k,-.025,1.6,0,.125,.14,.122),el(k,-.07,1.4,0,.13,.26,.19))}else L.push(el(veu||cor,-.02,1.635,0,.128,.115,.126));
   if(barba)L.push(el(barba,.065,1.5,0,.055,.09,.07));L.push(...par(s=>[el2(PT,.1,1.6,s*.036,.012,.012,.01)]));
-  for(const s of[-1,1]){const a=bracos&&s>0,m=a?[.3,1.28,s*.22]:[.05,1.06,s*.26],q=a?[.5,1.42,s*.18]:[.2,.86,s*.22];L.push(liga([0,1.36,s*.17],m,.07,.062,cor),liga(m,q,.062,.055,cor),el2(pl,...q,.045,.05,.04))}
+  for(const s of[-1,1]){const a=bracos&&s>0,cg=carrega===s,m=cg?[.24,1.2,s*.24]:a?[.3,1.28,s*.22]:[.05,1.06,s*.26],q=cg?[.2,1.44,s*.175]:a?[.5,1.42,s*.18]:[.2,.86,s*.22];L.push(liga([0,1.36,s*.17],m,.07,.062,cor),liga(m,q,.062,.055,cor),el2(pl,...q,.045,.05,.04))}
   const g=junta(L);if(h!==1)g.scale(h,h,h);return g};
  return Object.assign(Q,{pessoa})}

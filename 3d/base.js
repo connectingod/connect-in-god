@@ -31,6 +31,11 @@ inicia(cfg){
  const tela=(w,h,f,rx=1,ry=1)=>{const k=document.createElement('canvas');k.width=w;k.height=h;f(k.getContext('2d'),w,h);const t=new T.CanvasTexture(k);t.colorSpace=T.SRGBColorSpace;t.wrapS=t.wrapT=T.RepeatWrapping;t.repeat.set(rx,ry);t.anisotropy=8;return t};
  let semente=7;const ale=()=>(semente=(semente*16807)%2147483647)/2147483647;
  const graos=(g,w,h,n,cs,op)=>{for(let i=0;i<n;i++){g.globalAlpha=op*ale();g.fillStyle=cs[i%cs.length];g.fillRect(ale()*w,ale()*h,1+ale()*2.5,1+ale()*2.5)}g.globalAlpha=1};
+ /* tecido listrado azul, púrpura, carmesim e linho, com querubins bordados quando q é verdadeiro */
+ const querubim=(g,x,y,s,cr)=>{g.save();g.translate(x,y);g.scale(s,s);g.fillStyle=cr;g.beginPath();g.arc(0,-26,7,0,7);g.fill();g.beginPath();g.moveTo(-7,-17);g.lineTo(7,-17);g.lineTo(13,26);g.lineTo(-13,26);g.fill();for(const f of[-1,1]){g.beginPath();g.moveTo(f*5,-14);g.quadraticCurveTo(f*24,-44,f*42,-30);g.quadraticCurveTo(f*40,-6,f*16,10);g.quadraticCurveTo(f*14,-4,f*5,-6);g.fill()}g.restore()};
+ const tecido=q=>(g,w,h)=>{const cs=['#23408e','#6b2a86','#b3202c','#efe6d2'],b=w/8;for(let i=0;i<8;i++){g.fillStyle=cs[i%4];g.fillRect(i*b,0,b+1,h)}g.fillStyle='rgba(226,178,72,.95)';for(let i=0;i<=8;i++)g.fillRect(i*b-1.5,0,3,h);for(const y of[10,h-16])g.fillRect(0,y,w,5);if(q)for(let i=0;i<4;i++)for(let j=0;j<2;j++)querubim(g,(i+.5)*w/4,h*(j?.74:.3),w/420*1.25,'#efc55f');graos(g,w,h,2600,['#000','#fff'],.09)};
+ /* relevo de metal batido a martelo, para bumpMap */
+ const martelo=(rx=1,ry=1)=>{const t=tela(256,256,(g,w,h)=>{g.fillStyle='#808080';g.fillRect(0,0,w,h);for(let i=0;i<420;i++){const x=ale()*w,y=ale()*h,r=7+ale()*11;for(const dx of[-w,0,w])for(const dy of[-h,0,h]){const q=g.createRadialGradient(x+dx,y+dy,0,x+dx,y+dy,r);q.addColorStop(0,'rgba(40,40,40,.34)');q.addColorStop(.75,'rgba(150,150,150,.16)');q.addColorStop(1,'rgba(128,128,128,0)');g.fillStyle=q;g.fillRect(x+dx-r,y+dy-r,2*r,2*r)}}},rx,ry);t.colorSpace='';return t};
  const mat=o=>new T.MeshStandardMaterial(o);
  const malha=(g,mt,x=0,y=0,z=0,pai)=>{const o=new T.Mesh(g,mt);o.position.set(x,y,z);if(pai)pai.add(o);return o};
  const caixa=(w,h,d)=>new T.BoxGeometry(w,h,d),cil=(r1,r2,h,n=14)=>new T.CylinderGeometry(r1,r2,h,n);
@@ -49,10 +54,10 @@ inicia(cfg){
  /* peça para junta(): cilindro de um ponto a outro */
  const eixoY=new T.Vector3(0,1,0);
  const liga=(p,q,r1,r2,cr,n=8)=>{const A=new T.Vector3(...p),D=new T.Vector3(...q).sub(A),h=D.length();return [cil(r2,r1,h,n),cr,A.clone().addScaledVector(D,.5).toArray(),0,1,new T.Quaternion().setFromUnitVectors(eixoY,D.normalize())]};
- return Object.assign(this,{T,cena,ren,S,cam,sol,hemi,pintaCeu,cfg,tela,ale,graos,mat,malha,caixa,cil,somb,inst,grupo,uv,junta,liga})
+ return Object.assign(this,{T,cena,ren,S,cam,sol,hemi,pintaCeu,cfg,tela,tecido,martelo,ale,graos,mat,malha,caixa,cil,somb,inst,grupo,uv,junta,liga})
 },
 
-/* cfg: titulo, ref, livro, versos, pecas {id:{n,m,v,r,p,de,pa,...}}, cotas {id:{t,p,on()}}, vistas {id:{t,dentro,vai()}}, inicio (vista),
+/* cfg: titulo, ref, livro, versos, pecas {id:{n,m,v,r,p,de,pa,...}} (v de outro livro: '58/9:4' com ref:'Hebreus 9:4'), cotas {id:{t,p,on()}}, vistas {id:{t,dentro,vai()}}, inicio (vista),
    botoes [{id,t,on,f}], barra {t,nomes,muda(n)}, intro(vista) -> {h,l:[...]}, passo(dt,t) -> 0 parado, 1 mudou (refaz a sombra), 3 mudou (sem refazer a sombra), 2 só animação contínua,
    antes(peca) para preparar a cena, tema(escuro) */
 monta(cfg){
@@ -90,7 +95,7 @@ monta(cfg){
   const d=!!(cfg.vistas[vista]||{}).dentro;cfg.botoes.forEach(b=>{$(b.id).hidden=b.dentro?!d:b.fora?d:false})}
  function mostra(){const q=P[peca],i=$('info');i.replaceChildren();i.scrollTop=0;
   if(!q){const x=cfg.intro(vista);i.append(el('h2','',x.h),...x.l.map(t=>el('p','rec',t)));return}
-  i.append(el('h2','',q.n),el('p','md',q.m));if(q.v)i.append(el('cite','',cfg.livro+' '+q.v+' · '+TRAD),el('blockquote','',versos[q.v]));i.append(el('p','rec',q.r));if(KJA&&q.v&&APP.credito)i.append(el('p','kcr',APP.credito))}
+  i.append(el('h2','',q.n),el('p','md',q.m));if(q.v)i.append(el('cite','',(q.ref||cfg.livro+' '+q.v)+' · '+TRAD),el('blockquote','',versos[q.v]));i.append(el('p','rec',q.r));if(KJA&&q.v&&APP.credito)i.append(el('p','kcr',APP.credito))}
  document.addEventListener('click',e=>{const p=e.target.closest('[data-p]'),v=e.target.closest('[data-v]');if(p)escolhe(p.dataset.p);if(v)ver(v.dataset.v)});
  $('cob').addEventListener('input',e=>{para();if(cfg.barra.toque)cfg.barra.toque(+e.target.value);barra(+e.target.value)});
 
