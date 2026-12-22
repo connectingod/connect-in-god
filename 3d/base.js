@@ -79,7 +79,7 @@ inicia(cfg){
 
 /* cfg: titulo, ref, livro, versos, pecas {id:{n,m,v,r,p,de,pa,...}} (v de outro livro: '58/9:4' com ref:'Hebreus 9:4'), cotas {id:{t,p,on()}}, vistas {id:{t,dentro,vai()}}, inicio (vista),
    botoes [{id,t,on,f}], barra {t,nomes,muda(n),inicio}, intro(vista) -> {h,l:[...]}, passo(dt,t) -> 0 parado, 1 mudou (refaz a sombra), 3 mudou (sem refazer a sombra), 2 só animação contínua,
-   antes(peca) para preparar a cena, tema(escuro) */
+   antes(peca) para preparar a cena, tema(escuro), toca(ponto) -> false para ignorar um toque em parte escondida */
 monta(cfg){
  const this_=this,{T,cena,ren,S,cam,sol,hemi}=this,P=cfg.pecas,versos=KJA?APP.versos:cfg.versos,V=a=>new T.Vector3(...a);
  const el=(t,k,x)=>{const o=document.createElement(t);if(k)o.className=k;if(x!=null)o.textContent=x;return o};
@@ -124,7 +124,7 @@ monta(cfg){
  ren.domElement.addEventListener('pointerdown',e=>{para();voo=null;toque=toque?{x:1e9,y:0}:{x:e.clientX,y:e.clientY};pede()});
  addEventListener('pointerup',e=>{const t=toque;toque=null;if(!t||e.target!==ren.domElement||Math.hypot(e.clientX-t.x,e.clientY-t.y)>7)return;
   const r=ren.domElement.getBoundingClientRect();raio.setFromCamera(new T.Vector2((e.clientX-r.left)/r.width*2-1,1-(e.clientY-r.top)/r.height*2),cam);
-  for(const h of raio.intersectObjects(S.children,true)){let o=h.object,vi=true;for(let k=o;k;k=k.parent)if(!k.visible)vi=false;if(!vi||o.userData.passa)continue;while(o&&!o.userData.id)o=o.parent;if(o)escolhe(o.userData.id);break}});
+  for(const h of raio.intersectObjects(S.children,true)){let o=h.object,vi=true;for(let k=o;k;k=k.parent)if(!k.visible)vi=false;if(!vi||o.userData.passa||cfg.toca&&!cfg.toca(h))continue;while(o&&!o.userData.id)o=o.parent;if(o)escolhe(o.userData.id);break}});
  addEventListener('pointercancel',()=>{toque=null});ctl.addEventListener('change',()=>pede(3));
 
  /* tema: dia no claro, fim de tarde no escuro */

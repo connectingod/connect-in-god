@@ -2,6 +2,14 @@
 
 Registro das mudanças já publicadas, por data. O guia de trabalho fica em `CLAUDE.md`; aqui fica o que já foi feito, para consulta. Cada nova publicação com mudança visível acrescenta uma entrada aqui e um item em `NOVIDADES` no index.html.
 
+## Atualização de 22/12/2026 (templo de Ezequiel em 3D), sem mudança no Firestore
+
+- Pedido do Roger: décima ilustração em 3D, feita sozinha, com página própria (`3d/templo-ezequiel.html`). O conjunto inteiro em escala, com o côvado longo de 52 cm: muro de 500 x 500 côvados, seis portas com três salas de cada lado, trinta câmaras, quatro cozinhas, pátio interno com altar, casa com câmaras laterais em três andares, câmaras dos sacerdotes e edifício do oeste, no alto de um monte.
+- A barra "Siga a medição" ergue as partes na ordem do texto e termina com a glória do Senhor entrando pela porta do oriente (só como luz; a câmera acompanha e a porta se fecha) e com o rio e as árvores de Ezequiel 47. "Abrir" corta as paredes e mostra as salas; "Medidas" mostra 500, 100 e 50 côvados; "Comparar" põe um campo de futebol ao lado; "Por dentro" tem sete paradas.
+- Ezequiel e o homem com aparência de bronze, com a cana de 3,1 m e o cordel de linho, vão para perto da parte escolhida e servem de escala. Não há mais ninguém: na visão o templo aparece vazio.
+- Diferenças explicadas: 500 canas (hebraico) e 500 côvados (Septuaginta); pórtico de 11 e de 12 côvados; pilares de 60 côvados (40:14); oito ou doze mesas; número de colunas na KJA. Marcado como reconstrução: alturas, telhados, lugar das trinta câmaras, enfeites de fora, muro do pátio interno, fogões e o tamanho do rio (cresce mais depressa que no texto).
+- Novidade `n20261222te`. Testado como as anteriores, no navegador simulado (versículos iguais aos livros nas duas traduções, botões, barra, 320 a 1280 px, claro e escuro, as outras nove abrindo); falta conferir em aparelho de verdade.
+
 ## Atualização de 22/12/2026 (cartas de teste), sem mudança no Firestore
 
 - Pedido do Roger: as cartas escritas em dezembro de 2026 continuam sendo apagadas em 1º/1/2027 (são só para teste). O card da Hoje e a aba Minhas cartas trocaram a data de abertura em janeiro por "Carta de teste: some em 1º de janeiro" (`ctTeste`, `CT_TS`), sem contagem de dias, e o card não sobe mais para o topo no fim de dezembro. Quem vai escrever em dezembro vê o mesmo aviso antes de começar.

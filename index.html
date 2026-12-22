@@ -3844,7 +3844,8 @@ function closeIl(){$('il-sh').classList.remove('on');if(!$('sheet').classList.co
 $('il-x').onclick=closeIl;
 /* ilustrações em 3D (22/12/2026): página própria em 3d/, aberta num iframe só quando a pessoa toca, e apagada ao fechar para liberar memória.
    window.CIG3D passa tema, tradução e avisos; na KJA vão os versículos dela (v), e sem internet para a KJA a página fica toda na Bíblia Livre */
-const IL_3D={'mar-fundicao':{src:'3d/mar-fundicao.html',d:'Gire com o dedo, encha de água e veja o que aconteceu com ele',b:13,v:['4:2','4:4','4:5','4:6','4:10','11/7:23','11/7:24','11/7:26','12/16:17','12/25:13','13/18:8']},
+const IL_3D={'templo-ezequiel':{src:'3d/templo-ezequiel.html',d:'Gire com o dedo, siga a medição, abra as paredes e veja o rio sair da casa',b:25,v:['40:3','40:5','40:10','40:17','40:31','40:41','40:47','40:49','41:2','41:4','41:6','41:12','41:13','41:18','41:22','42:13','42:20','43:4','43:16','44:2','46:24','47:1','47:12']},
+ 'mar-fundicao':{src:'3d/mar-fundicao.html',d:'Gire com o dedo, encha de água e veja o que aconteceu com ele',b:13,v:['4:2','4:4','4:5','4:6','4:10','11/7:23','11/7:24','11/7:26','12/16:17','12/25:13','13/18:8']},
  'tunel-ezequias':{src:'3d/tunel-ezequias.html',d:'Gire com o dedo, veja as equipes cavarem e caminhe por dentro',b:11,v:['20:20','14/32:4','14/32:5','14/32:30','23/22:11']},
  templo:{src:'3d/templo-salomao.html',d:'Gire com o dedo, abra a casa e entre até o Santo dos Santos',b:10,v:['6:2','6:3','6:6','6:17','6:20','6:22','6:27','6:36','7:21','7:23','7:38','7:49','8:6','8:10','14/4:1']},
  'trono-salomao':{src:'3d/trono-salomao.html',d:'Gire com o dedo, suba os degraus e sente no lugar do rei',b:10,v:['7:7','10:18','10:19','10:20','10:22','14/9:18','14/9:19','20/20:8']},
@@ -4578,6 +4579,7 @@ $('nt-l').addEventListener('keydown',e=>{const b=e.target.closest('.ax-it');if(b
 /* ---------- novidades (sininho) ---------- */
 // Para avisar algo novo: acrescente no topo desta lista e publique. id único; tipo 'att' (atualização) ou 'aviso'.
 const NOVIDADES=[
+  {id:'n20261222te',d:'2026-12-22',tipo:'att',t:'O templo de Ezequiel em 3D',l:['A décima ilustração em 3D: o templo que Ezequiel viu em visão, com 260 m de lado, seis portas, três pátios e a casa no meio. No menu, abra a Bíblia ilustrada, escolha "O templo da visão de Ezequiel" e toque em Ver em 3D.','A barra segue a medição na ordem do texto: do muro até a casa, a glória do Senhor que volta e o rio que sai do templo.','Toque em Abrir para cortar as paredes e ver as salas por dentro. Em Por dentro, você caminha da porta do oriente até o Santo dos Santos e a margem do rio.','Ezequiel e o homem com a cana de medir aparecem em cada parte, para mostrar o tamanho de tudo.']},
   {id:'n20261222cz',d:'2026-12-22',tipo:'aviso',t:'Cartas de dezembro são só para teste',l:['As cartas escritas em "Carta para mim" até 31 de dezembro somem em 1º de janeiro, junto com as leituras do período de teste.','Se você escreveu algo que quer guardar, copie para outro lugar. A partir de janeiro, as cartas valem de verdade.']},
   {id:'n20261222ct',d:'2026-12-22',tipo:'att',t:'Minhas cartas com visual novo',l:['Cada carta aberta agora aparece num envelope, na cor do mês em que foi escrita. Toque no envelope para reler.','A carta selada fica no alto, com os dias que faltam para abrir. Dá para começar uma carta nova dali mesmo.','A lista não mostra mais o texto das cartas: só aparece quando você toca. Abra no menu, em Minhas cartas.']},
   {id:'n20261222mf',d:'2026-12-22',tipo:'att',t:'O mar de fundição em 3D',l:['A nona ilustração em 3D: o grande tanque de bronze do templo, sobre os doze bois. No menu, abra a Bíblia ilustrada, escolha "O mar de fundição" e toque em Ver em 3D.','Use a barra para encher e esvaziar o tanque, e toque em Espessura para ver a parede cortada.','Veja também a história dele: de onde veio o bronze, quando o rei Acaz o tirou de cima dos bois e como terminou.','Em Quanto cabia, entenda por que os números de 1 Reis e 2 Crônicas são discutidos.']},
@@ -5030,7 +5032,7 @@ $('o-list').addEventListener('click',e=>{const b=e.target.closest('button');if(!
 /* ---------- modo de teste e cópia de segurança ---------- */
 {let tx=false;try{tx=localStorage.getItem('cig-testb-x')==='1'}catch(e){}$('h-test').hidden=TI>=0||tx;$('h-test-x').onclick=()=>{$('h-test').hidden=true;try{localStorage.setItem('cig-testb-x','1')}catch(e){}}}
 /* ---------- atualização automática ---------- */
-const APP_V='20261222063658';
+const APP_V='20261222084451';
 async function checkUpd(){
   if(APP_V==='dev'||!/^https?:/.test(location.protocol))return;
   try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const {v}=await r.json();

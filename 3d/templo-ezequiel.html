@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<title>O templo da visão de Ezequiel em 3D · Connect in God</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Literata:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="base.css?v=20261222084451">
+<script src="base.js?v=20261222084451"></script>
+<style>@media (max-height:530px) and (max-width:480px){.lig{grid-template-columns:auto auto}}</style>
+</head><body>
+<main id="cena"><div id="aviso">Medindo o templo...</div></main>
+<script src="three-0.188.0.js?v=2" onerror="falhou('rede')"></script>
+<script src="bichos.js?v=20261222084451" onerror="falhou('rede')"></script>
+<script>
+if(window.THREE&&window.bichos){
+/* Eixos: +x é o leste, +z é o sul, y é a altura. Medidas em côvados longos de 52 cm; q(n) converte para metros.
+   O altar fica em (0,0). De leste a oeste: porta de fora 250 a 200, pátio externo, porta de dentro 100 a 50, pátio interno 50 a -50,
+   casa -50 a -150, espaço livre, edifício do oeste -170 a -250. De norte a sul: porta 50, pátio 100, porta 50, pátio interno 100, e o mesmo do outro lado.
+   Níveis: terreno 0, pátio externo NE (7 degraus), pátio interno NI (8 degraus), piso da casa NC (base de 6 côvados). */
+const q=n=>n*.52,NE=3.5,NI=7.5,NC=13.5,PI=Math.PI;
+const VERSOS={
+ "40:3": "E havendo me levado ali, eis um homem cuja aparência era como a aparência de bronze, e [tinha] um cordel de linho em sua mão, e uma cana de medir; e ele estava em pé à porta.",
+ "40:5": "E eis, um muro fora do templo ao redor; e na mão daquele homem uma cana de medir de seis côvados, [cada côvado] de um côvado e um palmo; e mediu a largura do edifício de uma cana, e a altura, de outra cana.",
+ "40:10": "E as câmaras pequenas da porta do oriente eram três de um lado e três do outro; todas as três de uma mesma medida; também os pilares de um lado e do outro [tinham] uma mesma medida.",
+ "40:17": "Então me levou ao átrio exterior, e eis que havia [nele] câmaras, e um pavimento feito no pátio ao redor; trinta câmaras havia naquele pavimento.",
+ "40:31": "E seu pórtico estava no pátio externo, com palmeiras em seus pilares; e suas subidas eram de oito degraus.",
+ "40:41": "Quatro mesas de um lado, e quatro mesas do outro lado, junto à porta; oito mesas, sobre as quais degolavam.",
+ "40:47": "E mediu o pátio, cem côvados de comprimento, e cem côvados de largura, quadrado; e o altar estava diante do templo.",
+ "40:49": "O comprimento do pórtico era vinte côvados, e a largura onze côvados; e era com degraus, pelos quais se subia; e havia colunas junto aos pilares, uma de um lado, e outra do outro.",
+ "41:2": "E a largura da entrada era de dez côvados; e os lados da entrada, de cinco côvados de um lado, e cinco do outro. Também mediu seu comprimento de quarenta côvados, e a largura de vinte côvados.",
+ "41:4": "Também mediu seu comprimento, de vinte côvados, e a largura de vinte côvados, diante do templo; e me disse: Este é o Santo dos Santos.",
+ "41:6": "E as câmaras laterais eram em três andares câmara sobre câmara, e havia trinta para cada andar; e havia apoios na parede ao redor do templo, sobre os quais as câmaras se apoiavam, pois não se apoiavam na parede do templo.",
+ "41:12": "E o edifício que estava diante do lugar separado ao lado do ocidente era da largura de setenta côvados; e a parede do edifício era de cinco côvados de largura ao redor, e seu comprimento era de noventa côvados.",
+ "41:13": "E mediu o templo, cem côvados de comprimento; e o lugar separado, e o edifício, e suas paredes, de comprimento de cem côvados;",
+ "41:18": "E era feita com querubins e palmeiras, de maneira que [cada] palmeira ficava entre um querubim e outro; e cada querubim tinha dois rostos:",
+ "41:22": "O altar de madeira era de três côvados de altura, e seu comprimento de dois côvados; e seus cantos, seu comprimento, e suas laterais eram de madeira. E ele me falou: Esta é a mesa que está diante do SENHOR.",
+ "42:13": "Então ele me disse: As câmaras do norte e as câmaras do sul, que estão diante do lugar vazio, elas são câmaras santas, nas quais os sacerdotes que se achegam ao SENHOR comerão as coisas mais santas; ali porão as coisas mais santas, e as ofertas de alimento, e a expiação pelo pecado e a pela culpa; pois o lugar é santo.",
+ "42:20": "Aos quatro lados o mediu; [e] havia um muro ao redor com quinhentas canas de comprimento, e quinhentas canas de largura, para fazer separação entre o santo e o profano.",
+ "43:4": "E a glória do SENHOR entrou no templo [pelo] caminho da porta que estava voltada para o oriente.",
+ "43:16": "E o altar tinha doze [côvados] de comprimento e doze de largura, quadrado em seus quatro lados.",
+ "44:2": "E o SENHOR me disse: Esta porta estará fechada; não se abrirá, nem ninguém entrará por ela, porque o SENHOR Deus de Israel entrou por ela; por isso estará fechada.",
+ "46:24": "E me disse: Estas são as cozinhas, onde os trabalhadores da casa cozerão o sacrifício do povo.",
+ "47:1": "Depois disto ele me fez voltar à entrada da casa; e eis que águas saíam de debaixo do umbral da casa para o oriente, pois a fachada da casa estava para o oriente; e as águas desciam de debaixo, desde o lado direito da casa, do lado sul do altar.",
+ "47:12": "E junto do rio, em suas margens de um lado e do outro, crescerá toda árvore de comer; sua folha nunca cairá, nem seu fruto faltará; em [todos os] seus meses produzirá frutos, porque suas águas saem do santuário; e seu fruto servirá de alimento, e sua folha de remédio.”"
+};
+const PECAS={
+ geral:{n:'O conjunto',m:'500 x 500 côvados · cerca de 260 x 260 m',v:'42:20',r:'O hebraico diz 500 canas, o que daria 1,6 km de lado. O modelo segue a Septuaginta e muitos estudiosos, que leem 500 côvados: é o que fecha com as outras medidas. O texto não fala de porta no lado oeste.',de:[215,150,215],pa:[0,0,0],k:1.5,g:[262,8,0]},
+ homem:{n:'O homem e a cana',m:'6 côvados longos · cerca de 3,1 m',v:'40:3',r:'O côvado da visão tinha um palmo a mais que o comum (40:5): cerca de 52 cm. Em cada parte que você abrir, o homem e Ezequiel estarão por perto, para dar a escala.',pr:1,on:(d,s)=>s||!X.peca(),p:()=>[guia.position.x,guia.position.y+4.2,guia.position.z],de:[142.5,3.1,8.4],pa:[136.6,1.5,2.6],k:1.25,g:[263,5,0,-2.2]},
+ muro:{n:'Muro externo',m:'6 côvados de espessura e 6 de altura · 3,1 m',v:'40:5',r:'Fazia separação entre o santo e o profano (42:20). A cana do homem tinha exatamente a espessura e a altura do muro.',p:[q(247),q(6),q(150)],de:[156,9,q(118)+19],pa:[q(249),1.6,q(118)],k:1.25,g:[256,117,0,PI]},
+ porta:{n:'Porta do oriente',m:'50 x 25 côvados · 26 x 13 m',v:'44:2',r:'A glória do Senhor entrou por ela, e depois a porta ficou fechada. Só o príncipe podia se sentar ali para comer diante do Senhor (44:3). O texto não dá a altura da porta.',pr:1,p:[q(238),q(27),0],on:(d,s)=>s||!d&&V[1]>.8,de:[163,15,23],pa:[q(240),5.6,0],k:1.3,g:[262,4,0,-2.7]},
+ guardas:{n:'Salas da porta',m:'Seis salas de 6 x 6 côvados · 3,1 x 3,1 m',v:'40:10',r:'As seis portas têm a mesma planta: três salas de cada lado, um pórtico no fim e palmeiras nos pilares. Em Hazor, Megido e Gezer, arqueólogos acharam portas antigas com três salas de cada lado.',de:[q(226)+13,21,16],pa:[q(225),3,0],k:1.2,g:[225,0,NE,0]},
+ externo:{n:'Pátio externo',m:'100 côvados de uma porta à outra · 52 m',v:'40:17',r:'O texto não diz onde ficavam as trinta câmaras nem o tamanho delas. No modelo são dez de cada lado: norte, leste e sul.',p:[q(150),q(5),q(150)],on:(d,s)=>s||!d&&V[2]>.8,de:[58,24,66],pa:[q(196),1.5,q(178)],k:1.25,g:[188,166,NE,-.6]},
+ cozinhas:{n:'Cozinhas do povo',m:'40 x 30 côvados · 21 x 16 m',v:'46:24',r:'Havia uma em cada canto do pátio externo (46:22). Os sacerdotes tinham outra, perto das câmaras deles (46:19-20). O formato dos fogões é do desenho.',p:[q(224),q(13),q(229)],on:(d,s)=>s||!d&&V[2]>.8,de:[q(196),17,q(196)],pa:[q(225),2,q(229)],k:1.25,g:[222,226,NE,.8]},
+ portas:{n:'Portas de dentro',m:'50 x 25 côvados, com oito degraus',v:'40:31',r:'As portas de fora tinham sete degraus, e as de dentro, oito: quanto mais perto da casa, mais alto. A frase sobre pilares de 60 côvados (40:14) é difícil, e os estudiosos não concordam sobre ela.',p:[0,q(31),q(82)],on:(d,s)=>s||!d&&V[4]>.8,de:[21,15,q(100)+25],pa:[0,6.4,q(82)],k:1.3,g:[4,112,NE,PI/2]},
+ mesas:{n:'Mesas do sacrifício',m:'Oito mesas junto à porta do norte',v:'40:41',r:'Quatro ficavam no pórtico e quatro do lado de fora. As mesas de pedra lavrada do versículo 42 tinham 1,5 côvado de lado; alguns leem que elas já estão entre as oito.',de:[8,16.5,q(-100)-10.5],pa:[0,3,q(-99)],k:1.2,g:[-1,-107,NE,-PI/2]},
+ interno:{n:'Pátio interno',m:'100 x 100 côvados · 52 x 52 m',v:'40:47',r:'Era o pátio dos sacerdotes; o povo adorava junto à entrada da porta (46:3). As duas câmaras ao lado das portas eram dos sacerdotes que cuidavam do templo e do altar (40:45-46).',de:[44,36,40],pa:[0,q(NI),0],k:1.3,g:[24,20,NI,PI*.8]},
+ altar:{n:'Altar',m:'12 x 12 côvados em cima, cerca de 11 de altura · 6,2 x 5,7 m',v:'43:16',r:'A altura é a soma das partes (43:13-15). A escada ficava no lado leste (43:17). Com as medidas do modelo, ele cai bem no centro de todo o conjunto.',pr:1,p:[0,q(NI+14),0],on:(d,s)=>s||!d&&V[4]>.8,de:[17,12.6,12],pa:[1,q(NI)+2.4,0],k:1.3,g:[14.5,8,NI,2.7]},
+ casa:{n:'A casa',m:'100 côvados de comprimento · 52 m',v:'41:13',r:'O texto não dá a altura. No modelo ela tem 30 côvados (15,6 m), como o templo de Salomão (1 Reis 6:2). Ficava sobre uma base de seis côvados (41:8).',pr:1,p:[q(-96),q(NC+34),0],on:(d,s)=>s||!d&&V[5]>.8,de:[12,30,38],pa:[q(-88),q(NC)+4,0],k:1.3,g:[-34,3,NI,PI]},
+ portico:{n:'Pórtico e colunas',m:'20 x 11 côvados · 10,4 x 5,7 m',v:'40:49',r:'O hebraico diz 11 côvados e não conta os degraus. A Septuaginta diz 12 côvados e dez degraus, e é com 12 que a casa fecha os 100 côvados de 41:13. O modelo usa 12 e dez degraus.',de:[2,11.6,15],pa:[q(-52),q(NC)+4.6,0],k:1.3,g:[-46.5,3,NC,PI]},
+ santo:{n:'Lugar Santo',m:'40 x 20 côvados · 20,8 x 10,4 m',v:'41:2',r:'São os mesmos 40 x 20 côvados de 1 Reis 6:17, aqui com o côvado longo. Era forrado de madeira, do chão às janelas (41:16). O texto não fala de ouro, de candelabro nem de mesa dos pães.',de:[q(-68),q(NC)+17,15],pa:[q(-91),q(NC)+1,0],k:1.3,g:[-80,-4,NC,PI]},
+ entalhes:{n:'Querubins e palmeiras',m:'Do chão até acima da entrada',v:'41:18',r:'Cada querubim tinha um rosto de homem, voltado para uma palmeira, e um rosto de leão, voltado para a outra (41:19). Nas portas havia os mesmos desenhos (41:25).',perto:1,de:[q(-88),q(NC)+2.5,q(6)],pa:[q(-93.2),q(NC)+2.75,q(-9.6)],g:[-99,-5,NC,-1.2]},
+ mesa:{n:'Altar de madeira',m:'3 côvados de altura e 2 de comprimento · 1,56 x 1,04 m',v:'41:22',r:'É o único móvel que o texto cita dentro da casa. O próprio versículo chama esse altar de mesa. O lugar exato é do desenho.',perto:1,de:[q(-103.2),q(NC)+2.15,2.05],pa:[q(-109),q(NC)+.95,-.15],g:[-110.2,-6.8,NC,1.2]},
+ santissimo:{n:'Santo dos Santos',m:'20 x 20 côvados · 10,4 x 10,4 m',v:'41:4',r:'O texto diz que o homem entrou e mediu (41:3), mas não diz que Ezequiel entrou. Também não fala da arca da aliança nem de véu.',de:[q(-100),q(NC)+14,12],pa:[q(-123),q(NC)+1,0],k:1.25,g:[-125,2,NC,PI,-13,1]},
+ camaras:{n:'Câmaras laterais',m:'Três andares, com trinta câmaras em cada um',v:'41:6',r:'Davam a volta na casa e ficavam mais largas a cada andar (41:7). No modelo, cada andar tem 12 no norte, 12 no sul e 6 no oeste.',de:[q(-96)+8,q(NC)+17,q(25)+11],pa:[q(-108),q(NC)+1,q(19)],k:1.25,g:[-96,28,NC,-PI/2]},
+ sacerdotes:{n:'Câmaras dos sacerdotes',m:'100 x 50 côvados · 52 x 26 m',v:'42:13',r:'Um prédio ao norte e outro ao sul, com três andares que iam recuando (42:5-6). Antes de ir até o povo, os sacerdotes deixavam ali as roupas santas (42:14).',p:[q(-100),q(34),q(78)],on:(d,s)=>s||!d&&V[6]>.8,de:[q(-20),27,q(100)+30],pa:[q(-92),5,q(76)],k:1.25,g:[-72,108,NE,PI]},
+ edificio:{n:'Edifício do oeste',m:'70 x 90 côvados por dentro · 36 x 47 m',v:'41:12',r:'O texto não diz para que servia. Com as paredes de cinco côvados, ele mede 80 x 100. Entre ele e a casa ficava um espaço livre, chamado de lugar separado.',p:[q(-212),q(34),0],on:(d,s)=>s||!d&&V[6]>.8,de:[q(-150),40,56],pa:[q(-205),5,q(4)],k:1.25,g:[-160,20,NI,PI]},
+ gloria:{n:'A glória do Senhor',m:'Veio do oriente e encheu a casa',v:'43:4',r:'Ezequiel já tinha visto a glória sair do templo, pelo lado do oriente (10:18-19 e 11:23). No modelo ela é só uma luz. O texto fala do som de muitas águas e da terra que resplandeceu (43:2).',de:[212,34,84],pa:[q(170),7,0],k:1.3,g:[40,16,NI,0]},
+ rio:{n:'As águas',m:'Saíam de debaixo da entrada da casa',v:'47:1',r:'Mil côvados adiante (cerca de 520 m), chegavam aos tornozelos. No quarto trecho de mil, já era um rio que não se atravessava a pé (47:3-5). Aqui ele cresce mais depressa, para caber na cena.',p:[q(30),q(NI+1),q(16)],on:(d,s)=>s||!d&&rioV>.6,de:[34,17,27],pa:[q(0),q(NI),q(10)],k:1.35,g:[22,20,NI,PI*.7]},
+ arvores:{n:'Árvores do rio',m:'De um lado e do outro das águas',v:'47:12',r:'As folhas não caem, os frutos não faltam e as folhas servem de remédio. O Apocalipse retoma essa imagem na árvore da vida (Apocalipse 22:2).',p:()=>{const a=rioP(215);return [a[0],a[1]+9,a[2]]},on:(d,s)=>s||!d&&rioV>.85,de:[232,24,66],pa:[196,2,12],k:1.3,g:[314,22,0,0]},
+ campo:{n:'Campo de futebol',solta:1,m:'105 x 68 m',r:'É o tamanho usado em jogos internacionais. O terreno do modelo tem quase 7 hectares, a área de uns 9 campos como este.',p:[182,5,72],on:()=>compara,de:[268,150,236],pa:[42,0,24],k:1.5}
+};
+if(KJA)Object.entries({geral:{m:'500 varas de medição de lado',r:'Esta tradução segue o hebraico: 500 varas, ou 1.500 m de lado (42:16-19). O modelo segue a Septuaginta e muitos estudiosos, que leem 500 côvados, 260 m: é o que fecha com as outras medidas. O texto não fala de porta no lado oeste.'},homem:{n:'O homem e a régua',m:'6 côvados longos · pouco mais de 3 m',r:'O côvado longo tinha "pouco mais de meio metro" (40:5); o modelo usa 52 cm. Em cada parte que você abrir, o homem e Ezequiel estarão por perto, para dar a escala.'},muro:{m:'3 m de espessura e 3 m de altura',r:'Fazia separação entre o que era santo e o que não era (42:20). A régua do homem tinha exatamente a espessura e a altura do muro.'},porta:{m:'25 x 12,5 m'},
+ guardas:{m:'Seis salas quadradas, com 3 m de lado',r:'As seis portas têm a mesma planta: três salas de cada lado, um pórtico no fim e palmeiras nos pilares. O versículo 7 fala em três réguas de lado, e o 12, em 3 m; o modelo segue o 12. Em Hazor, Megido e Gezer, arqueólogos acharam portas antigas com três salas de cada lado.'},externo:{m:'50 m de uma porta à outra',r:'O texto não diz onde ficavam as trinta salas nem o tamanho delas. No modelo são dez de cada lado: norte, leste e sul.'},cozinhas:{m:'20 x 15 m'},portas:{m:'25 x 12,5 m, com oito degraus',r:'As portas de fora tinham sete degraus, e as de dentro, oito: quanto mais perto da casa, mais alto. O texto não dá a altura das portas; a do modelo é do desenho.'},
+ mesas:{r:'Quatro ficavam no pórtico e quatro do lado de fora. As mesas de pedra lavrada do versículo 42 tinham 75 cm de lado; alguns leem que elas já estão entre as oito.'},interno:{m:'50 x 50 m'},altar:{m:'6 x 6 m em cima, cerca de 5,5 m de altura'},casa:{m:'50 m de comprimento',r:'O texto não dá a altura. No modelo ela tem 30 côvados (15,6 m), a mesma conta do templo de Salomão (1 Reis 6:2). Ficava sobre uma base de seis côvados longos (41:8).'},
+ portico:{m:'10 m de largura e 6 m de fundo',r:'O número de colunas varia: aqui são três de cada lado, e no hebraico, uma de cada lado, como no modelo. O hebraico também diz 11 côvados de fundo, não 12, e não conta os degraus.'},santo:{m:'20 x 10 m'},mesa:{m:'1,5 m de altura e 1 m de lado'},santissimo:{m:'10 x 10 m'},sacerdotes:{m:'50 x 25 m'},edificio:{m:'35 x 45 m',r:'O texto não diz para que servia. Com as paredes de 2,5 m, ele mede 40 x 50 m. Entre ele e a casa ficava um espaço livre, o pátio do templo.'},
+ rio:{r:'Quinhentos metros adiante, chegavam aos tornozelos. No quarto trecho de 500 m, já era um rio que não se atravessava a pé (47:3-5). Aqui ele cresce mais depressa, para caber na cena.'}}).forEach(([k,o])=>Object.assign(PECAS[k],o));
+
+const X=B3.inicia({nevoa:[640,2100],perto:.3,longe:3000,sombra:150}),{T,S,cam,ren,sol,hemi,tela,ale,graos,mat,malha,caixa,cil,inst,grupo,uv,junta,liga,loft,une,entalhes}=X,{palmeta,roseta,palmeira,petala,pinc,fundo,moldura}=entalhes,v2=(x,y)=>new T.Vector2(x,y),V3=T.Vector3;
+/* quanto cada etapa da medição está de pé, de 0 a 1 */
+const V=[1,1,1,1,1,1,1];
+let segue=false,etapa=6,noite=false,compara=false,medindo=false,onde=0,aberto=false,abreP=false,vAb=0,glV=0,glA=0,rioV=0,portaL=0,lendo=false;
+
+/* ---- materiais ---- */
+/* corte: um plano por nível abre as paredes na altura do olhar; o miolo da parede aparece numa cor só */
+ren.localClippingEnabled=true;
+const plano=()=>{const p={normal:new V3(0,-1,0),constant:900};p.clone=()=>p;return p};
+const CORTE={e:plano(),i:plano(),c:plano()},ALT={e:NE+6,i:NI+6,c:NC+7},corCap=k=>new T.Color(k).convertLinearToSRGB(),uCap={value:corCap('#a5825a')};
+const tampa=s=>{s.uniforms.uCap=uCap;s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nuniform vec3 uCap;').replace('#include <dithering_fragment>','#include <dithering_fragment>\nif(!gl_FrontFacing)gl_FragColor=vec4(uCap,1.);')};
+const MC={};
+const nv=(m,l)=>{const k=m.uuid+l;if(MC[k])return MC[k];const o=m.clone();o.clippingPlanes=[CORTE[l]];o.clipShadows=true;o.side=T.DoubleSide;o.shadowSide=T.BackSide;o.onBeforeCompile=tampa;return MC[k]=o};
+const veio=(g,x,y,w,h,vert,cs)=>{g.save();g.beginPath();g.rect(x,y,w,h);g.clip();for(let i=0;i<(vert?w:h)/3;i++){g.strokeStyle=cs[i%cs.length];g.globalAlpha=.2+ale()*.3;g.lineWidth=.6+ale()*1.8;const k=ale()*(vert?w:h),a=ale()*7;g.beginPath();for(let t=0;t<=(vert?h:w);t+=28){const d=Math.sin(t/80+a)*3;vert?g.lineTo(x+k+d,y+t):g.lineTo(x+t,y+k+d)}g.stroke()}g.restore();g.globalAlpha=1};
+const CE=['#5f3118','#9c5e34','#6f3b1e','#ad6f42'];
+const tPedra=tela(1024,1024,(g,w,h)=>{g.fillStyle='#9a8a6c';g.fillRect(0,0,w,h);const L=[[0,.36,.7],[0,.22,.56,.84],[0,.42,.78],[0,.3,.62]];L.forEach((xs,j)=>{const y=j*h/4;xs.forEach((a,i)=>{const b=i<xs.length-1?xs[i+1]:1,x=a*w,l=(b-a)*w;g.fillStyle=['#e8dabb','#e0d0ae','#eee2c6','#dccba6','#e5d6b4'][(i*2+j*3)%5];g.fillRect(x+3,y+3,l-6,h/4-6);g.strokeStyle='rgba(255,248,228,.55)';g.lineWidth=5;g.strokeRect(x+9,y+9,l-18,h/4-18);g.strokeStyle='rgba(120,98,62,.3)';g.lineWidth=2;g.strokeRect(x+16,y+16,l-32,h/4-32)})});graos(g,w,h,9000,['#b09a69','#f8efd8','#c5b083'],.32)});
+const tLaje=tela(512,512,(g,w,h)=>{for(let i=0;i<4;i++)for(let j=0;j<4;j++){g.fillStyle=['#dccdaa','#d2c19b','#e2d4b4','#d7c7a2'][(i*3+j*2)%4];g.fillRect(i*w/4,j*h/4,w/4,h/4);g.strokeStyle='rgba(120,98,62,.5)';g.lineWidth=2.5;g.strokeRect(i*w/4,j*h/4,w/4,h/4)}graos(g,w,h,3500,['#a8925f','#f0e4c6'],.35)});
+const tTerra=tela(1024,1024,(g,w,h)=>{g.fillStyle='#dccba6';g.fillRect(0,0,w,h);for(let i=0;i<90;i++){const x=ale()*w,y=ale()*h,r=60+ale()*170;for(const a of[-w,0,w])for(const b of[-h,0,h]){const k=g.createRadialGradient(x+a,y+b,0,x+a,y+b,r);k.addColorStop(0,i%2?'rgba(255,244,214,.09)':'rgba(128,100,58,.05)');k.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=k;g.fillRect(x+a-r,y+b-r,2*r,2*r)}}g.strokeStyle='rgba(110,88,54,.2)';g.lineWidth=1.6;for(let j=0;j<16;j++)for(let i=0;i<16;i++){const x=(i+(j%2)*.5)*w/16;g.strokeRect(x,j*h/16,w/16,h/16)}graos(g,w,h,9000,['#a8925f','#f6ebcf','#bda678'],.35)});
+const tReb=tela(512,512,(g,w,h)=>{g.fillStyle='#ece6da';g.fillRect(0,0,w,h);for(let i=0;i<40;i++){const x=ale()*w,y=ale()*h,r=30+ale()*90;for(const a of[-w,0,w])for(const b of[-h,0,h]){const k=g.createRadialGradient(x+a,y+b,0,x+a,y+b,r);k.addColorStop(0,i%2?'rgba(255,255,255,.22)':'rgba(120,100,72,.12)');k.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=k;g.fillRect(x+a-r,y+b-r,2*r,2*r)}}graos(g,w,h,5000,['#b8ab92','#fff','#cfc4ae'],.4)});
+const tCedro=tela(512,512,(g,w,h)=>{for(let i=0;i<4;i++){g.fillStyle=['#84492a','#784020','#8b502d','#7a4323'][i];g.fillRect(0,i*h/4,w,h/4);veio(g,0,i*h/4,w,h/4,0,CE);g.fillStyle='rgba(30,13,4,.7)';g.fillRect(0,i*h/4-1.5,w,3)}});
+/* querubim de dois rostos (41:18-19): homem de um lado, leão do outro */
+const quer2=(g,x,y,h)=>{const E=h*.007,osso=[[.05,.66],[.13,.80],[.25,.88],[.36,.86],[.43,.75]],pt=t=>{const u=t*4,i=Math.min(3,Math.floor(u)),f=u-i,e=f*f*(3-2*f);return [osso[i][0]+(osso[i+1][0]-osso[i][0])*e,osso[i][1]+(osso[i+1][1]-osso[i][1])*e]};
+ pinc(g,E);for(const f of[-1,1]){[[13,.5,.2,.034],[12,.32,.15,.032],[10,.16,.1,.029]].forEach(([n,l0,l1,w])=>{for(let i=0;i<n;i++){const t=.02+.98*i/(n-1),[a,b]=pt(t),an=PI-(.1+1.05*t**1.8);petala(g,x+f*a*h,y-b*h,f*an,h*(l0+(l1-l0)*t)*(t<.15?.8+t:1),h*w)}});
+  g.beginPath();for(let i=0;i<=16;i++){const [a,b]=pt(i/16);g.lineTo(x+f*a*h,y-b*h)}g.strokeStyle='#4a4a4a';g.lineWidth=h*.034;g.lineCap='round';g.stroke();g.strokeStyle='#fff';g.lineWidth=h*.024;g.stroke();pinc(g,E)}
+ g.beginPath();g.moveTo(x-h*.052,y-h*.69);g.quadraticCurveTo(x-h*.1,y-h*.675,x-h*.092,y-h*.58);g.quadraticCurveTo(x-h*.06,y-h*.4,x-h*.115,y-h*.025);g.quadraticCurveTo(x,y+h*.01,x+h*.115,y-h*.025);g.quadraticCurveTo(x+h*.06,y-h*.4,x+h*.092,y-h*.58);g.quadraticCurveTo(x+h*.1,y-h*.675,x+h*.052,y-h*.69);g.closePath();g.fill();g.stroke();
+ for(const k of[-.7,-.35,0,.35,.7]){g.beginPath();g.moveTo(x+k*h*.05,y-h*.42);g.quadraticCurveTo(x+k*h*.07,y-h*.25,x+k*h*.115,y-h*.03);g.stroke()}g.fillRect(x-h*.062,y-h*.455,h*.124,h*.03);g.strokeRect(x-h*.062,y-h*.455,h*.124,h*.03);
+ for(const f of[-1,1]){g.beginPath();g.ellipse(x+f*h*.098,y-h*.436,h*.012,h*.022,0,0,7);g.fill();g.stroke();g.beginPath();g.moveTo(x+f*h*.058,y-h*.672);g.quadraticCurveTo(x+f*h*.1,y-h*.668,x+f*h*.106,y-h*.61);g.lineTo(x+f*h*.116,y-h*.45);g.lineTo(x+f*h*.08,y-h*.446);g.lineTo(x+f*h*.074,y-h*.6);g.closePath();g.fill();g.stroke();g.beginPath();g.ellipse(x+f*h*.045,y-h*.012,h*.032,h*.014,0,0,7);g.fill();g.stroke()}
+ /* cabelo de um lado, juba do outro, e um rosto de perfil para cada lado */
+ const P=(L,f)=>{g.beginPath();L.forEach(([a,b],i)=>i?g.lineTo(x+f*a*h,y-b*h):g.moveTo(x+f*a*h,y-b*h));g.closePath();g.fill();g.stroke()};
+ for(let k=0;k<3;k++)for(let i=0;i<13-k*2;i++){const n=12-k*2,a=-.55+(i/n)*2.75;petala(g,x+h*.028,y-h*.775,a,h*(.128-.026*k),h*.021)}
+ g.beginPath();g.ellipse(x-h*.012,y-h*.79,h*.056,h*.082,0,0,7);g.fill();g.stroke();
+ P([[.0,.70],[.03,.70],[.046,.712],[.064,.711],[.068,.727],[.0745,.733],[.0705,.742],[.0745,.75],[.0695,.757],[.086,.766],[.07,.79],[.073,.806],[.066,.84],[.04,.862],[.01,.862],[.0,.8]],-1);
+ g.beginPath();g.ellipse(x+h*.045,y-h*.782,h*.046,h*.056,0,0,7);g.fill();g.stroke();
+ g.beginPath();g.moveTo(x+h*.062,y-h*.818);g.quadraticCurveTo(x+h*.086,y-h*.806,x+h*.112,y-h*.79);g.quadraticCurveTo(x+h*.132,y-h*.784,x+h*.13,y-h*.768);g.quadraticCurveTo(x+h*.128,y-h*.752,x+h*.112,y-h*.747);g.lineTo(x+h*.112,y-h*.738);g.quadraticCurveTo(x+h*.1,y-h*.722,x+h*.074,y-h*.73);g.quadraticCurveTo(x+h*.05,y-h*.74,x+h*.05,y-h*.77);g.closePath();g.fill();g.stroke();
+ g.beginPath();g.arc(x+h*.022,y-h*.832,h*.02,0,7);g.fill();g.stroke();g.beginPath();g.arc(x+h*.022,y-h*.832,h*.009,0,7);g.stroke();
+ g.fillStyle='#3d3d3d';g.beginPath();g.ellipse(x-h*.05,y-h*.8,h*.009,h*.006,0,0,7);g.fill();g.beginPath();g.ellipse(x+h*.07,y-h*.794,h*.01,h*.007,.35,0,7);g.fill();g.beginPath();g.ellipse(x+h*.126,y-h*.779,h*.01,h*.008,.3,0,7);g.fill();
+ g.beginPath();g.moveTo(x-h*.038,y-h*.815);g.lineTo(x-h*.066,y-h*.813);g.moveTo(x-h*.052,y-h*.742);g.lineTo(x-h*.071,y-h*.743);g.moveTo(x+h*.112,y-h*.747);g.quadraticCurveTo(x+h*.096,y-h*.742,x+h*.076,y-h*.752);g.moveTo(x+h*.121,y-h*.772);g.lineTo(x+h*.114,y-h*.752);for(const k of[0,1,2]){g.moveTo(x+h*.105,y-h*(.763-.006*k));g.lineTo(x+h*.082,y-h*(.768-.009*k))}g.stroke();pinc(g,E);
+ g.fillRect(x-h*.066,y-h*.862,h*.075,h*.018);g.strokeRect(x-h*.066,y-h*.862,h*.075,h*.018);for(let k=0;k<4;k++){g.beginPath();g.arc(x-h*(.022+.007*k),y-h*(.705-.02*k),h*.014,0,7);g.fill();g.stroke()}};
+const tParede=tela(1024,1280,(g,w,h)=>{fundo(g,w,h,'#a9a9a9');for(let i=0;i<8;i++){g.fillStyle=i%2?'rgba(0,0,0,.05)':'rgba(255,255,255,.05)';g.fillRect(i*w/8,0,w/8,h)}const b=h*.1;for(const y of[0,h-b]){g.fillStyle='#c2c2c2';g.fillRect(0,y,w,b);g.fillStyle='#4d4d4d';g.fillRect(0,y+(y?-5:b),w,5);g.fillStyle='#eee';g.fillRect(0,y?h-b:b-12,w,12);g.fillRect(0,y?h-12:0,w,12)}
+ for(let i=0;i<8;i++){const x=(i+.5)*w/8;roseta(g,x,b*.5,b*.3);roseta(g,x,h-b*.5,b*.26)}palmeira(g,w*.5,h*.895,h*.74);for(const x of[0,1])quer2(g,w*x,h*.893,h*.83)});
+const tFolha=tela(384,1536,(g,w,h)=>{fundo(g,w,h,'#a9a9a9');quer2(g,w/2,h*.965,h*.27);palmeira(g,w/2,h*.65,h*.28);quer2(g,w/2,h*.315,h*.27);for(const y of[.675,.34])for(const x of[.2,.5,.8])roseta(g,w*x,h*y,w*.06);moldura(g,w,h,20)});
+const tPalma=tela(512,1024,(g,w,h)=>{fundo(g,w,h,'#d2d2d2');palmeira(g,w/2,h*.93,h*.84);moldura(g,w,h,22);g.globalAlpha=.42;g.fillStyle='#d6d0c4';g.fillRect(0,0,w,h);g.globalAlpha=1});
+const M={pedraC:mat({color:0xfff3da,map:tPedra,bumpMap:tPedra,bumpScale:2,roughness:.92,envMapIntensity:.5}),
+ pedra:mat({color:0xe6cf9f,map:tPedra,bumpMap:tPedra,bumpScale:2,roughness:.93,envMapIntensity:.45}),
+ laje:mat({color:0xd2bd92,map:tTerra,roughness:.95,envMapIntensity:.42}),lajeC:mat({color:0xe0cda4,map:tLaje,roughness:.95,envMapIntensity:.45}),
+ reboco:mat({color:0xe3cfa4,map:tReb,roughness:1,envMapIntensity:.45}),cedro:mat({map:tCedro,roughness:.78,envMapIntensity:.55}),
+ parede:mat({color:0xc08049,map:tParede,bumpMap:tParede,bumpScale:2.6,roughness:.62,envMapIntensity:.7}),folha:mat({color:0xb87842,map:tFolha,bumpMap:tFolha,bumpScale:2.4,roughness:.6,envMapIntensity:.7}),
+ palma:mat({color:0xf3dcae,map:tPalma,bumpMap:tPalma,bumpScale:2.6,roughness:.85,envMapIntensity:.45}),
+ jan:mat({color:0x33251a,roughness:1,emissive:0xffb648,emissiveIntensity:0}),escuro:mat({color:0x3a2c20,roughness:1}),vcor:mat({vertexColors:true,roughness:.88}),
+ bronze:mat({color:0xffd9a0,vertexColors:true,metalness:.86,roughness:.27,envMapIntensity:2.4,emissive:0x6b3a10,emissiveIntensity:.45})};
+/* caixa em côvados, com a textura no tamanho real */
+/* 1,5 mm de folga em volta: sem ela, no corte, o miolo de uma parede disputa com a parede encostada */
+const pd=(x0,x1,y0,y1,z0,z1,u=8,v=8)=>{const g=caixa(q(x1-x0)-.003,q(y1-y0)-.003,q(z1-z0)-.003);g.translate(q((x0+x1)/2),q((y0+y1)/2),q((z0+z1)/2));return uv(g,q(u),q(v))};
+const mk=(pai,id,L,m)=>malha(L.length>1?une(L):L[0],m,0,0,0,grupo(id,pai));
+const dz=(s,a,b)=>s>0?[a,b]:[-b,-a];
+/* painel de relevo encostado numa parede: centro, largura e altura em côvados, e para onde ele olha */
+const face=(x,y0,z,w,h,ry,nu=1)=>{const g=new T.PlaneGeometry(q(w),q(h)),t=g.attributes.uv;for(let i=0;i<t.count;i++)t.setX(i,t.getX(i)*nu);g.rotateY(ry);g.translate(q(x)+Math.sin(ry)*.05,q(y0+h/2),q(z)+Math.cos(ry)*.05);return g};
+/* parede com vãos: ao longo de x (eixo 'x') ou de z; L = [centro, meia largura, y0, y1] */
+const vazada=(ex,a,b,y0,y1,e0,e1,L)=>{const P=[],bx=(p,r,s,t)=>ex==='x'?pd(p,r,s,t,e0,e1):pd(e0,e1,s,t,p,r);let x=a;for(const [m,w,s,t] of [...L].sort((a,b)=>a[0]-b[0])){P.push(bx(x,m-w,y0,y1));if(s>y0)P.push(bx(m-w,m+w,y0,s));if(t<y1)P.push(bx(m-w,m+w,t,y1));x=m+w}P.push(bx(x,b,y0,y1));return P};
+
+/* ---- grupos por etapa da medição ---- */
+const G=[0,NE,NE,NE,NE,NI,NE].map(y=>{const g=grupo('');g.position.y=q(y);g.userData.y=y;return g});
+/* conjunto dentro de uma etapa, com a origem num nível absoluto */
+const em=(i,nivel,id)=>{const g=grupo(id||'',G[i]);g.position.y=q(nivel-G[i].userData.y);return g};
+
+/* ---- muro externo (0) ---- */
+{const a=250,b=244,p=12.5,L=[];for(const s of[-1,1]){L.push(pd(-a,-p,0,6,...dz(s,b,a)),pd(p,a,0,6,...dz(s,b,a)),pd(b,a,0,6,...dz(s,p,b)))}L.push(pd(-a,-b,0,6,-b,b));mk(G[0],'muro',L,M.pedra);
+ const c=[];for(const s of[-1,1])c.push(pd(-a-.4,-p,5.6,6.02,...dz(s,b-.4,a+.4)),pd(p,a+.4,5.6,6.02,...dz(s,b-.4,a+.4)),pd(b-.4,a+.4,5.6,6.02,...dz(s,p,b-.4)));c.push(pd(-a-.4,-b+.4,5.6,6.02,-b+.4,b-.4));mk(G[0],'muro',c,M.reboco);
+ /* chão do pátio externo, sete degraus acima do terreno */
+ const f=mk(S,'externo',[pd(-244,244,0,NE,-244,244,50,50)],M.laje);f.receiveShadow=true}
+
+/* ---- as seis portas: x vai da rua (0) ao pórtico (50) ---- */
+const HP=19,HT_=23;
+const PG=(()=>{const P=[],R=[],W=[],F=[],J=[];
+ for(const s of[-1,1]){const Z=(a,b)=>dz(s,a,b);
+  P.push(pd(0,6,-NI,HT_,...Z(5,12.5)),pd(12,17,0,HP,...Z(5,12.5)),pd(23,28,0,HP,...Z(5,12.5)),pd(34,40,0,HP,...Z(5,12.5)),pd(48,50,-NI,HP,...Z(5,12.5)));
+  for(const x of[6,17,28]){P.push(...vazada('x',x,x+6,0,HP,...Z(11,12.5),[[x+3,.45,5.2,9.4]]),pd(x,x+6,9.5,HP,...Z(5,11)),pd(x,x+6,0,1,...Z(4,5)));J.push(...[-.2,.2].map(k=>pd(x+3+k-.05,x+3+k+.05,5.2,9.4,...Z(11.9,12.05))))}
+  P.push(...vazada('x',40,48,0,HP,...Z(10.5,12.5),[[44,.45,5.2,9.4]]));J.push(...[-.2,.2].map(k=>pd(44+k-.05,44+k+.05,5.2,9.4,...Z(11.7,11.85))));
+  /* palmeiras nos pilares (40:16) */
+  F.push(face(50,.8,s*8.75,5.6,13,PI/2),face(0,.8,s*8.75,5.6,13,-PI/2),face(14.5,.4,s*5,4.2,10.6,s>0?PI:0),face(25.5,.4,s*5,4.2,10.6,s>0?PI:0),face(37,.4,s*5,5,10.6,s>0?PI:0),face(48,.4,s*7.8,4.6,10.6,-PI/2));
+  R.push(pd(-.6,6.6,HT_,HT_+.7,...Z(4.4,13.1)));for(const [a,b,c,d] of[[-.6,6.6,12.2,13.1],[-.6,6.6,4.4,5.3],[-.6,.3,5.3,12.2],[5.7,6.6,5.3,12.2]])P.push(pd(a,b,HT_+.7,HT_+2.2,...Z(c,d)));P.push(pd(6,50.5,HP+.7,HP+2,...Z(12.2,13.1)))}
+ P.push(pd(0,6,-NI,0,-5,5),pd(6,48,-NI,0,-12.5,12.5),pd(48,50,-NI,0,-5,5),pd(0,6,13,HP,-5,5),pd(34,40,13,HP,-5,5),pd(48,50,14,HP,-5,5),pd(49.6,50.5,HP+.7,HP+2,-12.2,12.2));
+ R.push(pd(6,50.6,HP,HP+.7,-13.1,13.1),pd(-.6,6.6,HP,HP+.7,-5,5));
+ for(let x=7;x<34;x+=2.4)W.push(pd(x,x+.8,13.4,14.2,-5,5));for(let x=41;x<48;x+=2)W.push(pd(x,x+.8,14.4,15.2,-10.5,10.5));W.push(pd(6,34,14.2,14.6,-5,5),pd(40,48,15.2,15.6,-10.5,10.5));for(const x of[0,34,48.2])W.push(pd(x-.15,x+1.4,12.6,13.6,-5.6,5.6));
+ return {P:une(P),R:une(R),W:une(W),F:une(F),J:une(J),piso:pd(0,50,.02,.06,-10.4,10.4,10,10)}})();
+const FOL=[];
+const fazPorta=(i,id,x,z,ry,l,deg)=>{const nivel=l==='e'?NE:NI,g=em(i,nivel,id);g.position.x=q(x);g.position.z=q(z);g.rotation.y=ry;for(const [k,m] of[['P','pedra'],['R','reboco'],['W','cedro'],['F','palma'],['J','escuro'],['piso','lajeC']])malha(PG[k],nv(M[m],l),0,0,0,g);
+ /* degraus: na rua para as portas de fora, no pórtico para as de dentro */
+ const L=[];for(let k=1;k<deg;k++)L.push(l==='e'?pd(-k,-k+1,-NE,-k*.5,-8,8):pd(50+k-1,50+k,-4,-k*.5,-8,8));const e=mk(g,id,L,nv(M.reboco,l));
+ /* folhas de madeira: ang 0 fechada, 1 aberta */
+ for(const s of[-1,1]){const f=grupo(id,g);f.position.set(q(1.6),0,q(5*s));const o=caixa(.22,q(12.4),q(4.95));o.translate(-.11,q(6.25),q(-2.475)*s);uv(o,q(4),q(4),0,0,1);malha(o,nv(M.cedro,l),0,0,0,f);const t=[];for(const y of[1.5,6,10.8])t.push(pd(-.5,.08,y,y+.5,...(s>0?[-4.9,0]:[0,4.9])));malha(une(t),nv(M.escuro,l),0,0,0,f);FOL.push({f,s,leste:id==='porta'})}
+ return g};
+fazPorta(1,'porta',250,0,PI,'e',8);fazPorta(3,'guardas',0,-250,-PI/2,'e',8);fazPorta(3,'guardas',0,250,PI/2,'e',8);
+fazPorta(4,'portas',50,0,0,'i',9);const pNorte=fazPorta(4,'portas',0,-50,PI/2,'i',9);fazPorta(4,'portas',0,50,-PI/2,'i',9);
+const folhas=()=>{for(const o of FOL)o.f.rotation.y=-o.s*(PI/2)*(o.leste?1-portaL:1)};
+
+/* ---- pátio externo (2): pavimento, trinta câmaras e quatro cozinhas ---- */
+{const L=[],W=37;for(let i=0;i<5;i++){const c=14.5+W*(i+.5);for(const s of[-1,1])L.push([q(244),0,q(s*c),-PI/2],[q(s*c),0,q(-244),0],[q(s*c),0,q(244),PI])}
+ /* módulo: x de -18.5 a 18.5, fundo em z=0, varanda para +z */
+ const P=[pd(-18.5,18.5,0,10,0,1.6),pd(-18.5,-17.5,0,10,1.6,16),pd(17.5,18.5,0,10,1.6,16),...vazada('x',-18.5,18.5,0,10,14.4,16,[[-10,1.1,4,7],[0,2.4,0,7.4],[10,1.1,4,7]])],R=[pd(-18.5,18.5,10,10.8,-.3,16.4),pd(-18.5,18.5,9,9.6,16,24.6)],Q=[pd(-18.5,18.5,10.8,12,15.6,16.4)],D=[pd(-18.5,18.5,8.1,9,22.6,23.8)],J=[];
+ for(let k=0;k<6;k++){const x=-15.4+k*6.16;const g=new T.LatheGeometry([v2(0,0),v2(.62,0),v2(.62,.16),v2(.42,.24),v2(.4,3.55),v2(.46,3.6),v2(.62,3.85),v2(.68,3.9),v2(.68,q(8.1)),v2(0,q(8.1))],14);g.translate(q(x),0,q(23.2));P.push(uv(g,q(8),q(8)))}
+ D.push(pd(-2.2,2.2,0,7.2,15,15.25,4,4),pd(-3,3,7.2,7.8,15.7,16.3));for(let x=-17.5;x<18;x+=2.6)D.push(pd(x-.3,x+.3,8.5,9,16,23));for(const x of[-10,10])J.push(pd(x-1.1,x+1.1,4,7,14.9,15.1));
+ const g=em(2,NE,'externo');inst(une(P),nv(M.pedra,'e'),L,g);inst(une(R),nv(M.reboco,'e'),L,g);inst(une(Q),nv(M.pedra,'e'),L,g);inst(une(D),nv(M.cedro,'e'),L,g);inst(une(J),nv(M.escuro,'e'),L,g);
+ const pv=[pd(-204,244,0,.12,200,244,12,12),pd(-204,244,0,.12,-244,-200,12,12),pd(200,244,0,.12,-200,200,12,12),pd(108,200,0,.1,-9,9,12,12),pd(-9,9,0,.1,108,200,12,12),pd(-9,9,0,.1,-200,-108,12,12)];mk(g,'externo',pv,M.lajeC);
+ /* cozinhas: pátios fechados, com fogões ao pé das paredes */
+ const co=em(2,NE,'cozinhas'),K=[],f=[],pt=[];for(const sx of[-1,1])for(const sz of[-1,1]){const X_=(a,b)=>dz(sx,a,b),Z_=(a,b)=>dz(sz,a,b);K.push(pd(...X_(204,206),0,7,...Z_(214,244)),pd(...X_(206,220),0,7,...Z_(214,216)),pd(...X_(226,244),0,7,...Z_(214,216)),pd(...X_(220,226),5.6,7,...Z_(214,216)),pd(...X_(242,244),0,7,...Z_(216,244)),pd(...X_(206,242),0,7,...Z_(242,244)),pd(...X_(206,242),0,1.5,...Z_(238.6,242)),pd(...X_(238.6,242),0,1.5,...Z_(216,238.6)),pd(...X_(206,209.4),0,1.5,...Z_(216,238.6)));
+  for(let k=0;k<8;k++)f.push([q(sx*(210.5+k*3.7)),q(1.5),q(sz*240.2)]);for(let k=0;k<5;k++)f.push([q(sx*240.2),q(1.5),q(sz*(218+k*4))],[q(sx*207.8),q(1.5),q(sz*(218+k*4))])}
+ mk(co,'cozinhas',K,nv(M.pedra,'e'));const an=new T.CylinderGeometry(.5,.62,.3,14,1,true);inst(junta([[new T.TorusGeometry(.5,.1,6,16),'#7d6a50',[0,.14,0],[PI/2,0,0]],[cil(.45,.45,.04,14),'#2a1d15',[0,.05,0]]]),M.vcor,f,co);
+ inst(junta([[new T.LatheGeometry([v2(0,0),v2(.2,.02),v2(.4,.22),v2(.43,.42),v2(.34,.6),v2(.38,.68),v2(.34,.68),v2(.3,.6),v2(0,.5)],14),'#8a5236'],[new T.TorusGeometry(.12,.03,6,10),'#8a5236',[.44,.46,0],0],[new T.TorusGeometry(.12,.03,6,10),'#8a5236',[-.44,.46,0],0]]),M.vcor,f.filter((_,i)=>i%3!==1).map(([x,y,z],i)=>[x,y+.2,z,i]),co)}
+
+/* ---- pátio interno (4): base, muro, câmaras, mesas e altar ---- */
+{const g=em(4,NI,'interno'),h=NE-NI;mk(g,'interno',[pd(-50,56,h,0,-56,56,16,16),pd(-170,-50,h,0,-50,50,16,16)],M.lajeC);
+ /* muro do pátio: a espessura e a altura são do desenho */
+ const L=[];for(const s of[-1,1])L.push(pd(-50,-12.5,h,4.5,...dz(s,50,54)),pd(12.5,54,h,4.5,...dz(s,50,54)),pd(50,54,h,4.5,...dz(s,12.5,50)));mk(g,'interno',L,nv(M.pedra,'i'));const c=[];for(const s of[-1,1])c.push(pd(-50,-13,4.5,5,...dz(s,49.6,54.4)),pd(13,54.4,4.5,5,...dz(s,49.6,54.4)),pd(49.6,54.4,4.5,5,...dz(s,13,49.6)));mk(g,'interno',c,nv(M.reboco,'i'));
+ /* câmaras dos sacerdotes, ao lado das portas do norte e do sul (40:44-46) */
+ const P=[],R=[],W=[];for(const s of[-1,1]){P.push(pd(13,15,h,10,...dz(s,54,68)),pd(33,35,h,10,...dz(s,54,68)),pd(15,33,h,10,...dz(s,66,68)),...vazada('x',15,33,0,10,...dz(s,50,54),[[19,.8,4.4,7],[24,2,0,7],[29,.8,4.4,7]]),pd(15,33,h,0,...dz(s,54,66)));R.push(pd(12.6,35.4,10,10.8,...dz(s,49.6,68.4)));W.push(pd(22.1,25.9,0,6.8,...dz(s,52.6,52.9),4,4),pd(21.6,26.4,7,7.6,...dz(s,49.8,50.4)))}
+ mk(g,'interno',P,nv(M.pedra,'i'));mk(g,'interno',R,nv(M.reboco,'i'));mk(g,'interno',W,nv(M.cedro,'i'));
+ /* altar: base e três degraus de largura; escada ao leste (43:13-17) */
+ const a=em(4,NI,'altar'),A=[pd(-9,9,0,1,-9,9),pd(-8,8,1,3,-8,8),pd(-7,7,3,7,-7,7),pd(-6,6,7,11,-6,6)];for(const s of[-1,1])A.push(pd(-9,9,1,1.5,...dz(s,8.75,9)),pd(...dz(s,8.75,9),1,1.5,-8.75,8.75),pd(-7,7,7,7.5,...dz(s,6.8,7)));A.push(pd(-7,-6.8,7,7.5,-6.8,6.8),pd(6.8,7,7,7.5,-6.8,-3),pd(6.8,7,7,7.5,3,6.8));for(let k=0;k<14;k++)A.push(pd(7+k*.85,7+(k+1)*.85,0,7-(k+1)*.5+.0,-3,3));mk(a,'altar',A,M.pedra);
+ const co=[];for(let k=0;k<4;k++){const y=[1,3,7,11][k]-.35,r=[9,8,7,6][k]+.18;co.push(pd(-r,r,y,y+.35,-r,r))}mk(a,'altar',co.slice(1),M.reboco);
+ const ch=new T.Shape();ch.moveTo(0,0);ch.lineTo(.62,0);ch.quadraticCurveTo(.5,.35,.6,.72);ch.quadraticCurveTo(.2,.5,0,0);const cg=new T.ExtrudeGeometry(ch,{depth:.5,bevelEnabled:false});cg.translate(0,0,-.25);inst(cg,M.reboco,[[1,1],[1,-1],[-1,1],[-1,-1]].map(([x,z])=>[q(4.9*x),q(11),q(4.9*z),-Math.atan2(z,x)]),a);
+ malha(caixa(q(9),.06,q(9)),mat({color:0x4a3d33,roughness:1}),0,q(11)+.02,0,a);
+ const lo=[];for(let i=0;i<16;i++)lo.push([(ale()-.5)*2.2,q(11)+.18+Math.floor(i/6)*.2,(ale()-.5)*2.2+0,i<6||i>11?0:PI/2,1,0,PI/2]);inst(cil(.1,.11,2.4,8),mat({color:0x7a5638,roughness:1}),lo,a);
+ /* mesas da porta do norte: quatro no pórtico, quatro fora, e as quatro de pedra lavrada (40:39-42) */
+ const m=grupo('mesas',pNorte),mw=[],ms=[],ga=[];for(const s of[-1,1]){mw.push([q(42),0,q(8*s)],[q(46),0,q(8*s)],[q(53),q(-4),q(11*s)],[q(57),q(-4),q(11*s)]);ms.push([q(53.5),q(-4),q(15.6*s)],[q(56.8),q(-4),q(15.6*s)]);for(let k=0;k<5;k++)ga.push([q(41+k*1.5),q(4.2),q(10.4*s),s>0?0:PI])}
+ inst(junta([[caixa(1.15,.09,.85),'#b98652',[0,.62,0]],...[-1,1].flatMap(a=>[-1,1].map(b=>[caixa(.13,.6,.13),'#94653a',[a*.45,.3,b*.32]]))]),M.vcor,mw,m);inst(junta([[caixa(.78,.52,.78),'#d6c8ab',[0,.26,0]],[caixa(.84,.06,.84),'#efe5cf',[0,.52,0]],[liga([-.25,.58,-.1],[.3,.58,.05],.02,.012,'#b98a52',6)[0],'#b98a52',[0,.58,0],[0,.3,PI/2]],[cil(.13,.09,.12,12),'#b98a52',[.16,.61,.2]]]),M.vcor,ms,m);
+ inst(junta([[new T.TorusGeometry(.07,.014,5,10,4),'#8d6a3c',[0,-.07,-.05],[0,PI/2,0]],[caixa(.05,.05,.12),'#8d6a3c',[0,0,-.02]]]),M.vcor,ga,m)}
+
+/* ---- a casa (5): x em côvados do conjunto, piso em 0 ---- */
+const T_=[6,5,4],NV=6,HC=30,JX=[-78.5,-86,-93.5,-101,-108.5];
+{const g=em(5,NC,'casa'),N=n=>nv(M[n],'c'),y0=NI-NC;
+ /* base de seis côvados, com dez degraus na frente */
+ {const P=[pd(-155,-46,y0,0,-30,30)];for(let i=0;i<9;i++)P.push(pd(-46+i*.85,-46+(i+1)*.85,y0,-.6*(i+1),-9,9));for(const s of[-1,1])P.push(pd(-46,-37.6,y0,-3.2,...dz(s,9,10.6)),pd(-46,-42,-3.2,.4,...dz(s,9,10.6)));mk(g,'casa',P,M.pedra);mk(g,'casa',[pd(-155.4,-45.7,-.5,.03,-30.4,30.4)],M.lajeC)}
+ for(const s of[1,-1]){const P=[],Z=(a,b)=>dz(s,a,b);
+  for(let k=0;k<3;k++)P.push(pd(-141+(6-T_[k]),-67,k*NV,(k+1)*NV,...Z(10,10+T_[k])));
+  P.push(...vazada('x',-138,-67,18,HC,...Z(10,13),JX.map(x=>[x,1,21,26])),...vazada('x',-67,-50,0,HC,...Z(10,16),[[-61,.8,12,18]]));
+  /* câmaras laterais: três andares, mais largas em cima */
+  P.push(...vazada('x',-150,-67,0,6,...Z(20,25),s>0?[[-111,1.6,0,5]]:[[-111,1.6,0,5]]),pd(-150,-67,6,18.8,...Z(20,25)),...[0,1,2].map(k=>pd(-73,-67,k*NV,(k+1)*NV,...Z(10+T_[k],20))));
+  for(let k=0;k<3;k++)for(let i=0;i<12;i++){const x=-145+i*6;if(i)P.push(...vazada('z',...Z(10+T_[k],20),k*NV,(k+1)*NV-.7,x-.35,x+.35,[[s*(18.2),.9,k*NV,k*NV+4]]).filter(Boolean))}
+  mk(g,'casa',P,N('pedraC'));
+  const L=[pd(-145,-73,NV-.7,NV,...Z(15,20)),pd(-145,-73,2*NV-.7,2*NV,...Z(14,20))];mk(g,'camaras',L,N('cedro'));
+  mk(g,'camaras',[pd(-150.4,-66.6,18,18.9,...Z(13,25.4))],N('reboco'));mk(g,'camaras',[pd(-150.4,-66.6,18.9,20,...Z(24.6,25.4)),pd(-67.4,-66.6,18.9,20,...Z(16,24.6))],N('pedraC'));
+  /* janelas das câmaras e da casa, estreitas e com treliça */
+  const J=[],C=[];for(let k=0;k<3;k++)for(let i=0;i<12;i++){const x=-142+i*6;if(k===0&&i===5)continue;J.push(pd(x-.45,x+.45,k*NV+2.2,k*NV+4.6,...Z(24.7,25.03)));C.push(pd(x-.85,x+.85,k*NV+4.6,k*NV+5,...Z(24.9,25.25)),pd(x-.85,x+.85,k*NV+1.8,k*NV+2.2,...Z(24.9,25.25)))}mk(g,'camaras',J,N('jan'));mk(g,'camaras',C,N('reboco'));
+  const T2=[];for(const x of JX)for(const k of[-.5,0,.5])T2.push(pd(x+k-.06,x+k+.06,21,26,...Z(12.2,12.4)));for(const x of JX)for(let i=1;i<6;i++)T2.push(pd(x-1,x+1,21+i*.85,21.12+i*.85,...Z(12.2,12.4)));for(const k of[-.3,.3])T2.push(pd(-61+k-.06,-61+k+.06,12,18,...Z(15.4,15.6)));mk(g,'casa',T2,N('cedro'));mk(g,'casa',[...JX.map(x=>pd(x-1,x+1,21,26,...Z(11.9,12))),pd(-61.8,-60.2,12,18,...Z(15,15.1))],N('jan'));
+  mk(g,'camaras',[pd(-112.6,-109.4,0,5,...Z(24.2,24.5),4,4)],N('cedro'));mk(g,'camaras',[pd(-113.6,-112.6,0,5.8,...Z(24.9,25.4)),pd(-109.4,-108.4,0,5.8,...Z(24.9,25.4)),pd(-113.6,-108.4,5,5.8,...Z(24.9,25.4))],N('reboco'));
+  /* forro de madeira entalhada */
+  const O=[];{let x=-113;for(const j of JX.slice().reverse()){O.push(pd(x,j-1,0,HC-.4,...Z(9.92,10),8,10),pd(j-1,j+1,0,21,...Z(9.92,10),8,10),pd(j-1,j+1,26,HC-.4,...Z(9.92,10),8,10));x=j+1}O.push(pd(x,-73,0,HC-.4,...Z(9.92,10),8,10))}mk(g,'entalhes',O,N('parede'));mk(g,'santissimo',[pd(-135,-115,0,20,...Z(9.92,10),8,10)],N('parede'));mk(g,'portico',[pd(-67,-61.8,0,20,...Z(9.92,10),8,10),pd(-60.2,-55,0,20,...Z(9.92,10),8,10),pd(-61.8,-60.2,0,12,...Z(9.92,10),8,10)],N('parede'));
+  /* palmeiras de fora, dos dois lados das janelas do pórtico, e nos pilares da frente (41:26) */
+  mk(g,'portico',[face(-64.6,1,s*16,4.4,11,s>0?0:PI),face(-57,1,s*16,4.4,11,s>0?0:PI),face(-64.6,13.5,s*16,4.4,11,s>0?0:PI),face(-57,13.5,s*16,4.4,11,s>0?0:PI),face(-50,1,s*11.5,6.4,14,PI/2)],N('palma'))}
+ {const P=[];for(let k=0;k<3;k++)P.push(pd(-135-T_[k],-135,k*NV,(k+1)*NV,-10,10));P.push(pd(-138,-135,18,HC,-10,10),pd(-150,-145,0,18.8,-25,25));for(let k=0;k<3;k++)for(let i=1;i<6;i++)P.push(pd(-145,-135-T_[k],k*NV,(k+1)*NV-.7,-20+i*6.67-.35,-20+i*6.67+.35));
+  P.push(...vazada('z',-10,10,0,HC,-73,-67,[[0,5,0,16]]),...vazada('z',-10,10,0,HC,-115,-113,[[0,3,0,14]]),...vazada('z',-10,10,0,HC,-55,-50,[[0,7,0,20]]));mk(g,'casa',P,N('pedraC'));
+  mk(g,'camaras',[pd(-145,-140,NV-.7,NV,-15,15),pd(-145,-139,2*NV-.7,2*NV,-14,14)],N('cedro'));mk(g,'camaras',[pd(-150.4,-138,18,18.9,-13,13)],N('reboco'));mk(g,'camaras',[pd(-150.4,-149.6,18.9,20,-24.6,24.6)],N('pedraC'));
+  const J=[];for(let k=0;k<3;k++)for(let i=0;i<6;i++)J.push(pd(-150.03,-149.7,k*NV+2.2,k*NV+4.6,-16.67+i*6.67-.45,-16.67+i*6.67+.45));mk(g,'camaras',J,N('jan'));
+  const E=(x0,x1,o,a,b)=>[pd(x0,x1,0,a,...dz(1,o,10),8,10),pd(x0,x1,0,a,...dz(-1,o,10),8,10),pd(x0,x1,a,b,-10,10,8,10)];mk(g,'entalhes',[...E(-73.08,-73,5,16,HC-.4),...E(-113,-112.92,3,14,HC-.4)],N('parede'));mk(g,'santissimo',[pd(-135,-134.92,0,20,-10,10,8,10),...E(-115.08,-115,3,14,20)],N('parede'));mk(g,'portico',E(-67,-66.92,5,16,20),N('parede'));
+  /* batentes quadrados (41:21), viga da frente (41:25) */
+  const U=[];for(const s of[-1,1]){U.push(pd(-73.4,-66.6,0,16.6,...dz(s,4.3,5),4,4),pd(-115.4,-112.6,0,14.6,...dz(s,2.4,3),4,4))}U.push(pd(-73.4,-66.6,16,16.7,-4.3,4.3,4,4),pd(-115.4,-112.6,14,14.7,-2.4,2.4,4,4),pd(-50,-47.4,20.2,21.6,-9.4,9.4,4,4));for(let z=-8.4;z<9;z+=2.1)U.push(pd(-50,-46.4,21.6,22.3,z-.4,z+.4,4,4));U.push(pd(-50,-46,22.3,22.7,-9.6,9.6,4,4));mk(g,'portico',U,N('cedro'));
+  const fr=M.reboco.clone();fr.color.set(0xf0dfb8);fr.map=tela(1024,256,(k,w,h)=>{fundo(k,w,h,'#c4c4c4');for(let i=0;i<4;i++){palmeta(k,w*(i+.25)/4,h*.8,h*.56,9);roseta(k,w*(i+.75)/4,h*.5,h*.25)}k.fillStyle='#fff';k.fillRect(0,0,w,16);k.fillRect(0,h-16,w,16)});fr.bumpMap=fr.map;fr.bumpScale=2.5;mk(g,'portico',[face(-50,24.4,0,30,4.6,PI/2,1.6),face(-58.5,25.4,16,16,3.6,0,1.1),face(-58.5,25.4,-16,16,3.6,PI,1.1)],nv(fr,'c'))}
+ /* telhado, forro e pisos */
+ mk(g,'casa',[pd(-138.6,-66,HC,HC+1,-13.6,13.6),pd(-67,-49.4,HC,HC+1.4,-16.7,16.7)],N('reboco'));{const P=[];for(const s of[-1,1])P.push(pd(-138.6,-67,HC+1,HC+2.6,...dz(s,12.6,13.6)),pd(-67,-49.4,HC+1.4,HC+3.3,...dz(s,15.7,16.7)));P.push(pd(-138.6,-137.6,HC+1,HC+2.6,-12.6,12.6),pd(-50.4,-49.4,HC+1.4,HC+3.3,-15.7,15.7),pd(-67,-66,HC+1.4,HC+3.3,-15.7,15.7));mk(g,'casa',P,N('pedraC'));
+  const vg=[];for(let x=-137;x<-67;x+=2.4)for(const s of[-1,1])vg.push([q(x),q(HC-.5),q(13.3*s)]);inst(caixa(q(.75),q(.75),q(1.4)),N('cedro'),vg,grupo('casa',g));
+  const F=[pd(-113,-73,HC-.35,HC-.05,-10,10,6,6),pd(-135,-115,20,20.4,-10,10,6,6),pd(-67,-55,20,20.4,-10,10,6,6)];for(let x=-111;x<-73;x+=3.8)F.push(pd(x-.45,x+.45,HC-1.2,HC-.35,-10,10,6,6));for(let x=-133;x<-115;x+=3.2)F.push(pd(x-.4,x+.4,19.2,20,-10,10,6,6));mk(g,'casa',F,N('cedro'))}
+ mk(g,'santo',[pd(-113,-67,.03,.12,-10,10,6,6)],M.cedro);mk(g,'santissimo',[pd(-135,-113,.03,.13,-10,10,6,6)],M.cedro);mk(g,'portico',[pd(-67,-50,.03,.1,-10,10,8,8)],M.lajeC);
+ /* duas colunas, uma de cada lado da entrada (40:49) */
+ inst(new T.LatheGeometry([v2(0,0),v2(.92,0),v2(.92,.22),v2(.72,.3),v2(.78,.44),v2(.62,.56),v2(.56,7.2),v2(.64,7.26),v2(.64,7.4),v2(.56,7.46),v2(.66,7.7),v2(.98,8.2),v2(1.06,8.5),v2(1.06,8.72),v2(.9,8.76),v2(.9,q(17.6)),v2(0,q(17.6))],36),N('pedraC'),[[q(-47.9),0,q(9.2)],[q(-47.9),0,q(-9.2)]].map(p=>[...p]),grupo('portico',g));
+ /* portas de duas folhas que se dobram (41:23-24) */
+ const f=(w,h,e)=>{const o=caixa(e,q(h),q(w)),t=o.attributes.uv;o.translate(e/2,q(h/2),0);return o};
+ for(const [x,w,h,id] of[[-70.2,2.48,15.9,'portico'],[-114,1.48,13.9,'santissimo']])for(const s of[-1,1]){const A=grupo(id,g);A.position.set(q(x),q(.12),q(2*w*s));A.rotation.y=s*PI/2;const o=f(w,h,.14);o.translate(0,0,-q(w/2)*s);malha(o,N('folha'),0,0,0,A);const B=new T.Group();B.position.set(.16,0,-q(w)*s);B.rotation.y=-s*PI*.97;A.add(B);const o2=f(w,h,.14);o2.translate(0,0,-q(w/2)*s);malha(o2,N('folha'),0,0,0,B)}
+ /* altar de madeira, a mesa diante do Senhor (41:22) */
+ {const a=grupo('mesa',g),w=q(2),h=q(3),y=q(.12);malha(une([pd(-110,-108,.12,3.12,-1,1,3,3),pd(-110.18,-107.82,2.9,3.14,-1.18,1.18,3,3),pd(-110.18,-107.82,.12,.42,-1.18,1.18,3,3),...[-1,1].flatMap(i=>[-1,1].map(j=>pd(-109+i*1.02-.12,-109+i*1.02+.12,.3,3.4,j*1.02-.12,j*1.02+.12,3,3)))]),M.cedro,0,0,0,a);
+  malha(une([pd(-109.6,-108.4,.9,2.5,.98,1.06,3,3),pd(-109.6,-108.4,.9,2.5,-1.06,-.98,3,3),pd(-108.02,-107.94,.9,2.5,-.6,.6,3,3),pd(-110.06,-109.98,.9,2.5,-.6,.6,3,3)]),mat({color:0x85552f,roughness:.8,envMapIntensity:.4}),0,0,0,a)}}
+
+/* ---- etapa 6: edifício do oeste, câmaras dos sacerdotes e a cozinha deles ---- */
+{const b=em(6,NI,'edificio'),h=NE-NI,N=n=>nv(M[n],'i'),P=[],HB=22,jan=Array.from({length:7},(_,i)=>[-39+i*13,.8,12,16]);
+ P.push(...vazada('z',-50,50,0,HB,-250,-245,jan),...vazada('z',-50,50,0,HB,-175,-170,[[-39,.8,12,16],[-26,.8,12,16],[-13,.8,12,16],[0,3,0,9],[13,.8,12,16],[26,.8,12,16],[39,.8,12,16]]));for(const s of[-1,1])P.push(...vazada('x',-245,-175,0,HB,...dz(s,45,50),[[-234,.8,12,16],[-222,.8,12,16],[-210,.8,12,16],[-198,.8,12,16],[-186,.8,12,16]]));P.push(pd(-250,-170,h,0,-50,50,16,16));
+ for(const s of[-1,1])P.push(pd(-250.6,-169.4,HB+.9,HB+2.4,...dz(s,49.6,50.6)));P.push(pd(-250.6,-249.6,HB+.9,HB+2.4,-49.6,49.6),pd(-170.4,-169.4,HB+.9,HB+2.4,-49.6,49.6));for(let i=0;i<4;i++)for(const z of[-15,15]){const c=new T.CylinderGeometry(q(1.4),q(1.5),q(HB),16);c.translate(q(-231+i*14),q(HB/2),q(z));P.push(uv(c,q(8),q(8)))}
+ mk(b,'edificio',P,N('pedra'));mk(b,'edificio',[pd(-250.6,-169.4,HB,HB+.9,-50.6,50.6)],N('reboco'));const D=[];for(const s of[-1,1])D.push(pd(-174.4,-174,0,8.9,...dz(s,.05,3),4,4));D.push(pd(-170.3,-169.5,9,10,-4,4,4,4));mk(b,'edificio',D,N('cedro'));const J=[];for(const z of jan.map(a=>a[0]))for(const x of[-248,-172.6])if(z||x<-200)J.push(pd(x-.1,x+.1,12,16,z-.8,z+.8));for(const x of[-234,-222,-210,-198,-186])for(const s of[-1,1])J.push(pd(x-.8,x+.8,12,16,...dz(s,47,47.2)));mk(b,'edificio',J,N('escuro'));
+ /* câmaras dos sacerdotes: fileira de dentro com 100 côvados, a de fora com 50, e um caminho de 10 entre elas (42:2-8) */
+ for(const s of[-1,1]){const g=em(6,NE,'sacerdotes'),E=n=>nv(M[n],'e'),Z=(a,b)=>dz(s,a,b),A=[],R=[],W=[],K=[],alt=7,rec=[0,3.4,6.8];
+  for(const [z0,z1,x0,x1,v] of[[50,70,-150,-50,1],[80,100,-150,-100,-1]])for(let k=0;k<3;k++){const a=v>0?z0:z0+rec[k],c=v>0?z1-rec[k]:z1,y=k*alt,n=(x1-x0)/10,fr=v>0?[c-1.4,c]:[a,a+1.4],ft=v>0?[a,a+1.4]:[c-1.4,c],cent=Array.from({length:n},(_,i)=>x0+5+i*10);
+   A.push(...vazada('x',x0,x1,y,y+alt,...Z(...fr),cent.map(x=>[x,1.5,y,y+5])),...vazada('x',x0,x1,y,y+alt,...Z(...ft),cent.map(x=>[x,.55,y+2.6,y+5])),pd(x0,x0+1.4,y,y+alt,...Z(a+1.4,c-1.4)),pd(x1-1.4,x1,y,y+alt,...Z(a+1.4,c-1.4)));for(let i=1;i<n;i++)A.push(pd(x0+i*10-.4,x0+i*10+.4,y,y+alt-.7,...Z(a+1.4,c-1.4)));
+   R.push(pd(x0,x1,y+alt-.7,y+alt,...Z(a+(k<2?1.4:-.3),c-(k<2?1.4:-.3))));if(k)R.push(pd(x0,x1,y-.7,y+.05,...Z(v>0?z1-rec[k]-.2:z0,v>0?z1:z0+rec[k]+.2)));else K.push(...cent.map(x=>pd(x-1.5,x+1.5,y,y+5,...Z(fr[0]+.5,fr[0]+.75),4,4)));if(k)K.push(...cent.map(x=>pd(x-1.5,x+1.5,y,y+5,...Z(fr[0]+.5,fr[0]+.75),4,4)));
+   if(k){/* parapeito da galeria */const e=v>0?[z1-.5,z1]:[z0,z0+.5];if(k===1)A.push(pd(x0,x1,y,y+1.6,...Z(...e)));else A.push(pd(x0,x1,y,y+1.6,...Z(v>0?z1-3.9:z0+3.4,v>0?z1-3.4:z0+3.9)))}
+   if(k===2)A.push(pd(x0,x1,y+alt,y+alt+1.2,...Z(a-.3,a+.6)),pd(x0,x1,y+alt,y+alt+1.2,...Z(c-.6,c+.3)))}
+  A.push(pd(-100,-50,0,7,...Z(98.4,100)));A.push(pd(-50,-48.6,0,7,...Z(80,100)));mk(g,'sacerdotes',A,E('pedra'));mk(g,'sacerdotes',R,E('reboco'));mk(g,'sacerdotes',K,E('cedro'));mk(g,'sacerdotes',[pd(-150,-50,0,.1,...Z(70,98),10,10)],M.lajeC);
+  /* lugar de cozinhar dos sacerdotes, no fim, para o oeste (46:19-20) */
+  mk(g,'sacerdotes',[pd(-170,-168.4,0,8,...Z(50,70)),pd(-168.4,-150,0,8,...Z(68.4,70)),pd(-168.4,-150,0,8,...Z(50,51.4)),pd(-168.4,-165.4,0,1.5,...Z(51.4,68.4))],E('pedra'));inst(junta([[new T.TorusGeometry(.5,.1,6,16),'#7d6a50',[0,.14,0],[PI/2,0,0]],[new T.LatheGeometry([v2(0,0),v2(.2,.02),v2(.4,.22),v2(.43,.42),v2(.34,.6),v2(.38,.68),v2(0,.5)],14),'#8a5236',[0,.2,0]]]),M.vcor,[0,1,2,3].map(k=>[q(-167),q(1.5),q(s*(54+k*4))]),g)}}
+
+/* ---- o monte: terreno em malha, com altura conhecida em qualquer ponto ---- */
+const RT=1500,NT=250,PT=2*RT/NT;
+const rnd=(x,z)=>{const s=Math.sin(x*127.1+z*311.7)*43758.5453;return s-Math.floor(s)},ruido=(x,z)=>{const i=Math.floor(x),j=Math.floor(z),f=x-i,h=z-j,u=f*f*(3-2*f),v=h*h*(3-2*h);return (rnd(i,j)*(1-u)+rnd(i+1,j)*u)*(1-v)+(rnd(i,j+1)*(1-u)+rnd(i+1,j+1)*u)*v},fbm=(x,z)=>ruido(x,z)*.55+ruido(x*2.1+9,z*2.1)*.28+ruido(x*4.3,z*4.3+5)*.17;
+const sua=(a,b,x)=>{const t=Math.min(1,Math.max(0,(x-a)/(b-a)));return t*t*(3-2*t)};
+const rioZ=x=>x<135?q(17):q(17)+22*Math.sin((x-135)/118)*sua(135,240,x)+14*Math.sin((x-135)/61)*sua(180,320,x);
+const relevo=(x,z)=>{const d=Math.hypot(x*.96,z)+30*(fbm(x/170+3,z/170)-.5),k=sua(232,980,d);let y=-240*k+(fbm(x/150,z/150)-.5)*120*sua(240,620,d)+(fbm(x/420+7,z/420)-.42)*230*sua(700,1300,d);const r=Math.abs(z-rioZ(x));if(x>120)y=y-7*sua(150,260,x)*(1-sua(6,60,r))-0;return y-.02};
+const HG=new Float32Array((NT+1)*(NT+1));for(let j=0;j<=NT;j++)for(let i=0;i<=NT;i++)HG[j*(NT+1)+i]=relevo(-RT+i*PT,-RT+j*PT);
+const alt=(x,z)=>{const a=(x+RT)/PT,b=(z+RT)/PT,i=Math.min(NT-1,Math.max(0,Math.floor(a))),j=Math.min(NT-1,Math.max(0,Math.floor(b))),f=a-i,g=b-j,A=HG[j*(NT+1)+i],B=HG[j*(NT+1)+i+1],C_=HG[(j+1)*(NT+1)+i],D=HG[(j+1)*(NT+1)+i+1];return f+g<1?A+(B-A)*f+(C_-A)*g:D+(C_-D)*(1-f)+(B-D)*(1-g)};
+{const g=new T.PlaneGeometry(2*RT,2*RT,NT,NT);g.rotateX(-PI/2);const p=g.attributes.position,k=new Float32Array(p.count*3),a=new T.Color(),b=new T.Color('#94854f'),d=new T.Color('#66743c'),e=new T.Color('#b39a66'),r=new T.Color('#9a8a70');for(let i=0;i<p.count;i++)p.setY(i,HG[i]);g.computeVertexNormals();for(let i=0;i<p.count;i++){const x=p.getX(i),z=p.getZ(i),n=fbm(x/46,z/46);a.copy(b).lerp(d,sua(.35,.7,n)).lerp(e,sua(.55,.8,fbm(x/19+4,z/19))*.6).lerp(r,sua(.93,.8,g.attributes.normal.getY(i))*.8);k.set([a.r,a.g,a.b],i*3)}g.setAttribute('color',new T.Float32BufferAttribute(k,3));
+ const t=g.attributes.uv;for(let i=0;i<p.count;i++)t.setXY(i,p.getX(i)/9,p.getZ(i)/9);M.chao=mat({vertexColors:true,roughness:1,envMapIntensity:.5,map:tela(256,256,(c,w,h)=>{c.fillStyle='#e2e2e2';c.fillRect(0,0,w,h);graos(c,w,h,5200,['#9c9c9c','#fff','#bdbdbd','#c8c8c8'],.5)})});const o=malha(g,M.chao,0,0,0,S);o.receiveShadow=true;o.userData.passa=1;X.terra=o;
+ /* caminho até a porta do oriente */
+ const oliva=[liga([0,0,0],[.1,1.3,.05],.2,.12,'#6b5a42',7),liga([.1,1.2,.05],[.7,2.1,.2],.09,.05,'#6b5a42',5),liga([.1,1.2,.05],[-.6,2.1,-.3],.09,.05,'#6b5a42',5)];[[0,2.7,0,1.1],[.8,2.4,.3,.8],[-.75,2.4,-.4,.85],[.1,2.5,-.8,.75],[-.1,2.35,.85,.75]].forEach(([x,y,z,r],i)=>oliva.push([new T.IcosahedronGeometry(1,1),['#7d8a55','#8c9862','#6f7d4b'][i%3],[x,y,z],[i,i*2,0],[r,r*.72,r]]));
+ const L=[];for(let i=0;i<4000&&L.length<420;i++){const x=(ale()-.5)*1150,z=(ale()-.5)*1150;if(Math.abs(x)<143&&Math.abs(z)<143||fbm(x/70+2,z/70)<.53&&ale()<.93)continue;if(x>120&&Math.abs(z-rioZ(x))<46||x>130&&x<235&&z>4&&z<140||Math.abs(x)<14||Math.abs(z)<14)continue;L.push([x,alt(x,z)-.1,z,ale()*6,1.1+ale()*1.1])}const ol=inst(junta(oliva),mat({vertexColors:true,roughness:1,flatShading:true}),L,grupo(''));ol.userData.passa=1;ol.castShadow=true}
+
+/* ---- as águas (47:1-12) ---- */
+const rio=grupo('rio'),RP=[];let mAg,arv,comp=0;
+{/* caminho: de debaixo da entrada, ao sul do altar, pelo pátio, para fora do muro */
+ const W=[[-47,NI-.0,9.6],[-40,NI,11.6],[-30,NI,14.5],[-14,NI,16.6],[4,NI,17],[30,NI,17],[49.8,NI,17],[54.4,NI,17],[54.9,NE,17],[62,NE,17],[90,NE,17],[130,NE,17.4],[170,NE,16.8],[210,NE,17],[243.8,NE,17],[250.6,NE,17],[251.3,.05,17]].map(([x,y,z])=>[q(x),q(y)+.1,q(z)]);
+ for(let i=1;i<W.length;i++){const n=Math.max(1,Math.round(Math.hypot(W[i][0]-W[i-1][0],W[i][2]-W[i-1][2])/2.4));for(let k=i>1?1:0;k<=n;k++)RP.push(W[i-1].map((a,j)=>a+(W[i][j]-a)*k/n))}
+ let y=W[W.length-1][1];for(let x=q(251.3)+3;x<780;x+=5){const z=rioZ(x);y=Math.min(y-.004,alt(x,z)+.42);RP.push([x,Math.max(y,alt(x,z)+.12),z])}
+ const D=[0];for(let i=1;i<RP.length;i++)D.push(D[i-1]+Math.hypot(RP[i][0]-RP[i-1][0],RP[i][1]-RP[i-1][1],RP[i][2]-RP[i-1][2]));comp=D[D.length-1];RP.d=D;
+ const larg=x=>x<q(56)?.75:x<q(250)?.75+.55*(x-q(56))/q(194):1.4+11*sua(q(250),420,x),fita=(e,dy,u)=>{const P=[],U=[],I=[];RP.forEach(([x,y,z],i)=>{const a=RP[Math.max(0,i-1)],b=RP[Math.min(RP.length-1,i+1)],dx=b[0]-a[0],dz_=b[2]-a[2],l=Math.hypot(dx,dz_)||1,w=larg(x)*e.m+e.s*(x>q(251)?1+sua(q(251),330,x)*2:1);for(const s of[-1,0,1]){P.push(x-dz_/l*w*s,y+dy+(s?0:e.c||0),z+dx/l*w*s);U.push((s+1)*.5*Math.max(1,w/2),D[i]/u)}if(i)for(const k of[0,1]){const n=i*3+k;I.push(n-3,n-2,n,n,n-2,n+1)}});const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(P,3));g.setAttribute('uv',new T.Float32BufferAttribute(U,2));g.setIndex(I);g.computeVertexNormals();return g};
+ const tA=tela(256,256,(g,w,h)=>{g.fillStyle='#808080';g.fillRect(0,0,w,h);for(let i=0;i<70;i++){g.strokeStyle=i%2?'rgba(255,255,255,.4)':'rgba(20,20,20,.3)';g.lineWidth=2+ale()*4;const x=ale()*w,y=ale()*h;for(const oy of[0,-h,h]){g.beginPath();g.moveTo(x,y+oy);g.bezierCurveTo(x+20,y+oy+20,x-20,y+oy+45,x+8,y+oy+70);g.stroke()}}});tA.colorSpace='';
+ mAg=mat({color:0x3fa3b8,roughness:.08,metalness:.12,bumpMap:tA,bumpScale:2.2,envMapIntensity:1.7,side:T.DoubleSide,emissive:0x0f4a58,emissiveIntensity:.35});mAg.userData.t=tA;
+ rio.userData.m=[malha(fita({m:1.35,s:.42},-.05,3),mat({color:0x6f7f4a,roughness:1,side:T.DoubleSide}),0,0,0,rio),malha(fita({m:1.12,s:.12},-.02,3),mat({color:0xa58d64,roughness:1,side:T.DoubleSide}),0,0,0,rio),malha(fita({m:1,s:0,c:.03},0,3),mAg,0,0,0,rio)];RP.k0=RP.findIndex(a=>a[0]>q(251.2));
+ /* árvores das duas margens, com frutos */
+ const cop=[liga([0,0,0],[.05,2.1,0],.24,.15,'#6a4a30',8),liga([.05,1.7,0],[.9,2.9,.2],.11,.06,'#6a4a30',5),liga([.05,1.8,0],[-.8,3,-.3],.11,.06,'#6a4a30',5)],fr=['#e0502f','#f0a52e','#b8304a'];[[0,3.9,0,1.5],[1,3.3,.3,1.05],[-1,3.3,-.4,1.1],[.2,3.2,-1,1],[-.1,3.1,1.1,1],[0,4.9,.1,.95]].forEach(([x,y,z,r],i)=>{cop.push([new T.IcosahedronGeometry(1,1),['#6aa550','#7ab45a','#5b9546'][i%3],[x,y,z],[i,i*2,0],[r,r*.82,r]]);for(let k=0;k<6;k++){const a=k*2.4+i,b=(k/6-.35)*1.5;cop.push([new T.IcosahedronGeometry(.14,0),fr[(i+k)%3],[x+Math.cos(a)*Math.cos(b)*r*.98,y-Math.sin(b)*r*.8,z+Math.sin(a)*Math.cos(b)*r*.98]])}});
+ const L=[];RP.forEach(([x,y,z],i)=>{if(x<q(251)+9)return;for(const s of[-1,1])for(let k=0;k<2;k++){if(ale()<.3)continue;const w=larg(x)*1.35+2.4+k*7+ale()*5,px=x+(ale()-.5)*4,pz=z+s*w;if(px<136||s<0&&px>168&&px<198)continue;L.push({p:[px,alt(px,pz)-.12,pz],r:ale()*6,e:.85+ale()*.75,d:D[i]})}});L.sort((a,b)=>a.d-b.d);arv={L,o:inst(junta(cop),mat({vertexColors:true,roughness:.95}),L.map(a=>[...a.p,a.r,a.e]),grupo('arvores')),v:-1};arv.o.frustumCulled=false;arv.o.visible=false;rio.visible=false}
+const rioP=x=>{let b=RP[0];for(const p of RP)if(Math.abs(p[0]-x)<Math.abs(b[0]-x))b=p;return b};
+const dO=new T.Object3D();
+const mudaRio=()=>{rio.visible=rioV>.002;arv.o.visible=rioV>.3;const n=RP.length-1,d=Math.min(1,rioV/.75)*comp;let k=0;while(k<n&&RP.d[k+1]<=d)k++;rio.userData.m.forEach((m,i)=>{const a=i?0:RP.k0+1,b=i===1?Math.min(k,RP.k0):k;m.geometry.setDrawRange(a*12,Math.max(0,b-a)*12)});arv.L.forEach((a,i)=>{const s=sua(a.d,a.d+130,d*1.25+(rioV-.75)*4*160);dO.position.set(...a.p);dO.rotation.set(0,a.r,0);dO.scale.setScalar(Math.max(.0001,a.e*s));dO.updateMatrix();arv.o.setMatrixAt(i,dO.matrix)});arv.o.instanceMatrix.needsUpdate=true};
+
+/* ---- Ezequiel e o homem que mede ---- */
+const guia=grupo('homem'),B=bichos(X);let eze,bro;
+{const br='#d6a468';bro=new T.Group();guia.add(bro);const P=[];malha(B.pessoa({cor:br,faixa:'#fff1c8',pele:br,barba:'#a96f38',veu:'#e8b472',bracos:1,h:1.06}),M.bronze,0,0,0,bro);
+ for(let k=0;k<6;k++)P.push([cil(.032,.032,q(1),8),k%2?'#8c6a34':'#e6c987',[.53,q(k+.5),.19]]);for(let k=0;k<=6;k++)P.push([cil(.043,.043,.03,8),'#5e431d',[.53,Math.max(.02,Math.min(q(6)-.01,q(k))),.19]]);/* cordel de linho na outra mão */P.push([new T.TorusGeometry(.11,.026,6,14),'#f3ead6',[.21,.8,-.24],[0,.5,0]],[new T.TorusGeometry(.1,.02,6,14),'#e6d9bd',[.23,.79,-.23],[0,.9,.2]]);malha(junta(P),M.vcor,0,0,0,bro);
+ eze=new T.Group();guia.add(eze);malha(B.pessoa({cor:'#6d7f9c',barba:'#5b4a3e',faixa:'#8b3f3a',veu:'#e6d8bd'}),M.vcor,0,0,0,eze)}
+/* g = [x, z, nível, para onde o homem olha, x de Ezequiel, z de Ezequiel] */
+const poeGuia=(a,ms)=>{const [x,z,n,r=0,ex,ez]=a;guia.position.set(q(x),q(n)+(n===NC?.07:0),q(z));if(n===0)guia.position.y=alt(q(x),q(z));bro.rotation.y=-r;if(ex!==undefined&&Math.abs(ex)<20&&ex<0){eze.position.set(-q(ex)*1,0,q(ez||0));eze.rotation.y=PI}else{const c=Math.cos(r),s=Math.sin(r);eze.position.set(-c*1.5-s*.9,0,-s*1.5+c*.9);eze.rotation.y=-r-.35}X.pede&&X.pede();ren.shadowMap.needsUpdate=true};
+
+/* ---- campo de futebol, para comparar ---- */
+const campo=grupo('campo');campo.visible=false;
+{const t=tela(680,1050,(g,w,h)=>{for(let i=0;i<14;i++){g.fillStyle=i%2?'#4f9a45':'#5aa84e';g.fillRect(0,i*h/14,w,h/14+1)}g.strokeStyle='#fff';g.lineWidth=5;const m=6;g.strokeRect(m,m,w-2*m,h-2*m);g.beginPath();g.moveTo(m,h/2);g.lineTo(w-m,h/2);g.stroke();g.beginPath();g.arc(w/2,h/2,91,0,7);g.stroke();for(const y of[0,1]){const f=y?-1:1,b=y?h-m:m;g.strokeRect(w/2-201,b,402,165*f);g.strokeRect(w/2-91,b,182,55*f);g.beginPath();g.arc(w/2,b+110*f,91,f>0?.65:PI+.65,f>0?PI-.65:-.65);g.stroke()}});const o=malha(new T.PlaneGeometry(68,105),mat({map:t,roughness:1}),182,.35,72,campo);o.rotation.x=-PI/2;malha(caixa(70,.6,107),mat({color:0x4c7a3c,roughness:1}),182,0,72,campo);for(const s of[-1,1])malha(junta([liga([-3.66,0,0],[-3.66,2.44,0],.08,.08,'#fff',8),liga([3.66,0,0],[3.66,2.44,0],.08,.08,'#fff',8),liga([-3.7,2.44,0],[3.7,2.44,0],.08,.08,'#fff',8)]),M.vcor,182,.35,72+52*s,campo)}
+
+/* ---- medidas ---- */
+const med=grupo('');med.visible=false;
+{const m=new T.MeshBasicMaterial({color:0xff5a3c,toneMapped:false,fog:false}),l=(a,b,e)=>{const A=new V3(...a),D=new V3(...b).sub(A),n=D.clone().normalize(),r=new T.Quaternion().setFromUnitVectors(new V3(0,1,0),n),o=malha(cil(.34*e,.34*e,D.length()-4*e,8),m,0,0,0,med);o.position.copy(A).addScaledVector(D,.5);o.quaternion.copy(r);for(const [p,s] of[[a,-1],[b,1]]){const k=malha(new T.ConeGeometry(1.1*e,3*e,14),m,0,0,0,med);k.position.set(...p).addScaledVector(n,-s*1.5*e);k.quaternion.copy(r);if(s<0)k.rotateX(PI)}};
+ l([q(-250),1.2,q(266)],[q(250),1.2,q(266)],2);l([q(270),1.2,q(-250)],[q(270),1.2,q(250)],2);l([q(26),q(NE)+.8,q(100)],[q(26),q(NE)+.8,q(200)],1.3);l([q(26),q(NE)+.8,q(200)],[q(26),q(6)+.8,q(250)],1.3);l([q(-50),q(NI)+.8,q(30)],[q(50),q(NI)+.8,q(30)],1.3);l([q(-150),q(NC)+.8,q(34)],[q(-50),q(NC)+.8,q(34)],1.3);med.traverse(o=>o.userData.passa=1)}
+const COTAS={a:{t:'500 côvados · 260 m',p:[q(-70),7,q(266)],on:()=>medindo},b:{t:'500',p:[q(262),7,q(120)],on:()=>medindo},c:{t:'100',p:[q(28),q(NE)+5,q(152)],on:()=>medindo},d:{t:'50',p:[q(28),q(NE)+5,q(226)],on:()=>medindo},e:{t:'100',p:[q(4),q(NI)+5,q(32)],on:()=>medindo},f:{t:'100',p:[q(-100),q(NC)+5,q(36)],on:()=>medindo}};
+/* com as medidas à mostra, os nomes somem */
+for(const k in PECAS){const a=PECAS[k],f=a.on;if(a.p)a.on=(d,s)=>!medindo&&(f?f(d,s):!d)}
+
+/* ---- a glória, só como luz (43:1-5) ---- */
+const macio=cs=>tela(128,128,(g,w)=>{const r=g.createRadialGradient(w/2,w/2,0,w/2,w/2,w/2);cs.forEach(([p,k])=>r.addColorStop(p,k));g.fillStyle=r;g.fillRect(0,0,w,w)});
+const pontos=(P,K,tam,op)=>{const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(P,3));g.setAttribute('color',new T.Float32BufferAttribute(K,3));const o=new T.Points(g,new T.PointsMaterial({map:macio([[0,'rgba(255,255,255,.75)'],[.35,'rgba(255,255,255,.28)'],[1,'rgba(255,255,255,0)']]),size:tam,transparent:true,depthWrite:false,blending:2,vertexColors:true,fog:false,toneMapped:false,opacity:0}));o.userData.passa=1;o.userData.op=op;o.frustumCulled=false;o.visible=false;S.add(o);return o};
+const cGl=(P,n,f)=>{const K=[],a=new T.Color();for(let i=0;i<n;i++){P.push(...f(i));a.setHSL(.09+.05*ale(),.9,.5+.2*ale());K.push(a.r*.55,a.g*.55,a.b*.5)}return K};
+const PA=[],gVem=(()=>{const k=cGl(PA,130,()=>{const r=Math.cbrt(ale()),a=ale()*6.283,b=Math.acos(2*ale()-1);return [r*Math.sin(b)*Math.cos(a)*(ale()<.4?2.6:1),r*Math.cos(b)*.8,r*Math.sin(b)*Math.sin(a)]});return pontos(PA,k,9,.75)})();
+const PB=[],gCasa=(()=>{const k=cGl(PB,190,i=>i<70?[q(-73-ale()*60),q(NC+1+ale()*18),q((ale()-.5)*18)]:i<130?[q(-46-ale()*20),q(NC+1+ale()*18),q((ale()-.5)*13)]:[q(-60-ale()*78),q(NC+31+ale()*5),q((ale()-.5)*26)]);return pontos(PB,k,7,.5)})();
+const luzG=new T.PointLight(0xffc56a,0,190,1.2);S.add(luzG);
+const luz=[[-86,9,46],[-124,8,24]].map(([x,y,f])=>{const l=new T.PointLight(0xffc890,f,16,1.4);l.position.set(q(x),q(NC+y),0);l.userData.f=f;S.add(l);return l});
+const mudaGl=()=>{const a=Math.min(1,glV/.8),e=a*a*(3-2*a),x=360-(360-q(-62))*e,fora=sua(300,136,x)*(1-0),y=x>136?26-20.5*sua(330,140,x)+0:x>q(100)?q(NE)+4.6:x>q(48)?q(NI)+4.2:q(NI)+4+q(6)*sua(q(-20),q(-50),x),r=x>150?7+15*sua(150,330,x):x<q(200)&&x>q(104)||x<q(46)&&x>q(-40)?5:2.6,op=glV<=.001?0:sua(0,.08,glV)*(1-sua(.8,.94,glV));
+ gVem.visible=op>.01;gVem.position.set(x,y,0);gVem.scale.setScalar(r);gVem.material.size=2.2+r*1.25;gVem.material.opacity=op*gVem.userData.op;const d=sua(.74,1,glV);gCasa.visible=d>.01;gCasa.material.opacity=d*gCasa.userData.op;
+ luzG.position.set(d>.5?q(-44):x,d>.5?q(NC)+6:y+1,0);luzG.intensity=op*900+d*230;for(const k in MC)if(k.startsWith(M.jan.uuid))MC[k].emissiveIntensity=d*2.4;for(const l of luz)l.intensity=l.userData.f*(noite?1.25:1)*(1+d*2.6);pinta(1)};
+
+S.traverse(o=>{if(o.isMesh&&!o.userData.passa){o.castShadow=o.receiveShadow=true}});X.terra.castShadow=false;
+
+/* ---- luz do dia e sombra perto do que se olha ---- */
+const cA=new T.Color(),cB=new T.Color(),mis=(a,b,t)=>'#'+cA.set(a).lerp(cB.set(b),t).getHexString();let foco=[0,0,205];
+const pinta=so=>{const g=glV>0?sua(.05,.4,glV)*(1-.55*sua(.75,1,glV)):0;if(!so||pinta.g!==g){pinta.g=g;X.pintaCeu(mis(noite?'#c08a78':'#d3e4ec',noite?'#e0a868':'#f6dfae',g),mis(noite?'#363c6a':'#5a9ad6',noite?'#5a5684':'#9dbbd6',g*.8))}
+ sol.color.set(mis(noite?'#ffb27a':'#fff0d4','#ffd48a',g));sol.intensity=(noite?1.7:2.55)*(1+g*.12);hemi.color.set(mis('#dcecff','#ffe4ae',g));hemi.intensity=(noite?.42:.46)*(1+g*.7);S.environmentIntensity=noite?.4:.44;M.chao.color.set(noite?0xb8a090:0xffffff);uCap.value=corCap(noite?'#7d6147':'#a5825a');
+ const [fx,fz,fr]=foco,p=noite?[118,72,104]:[96,126,78],d=Math.hypot(...p),e=fr*2.3/d;sol.position.set(fx+p[0]*e,p[1]*e,fz+p[2]*e);sol.target.position.set(fx,0,fz);sol.target.updateMatrixWorld();const k=sol.shadow.camera;if(k.right!==fr){k.left=k.bottom=-fr;k.right=k.top=fr;k.near=fr*.15;k.far=fr*5.2;k.updateProjectionMatrix();sol.shadow.normalBias=.03*fr/30;sol.shadow.bias=-.0004}if(!sol.target.parent)S.add(sol.target)};
+const FO={homem:22,muro:46,porta:40,guardas:40,externo:75,cozinhas:44,portas:46,mesas:34,interno:66,altar:34,casa:70,portico:40,santo:46,entalhes:46,mesa:46,santissimo:46,camaras:50,sacerdotes:80,edificio:80,rio:66};
+const focaSombra=()=>{const s=X.peca(),d=X.vista()==='dentro';let n=[0,0,205];if(d)n=[LUG[onde].p[0],LUG[onde].p[2],LUG[onde].f||60];else if(FO[s]){const a=PECAS[s].pa;n=[a[0],a[2],FO[s]]}else if(s==='arvores')n=[200,20,150];if(n.some((v,i)=>v!==foco[i])){foco=n;pinta(1);ren.shadowMap.needsUpdate=true;X.pede()}};
+
+/* ---- por dentro ---- */
+const LUG=[{t:'Diante da porta do oriente',p:[q(272),1.68,q(3)],d:[-1,.14,-.06],g:[259,-.6,0,PI],f:46,l:'Ezequiel viu a porta de perto: sete degraus, palmeiras nos pilares e salas dos dois lados (40:6-16).'},
+ {t:'Dentro da porta',p:[q(247.5),q(NE)+1.68,q(-1.2)],d:[-1,.03,.05],g:[229,2,NE,PI],f:46,l:'São três salas de cada lado. No fim fica o pórtico, que se abre para o pátio externo.'},
+ {t:'No pátio externo',p:[q(176),q(NE)+1.68,q(48)],d:[-1,.12,-.42],g:[163,43,NE,PI],f:90,l:'Entre a porta de fora e a de dentro são 100 côvados, 52 m. As portas de dentro ficam oito degraus acima.'},
+ {t:'No pátio interno',p:[q(42),q(NI)+1.68,q(29)],d:[-1,.17,-.52],g:[27,20,NI,PI],f:66,l:'O altar fica na frente da casa. Na visão não aparece mais ninguém: só Ezequiel e o homem que mede.'},
+ {t:'No Lugar Santo',p:[q(-75),q(NC)+1.75,q(-.6)],d:[-1,.06,.02],g:[-88,3.4,NC,PI],f:46,l:'As paredes são de madeira, com querubins e palmeiras entalhados. No fundo está o altar de madeira, a mesa diante do Senhor (41:22).'},
+ {t:'Diante do Santo dos Santos',p:[q(-101.5),q(NC)+1.75,q(5.4)],d:[-11.5,.1,-5.2],g:[-121.5,-3.4,NC,PI,-1,0,1],f:46,l:'O homem entrou, mediu e disse: "Este é o Santo dos Santos" (41:4).'},
+ {t:'Na margem do rio',p:[178,0,0],d:[1,.0,.1],g:[366,26,0,0],f:90,rio:1,l:'O homem mediu quatro trechos de '+(KJA?'500 metros':'mil côvados')+'. A água chegou aos tornozelos, aos joelhos, à cintura e, no fim, era um rio que não se atravessava a pé (47:3-5).'}];
+if(KJA)Object.assign(LUG[5],{l:'O homem entrou, mediu e explicou que aquele era o Lugar Santíssimo (41:4).'}),Object.assign(LUG[2],{l:'Entre a porta de fora e a de dentro são 50 m. As portas de dentro ficam oito degraus acima.'});
+{const a=rioP(178);LUG[6].p=[178,alt(178,a[2]-7.4)+1.75,a[2]-7.4];const b=rioP(230);LUG[6].d=[b[0]-178,b[1]+1.4-LUG[6].p[1],b[2]-LUG[6].p[2]];const g=rioP(187);LUG[6].g=[187/.52,(g[2]-6.6)/.52,0,.4]}
+const vaiL=ms=>{const l=LUG[onde];if(l.rio){if(etapa!==8)poe(8)}else if(etapa<6)poe(6);if(l.g[6]){poeGuia(l.g.slice(0,4));eze.position.set(q(-110.8)-guia.position.x,0,q(-5.2)-guia.position.z);eze.rotation.y=PI-.5}else poeGuia(l.g);X.olha(l.p,l.d,ms)};
+
+/* ---- vistas e etapas ---- */
+const poe=n=>{if(X.nBarra()!==n)X.barra(n)};
+const GUIA=[['O muro ao redor','Ezequiel é levado a um monte muito alto. Um homem com aparência de bronze começa a medir pelo muro (40:2-5).',[262,60,0,PI]],['Porta do oriente','O homem sobe os degraus e mede a entrada, as salas e o pórtico (40:6-16).',[262,4,0,PI]],['Pátio externo','Em volta do pátio há trinta câmaras, sobre um pavimento (40:17-19).',[170,40,NE,PI]],['Portas do norte e do sul','Elas têm as mesmas medidas da porta do oriente, e se sobe por sete degraus (40:20-27).',[8,170,NE,PI/2]],['Pátio interno','Outras três portas, agora com oito degraus, levam ao pátio onde fica o altar (40:28-47).',[24,20,NI,PI]],['A casa','O homem mede o pórtico, o Lugar Santo, o Santo dos Santos e as câmaras em volta (40:48 a 41:11).',[-34,6,NI,PI]],['Tudo medido','Por último vêm o edifício do oeste, as câmaras dos sacerdotes e o contorno de tudo (41:12 a 42:20).',[262,8,0,PI]],['A glória volta','A glória do Senhor vem do oriente, entra pela porta e enche a casa (43:1-5). Depois, a porta por onde ela entrou fica fechada (44:1-2).',[40,20,NI,0]],['As águas','Da entrada da casa sai água. Ela passa ao sul do altar, cruza o muro e vira um rio que dá vida por onde passa (47:1-12).',[300,20,0,0]]];
+const VISTAS={
+ fora:{t:'De fora',vai(ms){const e=X.emPe(),k=e?1.24:X.folga(1.3)*.9;X.voa(X.V(e?[208,120,160]:[204*k,138*k,200*k]),X.V(e?[2,-16,14]:[6,-6,8]),ms)}},
+ cima:{t:'De cima',vai(ms){const e=X.emPe();X.voa(X.V([0,e?Math.max(345,310/cam.aspect):355*X.folga(1.15),e?24:8]),X.V([0,0,e?18:4]),ms)}},
+ dentro:{t:'Por dentro',dentro:1,vai(ms){aberto=abreP=false;abrir();vaiL(ms||1900)}}};
+const mede=v=>{medindo=med.visible=v;$('b-med').setAttribute('aria-pressed',v);X.pede();ren.shadowMap.needsUpdate=true},comparar=v=>{compara=campo.visible=v;$('b-comp').setAttribute('aria-pressed',v);ren.shadowMap.needsUpdate=true;X.pede()},abrir=()=>{const v=aberto||abreP;$('b-abre').setAttribute('aria-pressed',v);$('b-abre').textContent=v?'Fechar':'Abrir'};
+/* enquanto a luz anda, a câmera vai com ela até a casa; um toque na tela solta a câmera */
+const calmo=matchMedia('(prefers-reduced-motion:reduce)').matches&&!window.LENTO,vaiA=new V3(),vaiB=new V3(),paA=new V3(...PECAS.gloria.pa),acompanha=()=>{const e=sua(.2,.95,glV),f=Math.min(1.5,X.folga());vaiA.set(...PECAS.gloria.de).sub(paA).multiplyScalar(1.3*(X.emPe()?f:1)).add(paA);vaiB.set(q(-52)+34*f,q(NC)+12*f,27*f);cam.position.lerpVectors(vaiA,vaiB,e);X.ctl.target.set(q(170)+(q(-56)-q(170))*e,7+(q(NC)+4.5-7)*e,0)};
+ren.domElement.addEventListener('pointerdown',()=>{segue=false});ren.domElement.addEventListener('wheel',()=>{segue=false},{passive:true});
+if(calmo)Object.assign(PECAS.gloria,{de:[q(-52)+36,q(NC)+13,30],pa:[q(-56),q(NC)+4.5,0],k:1});
+const ABRE=['guardas','santo','santissimo','camaras','mesas'],ETP={gloria:7,rio:8,arvores:8};
+X.monta({titulo:'O templo de Ezequiel',ref:'Ezequiel 40 a 47',livro:'Ezequiel',versos:VERSOS,pecas:PECAS,cotas:COTAS,vistas:VISTAS,inicio:'fora',zoom:[2.2,1050],polar:1.5,giro:.06,
+ toca:h=>{if(vAb<.5)return true;const y=h.point.y/.52,x=h.point.x/.52,z=Math.abs(h.point.z/.52),l=x<-46&&x>-156&&z<30?ALT.c:Math.abs(x)<100&&z<100&&x>-50||z<50&&x<0?ALT.i:ALT.e;return y<l+.1},
+ barra:{t:'Siga a medição',nomes:GUIA.map(a=>a[0]),inicio:6,muda(n){etapa=n;if(n>=7&&compara)comparar(false);if(n<7&&(X.vista&&X.vista()==='dentro'))0;glA=n===7?1:n===8?1:0;if(X.vista&&X.vista()!=='dentro'&&!X.peca())poeGuia(GUIA[n][2])},toque(n){lendo=true;if(X.peca()||X.vista()==='dentro'){const v=X.vista()==='dentro';abreP=false;abrir();if(v)X.ver('fora');else X.limpaPeca()}if(medindo)mede(false);if(compara)comparar(false);setTimeout(()=>{poeGuia(GUIA[n][2]);X.mostra()},0)}},
+ botoes:[{id:'b-abre',t:'Abrir',fora:1,f(){aberto=!(aberto||abreP);abreP=false;abrir();X.pede()}},
+  {id:'b-med',t:'Medidas',fora:1,f(){if(medindo)mede(false);else{if(compara)comparar(false);lendo=false;abreP=false;abrir();poe(6);X.ver('cima');mede(true)}}},
+  {id:'b-comp',t:'Comparar',fora:1,f(){if(compara){comparar(false);X.ver('fora')}else X.escolhe('campo')}},
+  {id:'b-lugar',t:'Mudar de lugar',dentro:1,f(){onde=(onde+1)%LUG.length;vaiL(onde?2100:2600);X.mostra()}}],
+ antes(id){lendo=false;if(medindo)mede(false);comparar(id==='campo');const e=ETP[id];segue=id==='gloria'&&!calmo;if(id==='gloria'){glV=0;portaL=0}if(e!==undefined)poe(e);else if(etapa<6||id==='campo'||id==='porta'&&etapa===8)poe(6);abreP=ABRE.includes(id);if(!abreP&&['entalhes','mesa','casa','portico'].includes(id))aberto=false;abrir();if(PECAS[id].g)poeGuia(PECAS[id].g)},
+ intro:v=>v==='dentro'?{h:LUG[onde].t,l:[LUG[onde].l,'Arraste para olhar em volta e toque em Mudar de lugar para seguir adiante.']}:lendo?{h:GUIA[etapa][0],l:[GUIA[etapa][1]]}:
+  {h:'Gire com o dedo',l:['A barra acima refaz o passeio de Ezequiel: do muro até a casa, a glória que volta e o rio. Toque em Abrir para ver o que há dentro das paredes.','O texto dá muitas medidas no chão, mas quase nenhuma altura. As alturas, os telhados e os enfeites de fora são reconstrução.']},
+ tema(n){noite=n;pinta();mudaGl()},
+ passo(dt,t){let r=0;
+  for(let i=0;i<7;i++){const a=etapa>=i||i===6&&etapa>5?1:0,d=a-V[i];if(d){V[i]+=Math.sign(d)*Math.min(Math.abs(d),dt*(a?.95:1.6));r=1}}
+  if(r||!X.pronta){X.pronta=1;G.forEach((g,i)=>{const s=V[i]*V[i]*(3-2*V[i]);g.visible=V[i]>.002;g.scale.y=Math.max(.002,s)});folhas()}
+  const b=aberto||abreP?1:0;if(b!==vAb){vAb+=Math.sign(b-vAb)*Math.min(Math.abs(b-vAb),dt*1.15);const e=vAb*vAb*(3-2*vAb);for(const k in CORTE)CORTE[k].constant=vAb<.001?900:q(ALT[k]+(NC+36-ALT[k])*(1-e));r=1}
+  if(glA?glV<1:glV>0){glV=glA?Math.min(1,glV+dt/(etapa===8?1.2:6.5)):Math.max(0,glV-dt*1.8);mudaGl();if(segue&&glV>.2){if(X.peca()==='gloria')acompanha();if(glV>=1||X.peca()!=='gloria')segue=false}r=r||3}
+  const pl=glV>=1?1:0;if(pl!==portaL){portaL+=Math.sign(pl-portaL)*Math.min(Math.abs(pl-portaL),dt*.6);folhas();r=1}
+  const w=etapa===8?1:0;if(w!==rioV){rioV+=Math.sign(w-rioV)*Math.min(Math.abs(w-rioV),dt*(w?.24:1.8));mudaRio();r=1}
+  if(rioV>.01){mAg.userData.t.offset.y-=dt*.34;r=r||2}
+  if(compara&&X.peca()!=='campo'){comparar(false);r=1}if(medindo&&(X.vista()==='dentro'||etapa!==6))mede(false);
+  focaSombra();
+  /* quanto mais longe a câmera, mais longe começa a cena: evita faces piscando à distância */
+  const nr=X.vista()==='dentro'?.3:Math.max(.3,Math.min(6,cam.position.distanceTo(X.ctl.target)*.022));if(Math.abs(nr-cam.near)>cam.near*.12){cam.near=nr;cam.updateProjectionMatrix();r=r||3}
+  return r}
+});
+abrir();
+}
+</script>
+</body></html>
