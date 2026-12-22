@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<title>O mar de fundição em 3D · Connect in God</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Literata:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="base.css?v=20261222061215">
+<script src="base.js?v=20261222061215"></script>
+</head><body>
+<main id="cena"><div id="aviso">Montando o mar de fundição...</div></main>
+<script src="three-0.188.0.js?v=2" onerror="falhou('rede')"></script>
+<script src="bichos.js?v=20261222061215" onerror="falhou('rede')"></script>
+<script>
+if(window.THREE&&window.bichos){
+/* Em metros, com o mar no centro. +x é o leste, +z é o sul, y é a altura; c(n) converte côvados de 44,5 cm. */
+const c=n=>n*.445;
+const VERSOS={
+ "4:2": "Também fez um mar de fundição, o qual tinha dez côvados de uma borda à outra, inteiramente redondo: sua altura era de cinco côvados, e uma linha de trinta côvados o contornava.",
+ "4:4": "E estava assentado sobre doze bois, três dos quais estavam voltados ao norte, e três ao ocidente, e três ao sul, e três ao oriente: e o mar assentava sobre eles, e todas suas traseiras estavam à parte de dentro.",
+ "4:5": "E tinha de espessura um palmo, e a borda era da feitura da borda de um cálice, ou flor de lírio. E fazia três mil batos.",
+ "4:6": "Fez também dez fontes, e pôs cinco à direita e cinco à esquerda, para lavar e limpar nelas a obra do holocausto; mas o mar era para os sacerdotes se lavarem nele.",
+ "4:10": "E assentou o mar ao lado direito até o oriente, em frente do sul.",
+ "11/7:23": "Fez também um mar de fundição, de dez côvados do um lado ao outro, redondo; sua altura era de cinco côvados, e cingia-o ao redor um cordão de trinta côvados.",
+ "11/7:24": "E cercavam aquele mar por debaixo de sua borda em derredor umas bolas como frutos, dez em cada côvado, que cingiam o mar ao redor em duas ordens, as quais haviam sido fundidas quando ele foi fundido.",
+ "11/7:26": "A espessura do mar era de um palmo, e sua borda era lavrada como a borda de um cálice, ou de flor de lírio: e cabiam nele dois mil batos.",
+ "12/16:17": "E cortou o rei Acaz as cintas das bases, e tirou-lhes as fontes; tirou também o mar de sobre os bois de bronze que estavam debaixo dele, e o pôs sobre o piso de pedra.",
+ "12/25:13": "E quebraram os caldeus as colunas de bronze que estavam na casa do SENHOR, e as bases, e o mar de bronze que estava na casa do SENHOR, e levaram o bronze disso à Babilônia.",
+ "13/18:8": "Assim de Tibate e de Cum, cidades de Hadadezer, Davi tomou muito bronze, de que Salomão fez o mar de bronze, as colunas, e vasos de bronze."
+};
+const YB=1.17,AL=c(5),RB=c(5),RF=c(30)/(2*Math.PI);              /* altura das costas dos bois, altura do tanque, raio da borda, raio do fio */
+const PECAS={
+ geral:{n:'O mar',m:'10 côvados de diâmetro, 5 de altura · 4,45 x 2,2 m',v:'4:2',r:'Era um grande tanque de bronze fundido. A Bíblia o chama de mar, provavelmente por causa do tamanho. A altura dos bois e os detalhes da forma são do desenho.',de:[4.9,3.7,6.6],pa:[0,1.75,0],k:1.24},
+ contorno:{n:'Contorno',m:'Um fio de 30 côvados · 13,4 m',v:'11/7:23',ref:'1 Reis 7:23',r:'Um círculo com 10 côvados de lado a lado teria 31,4 de contorno. Os 30 podem ser um número arredondado, ou o fio passava logo abaixo da borda, que se abre para fora, como no modelo.',de:[3.4,3.9,5.4],pa:[0,2.75,0],k:1.24},
+ borda:{n:'Borda de lírio',m:'Como a borda de um cálice, ou flor de lírio',v:'11/7:26',ref:'1 Reis 7:26',r:'O desenho das pétalas é uma ideia de como seria.',p:[1.35,YB+AL+.12,1.76],on:(d,s)=>s||!d&&mudaV<.01&&!medindo,de:[2.5,4.35,4.0],pa:[.7,3.15,.9],k:1.2},
+ frutos:{n:'Duas fileiras',m:'Dez enfeites em cada côvado',v:'11/7:24',ref:'1 Reis 7:24',r:'1 Reis fala em frutos, e 2 Crônicas 4:3 em figuras de bois. As duas palavras são parecidas em hebraico, e muitos pensam numa troca na cópia. O modelo segue 1 Reis, com 300 em cada fileira.',p:[1.52,YB+1.66,1.47],on:(d,s)=>s||!d&&mudaV<.01&&!medindo,de:[2.35,3.05,2.95],pa:[1.25,2.83,1.35],k:1.25},
+ bois:{n:'Doze bois',m:'Três virados para cada lado',v:'4:4',r:'O texto não dá o tamanho deles. Ficavam com a parte de trás para dentro, debaixo do tanque.',p:[.72,1.62,2.35],de:[3.9,1.75,5.3],pa:[.3,1.0,.6],k:1.25},
+ espessura:{n:'Espessura',m:'Um palmo · cerca de 8 cm',v:'4:5',r:'Um pedaço foi tirado para mostrar a parede. Pelas contas do modelo, só o tanque pesaria mais de 20 toneladas.',de:[3.3,3.7,4.6],pa:[.45,2.35,.6],k:1.24},
+ capacidade:{n:'Quanto cabia',m:'2.000 batos em 1 Reis, 3.000 em 2 Crônicas',v:'11/7:26',ref:'1 Reis 7:26',r:'Com o bato de uns 22 litros, seriam 44 mil e 66 mil litros. A conta não fecha com o côvado de 44,5 cm: até um tanque de paredes retas levaria uns 31 mil litros. Por isso se discute a forma, o tamanho do bato e o do côvado.',de:[1.2,7.2,5.2],pa:[0,2.6,0],k:1.24},
+ uso:{n:'Para que servia',m:'Para os sacerdotes se lavarem',v:'4:6',r:'Na época do tabernáculo, eles lavavam as mãos e os pés antes do serviço (Êxodo 30:19). O texto não explica como tiravam a água do mar; as bacias e os jarros são do desenho.',de:[7.7,2.2,2.2],pa:[3.55,1.12,-1.0],k:1.18},
+ bronze:{n:'De onde veio o bronze',m:'De cidades que Davi conquistou',v:'13/18:8',ref:'1 Crônicas 18:8',r:'Salomão mandou fundir as peças na planície do Jordão, em terra argilosa (1 Reis 7:46). Os lingotes têm a forma de uns achados em naufrágios da época do bronze.',de:[-5.6,2.3,6.2],pa:[-2.5,.95,2.0],k:1.22},
+ lugar:{n:'Lugar no pátio',m:'Ao sudeste da casa',v:'4:10',r:'O pátio inteiro está na ilustração do templo de Salomão, em 1 Reis 6. Aqui a casa é só um esquema.',de:[17,9.5,14.5],pa:[-4,2.6,-6.5],k:1.4},
+ acaz:{n:'Fora dos bois',m:'O rei Acaz tirou o mar de cima deles',v:'12/16:17',ref:'2 Reis 16:17',r:'Foi uns dois séculos depois de Salomão. Acaz mexeu no templo por causa do rei da Assíria (2 Reis 16:18).',de:[8.2,4.6,8.4],pa:[2.7,1.3,0],k:1.35},
+ fim:{n:'O fim do mar',m:'Quebrado e levado para a Babilônia',v:'12/25:13',ref:'2 Reis 25:13',r:'Foi quando os caldeus destruíram Jerusalém e o templo. Jeremias 52:20 cita também os doze bois entre as peças de bronze.',de:[8.6,4.4,8.2],pa:[3.2,.8,.2],k:1.3},
+ caixas:{n:'44 caixas-d\'água',solta:1,m:'De mil litros cada uma, para 2.000 batos',r:'É a quantidade de 1 Reis, com o bato de 22 litros. Juntas, elas ocupam mais espaço do que o tanque teria pelas medidas do texto, e por isso a conta é discutida.',p:[7.6,3.35,-.2],on:()=>compara,de:[9.4,6.2,11.6],pa:[3.6,1.3,0],k:1.36}
+};
+if(KJA)Object.entries({geral:{m:'4,5 m de diâmetro, 2,25 m de altura',r:'Era um grande tanque de bronze fundido. A Bíblia o chama de mar, provavelmente por causa do tamanho. A altura dos touros e os detalhes da forma são do desenho.'},contorno:{m:'Um fio de 13,5 m',r:'Um círculo com 4,5 m de lado a lado teria 14,1 m de contorno. A medida pode ser arredondada, ou o fio passava logo abaixo da borda, que se abre para fora, como no modelo.'},borda:{m:'Como a borda de um cálice, com pétalas de lírio'},frutos:{m:'Um enfeite a cada cinco centímetros',r:'1 Reis fala em frutos, e 2 Crônicas 4:3 em figuras de touros. As duas palavras são parecidas em hebraico, e muitos pensam numa troca na cópia. O modelo segue 1 Reis.'},bois:{n:'Doze touros'},espessura:{m:'Quatro dedos · cerca de 8 cm'},capacidade:{m:'40 mil litros em 1 Reis, 60 mil em 2 Crônicas',r:'No hebraico são 2.000 e 3.000 batos. A conta não fecha com o côvado de 44,5 cm: até um tanque de paredes retas levaria uns 31 mil litros. Por isso se discute a forma, o tamanho do bato e o do côvado.'},acaz:{n:'Fora dos touros'},fim:{r:'Foi quando os babilônios destruíram Jerusalém e o templo. Jeremias 52:20 cita também os doze bois entre as peças de bronze.'},caixas:{m:'De mil litros cada uma: os 2.000 batos de 1 Reis',r:'É a conta com o bato de 22 litros; a KJA usa 20 litros e chega a 40 mil. Juntas, elas ocupam mais espaço do que o tanque teria pelas medidas do texto, e por isso a conta é discutida.'}}).forEach(([k,o])=>Object.assign(PECAS[k],o));
+
+const X=B3.inicia({nevoa:[34,150],perto:.08,longe:420,sombra:13}),{T,S,cam,ren,sol,hemi,tela,martelo,ale,graos,mat,malha,caixa,cil,inst,grupo,uv,junta,liga,loft,une}=X,v2=(x,y)=>new T.Vector2(x,y),V3=(x,y,z)=>new T.Vector3(x,y,z),PI=Math.PI;
+let noite=false,compara=false,medindo=false,onde=0,nivel=1,alvoN=1,mudaV=0,quebra=false;
+
+/* ---- bronze polido ---- */
+const BZ={metalness:.92,roughness:.24,envMapIntensity:1.55,emissive:0x2c1404,emissiveIntensity:.4},bump=martelo(14,3);
+const M={bronze:mat({color:0xd0934c,...BZ,bumpMap:bump,bumpScale:.22}),liso:mat({color:0xdca45a,...BZ,roughness:.2}),boi:mat({color:0xc88a45,vertexColors:true,...BZ,roughness:.29}),dentro:mat({color:0xb9803f,...BZ,roughness:.36,envMapIntensity:1.1,bumpMap:bump,bumpScale:.18}),corte:mat({color:0xf0c078,metalness:.75,roughness:.42,envMapIntensity:1.2,side:T.DoubleSide}),vcor:mat({vertexColors:true,roughness:.86})};
+
+/* ---- o tanque: perfil de fora e de dentro ---- */
+const PO=[[0,0],[.9,0],[1.35,.1],[1.7,.36],[1.93,.78],[2.04,1.25],[2.09,1.6],[2.12,1.84],[2.145,1.98],[2.185,2.1],[2.225,2.2],[2.205,AL]],PI_=[[2.205,AL],[2.14,2.19],[2.105,2.1],[2.065,1.98],[2.045,1.86],[2.01,1.6],[1.96,1.25],[1.85,.8],[1.63,.42],[1.31,.18],[.9,.08],[0,.08]];
+const suave=P=>new T.CatmullRomCurve3(P.map(([x,y])=>V3(x,y,0)),false,'centripetal').getPoints(P.length*6).map(p=>v2(Math.max(0,p.x),p.y)),SO=suave(PO),SI=suave(PI_);
+const raioD=y=>{for(let i=1;i<SI.length;i++)if(SI[i].y<=y){const a=SI[i-1],b=SI[i],t=(y-b.y)/Math.max(1e-5,a.y-b.y);return b.x+(a.x-b.x)*t}return .9},raioF=y=>{for(let i=1;i<SO.length;i++)if(SO[i].y>=y){const a=SO[i-1],b=SO[i],t=(y-a.y)/Math.max(1e-5,b.y-a.y);return a.x+(b.x-a.x)*t}return 2.2};
+const C0=.12,C1=1.36;                                           /* ângulos do pedaço que sai para mostrar a parede */
+const mar=grupo('geral'),cunha=grupo('geral',mar),capas=grupo('espessura',mar);capas.visible=false;
+const vaso=(pai,a,b,n)=>{const f=new T.LatheGeometry(SO,n,a,b-a),d=new T.LatheGeometry(SI,n,a,b-a);malha(f,M.bronze,0,YB,0,pai);malha(d,M.dentro,0,YB,0,pai)};
+vaso(mar,C1,C0+2*PI,132);vaso(cunha,C0,C1,32);
+{const s=new T.Shape();[...SO,...SI.slice(1)].forEach((p,i)=>i?s.lineTo(p.x,p.y):s.moveTo(p.x,p.y));const g=new T.ShapeGeometry(s);for(const f of[C0,C1]){const o=malha(g,M.corte,0,YB,0,capas);o.rotation.y=f-PI/2}}
+const naCunha=f=>{f=(f%(2*PI)+2*PI)%(2*PI);return f>C0&&f<C1},reparte=(g,m,L,id)=>{const a=L.filter(q=>!naCunha(q[7])),b=L.filter(q=>naCunha(q[7]));inst(g,m,a,grupo(id,mar));inst(g,m,b,grupo(id,cunha))};
+/* pétalas do lírio, frutos em duas fileiras e filetes */
+{const pe=loft([[2.108,1.93,0,.004,.05],[2.142,1.99,0,.012,.15],[2.186,2.085,0,.017,.205],[2.232,2.18,0,.018,.15],[2.262,2.232,0,.012,.05]],18,14),nv=loft([[2.13,1.95,0,.006,.012],[2.17,2.04,0,.012,.016],[2.226,2.15,0,.012,.013],[2.262,2.225,0,.006,.006]],12,8),n=30,g=junta([[pe,'#fff'],[nv,'#fff',[.012,.004,0]]]),L=[];for(let i=0;i<n;i++){const f=(i+.5)/n*2*PI;L.push([0,YB,0,f-PI/2,1,0,0,f])}reparte(g,M.boi,L,'borda');
+ const bo=new T.SphereGeometry(1,7,6),fr=junta([[bo,'#fff',[0,0,0],0,[.0195,.024,.0195]],[new T.ConeGeometry(.007,.014,5),'#ddd',[0,.027,0]]]),F=[];for(const [y,o] of[[1.735,0],[1.665,.5]])for(let i=0;i<300;i++){const f=(i+o)/300*2*PI,r=raioF(y)+.012;F.push([Math.sin(f)*r,YB+y,Math.cos(f)*r,f-PI/2,1,0,0,f])}reparte(fr,M.boi,F,'frutos');
+ for(const [pai,a,b,n] of[[mar,C1,C0+2*PI,130],[cunha,C0,C1,30]])for(const [y,r] of[[1.79,.012],[1.61,.012],[1.9,.016],[.62,.014],[.7,.01]]){const g=new T.LatheGeometry([v2(raioF(y)-.004,y-r),v2(raioF(y)+r,y-r*.6),v2(raioF(y)+r*1.25,y),v2(raioF(y)+r,y+r*.6),v2(raioF(y)-.004,y+r)],n,a,b-a);malha(g,M.liso,0,YB,0,grupo('frutos',pai))}
+ /* palmetas na parte de baixo do tanque */
+ const pt=junta([-3,-2,-1,0,1,2,3].map(k=>[bo,k%2?'#e2e2e2':'#fff',[0,.1*Math.cos(k*.4)+.02,.1*Math.sin(k*.4)*1.15],[k*.4,0,0],[.014,.085-.006*Math.abs(k),.026]]).concat([[bo,'#fff',[.004,0,0],0,[.02,.032,.032]]])),P=[];for(let i=0;i<24;i++){const f=(i+.5)/24*2*PI,y=1.02,r=raioF(y);P.push([Math.sin(f)*r,YB+y,Math.cos(f)*r,f-PI/2,1.35,0,-.16,f])}reparte(pt,M.boi,P,'geral')}
+/* água */
+const agua=malha(new T.CircleGeometry(1,72),mat({color:0x3d8fae,roughness:.05,metalness:.12,envMapIntensity:1.5,transparent:true,opacity:.9,bumpMap:tela(256,256,(g,w,h)=>{g.fillStyle='#808080';g.fillRect(0,0,w,h);for(let i=0;i<60;i++){const x=ale()*w,y=ale()*h,r=14+ale()*34;for(const ox of[-w,0,w])for(const oy of[-h,0,h]){const q=g.createRadialGradient(x+ox,y+oy,0,x+ox,y+oy,r);q.addColorStop(0,'rgba(255,255,255,.22)');q.addColorStop(.6,'rgba(60,60,60,.12)');q.addColorStop(1,'rgba(128,128,128,0)');g.fillStyle=q;g.fillRect(x+ox-r,y+oy-r,r*2,r*2)}}},3,3),bumpScale:.8}),0,0,0,grupo('capacidade',mar));agua.rotation.x=-PI/2;
+
+/* ---- touro de bronze: corpo liso por seções ---- */
+const touro=(()=>{const bo=new T.SphereGeometry(1,18,14),bx=new T.SphereGeometry(1,8,6),P=[],W='#fff',el=(cr,x,y,z,a,b,d,r)=>P.push([bo,cr,[x,y,z],r||0,[a,b,d]]);
+ /* tronco pesado, cernelha alta e pescoço curto e grosso */
+ P.push([loft([[-.8,.88,0,.03,.03],[-.77,.88,0,.18,.17],[-.62,.86,0,.27,.25],[-.36,.82,0,.29,.285],[-.05,.8,0,.315,.31],[.24,.81,0,.335,.315],[.46,.86,0,.345,.3],[.64,.93,0,.325,.26],[.8,1.02,0,.28,.215],[.93,1.1,0,.225,.175],[1.02,1.15,0,.17,.14]],40,28),W]);
+ for(const s of[-1,1]){
+  P.push([loft([[.46,.86,s*.17,.19,.12],[.46,.64,s*.2,.145,.105],[.45,.49,s*.195,.095,.082],[.455,.38,s*.19,.08,.074],[.445,.27,s*.19,.058,.055],[.445,.15,s*.19,.054,.052],[.46,.075,s*.19,.072,.07]],26,16),W]);
+  P.push([loft([[-.56,.9,s*.14,.22,.13],[-.54,.73,s*.19,.2,.125],[-.49,.58,s*.2,.135,.1],[-.56,.45,s*.195,.078,.07],[-.61,.35,s*.193,.07,.064],[-.59,.22,s*.19,.055,.053],[-.575,.13,s*.19,.054,.053],[-.555,.07,s*.19,.072,.07]],28,16),W]);
+  for(const x of[.48,-.535])for(const k of[-1,1])el('#8a8a8a',x,.037,s*.19+k*.035,.092,.045,.036);
+  /* olhos com pálpebra, narinas, orelhas e chifres grossos */
+  el(W,1.17,1.262,s*.132,.062,.035,.03,[0,0,-.7]);el('#262626',1.182,1.228,s*.141,.026,.023,.016);el('#e2e2e2',1.176,1.203,s*.139,.036,.011,.014,[0,0,-.7]);el('#3f3f3f',1.392,1.0,s*.058,.02,.026,.018);
+  P.push([loft([[1.04,1.25,s*.12,.024,.024],[1.0,1.24,s*.2,.032,.058],[.96,1.205,s*.29,.026,.058],[.94,1.165,s*.35,.008,.014]],14,12),W]);
+  P.push([loft([[1.06,1.35,s*.05,.05,.05],[1.04,1.375,s*.13,.05,.05],[1.03,1.42,s*.225,.045,.045],[1.05,1.51,s*.285,.036,.036],[1.09,1.61,s*.275,.022,.022],[1.12,1.69,s*.23,.004,.004]],26,12),'#f0f0f0']);el('#cfcfcf',1.055,1.36,s*.085,.062,.056,.03);}
+ /* cabeça larga na testa e focinho curto e quadrado */
+ P.push([loft([[.98,1.2,0,.1,.1],[1.05,1.24,0,.165,.155],[1.14,1.2,0,.158,.148],[1.24,1.12,0,.128,.115],[1.33,1.045,0,.112,.106],[1.405,.985,0,.1,.104],[1.445,.955,0,.055,.07],[1.455,.948,0,.01,.012]],30,20),W]);
+ el('#ededed',1.4,1.0,0,.052,.062,.092,[0,0,-.68]);el('#383838',1.4,.925,0,.052,.0065,.066,[0,0,-.68]);el('#e4e4e4',1.335,.93,0,.082,.035,.062,[0,0,-.68]);
+ /* barbela */
+ P.push([loft([[1.02,.98,0,.03,.02],[.9,.86,0,.1,.034],[.76,.74,0,.14,.04],[.6,.62,0,.12,.045],[.46,.55,0,.05,.04]],18,12),'#f2f2f2']);
+ for(let i=0;i<5;i++)for(let k=-2;k<=2;k++)P.push([bx,(i+k)%2?W:'#b4b4b4',[1.055+i*.034-.008*k*k,1.392-i*.031-.006*k*k,k*.036],0,[.024,.021,.023]]);
+ const cu=new T.CatmullRomCurve3([[-.79,1.0,0],[-.88,.97,0],[-.91,.8,.01],[-.895,.55,.02],[-.905,.42,.025]].map(p=>V3(...p)));P.push([new T.TubeGeometry(cu,22,.024,8),W]);el('#c4c4c4',-.908,.35,.025,.042,.1,.04);
+ return junta(P)})();
+{const L=[];for(let d=0;d<4;d++)for(const k of[-1,0,1]){const a=d*PI/2,f=k?1.24:1.4,l=k*.8;L.push([Math.cos(a)*f+Math.sin(a)*l,0,-Math.sin(a)*f+Math.cos(a)*l,a,1])}const g=grupo('bois');inst(touro,M.boi,L,g)}
+
+/* ---- pátio, muro, casa e altar ao fundo ---- */
+const tPed=tela(1024,1024,(g,w,h)=>{g.fillStyle='#8f7f62';g.fillRect(0,0,w,h);[[0,.36,.7],[0,.22,.56,.84],[0,.42,.78],[0,.3,.62]].forEach((xs,j)=>{const y=j*h/4;xs.forEach((a,i)=>{const b=i<xs.length-1?xs[i+1]:1,x=a*w,l=(b-a)*w;g.fillStyle=['#e0cfa9','#d8c69e','#e7d8b5','#d3bf96','#ddcba4'][(i*2+j*3)%5];g.fillRect(x+3,y+3,l-6,h/4-6);g.strokeStyle='rgba(255,246,220,.55)';g.lineWidth=5;g.strokeRect(x+9,y+9,l-18,h/4-18);g.strokeStyle='rgba(120,98,62,.35)';g.lineWidth=2;g.strokeRect(x+16,y+16,l-32,h/4-32)})});graos(g,w,h,9000,['#a8925f','#f6ebcf','#bda678'],.35)});
+const mPed=mat({color:0xead3a6,map:tPed,bumpMap:tPed,bumpScale:2,roughness:.93,envMapIntensity:.45}),mTeto=mat({color:0xdcc79d,roughness:1,envMapIntensity:.45}),mCed=mat({color:0x8a5230,roughness:.8,envMapIntensity:.5}),mOuro=mat({color:0xf0b848,metalness:.88,roughness:.38,envMapIntensity:1.1,emissive:0x5a3306,emissiveIntensity:.35});
+const pd=(x0,x1,y0,y1,z0,z1)=>{const g=caixa(c(x1-x0),c(y1-y0),c(z1-z0));g.translate(c((x0+x1)/2-62),c((y0+y1)/2),c((z0+z1)/2-37));return uv(g,c(8),c(8))},mk=(id,L,m)=>malha(une(L),m,0,0,0,grupo(id));
+{const pv=tela(1024,1024,(g,w,h)=>{for(let i=0;i<4;i++)for(let j=0;j<4;j++){g.fillStyle=['#d9c8a2','#cfbd95','#e0d1ae','#d4c39c'][(i*3+j*2)%4];g.fillRect(i*w/4,j*h/4,w/4,h/4);g.save();g.beginPath();g.rect(i*w/4,j*h/4,w/4,h/4);g.clip();for(let k=0;k<7;k++){g.globalAlpha=.16;g.fillStyle=k%2?'#a8925f':'#f3e8cc';g.beginPath();g.ellipse((i+ale())*w/4,(j+ale())*h/4,20+ale()*60,8+ale()*26,ale()*3,0,7);g.fill()}g.restore();g.globalAlpha=1;g.strokeStyle='rgba(110,88,54,.75)';g.lineWidth=4;g.strokeRect(i*w/4,j*h/4,w/4,h/4);g.strokeStyle='rgba(255,246,222,.5)';g.lineWidth=2;g.strokeRect(i*w/4+5,j*h/4+5,w/4-10,h/4-10)}graos(g,w,h,6500,['#a8925f','#f0e4c6','#8f7a4e'],.35)},17,12);
+ const p=malha(new T.PlaneGeometry(c(178),c(112)),mat({color:0xe0cba2,map:pv,bumpMap:pv,bumpScale:.8,roughness:.95,envMapIntensity:.45}),c(29-62),0,c(-37),grupo('lugar'));p.rotation.x=-PI/2;p.userData.piso=1;const t=malha(new T.CircleGeometry(200,56),mat({color:0xb9ac7c,roughness:1}),0,-.05,0,S);t.rotation.x=-PI/2;t.userData.passa=1;M.chao=t.material;
+ const w=(x0,x1,z0,z1)=>[0,1,2].map(k=>pd(x0+k*.18,x1-k*.18,k*1.5,(k+1)*1.5,z0+k*.18,z1-k*.18)),R=[[-62.4,120.4,56,58.4],[-62.4,120.4,-58.4,-56],[-62.4,-60,-56,56],[118,120.4,8,56],[118,120.4,-56,-8]];mk('lugar',R.flatMap(r=>w(...r)),mPed);mk('lugar',R.map(([a,b,d,e])=>pd(a+.35,b-.35,4.5,5.3,d+.35,e-.35)),mCed);
+ /* a casa, em esquema: pórtico, corpo e câmaras */
+ mk('lugar',[pd(-47,47,0,2,-27,27),pd(47,55,0,2,-14,14),...[0,1,2,3].map(i=>pd(55,56+i,0,2-.4*(i+1),-6,6)),pd(-33,36,2,32,-13,13),pd(36,46,2,32,10,16),pd(36,46,2,32,-16,-10),pd(43,46,24,32,-10,10),pd(-43.5,36,2,20.8,13,23.5),pd(-43.5,36,2,20.8,-23.5,-13),pd(-43.5,-33,2,20.8,-13,13)],mPed);mk('lugar',[pd(-33.6,36,32,33.3,-13.6,13.6),pd(35.6,46.8,32,33.6,-16.8,16.8),pd(35.6,46.8,33.6,35.4,15.8,16.8),pd(35.6,46.8,33.6,35.4,-16.8,-15.8),pd(45.8,46.8,33.6,35.4,-15.8,15.8)],mTeto);mk('lugar',[pd(36,36.2,2,32,-10,10),pd(36,43,2,24,9.8,10),pd(36,43,2,24,-10,-9.8)],mOuro);mk('lugar',[pd(36.2,36.5,2,18,-4,4),...[-3.5,4.2,12,19.8,26.6].map(x=>pd(x-.9,x+.9,23,28.4,13,13.3)),pd(27.2,30.4,2,6.9,23.45,23.7)],mCed);
+ const r=c(12)/(2*PI),co=junta([[new T.LatheGeometry([v2(0,0),v2(r+.28,0),v2(r+.28,.16),v2(r+.14,.24),v2(r+.18,.36),v2(r,.5),v2(r,c(18)),v2(r+.1,c(18)+.04),v2(1.2,c(18)+.38),v2(.8,c(19.7)),v2(.72,c(20)),v2(.85,c(21.8)),v2(1.35,c(22.9)),v2(1.2,c(23)),v2(0,c(22.6))],30),'#fff']]);inst(co,mat({color:0xb9743a,metalness:.86,roughness:.36,envMapIntensity:1.3}),[-1,1].map(s=>[c(50.5-62),c(2),c(8.5*s-37)]),grupo('lugar'));
+ mk('lugar',[pd(74,94,0,1.6,-10,10),pd(74.8,93.2,1.6,5,-9.2,9.2),pd(74.3,93.7,5,5.8,-9.7,9.7),pd(75.2,92.8,5.8,9.4,-8.8,8.8),pd(74.6,93.4,9.4,10,-9.4,9.4)],mat({color:0xa8662f,metalness:.8,roughness:.45,envMapIntensity:1.1}));const s=new T.Shape();s.moveTo(0,0);s.lineTo(c(19),0);s.lineTo(0,c(10));const g=new T.ExtrudeGeometry(s,{depth:c(8),bevelEnabled:false});g.rotateY(-PI/2);g.translate(c(88-62),0,c(10-37));uv(g,c(8),c(8));malha(g,mPed,0,0,0,grupo('lugar'));
+ const f1=[];for(let i=0;i<13;i++)f1.push([c(84-62)+(ale()-.5)*4.2,c(10)+.1,c(-37)+(ale()-.5)*4.2,ale()*6,.5+ale()*.7]);const fg=inst(new T.LatheGeometry([v2(0,0),v2(.3,.2),v2(.36,.55),v2(.2,1.3),v2(0,2.1)],9),new T.MeshBasicMaterial({color:0xff8a2e,toneMapped:false}),f1,grupo('lugar'));fg.userData.passa=1;
+ const mm=mat({color:0xa99a66,roughness:1,flatShading:true});M.monte=mm;for(let i=0;i<20;i++){const a=i/20*6.283+ale()*.2,q=95+ale()*45,o=malha(new T.IcosahedronGeometry(1,2),mm,Math.cos(a)*q,-7,Math.sin(a)*q-12,S);o.scale.set(26+ale()*20,13+ale()*14,22+ale()*16);o.rotation.y=ale()*6;o.userData.passa=1}}
+
+/* ---- gente, jarros, lingotes ---- */
+const B=bichos(X),gente=grupo('uso'),bacia=new T.LatheGeometry([v2(0,0),v2(.13,0),v2(.12,.04),v2(.25,.1),v2(.32,.19),v2(.3,.2),v2(.2,.11),v2(0,.07)],24),jarro=new T.LatheGeometry([v2(0,0),v2(.07,0),v2(.12,.12),v2(.13,.24),v2(.07,.38),v2(.05,.44),v2(.08,.5),v2(.06,.5),v2(0,.4)],20);
+{const p=(o,L)=>inst(B.pessoa(o),M.vcor,L.map(([x,z,r])=>[x,0,z,r]),gente);p({cor:'#e4d9c1',barba:'#2a1c14',faixa:'#7b2f4a',veu:'#efe6d2',bracos:1},[[4.95,-1.15,2.75],[-3.55,1.7,.5]]);p({cor:'#ddd2ba',barba:'#8d8478',faixa:'#23408e',veu:'#efe6d2',bracos:1},[[3.55,-1.55,.12]]);p({cor:'#e4d9c1',barba:'#4a3424',faixa:'#23408e',veu:'#efe6d2'},[[-6.6,-5.2,1.1],[7.2,-9.4,3.4],[-9.8,-9.5,.3]]);
+ const ped=[[4.2,-1.4]];for(const [x,z] of ped){malha(new T.LatheGeometry([v2(0,0),v2(.2,0),v2(.2,.05),v2(.09,.1),v2(.075,.6),v2(.16,.7),v2(0,.7)],20),M.liso,x,0,z,gente);const b=malha(bacia,M.liso,x,.7,z,gente);b.scale.setScalar(1.15);const a=malha(new T.CircleGeometry(.29,24),agua.material,x,.7+.17,z,gente);a.rotation.x=-PI/2}
+ inst(jarro,mat({color:0xb0683f,roughness:.8}),[[4.55,0,-.55,0],[4.9,0,-.4,1],[3.75,0,-2.3,2],[-3.1,0,2.35,0],[-3.45,0,2.6,1]],gente);
+ /* escada de madeira encostada, para alcançar a borda */
+ const L=[];for(const s of[-.24,.24])L.push(liga([-2.95,0,1.9+s],[-2.02,3.35,1.3+s],.035,.03,'#7a5232',7));for(let i=1;i<11;i++){const t=i/11.2;L.push(liga([-2.95+.93*t,3.35*t,1.66-.6*t],[-2.95+.93*t,3.35*t,2.14-.6*t],.022,.022,'#8d6140',6))}malha(junta(L),M.vcor,0,0,0,gente);X.escada=1}
+const lingotes=grupo('bronze');lingotes.visible=false;
+{const s=new T.Shape(),q=[[-.36,-.2],[-.3,-.1],[-.3,.1],[-.36,.2],[-.26,.22],[-.12,.15],[.12,.15],[.26,.22],[.36,.2],[.3,.1],[.3,-.1],[.36,-.2],[.26,-.22],[.12,-.15],[-.12,-.15],[-.26,-.22]];q.forEach(([x,y],i)=>i?s.lineTo(x,y):s.moveTo(x,y));const g=new T.ExtrudeGeometry(s,{depth:.045,bevelEnabled:true,bevelThickness:.012,bevelSize:.012,bevelSegments:2});g.rotateX(-PI/2);const L=[];for(let k=0;k<7;k++)for(let i=0;i<(k<5?3:2);i++)L.push([-3.2+(i-1)*.82+(k%2)*.2,.012+k*.071,3.0+(ale()-.5)*.08,(ale()-.5)*.14]);for(let k=0;k<4;k++)L.push([-4.3+(k%2)*.1,.012+k*.071,2.1,1.2+k*.05]);inst(g,mat({color:0xb0662f,metalness:.8,roughness:.5,envMapIntensity:1.1}),L,lingotes);
+ /* forma de barro aberta, com um chifre recém-fundido dentro */
+ const b=mat({color:0xa9764a,roughness:1});malha(junta([[caixa(1.1,.26,.75),'#a9764a',[-2.0,.13,3.75]],[caixa(1.0,.06,.65),'#6d4527',[-2.0,.25,3.75]],[caixa(1.1,.24,.75),'#b5825a',[-1.05,.3,3.2],[.0,-.5,1.15]]]),mat({vertexColors:true,roughness:1}),0,0,0,lingotes);const ch=malha(loft([[-.4,.0,0,.035,.05],[-.2,.03,.05,.05,.075],[.05,.035,0,.045,.07],[.25,.02,-.09,.03,.045],[.4,.0,-.16,.008,.012]],24,14),M.liso,-2,.29,3.78,lingotes);ch.userData.id='bronze'}
+
+/* ---- 44 caixas-d'água de mil litros ---- */
+const caixas=grupo('caixas');caixas.visible=false;
+{const g=junta([[new T.LatheGeometry([v2(0,0),v2(.52,0),v2(.55,.05),v2(.64,.6),v2(.67,.74),v2(.72,.76),v2(.72,.82),v2(.66,.84),v2(.45,.9),v2(.2,.94),v2(0,.95)],28),'#fff'],...[.2,.4,.58].map(y=>[new T.TorusGeometry(.565+.12*y,.012,5,28),'#dfe9f5',[0,y,0],[PI/2,0,0]])]),L=[];for(let k=0;k<3;k++)for(let i=0;i<3;i++)for(let j=0;j<5;j++)if(L.length<44)L.push([6.1+i*1.5,k*.95,(j-2)*1.5,0]);inst(g,mat({color:0x2f74c0,vertexColors:true,roughness:.55,envMapIntensity:.8}),L,caixas)}
+
+/* ---- laje de pedra de Acaz e o mar quebrado pelos caldeus ---- */
+const XA=5.9,laje=grupo('acaz');laje.visible=false;{const g=caixa(4.9,.34,4.9);uv(g,1.8,1.8);malha(g,mPed,XA,.17,0,laje)}
+const cacos=grupo('fim');cacos.visible=false;
+{const ch=mat({color:0xd0934c,...BZ,roughness:.3,bumpMap:bump,bumpScale:.22});
+ /* cada pedaço é uma fatia do tanque com as quinas do corte à mostra: [x, z, giro, tombo, inclinação, de y, até y, largura] */
+ const Q=[[-1.9,1.35,.7,-1.25,.12,.5,2.225,.36],[.2,2.05,2.3,-1.42,-.1,.9,2.225,.3],[2.05,1.5,3.7,-1.2,.1,.35,1.7,.34],[2.35,-.6,5.0,-1.36,-.12,.8,2.225,.4],[1.0,-1.95,.1,1.5,.05,.7,2.225,.33],[-1.15,-1.85,1.2,-1.3,.1,.4,1.9,.3],[-2.3,-.5,1.9,1.52,-.06,.9,2.225,.28],[.15,.35,3.0,-1.12,.2,.6,2.225,.42],[-.75,-.35,4.4,1.38,.1,.3,1.6,.3],[1.05,.1,5.6,-1.45,-.18,1.1,2.225,.26],[-.55,1.55,4.9,1.5,.12,1.2,2.225,.24]];
+ for(const [x,z,r,tb,inc,y0,y1,lg] of Q){const pf=SO.filter(p=>p.y>=y0&&p.y<=y1&&p.x>.95),pi=SI.filter(p=>p.y>=y0&&p.y<=y1&&p.x>.9);if(pf.length<2||pi.length<2)continue;const g=new T.Group(),pv=new T.Group(),w=new T.Group(),s=new T.Shape();[...pf,...pi].forEach((p,j)=>j?s.lineTo(p.x,p.y):s.moveTo(p.x,p.y));const sg=new T.ShapeGeometry(s);malha(new T.LatheGeometry(pf,16,-lg,2*lg),ch,0,0,0,g);malha(new T.LatheGeometry(pi,16,-lg,2*lg),M.dentro,0,0,0,g);for(const f of[-lg,lg])malha(sg,M.corte,0,0,0,g).rotation.y=f-PI/2;
+  const a=pf[0],b=pi[pi.length-1];malha(new T.LatheGeometry([v2(b.x,b.y),v2(a.x,a.y)],16,-lg,2*lg),M.corte,0,0,0,g);
+  g.position.set(0,-(y0+y1)/2,-2.0);pv.add(g);pv.rotation.set(tb,0,inc);w.add(pv);w.rotation.y=r;w.position.set(XA+x,0,z);w.updateMatrixWorld(true);
+  /* desce até encostar no chão ou na laje */
+  let mn=9;const q=V3(0,0,0);for(const o of g.children){const p=o.geometry.attributes.position;for(let i=0;i<p.count;i+=2){q.fromBufferAttribute(p,i).applyMatrix4(o.matrixWorld);mn=Math.min(mn,q.y)}}w.position.y=(Math.abs(x)<2.3&&Math.abs(z)<2.3?.34:0)-mn+(Math.hypot(x,z)<.9?.1:0);cacos.add(w)}
+ const a=B.pessoa({cor:'#8c2f33',barba:'#1c1310',faixa:'#c9a24a',bracos:1}),L=[[XA-3.3,0,1.9,-.5],[XA+.6,0,3.7,1.9],[XA+3.6,0,.9,2.9]];inst(a,M.vcor,L,cacos);inst(junta([[new T.ConeGeometry(.135,.34,14),'#c9a24a',[-.02,1.86,0]],[cil(.13,.14,.07,14),'#a9843a',[-.02,1.69,0]],[cil(.022,.022,.85,7),'#6b4a2c',[.52,1.55,.18],[0,0,-.5]],[caixa(.3,.15,.15),'#4c4c50',[.72,1.92,.18],[0,0,-.5]]]),M.vcor,L,cacos)}
+
+/* ---- medidas ---- */
+const med=grupo(''),fio=grupo('');med.visible=fio.visible=false;
+{const m=new T.MeshBasicMaterial({color:0xff5a3c,toneMapped:false,fog:false}),l=(a,b)=>{const A=V3(...a),D=V3(...b).sub(A),n=D.clone().normalize(),q=new T.Quaternion().setFromUnitVectors(V3(0,1,0),n),o=malha(cil(.017,.017,D.length()-.2,8),m,0,0,0,med);o.position.copy(A).addScaledVector(D,.5);o.quaternion.copy(q);for(const [p,s] of[[a,-1],[b,1]]){const k=malha(new T.ConeGeometry(.055,.15,12),m,0,0,0,med);k.position.set(...p).addScaledVector(n,-s*.075);k.quaternion.copy(q);if(s<0)k.rotateX(PI)}};
+ l([-RB,YB+AL+.18,0],[RB,YB+AL+.18,0]);l([RB+.35,YB,.9],[RB+.35,YB+AL,.9]);
+ const t=malha(new T.TorusGeometry(RF+.022,.017,8,160),m,0,YB+1.845,0,fio);t.rotation.x=PI/2;for(const g of[med,fio])g.traverse(o=>o.userData.passa=1)}
+S.traverse(o=>{if(o.isMesh&&!o.userData.passa){o.castShadow=!o.userData.piso;o.receiveShadow=true}});agua.castShadow=false;
+
+/* ---- luz e vistas ---- */
+const pinta=()=>{X.pintaCeu(noite?'#c98a72':'#d5e2e6',noite?'#3a3f6e':'#5f9dd6');sol.color.set(noite?'#ffb27a':'#fff0d4');sol.position.set(...(noite?[15,8,13]:[11,20,12]));sol.intensity=noite?1.9:2.7;hemi.intensity=noite?.4:.48;S.environmentIntensity=noite?.42:.55;M.chao.color.set(noite?0x9d8a70:0xb9ac7c);M.monte.color.set(noite?0x85735f:0xa99a66)};
+const LUG=[{t:'Ao lado do mar',p:[3.3,1.62,5.1],d:[-.62,.04,-1],l:'O tanque ficava bem acima da cabeça das pessoas. No modelo, a borda está a 3,4 m do chão.'},{t:'Na altura da borda',p:[.5,4.35,3.55],d:[-.16,-.5,-1],l:'Daqui se vê a água. O texto não diz como os sacerdotes chegavam a ela.'},{t:'Entre os bois',p:[2.3,.98,3.25],d:[-1,.0,-1.25],l:'Cada grupo de três olha para um lado, com as costas para dentro. O tanque se apoiava neles.'},{t:'Dentro do tanque vazio',p:[.3,YB+1.8,1.4],d:[-.12,-.3,-1],l:'A parede tinha um palmo de espessura. Vazio, o fundo ficava a mais de 2 m da borda.',vazio:1}];
+if(KJA){LUG[2].t='Entre os touros';LUG[3].l='A parede tinha quatro dedos de espessura. Vazio, o fundo ficava a mais de 2 m da borda.'}
+let guarda=null;const enche=n=>{X.barra(n)},poeVazio=n=>{if(n&&guarda===null){guarda=X.nBarra();enche(0)}else if(!n&&guarda!==null){const g=guarda;guarda=null;enche(g)}};
+const vaiL=ms=>{poeVazio(!!LUG[onde].vazio);X.olha(LUG[onde].p,LUG[onde].d,ms)};
+const VISTAS={
+ fora:{t:'De fora',vai(ms){poeVazio(0);const k=X.emPe()?1.24:X.folga(1.25);X.voa(X.V([4.9*k,1.75+2.05*k,6.6*k]),X.V([0,X.emPe()?1.62:1.8,0]),ms)}},
+ cima:{t:'De cima',vai(ms){poeVazio(0);X.voa(X.V([0,X.emPe()?11.5:9.4*X.folga(1.2),X.emPe()?2.4:1.9]),X.V([0,2.2,X.emPe()?.35:0]),ms)}},
+ dentro:{t:'De perto',dentro:1,vai(ms){vaiL(ms||1400)}}
+};
+const COTAS={d:{t:KJA?'4,5 m':'10 côvados · 4,45 m',p:[0,YB+AL+.26,0],on:()=>medindo},a:{t:KJA?'2,25 m':'5 côvados · 2,2 m',p:[RB+.35,YB+1.0,.9],on:()=>medindo},f:{t:KJA?'13,5 m em volta':'30 côvados em volta',p:[1.1,YB+1.78,2.0],on:p=>medindo||p==='contorno'},e:{t:'cerca de 8 cm',p:[Math.sin(C1)*2.06,YB+1.34,Math.cos(C1)*2.06],on:p=>p==='espessura'}};
+const mede=n=>{medindo=n;med.visible=n;$('b-tam').setAttribute('aria-pressed',n);X.pede()},comparar=n=>{compara=n;caixas.visible=n;$('b-comp').setAttribute('aria-pressed',n);ren.shadowMap.needsUpdate=true;X.pede()};
+const esv=t=>t*t*(3-2*t);
+
+X.monta({titulo:'O mar de fundição',ref:'2 Crônicas 4 e 1 Reis 7',livro:'2 Crônicas',versos:VERSOS,pecas:PECAS,cotas:COTAS,vistas:VISTAS,inicio:'fora',zoom:[1.6,46],polar:1.54,giro:.11,
+ barra:{t:'Encher de água',nomes:['Vazio','Um quarto','Metade','Quase cheio','Cheio'],inicio:4,muda(n){alvoN=n/4},toque(){guarda=null}},
+ botoes:[{id:'b-tam',t:'Tamanho',fora:1,f(){if(medindo)mede(false);else{comparar(false);X.ver('fora');mede(true)}}},
+  {id:'b-comp',t:'Comparar',fora:1,f(){if(compara){comparar(false);X.ver('fora')}else X.escolhe('caixas')}},
+  {id:'b-lugar',t:'Mudar de lugar',dentro:1,f(){onde=(onde+1)%LUG.length;vaiL(1700);X.mostra()}}],
+ antes(id){if(medindo)mede(false);comparar(id==='caixas');poeVazio(['espessura','acaz','fim'].includes(id))},
+ intro:v=>v==='dentro'?{h:LUG[onde].t,l:[LUG[onde].l,'Arraste para olhar em volta e toque em Mudar de lugar para ir a outro ponto.']}:
+  {h:'Gire com o dedo',l:['Aproxime com dois dedos e toque numa parte para ver o versículo e os detalhes. A barra acima enche ou esvazia o tanque.','Nas peças, veja também a história dele: de onde veio o bronze, o que o rei Acaz fez e como terminou.']},
+ tema(n){noite=n;pinta()},
+ passo(dt){let r=0;const s=X.peca();
+  if(Math.abs(alvoN-nivel)>.001||!X.pronta){X.pronta=1;const d=alvoN-nivel;nivel+=Math.sign(d)*Math.min(Math.abs(d),dt*(['espessura','acaz','fim'].includes(s)?1.5:.42));const y=.12+nivel*1.86,q=raioD(y)-.004;agua.visible=nivel>.012;agua.position.y=YB+y;agua.scale.set(q,q,1);r=3}
+  /* o mar sai de cima dos bois e vai para o piso de pedra */
+  const fm=s==='fim',al=s==='acaz'||fm?1:0;if(Math.abs(al-mudaV)>.0005){mudaV+=Math.sign(al-mudaV)*Math.min(Math.abs(al-mudaV),dt*(fm?1.6:al?.34:1.1));const t=mudaV,u=esv(Math.min(1,t/.3)),v=esv(Math.max(0,Math.min(1,(t-.25)/.45))),w=esv(Math.max(0,(t-.68)/.32));mar.position.set(XA*v,.75*u-(.75+YB-.34)*w,0);laje.visible=t>.002;r=1}
+  const qb=fm&&mudaV>.98;if(qb!==quebra){quebra=qb;cacos.visible=qb;mar.visible=!qb;r=1}
+  const ct=s==='espessura';if(cunha.visible===ct){cunha.visible=!ct;capas.visible=ct;r=1}
+  const fv=medindo||s==='contorno';if(fio.visible!==fv){fio.visible=fv;r=r||3}
+  if(lingotes.visible!==(s==='bronze')){lingotes.visible=s==='bronze';r=1}
+  const gv=!['bronze','acaz','fim','caixas'].includes(s)&&!medindo;if(gente.visible!==gv){gente.visible=gv;r=1}
+  if(compara&&s!=='caixas'){comparar(false);r=1}if(medindo&&X.vista()==='dentro')mede(false);
+  return r}
+});
+}
+</script>
+</body></html>

@@ -2,6 +2,14 @@
 
 Registro das mudanças já publicadas, por data. O guia de trabalho fica em `CLAUDE.md`; aqui fica o que já foi feito, para consulta. Cada nova publicação com mudança visível acrescenta uma entrada aqui e um item em `NOVIDADES` no index.html.
 
+## Atualização de 22/12/2026 (mar de fundição em 3D), sem mudança no Firestore
+
+- Pedido do Roger: nona ilustração em 3D, com página própria. Tanque de 10 x 5 côvados com borda de lírio, duas fileiras de 300 enfeites, parede de um palmo em corte, doze bois de bronze e o pátio do templo em esquema ao fundo.
+- A barra enche e esvazia; "Tamanho" mostra diâmetro, altura e o fio de 30 côvados; "Comparar" põe 44 caixas-d'água de mil litros; "De perto" tem quatro lugares, inclusive dentro do tanque vazio. Três peças contam a história: o bronze tomado por Davi (1 Crônicas 18:8), Acaz tira o mar de cima dos bois (2 Reis 16:17) e os caldeus o quebram (2 Reis 25:13).
+- Conta conferida: com o côvado de 44,5 cm e parede de 8 cm, um tanque de paredes retas leva cerca de 31 mil litros, menos que os 44 mil de 2.000 batos de 22 litros. O 3D explica e a nota do desenho em 2D também passou a dizer isso.
+- Diferença explicada: frutos em 1 Reis 7:24 e figuras de bois em 2 Crônicas 4:3. Marcado como desenho: altura e forma dos bois, pétalas, palmetas, escada, bacias, jarros, forma de barro e lingotes.
+- Novidade `n20261222mf`. Testado como as anteriores, no navegador simulado; falta conferir em aparelho de verdade.
+
 ## Atualização de 22/12/2026 (túnel de Ezequias em 3D), sem mudança no Firestore
 
 - Pedido do Roger: oitava ilustração em 3D, com página própria. Maquete do monte da Cidade de Davi, transparente e com curvas de nível, com o túnel de 533 m em forma de S (317 m em linha reta no modelo; cerca de 320 m na realidade), a fonte de Giom, o tanque de Siloé, a cidade e o acampamento assírio.
