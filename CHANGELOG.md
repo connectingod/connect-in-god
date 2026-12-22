@@ -2,6 +2,16 @@
 
 Registro das mudanças já publicadas, por data. O guia de trabalho fica em `CLAUDE.md`; aqui fica o que já foi feito, para consulta. Cada nova publicação com mudança visível acrescenta uma entrada aqui e um item em `NOVIDADES` no index.html.
 
+## Atualização de 21/12/2026 (Bíblia ilustrada revisada), sem mudança no Firestore
+
+- Pedido do Roger: verificar cada ilustração, corrigir erros e melhorar as que pudessem melhorar. As 77 foram conferidas (versículos, citações, números, nomes nas duas traduções, temas claro e escuro); 75 ganharam desenho novo.
+- Mapas (13) com litoral real do Natural Earth, em domínio público, no lugar dos contornos feitos à mão. Texto com contorno, para não ser cortado por linhas.
+- Botão Ampliar: abre o desenho em tela cheia, deitado quando o celular está em pé.
+- Erros corrigidos nos desenhos: a fuga para o Egito passava por cima do mar; "Sinai" escrito do lado do Egito; túmulo com cruz no voto de nazireu (Números 6); peitoral do sumo sacerdote desenhado como retângulo (o texto diz quadrado); amigos do paralítico flutuando acima do teto; faltavam os pais de Moisés em Hebreus 11; nomes riscados por linhas em reino dividido, províncias, exílio e cartas de Paulo.
+- Erros corrigidos nos textos: Judá "com a maior área"; Benjamim nascido "na volta para Canaã"; Ogue "um dos últimos gigantes"; queda da idade "a cada geração"; Siquém a Hebrom 80 km (são 75); 3.800 km de Jonas ditos "por mar" (são em linha reta); três citações entre aspas que não estavam iguais ao texto; soma dos juízes sem dizer que incluía Abimeleque.
+- Tabela "Em medidas de hoje" muda de título conforme o tipo; o rodapé não diz mais que todo desenho está em escala.
+- Novidade `n20261221il`. Testado com as 77 abertas em 390 claro e escuro, 320 e celular deitado, na Bíblia Livre e na KJA.
+
 ## Correção de 21/12/2026 (1 Timóteo 3:15), sem mudança no Firestore
 
 - Pedido do Roger: na Bíblia Livre, "seu eu demorar" virou "se eu demorar". Total de versículos corrigidos: 574 (a novidade `n20261221dg` foi atualizada). `BOOK_CACHE` virou `cig-livros-v4`.
