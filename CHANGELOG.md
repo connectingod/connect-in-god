@@ -2,6 +2,13 @@
 
 Registro das mudanças já publicadas, por data. O guia de trabalho fica em `CLAUDE.md`; aqui fica o que já foi feito, para consulta. Cada nova publicação com mudança visível acrescenta uma entrada aqui e um item em `NOVIDADES` no index.html.
 
+## Atualização de 22/12/2026 (tabernáculo em 3D), sem mudança no Firestore
+
+- Pedido do Roger, depois de aprovar um teste fora do app: a ilustração "O tabernáculo e o átrio" ganhou o botão "Ver em 3D". A pessoa gira com o dedo, aproxima, tira as quatro coberturas, entra na tenda, abre as cortinas até a arca e toca em 10 peças para ver medida, versículo e o que é reconstrução.
+- Funciona na Bíblia Livre e na KJA (medidas e crédito dela), nos temas claro e escuro. O 3D só é baixado quando a pessoa toca no botão (cerca de 170 KB).
+- Celular sem suporte a 3D continua com o desenho; sem internet aparece "Tentar de novo"; celular lento baixa a qualidade sozinho.
+- Arquivos novos em `3d/` e `tools/3d/`. Novidade `n20261222td`; o passo a passo cita o 3D. Testado em 390, 320, celular deitado e computador, no navegador simulado; falta conferir em aparelho de verdade.
+
 ## Atualização de 21/12/2026 (Bíblia ilustrada revisada), sem mudança no Firestore
 
 - Pedido do Roger: verificar cada ilustração, corrigir erros e melhorar as que pudessem melhorar. As 77 foram conferidas (versículos, citações, números, nomes nas duas traduções, temas claro e escuro); 75 ganharam desenho novo.

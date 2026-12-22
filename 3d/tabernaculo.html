@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<title>O tabernáculo em 3D · Connect in God</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Literata:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<!-- Aberta dentro do app por il3dAbre (index.html), que passa window.CIG3D: tema, tradução, versículos da KJA e avisos de pronto ou falha.
+     Sem o app em volta, funciona sozinha na Bíblia Livre. -->
+<script>
+let APP=null;try{if(parent!==window&&parent.CIG3D)APP=parent.CIG3D}catch(e){}
+if(APP){document.documentElement.classList.add('emb');if(APP.tema)document.documentElement.dataset.theme=APP.tema}
+const falhou=m=>{if(APP)APP.falhou(m);else{const a=document.getElementById('aviso');if(a)a.textContent=m==='3d'?'Este aparelho não consegue mostrar em 3D.':'Não deu para carregar. Confira a internet e abra de novo.'}};
+</script>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff8f3,#16111a);--card:light-dark(#fff,#221b27);--ink:light-dark(#1d1724,#f7f1f5);--mute:light-dark(#6c6270,#b9abba);--line:light-dark(#f2e4dc,#352a3a);--hot:#ff5a3c;--sun:#ffc83a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Outfit,system-ui,sans-serif;overflow:hidden;display:grid;grid-template-rows:minmax(0,1fr) auto;height:100dvh}
+button{font:700 14px/1 Outfit,system-ui,sans-serif;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+button:focus-visible,input:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+#cena{position:relative;overflow:hidden;background:#cfe0ee}
+#cena canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+#cena canvas:active{cursor:grabbing}
+h1{position:absolute;left:14px;top:10px;margin:0;font:800 21px/1.1 Outfit,system-ui,sans-serif;color:#fff;text-shadow:0 1px 8px rgba(30,20,10,.65);pointer-events:none}
+.emb h1{display:none}
+h1 small{display:block;font:600 13px/1.3 Outfit,system-ui,sans-serif;margin-top:3px}
+.vis{position:absolute;left:12px;bottom:12px;display:flex;gap:6px}
+.lig{position:absolute;right:12px;top:12px;display:grid;gap:6px;justify-items:end}
+.vis button,.lig button{min-height:44px;padding:0 14px;border:0;border-radius:999px;background:rgba(29,23,36,.62);color:#fff;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.vis button[aria-pressed=true]{background:var(--hot)}
+.lig button{font-size:13px}.lig button[aria-pressed=true]{background:#fff;color:#1d1724}
+#nomes{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+#nomes button{position:absolute;left:0;top:0;pointer-events:auto;border:0;border-radius:999px;padding:7px 11px;background:#fff;color:#1d1724;font-size:13px;box-shadow:0 2px 10px rgba(30,20,10,.35);white-space:nowrap}
+#nomes button::after{content:"";position:absolute;left:50%;top:100%;border:6px solid transparent;border-top-color:#fff;transform:translateX(-50%)}
+#aviso{position:absolute;inset:0;display:grid;place-content:center;text-align:center;padding:30px;background:var(--bg);font-weight:600}
+</style>
+<main id="cena">
+  <div id="nomes"></div>
+  <h1>O tabernáculo<small>Êxodo 25 a 30</small></h1>
+  <div class="lig"><button id="b-nomes" aria-pressed="true">Nomes</button><button id="b-gente" aria-pressed="true">Pessoas</button><button id="b-cort" aria-pressed="false">Abrir cortinas</button></div>
+  <div class="vis" role="group" aria-label="Ponto de vista"><button data-v="fora" aria-pressed="true">De fora</button><button data-v="cima" aria-pressed="false">De cima</button><button data-v="dentro" aria-pressed="false">Por dentro</button></div>
+  <div id="aviso">Montando o tabernáculo...</div>
+</main>
+<style>
+#painel{background:var(--card);border-top:1px solid var(--line);padding:12px 0 calc(12px + env(safe-area-inset-bottom));display:grid;gap:10px}
+.cob{padding:0 16px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 14px;align-items:center}
+.cob label{font-weight:700;font-size:15px}.cob output{font-size:14px;color:var(--mute);text-align:right}
+.cob input{grid-column:1/-1;width:100%;height:44px;margin:-4px 0;-webkit-appearance:none;appearance:none;background:none;touch-action:pan-x;--p:0%}
+.cob input::-webkit-slider-runnable-track{height:8px;border-radius:9px;background:linear-gradient(90deg,var(--hot) var(--p),var(--line) var(--p))}
+.cob input::-moz-range-track{height:8px;border-radius:9px;background:linear-gradient(90deg,var(--hot) var(--p),var(--line) var(--p))}
+.cob input::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;margin-top:-11px;border-radius:50%;background:#fff;border:7px solid var(--hot);box-shadow:0 2px 6px rgba(0,0,0,.25)}
+.cob input::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:#fff;border:7px solid var(--hot)}
+#pecas{display:flex;gap:7px;overflow-x:auto;padding:0 16px 2px;scrollbar-width:none}#pecas::-webkit-scrollbar{display:none}
+#pecas button{flex:none;min-height:44px;padding:0 15px;border-radius:999px;border:1px solid var(--line);background:var(--bg)}
+#pecas button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+#info{padding:0 16px 22px;height:clamp(116px,23vh,170px);overflow-y:auto;-webkit-mask:linear-gradient(#000 calc(100% - 26px),transparent);mask:linear-gradient(#000 calc(100% - 26px),transparent)}
+#info h2{margin:0;font:800 19px/1.2 Outfit,system-ui,sans-serif}
+#info .md{margin:2px 0 4px;font-weight:600;color:light-dark(#c23a1f,#ff8a72)}
+#info blockquote{margin:0 0 7px;font:16px/1.5 Literata,Georgia,serif}
+#info cite{display:block;font:600 13px/1.4 Outfit,system-ui,sans-serif;color:var(--mute);font-style:normal}
+#info .kcr{margin:10px 0 0;font-size:13px;line-height:1.4;color:var(--mute);overflow-wrap:anywhere}
+#info .rec{margin:0 0 4px;font-size:14px;color:var(--mute)}
+@media (min-width:900px){body{grid-template-rows:none;grid-template-columns:minmax(0,1fr) 380px}#painel{border-top:0;border-left:1px solid var(--line);align-content:start;padding-top:22px;gap:18px}#pecas{flex-wrap:wrap}#info{height:auto;-webkit-mask:none;mask:none}h1{font-size:30px;left:22px;top:18px}}
+@media (max-height:560px) and (orientation:landscape) and (max-width:899px){body{grid-template-rows:none;grid-template-columns:minmax(0,1fr) 300px}#painel{border-top:0;border-left:1px solid var(--line);overflow-y:auto;align-content:start}#info{height:auto;-webkit-mask:none;mask:none}}
+</style>
+<section id="painel" aria-label="Controles">
+  <div class="cob"><label for="cob">Tirar as coberturas</label><output id="cob-t" for="cob"></output><input id="cob" type="range" min="0" max="4" step="1" value="0"></div>
+  <div id="pecas" role="group" aria-label="Peças"></div>
+  <div id="info" aria-live="polite"></div>
+</section>
+<script src="three-0.188.0.js?v=1" onerror="falhou('rede')"></script>
+<script>
+if(window.THREE){
+/* Medidas em côvados (c) viram metros com o côvado comum de 44,5 cm.
+   Eixos: x cresce para o leste (entrada), z cresce para o sul, y é a altura. */
+const T=window.THREE,C=.445,c=n=>n*C,$=i=>document.getElementById(i);
+const KJA=!!(APP&&APP.versos),VERSOS=KJA?APP.versos:{
+ "25:10": "Farão também uma arca de madeira de acácia, cujo comprimento será de dois côvados e meio, e sua largura de côvado e meio, e sua altura de côvado e meio.",
+ "25:23": "Farás também uma mesa de madeira de acácia: seu comprimento será de dois côvados, e de um côvado sua largura, e sua altura de côvado e meio.",
+ "25:31": "Farás também um candelabro de ouro puro; lavrado a martelo se fará o candelabro: seu pé, e sua cana, seus copos, seus botões, e suas flores, serão do mesmo:",
+ "26:16": "O comprimento de cada tábua será de dez côvados, e de côvado e meio a largura de cada tábua.",
+ "26:33": "E porás o véu debaixo dos colchetes, e meterás ali, do véu dentro, a arca do testemunho; e aquele véu vos fará separação entre o lugar santo e o santíssimo.",
+ "27:1": "Farás também altar de madeira de acácia de cinco côvados de comprimento, e de cinco côvados de largura: será quadrado o altar, e sua altura de três côvados.",
+ "27:16": "E à porta do átrio haverá uma cortina de vinte côvados, de azul, e púrpura, e carmesim, e linho torcido, de obra de bordador: suas colunas quatro, com suas quatro bases.",
+ "27:18": "O comprimento do átrio será de cem côvados, e a largura cinquenta por um lado e cinquenta pelo outro, e a altura de cinco côvados: suas cortinas de linho torcido, e suas bases de bronze.",
+ "30:2": "Seu comprimento será de um côvado, e sua largura de um côvado: será quadrado: e sua altura de dois côvados: e suas pontas serão do mesmo.",
+ "30:18": "Farás também uma pia de bronze, com sua base de bronze, para lavar; e a porás entre o tabernáculo do testemunho e o altar; e porás nela água."
+};
+const TRAD=KJA?'KJA':'Bíblia Livre';
+const PECAS={
+ atrio:{n:'Átrio',m:'100 x 50 x 5 côvados · 44,5 x 22,3 x 2,2 m',v:'27:18',r:'O texto dá 60 colunas ao todo: 20 ao sul, 20 ao norte, 10 a oeste e 10 a leste. O material delas não é dito.',p:[-30,5.6,-25],de:[60,34,52],pa:[0,0,0]},
+ porta:{n:'Porta do átrio',m:'20 côvados · 8,9 m',v:'27:16',r:'O desenho do bordado é ilustrativo.',p:[50,5.8,0],de:[76,9,10],pa:[48,2,0]},
+ altar:{n:'Altar de bronze',m:'5 x 5 x 3 côvados · 2,2 x 2,2 x 1,3 m',v:'27:1',r:'A posição no átrio é aproximada.',p:[31,5.2,0],de:[41,8,9],pa:[31,1.5,0]},
+ pia:{n:'Pia de bronze',m:'O texto não dá as medidas',v:'30:18',r:'Forma e tamanho são reconstrução.',p:[13,4.2,0],de:[21,6,7],pa:[13,1.6,0]},
+ tenda:{n:'A tenda',m:'30 x 10 x 10 côvados · 13,4 x 4,5 x 4,5 m',v:'26:16',r:'O comprimento sai da conta de 20 tábuas de 1,5 côvado de cada lado. O texto não diz se o teto era reto ou inclinado.',k:1.12,p:[-15,12.6,0],de:[12,20,28],pa:[-15,4,0]},
+ mesa:{n:'Mesa dos pães',m:'2 x 1 x 1,5 côvado · 89 x 44 x 67 cm',v:'25:23',r:'Ficava ao norte (Êxodo 26:35). Os 12 pães vêm de Levítico 24:5-6, em dois grupos de seis; aqui aparecem empilhados.',dentro:1,p:[-10,3,-3.4],de:[-8.4,3.9,3.4],pa:[-10,1.3,-3.4]},
+ candelabro:{n:'Candelabro',m:'1 talento de ouro · altura não informada',v:'25:31',r:'Ficava ao sul (Êxodo 26:35). A altura de 1,3 m e os braços curvos são reconstrução.',dentro:1,p:[-10,4.1,3.4],de:[-8.2,4,-3.6],pa:[-10,2,3.4]},
+ incenso:{n:'Altar de incenso',m:'1 x 1 x 2 côvados · 44 x 44 x 89 cm',v:'30:2',r:'Ficava diante do véu (Êxodo 30:6).',dentro:1,p:[-17.5,3.4,0],de:[-10.5,4.2,1.6],pa:[-17.5,1.6,0]},
+ veu:{n:'Véu',m:'Sobre quatro colunas, separando os dois ambientes',v:'26:33',r:'O texto cita querubins no tecido, mas não descreve o desenho.',dentro:1,p:[-20,8.4,0],de:[-3,5,1],pa:[-20,4.6,0]},
+ arca:{n:'Arca da aliança',m:'2,5 x 1,5 x 1,5 côvados · 111 x 67 x 67 cm',v:'25:10',r:'A forma dos querubins não é descrita. Aqui eles aparecem simplificados.',dentro:1,p:[-25,3.5,0],de:[-20.6,4.3,1.1],pa:[-25,1.6,0]}
+};
+const CAPAS=KJA?['Couro fino','Peles de carneiro','Cortinas de pelos de cabra','Cortinas de linho fino','Sem coberturas']:['Couros finos','Couros de carneiro','Cortinas de pelo de cabras','Cortinas de linho','Sem coberturas'];
+/* a KJA já traz as medidas em metros, arredondadas; aqui ficam os números dela e, entre parênteses, os côvados do hebraico */
+if(KJA)Object.entries({atrio:{m:'45 x 22,5 x 2,25 m (100 x 50 x 5 côvados)'},porta:{m:'9 m (20 côvados)'},altar:{m:'2,25 x 2,25 x 1,35 m (5 x 5 x 3 côvados)'},pia:{n:'Bacia de bronze'},tenda:{r:'O comprimento sai da conta de 20 tábuas de 70 cm (1,5 côvado) de cada lado. O texto não diz se o teto era reto ou inclinado.'},mesa:{m:'90 x 45 x 70 cm (2 x 1 x 1,5 côvado)'},candelabro:{m:'35 kg de ouro (1 talento) · altura não informada'},incenso:{m:'45 x 45 x 90 cm (1 x 1 x 2 côvados)'},arca:{m:'110 x 70 x 70 cm (2,5 x 1,5 x 1,5 côvados)'}}).forEach(([k,o])=>Object.assign(PECAS[k],o));
+
+const cena=$('cena');let ren;
+try{ren=new T.WebGLRenderer({antialias:true,powerPreference:'high-performance'})}catch(e){falhou('3d');throw e}
+cena.prepend(ren.domElement);
+ren.setPixelRatio(Math.min(devicePixelRatio||1,2));ren.shadowMap.enabled=true;ren.shadowMap.type=T.PCFShadowMap;ren.toneMapping=T.ACESFilmicToneMapping;
+const S=new T.Scene(),cam=new T.PerspectiveCamera(46,1,.05,400);
+{const pm=new T.PMREMGenerator(ren);S.environment=pm.fromScene(new T.RoomEnvironment(),.04).texture;pm.dispose()}
+
+/* ---- texturas desenhadas na hora ---- */
+const tela=(w,h,f,rx=1,ry=1)=>{const k=document.createElement('canvas');k.width=w;k.height=h;f(k.getContext('2d'),w,h);const t=new T.CanvasTexture(k);t.colorSpace=T.SRGBColorSpace;t.wrapS=t.wrapT=T.RepeatWrapping;t.repeat.set(rx,ry);t.anisotropy=4;return t};
+let semente=7;const ale=()=>(semente=(semente*16807)%2147483647)/2147483647;
+const graos=(g,w,h,n,cs,a)=>{for(let i=0;i<n;i++){g.globalAlpha=a*ale();g.fillStyle=cs[i%cs.length];g.fillRect(ale()*w,ale()*h,1+ale()*2.5,1+ale()*2.5)}g.globalAlpha=1};
+const querubim=(g,x,y,s,cor,giro=0)=>{g.save();g.translate(x,y);g.rotate(giro);g.scale(s,s);g.fillStyle=cor;g.beginPath();g.arc(0,-26,7,0,7);g.fill();g.beginPath();g.moveTo(-7,-17);g.lineTo(7,-17);g.lineTo(13,26);g.lineTo(-13,26);g.fill();for(const f of[-1,1]){g.beginPath();g.moveTo(f*5,-14);g.quadraticCurveTo(f*24,-44,f*42,-30);g.quadraticCurveTo(f*40,-6,f*16,10);g.quadraticCurveTo(f*14,-4,f*5,-6);g.fill()}g.restore()};
+const bordado=(q,deitado)=>(g,w,h)=>{const cs=['#23408e','#6b2a86','#b3202c','#efe6d2'],b=w/8;for(let i=0;i<8;i++){g.fillStyle=cs[i%4];g.fillRect(i*b,0,b+1,h)}g.fillStyle='rgba(226,178,72,.95)';for(let i=0;i<=8;i++)g.fillRect(i*b-1.5,0,3,h);for(const y of[10,h-16])g.fillRect(0,y,w,5);if(q)for(let i=0;i<4;i++)for(let j=0;j<2;j++)querubim(g,(i+.5)*w/4,h*(j?.74:.3),w/420*1.25,'#efc55f',deitado?-Math.PI/2:0);graos(g,w,h,2600,['#000','#fff'],.09)};
+const mat=(o)=>new T.MeshStandardMaterial(o);
+const M={
+ ouro:mat({color:0xe6ac3c,metalness:.92,roughness:.34,envMapIntensity:1.25}),
+ ouroV:mat({color:0xf0bd52,metalness:.85,roughness:.28,envMapIntensity:1.35}),
+ bronze:mat({color:0xb0682f,metalness:.8,roughness:.42,envMapIntensity:1.1}),
+ prata:mat({color:0xd9dde2,metalness:.9,roughness:.32,envMapIntensity:1.2}),
+ madeira:mat({color:0x8d5c34,roughness:.8}),
+ linho:mat({color:0xfbf6ea,roughness:1,side:T.DoubleSide}),
+ areia:mat({color:0xf0d9ae,roughness:1,map:tela(256,256,(g,w,h)=>{g.fillStyle='#dcbd8a';g.fillRect(0,0,w,h);graos(g,w,h,5200,['#a8854f','#f4e0b4','#c9a66c'],.5)},60,60)}),
+ chama:new T.MeshBasicMaterial({color:0xffa52e}),chamaC:new T.MeshBasicMaterial({color:0xfff0b0}),
+ pao:mat({color:0xd49a4e,roughness:.9}),pele:mat({color:0xb98459,roughness:.8}),agua:mat({color:0x3f86c9,roughness:.08,metalness:.1})
+};
+const somb=(o,a=1,b=1)=>{o.traverse(x=>{if(x.isMesh){x.castShadow=!!a;x.receiveShadow=!!b}});return o};
+const malha=(g,m,x=0,y=0,z=0,pai)=>{const o=new T.Mesh(g,m);o.position.set(x,y,z);if(pai)pai.add(o);return o};
+const caixa=(a,b,d)=>new T.BoxGeometry(a,b,d),cil=(r1,r2,h,n=14)=>new T.CylinderGeometry(r1,r2,h,n);
+const inst=(g,m,L,pai)=>{const o=new T.InstancedMesh(g,m,L.length),d=new T.Object3D();L.forEach(([x,y,z,ry=0,rx=0],i)=>{d.position.set(x,y,z);d.rotation.set(rx,ry,0);d.updateMatrix();o.setMatrixAt(i,d.matrix)});pai.add(o);return o};
+const grupo=id=>{const g=new T.Group();if(id)g.userData.id=id;S.add(g);return g};
+/* pano com pregas: largura no eixo local x, altura em y (de cima para baixo) */
+const pano=(w,h,pregas,amp,aba=0,segX=0)=>{const n=segX||Math.max(8,pregas*6),g=new T.PlaneGeometry(w,h,n,6),p=g.attributes.position;for(let i=0;i<p.count;i++){const u=p.getX(i)/w+.5,k=.5-p.getY(i)/h;p.setZ(i,Math.sin(u*Math.PI*2*pregas)*amp*(.35+.65*k)+aba*k*k)}g.computeVertexNormals();return g};
+
+/* ---- chão, montes e luz ---- */
+const chao=malha(new T.CircleGeometry(190,48),M.areia,0,-.02,0,S);chao.rotation.x=-Math.PI/2;chao.receiveShadow=true;
+const mMonte=mat({color:0xb98f63,roughness:1,flatShading:true});
+for(let i=0;i<20;i++){const a=i/20*Math.PI*2+ale()*.2,r=118+ale()*36,h=12+ale()*24,o=malha(new T.IcosahedronGeometry(1,1),mMonte,Math.cos(a)*r,-2,Math.sin(a)*r,S);o.scale.set(22+ale()*16,h,16+ale()*14);o.rotation.y=ale()*6}
+const sol=new T.DirectionalLight(0xfff0d2,3);sol.position.set(30,46,26);sol.castShadow=true;sol.shadow.mapSize.set(2048,2048);Object.assign(sol.shadow.camera,{left:-30,right:30,top:24,bottom:-24,near:5,far:120});sol.shadow.bias=-.0006;sol.shadow.normalBias=.03;S.add(sol);
+const ceu=new T.HemisphereLight(0xdcecff,0xc9a36b,.9);S.add(ceu);S.fog=new T.Fog(0xcfe0ee,70,210);
+
+/* ---- átrio: 60 colunas, cortinas de linho e porta ---- */
+{const g=grupo('atrio'),P=[];
+ for(let i=0;i<20;i++){P.push([-50+5*i,25],[50-5*i,-25])}for(let i=0;i<10;i++){P.push([50,25-5*i],[-50,-25+5*i])}
+ inst(cil(.055,.065,c(5)),M.madeira,P.map(([x,z])=>[c(x),c(2.5),c(z)]),g);
+ inst(cil(.15,.18,.16),M.bronze,P.map(([x,z])=>[c(x),.08,c(z)]),g);
+ inst(cil(.1,.075,.12),M.prata,P.map(([x,z])=>[c(x),c(5)+.05,c(z)]),g);
+ const h=c(4.75),lado=(w,x,z,ry,n)=>{const o=malha(pano(c(w),h,n,.05),M.linho,c(x),h/2+.08,c(z),g);o.rotation.y=ry};
+ lado(100,0,25,0,40);lado(100,0,-25,0,40);lado(50,-50,0,Math.PI/2,20);lado(15,50,17.5,Math.PI/2,6);lado(15,50,-17.5,Math.PI/2,6);
+ const vara=(w,x,z,ry)=>{const o=malha(cil(.022,.022,c(w),6),M.prata,c(x),c(5)-.02,c(z),g);o.rotation.set(0,ry,Math.PI/2)};
+ vara(100,0,25,0);vara(100,0,-25,0);vara(50,-50,0,Math.PI/2);vara(50,50,0,Math.PI/2);somb(g)}
+const cortinas=[];
+const cortina=(id,w,h,x,y,pregas,q,rep)=>{const g=grupo(id),m=mat({map:tela(512,512,bordado(q),rep,1),roughness:.95,side:T.DoubleSide});
+ for(const f of[-1,1]){const o=malha(pano(w/2,h,pregas,.06),m,x,y,f*w/4,g);o.rotation.y=Math.PI/2;o.userData={f,w};o.castShadow=o.receiveShadow=true;cortinas.push(o)}return g};
+cortina('porta',c(20),c(4.75),c(50)+.09,c(2.4)+.05,7,0,1);
+
+/* ---- altar de bronze e pia ---- */
+{const g=grupo('altar'),a=c(5),h=c(3);g.position.x=c(31);
+ for(const [w,d,x,z] of[[a,.14,0,a/2-.07],[a,.14,0,-a/2+.07],[.14,a,a/2-.07,0],[.14,a,-a/2+.07,0]])malha(caixa(w,h,d),M.bronze,x,h/2,z,g);
+ malha(caixa(a-.2,.06,a-.2),mat({color:0x3a2a20,roughness:1}),0,h*.8,0,g);
+ for(const y of[h*.5,h-.05])for(const [w,d,x,z] of[[a+.1,.05,0,a/2+.02],[a+.1,.05,0,-a/2-.02],[.05,a+.1,a/2+.02,0],[.05,a+.1,-a/2-.02,0]])malha(caixa(w,.09,d),M.bronze,x,y,z,g);
+ for(const x of[-1,1])for(const z of[-1,1]){const o=malha(new T.ConeGeometry(.12,.38,4),M.bronze,x*(a/2-.1),h+.17,z*(a/2-.1),g);o.rotation.y=Math.PI/4}
+ for(const z of[-1,1]){const o=malha(cil(.05,.05,a+1.7,8),M.bronze,0,h*.5,z*(a/2+.13),g);o.rotation.z=Math.PI/2}
+ for(let i=0;i<7;i++){const o=malha(cil(.06,.06,1.5,7),M.madeira,(i-3)*.24,h*.8+.1+(i%2)*.1,0,g);o.rotation.x=Math.PI/2;o.rotation.z=(ale()-.5)*.6}
+ for(let i=0;i<13;i++){const s=.5+ale()*.7,o=malha(new T.ConeGeometry(.16*s,.75*s,7),i%3?M.chama:M.chamaC,(ale()-.5)*1.25,h*.8+.42*s,(ale()-.5)*1.25,g);o.userData.luz=1}
+ somb(g);g.traverse(o=>{if(o.userData.luz)o.castShadow=false})}
+{const g=grupo('pia');g.position.x=c(13);const v=(r,y)=>new T.Vector2(r,y);
+ malha(new T.LatheGeometry([v(0,0),v(.52,0),v(.52,.08),v(.2,.2),v(.14,.5),v(.2,.68),v(.55,.82),v(.72,1.02),v(.74,1.08),v(.68,1.07),v(.6,.95),v(0,.88)],36),M.bronze,0,0,0,g);
+ const o=malha(new T.CircleGeometry(.665,36),M.agua,0,1.03,0,g);o.rotation.x=-Math.PI/2;somb(g)}
+
+/* ---- a tenda: tábuas de ouro, bases de prata, barras ---- */
+{const g=grupo('tenda'),e=.12,L=c(1.5),h=c(10),B=[],K=[],R=[];
+ for(let i=0;i<20;i++){const x=c(-30)+L*(i+.5);for(const s of[-1,1]){B.push([x,h/2,s*(c(5)+e/2)]);for(const d of[-.25,.25])K.push([x+L*d,.09,s*(c(5)+e/2)])}}
+ inst(caixa(L-.006,h,e),M.ouro,B,g);
+ const W=[];for(let i=0;i<6;i++)W.push([c(-30)-e/2,h/2,c(-4.5)+L*(i+.5)]);inst(caixa(e,h,L-.006),M.ouro,W,g);
+ inst(caixa(e,h,c(.5)+e),M.ouro,[-1,1].map(s=>[c(-30)-e/2,h/2,s*(c(4.75)+e/2)]),g);
+ for(let i=0;i<8;i++)for(const d of[-.22,.22])K.push([c(-30)-e/2,.09,c(-5)+c(1.25)*(i+.5)+c(1.25)*d]);
+ inst(caixa(.27,.18,.24),M.prata,K,g);
+ for(const y of[1.7,3.4,5,6.7,8.4]){for(const s of[-1,1]){const o=malha(cil(.035,.035,c(30),8),M.ouroV,c(-15),c(y),s*(c(5)+e+.045),g);o.rotation.z=Math.PI/2;for(let i=1;i<20;i+=3)R.push([c(-30)+L*(i+.5),c(y),s*(c(5)+e+.045),Math.PI/2])}
+  const o=malha(cil(.035,.035,c(10),8),M.ouroV,c(-30)-e-.045,c(y),0,g);o.rotation.x=Math.PI/2}
+ inst(new T.TorusGeometry(.055,.014,6,14),M.ouroV,R,g);
+ const col=(x,zs,base)=>{inst(cil(.09,.1,c(9.6),16),M.ouro,zs.map(z=>[c(x),c(4.8),c(z)]),g);inst(cil(.17,.12,.18,16),M.ouroV,zs.map(z=>[c(x),c(9.6)+.08,c(z)]),g);inst(caixa(.34,.2,.34),base,zs.map(z=>[c(x),.1,c(z)]),g)};
+ col(-.35,[-4.4,-2.2,0,2.2,4.4],M.bronze);col(-20.3,[-3.9,-1.3,1.3,3.9],M.prata);
+ const piso=malha(new T.PlaneGeometry(c(30),c(10)),mat({color:0xd2b07a,roughness:1}),c(-15),.004,0,g);piso.rotation.x=-Math.PI/2;somb(g)}
+cortina('tenda',c(9.7),c(9.4),.02,c(4.8),5,0,.6);cortina('veu',c(9.8),c(9.5),c(-20)+.02,c(4.85),5,1,.6);
+
+/* ---- as quatro coberturas ---- */
+const capas=[];
+{const e=.12,couro=(base,cs)=>tela(256,256,(g,w,h)=>{g.fillStyle=base;g.fillRect(0,0,w,h);for(let i=0;i<4;i++)for(let j=0;j<4;j++){g.fillStyle=cs[(i*3+j)%cs.length];g.globalAlpha=.55;g.beginPath();g.ellipse(i*64+32,j*64+32,31,29,ale(),0,7);g.fill();g.globalAlpha=.5;g.strokeStyle='#2b1710';g.lineWidth=1.4;g.stroke()}g.globalAlpha=1;graos(g,w,h,1800,['#000','#fff'],.12)},1,1);
+ const D=[ /* afastamento, altura dos lados, abertura embaixo, material, frente */
+  [.5,c(9.9),.75,couro('#7b5a43',['#8d6a50','#6b4c38','#94735a']),.5],
+  [.42,c(9.9),.6,couro('#9c2a22',['#b2352a','#84211b','#a8322a']),.4],
+  [.34,c(10),.12,tela(256,256,(g,w,h)=>{g.fillStyle='#4a3d36';g.fillRect(0,0,w,h);for(let x=0;x<w;x+=3){g.fillStyle=ale()>.5?'#5d4e45':'#382d28';g.fillRect(x,0,2,h)}g.fillStyle='#2a211d';g.fillRect(0,0,3,h);graos(g,w,h,2000,['#000','#c9b8a6'],.2)}),.3],
+  [.26,c(9),.06,tela(512,512,bordado(1)),.02]];
+ const TETO=tela(512,512,bordado(1,1));
+ D.forEach(([a,h,aba,tx,fr],i)=>{const g=grupo('tenda');tx.repeat.set(1,1);
+  const mk=(rx,ry,outra)=>{const t=(outra||tx).clone();t.repeat.set(rx,ry);t.needsUpdate=true;return mat({map:t,roughness:.95,side:T.DoubleSide,transparent:true})};
+  const w=c(30)+a+e+fr,x0=(fr-(c(30)+a+e))/2+0,z=c(5)+a,y=c(10)+a-.18,r=i===3?[4,1.2]:[w/2.4,h/2.4];
+  const top=malha(new T.PlaneGeometry(w,z*2,1,1),mk(r[0],i===3?1.5:z*2/2.4,i===3&&TETO),x0,y,0,g);top.rotation.x=-Math.PI/2;
+  for(const s of[-1,1]){const o=malha(pano(w,h,11,.035,aba),mk(...r),x0,y-h/2,s*z,g);if(s<0)o.rotation.y=Math.PI}
+  const f=malha(pano(z*2,Math.min(h,y-.05),4,.035,aba),mk(i===3?1.4:z*2/2.4,r[1]),x0-w/2,y-Math.min(h,y-.05)/2,0,g);f.rotation.y=-Math.PI/2;
+  if(i===2){const o=malha(pano(z*2,c(2),4,.03),mk(2,.5),x0+w/2+.01,y-c(1),0,g);o.rotation.y=Math.PI/2}
+  somb(g);g.userData.capa=i;capas.push(g)})}
+
+/* ---- mesa, candelabro, altar de incenso e arca ---- */
+{const g=grupo('mesa');g.position.set(c(-10),0,c(-3.4));const w=c(2),d=c(1),h=c(1.5);
+ malha(caixa(w,.045,d),M.ouro,0,h-.022,0,g);malha(caixa(w-.06,.075,d-.06),M.ouroV,0,h-.09,0,g);
+ for(const x of[-1,1])for(const z of[-1,1]){malha(caixa(.05,h-.05,.05),M.ouro,x*(w/2-.05),(h-.05)/2,z*(d/2-.05),g)}
+ for(const [a,b,x,z] of[[w,.02,0,d/2],[w,.02,0,-d/2],[.02,d,w/2,0],[.02,d,-w/2,0]])malha(caixa(a,.05,b),M.ouroV,x,h+.01,z,g);
+ for(const s of[-1,1]){const o=malha(cil(.02,.02,w+.7,8),M.ouroV,0,h*.72,s*(d/2+.035),g);o.rotation.z=Math.PI/2}
+ inst(cil(.17,.17,.045,20),M.pao,Array.from({length:12},(_,i)=>[(i%2?1:-1)*.21,h+.03+Math.floor(i/2)*.05,0]),g);somb(g)}
+const lamp=new T.PointLight(0xffb45a,2.2,9,1.6);
+{const g=grupo('candelabro');g.position.set(c(-10),0,c(3.4));const H=1.3,V=(x,y)=>new T.Vector3(x,y,0),bot=[],luz=[];
+ malha(cil(.05,.2,.16,20),M.ouroV,0,.08,0,g);malha(cil(.022,.026,H-.1,12),M.ouroV,0,H/2+.03,0,g);
+ for(const r of[.17,.34,.51]){const pts=[];for(let i=0;i<=24;i++){const a=Math.PI*(1+i/24);pts.push(V(Math.cos(a)*r,H+Math.sin(a)*r))}
+  malha(new T.TubeGeometry(new T.CatmullRomCurve3(pts),40,.017,8),M.ouroV,0,0,0,g);
+  for(const a of[1.13,1.24,1.36,1.64,1.76,1.87])bot.push([Math.cos(Math.PI*a)*r,H+Math.sin(Math.PI*a)*r,0]);luz.push(-r,r)}
+ luz.push(0);[.42,.62,.8,.98].forEach(y=>bot.push([0,y,0]));
+ inst(new T.SphereGeometry(.032,10,8),M.ouroV,bot,g);inst(cil(.05,.025,.05,14),M.ouroV,luz.map(x=>[x,H+.02,0]),g);
+ const f=inst(new T.SphereGeometry(.02,10,8),M.chama,luz.map(x=>[x,H+.085,0]),g),q=inst(new T.ConeGeometry(.018,.06,8),M.chamaC,luz.map(x=>[x,H+.12,0]),g);
+ somb(g);f.castShadow=q.castShadow=false;lamp.position.set(0,H+.35,-.9);g.add(lamp)}
+{const g=grupo('incenso');g.position.x=c(-17.5);const a=c(1),h=c(2);
+ malha(caixa(a,h,a),M.ouro,0,h/2,0,g);for(const [w,d,x,z] of[[a+.06,.03,0,a/2],[a+.06,.03,0,-a/2],[.03,a+.06,a/2,0],[.03,a+.06,-a/2,0]])malha(caixa(w,.06,d),M.ouroV,x,h-.02,z,g);
+ for(const x of[-1,1])for(const z of[-1,1]){const o=malha(new T.ConeGeometry(.04,.12,4),M.ouroV,x*(a/2-.03),h+.06,z*(a/2-.03),g);o.rotation.y=Math.PI/4}
+ for(const s of[-1,1]){const o=malha(cil(.018,.018,a+.7,8),M.ouroV,0,h*.86,s*(a/2+.035),g);o.rotation.z=Math.PI/2}
+ malha(new T.SphereGeometry(.1,14,8,0,7,0,1.2),mat({color:0x6b2a12,emissive:0xff5a1e,emissiveIntensity:.8}),0,h-.02,0,g);somb(g)}
+{const g=grupo('arca');g.position.x=c(-25);const w=c(1.5),L=c(2.5),h=c(1.5);
+ malha(caixa(w,h-.06,L),M.ouro,0,h/2+.03,0,g);malha(caixa(w-.12,h-.26,L+.012),M.ouroV,0,h/2+.02,0,g);malha(caixa(w+.012,h-.26,L-.14),M.ouroV,0,h/2+.02,0,g);
+ malha(caixa(w+.05,.05,L+.05),M.ouroV,0,h+.02,0,g);for(const x of[-1,1])for(const z of[-1,1])malha(caixa(.09,.07,.09),M.ouroV,x*(w/2-.03),.035,z*(L/2-.03),g);
+ for(const s of[-1,1]){const o=malha(cil(.028,.028,L+1.3,10),M.ouro,s*(w/2+.05),.16,0,g);o.rotation.x=Math.PI/2;for(const z of[-1,1])malha(new T.TorusGeometry(.045,.013,8,16),M.ouroV,s*(w/2+.05),.16,z*(L/2-.1),g)}
+ const v=(r,y)=>new T.Vector2(r,y),corpo=new T.LatheGeometry([v(0,0),v(.105,0),v(.1,.08),v(.07,.22),v(.055,.28),v(.03,.31),v(0,.32)],18);
+ const asa=new T.Shape();asa.moveTo(0,.2);asa.quadraticCurveTo(.02,.44,.2,.47);asa.quadraticCurveTo(.36,.48,.47,.36);asa.lineTo(.4,.37);asa.lineTo(.41,.31);asa.lineTo(.32,.33);asa.lineTo(.32,.27);asa.lineTo(.23,.29);asa.lineTo(.22,.22);asa.lineTo(.13,.24);asa.quadraticCurveTo(.06,.2,0,.14);
+ const gA=new T.ExtrudeGeometry(asa,{depth:.014,bevelEnabled:true,bevelSize:.005,bevelThickness:.005,bevelSegments:2,curveSegments:14});
+ for(const s of[-1,1]){const q=new T.Group();q.position.set(0,h+.045,s*(L/2-.11));q.rotation.y=s>0?Math.PI/2:-Math.PI/2;g.add(q);
+  malha(corpo,M.ouroV,0,0,0,q);malha(new T.SphereGeometry(.05,16,12),M.ouroV,.03,.345,0,q);
+  for(const k of[-1,1]){const o=malha(gA,M.ouroV,-.03,0,k*.075-.007,q);o.rotation.x=k*.16;o.scale.set(.93,.93,1)}}
+ somb(g)}
+
+/* ---- pessoas de 1,70 m, para dar a escala ---- */
+const gente=grupo('');
+{const v=(r,y)=>new T.Vector2(r,y),t=new T.LatheGeometry([v(0,.02),v(.25,.02),v(.23,.5),v(.17,1),v(.2,1.32),v(.16,1.42),v(.06,1.47),v(0,1.48)],20);
+ [[36,5.5,0xf6f0e2,2.4],[24,-6,0x9c6b43,.4],[44,2.5,0x4f7698,-1.5],[6,7,0xb9a06d,1],[42,14,0x7c5a86,3],[-6,-14,0x5d7f5a,0]].forEach(([x,z,cor,ry])=>{const g=new T.Group(),m=mat({color:cor,roughness:.95});g.position.set(c(x),0,c(z));g.rotation.y=ry;gente.add(g);
+  malha(t,m,0,0,0,g);malha(new T.SphereGeometry(.115,18,14),M.pele,0,1.58,0,g);const l=malha(new T.SphereGeometry(.13,18,12,0,7,0,1.75),m,0,1.6,-.015,g);l.scale.set(1,1.05,1.08);
+  for(const s of[-1,1]){const b=malha(cil(.05,.075,.62,10),m,s*.225,1.06,.03,g);b.rotation.z=s*.17}
+  const f=malha(cil(.188,.188,.05,20),M.madeira,0,1.02,0,g);f.scale.z=1});somb(gente)}
+
+/* ---- controles ---- */
+const ctl=new T.OrbitControls(cam,ren.domElement);ctl.enableDamping=true;ctl.dampingFactor=.09;ctl.maxPolarAngle=1.53;ctl.zoomSpeed=.9;
+let vista='fora',peca='',nCapas=0,abertas=0,voo=null,sujo=6,alvoCap=[0,0,0,0],valCap=[0,0,0,0],valCort=0,girando=!matchMedia('(prefers-reduced-motion:reduce)').matches;
+const pede=(n=2)=>{sujo=Math.max(sujo,n)};
+const V3=a=>new T.Vector3(c(a[0]),c(a[1]),c(a[2]));
+const longe=()=>{const a=cam.aspect;return a<1.35?Math.min(2,1.35/a)**.85:1};
+const FORA=()=>cam.aspect<1.15?V3([92,50,34]).multiplyScalar(Math.max(1,.86/cam.aspect)**.7):V3([66,40,60]).multiplyScalar(longe());
+const ALVO=()=>V3(cam.aspect<1.15?[2,1,-5]:[0,1,0]);
+function modo(d){ /* dentro: a pessoa fica parada e olha em volta */
+ ctl.enablePan=!d;ctl.enableZoom=!d;ctl.rotateSpeed=d?-.32:.75;ctl.minDistance=d?.01:.9;ctl.maxDistance=d?1:78;ctl.maxPolarAngle=d?2.5:1.53}
+function voa(p,t,ms=950){voo={p0:cam.position.clone(),t0:ctl.target.clone(),p1:p,t1:t,i:performance.now(),ms};pede()}
+function ver(v){vista=v;peca='';para();modo(v==='dentro');
+ if(v==='fora')voa(FORA(),ALVO());
+ if(v==='cima')voa(cam.aspect<1.15?new T.Vector3(c(4)+.6,c(Math.max(126,100/cam.aspect)),.01):new T.Vector3(.01,c(80)*Math.max(1,1.7/cam.aspect),.6),V3([cam.aspect<1.15?4:0,0,0]));
+ if(v==='dentro')entra();
+ marca();mostra()}
+function entra(){const a=abertas,p=V3(a?[-18.7,3.8,.1]:[-2.2,3.6,.5]);voa(p,p.clone().add(a?new T.Vector3(-.3,-.105,0):new T.Vector3(-.3,-.022,-.02)),a?1700:950)}
+function escolhe(id){const q=PECAS[id];if(!q)return;para();peca=id;
+ if(q.dentro){if(vista!=='dentro'||nCapas<4)capa(4)}
+ vista='';modo(false);const t=V3(q.pa),p=V3(q.de),k=q.dentro?1:Math.min(q.k||9,longe());voa(t.clone().add(p.sub(t).multiplyScalar(k)),t);
+ if(id==='arca'||id==='veu')cort(0);marca();mostra()}
+const para=()=>{girando=false};
+function capa(n){nCapas=n;$('cob').value=n;$('cob').style.setProperty('--p',n*25+'%');$('cob').setAttribute('aria-valuetext',CAPAS[n]);alvoCap=alvoCap.map((_,i)=>i<n?1:0);$('cob-t').textContent=CAPAS[n];pede()}
+function cort(a){abertas=a;$('b-cort').setAttribute('aria-pressed',!!a);$('b-cort').textContent=a?'Fechar cortinas':'Abrir cortinas';pede()}
+function marca(){document.querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===vista));document.querySelectorAll('[data-p]').forEach(b=>{const s=b.dataset.p===peca;b.setAttribute('aria-pressed',s);if(s&&b.parentElement.id==='pecas')b.parentElement.scrollTo({left:b.offsetLeft-b.parentElement.offsetLeft-60,behavior:'smooth'})})}
+function mostra(){const q=PECAS[peca],e=(t,k,x)=>{const o=document.createElement(t);if(k)o.className=k;o.textContent=x;return o},i=$('info');i.replaceChildren();i.scrollTop=0;
+ if(!q){i.append(e('h2','',vista!=='dentro'?'Gire com o dedo':abertas?'Você está diante da arca':'Você está dentro da tenda'),e('p','rec',vista==='dentro'&&abertas?'Além do véu ficava a arca. O sumo sacerdote entrava ali uma vez por ano (Levítico 16:34 e Hebreus 9:7). Arraste para olhar em volta.':vista==='dentro'?'Arraste para olhar em volta. A mesa fica à direita, o candelabro à esquerda e o véu ao fundo. Toque em Abrir cortinas para ver a arca.':'Aproxime com dois dedos e toque numa peça para ver a medida e o versículo. A barra acima tira as coberturas, uma por vez.'),e('p','rec','Medidas em comprimento x largura x altura. O modelo usa o côvado de 44,5 cm. As pessoas têm 1,70 m, com roupas ilustrativas.'));return}
+ i.append(e('h2','',q.n),e('p','md',q.m),e('cite','','Êxodo '+q.v+' · '+TRAD),e('blockquote','',VERSOS[q.v]),e('p','rec',q.r));if(KJA&&APP.credito)i.append(e('p','kcr',APP.credito))}
+
+$('pecas').innerHTML=Object.entries(PECAS).map(([k,q])=>`<button data-p="${k}" aria-pressed="false">${q.n}</button>`).join('');
+$('nomes').innerHTML=Object.entries(PECAS).map(([k,q])=>`<button data-p="${k}" tabindex="-1">${q.n}</button>`).join('');
+document.addEventListener('click',e=>{const p=e.target.closest('[data-p]'),v=e.target.closest('[data-v]');if(p)escolhe(p.dataset.p);if(v)ver(v.dataset.v)});
+$('cob').addEventListener('input',e=>{para();capa(+e.target.value)});
+let nomes=1;$('b-nomes').onclick=e=>{nomes=!nomes;e.currentTarget.setAttribute('aria-pressed',!!nomes);pede()};
+$('b-gente').onclick=e=>{gente.visible=!gente.visible;e.currentTarget.setAttribute('aria-pressed',gente.visible);ren.shadowMap.needsUpdate=true;pede()};
+$('b-cort').onclick=()=>{cort(abertas?0:1);if(vista==='dentro'){entra();mostra()}};
+
+/* tocar numa peça da cena */
+const raio=new T.Raycaster();let toque=null;
+ren.domElement.addEventListener('pointerdown',e=>{para();voo=null;toque=toque?{x:1e9,y:0}:{x:e.clientX,y:e.clientY};pede()});
+addEventListener('pointerup',e=>{const t=toque;toque=null;if(!t||e.target!==ren.domElement||Math.hypot(e.clientX-t.x,e.clientY-t.y)>7)return;
+ const r=ren.domElement.getBoundingClientRect();raio.setFromCamera(new T.Vector2((e.clientX-r.left)/r.width*2-1,1-(e.clientY-r.top)/r.height*2),cam);
+ for(const h of raio.intersectObjects(S.children,true)){let o=h.object,vi=true;for(let k=o;k;k=k.parent)if(!k.visible)vi=false;if(!vi)continue;while(o&&!o.userData.id)o=o.parent;if(o)escolhe(o.userData.id);break}});
+addEventListener('pointercancel',()=>{toque=null});ctl.addEventListener('change',()=>pede(3));
+
+/* tema: dia no claro, fim de tarde no escuro */
+function tema(){const d=document.documentElement.dataset.theme||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'),n=d==='dark',k=new T.Color(n?0x54446a:0xcfe0ee);S.background=k;S.fog.color=k;sol.color.set(n?0xffb27a:0xfff0d2);sol.intensity=n?2:3;sol.position.set(n?44:30,n?26:46,26);ceu.intensity=n?.5:.75;S.environmentIntensity=n?.45:.55;ren.toneMappingExposure=n?.95:1;ren.shadowMap.needsUpdate=true;pede()}
+new MutationObserver(tema).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});matchMedia('(prefers-color-scheme:dark)').addEventListener('change',tema);
+
+const tam=()=>{const w=cena.clientWidth,h=cena.clientHeight;if(!w||!h)return;ren.setSize(w,h,false);cam.aspect=w/h;cam.fov=w<h?56:46;cam.updateProjectionMatrix();pede(3)};
+const ro=new ResizeObserver(tam);ro.observe(cena);
+
+/* nomes por cima da cena, sem um cobrir o outro */
+const tapa=a=>{const p=V3(a),q=cam.position,alt=c(10);
+ for(const [k,v] of[['z',c(5)],['z',-c(5)],['x',c(-30)],['x',0]]){const d=q[k]-p[k];if(Math.abs(d)<1e-6)continue;const u=(v-p[k])/d;if(u<=0||u>=1)continue;const o=k==='z'?'x':'z',w=p[o]+(q[o]-p[o])*u,y=p.y+(q.y-p.y)*u;if(y<alt&&(k==='z'?w>c(-30)&&w<0:Math.abs(w)<c(5)))return true}return false};
+const pv=new T.Vector3(),bots=[...$('nomes').children];
+function rotula(){const w=cena.clientWidth,h=cena.clientHeight,U=[],dentro=vista==='dentro',aberta=nCapas===4;
+ const L=bots.map(b=>{const id=b.dataset.p,q=PECAS[id];let on=nomes&&!voo&&(q.dentro?(dentro?id!=='arca'||abertas:aberta&&!tapa(q.p)):!dentro);if(peca&&PECAS[peca].dentro&&!q.dentro)on=false;pv.copy(V3(q.p)).project(cam);if(pv.z>1||Math.abs(pv.x)>.98||pv.y>.96||pv.y<-.9)on=false;return {b,on,x:(pv.x+1)/2*w,y:(1-pv.y)/2*h,z:pv.z,s:id===peca}}).sort((a,b)=>b.s-a.s||a.z-b.z);
+ for(const l of L){const lw=l.b.offsetWidth||80,lh=30,R=[l.x-lw/2,l.y-lh-8,l.x+lw/2,l.y];if(l.on&&(!APP&&R[1]<62&&R[0]<175||R[2]>w-128&&R[1]<160||R[3]>h-62&&R[0]<300||R[0]<4||R[2]>w-4||R[1]<4))l.on=false;if(l.on&&U.some(u=>R[0]<u[2]+4&&R[2]>u[0]-4&&R[1]<u[3]+4&&R[3]>u[1]-4))l.on=false;l.b.style.visibility=l.on?'visible':'hidden';if(l.on){U.push(R);l.b.style.transform=`translate(${Math.round(R[0])}px,${Math.round(R[1])}px)`}}}
+
+ren.shadowMap.autoUpdate=false;
+/* celular simples: se os quadros seguidos demoram, baixa a nitidez e depois as sombras */
+let nivel=0,soma=0,conta=0,seguido=false;
+function ritmo(ms){if(ms>400){soma=conta=0;return}soma+=ms;if(++conta<20)return;const m=soma/conta;soma=conta=0;if(m<42||nivel>2)return;nivel++;
+ if(nivel<3)ren.setPixelRatio(Math.min(devicePixelRatio||1,nivel===1?1.4:1));else{sol.castShadow=false}tam()}
+ren.domElement.addEventListener('webglcontextrestored',()=>location.reload());
+window.fim3d=()=>{fechado=true;ren.setAnimationLoop(null);ren.dispose();ren.forceContextLoss()};let fechado=false;
+let ant=performance.now();
+function quadro(t){if(fechado)return;requestAnimationFrame(quadro);const real=t-ant,dt=Math.min(.05,real/1000);ant=t;
+ if(girando&&!voo){const a=dt*.13,x=cam.position.x-ctl.target.x,z=cam.position.z-ctl.target.z;cam.position.x=ctl.target.x+x*Math.cos(a)-z*Math.sin(a);cam.position.z=ctl.target.z+x*Math.sin(a)+z*Math.cos(a);pede()}
+ if(voo){const k=Math.min(1,(t-voo.i)/voo.ms),e=k<.5?4*k*k*k:1-(-2*k+2)**3/2;cam.position.lerpVectors(voo.p0,voo.p1,e);ctl.target.lerpVectors(voo.t0,voo.t1,e);if(k===1)voo=null;pede(3)}
+ let mexe=0;
+ capas.forEach((g,i)=>{const d=alvoCap[i]-valCap[i];if(Math.abs(d)>.001){valCap[i]+=Math.sign(d)*Math.min(Math.abs(d),dt*2.2);const v=valCap[i],e=v*v*(3-2*v);g.position.y=e*5;g.visible=v<.995;g.traverse(o=>{if(o.isMesh)o.material.opacity=1-e});mexe=1}});
+ {const d=abertas-valCort;if(Math.abs(d)>.001){valCort+=Math.sign(d)*Math.min(Math.abs(d),dt*1.8);const v=valCort*valCort*(3-2*valCort);cortinas.forEach(o=>{const w=o.userData.w,k=1-v*.8;o.scale.x=k;o.position.z=o.userData.f*(w/2-w/4*k)});mexe=1}}
+ if(mexe){ren.shadowMap.needsUpdate=true;pede(3)}
+ if(ctl.update())pede(3);
+ if(sujo>0){sujo--;if(seguido)ritmo(real);seguido=true;ren.render(S,cam);rotula()}else{seguido=false;soma=conta=0}}
+
+tam();tema();capa(0);cort(0);ctl.target.copy(ALVO());cam.position.copy(FORA());modo(false);marca();mostra();
+$('aviso').remove();requestAnimationFrame(quadro);if(APP)requestAnimationFrame(()=>requestAnimationFrame(()=>APP.pronto()));
+addEventListener('keydown',e=>{if(e.key==='Escape'&&APP)APP.fecha()});
+for(const g of['gesturestart','gesturechange'])document.addEventListener(g,e=>e.preventDefault(),{passive:false});
+
+if(APP&&APP.peca)escolhe(APP.peca);
+}
+</script>
+</body></html>
