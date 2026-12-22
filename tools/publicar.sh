@@ -13,7 +13,7 @@ assert n==1,'APP_V não encontrado';open('index.html','w',encoding='utf-8').writ
 # arquivos comuns das páginas em 3D: a versão muda junto, para ninguém ficar com o antigo
 import glob
 for p in glob.glob('3d/*.html'):
-    h=open(p,encoding='utf-8').read();h2=re.sub(r'((?:base\.css|base\.js|bichos\.js|gente\.js)\?v=)\w+',r'\g<1>'+v,h)
+    h=open(p,encoding='utf-8').read();h2=re.sub(r'((?:base\.css|base\.js|bichos\.js|gente\.js|figura\.js|relevo\.js)\?v=)\w+',r'\g<1>'+v,h)
     if h2!=h:open(p,'w',encoding='utf-8').write(h2)
 PY
 python3 -c "

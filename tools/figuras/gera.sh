@@ -1,0 +1,12 @@
+#!/bin/bash
+# gera.sh <pasta de trabalho> <figura> : esculpe a figura e grava <pasta>/<figura>.bin; depois copiar para 3d/<figura>.bin
+# A pasta fica fora do repositório e precisa do meshoptimizer: npm i --prefix <pasta> meshoptimizer
+set -e
+A="$(cd "$(dirname "$0")" && pwd)"; D="${1:?pasta de trabalho}"; q="${2:?figura}"; mkdir -p "$D"; cp "$A"/simp.mjs "$A"/../personagens/web/empac.mjs "$D"/; cd "$D"
+P='{"cabeca":0.45,"cabelo":0.9,"barba":0.6,"trancas":0.8,"sobr":0.6,"cilios":0.5,"pisca":0.5,"piscac":0.5,"bracoD":0.7,"bracoE":0.7,"pernaD":0.9,"pernaE":0.9}'; ERRO=.0014; ESC=.9
+[ "$q" = jovem ] && P='{"cabeca":0.45,"cabelo":0.9,"sobr":0.6,"cilios":0.5,"pisca":0.5,"piscac":0.5,"bracoD":0.8,"bracoE":0.8,"pernaD":0.9,"pernaE":0.9}'
+[ "$q" = cama ] && { P='{"pata":0.6,"colchao":1.2,"travesseiro":0.8,"manta":0.9,"sarc":0.9,"tampa":0.9,"dolmen":2.2,"lata":0.9,"rodas":1.0}'; ERRO=.0016; ESC=1.0; }
+g++ -O3 -march=native -ffast-math -fopenmp -std=c++17 -w "$A"/*.cpp "$A/../personagens/moises.cpp" -o esc
+./esc "$q" "$q.w.bin" $ESC "" "$q.json" 2>/dev/null
+node simp.mjs "$q.w.bin" "$q.s.bin" $ERRO "$P" | tail -1
+./esc "$q" "$q.p.bin" 1 --pinta "$q.s.bin"; node empac.mjs "$q.p.bin" "$q.bin" "$q.json"; rm -f "$q".[wsp].bin

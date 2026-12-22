@@ -2,6 +2,16 @@
 
 Registro das mudanças já publicadas, por data. O guia de trabalho fica em `CLAUDE.md`; aqui fica o que já foi feito, para consulta. Cada nova publicação com mudança visível acrescenta uma entrada aqui e um item em `NOVIDADES` no index.html.
 
+## Atualização de 22/12/2026 (cama de Ogue em 3D), sem mudança no Firestore
+
+- Pedido do Roger: 16ª ilustração em 3D e a segunda das oito com ressalvas, página `3d/cama-ogue.html`.
+- A cama tem 9 x 4 côvados (4,0 x 1,8 m) num salão em Rabá. A barra troca entre as leituras dos estudiosos: toda de ferro, madeira com ferro, sarcófago de pedra (leitura da KJA) e dólmen.
+- "Medir": um homem conta os côvados com o antebraço, 9 de comprimento e 4 de largura. "Comparar": pessoa de 1,70 m deitada, cama king size, boneco de barro com a altura de Golias (2,9 m) e carro compacto sem marca. "Ao lado dela": a vista de uma pessoa em pé.
+- "O reino de Basã": mapa em relevo com a campanha de Deuteronômio 3 em cinco momentos (reino, caminho de Israel, batalha em Edrei, sessenta cidades, terra repartida).
+- Ogue não é desenhado, porque o texto não diz a altura dele. Marcado como desenho ou incerto: forma e altura da cama, salão, posição da maioria das cidades, traçado do caminho e limites das tribos. A cama do templo de Marduque, com as mesmas medidas, vem da tabuinha de Esagila (oracc.museum.upenn.edu/btto/Q007970).
+- Novas peças comuns: `3d/figura.js` (pessoas esculpidas que dobram braços, pernas e tronco) e `3d/relevo.js` (mapa em relevo). Fontes das esculturas em `tools/figuras`.
+- A biblioteca `3d/three-0.188.0.js` ganhou mais seis partes; as outras 15 páginas foram abertas com ela, sem erro. Novidade `n20261222co`. Testado no navegador simulado; falta conferir em aparelho de verdade.
+
 ## Atualização de 22/12/2026 (vestes do sumo sacerdote em 3D), sem mudança no Firestore
 
 - Pedido do Roger: 15ª ilustração em 3D e a primeira das oito com ressalvas, página `3d/vestes.html` (ilustração `sumo-sacerdote`).
