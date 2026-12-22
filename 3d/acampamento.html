@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<title>O acampamento das tribos em 3D · Connect in God</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Literata:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="base.css?v=20261222043145">
+<script src="base.js?v=20261222043145"></script>
+</head><body>
+<main id="cena"><div id="aviso">Montando o acampamento...</div></main>
+<script src="three-0.188.0.js?v=2" onerror="falhou('rede')"></script>
+<script src="bichos.js?v=20261222043145" onerror="falhou('rede')"></script>
+<script>
+if(window.THREE&&window.bichos){
+/* Eixos: +x é o leste (a entrada do tabernáculo), +z é o sul, y é a altura. Tabernáculo no tamanho real; o acampamento é um esquema. */
+const VERSOS={
+ "1:53": "Mas os levitas assentarão as suas ao redor do tabernáculo do testemunho, e não haverá ira sobre a congregação dos filhos de Israel: e os levitas terão a guarda do tabernáculo do testemunho.",
+ "2:4": "Seu exército, com os contados deles, setenta e quatro mil e seiscentos.",
+ "2:6": "E seu exército, com seus contados, cinquenta e quatro mil e quatrocentos:",
+ "2:8": "E seu exército, com seus contados, cinquenta e sete mil e quatrocentos.",
+ "2:9": "Todos os contados no exército de Judá, cento e oitenta e seis mil e quatrocentos, por seus esquadrões, irão diante.",
+ "2:11": "E seu exército, seus contados, quarenta e seis mil e quinhentos.",
+ "2:13": "E seu exército, com os contados deles, cinquenta e nove mil e trezentos:",
+ "2:15": "E seu exército, com os contados deles, quarenta e cinco mil seiscentos e cinquenta.",
+ "2:16": "Todos os contados no exército de Rúben, cento cinquenta e um mil quatrocentos e cinquenta, por seus esquadrões, irão na segunda posição.",
+ "2:17": "Logo irá o tabernáculo do testemunho, o acampamento dos levitas em meio dos exércitos: da maneira que assentam o acampamento, assim caminharão, cada um em seu lugar, junto a suas bandeiras.",
+ "2:19": "E seu exército, com os contados deles, quarenta mil e quinhentos.",
+ "2:21": "E seu exército, com os contados deles, trinta e dois mil e duzentos:",
+ "2:23": "E seu exército, com os contados deles, trinta e cinco mil e quatrocentos.",
+ "2:24": "Todos os contados no exército de Efraim, cento e oito mil e cem, por seus esquadrões, irão na terceira posição.",
+ "2:26": "E seu exército, com os contados deles, sessenta e dois mil e setecentos.",
+ "2:28": "E seu exército, com os contados deles, quarenta e um mil e quinhentos:",
+ "2:30": "E seu exército, com os contados deles, cinquenta e três mil e quatrocentos.",
+ "2:31": "Todos os contados no exército de Dã, cento cinquenta e sete mil e seiscentos: irão os últimos atrás de suas bandeiras.",
+ "2:32": "Estes são os contados dos filhos de Israel, pelas casas de seus pais: todos os contados por exércitos, por seus esquadrões, seiscentos três mil quinhentos e cinquenta.",
+ "2:34": "E fizeram os filhos de Israel conforme todas as coisas que o SENHOR mandou a Moisés; assim assentaram o acampamento por suas bandeiras, e assim marcharam cada um por suas famílias, segundo as casas de seus pais.",
+ "3:23": "As famílias de Gérson assentarão suas tendas à retaguarda do tabernáculo, ao ocidente;",
+ "3:29": "As famílias dos filhos de Coate acamparão ao lado do tabernáculo, ao sul;",
+ "3:35": "E o chefe da casa do pai das famílias de Merari, Zuriel filho de Abiail: acamparão ao lado do tabernáculo, ao norte.",
+ "3:38": "E os que acamparão diante do tabernáculo ao oriente, diante do tabernáculo do testemunho ao levante, serão Moisés, e Arão e seus filhos, tendo a guarda do santuário em lugar dos filhos de Israel: e o estranho que se aproximar, morrerá.",
+ "9:16": "Assim era continuamente: a nuvem o cobria, e de noite a aparência de fogo."
+};
+/* id, nome, homens contados, versículo, lado (0 leste, 1 sul, 2 oeste, 3 norte), lugar no lado, cor (só para separar as tribos) */
+const TRIBOS=[['juda','Judá',74600,'2:4',0,0,'#c0392b'],['issacar','Issacar',54400,'2:6',0,-1,'#d9763a'],['zebulom','Zebulom',57400,'2:8',0,1,'#e3b04b'],
+ ['ruben','Rúben',46500,'2:11',1,0,'#2f6fae'],['simeao','Simeão',59300,'2:13',1,-1,'#4aa3b5'],['gade','Gade',45650,'2:15',1,1,'#5c6bb8'],
+ ['efraim','Efraim',40500,'2:19',2,0,'#3f8f5a'],['manasses','Manassés',32200,'2:21',2,-1,'#8aa83c'],['benjamim','Benjamim',35400,'2:23',2,1,'#2f9c8f'],
+ ['da','Dã',62700,'2:26',3,0,'#7d4a9c'],['aser','Aser',41500,'2:28',3,-1,'#b0568f'],['naftali','Naftali',53400,'2:30',3,1,'#a08ad0']].map(([id,n,q,v,l,p,cor])=>({id,n,q,v,l,p,cor,t:Math.round(q/500)}));
+const mil=n=>String(n).replace(/\B(?=(\d{3})+$)/g,'.');
+const LADOS=['a leste','ao sul','a oeste','ao norte'];
+const E0=128,PASSO=7,COLS=10,LARG=PASSO*COLS+7,VAO=LARG+9;  /* começo dos blocos, espaço entre tendas, largura de cada bloco */
+const noLado=(l,u,v)=>l===0?[E0+v,u]:l===1?[-u,E0+v]:l===2?[-E0-v,-u]:[u,-E0-v];
+const fundo=t=>Math.ceil(t.t/COLS)*PASSO;
+const meioDe=t=>noLado(t.l,t.p*VAO,fundo(t)/2);
+const PECAS={
+ geral:{n:'Todo o acampamento',m:'603.550 homens, de 20 anos para cima',v:'2:32',r:'O texto diz de que lado ficava cada tribo, mas não dá a forma, o tamanho nem as distâncias. No modelo, cada tenda vale por 500 homens contados. As cores só servem para separar as tribos.',de:[330,265,330],pa:[26,-10,26],k:1.13},
+ leste:{n:'Leste: Judá',m:'Judá, Issacar e Zebulom · 186.400 homens',v:'2:9',r:'Era o maior grupo, em frente da entrada, e o primeiro a marchar. Judá é a tribo de Davi e de Jesus.',de:[400,120,150],pa:[165,0,0],k:1.25},
+ sul:{n:'Sul: Rúben',m:'Rúben, Simeão e Gade · 151.450 homens',v:'2:16',r:'Era o segundo grupo na marcha.',de:[130,120,390],pa:[0,0,160],k:1.25},
+ oeste:{n:'Oeste: Efraim',m:'Efraim, Manassés e Benjamim · 108.100 homens',v:'2:24',r:'As três tribos vinham de Raquel, mulher de Jacó. Era o menor dos quatro grupos.',de:[-370,115,120],pa:[-155,0,0],k:1.25},
+ norte:{n:'Norte: Dã',m:'Dã, Aser e Naftali · 157.600 homens',v:'2:31',r:'Era o último grupo na marcha.',de:[-130,125,-390],pa:[0,0,-160],k:1.25},
+ levitas:{n:'Levitas',m:'Em volta do tabernáculo',v:'1:53',r:'Foram contados à parte: 22.000, todos os homens de um mês para cima (Números 3:39). Ficavam entre o povo e o tabernáculo.',de:[95,70,105],pa:[0,0,0],k:1.3},
+ tabernaculo:{n:'Tabernáculo',m:'No centro, com a entrada para o leste',v:'2:17',r:'Está no tamanho real: 44,5 x 22,3 m. Para ver por dentro, abra a ilustração do tabernáculo, em Êxodo 26.',p:[-8,8,0],pr:1,on:(d,s)=>s||!d&&marcha<.05,de:[52,26,36],pa:[0,2,0],k:1.25},
+ nuvem:{n:'Nuvem e fogo',m:'De dia, nuvem; de noite, como fogo',v:'9:16',r:'Quando a nuvem subia, o povo partia; onde ela parava, acampava (Números 9:17). O texto não descreve a forma; esta é só uma ideia.',de:[190,60,210],pa:[0,34,0],k:1.3},
+ marcha:{n:'Ordem de marcha',m:'Judá, Rúben, Efraim e Dã',v:'2:34',r:'Gérson e Merari iam depois de Judá, com o tabernáculo desmontado, e Coate depois de Rúben, com os objetos sagrados (Números 10:14-28). Ao sair do Sinai, a arca foi à frente (Números 10:33). Cada figura vale por 500 homens.',de:[330,420,165],pa:[-6,0,0],k:1.12},
+ moises:{n:'Moisés e Arão',solta:1,m:'A leste, diante da entrada',v:'3:38',r:'Com Arão ficavam os filhos dele, os sacerdotes.',p:[52,6,-12],on:(d,s)=>s||lev(),de:[96,26,30],pa:[48,0,0],k:1.2},
+ coate:{n:'Coatitas',solta:1,m:'Ao sul do tabernáculo',v:'3:29',r:'Cuidavam da arca, da mesa, do candelabro e dos altares (Números 3:31). Levavam tudo nos ombros (Números 7:9).',p:[0,6,45],on:(d,s)=>s||lev(),de:[34,28,92],pa:[0,0,42],k:1.2},
+ gerson:{n:'Gersonitas',solta:1,m:'A oeste do tabernáculo',v:'3:23',r:'Cuidavam das cortinas e coberturas (Números 3:25-26). Tinham dois carros e quatro bois (Números 7:7).',p:[-54,6,0],on:(d,s)=>s||lev(),de:[-98,28,34],pa:[-52,0,0],k:1.2},
+ merari:{n:'Meraritas',solta:1,m:'Ao norte do tabernáculo',v:'3:35',r:'Cuidavam das tábuas, barras, colunas e bases (Números 3:36). Tinham quatro carros e oito bois (Números 7:8).',p:[0,6,-45],on:(d,s)=>s||lev(),de:[-34,28,-92],pa:[0,0,-42],k:1.2}
+};
+const lev=()=>marcha<.05&&['levitas','tabernaculo','moises','coate','gerson','merari'].includes(X.peca());
+TRIBOS.forEach(t=>{const [x,z]=meioDe(t),d=Math.hypot(x,z)||1;PECAS[t.id]={n:t.n,solta:1,m:mil(t.q)+' homens, '+LADOS[t.l],v:t.v,r:`No modelo, são ${t.t} tendas, uma para cada 500 homens contados.`+(t.p?' O texto diz o lado, mas não o lugar exato dentro dele.':' A bandeira deste lado era a dela.'),p:[x,13,z],pr:t.p?0:1,on:(q,s)=>s||!q&&marcha<.05&&!lev(),de:[x*1.0+x/d*95,66,z+z/d*95],pa:[x,0,z],k:1.25}});
+if(KJA)Object.assign(PECAS.nuvem,{m:'De dia, nuvem; de noite, aspecto de fogo'});
+
+const X=B3.inicia({nevoa:[950,2700],perto:.5,longe:2900,sombra:250}),{T,S,cam,ren,sol,hemi,tela,ale,graos,mat,malha,caixa,cil,somb,inst,grupo,uv,junta,liga}=X;
+let marcha=0,alvoM=0,hora=0,vHora=0,onde=0;
+
+/* ---- chão e montes ---- */
+{const ch=malha(new T.CircleGeometry(1500,72),mat({color:0xffffff,roughness:1,map:tela(256,256,(g,w,h)=>{g.fillStyle='#d3b27c';g.fillRect(0,0,w,h);graos(g,w,h,5200,['#a8854f','#ecd6a6','#bf9a5e','#b48f55'],.5)},260,260)}),0,-.02,0,S);ch.rotation.x=-Math.PI/2;ch.receiveShadow=true;ch.userData.passa=1;
+ const mm=mat({color:0xb08a5e,roughness:1,flatShading:true});for(let i=0;i<30;i++){const a=i/30*6.283+ale()*.15,r=760+ale()*260,o=malha(new T.IcosahedronGeometry(1,1),mm,Math.cos(a)*r,-8,Math.sin(a)*r,S);o.scale.set(120+ale()*90,50+ale()*95,95+ale()*80);o.rotation.y=ale()*6;o.userData.passa=1}}
+
+/* ---- tenda de pelo de cabra: teto com queda, laterais e frente aberta (virada para +x) ---- */
+const tenda=(cor,claro='#5b483b',fundo_='#54443a',w=5.4,p=4.6,h=2.35)=>{const g=new T.PlaneGeometry(1,1,6,6),q=g.attributes.position,kc=[],a=new T.Color(claro),b=new T.Color(cor),m=new T.Color();
+ /* v de frente a fundo, u de um lado a outro */
+ for(let i=0;i<q.count;i++){const u=q.getX(i)*2,v=q.getY(i)+.5,au=Math.abs(u),pole=au<.05?1:0,y=au>.99?.28:(h-(h-1.55)*(au/.67)**1.25*(au<=.67?1:0))*(au<=.67?1:0)+(au>.67&&au<=.99?1.05:0),f=v>.99?.86:v<.01?.55:1;q.setXYZ(i,p*(.5-v)*-1*(1)+0,Math.max(.12,y*f+pole*.05),u*w/2*(au>.99?1.12:1))}
+ g.computeVertexNormals();const n=g.toNonIndexed(),nq=n.attributes.position;n.computeVertexNormals();for(let t=0;t<nq.count;t+=3){const ix=Math.floor(t/6)%6;m.copy(ix===1||ix===4?a:b);for(let j=0;j<3;j++)kc.push(m.r,m.g,m.b)}n.setAttribute('color',new T.Float32BufferAttribute(kc,3));n.deleteAttribute('uv');
+ const ex=junta([[caixa(.05,1.25,w*.96),fundo_,[-p/2+.1,.62,0]],[caixa(p*.9,.02,w*.9),'#8d6b46',[0,.03,0]],...[-w*.31,0,w*.31].map(z=>[cil(.05,.05,z?1.4:2.05,5),'#7a5a3a',[p/2-.12,z?.7:1.02,z]])]).toNonIndexed();
+ const o=new T.BufferGeometry();for(const k of['position','normal','color']){const A=n.attributes[k].array,B=ex.attributes[k].array,c_=new Float32Array(A.length+B.length);c_.set(A);c_.set(B,A.length);o.setAttribute(k,new T.Float32BufferAttribute(c_,3))}return o};
+const mTen=()=>mat({vertexColors:true,roughness:.95,side:T.DoubleSide});
+
+/* ---- as 12 tribos: posição de cada tenda e de cada figura na marcha ---- */
+const corM=(a,b,t)=>'#'+new T.Color(a).lerp(new T.Color(b),t).getHexString();
+const figura=cor=>{const v=(r,y)=>new T.Vector2(r,y);return junta([[new T.LatheGeometry([v(0,0),v(.27,0),v(.2,.9),v(.23,1.32),v(.08,1.45)],7),cor],[new T.SphereGeometry(.13,7,5),'#f0e2c8',[0,1.6,0]],[new T.SphereGeometry(.1,6,4),'#b98459',[.05,1.57,0]]])};
+const acamp=grupo(''),povo=grupo('');povo.visible=false;
+const FR=[];                                                    /* fogueiras */
+TRIBOS.forEach(t=>{const P=[];for(let i=0;i<t.t;i++){const col=i%COLS,row=Math.floor(i/COLS),ult=t.t-Math.floor(t.t/COLS)*COLS,sob=row===Math.floor(t.t/COLS)?(COLS-ult)/2:0,k=col+sob-(COLS-1)/2,u=k*PASSO+Math.sign(k)*3.2+(ale()-.5)*1.5,v=(row+.5)*PASSO+(ale()-.5)*1.5,[x,z]=noLado(t.l,t.p*VAO+u,v);P.push([x,z,[Math.PI,Math.PI/2,0,-Math.PI/2][t.l]+(ale()-.5)*.35,.86+ale()*.26]);if(ale()<.24){const [fx,fz]=noLado(t.l,t.p*VAO+u+PASSO*.5,v-PASSO*.45);FR.push(fx,.8,fz)}}
+ t.pos=P;t.g=grupo(t.id,acamp);t.mat=mTen();t.inst=inst(tenda(t.cor),t.mat,P.map(([x,z,r,e])=>[x,0,z,r,e]),t.g);t.mf=mat({vertexColors:true,roughness:.9});t.fig=inst(figura(t.cor),t.mf,P.map(([x,z])=>[x,0,z]),povo);t.fig.frustumCulled=false;t.fig.userData.id='marcha'});
+/* lugar na coluna: +x é a frente */
+const FILA=20,PF=5.4;let xF=236;const GRUPOS=[];
+const poeTribos=l=>{const x0=xF;const L=TRIBOS.filter(t=>t.l===l).sort((a,b)=>Math.abs(a.p)-Math.abs(b.p));for(const t of L){t.alvo=t.pos.map((_,i)=>[xF-(Math.floor(i/FILA)+.5)*PF,((i%FILA)-(FILA-1)/2)*PF]);xF-=Math.ceil(t.t/FILA)*PF+3}GRUPOS.push([x0,xF])};
+const XARCA=xF;xF-=26;poeTribos(0);const XCAR=xF-12;xF-=44;poeTribos(1);const XCOA=xF-10;xF-=36;poeTribos(2);xF-=16;poeTribos(3);
+
+/* ---- bandeiras: uma grande por lado e uma pequena por tribo ---- */
+{const mastro=mat({color:0x7a5a3a,roughness:.9});TRIBOS.forEach(t=>{const g=t.p===0,h=g?17:9.5,w=g?13:7.5,a=w*.55,tx=tela(512,282,(k,W,H)=>{k.fillStyle=t.cor;k.fillRect(0,0,W,H);k.fillStyle='rgba(255,255,255,.9)';k.fillRect(0,0,W,14);k.fillRect(0,H-14,W,14);k.fillStyle='#fff';k.textAlign='center';k.textBaseline='middle';let s=130;k.font=`800 ${s}px Outfit,system-ui,sans-serif`;while(k.measureText(t.n).width>W-60){s-=6;k.font=`800 ${s}px Outfit,system-ui,sans-serif`}k.fillText(t.n,W/2,H/2+6)}),m=new T.MeshStandardMaterial({map:tx,roughness:.9}),[x,z]=noLado(t.l,t.p*VAO,-5),b=grupo(t.id,t.g);
+ malha(cil(.16,.2,h,7),mastro,x,h/2,z,b);const r=[Math.PI/2,0,-Math.PI/2,Math.PI][t.l];
+ for(const f of[0,Math.PI]){const o=malha(new T.PlaneGeometry(w,a,8,1),m,x,h-a/2-.3,z,b);o.rotation.y=r+f;o.translateX(f?-w/2-.2:w/2+.2);o.translateZ(.03);const p=o.geometry.attributes.position;for(let i=0;i<p.count;i++)p.setZ(i,Math.sin((p.getX(i)/w+.5)*5*(1))*(.28)*(f?-1:1)*(1));o.geometry.computeVertexNormals()}t.band=b})}
+
+/* ---- tabernáculo, no tamanho real ---- */
+const tab=grupo('tabernaculo');
+{const li=mat({color:0xfbf6ea,roughness:1,side:T.DoubleSide}),br=mat({color:0xb0682f,metalness:.7,roughness:.45}),P=[];for(let i=0;i<20;i++)P.push([c(-50+5*i),c(25)],[c(50-5*i),c(-25)]);for(let i=0;i<10;i++)P.push([c(50),c(25-5*i)],[c(-50),c(-25+5*i)]);
+ inst(cil(.07,.08,c(5),6),mat({color:0x8d5c34,roughness:.8}),P.map(([x,z])=>[x,c(2.5),z]),tab);const pa=(w,x,z,r)=>{const g=new T.PlaneGeometry(w,c(4.8),Math.round(w*1.6),1),p=g.attributes.position;for(let i=0;i<p.count;i++)p.setZ(i,Math.sin(p.getX(i)*4)*.06);g.computeVertexNormals();const o=malha(g,li,x,c(2.4)+.06,z,tab);o.rotation.y=r};pa(c(100),0,c(25),0);pa(c(100),0,c(-25),0);pa(c(50),c(-50),0,Math.PI/2);pa(c(15),c(50),c(17.5),Math.PI/2);pa(c(15),c(50),c(-17.5),Math.PI/2);
+ const po=malha(new T.PlaneGeometry(c(20),c(4.8)),mat({map:tela(256,128,X.tecido(0)),roughness:.95,side:T.DoubleSide}),c(50)+.05,c(2.4)+.06,0,tab);po.rotation.y=Math.PI/2;
+ malha(uv(caixa(c(31),c(10.3),c(11.4)),3,3),mat({roughness:.95,map:tela(128,128,(g,w,h)=>{g.fillStyle='#7b5a43';g.fillRect(0,0,w,h);for(let i=0;i<4;i++)for(let j=0;j<4;j++){g.fillStyle=['#8d6a50','#6b4c38','#94735a'][(i*3+j)%3];g.beginPath();g.ellipse(i*32+16,j*32+16,15,14,0,0,7);g.fill()}})}),c(-15.4),c(5.15),0,tab);const en=malha(new T.PlaneGeometry(c(9.8),c(9.4)),mat({map:tela(256,256,X.tecido(1)),roughness:.95}),c(.12),c(4.7),0,tab);en.rotation.y=Math.PI/2;
+ malha(caixa(c(5),c(3),c(5)),br,c(31),c(1.5),0,tab);malha(caixa(c(4.4),.1,c(4.4)),mat({color:0x3a2a20,emissive:0xff5a1e,emissiveIntensity:.8,roughness:1}),c(31),c(3)-.02,0,tab);const v=(r,y)=>new T.Vector2(r,y);malha(new T.LatheGeometry([v(0,0),v(.5,0),v(.16,.4),v(.6,.85),v(.72,1.08),v(0,.95)],16),br,c(13),0,0,tab)}
+
+/* ---- tendas dos levitas ---- */
+const levit=grupo('levitas');
+{const G=(id,n,f)=>{const g=grupo(id,levit),L=[];for(let i=0;i<n;i++){const [x,z,r]=f(i);L.push([x+(ale()-.5),0,z+(ale()-.5),r+(ale()-.5)*.25,1]);if(i%4===1)FR.push(x+3,.8,z+4)}inst(tenda('#efe4cd','#cbb893','#b9a682'),mTen(),L,g)};
+ G('moises',6,i=>[44+(i%3)*8,(i<3?-1:1)*(12.5+(i%3===1?1.4:0)),i<3?-Math.PI/2:Math.PI/2]);G('coate',18,i=>[(i%9-4)*7.4,38+Math.floor(i/9)*8,Math.PI/2]);G('gerson',15,i=>[-46-Math.floor(i/5)*8,(i%5-2)*8,0]);G('merari',14,i=>[(i%7-3)*8,-38-Math.floor(i/7)*8,-Math.PI/2])}
+/* gente perto do tabernáculo */
+const B=bichos(X),gente=grupo('levitas'),mP=mat({vertexColors:true,roughness:.88});
+[[{cor:'#f3ecdc',barba:'#ece8df',bracos:1,veu:'#d9c9a8'},[[44,-3,.2],[30,4,2]]],[{cor:'#4f7698',barba:'#2a1c14'},[[43,1.5,3],[8,34,1.2],[72,-9,.4]]],[{mulher:1,cor:'#8b5a4a'},[[61,7,2.4],[-20,33,.5],[-47,14,1]]],[{cor:'#7c8f5a',barba:'#3a2417'},[[-46,-5,.3],[16,-33,4],[150,3,3.1]]],[{mulher:1,cor:'#a8623c',veu:'#ead4b0'},[[148,-1.6,.6],[158,2.2,2]]]].forEach(([o,L])=>inst(B.pessoa(o),mP,L.map(([x,z,r])=>[x,0,z,r]),gente));
+inst(B.ovelha(),mP,[[154,-2.6],[157,-1],[159,-3.4],[162,1.4],[66,14],[68,16],[70,13.4]].map(([x,z])=>[x,0,z,ale()*6]),gente);
+
+/* ---- marcha: carros, objetos sagrados e a arca à frente ---- */
+const comb=grupo('marcha');comb.visible=false;const ESC=3.2;
+{const pano=(cor,l,a,h)=>[caixa(l,h,a),cor,[0,1.42+h/2,0]],leva=(cor,l,a,h)=>{const L=[pano(cor,l,a,h)];for(const s of[-1,1])L.push(liga([-1.5,1.44,s*(a/2+.05)],[1.5,1.44,s*(a/2+.05)],.03,.03,'#e0ab3a',6));return junta(L)};
+ const itens=[[XARCA,0,leva('#2b51a6',1.15,.7,1.05),'arca'],[XCOA+6,-8,leva('#2b51a6',.95,.5,.75)],[XCOA+6,8,leva('#2b51a6',.6,.55,1.2)],[XCOA-6,-8,leva('#2b51a6',.55,.5,.95)],[XCOA-6,8,leva('#6b2a86',2.1,2.1,1.2)]],port=[];
+ for(const [x,z,g] of itens){const o=malha(g,mP,x,0,z,comb);o.scale.setScalar(ESC);const a=g===itens[4][2]?1.27:.45;for(const i of[-1,1])for(const j of[-1,1])port.push([x+i*1.15*ESC,0,z+j*a*ESC,0,ESC])}
+ inst(B.pessoa({cor:'#f3ecdc',barba:'#2a1c14',veu:'#e2d5b8'}),mP,port,comb);
+ const carro=junta([[caixa(2.6,.14,1.5),'#7a5232',[0,.85,0]],[caixa(2.6,.5,.08),'#8a6038',[0,1.15,.74]],[caixa(2.6,.5,.08),'#8a6038',[0,1.15,-.74]],[caixa(2.4,.9,1.3),'#cdb68c',[0,1.45,0]],...[-1,1].map(s=>[new T.TorusGeometry(.55,.09,6,16),'#5d3e25',[0,.58,s*.9]]),...[-1,1].flatMap(s=>[0,1,2].map(k=>[caixa(1.05,.07,.06),'#5d3e25',[0,.58,s*.9],[0,0,k*1.05]])),[caixa(2.6,.1,.1),'#6d4a2e',[2.4,.9,0]]]),cs=[],bs=[];
+ [[XCAR+6,-13],[XCAR+6,13],[XCAR-10,-22],[XCAR-10,-7.5],[XCAR-10,7.5],[XCAR-10,22]].forEach(([x,z])=>{cs.push([x,0,z,0,ESC]);for(const s of[-1,1])bs.push([x+3.1*ESC,0,z+s*.55*ESC,0,ESC*.95])});inst(carro,mP,cs,comb);inst(B.boi(),mP,bs,comb)}
+
+/* ---- nuvem de dia e fogo de noite ---- */
+const macio=(cs)=>tela(128,128,(g,w)=>{const q=g.createRadialGradient(w/2,w/2,0,w/2,w/2,w/2);cs.forEach(([p,k])=>q.addColorStop(p,k));g.fillStyle=q;g.fillRect(0,0,w,w)});
+const pontos=(P,tam,cs,bl,K)=>{const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(P,3));if(K)g.setAttribute('color',new T.Float32BufferAttribute(K,3));const o=new T.Points(g,new T.PointsMaterial({map:macio(cs),size:tam,transparent:true,depthWrite:false,blending:bl,vertexColors:!!K,fog:false,toneMapped:false}));o.userData.passa=1;o.frustumCulled=false;S.add(o);return o};
+const nuvemG=[];{const P=[],K=[],F=[],KF=[],a=new T.Color();for(let i=0;i<150;i++){const t=ale(),an=ale()*6.283,r=(t<.35?15*(1-t*.6):8+9*Math.sin((t-.35)/.65*Math.PI)**.8)*Math.sqrt(ale()),y=13+t*52,l=.82+.18*t+ale()*.05;P.push(-8+Math.cos(an)*r*1.25,y,Math.sin(an)*r);K.push(l,l,Math.min(1,l+.03));if(i<120){const q=ale();F.push(-8+Math.cos(an)*r*.62,12+q*50,Math.sin(an)*r*.55);a.setHSL(.045+.07*ale(),1,.42+.12*ale());KF.push(a.r,a.g,a.b)}}
+ nuvemG.push(pontos(P,27,[[0,'rgba(255,255,255,.62)'],[.45,'rgba(255,255,255,.34)'],[1,'rgba(255,255,255,0)']],1,K),pontos(F,25,[[0,'rgba(255,255,255,.5)'],[.4,'rgba(255,255,255,.2)'],[1,'rgba(255,255,255,0)']],2,KF))}
+const fogos=pontos(FR,7.5,[[0,'rgba(255,226,150,1)'],[.18,'rgba(255,150,50,.6)'],[.55,'rgba(255,110,20,.14)'],[1,'rgba(255,90,10,0)']],2);
+const clarao=new T.PointLight(0xff9a3c,0,230,1.1);clarao.position.set(-8,34,0);S.add(clarao);
+for(const g of[acamp,tab,levit,gente,comb,povo])somb(g);
+
+/* ---- marcha: as tendas baixam e as figuras vão para a fila, um grupo depois do outro ---- */
+const D=new T.Object3D(),suave=t=>{t=Math.min(1,Math.max(0,t));return t*t*(3-2*t)};
+const anda=()=>{const m=marcha,des=suave(m/.16);TRIBOS.forEach(t=>{const at=[.12,.24,.34,.44][t.l],k=(m-at)/.5;t.pos.forEach(([x,z,r,e],i)=>{D.position.set(x,0,z);D.rotation.set(0,r,0);D.scale.set(e,e*Math.max(.001,1-des),e);D.updateMatrix();t.inst.setMatrixAt(i,D.matrix);
+   const [ax,az]=t.alvo[i],q=suave(k-(i%9)*.006),nx=x+(ax-x)*q,nz=z+(az-z)*q,g=suave(m/.12)*3.3,an=q>0&&q<1?Math.atan2(-(az-z),ax-x)*(1-q):0;D.position.set(nx,0,nz);D.rotation.set(0,an,0);D.scale.setScalar(Math.max(.001,g));D.updateMatrix();t.fig.setMatrixAt(i,D.matrix)});t.inst.instanceMatrix.needsUpdate=t.fig.instanceMatrix.needsUpdate=true;t.inst.visible=des<.995;
+  /* a bandeira vai junto, na frente da tribo */
+  const [bx,bz]=noLado(t.l,t.p*VAO,-5),q=suave(k),[ax]=t.alvo[0];t.band.position.set((ax+3.4-bx)*q,0,(0-bz)*q)});
+ povo.visible=m>.001;tab.visible=levit.visible=gente.visible=m<.3;const s=1-suave(m/.28);for(const g of[tab,levit,gente])g.scale.set(1,Math.max(.001,s),1);comb.visible=m>.5;comb.scale.setScalar(1);comb.position.y=-7*(1-suave((m-.5)/.25));
+ const nx=(XARCA+34)*suave((m-.1)/.6);for(const n of nuvemG)n.position.x=nx;clarao.position.x=-8+nx};
+const partir=n=>{alvoM=n;const b=$('b-marcha');b.setAttribute('aria-pressed',!!n);b.textContent=n?'Acampar':'Marchar';X.pede()};
+
+/* ---- hora do dia ---- */
+const HORAS=['Manhã','Fim da tarde','Anoitecer','Noite'],H_=[{h:'#dfe6e2',z:'#86b7e0',s:'#fff0d2',i:3,m:.72,a:.62,p:[150,240,130],f:0},{h:'#f0c896',z:'#7f8fc0',s:'#ffc07a',i:2.7,m:.55,a:.5,p:[-230,110,120],f:.12},{h:'#8a6480',z:'#2f3166',s:'#ff9a62',i:1.3,m:.42,a:.34,p:[-250,60,90],f:.6},{h:'#1d2140',z:'#070a1c',s:'#9fb4e6',i:.62,m:.2,a:.17,p:[120,220,-90],f:1}];
+const cA=new T.Color(),cB=new T.Color(),mis=(a,b,t)=>'#'+cA.set(a).lerp(cB.set(b),t).getHexString();let foco=[0,0,250];
+const pinta=()=>{const i=Math.max(0,Math.min(2,Math.floor(vHora))),t=vHora-i,a=H_[i],b=H_[i+1],l=(x,y)=>x+(y-x)*t,f=l(a.f,b.f);X.pintaCeu(mis(a.h,b.h,t),mis(a.z,b.z,t));sol.color.set(mis(a.s,b.s,t));sol.intensity=l(a.i,b.i);hemi.intensity=l(a.m,b.m);S.environmentIntensity=l(a.a,b.a);
+ const [fx,fz,fr]=foco,p=a.p.map((v,k)=>l(v,b.p[k])),d=Math.hypot(...p),e=fr*2.2/d;sol.position.set(fx+p[0]*e,p[1]*e,fz+p[2]*e);sol.target.position.set(fx,0,fz);sol.target.updateMatrixWorld();const k=sol.shadow.camera;if(k.right!==fr){k.left=k.bottom=-fr;k.right=k.top=fr;k.near=fr*.2;k.far=fr*5;k.updateProjectionMatrix();sol.shadow.normalBias=.03*fr/30}
+ nuvemG[0].material.opacity=Math.max(0,1-f*1.15);nuvemG[0].material.color.set(mis('#ffffff','#f0b890',Math.min(1,f*2)));nuvemG[1].material.opacity=f;fogos.material.opacity=Math.max(0,f*1.1-.1)*(1-suave(marcha/.15));clarao.intensity=f*520;for(const n of nuvemG)n.visible=n.material.opacity>.01;fogos.visible=fogos.material.opacity>.01;ren.shadowMap.needsUpdate=true};
+const focaSombra=()=>{const d=X.vista()==='dentro',n=d?[LUG[onde].p[0],LUG[onde].p[2],58]:lev()||X.peca()==='tabernaculo'?[0,0,75]:[0,0,marcha>.5?300:250];if(n.some((v,i)=>v!==foco[i])){foco=n;pinta();X.pede()}};
+
+/* ---- por dentro do acampamento ---- */
+const LUG=[{t:'Diante da entrada',p:[66,1.72,2.2],d:[-1,.09,-.05],l:'Aqui ficavam as tendas de Moisés, de Arão e dos filhos dele. À frente está a porta do átrio.'},{t:'Entre as tendas de Judá',p:[163,1.72,1.2],d:[-1,.03,0],l:'Do meio do acampamento de Judá se via a nuvem sobre o tabernáculo.'},{t:'Do lado dos coatitas',p:[-22,1.72,58],d:[.35,.06,-1],l:'Ao sul ficavam os coatitas, que cuidavam da arca, da mesa, do candelabro e dos altares.'},{t:'Entre as tendas de Efraim',p:[-166,1.72,-1.2],d:[1,.03,0],l:'Do lado oeste se via o fundo do tabernáculo, atrás das tendas dos gersonitas.'}];
+const VISTAS={
+ fora:{t:'De fora',vai(ms){const k=X.emPe()?1.13:X.folga(1.15);X.voa(X.V([330*k,265*k,330*k]),X.V(X.emPe()?[26,-10,26]:[10,0,10]),ms)}},
+ cima:{t:'De cima',vai(ms){X.voa(X.V([0,X.emPe()?Math.max(610,600/cam.aspect):590*X.folga(1.1),X.emPe()?22:8]),X.V([0,0,X.emPe()?14:0]),ms)}},
+ dentro:{t:'Por dentro',dentro:1,vai(ms){if(alvoM)partir(0);X.olha(LUG[onde].p,LUG[onde].d,ms||1700)}}
+};
+const GR={leste:0,sul:1,oeste:2,norte:3};let dest='-';
+const ROT=['Judá','Rúben','Efraim','Dã'],COTAS={};GRUPOS.forEach(([a,b],i)=>COTAS['g'+i]={t:`${i+1}º ${ROT[i]}`,p:[(a+b)/2,20,0],on:()=>marcha>.97});
+Object.assign(COTAS,{arca:{t:'Arca',p:[XARCA,11,0],on:()=>marcha>.97},carros:{t:'Gérson e Merari',p:[XCAR,10,20],on:()=>marcha>.97},coat:{t:'Coate',p:[XCOA,11,14],on:()=>marcha>.97},
+ nn:{t:'Norte',p:[0,2,-84],on:()=>X.vista()==='cima'&&marcha<.05},ss:{t:'Sul',p:[0,2,101],on:()=>X.vista()==='cima'&&marcha<.05},ll:{t:'Leste',p:[92,2,34],on:()=>X.vista()==='cima'&&marcha<.05},oo:{t:'Oeste',p:[-92,2,34],on:()=>X.vista()==='cima'&&marcha<.05}});
+const escuroJa=(document.documentElement.dataset.theme||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'))==='dark';
+X.monta({titulo:'O acampamento das tribos',ref:'Números 2 e 3',livro:'Números',versos:VERSOS,pecas:PECAS,cotas:COTAS,vistas:VISTAS,inicio:'fora',zoom:[14,980],polar:1.5,giro:.07,
+ barra:{t:'Hora do dia',nomes:HORAS,inicio:escuroJa?2:0,muda(n){hora=n}},
+ botoes:[{id:'b-marcha',t:'Marchar',fora:1,f(){if(alvoM){partir(0);X.ver('fora')}else X.escolhe('marcha')}},
+  {id:'b-lugar',t:'Mudar de lugar',dentro:1,f(){onde=(onde+1)%LUG.length;X.olha(LUG[onde].p,LUG[onde].d,1900);X.mostra()}}],
+ antes(id){if(id==='marcha')partir(1);else if(alvoM)partir(0);if(id==='nuvem'&&X.nBarra()<3&&!X.nuvemVista){X.nuvemVista=1}},
+ intro:v=>v==='dentro'?{h:LUG[onde].t,l:[LUG[onde].l,'Arraste para olhar em volta e toque em Mudar de lugar para ir a outro ponto. Mude a hora do dia na barra.']}:
+  {h:'Gire com o dedo',l:['Toque numa tribo para ver quantos homens tinha. Quanto mais tendas, maior a tribo: cada tenda vale por 500 homens.','A barra acima muda a hora do dia: de noite, a nuvem parece fogo. Toque em Marchar para ver a ordem da viagem.']},
+ tema(){pinta()},
+ passo(dt,t){let r=0;
+  const d=hora-vHora;if(Math.abs(d)>.002){const p=dt*(1.1+Math.abs(d)*.6);vHora=Math.abs(d)<=p?hora:vHora+Math.sign(d)*p;pinta();r=1}
+  const e=alvoM-marcha;if(Math.abs(e)>.0005){marcha+=Math.sign(e)*Math.min(Math.abs(e),dt/(e>0?5.2:2.4));if(marcha<.0005)marcha=0;anda();if(vHora>.05)pinta();r=1}
+  focaSombra();
+  /* destaca o lado ou a tribo escolhida, escurecendo as outras */
+  const s=X.peca();if(s!==dest){dest=s;const l=GR[s],tr=TRIBOS.some(q=>q.id===s);TRIBOS.forEach(q=>{const on=l!==undefined?q.l===l:tr?q.id===s:true;q.mat.color.set(on?0xffffff:0x9d958f)});r=r||3}
+  return r}
+});
+}
+</script>
+</body></html>

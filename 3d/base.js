@@ -10,13 +10,13 @@ const KJA=!!(APP&&APP.versos),TRAD=KJA?'KJA':'Bíblia Livre';
 const C=.445,c=n=>n*C; /* côvado comum, em metros */
 
 const B3={
-/* cfg: ceu {claro:[horizonte,alto], escuro:[...]}, nevoa [perto,longe], longe, sol [x,y,z], sombra (meia largura da área com sombra) */
+/* cfg: nevoa [perto,longe], perto e longe (alcance da câmera), sol [x,y,z], sombra (meia largura da área com sombra) */
 inicia(cfg){
  const T=window.THREE,cena=$('cena');let ren;
  try{ren=new T.WebGLRenderer({antialias:true,powerPreference:'high-performance'})}catch(e){falhou('3d');throw e}
  cena.prepend(ren.domElement);
  ren.setPixelRatio(Math.min(devicePixelRatio||1,2));ren.shadowMap.enabled=true;ren.shadowMap.type=T.PCFShadowMap;ren.shadowMap.autoUpdate=false;ren.toneMapping=T.ACESFilmicToneMapping;
- const S=new T.Scene(),cam=new T.PerspectiveCamera(46,1,.12,cfg.longe||900);
+ const S=new T.Scene(),cam=new T.PerspectiveCamera(46,1,cfg.perto||.12,cfg.longe||900);
  {const pm=new T.PMREMGenerator(ren);S.environment=pm.fromScene(new T.RoomEnvironment(),.04).texture;pm.dispose()}
  const s=cfg.sombra||30,sol=new T.DirectionalLight(0xfff0d2,3);sol.castShadow=true;sol.shadow.mapSize.set(2048,2048);
  Object.assign(sol.shadow.camera,{left:-s,right:s,top:s,bottom:-s,near:5,far:s*5});sol.shadow.bias=-.0006;sol.shadow.normalBias=.03*s/30;S.add(sol);
@@ -117,7 +117,7 @@ monta(cfg){
  /* nomes por cima da cena, sem um cobrir o outro */
  const pv=new T.Vector3(),et=[...nomesEl.children];
  function rotula(){const w=cena.clientWidth,h=cena.clientHeight,U=[],dentro=!!(cfg.vistas[vista]||{}).dentro,lg=lig.getBoundingClientRect(),vs=vis.getBoundingClientRect(),cx=cena.getBoundingClientRect();
-  const L=et.map(b=>{const id=b.dataset.p,q=id?P[id]:cfg.cotas[b.dataset.c],pos=typeof q.p==='function'?q.p():q.p;let on=!voo&&(id?nomes&&(q.on?q.on(dentro,id===peca):!dentro):q.on(peca));pv.set(...pos).project(cam);if(pv.z>1)on=false;return {b,on,x:(pv.x+1)/2*w,y:(1-pv.y)/2*h,z:pv.z,s:id?id===peca?2:0:3}}).sort((a,b)=>b.s-a.s||a.z-b.z);
+  const L=et.map(b=>{const id=b.dataset.p,q=id?P[id]:cfg.cotas[b.dataset.c],pos=typeof q.p==='function'?q.p():q.p;let on=!voo&&(id?nomes&&(q.on?q.on(dentro,id===peca):!dentro):q.on(peca));pv.set(...pos).project(cam);if(pv.z>1)on=false;return {b,on,x:(pv.x+1)/2*w,y:(1-pv.y)/2*h,z:pv.z,s:id?id===peca?2:q.pr?1:0:3}}).sort((a,b)=>b.s-a.s||a.z-b.z);
   for(const l of L){if(l.on){const lw=l.b.offsetWidth||80,lh=l.b.offsetHeight||30,seta=l.s===3?0:8,R=[l.x-lw/2,l.y-lh-seta,l.x+lw/2,l.y];
     const bate=(q)=>R[0]<q[2]+4&&R[2]>q[0]-4&&R[1]<q[3]+4&&R[3]>q[1]-4;
     if(R[0]<4||R[2]>w-4||R[1]<4||R[3]>h-4||(!APP&&R[1]<62&&R[0]<175)||bate([lg.left-cx.left,lg.top-cx.top,lg.right-cx.left,lg.bottom-cx.top])||bate([vs.left-cx.left,vs.top-cx.top,vs.right-cx.left,vs.bottom-cx.top])||U.some(bate))l.on=false;

@@ -2,6 +2,14 @@
 
 Registro das mudanças já publicadas, por data. O guia de trabalho fica em `CLAUDE.md`; aqui fica o que já foi feito, para consulta. Cada nova publicação com mudança visível acrescenta uma entrada aqui e um item em `NOVIDADES` no index.html.
 
+## Atualização de 22/12/2026 (acampamento das tribos em 3D), sem mudança no Firestore
+
+- Pedido do Roger: quinta ilustração em 3D, com página própria. O tabernáculo no tamanho real, no centro; Moisés e Arão a leste, coatitas ao sul, gersonitas a oeste e meraritas ao norte (Números 3); as 12 tribos de Números 2, com uma tenda para cada 500 homens contados (1.207 tendas) e a bandeira de cada grupo.
+- A barra muda a hora do dia (manhã, fim da tarde, anoitecer e noite), e a nuvem vira fogo (Números 9:15-16). "Marchar" desmonta o acampamento e põe os grupos na ordem de Números 10:14-28; "Por dentro" tem quatro lugares para olhar.
+- Marcado como reconstrução: forma, tamanho e distâncias do acampamento, lugar de cada tribo dentro do lado, cores, bandeiras e forma da nuvem.
+- `3d/base.js`: `perto` (alcance da câmera) e `pr` (nome com prioridade). Corrigido antes de publicar: erro ao voltar a barra para a manhã.
+- Novidade `n20261222ac`. Testado como as anteriores, no navegador simulado; falta conferir em aparelho de verdade.
+
 ## Atualização de 22/12/2026 (candelabro em 3D), sem mudança no Firestore
 
 - Pedido do Roger: quarta ilustração em 3D, com página própria. Pé, haste, seis braços, 22 copos em forma de amêndoa, botões, flores e sete lâmpadas que acendem pela barra e iluminam a sala.
