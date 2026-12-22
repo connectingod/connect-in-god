@@ -2,6 +2,14 @@
 
 Registro das mudanças já publicadas, por data. O guia de trabalho fica em `CLAUDE.md`; aqui fica o que já foi feito, para consulta. Cada nova publicação com mudança visível acrescenta uma entrada aqui e um item em `NOVIDADES` no index.html.
 
+## Atualização de 22/12/2026 (túnel de Ezequias em 3D), sem mudança no Firestore
+
+- Pedido do Roger: oitava ilustração em 3D, com página própria. Maquete do monte da Cidade de Davi, transparente e com curvas de nível, com o túnel de 533 m em forma de S (317 m em linha reta no modelo; cerca de 320 m na realidade), a fonte de Giom, o tanque de Siloé, a cidade e o acampamento assírio.
+- A barra mostra a obra: duas equipes cavam de cada ponta, se encontram e a água corre. "Cobrir o monte" mostra a cidade por cima. "Por dentro" é uma caminhada com sete paradas (fonte, teto baixo, debaixo do monte, desvios do encontro, teto alto, inscrição e saída), com lamparinas e água.
+- Dados fora da Bíblia conferidos na web em 22/12/2026: 533 m, 30 cm de queda, 60 cm de largura, teto de 1,1 a 5 m, até cerca de 50 m de rocha e de 8 a 24 m no encontro (Frumkin e Shimron; Ministério das Relações Exteriores de Israel; BAS). As peças sem versículo dizem que a informação vem da inscrição ou dos estudiosos.
+- Marcado como desenho ou aproximação: ponto de encontro, casas, muros, torres, tanque, acampamento, lamparinas e as letras da inscrição (só imitam a escrita antiga).
+- Novidade `n20261222tz`. Testado como as anteriores, no navegador simulado; falta conferir em aparelho de verdade.
+
 ## Atualização de 22/12/2026 (templo de Salomão em 3D), sem mudança no Firestore
 
 - Pedido do Roger: sétima ilustração em 3D, com página própria. A casa nas medidas de 1 Reis 6 (60 x 20 x 30 côvados por dentro, pórtico de 20 x 10, Santo dos Santos de 20 x 20 x 20), câmaras em três andares apoiadas nos ressaltos da parede (5, 6 e 7 côvados), Jaquim e Boaz com capitéis de lírios, redes e 200 romãs cada, paredes esculpidas com querubins, palmeiras e flores, dez candelabros, mesas, altar do incenso, querubins de 10 côvados e a arca. No pátio: altar de bronze, mar de fundição sobre doze bois, dez fontes com rodas e o muro de três fileiras de pedra e uma de cedro.

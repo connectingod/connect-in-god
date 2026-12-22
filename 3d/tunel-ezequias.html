@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<title>O túnel de Ezequias em 3D · Connect in God</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Literata:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="base.css?v=20261222055426">
+<script src="base.js?v=20261222055426"></script>
+</head><body>
+<main id="cena"><div id="aviso">Montando o túnel...</div></main>
+<script src="three-0.188.0.js?v=2" onerror="falhou('rede')"></script>
+<script src="bichos.js?v=20261222055426" onerror="falhou('rede')"></script>
+<script>
+if(window.THREE&&window.bichos){
+/* Em metros. +x é o leste, +z é o sul, y = 0 é o piso do túnel na fonte. O traçado imita a forma em S do túnel real; o comprimento é de 533 m. */
+const VERSOS={
+ "20:20": "Os demais dos feitos de Ezequias, e todo o seu vigor, e como fez o tanque, e o aqueduto, e meteu as águas na cidade, não está escrito no livro das crônicas dos reis de Judá?",
+ "14/32:4": "Juntou-se, pois, muito povo, e fecharam todas as fontes, e o ribeiro que derrama por em meio do território, dizendo: Por que devem achar os reis de Assíria muitas águas quando vierem?",
+ "14/32:5": "Encorajou-se assim Ezequias, e edificou todos os muros caídos, e fez erguer as torres, e outro muro por de fora: fortificou também a Milo na cidade de Davi, e fez muitas espadas e paveses.",
+ "14/32:30": "Este Ezequias tapou os mananciais das águas de Giom da parte de cima, e as fez correr abaixo ao ocidente da cidade de Davi. E foi próspero Ezequias em tudo o que fez.",
+ "23/22:11": "Fizestes também um reservatório entre os dois muros para as águas do tanque velho; porém não destes atenção para aquele que fez estas coisas, nem olhastes para aquele que as formou desde a antiguidade."
+};
+const ROTA=[[67,-142],[47.1,-150.5],[24,-146],[.1,-147.5],[-24,-136.1],[-37.9,-115],[-37.4,-92.3],[-22.4,-76.8],[-4.3,-73.2],[10.8,-61.6],[9.5,-44.8],[20.7,-31.1],[35.9,-25.5],[44.2,-11.9],[39.1,3.1],[47.5,16.8],[40.4,32.8],[47.7,49.4],[41.7,66.4],[48,83.1],[37.2,99.2],[18.9,101.5],[2.8,94],[-13.6,100.2],[-24.4,114.3],[-41.6,110.7],[-53.3,124.8],[-64,132],[-70,144]];
+const COMP=533,ENC=271;                                          /* comprimento e ponto de encontro, a partir da fonte */
+
+const X=B3.inicia({nevoa:[620,1700],perto:.12,longe:2600,sombra:260}),{T,S,cam,ren,sol,hemi,tela,ale,graos,mat,malha,caixa,cil,inst,grupo,junta,liga,loft}=X,v2=(x,y)=>new T.Vector2(x,y),V3=(x,y,z)=>new T.Vector3(x,y,z),PI=Math.PI;
+/* pontos a cada 25 cm ao longo do túnel */
+const curva=new T.CatmullRomCurve3(ROTA.map(([x,z])=>V3(x,0,z)),false,'catmullrom',.5),PTS=curva.getSpacedPoints(COMP*4);
+const pt=s=>{const i=Math.max(0,Math.min(COMP*4-1.001,s*4)),k=Math.floor(i),f=i-k;return PTS[k].clone().lerp(PTS[k+1],f)};
+const tg=(s,d=.6)=>pt(Math.min(COMP,s+d)).sub(pt(Math.max(0,s-d))).normalize();
+/* altura do teto: baixo em alguns trechos, uns 2 m na maior parte e até 5 m perto da saída */
+const liso=(a,b,x)=>{const t=Math.max(0,Math.min(1,(x-a)/(b-a)));return t*t*(3-2*t)};
+const teto=s=>1.95+.12*Math.sin(s*.21)+.1*Math.sin(s*.067+1)-.42*liso(80,92,s)*(1-liso(108,120,s))+.45*liso(255,266,s)*(1-liso(276,288,s))+3.05*liso(462,530,s)+1.5*(1-liso(0,9,s));
+const larg=s=>.64+.05*Math.sin(s*.5)+.04*Math.sin(s*1.3)+2.4*Math.exp(-((s/2.6)**2))+.35*liso(262,268,s)*(1-liso(274,280,s));
+
+/* ---- relevo do monte: vale do Cedrom a leste, vale central a oeste ---- */
+const RZ=[-260,-139,-60,0,60,110,150,200,260],R={xW:[-112,-102,-96,-92,-88,-84,-80,-62,-50],yW:[45,30,21,14,8,3.5,1.6,-9,-20],xR:[-40,-34,-18,-8,0,3,4,10,20],yR:[67,58,49,40,31,22,12,-6,-22],xE:[82,84,92,98,102,104,104,98,80],yE:[4,-3,-6,-9,-12,-15,-18,-23,-29],yO:[74,70,66,62,57,53,49,43,38],yL:[66,66,62,58,55,52,49,45,41]};
+const inter=(L,z)=>{let i=0;while(i<RZ.length-2&&z>RZ[i+1])i++;const t=(z-RZ[i])/(RZ[i+1]-RZ[i]),a=L[Math.max(0,i-1)],b=L[i],c=L[i+1],d=L[Math.min(L.length-1,i+2)];return .5*(2*b+(c-a)*t+(2*a-5*b+4*c-d)*t*t+(3*b-a-3*c+d)*t*t*t)};
+const cs=t=>(1-Math.cos(PI*Math.max(0,Math.min(1,t))))/2,TQ=[-77.5,147.5,8.5,6];   /* tanque: centro e meia-medida */
+const chao=(x,z)=>{const q=k=>inter(R[k],z),xw=q('xW'),xr=q('xR'),xe=q('xE');let y;if(x<xw)y=q('yW')+(q('yO')-q('yW'))*cs((xw-x)/(xw+245));else if(x<xr)y=q('yW')+(q('yR')-q('yW'))*cs((x-xw)/(xr-xw));else if(x<xe)y=q('yR')+(q('yE')-q('yR'))*cs((x-xr)/(xe-xr));else y=q('yE')+(q('yL')-q('yE'))*cs((x-xe)/(260-xe));
+ y+=.7*Math.sin(x*.11+z*.05)+.6*Math.sin(z*.13-x*.04)+.55*Math.sin(y*1.15);
+ const d=Math.max(Math.abs(x-TQ[0])-TQ[2],Math.abs(z-TQ[1])-TQ[3]);if(d<9){const k=liso(9,2.6,d);y=y*(1-k)+2.3*k;if(d<1.2)y=-2.2}
+ const f=Math.hypot(x-69,z+142);if(f<11){const k=liso(11,4,f);y=y*(1-k)+2.6*k}return y};
+
+const PECAS={
+ geral:{n:'O túnel',m:'Cerca de 533 m, cavados na rocha',v:'20:20',r:'O texto fala do tanque e do aqueduto. A maioria dos estudiosos entende que é este túnel, que ainda existe; alguns propõem uma data um pouco anterior. Por fora, ele aparece mais grosso do que era.',de:[330,235,300],pa:[0,2,5],k:1.3},
+ motivo:{n:'O motivo',m:'Deixar os assírios sem água',v:'14/32:4',ref:'2 Crônicas 32:4',r:'Senaqueribe, rei da Assíria, vinha contra Jerusalém. O exército chegou até perto dos muros (2 Reis 18:17), mas a cidade não foi tomada. O acampamento é do desenho.',p:[184,60,-72],on:(d,s)=>s||!d&&!corte(),de:[322,150,-20],pa:[70,14,-72],k:1.2},
+ giom:{n:'Fonte de Giom',m:'Ao pé do monte, do lado leste',v:'14/32:30',ref:'2 Crônicas 32:30',r:'Era a principal fonte de água da cidade. Foi junto dela que Salomão foi ungido rei (1 Reis 1:45).',p:[70,13,-142],pr:1,on:(d,s)=>s||!d&&!corte(),de:[134,42,-66],pa:[50,8,-140],k:1.12},
+ siloe:{n:'Tanque de Siloé',m:'Na ponta sul, no lado oeste do monte',v:'23/22:11',ref:'Isaías 22:11',r:'Isaías fala de um reservatório entre os dois muros, que muitos ligam a esta obra. O tanque do tempo de Jesus (João 9:7) foi achado ali perto. A forma no modelo é reconstrução.',p:[TQ[0],10,TQ[1]],pr:1,on:(d,s)=>s||!d&&!corte(),de:[-118,38,214],pa:[-72,3,142],k:1.25},
+ equipes:{n:'Duas equipes',m:'Uma começou em Giom, a outra em Siloé',r:'É o que conta a inscrição achada no túnel. Os homens cavaram com picaretas, à luz de lamparinas, até se encontrarem dentro da rocha. A Bíblia não descreve a obra.',de:[270,205,225],pa:[0,4,0],k:1.35},
+ caminho:{n:'Caminho em S',m:'533 m, contra 320 m em linha reta',r:'Ninguém sabe ao certo o motivo das curvas. Uma explicação é que batidas na superfície guiavam as equipes para onde a rocha era mais fina. Outra é que elas seguiam fendas da rocha.',de:[4,470,12],pa:[4,0,0],k:1.45},
+ encontro:{n:'O encontro',m:'Perto do meio do túnel',r:'A inscrição diz que cada homem ouviu a voz do companheiro, e as picaretas bateram uma contra a outra. Os desvios nesse trecho mostram a procura. O ponto exato no modelo é aproximado.',p:()=>{const p=pt(ENC);return [p.x,8,p.z]},on:(d,s)=>s||!d&&!corte()&&obra>=.99,de:[150,84,92],pa:[42,3,3],k:1.25},
+ rocha:{n:'Rocha por cima',m:'Até cerca de 50 m',r:'A inscrição fala em cem côvados de rocha sobre a cabeça dos trabalhadores. No trecho do encontro havia bem menos, de 8 a 24 m.',de:[205,95,70],pa:[-6,22,-72],k:1.3},
+ queda:{n:'Queda da água',m:'Cerca de 30 cm em todo o caminho',r:'Essa descida tão leve basta para a água correr sozinha da fonte até o tanque. Ela corre até hoje.',de:[300,150,250],pa:[0,4,0],k:1.3},
+ medidas:{n:'Largura e altura',m:'Uns 60 cm de largura, uns 2 m de altura',r:'Só cabia um homem de cada vez na frente da escavação. O teto vai de 1,1 m, no trecho mais baixo, a 5 m, perto da saída.',cx:'medidas',k:1.3},
+ inscricao:{n:'Inscrição de Siloé',m:'Achada em 1880, perto da saída',r:'Seis linhas em hebraico antigo contam o encontro das equipes e falam em 1.200 côvados de percurso. O nome de Ezequias não aparece. Hoje a pedra está num museu em Istambul. As letras do modelo são só uma imitação.',cx:'inscricao',k:1.15},
+ cidade:{n:'Cidade de Davi',m:'No alto do monte, dentro dos muros',v:'14/32:5',ref:'2 Crônicas 32:5',r:'O lugar das casas, dos muros e das torres é do desenho.',p:[-22,62,-72],on:(d,s)=>s||!d&&!corte()&&!raiox,de:[190,120,150],pa:[-8,28,-30],k:1.3}
+};
+if(KJA)Object.assign(PECAS.geral,{r:'O texto fala do açude e do aqueduto. A maioria dos estudiosos entende que é este túnel, que ainda existe; alguns propõem uma data um pouco anterior. Por fora, ele aparece mais grosso do que era.'});
+let raiox=true,vOp=.4,obra=1,alvoObra=1,agua=1,alvoAgua=1,seq=-1,noite=false,modoL=-1,passo_=0,anda=null,onde=0;
+const corte=()=>!!(PECAS[X.peca()]||{}).cx;
+
+/* ---- maquete do monte ---- */
+const LX=250,LZ=250,NX=112,NZ=112,fora=grupo('');
+const pedraT=tela(512,512,(g,w,h)=>{g.fillStyle='#c7a878';g.fillRect(0,0,w,h);for(let y=0;y<h;){const a=10+ale()*34;g.fillStyle=['#b8966a','#d0b388','#c3a274','#ab8a60','#d8bf97'][Math.floor(ale()*5)];g.beginPath();g.moveTo(0,y);for(let x=0;x<=w;x+=32)g.lineTo(x,y+Math.sin(x/w*2*PI+y)*5);g.lineTo(w,y+a);g.lineTo(0,y+a);g.fill();y+=a}graos(g,w,h,7000,['#8a6c45','#efdcb6','#a5845a'],.4)});
+const mTopo=mat({vertexColors:true,roughness:1,envMapIntensity:.5,transparent:true}),mLado=mat({map:pedraT,roughness:1,envMapIntensity:.5,transparent:true});
+const uCn={value:1};mTopo.onBeforeCompile=q=>{q.uniforms.uCn=uCn;q.vertexShader=q.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 vMu;').replace('#include <begin_vertex>','#include <begin_vertex>\nvMu=transformed;');
+ q.fragmentShader=q.fragmentShader.replace('#include <common>','#include <common>\nuniform float uCn;varying vec3 vMu;').replace('#include <dithering_fragment>','#include <dithering_fragment>\nfloat cn=vMu.y/6.,cd=abs(fract(cn-.5)-.5)/max(fwidth(cn),1e-4),cl=(1.-smoothstep(.6,1.7,cd))*uCn;gl_FragColor.rgb=mix(gl_FragColor.rgb,vec3(.93,.8,.56),cl*.5);gl_FragColor.a=mix(gl_FragColor.a,.6,cl);')};
+{const P=[],K=[],I=[],a=new T.Color(),b=new T.Color('#75833f'),d=new T.Color('#c4a566'),e=new T.Color('#a98853');for(let j=0;j<=NZ;j++)for(let i=0;i<=NX;i++){const x=-LX+i*2*LX/NX,z=-LZ+j*2*LZ/NZ,y=chao(x,z),q=Math.hypot(chao(x+2,z)-y,chao(x,z+2)-y);P.push(x,y,z);const r=.5+.5*Math.sin(x*.07+z*.09)*Math.sin(z*.05-x*.03);a.copy(d).lerp(b,Math.min(1,Math.max(0,.95-q*.42)*(.35+.65*r))).lerp(e,Math.min(1,q*.3));const l=.93+ale()*.12;K.push(a.r*l,a.g*l,a.b*l);if(i<NX&&j<NZ){const n=j*(NX+1)+i;I.push(n,n+NX+1,n+1,n+1,n+NX+1,n+NX+2)}}
+ const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(P,3));g.setAttribute('color',new T.Float32BufferAttribute(K,3));g.setIndex(I);g.computeVertexNormals();const o=malha(g,mTopo,0,0,0,grupo('geral',fora));o.renderOrder=3;
+ /* laterais da maquete, com as camadas da rocha */
+ const YB=-42,Q=[],U=[],J=[],borda=[];for(let i=0;i<=NX;i++)borda.push([-LX+i*2*LX/NX,LZ]);for(let j=NZ;j>=0;j--)borda.push([LX,-LZ+j*2*LZ/NZ]);for(let i=NX;i>=0;i--)borda.push([-LX+i*2*LX/NX,-LZ]);for(let j=0;j<=NZ;j++)borda.push([-LX,-LZ+j*2*LZ/NZ]);let l=0;borda.forEach(([x,z],i)=>{if(i)l+=Math.hypot(x-borda[i-1][0],z-borda[i-1][1]);const y=chao(x,z);Q.push(x,YB,z,x,y,z);U.push(l/70,YB/70,l/70,y/70);if(i&&!(x===borda[i-1][0]&&z===borda[i-1][1])){const n=i*2;J.push(n-2,n,n-1,n-1,n,n+1)}});const s=new T.BufferGeometry();s.setAttribute('position',new T.Float32BufferAttribute(Q,3));s.setAttribute('uv',new T.Float32BufferAttribute(U,2));s.setIndex(J);s.computeVertexNormals();const p=malha(s,mLado,0,0,0,grupo('geral',fora));p.renderOrder=3;
+ const m=malha(new T.CylinderGeometry(560,560,6,72),mat({color:0xb9a886,roughness:1}),0,YB-3,0,S);m.userData.passa=1;m.receiveShadow=true;m.name='mesa';const b2=malha(caixa(2*LX-1,2,2*LZ-1),new T.MeshBasicMaterial({color:0x3a2a1d,fog:false}),0,YB+1.5,0,fora);b2.userData.passa=1;X.base=b2}
+
+/* ---- casas, muros, torres, ribeiro e árvores ---- */
+const mCasa=mat({vertexColors:true,roughness:.95,envMapIntensity:.55,transparent:true}),cidade=grupo('cidade',fora);
+{const casa=(w,h,d,c)=>junta([[caixa(w,h,d),c,[0,h/2-1.5,0]],[caixa(w+.3,.7,.35),c,[0,h-1.2,d/2]],[caixa(w+.3,.7,.35),c,[0,h-1.2,-d/2]],[caixa(.35,.7,d),c,[w/2,h-1.2,0]],[caixa(.35,.7,d),c,[-w/2,h-1.2,0]],[caixa(1.1,2,.2),'#5b3d24',[w*.2,1,d/2+.05]],[caixa(.6,.7,.2),'#4a3626',[-w*.25,h-3.2,d/2+.05]]]),M_=[casa(7,5.6,6,'#d9c39a'),casa(8.5,7.6,6.5,'#cdb488'),casa(6,5,7.5,'#e2cfa8')],L=[[],[],[]];
+ const dentroM=(x,z)=>{const xr=inter(R.xR,z),xe=inter(R.xE,z),xw=inter(R.xW,z);return z<158&&z>-244&&x<xr+(xe-xr)*.45&&x>xr-(xr-xw)*(z>80?.55:.5)};
+ for(let z=-240;z<156;z+=9.6)for(let x=-100;x<70;x+=9.8){const a=x+(ale()-.5)*4,b=z+(ale()-.5)*4;if(!dentroM(a,b)||ale()<.2||Math.hypot(a-TQ[0],b-TQ[1])<17)continue;L[Math.floor(ale()*3)].push([a,chao(a,b)-.4,b,Math.floor(ale()*4)*PI/2+(ale()-.5)*.3,.8+ale()*.3])}
+ M_.forEach((g,i)=>inst(g,mCasa,L[i],cidade).renderOrder=2);
+ /* muros: segue o relevo */
+ const W=[];for(let z=-250;z<=150;z+=6){const xr=inter(R.xR,z),xe=inter(R.xE,z);W.push([xr+(xe-xr)*.53,z])}W.push([50,158],[42,166],[30,173],[14,178],[-4,180],[-24,179],[-46,176],[-66,172],[-84,167],[-96,160],[-101,150],[-100,138],[-94,128],[-84,120],[-74,112],[-66,103]);for(let z=94;z>=-250;z-=6){const xr=inter(R.xR,z),xw=inter(R.xW,z);W.push([xr-(xr-xw)*(z>60?.62:.56),z])}
+ const seg=[],am=[],to=[];let ac=0;for(let i=1;i<W.length;i++){const [a,b]=W[i-1],[c_,d]=W[i],l=Math.hypot(c_-a,d-b),n=Math.max(1,Math.round(l/5));for(let k=0;k<n;k++){const t=(k+.5)/n,x=a+(c_-a)*t,z=b+(d-b)*t,y=Math.min(chao(x,z),chao(x+1.5,z),chao(x-1.5,z)),r=-Math.atan2(d-b,c_-a);seg.push([x,y+2.6,z,r]);for(const q of[-1.6,0,1.6])am.push([x+Math.cos(r)*q,y+6.9,z-Math.sin(r)*q,r]);ac+=l/n;if(ac>46){ac=0;to.push([x,y+4.6,z,r])}}}
+ const mu='#cbb183';inst(junta([[caixa(5.6,8.4,2.6),mu]]),mCasa,seg,cidade).renderOrder=2;inst(junta([[caixa(.9,.9,2.7),'#d6be92']]),mCasa,am,cidade).renderOrder=2;inst(junta([[caixa(8.5,14,8.5),'#c4a97b'],[caixa(9.4,1.1,9.4),'#d6be92',[0,7,0]],...[-1,0,1].flatMap(i=>[-1,1].flatMap(j=>[[caixa(1.5,1.3,.7),'#d6be92',[i*3.3,8.1,j*4.3]],[caixa(.7,1.3,1.5),'#d6be92',[j*4.3,8.1,i*3.3]]]))]),mCasa,to,cidade).renderOrder=2;
+ /* torre que guardava a fonte */
+ malha(junta([[caixa(17,16,15),'#bfa376',[56,9,-141]],[caixa(18,1.2,16),'#d6be92',[56,17,-141]],...Array.from({length:6},(_,i)=>[caixa(1.7,1.5,.8),'#d6be92',[48.6+i*3,18.2,-133.4]]),...Array.from({length:6},(_,i)=>[caixa(.8,1.5,1.7),'#d6be92',[64.7,18.2,-148+i*2.8]])]),mCasa,0,0,0,grupo('giom',fora)).renderOrder=2;
+ /* ribeiro no vale do Cedrom */
+ const P=[],I=[];let n=0;for(let z=-142;z<=250;z+=4){const x=inter(R.xE,z)+Math.sin(z*.06)*3;P.push(x-1.6,Math.max(chao(x-1.6,z),chao(x,z))+.35,z,x+1.6,Math.max(chao(x+1.6,z),chao(x,z))+.35,z);if(n){const k=n*2;I.push(k-2,k,k-1,k-1,k,k+1)}n++}const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(P,3));g.setIndex(I);g.computeVertexNormals();const rb=malha(g,mat({color:0x4f93a8,roughness:.2,transparent:true}),0,0,0,grupo('motivo',fora));rb.name='ribeiro';X.ribeiro=rb;
+ const ol=junta([liga([0,-.5,0],[0,2.2,0],.35,.2,'#6b5a42',6),[new T.IcosahedronGeometry(1,1),'#7d8a55',[0,3.6,0],0,[2.3,1.7,2.3]],[new T.IcosahedronGeometry(1,1),'#8c9862',[1,3,.6],[1,1,0],[1.5,1.1,1.5]]]),A=[];while(A.length<170){const x=-240+ale()*480,z=-240+ale()*480,xr=inter(R.xR,z),xe=inter(R.xE,z),xw=inter(R.xW,z);if(z<182&&x<xr+(xe-xr)*.62&&x>xw-14||Math.hypot(x-190,z+70)<48||Math.abs(x-xe)<6)continue;A.push([x,chao(x,z),z,ale()*6,.8+ale()*.9])}
+ X.mOl=mat({vertexColors:true,roughness:1,flatShading:true,transparent:true});inst(ol,X.mOl,A,grupo('geral',fora))}
+/* acampamento assírio, no monte do outro lado do vale */
+{const g=grupo('motivo',fora),te=junta([[new T.ConeGeometry(3.4,4.2,8),'#efe4cd',[0,2,0]],[cil(.12,.12,1.6,5),'#5b3d24',[0,4.6,0]],[new T.ConeGeometry(1.1,2.1,3),'#6b2a2a',[3,1,0],[0,0,.1]]]),L=[],H=[];for(let i=-3;i<=3;i++)for(let j=-3;j<=3;j++){if(!i&&!j)continue;const x=190+i*10.5+(ale()-.5)*3,z=-72+j*10.5+(ale()-.5)*3;L.push([x,chao(x,z),z,PI+(ale()-.5)*.5,1])}inst(te,mat({vertexColors:true,roughness:1}),L,g);
+ const c_=chao(190,-72);malha(junta([[new T.ConeGeometry(6.5,7.5,10),'#a8323a',[190,c_+3.6,-72]],[cil(.2,.2,3,6),'#5b3d24',[190,c_+8.4,-72]],[caixa(3.6,1.9,.1),'#e3b04b',[191.9,c_+8.8,-72]]]),mat({vertexColors:true,roughness:.95}),0,0,0,g);
+ const so=junta([[new T.LatheGeometry([v2(0,0),v2(.42,0),v2(.3,1.4),v2(.2,2.1),v2(0,2.15)],7),'#7d2f33'],[new T.SphereGeometry(.24,7,5),'#b98459',[0,2.4,0]],[new T.ConeGeometry(.26,.7,7),'#c9a24a',[0,2.8,0]],[cil(.04,.04,4,4),'#5b3d24',[.6,2,0]],[cil(.62,.62,.1,10),'#c9a24a',[-.45,1.3,0],[0,0,PI/2]]]);for(let i=0;i<11;i++)for(let j=0;j<4;j++){const x=149+j*3.2,z=-94+i*4.4;H.push([x,chao(x,z),z,PI,1.15])}inst(so,mat({vertexColors:true,roughness:.8}),H,g)}
+
+/* ---- o túnel visto de fora: tubo mais grosso, que cresce com a obra ---- */
+const TG={};{const sub=(a,b)=>{const L=[],n=Math.ceil(Math.abs(b-a)/2.5);for(let i=0;i<=n;i++){const p=pt(a+(b-a)*i/n);p.y=1.4;L.push(p)}return new T.CatmullRomCurve3(L)},tubo=(k,a,b,r,cor,e)=>{const n=Math.round(Math.abs(b-a)/1.5),g=new T.TubeGeometry(sub(a,b),n,r,10);const o=malha(g,mat({color:cor,emissive:cor,emissiveIntensity:e,roughness:.6,transparent:true,fog:false}),0,0,0,grupo(k==='A'?'geral':'equipes'));o.userData.n=n;TG[k]=o;o.renderOrder=5};tubo('N',0,ENC,2.7,0x1fc48a,.45);tubo('S',COMP,ENC,2.7,0xff8a2b,.45);tubo('A',0,COMP,3.2,0x2f8fff,.6);
+ const bola=c=>{const o=malha(new T.SphereGeometry(4.2,20,14),mat({color:c,emissive:c,emissiveIntensity:.6,transparent:true,fog:false}),0,1.4,0,grupo('equipes'));o.renderOrder=6;return o};TG.pN=bola(0x1fae7a);TG.pS=bola(0xff8a2b);TG.pE=bola(0xff5a3c)}
+const crece=(o,f)=>{o.visible=f>.002;o.geometry.setDrawRange(0,Math.floor(o.userData.n*f)*60)};
+/* reta tracejada, medidas da rocha */
+const reta=grupo('');{const a=pt(0),b=pt(COMP),n=26,L=[],d=b.clone().sub(a),r=-Math.atan2(d.z,d.x);for(let i=0;i<n;i++){const p=a.clone().addScaledVector(d,(i+.5)/n);L.push([p.x,1.4,p.z,r])}const o=inst(caixa(d.length()/n*.55,1.7,1.7),new T.MeshBasicMaterial({color:0xff5a3c,toneMapped:false,fog:false}),L,reta);o.userData.passa=1;reta.visible=false}
+const prumo=grupo('');const SP=182,altP=(s=>{const p=pt(s);return chao(p.x,p.z)});{const m=new T.MeshBasicMaterial({color:0xff5a3c,toneMapped:false,fog:false});for(const s of[SP,ENC]){const p=pt(s),h=altP(s);malha(cil(.55,.55,h-6,8),m,p.x,2.6+h/2,p.z,prumo);malha(new T.ConeGeometry(1.7,4,12),m,p.x,h-1.4,p.z,prumo);malha(new T.ConeGeometry(1.7,4,12),m,p.x,5,p.z,prumo).rotation.x=PI}prumo.traverse(o=>o.userData.passa=1);prumo.visible=false}
+
+/* ---- tanque de Siloé e a saída ---- */
+const saida=grupo('siloe');
+{const [x,z,a,b]=TQ,pe=mat({color:0xd8c49a,roughness:.95,envMapIntensity:.5}),P=[];for(let i=0;i<5;i++){const e=i*.5,y=2.1-i*.55;for(const [w,d,px,pz] of[[2*a+2.6-e*2,.55,0,b+1-e],[2*a+2.6-e*2,.55,0,-b-1+e],[.55,2*b+2.6-e*2,a+1-e,0],[.55,2*b+2.6-e*2,-a-1+e,0]])P.push([caixa(w,.62+ (i===4?1.6:0),d),i%2?'#d9c69d':'#cdb98c',[x+px,y-(i===4?.8:0),z+pz]])}P.push([caixa(2*a,.2,2*b),'#b7a27a',[x,-1.9,z]]);malha(junta(P),mat({vertexColors:true,roughness:.95,envMapIntensity:.5}),0,0,0,saida);
+ const ag=malha(new T.PlaneGeometry(2*a-2,2*b-2),mat({color:0x3f8fa8,roughness:.08,metalness:.1,envMapIntensity:1.2}),x,.12,z,saida);ag.rotation.x=-PI/2;X.ag=ag}
+
+/* ---- por dentro: paredes com marcas de picareta ---- */
+const interno=grupo('');interno.visible=false;
+const picota=esp=>tela(512,512,(g,w,h)=>{g.fillStyle='#b99a6d';g.fillRect(0,0,w,h);for(let i=0;i<90;i++){g.globalAlpha=.18;g.fillStyle=['#8f7248','#d9bf92','#a07f53','#c9ab7c'][i%4];g.beginPath();g.ellipse(ale()*w,ale()*h,30+ale()*70,14+ale()*30,ale()*3,0,7);g.fill()}g.globalAlpha=1;
+ for(let i=0;i<520;i++){const x=ale()*w,y=ale()*h,l=16+ale()*34,a=(esp?-1:1)*(.62+ale()*.35),dx=Math.cos(a)*l,dy=Math.sin(a)*l;for(const ox of[0,-w,w])for(const oy of[0,-h,h]){if(x+ox<-60||x+ox>w+60||y+oy<-60||y+oy>h+60)continue;g.lineCap='round';g.strokeStyle='rgba(84,60,32,.62)';g.lineWidth=3.2;g.beginPath();g.moveTo(x+ox,y+oy);g.lineTo(x+ox+dx,y+oy+dy);g.stroke();g.strokeStyle='rgba(238,214,170,.6)';g.lineWidth=2;g.beginPath();g.moveTo(x+ox+2.4,y+oy-2.6);g.lineTo(x+ox+dx+2.4,y+oy+dy-2.6);g.stroke()}}graos(g,w,h,3500,['#7d6039','#ecd6a8'],.3)});
+const DESV=[[258.5,1],[266,-1],[277,1]],PERF=[[-.5,0],[-.515,.3],[-.5,.62],[-.43,.84],[-.24,.97],[0,1.01],[.24,.97],[.43,.84],[.5,.62],[.515,.3],[.5,0],[.22,-.02],[-.22,-.02]];
+{const anel=(s0,s1,mt)=>{const P=[],U=[],I=[],m=PERF.length,n=Math.round((s1-s0)/.5);for(let i=0;i<=n;i++){const s=s0+(s1-s0)*i/n,p=pt(s),t=tg(s),rx=-t.z,rz=t.x,w=larg(s),h=teto(s);let u=0,pa=null;for(let k=0;k<=m;k++){const [a,b]=PERF[k%m],j=k%m,q=.035*Math.sin(s*3.1+j*1.7)+.03*Math.sin(s*7.3+j*2.9),x=a*w+(b>.02&&b<.95?Math.sign(a)*q:0),y=b*h+(b>.8?q:0)-(b<0?.0:0);if(pa)u+=Math.hypot(x-pa[0],y-pa[1]);pa=[x,y];P.push(p.x+rx*x,y,p.z+rz*x);U.push(u/1.1,s/1.1)}
+   if(i){const f=DESV.find(([q])=>Math.abs(s-.25-q)<.6);for(let k=0;k<m;k++){if(f&&(f[1]>0?k===8||k===9:k===0||k===1))continue;const a=(i-1)*(m+1)+k,b=i*(m+1)+k;I.push(a,b,a+1,a+1,b,b+1)}}}
+   const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(P,3));g.setAttribute('uv',new T.Float32BufferAttribute(U,2));g.setIndex(I);g.computeVertexNormals();
+   /* confere se as faces olham para dentro */
+   const N=g.attributes.normal,c0=pt(s0+(s1-s0)/2),ix=Math.floor(n/2)*(m+1)+5;if(N.getY(ix)>0){for(let i=0;i<I.length;i+=3){const a=I[i];I[i]=I[i+1];I[i+1]=a}g.setIndex(I);g.computeVertexNormals()}return malha(g,mt,0,0,0,interno)};
+ const m1=picota(0),m2=picota(1),mk=t=>mat({map:t,bumpMap:t,bumpScale:3,roughness:.96,envMapIntensity:.35});anel(0,ENC,mk(m1));anel(ENC,COMP-.2,mk(m2));
+ /* fundo da câmara da fonte e desvios sem saída */
+ const mr=mk(m1);const p0=pt(0),t0=tg(.5),o=malha(new T.SphereGeometry(1.75,20,14),(()=>{const q=mk(m1);q.side=T.BackSide;return q})(),p0.x-t0.x*.6,1.4,p0.z-t0.z*.6,interno);o.scale.set(1,1.15,1);o.visible=false;X.fundo=malha(new T.PlaneGeometry(4.6,5),mk(m1),p0.x+t0.x*.02,1.8,p0.z+t0.z*.02,interno);X.fundo.rotation.y=Math.atan2(t0.x,t0.z);
+ for(const [s,l] of DESV){const p=pt(s),t=tg(s),w=larg(s),h=teto(s),g=new T.Group();g.position.set(p.x-t.z*l*(w/2+.71),h*.305,p.z+t.x*l*(w/2+.71));g.rotation.y=-Math.atan2(t.z,t.x);interno.add(g);const q=mk(m2);q.side=T.BackSide;malha(new T.BoxGeometry(1.25,h*.63,1.4,4,4,4),q,0,0,0,g)}}
+/* água corrente e lamparinas */
+{const P=[],I=[],U=[];for(let i=0;i<=COMP;i++){const s=Math.min(COMP-.1,i),p=pt(s),t=tg(s),w=larg(s)*.53;P.push(p.x+t.z*w,.34,p.z-t.x*w,p.x-t.z*w,.34,p.z+t.x*w);U.push(0,s/1.4,.5,s/1.4);if(i){const k=i*2;I.push(k-2,k-1,k,k,k-1,k+1)}}const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(P,3));g.setAttribute('uv',new T.Float32BufferAttribute(U,2));g.setIndex(I);g.computeVertexNormals();if(g.attributes.normal.getY(20)<0){for(let i=0;i<I.length;i+=3){const a=I[i];I[i]=I[i+1];I[i+1]=a}g.setIndex(I);g.computeVertexNormals()}
+ const tA=tela(256,256,(q,w,h)=>{q.fillStyle='#808080';q.fillRect(0,0,w,h);for(let i=0;i<70;i++){q.strokeStyle=i%2?'rgba(255,255,255,.35)':'rgba(20,20,20,.3)';q.lineWidth=2+ale()*4;const x=ale()*w,y=ale()*h;for(const oy of[0,-h,h]){q.beginPath();q.moveTo(x,y+oy);q.bezierCurveTo(x+20,y+oy+20,x-20,y+oy+45,x+8,y+oy+70);q.stroke()}}});X.tA=tA;X.mAgua=mat({color:0x4d9aa6,roughness:.06,metalness:.15,transparent:true,opacity:.78,bumpMap:tA,bumpScale:1.6,envMapIntensity:1.6});X.aguaM=malha(g,X.mAgua,0,0,0,interno);
+ const L=[],F=[];for(let s=5,i=0;s<COMP-4;s+=7.5,i++){const l=i%2?1:-1,p=pt(s),t=tg(s),w=larg(s)/2-.06,y=Math.min(1.42,teto(s)-.45);L.push([p.x-t.z*l*w,y,p.z+t.x*l*w,ale()*6]);F.push([p.x-t.z*l*(w-.03),y+.075,p.z+t.x*l*(w-.03),s])}X.lamp=F;
+ inst(junta([[new T.LatheGeometry([v2(0,0),v2(.05,0),v2(.085,.03),v2(.09,.05),v2(.05,.045),v2(0,.03)],14),'#a5633a'],[caixa(.2,.035,.16),'#8f7248',[0,-.02,0]]]),mat({vertexColors:true,roughness:.9}),L,interno);inst(new T.LatheGeometry([v2(0,0),v2(.013,.012),v2(.017,.03),v2(.009,.066),v2(0,.1)],8),new T.MeshBasicMaterial({color:0xffd58a,toneMapped:false,fog:false}),F.map(([x,y,z])=>[x,y-.03,z]),interno).userData.passa=1;
+ const pg=new T.BufferGeometry();pg.setAttribute('position',new T.Float32BufferAttribute(F.flatMap(([x,y,z])=>[x,y+.02,z]),3));const pts=new T.Points(pg,new T.PointsMaterial({map:tela(64,64,(q,w)=>{const r=q.createRadialGradient(w/2,w/2,0,w/2,w/2,w/2);r.addColorStop(0,'rgba(255,214,130,.9)');r.addColorStop(.3,'rgba(255,170,70,.28)');r.addColorStop(1,'rgba(255,130,30,0)');q.fillStyle=r;q.fillRect(0,0,w,w)}),size:.7,transparent:true,depthWrite:false,blending:2,fog:false,toneMapped:false}));pts.userData.passa=1;interno.add(pts)}
+{const p=pt(COMP),t=tg(COMP-.5),o=malha(new T.PlaneGeometry(2.4,7),new T.MeshBasicMaterial({fog:false,toneMapped:false,side:T.DoubleSide,map:tela(64,128,(q,w,h)=>{const r=q.createLinearGradient(0,0,0,h);r.addColorStop(0,'#9cc4e4');r.addColorStop(.62,'#e6efe9');r.addColorStop(.72,'#f3e6c4');r.addColorStop(1,'#cdb78a');q.fillStyle=r;q.fillRect(0,0,w,h)})}),p.x+t.x*.6,3.2,p.z+t.z*.6,interno);o.rotation.y=Math.atan2(-t.x,-t.z);o.userData.passa=1;X.dia=o}
+/* a inscrição, na parede perto da saída */
+const SI=525.5,LI=1;{const p=pt(SI),t=tg(SI),w=larg(SI)/2-.045,tx=tela(1024,700,(g,w,h)=>{g.fillStyle='#cdb286';g.fillRect(0,0,w,h);graos(g,w,h,9000,['#a5865a','#ead6ad','#8f7248'],.35);g.strokeStyle='rgba(70,48,24,.55)';g.lineWidth=10;g.strokeRect(8,8,w-16,h-16);
+  /* letras: traços que lembram a escrita hebraica antiga, sem reproduzir o texto */
+  const G=[[[0,0,8,30],[0,12,18,4],[0,24,18,16]],[[2,0,2,30],[2,2,16,8],[2,14,14,14]],[[0,4,14,0],[14,0,8,30]],[[0,6,18,0],[0,15,18,9],[0,24,18,18],[10,0,8,30]],[[4,2,16,14],[16,14,2,16],[4,2,2,16],[2,16,0,30]],[[0,0,6,14],[6,14,14,2],[6,14,6,30]],[[2,8,12,2],[12,2,12,12],[12,12,2,18],[2,8,2,18],[2,18,0,30]],[[0,10,16,10],[8,0,8,30],[0,20,16,20]]];g.lineCap='round';for(let l=0;l<6;l++){let x=940;const y=338+l*55;while(x>70){const q=G[Math.floor(ale()*G.length)];if(ale()<.17){g.fillStyle='rgba(60,40,18,.9)';g.beginPath();g.arc(x+8,y+20,4,0,7);g.fill();x-=24;continue}if(l===0&&x<360&&x>250){x-=30;continue}for(const [dx,dy,c] of[[1.6,1.6,'rgba(245,226,184,.8)'],[0,0,'rgba(60,40,18,.95)']]){g.strokeStyle=c;g.lineWidth=4.6;for(const [a,b,c2,d] of q){g.beginPath();g.moveTo(x+a*1.12+dx,y+b*1.15+dy);g.lineTo(x+c2*1.12+dx,y+d*1.15+dy);g.stroke()}}x-=31+ale()*5}}}),o=malha(new T.PlaneGeometry(.72,.49),mat({map:tx,bumpMap:tx,bumpScale:2,roughness:.95,envMapIntensity:.4}),p.x-t.z*LI*w,1.42,p.z+t.x*LI*w,grupo('inscricao',interno));o.rotation.y=Math.atan2(t.z*LI,-t.x*LI)}
+/* trabalhadores no trecho das medidas */
+const SM=196,B=bichos(X),turma=grupo('medidas',interno);{const mv=mat({vertexColors:true,roughness:.9}),c=(o,s,r,h=.94)=>{const p=pt(s),t=tg(s),k=malha(B.pessoa(o),mv,p.x,.02,p.z,turma);k.rotation.y=-Math.atan2(t.z,t.x)+r;k.scale.set(.82*h,h,.72*h)};c({cor:'#a8875a',barba:'#2a1c14',faixa:'#5b3a22',bracos:1},SM+1.1,0);c({cor:'#8b6b4a',barba:'#4a3424',faixa:'#3a2a1c',carrega:1},SM-1.2,0,.92)}
+{const p=pt(SM),t=tg(SM),o=malha(new T.PlaneGeometry(34,18),mat({color:0xa8957c,map:(()=>{const q=pedraT.clone();q.repeat.set(3.4,1.8);q.needsUpdate=true;return q})(),roughness:1,envMapIntensity:.4}),p.x-t.z*1.7,2,p.z+t.x*1.7,interno);o.rotation.y=Math.atan2(t.z,-t.x);X.rocha=o}
+const med=grupo('',interno);{const m=new T.MeshBasicMaterial({color:0xff5a3c,toneMapped:false,fog:false}),p=pt(SM),t=tg(SM),w=larg(SM),h=teto(SM),l=(a,b)=>{const A=V3(...a),D=V3(...b).sub(A),n=D.clone().normalize(),q=new T.Quaternion().setFromUnitVectors(V3(0,1,0),n),o=malha(cil(.011,.011,D.length()-.12,6),m,0,0,0,med);o.position.copy(A).addScaledVector(D,.5);o.quaternion.copy(q);for(const [e,s] of[[a,-1],[b,1]]){const k=malha(new T.ConeGeometry(.034,.09,10),m,0,0,0,med);k.position.set(...e).addScaledVector(n,-s*.045);k.quaternion.copy(q);if(s<0)k.rotateX(PI)}};X.mP=[p.x+t.z*w*.42,h*.62,p.z-t.x*w*.42];l([p.x+t.z*w*.42,.02,p.z-t.x*w*.42],[p.x+t.z*w*.42,h-.06,p.z-t.x*w*.42]);const q=pt(SM-.55);l([q.x+t.z*w/2,.06,q.z-t.x*w/2],[q.x-t.z*w/2,.06,q.z+t.x*w/2]);X.mQ=[q.x,.1,q.z];med.traverse(o=>o.userData.passa=1);med.visible=false}
+S.traverse(o=>{if(o.isMesh&&!o.userData.passa&&o.name!=='mesa'){let k=o,i=false;for(;k;k=k.parent)if(k===interno)i=true;o.castShadow=!i;o.receiveShadow=!i}});TG.N.castShadow=TG.S.castShadow=TG.A.castShadow=false;
+
+/* câmeras das peças que cortam a parede: a parede do lado de cá some, porque só existe por dentro */
+{const f=(s,l,d,y,ay,fr=0)=>{const p=pt(s),t=tg(s);return {de:[p.x-t.z*l*-d+t.x*fr,y,p.z+t.x*l*-d+t.z*fr],pa:[p.x,ay,p.z]}};Object.assign(PECAS.medidas,f(SM,1,4.1,1.95,.98,1.15));const p=pt(SI),t=tg(SI),w=larg(SI)/2;Object.assign(PECAS.inscricao,{de:[p.x+t.z*LI*(1.05-w),1.47,p.z-t.x*LI*(1.05-w)],pa:[p.x-t.z*LI*w,1.42,p.z+t.x*LI*w]})}
+
+/* ---- luzes ---- */
+const luz=[0,1,2].map(()=>{const l=new T.PointLight(0xffb566,0,13,1.35);S.add(l);return l});
+const poeLuz=()=>{const P=modoL===3?PECAS[X.peca()].pa:cam.position.toArray(),L=X.lamp.map(a=>[a,(a[0]-P[0])**2+(a[2]-P[2])**2]).sort((a,b)=>a[1]-b[1]);for(let i=0;i<2;i++)luz[i+1].position.set(L[i][0][0],L[i][0][1]+.12,L[i][0][2]);luz[0].position.copy(cam.position);luz[0].position.y+=.1};
+/* 0 de fora, 1 dentro do túnel, 2 na saída, 3 corte */
+const modo=n=>{const q=n+(n===3?X.peca():'');if(q===X.mq&&n===modoL)return;X.mq=q;modoL=n;X.lz=0;const d=n===1||n===3;interno.visible=n>0;fora.visible=!d;saida.visible=!d;med.visible=turma.visible=X.rocha.visible=n===3&&X.peca()==='medidas';X.aguaM.visible=!med.visible;X.dia.visible=n===1;S.getObjectByName('mesa').visible=!d;for(const k of['N','S','A','pN','pS','pE'])TG[k].parent.visible=n===0;
+ if(d){X.pintaCeu(n===3?'#2a2018':'#120d09',n===3?'#1a130d':'#0a0705');S.fog.near=n===3?20:3;S.fog.far=n===3?80:24;sol.intensity=0;hemi.intensity=n===3?.5:.16;S.environmentIntensity=n===3?.4:.13;luz[0].intensity=n===3?3.4:2.1;luz[1].intensity=luz[2].intensity=n===3?3:2.6}
+ else{X.pintaCeu(noite?'#c08a78':'#cfe0ea',noite?'#383c69':'#6aa5d9');S.fog.near=620;S.fog.far=1700;sol.color.set(noite?'#ffb27a':'#fff0d4');sol.position.set(...(noite?[420,210,330]:[330,420,250]));sol.intensity=noite?1.8:2.5;hemi.intensity=noite?.42:.42;S.environmentIntensity=noite?.4:.42;for(const l of luz)l.intensity=n===2?1.6:0}
+ ren.shadowMap.needsUpdate=true;X.pede()};
+
+/* ---- caminhada por dentro ---- */
+const LUG=[{s:3.4,t:'Na fonte de Giom',l:'A água entra no túnel por aqui. A partir deste ponto, uma das equipes cavou para dentro do monte.'},{s:98,t:'Trecho de teto baixo',l:'Em alguns pontos é preciso abaixar a cabeça. O lugar mais baixo tem cerca de 1,1 m.'},{s:182,t:'Debaixo do monte',l:'Aqui há cerca de 50 m de rocha por cima. Os homens trabalhavam à luz de lamparinas.'},{s:265,t:'Perto do encontro',l:'Os desvios sem saída mostram as equipes se procurando. Daqui em diante, as marcas das picaretas mudam de direção.'},{s:497,alto:.3,t:'O teto fica alto',l:'Perto de Siloé, o teto chega a 5 m. Uma explicação é que o piso precisou ser rebaixado para a água correr.'},{s:524.75,t:'A inscrição',l:'Aqui, na parede, ficava a inscrição que conta o encontro das duas equipes. A luz do dia já aparece adiante.',lado:1},{s:531.2,t:'Saída no tanque de Siloé',l:'A água chega ao tanque, dentro da cidade. O caminho inteiro tem 533 m.'}];
+const olhoY=s=>Math.min(1.58,teto(s)-.2);
+const dirL=(i)=>{const L=LUG[i],t=tg(L.s,1.2);if(L.lado){const q=pt(SI),p=lugar(i);return [q.x-tg(SI).z*.3*LI-p[0],-.13,q.z+tg(SI).x*.3*LI-p[2]]}return [t.x,L.alto||(i===6?-.12:-.05),t.z]};
+const lugar=i=>{const L=LUG[i],p=pt(L.s),t=tg(L.s),k=L.lado?.2*LI:0;return [p.x+t.z*k,olhoY(L.s),p.z-t.x*k]};
+const vai=i=>{const a=LUG[onde].s,b=LUG[i].s;onde=i;if(calmo||b<a){X.olha(lugar(i),dirL(i),1);anda=null;return}anda={a,b,t:0,d:b-a>24?2:1,dur:b-a>24?4.4:Math.max(1.6,(b-a)/3.2)}};
+const calmo=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const caminha=dt=>{const A=anda;A.t+=dt;const k=Math.min(1,A.t/A.dur);let s,esc=1;if(A.d===1){const e=k*k*(3-2*k);s=A.a+(A.b-A.a)*e}else if(k<.5){const e=(k*2)**2;s=A.a+10*e;esc=1-liso(.38,.5,k)}else{const e=1-(2-k*2)**2;s=A.b-10+10*e;esc=liso(.5,.62,k)}
+ const p=pt(s),t=tg(s+1.2,1.2),y=olhoY(s)+Math.sin(A.t*7)*.018;const lw=k>.75?liso(.75,1,k):0,f0=lugar(onde);cam.position.set(p.x+(f0[0]-p.x)*lw,y,p.z+(f0[2]-p.z)*lw);p.copy(cam.position);let d=[t.x,-.05,t.z];if(k>.75){const f=dirL(onde),e=liso(.75,1,k),n=Math.hypot(...f);d=d.map((v,i)=>v+(f[i]/n-v)*e)}const n=Math.hypot(...d);X.ctl.target.set(p.x+d[0]/n*.3,y+d[1]/n*.3,p.z+d[2]/n*.3);poeLuz();luz[0].intensity=2.1*esc;luz[1].intensity=luz[2].intensity=2.6*esc;if(k===1)anda=null};
+
+const VISTAS={
+ fora:{t:'De fora',vai(ms){volta();const k=X.emPe()?1.28:X.folga(1.3);X.voa(X.V([285*k,205*k,262*k]),X.V([4,X.emPe()?-6:4,6]),ms)}},
+ cima:{t:'De cima',vai(ms){volta();const h=X.emPe()?Math.max(430,400/cam.aspect):390*X.folga(1.2);X.voa(X.V([4,h,X.emPe()?26:10]),X.V([4,0,X.emPe()?14:0]),ms)}},
+ dentro:{t:'Por dentro',dentro:1,vai(ms){seq=-1;X.barra(5);anda=null;X.olha(lugar(onde),dirL(onde),1)}}
+};
+const F_=[0,.18,.5,.86,1,1];
+const COTAS={eN:{t:'Equipe de Giom',p:()=>{const p=pt(ENC*obra);return [p.x,8,p.z]},on:()=>modoL===0&&obra>.02&&obra<.985},eS:{t:'Equipe de Siloé',p:()=>{const p=pt(COMP-(COMP-ENC)*obra);return [p.x,8,p.z]},on:()=>modoL===0&&obra>.02&&obra<.985},
+ r:{t:'320 m em linha reta',p:[-26,4,42],on:p=>p==='caminho'},c:{t:'533 m pelo túnel',p:()=>{const p=pt(330);return [p.x+4,4,p.z]},on:p=>p==='caminho'},
+ h1:{t:'cerca de 50 m',p:()=>{const p=pt(SP);return [p.x,altP(SP)+5,p.z]},on:p=>p==='rocha'},h2:{t:'8 a 24 m',p:()=>{const p=pt(ENC);return [p.x,altP(ENC)+5,p.z]},on:p=>p==='rocha'},
+ q1:{t:'Giom: ponto mais alto',p:()=>{const p=pt(0);return [p.x,24,p.z]},on:p=>p==='queda'},q2:{t:'Siloé: 30 cm abaixo',p:[TQ[0],9,TQ[1]],on:p=>p==='queda'},
+ ma:{t:'uns 2 m',p:X.mP,on:p=>p==='medidas'},ml:{t:'uns 60 cm',p:X.mQ,on:p=>p==='medidas'}};
+let autoM=false;const volta=()=>{if(autoM){autoM=false;monte(true)}};
+const monte=n=>{raiox=n;const b=$('b-monte');b.textContent=n?'Cobrir o monte':'Abrir o monte';X.pede()};
+
+X.monta({titulo:'O túnel de Ezequias',ref:'2 Reis 20:20 e 2 Crônicas 32:30',livro:'2 Reis',versos:VERSOS,pecas:PECAS,cotas:COTAS,vistas:VISTAS,inicio:'fora',zoom:[60,820],polar:1.5,giro:.07,
+ barra:{t:'Escavar o túnel',nomes:['Antes da obra','As equipes começam','Avançando na rocha','Quase se encontrando','O encontro','A água corre'],inicio:5,muda(n){alvoObra=F_[n];alvoAgua=n===5?1:0},toque(){seq=-1;if(X.vista()==='dentro'||corte())X.ver('fora')}},
+ botoes:[{id:'b-monte',t:'Cobrir o monte',fora:1,f(){if(corte())X.ver('fora');autoM=false;monte(!raiox)}},{id:'b-anda',t:'Seguir adiante',dentro:1,f(){if(anda)return;vai((onde+1)%LUG.length);X.mostra()}}],
+ antes(id){seq=-1;if(id==='equipes'){monte(true);if(calmo)X.barra(4);else{X.barra(0);obra=agua=0;seq=0}}else if(id==='encontro'){monte(true);X.barra(4)}else X.barra(5);
+  if(id==='cidade'||id==='motivo'){if(raiox){monte(false);autoM=true}}else{volta();if(['geral','caminho','rocha','queda'].includes(id))monte(true)}},
+ intro:v=>v==='dentro'?{h:LUG[onde].t,l:[LUG[onde].l,'Arraste para olhar em volta e toque em Seguir adiante. A caminhada pula os trechos parecidos.']}:
+  {h:'Gire com o dedo',l:['A linha azul é a água, da fonte de Giom, no leste, até o tanque de Siloé, no sul. O monte está transparente para mostrar o túnel.','Mova a barra para ver as duas equipes cavarem. Em Por dentro, você atravessa o túnel.']},
+ tema(n){noite=n;modoL=-1},
+ passo(dt,t){let r=0;const v=X.vista(),d=v==='dentro',c=corte();
+  modo(d?onde===6&&!anda?2:1:c?3:0);
+  X.ctl.minDistance=d?.01:c?.6:60;X.ctl.maxDistance=d?1:c?7:820;
+  if(modoL===3&&!X.lz){poeLuz();X.lz=1}if(modoL!==3)X.lz=0;
+  if(seq>=0){seq+=dt;const n=seq<.8?0:seq<2.2?1:seq<4.6?2:seq<7?3:4;if(n!==X.nBarra())X.barra(n);if(n===4)seq=-1}
+  const e=alvoObra-obra;if(Math.abs(e)>.0005){obra+=Math.sign(e)*Math.min(Math.abs(e),dt*(e>0?.24:1.4));r=3}
+  const q=alvoAgua&&obra>=.999?1:0;if(Math.abs(q-agua)>.0005){agua+=Math.sign(q-agua)*Math.min(Math.abs(q-agua),dt*(q?.34:2.2));r=3}
+  if(r||!X.pronta){X.pronta=1;crece(TG.N,obra);crece(TG.S,obra);crece(TG.A,agua);const p=pt(ENC*obra),s=pt(COMP-(COMP-ENC)*obra),k=pt(ENC),ob=obra>.01&&obra<.99;TG.pN.visible=TG.pS.visible=ob;TG.pN.position.set(p.x,1.4,p.z);TG.pS.position.set(s.x,1.4,s.z);TG.pE.visible=obra>=.99&&agua<.6;TG.pE.position.set(k.x,1.4,k.z);X.ag.visible=agua>.95;X.ribeiro.visible=agua<.5}
+  /* monte transparente ou coberto */
+  const op=raiox&&modoL!==2?.4:1;if(Math.abs(op-vOp)>.002){vOp+=Math.sign(op-vOp)*Math.min(Math.abs(op-vOp),dt*1.6);r=r||1}
+  if(X.op!==vOp){X.op=vOp;const f=vOp>.98;for(const [m,o] of[[mTopo,vOp],[mLado,Math.max(.1,vOp*vOp)],[mCasa,.02+.98*vOp],[X.mOl,.2+.8*vOp]]){m.opacity=o;m.transparent=!f;m.depthWrite=f;m.needsUpdate=m.userData.f!==f;m.userData.f=f}uCn.value=Math.min(1,Math.max(0,(1-vOp)*1.7));ren.shadowMap.needsUpdate=true}
+  const pe=X.peca(),a=pe==='caminho',b=pe==='rocha';if(reta.visible!==a||prumo.visible!==b){reta.visible=a;prumo.visible=b;r=r||3}
+  if(anda){caminha(dt);r=3;if(!anda)modo(onde===6?2:1)}else if(d){if(!X.lp||cam.position.distanceTo(X.lp)>.5){X.lp=cam.position.clone();poeLuz();r=3}const m=Math.floor(t/90);if(m!==passo_){passo_=m;X.tA.offset.y=-(t/1000*.32)%1;if(!calmo&&!r)return 2}}
+  return r}
+});
+}
+</script>
+</body></html>
