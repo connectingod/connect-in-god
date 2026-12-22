@@ -2,6 +2,10 @@
 
 Registro das mudanças já publicadas, por data. O guia de trabalho fica em `CLAUDE.md`; aqui fica o que já foi feito, para consulta. Cada nova publicação com mudança visível acrescenta uma entrada aqui e um item em `NOVIDADES` no index.html.
 
+## Correção de 21/12/2026 (1 Timóteo 3:15), sem mudança no Firestore
+
+- Pedido do Roger: na Bíblia Livre, "seu eu demorar" virou "se eu demorar". Total de versículos corrigidos: 574 (a novidade `n20261221dg` foi atualizada). `BOOK_CACHE` virou `cig-livros-v4`.
+
 ## Atualização de 21/12/2026 (níveis), sem mudança no Firestore
 
 - Pedido do Roger, aprovado por prévia: bordas de metal nos ícones dos níveis, bronze (1 a 4), prata (5 a 8) e ouro (9 a 12, como já era). Vale em todo lugar que usa `lvIcon`. A chama do Luz do mundo foi afastada da borda.

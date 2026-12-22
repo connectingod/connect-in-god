@@ -2154,7 +2154,7 @@ function render(){calCard();prefSync();rGrifos();rProf();rObj();rHoje();rPlano()
 
 /* ---------- leitura ---------- */
 const cache={};
-const BOOK_CACHE='cig-livros-v3';/* mude o nome se os arquivos books/ mudarem */
+const BOOK_CACHE='cig-livros-v4';/* mude o nome se os arquivos books/ mudarem */
 try{if(typeof caches!=='undefined')caches.keys().then(L=>L.forEach(k=>{if(/^cig-livros-/.test(k)&&k!==BOOK_CACHE)caches.delete(k)})).catch(()=>{})}catch(e){}
 const TRS={blivre:['Bíblia Livre','BLIVRE'],kja:['King James Atualizada','KJA']};
 const trCur=()=>S.prof&&S.prof.tr==='kja'?'kja':'blivre',trNome=t=>TRS[t||trCur()][0];
@@ -4486,7 +4486,7 @@ $('nt-l').addEventListener('keydown',e=>{const b=e.target.closest('.ax-it');if(b
 // Para avisar algo novo: acrescente no topo desta lista e publique. id único; tipo 'att' (atualização) ou 'aviso'.
 const NOVIDADES=[
   {id:'n20261221nv',d:'2026-12-21',tipo:'att',t:'Níveis com bronze, prata e ouro',l:['Os ícones dos níveis ganharam bordas de metal: bronze do 1 ao 4, prata do 5 ao 8 e ouro do 9 ao 12.','Toque em um nível, em Conquistas › Todos os níveis, para ler o versículo e saber de onde vem o nome.','A lista abre no seu nível, e o botão Fechar fica sempre à vista.','A quantidade de XP de alguns níveis mudou, para cada um pedir um pouco mais que o anterior. Seu XP não foi alterado.']},
-  {id:'n20261221dg',d:'2026-12-21',tipo:'att',t:'Texto da Bíblia Livre corrigido',l:['Corrigimos erros de digitação em 573 versículos da Bíblia Livre, como letras trocadas, palavras repetidas e palavras cortadas.','O sentido dos versículos não mudou. A King James Atualizada não foi alterada.']},
+  {id:'n20261221dg',d:'2026-12-21',tipo:'att',t:'Texto da Bíblia Livre corrigido',l:['Corrigimos erros de digitação em 574 versículos da Bíblia Livre, como letras trocadas, palavras repetidas e palavras cortadas.','O sentido dos versículos não mudou. A King James Atualizada não foi alterada.']},
   {id:'n20261221rv',d:'2026-12-21',tipo:'att',t:'Revisão geral do app',l:['O app inteiro foi testado e várias falhas foram corrigidas, principalmente no backup da conta, na retrospectiva e na leitura com o plano ajustado.','Mais de mil versículos tinham palavras coladas ou espaços sobrando. O texto foi arrumado nas duas traduções.','O versículo do dia agora muda todos os dias também em dezembro.','A página Privacidade e dados foi atualizada. Vale a pena ler: Configurações › Privacidade e dados.']},
   {id:'n20261221bu',d:'2026-12-21',tipo:'att',t:'Pesquisar na Bíblia mais prático',l:['O botão Buscar fica dentro do campo, e os temas aparecem mais acima na tela.','Trocar entre Antigo e Novo Testamento ou ligar "Palavra inteira" refaz a pesquisa na hora.','Apagar o texto da pesquisa traz os temas de volta.']},
   {id:'n20261221vi',d:'2026-12-21',tipo:'att',t:'Saiba quando a sua mensagem foi vista',l:['Quando você conta como está um pedido de oração, aparece "Mensagem vista" em Meus pedidos depois que ela for vista, e chega um aviso no sininho.','Se você enviar uma atualização, a marca volta quando a nova mensagem for vista.']},
@@ -4925,7 +4925,7 @@ $('o-list').addEventListener('click',e=>{const b=e.target.closest('button');if(!
 /* ---------- modo de teste e cópia de segurança ---------- */
 {let tx=false;try{tx=localStorage.getItem('cig-testb-x')==='1'}catch(e){}$('h-test').hidden=TI>=0||tx;$('h-test-x').onclick=()=>{$('h-test').hidden=true;try{localStorage.setItem('cig-testb-x','1')}catch(e){}}}
 /* ---------- atualização automática ---------- */
-const APP_V='20261222015813';
+const APP_V='20261222020724';
 async function checkUpd(){
   if(APP_V==='dev'||!/^https?:/.test(location.protocol))return;
   try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const {v}=await r.json();
