@@ -2,6 +2,12 @@
 
 Registro das mudanças já publicadas, por data. O guia de trabalho fica em `CLAUDE.md`; aqui fica o que já foi feito, para consulta. Cada nova publicação com mudança visível acrescenta uma entrada aqui e um item em `NOVIDADES` no index.html.
 
+## Atualização de 22/12/2026 (mais seis versículos), sem mudança no Firestore
+
+- Pedido do Roger: erros de digitação corrigidos na Bíblia Livre em Marcos 11:8 (ponto final repetido), Marcos 11:11 ("depois que ter visto" virou "depois de ter visto"), João 2:20 ("e tu o levantarás tu" virou "e tu o levantarás"), João 18:1 ("em que ele entrou ele" virou "em que ele entrou") e Apocalipse 2:24 ("quantos não tem" virou "quantos não têm"), e na KJA em João 8:59 ("apedre-já-lo" virou "apedrejá-lo").
+- `BOOK_CACHE` subiu para `cig-livros-v7`. João 2:20 também foi acertado em `3d/jerusalem.html`. Conferidas com `books/` todas as citações do app: 295 nas 22 páginas em 3D, 263 nas ilustrações, 12 nos níveis e os 365 versículos do dia. Só uma estava diferente, o versículo do dia de 1 Coríntios 2:9 ("nem subiram" virou "e que não subiram", como no livro).
+- Novidade `n20261222dg`, que junta os três lotes de correções do dia: 14 versículos da Bíblia Livre e 1 da KJA.
+
 ## Atualização de 22/12/2026 (Jerusalém no tempo de Jesus em 3D), sem mudança no Firestore
 
 - Pedido do Roger: 22ª ilustração em 3D e a última das oito com ressalvas, página `3d/jerusalem.html` (ilustração `jerusalem-jesus`).
