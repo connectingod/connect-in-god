@@ -4155,11 +4155,14 @@ const ENVL=(cls)=>`<span class="lacre-env">${ENV(false,1)}<span class="lacre${cl
 const FIM_ANO='2027-12-31';ICON.carta=ENV(false);let ctAnim='';
 function abreEm(d){let [y,m,dd]=d.split('-').map(Number);m++;if(m>12){m=1;y++}const ult=new Date(y,m,0).getDate();const r=`${y}-${pad(m)}-${pad(Math.min(dd,ult))}`;return r>FIM_ANO?FIM_ANO:r}
 const diasAte=d=>Math.round((new Date(d+'T12:00')-new Date(todayS+'T12:00'))/864e5);
+/* cartas de dezembro de 2026 são do período de teste: reset27 apaga em 1º/1/2027 */
+const ctTeste=c=>c.escrita<'2027-01-01',CT_TS='Carta de teste: some em 1º de janeiro';
 let ctEd=false,ctLida=null;
 function rCarta(){
   const e=$('h-carta');if(!S.cartas)S.cartas=[];const at=S.cartas.find(c=>!c.lida);e.classList.remove('pronta','mini','perto');
-  if(!ctEd&&ctAnim!=='selar'){const topo=at?(at.abre<=todayS||diasAte(at.abre)<=3):!!(ctLida&&S.cartas.find(c=>c.id===ctLida));const slot=topo?$('ct-slot-a'):$('ct-slot-b');if(e.parentNode!==slot)slot.appendChild(e)}
-  if(ctEd){e.innerHTML=`<div class="ct-top">${ENV(true)}<div><h3>Carta para mim</h3><p class="lbl">Escreva para você ler daqui a um mês.</p></div></div><label>Data da carta<input type="date" id="ct-d" value="${todayS}" max="${todayS}" min="2026-12-01"></label><label>Sua carta<textarea id="ct-t" maxlength="5000" placeholder="Querido eu, hoje..."></textarea></label><div class="row" style="margin-top:12px"><button class="btn hot" id="ct-ok">Selar carta</button><button class="btn line" id="ct-x" style="color:var(--hot)">Cancelar</button></div>`;return}
+  if(!ctEd&&ctAnim!=='selar'){const topo=at?(!ctTeste(at)&&(at.abre<=todayS||diasAte(at.abre)<=3)):!!(ctLida&&S.cartas.find(c=>c.id===ctLida));const slot=topo?$('ct-slot-a'):$('ct-slot-b');if(e.parentNode!==slot)slot.appendChild(e)}
+  if(ctEd){e.innerHTML=`<div class="ct-top">${ENV(true)}<div><h3>Carta para mim</h3><p class="lbl">${todayS<'2027-01-01'?'Período de teste: esta carta some em 1º de janeiro.':'Escreva para você ler daqui a um mês.'}</p></div></div><label>Data da carta<input type="date" id="ct-d" value="${todayS}" max="${todayS}" min="2026-12-01"></label><label>Sua carta<textarea id="ct-t" maxlength="5000" placeholder="Querido eu, hoje..."></textarea></label><div class="row" style="margin-top:12px"><button class="btn hot" id="ct-ok">Selar carta</button><button class="btn line" id="ct-x" style="color:var(--hot)">Cancelar</button></div>`;return}
+  if(at&&ctTeste(at)){e.classList.add('mini');const an=ctAnim;ctAnim='';e.innerHTML=`<div class="ct-mini">${ENVL(an==='selar'?'stamp':'')}<span><b>Carta selada</b><small>${CT_TS}</small></span></div>`;return}
   if(at&&at.abre>todayS){const n=diasAte(at.abre);e.classList.add('mini');if(n<=3)e.classList.add('perto');const an=ctAnim;ctAnim='';e.innerHTML=`<div class="ct-mini">${ENVL(an==='selar'?'stamp':'')}<span><b>${n<=3?'Sua carta está quase pronta':'Carta selada'}</b><small>Abre em ${dBR(at.abre)}</small></span><span class="ct-cnt">${n===1?'Falta 1 dia':'Faltam '+n+' dias'}</span></div>`;return}
   if(at){e.classList.add('pronta');e.innerHTML=`<div class="ct-top"><span class="pulse" style="display:block">${ENVL('')}</span><div><h3>Você tem uma carta de você mesmo</h3><p class="lbl">Escrita em ${dBR(at.escrita)}.</p></div></div><button class="btn hot" id="ct-open" style="margin-top:12px">Abrir carta</button>`;return}
   const L=ctLida&&S.cartas.find(c=>c.id===ctLida);
@@ -4176,7 +4179,8 @@ const cvLidas=()=>(S.cartas||[]).filter(c=>c.lida).sort((a,b)=>a.escrita.localeC
 function rCartas(){if(!S.cartas)S.cartas=[];const L=cvLidas(),P=S.cartas.find(c=>!c.lida),fim=todayS>=FIM_ANO;
   const ab='<svg class="cv-ab" viewBox="0 0 100 92" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H100L53 73Q50 78 47 73Z" fill="#ecd7b2"/><path d="M0 0L47 73Q50 78 53 73L100 0" fill="none" stroke="#c9a873" stroke-width="1.4" vector-effect="non-scaling-stroke"/></svg>',sl='<span class="cv-lc">'+LACRE+'</span>',vg='<span class="cv-lc vg"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4.2L16.2 4.6a1.9 1.9 0 0 1 2.7 0l.5.5a1.9 1.9 0 0 1 0 2.7L8.2 19z"/></svg></span>';
   let h='';
-  if(P&&P.abre<=todayS)h=`<div class="cv-p pronta">${ab+sl}<div class="cv-in"><b>Sua carta de ${cvNm(P).toLowerCase()} chegou</b><span>Você escreveu em ${cvDt(P.escrita)}.</span><button class="btn" data-cvh="1">Abrir carta</button></div></div>`;
+  if(P&&ctTeste(P))h=`<div class="cv-p">${ab+sl}<div class="cv-in"><b>Carta de teste</b><span>Some em 1º de janeiro.</span></div></div>`;
+  else if(P&&P.abre<=todayS)h=`<div class="cv-p pronta">${ab+sl}<div class="cv-in"><b>Sua carta de ${cvNm(P).toLowerCase()} chegou</b><span>Você escreveu em ${cvDt(P.escrita)}.</span><button class="btn" data-cvh="1">Abrir carta</button></div></div>`;
   else if(P){const n=diasAte(P.abre),t=Math.max(1,Math.round((new Date(P.abre+'T12:00')-new Date(P.escrita+'T12:00'))/864e5)),p=Math.max(4,Math.min(100,(t-n)/t*100));
     h=`<div class="cv-p">${ab+sl}<div class="cv-in"><b>${n===1?'Falta 1 dia':'Faltam '+n+' dias'}</b><span>Sua carta abre em ${cvDt(P.abre)}.</span></div><div class="cv-cr" aria-hidden="true"><i style="width:${(100-p).toFixed(1)}%"></i></div></div>`}
   else if(!fim)h=`<div class="cv-p">${ab+vg}<div class="cv-in"><b>${L.length?'Hora de escrever a próxima':'Escreva uma carta para você'}</b><span>Ela fica selada e só abre daqui a um mês.</span><button class="btn" data-cvh="2">Escrever carta</button></div></div>`;
@@ -4184,7 +4188,7 @@ function rCartas(){if(!S.cartas)S.cartas=[];const L=cvLidas(),P=S.cartas.find(c=
   let g='',ant=-1;L.forEach((c,i)=>{const m=cvM(c),k=+c.escrita.slice(0,4)*12+m;
     if(i)for(let x=ant+1;x<k;x++)g+=`<div class="cv vz"><svg viewBox="0 0 176 150" aria-hidden="true">${CV_IC.v}</svg><span class="cv-t"><b>${MESES[x%12]}</b><small>Sem carta</small></span></div>`;ant=k;
     const d=ds(new Date(c.lida));g+=`<button class="cv" type="button" style="--mc:${CORES[m]}" data-cv="${esc(c.id)}" aria-label="Carta de ${cvNm(c).toLowerCase()}, aberta em ${cvDt(d)}"><svg viewBox="0 0 176 150" aria-hidden="true">${CV_IC.a}</svg><span class="cv-t"><b>${MESES[m]}</b><small>Aberta em ${d.slice(8)}/${d.slice(5,7)}</small></span></button>`});
-  $('ct-list').innerHTML=g||(P?'<p class="cv-n">Depois de aberta, a carta fica guardada aqui, num envelope da cor do mês.</p>':'')}
+  $('ct-list').innerHTML=g||(P?`<p class="cv-n">${ctTeste(P)?'A partir de janeiro, cada carta aberta fica guardada aqui':'Depois de aberta, a carta fica guardada aqui'}, num envelope da cor do mês.</p>`:'')}
 function cvAbre(id){const L=cvLidas(),i=L.findIndex(c=>c.id===id);if(i<0)return;const c=L[i],sh=$('cv-sh'),a=L[i-1],b=L[i+1];sh.style.setProperty('--mc',CORES[cvM(c)]);
   $('cv-h').textContent='Carta de '+cvNm(c).toLowerCase();
   $('cv-b').innerHTML=`<article class="cv-pp"><small>Escrita em ${cvDt(c.escrita)}</small><div>${esc(c.txt)}</div><small>Aberta em ${cvDt(ds(new Date(c.lida)))}</small></article>${a||b?`<div class="cv-nv">${a?`<button type="button" data-cv="${esc(a.id)}" style="--mc:${CORES[cvM(a)]}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>${MESES[cvM(a)]}</button>`:''}${b?`<button type="button" class="dp" data-cv="${esc(b.id)}" style="--mc:${CORES[cvM(b)]}">${MESES[cvM(b)]}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>`:''}</div>`:''}`;
@@ -4574,6 +4578,7 @@ $('nt-l').addEventListener('keydown',e=>{const b=e.target.closest('.ax-it');if(b
 /* ---------- novidades (sininho) ---------- */
 // Para avisar algo novo: acrescente no topo desta lista e publique. id único; tipo 'att' (atualização) ou 'aviso'.
 const NOVIDADES=[
+  {id:'n20261222cz',d:'2026-12-22',tipo:'aviso',t:'Cartas de dezembro são só para teste',l:['As cartas escritas em "Carta para mim" até 31 de dezembro somem em 1º de janeiro, junto com as leituras do período de teste.','Se você escreveu algo que quer guardar, copie para outro lugar. A partir de janeiro, as cartas valem de verdade.']},
   {id:'n20261222ct',d:'2026-12-22',tipo:'att',t:'Minhas cartas com visual novo',l:['Cada carta aberta agora aparece num envelope, na cor do mês em que foi escrita. Toque no envelope para reler.','A carta selada fica no alto, com os dias que faltam para abrir. Dá para começar uma carta nova dali mesmo.','A lista não mostra mais o texto das cartas: só aparece quando você toca. Abra no menu, em Minhas cartas.']},
   {id:'n20261222mf',d:'2026-12-22',tipo:'att',t:'O mar de fundição em 3D',l:['A nona ilustração em 3D: o grande tanque de bronze do templo, sobre os doze bois. No menu, abra a Bíblia ilustrada, escolha "O mar de fundição" e toque em Ver em 3D.','Use a barra para encher e esvaziar o tanque, e toque em Espessura para ver a parede cortada.','Veja também a história dele: de onde veio o bronze, quando o rei Acaz o tirou de cima dos bois e como terminou.','Em Quanto cabia, entenda por que os números de 1 Reis e 2 Crônicas são discutidos.']},
   {id:'n20261222tz',d:'2026-12-22',tipo:'att',t:'O túnel de Ezequias em 3D',l:['A oitava ilustração em 3D: o túnel que levou a água da fonte de Giom para dentro de Jerusalém. No menu, abra a Bíblia ilustrada, escolha "O túnel de Ezequias" e toque em Ver em 3D.','Mova a barra para ver as duas equipes cavarem, uma de cada ponta, até se encontrarem dentro da rocha.','Em Por dentro, caminhe pelo túnel, à luz das lamparinas, da fonte até o tanque de Siloé.','Veja também a inscrição que os trabalhadores deixaram na parede.']},
@@ -5025,7 +5030,7 @@ $('o-list').addEventListener('click',e=>{const b=e.target.closest('button');if(!
 /* ---------- modo de teste e cópia de segurança ---------- */
 {let tx=false;try{tx=localStorage.getItem('cig-testb-x')==='1'}catch(e){}$('h-test').hidden=TI>=0||tx;$('h-test-x').onclick=()=>{$('h-test').hidden=true;try{localStorage.setItem('cig-testb-x','1')}catch(e){}}}
 /* ---------- atualização automática ---------- */
-const APP_V='20261222063035';
+const APP_V='20261222063658';
 async function checkUpd(){
   if(APP_V==='dev'||!/^https?:/.test(location.protocol))return;
   try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const {v}=await r.json();

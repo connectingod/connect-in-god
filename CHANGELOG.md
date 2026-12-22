@@ -2,6 +2,11 @@
 
 Registro das mudanças já publicadas, por data. O guia de trabalho fica em `CLAUDE.md`; aqui fica o que já foi feito, para consulta. Cada nova publicação com mudança visível acrescenta uma entrada aqui e um item em `NOVIDADES` no index.html.
 
+## Atualização de 22/12/2026 (cartas de teste), sem mudança no Firestore
+
+- Pedido do Roger: as cartas escritas em dezembro de 2026 continuam sendo apagadas em 1º/1/2027 (são só para teste). O card da Hoje e a aba Minhas cartas trocaram a data de abertura em janeiro por "Carta de teste: some em 1º de janeiro" (`ctTeste`, `CT_TS`), sem contagem de dias, e o card não sobe mais para o topo no fim de dezembro. Quem vai escrever em dezembro vê o mesmo aviso antes de começar.
+- Aviso no sininho: `n20261222cz`.
+
 ## Atualização de 22/12/2026 (Minhas cartas e aviso "Não tem Gmail?"), sem mudança no Firestore
 
 - Minhas cartas (pedido do Roger, a partir de uma prévia; ele pediu um visual mais moderno): cada carta aberta virou um envelope na cor do mês em que foi escrita (`CORES`), com a carta aparecendo; mês sem carta, entre a primeira e a última, fica em tracejado. No alto, um envelope de papel com o lacre mostra quantos dias faltam, e a faixa de correio aéreo se pinta conforme o dia chega; sem carta selada, convida a escrever; carta pronta leva para abrir na Hoje, onde o lacre se rompe.
