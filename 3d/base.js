@@ -54,7 +54,27 @@ inicia(cfg){
  /* peça para junta(): cilindro de um ponto a outro */
  const eixoY=new T.Vector3(0,1,0);
  const liga=(p,q,r1,r2,cr,n=8)=>{const A=new T.Vector3(...p),D=new T.Vector3(...q).sub(A),h=D.length();return [cil(r2,r1,h,n),cr,A.clone().addScaledVector(D,.5).toArray(),0,1,new T.Quaternion().setFromUnitVectors(eixoY,D.normalize())]};
- return Object.assign(this,{T,cena,ren,S,cam,sol,hemi,pintaCeu,cfg,tela,tecido,martelo,ale,graos,mat,malha,caixa,cil,somb,inst,grupo,uv,junta,liga})
+ /* entalhes em tons de cinza, para map e bumpMap: petala, palmeta, roseta e palmeira */
+ const petala=(g,x,y,a,l,w)=>{g.save();g.translate(x,y);g.rotate(a);g.beginPath();g.moveTo(0,0);g.quadraticCurveTo(w,-l*.55,0,-l);g.quadraticCurveTo(-w,-l*.55,0,0);g.fill();g.stroke();g.restore()};
+ const pinc=(g,e)=>{g.fillStyle='#fff';g.strokeStyle='#4a4a4a';g.lineWidth=e;g.lineJoin='round'};
+ const palmeta=(g,x,y,s,n=9)=>{pinc(g,s*.035);for(const k of[...Array(n).keys()].sort((a,b)=>Math.abs(b-(n-1)/2)-Math.abs(a-(n-1)/2))){const a=(k/(n-1)-.5)*2.7;petala(g,x,y,a,s*(1-.22*Math.abs(a)/1.35),s*.17)}for(const f of[-1,1]){g.beginPath();g.arc(x+f*s*.2,y+s*.07,s*.13,0,7);g.fill();g.stroke()}};
+ const roseta=(g,x,y,r)=>{pinc(g,r*.07);for(let k=0;k<10;k++)petala(g,x,y,k*.6283,r,r*.24);g.beginPath();g.arc(x,y,r*.24,0,7);g.fill();g.stroke()};
+ const palmeira=(g,x,y,h)=>{pinc(g,h*.012);const t=h*.055;g.beginPath();g.moveTo(x-t*1.25,y);g.lineTo(x-t*.8,y-h*.62);g.lineTo(x+t*.8,y-h*.62);g.lineTo(x+t*1.25,y);g.closePath();g.fill();g.stroke();for(let i=1;i<9;i++){g.beginPath();g.moveTo(x-t*1.2,y-h*.069*i);g.quadraticCurveTo(x,y-h*.069*i+t*.8,x+t*1.2,y-h*.069*i);g.stroke()}for(const k of[-4,4,-3,3,-2,2,-1,1,0]){const a=k*.44;petala(g,x,y-h*.62,a,h*(.38-.02*Math.abs(k)),h*.05)}for(const f of[-1,1]){g.beginPath();g.arc(x+f*t*1.7,y-h*.58,t*.9,0,7);g.fill();g.stroke()}};
+ const fundoE=(g,w,h,c='#a9a9a9')=>{g.fillStyle=c;g.fillRect(0,0,w,h);graos(g,w,h,w*h/90,['#8d8d8d','#c4c4c4'],.3)};
+ const moldura=(g,w,h,e)=>{g.lineWidth=e;g.strokeStyle='#fff';g.strokeRect(e*.6,e*.6,w-e*1.2,h-e*1.2);g.lineWidth=e*.22;g.strokeStyle='#4a4a4a';g.strokeRect(e*1.25,e*1.25,w-e*2.5,h-e*2.5)};
+ /* corpo liso por seções: [x,y,z,raio vertical,raio lateral] ao longo de uma curva */
+ const loft=(P,n=18,m=16)=>{const V=T.Vector3,c=new T.CatmullRomCurve3(P.map(p=>new V(p[0],p[1],p[2]))),R=new T.CatmullRomCurve3(P.map(p=>new V(p[3],p[4],0))),Q=[],I=[],Z=new V(0,0,1),N=new V(),L=new V();
+  for(let j=0;j<=n;j++){const u=j/n,p=c.getPoint(u),t=c.getTangent(u),r=R.getPoint(u);N.crossVectors(Z,t).normalize();L.crossVectors(t,N).normalize();for(let i=0;i<m;i++){const a=i/m*6.28319,q=p.clone().addScaledVector(N,Math.cos(a)*r.x).addScaledVector(L,Math.sin(a)*r.y);Q.push(q.x,q.y,q.z)}}
+  for(let j=0;j<n;j++)for(let i=0;i<m;i++){const a=j*m+i,b=j*m+(i+1)%m;I.push(a,b,a+m,b,b+m,a+m)}
+  const pt=[c.getPoint(0),c.getPoint(1)],k=Q.length/3;for(const p of pt)Q.push(p.x,p.y,p.z);for(let i=0;i<m;i++){const b=(i+1)%m;I.push(k,b,i,k+1,n*m+i,n*m+b)}
+  const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(Q,3));g.setIndex(I);g.computeVertexNormals();
+  /* vira as faces se tiverem saído para dentro */
+  const nn=g.attributes.normal,meio=Math.floor(n/2),p=c.getPoint(meio/n),i0=meio*m;if((Q[i0*3]-p.x)*nn.getX(i0)+(Q[i0*3+1]-p.y)*nn.getY(i0)+(Q[i0*3+2]-p.z)*nn.getZ(i0)<0){for(let i=0;i<I.length;i+=3){const a=I[i];I[i]=I[i+1];I[i+1]=a}g.setIndex(I);g.computeVertexNormals()}
+  return g};
+ /* junta várias formas do mesmo material, guardando a textura (uv) */
+ const une=L=>{const P=[],N=[],U=[],I=[];let b=0;for(const g of L){P.push(...g.attributes.position.array);N.push(...g.attributes.normal.array);U.push(...g.attributes.uv.array);const n=g.attributes.position.count;if(g.index)for(const i of g.index.array)I.push(i+b);else for(let i=0;i<n;i++)I.push(i+b);b+=n}
+  const o=new T.BufferGeometry();o.setAttribute('position',new T.Float32BufferAttribute(P,3));o.setAttribute('normal',new T.Float32BufferAttribute(N,3));o.setAttribute('uv',new T.Float32BufferAttribute(U,2));o.setIndex(I);return o};
+ return Object.assign(this,{T,cena,ren,S,cam,sol,hemi,pintaCeu,cfg,tela,tecido,martelo,ale,graos,mat,malha,caixa,cil,somb,inst,grupo,uv,junta,liga,loft,une,entalhes:{petala,pinc,palmeta,roseta,palmeira,fundo:fundoE,moldura}})
 },
 
 /* cfg: titulo, ref, livro, versos, pecas {id:{n,m,v,r,p,de,pa,...}} (v de outro livro: '58/9:4' com ref:'Hebreus 9:4'), cotas {id:{t,p,on()}}, vistas {id:{t,dentro,vai()}}, inicio (vista),

@@ -2,6 +2,14 @@
 
 Registro das mudanças já publicadas, por data. O guia de trabalho fica em `CLAUDE.md`; aqui fica o que já foi feito, para consulta. Cada nova publicação com mudança visível acrescenta uma entrada aqui e um item em `NOVIDADES` no index.html.
 
+## Atualização de 22/12/2026 (templo de Salomão em 3D), sem mudança no Firestore
+
+- Pedido do Roger: sétima ilustração em 3D, com página própria. A casa nas medidas de 1 Reis 6 (60 x 20 x 30 côvados por dentro, pórtico de 20 x 10, Santo dos Santos de 20 x 20 x 20), câmaras em três andares apoiadas nos ressaltos da parede (5, 6 e 7 côvados), Jaquim e Boaz com capitéis de lírios, redes e 200 romãs cada, paredes esculpidas com querubins, palmeiras e flores, dez candelabros, mesas, altar do incenso, querubins de 10 côvados e a arca. No pátio: altar de bronze, mar de fundição sobre doze bois, dez fontes com rodas e o muro de três fileiras de pedra e uma de cedro.
+- A barra abre a casa em cinco etapas (fechada, sem o telhado, câmaras, interior, só a planta); "Por dentro" tem cinco lugares, do átrio ao Santo dos Santos, com portas que dobram e véu; "Tamanho" mostra as medidas; "Comparar" põe a tenda do tabernáculo ao lado; "A nuvem" mostra 1 Reis 8:10.
+- Diferenças do texto explicadas: altura do pórtico em 2 Crônicas 3:4 (120 côvados no hebraico, 20 em outros manuscritos, 9 m na KJA), uma mesa ou dez, altura menor do Santo dos Santos. Marcado como reconstrução: fachada, plataforma, telhado plano, número de salas, lugar exato das colunas, forma dos querubins, rampa do altar e tamanho do pátio.
+- `3d/base.js` ganhou `entalhes` (palmeta, roseta, palmeira), `loft` e `une`, que vieram do trono; a página do trono passou a usar a base e foi conferida.
+- Novidade `n20261222tp`. Testado como as anteriores, no navegador simulado; falta conferir em aparelho de verdade.
+
 ## Atualização de 22/12/2026 (trono de Salomão em 3D), sem mudança no Firestore
 
 - Pedido do Roger: sexta ilustração em 3D, com página própria. Seis degraus, 12 leões nos degraus e 2 junto aos braços, encosto redondo no alto, estrado de ouro (2 Crônicas 9:18) e a sala revestida de cedro (1 Reis 7:7).

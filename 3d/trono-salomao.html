@@ -5,12 +5,12 @@
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Literata:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="base.css?v=20261222045252">
-<script src="base.js?v=20261222045252"></script>
+<link rel="stylesheet" href="base.css?v=20261222052510">
+<script src="base.js?v=20261222052510"></script>
 </head><body>
 <main id="cena"><div id="aviso">Montando o trono...</div></main>
 <script src="three-0.188.0.js?v=2" onerror="falhou('rede')"></script>
-<script src="bichos.js?v=20261222045252" onerror="falhou('rede')"></script>
+<script src="bichos.js?v=20261222052510" onerror="falhou('rede')"></script>
 <script>
 if(window.THREE&&window.bichos){
 /* Eixos: +z é a frente do trono, x é a largura, y é a altura. Em metros, mas o texto não dá nenhuma medida: todas são do desenho. */
@@ -55,14 +55,8 @@ const M={liso:dour(),degrau:dour({bumpMap:martelo(1,1),bumpScale:.55}),cor:dour(
  ouro:mat({color:0xf6c25a,metalness:.95,roughness:.26,envMapIntensity:1.6,emissive:0x4a2c06,emissiveIntensity:.35}),
  vcor:mat({vertexColors:true,roughness:.82})};
 
-/* ---- entalhes: palmeiras, palmetas e rosetas ---- */
-const petala=(g,x,y,a,l,w)=>{g.save();g.translate(x,y);g.rotate(a);g.beginPath();g.moveTo(0,0);g.quadraticCurveTo(w,-l*.55,0,-l);g.quadraticCurveTo(-w,-l*.55,0,0);g.fill();g.stroke();g.restore()};
-const pinc=(g,e)=>{g.fillStyle='#fff';g.strokeStyle='#4a4a4a';g.lineWidth=e;g.lineJoin='round'};
-const palmeta=(g,x,y,s,n=9)=>{pinc(g,s*.035);for(const k of[...Array(n).keys()].sort((a,b)=>Math.abs(b-(n-1)/2)-Math.abs(a-(n-1)/2))){const a=(k/(n-1)-.5)*2.7;petala(g,x,y,a,s*(1-.22*Math.abs(a)/1.35),s*.17)}for(const f of[-1,1]){g.beginPath();g.arc(x+f*s*.2,y+s*.07,s*.13,0,7);g.fill();g.stroke()}};
-const roseta=(g,x,y,r)=>{pinc(g,r*.07);for(let k=0;k<10;k++)petala(g,x,y,k*.6283,r,r*.24);g.beginPath();g.arc(x,y,r*.24,0,7);g.fill();g.stroke()};
-const palmeira=(g,x,y,h)=>{pinc(g,h*.012);const t=h*.055;g.beginPath();g.moveTo(x-t*1.25,y);g.lineTo(x-t*.8,y-h*.62);g.lineTo(x+t*.8,y-h*.62);g.lineTo(x+t*1.25,y);g.closePath();g.fill();g.stroke();for(let i=1;i<9;i++){g.beginPath();g.moveTo(x-t*1.2,y-h*.069*i);g.quadraticCurveTo(x,y-h*.069*i+t*.8,x+t*1.2,y-h*.069*i);g.stroke()}for(const k of[-4,4,-3,3,-2,2,-1,1,0]){const a=k*.44;petala(g,x,y-h*.62,a,h*(.38-.02*Math.abs(k)),h*.05)}for(const f of[-1,1]){g.beginPath();g.arc(x+f*t*1.7,y-h*.58,t*.9,0,7);g.fill();g.stroke()}};
-const fundoE=(g,w,h,c='#a9a9a9')=>{g.fillStyle=c;g.fillRect(0,0,w,h);graos(g,w,h,w*h/90,['#8d8d8d','#c4c4c4'],.3)};
-const moldura=(g,w,h,e)=>{g.lineWidth=e;g.strokeStyle='#fff';g.strokeRect(e*.6,e*.6,w-e*1.2,h-e*1.2);g.lineWidth=e*.22;g.strokeStyle='#4a4a4a';g.strokeRect(e*1.25,e*1.25,w-e*2.5,h-e*2.5)};
+/* ---- entalhes: palmeiras, palmetas e rosetas (na base) ---- */
+const {palmeta,roseta,palmeira,petala,pinc,fundo:fundoE,moldura}=X.entalhes;
 const entalhe=(w,h,f,rx,ry)=>{const t=tela(w,h,f,rx,ry);return dour({map:t,bumpMap:t,bumpScale:2.2})};
 const mFriso=n=>entalhe(256,128,(g,w,h)=>{fundoE(g,w,h);palmeta(g,w*.25,h*.78,h*.62,7);roseta(g,w*.75,h*.5,h*.33);g.fillStyle='#fff';g.fillRect(0,0,w,7);g.fillRect(0,h-7,w,7);g.fillStyle='#555';g.fillRect(0,8,w,3);g.fillRect(0,h-11,w,3)},n,1);
 const mPainel=entalhe(1024,384,(g,w,h)=>{fundoE(g,w,h);for(const k of[0,1,2]){palmeira(g,w*(.2+.3*k),h*.87,h*.78)}for(const k of[0,1])palmeta(g,w*(.35+.3*k),h*.84,h*.36,7);for(const k of[0,1])roseta(g,w*(.35+.3*k),h*.25,h*.12);moldura(g,w,h,22)});
@@ -99,14 +93,7 @@ const trono=grupo('geral');
  malha(junta(L),M.cor,0,0,0,g)}
 
 /* ---- leão em pé, virado para +x: corpo em seções lisas, juba em mechas ---- */
-const loft=(P,n=18,m=16)=>{const V=T.Vector3,c=new T.CatmullRomCurve3(P.map(p=>new V(p[0],p[1],p[2]))),R=new T.CatmullRomCurve3(P.map(p=>new V(p[3],p[4],0))),Q=[],I=[],Z=new V(0,0,1),N=new V(),L=new V();
- for(let j=0;j<=n;j++){const u=j/n,p=c.getPoint(u),t=c.getTangent(u),r=R.getPoint(u);N.crossVectors(Z,t).normalize();L.crossVectors(t,N).normalize();for(let i=0;i<m;i++){const a=i/m*6.28319,q=p.clone().addScaledVector(N,Math.cos(a)*r.x).addScaledVector(L,Math.sin(a)*r.y);Q.push(q.x,q.y,q.z)}}
- for(let j=0;j<n;j++)for(let i=0;i<m;i++){const a=j*m+i,b=j*m+(i+1)%m;I.push(a,b,a+m,b,b+m,a+m)}
- const pt=[c.getPoint(0),c.getPoint(1)],k=Q.length/3;for(const p of pt)Q.push(p.x,p.y,p.z);for(let i=0;i<m;i++){const b=(i+1)%m;I.push(k,b,i,k+1,n*m+i,n*m+b)}
- const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(Q,3));g.setIndex(I);g.computeVertexNormals();
- /* vira as faces se tiverem saído para dentro */
- const nn=g.attributes.normal,meio=Math.floor(n/2),p=c.getPoint(meio/n),i0=meio*m;if((Q[i0*3]-p.x)*nn.getX(i0)+(Q[i0*3+1]-p.y)*nn.getY(i0)+(Q[i0*3+2]-p.z)*nn.getZ(i0)<0){for(let i=0;i<I.length;i+=3){const a=I[i];I[i]=I[i+1];I[i+1]=a}g.setIndex(I);g.computeVertexNormals()}
- return g};
+const loft=X.loft;
 const leao=(()=>{const bo=new T.SphereGeometry(1,16,12),bx=new T.SphereGeometry(1,8,6),P=[],el=(c,x,y,z,a,b,d,r)=>P.push([bo,c,[x,y,z],r||0,[a,b,d]]);
  P.push([loft([[-.275,.335,0,.02,.02],[-.245,.33,0,.066,.056],[-.17,.325,0,.088,.074],[-.06,.322,0,.076,.066],[.04,.325,0,.088,.076],[.12,.345,0,.104,.086],[.175,.41,0,.092,.074],[.21,.47,0,.06,.055]],26,18),'#fff']);
  for(const s of[-1,1]){

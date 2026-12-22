@@ -3817,7 +3817,8 @@ function closeIl(){$('il-sh').classList.remove('on');if(!$('sheet').classList.co
 $('il-x').onclick=closeIl;
 /* ilustrações em 3D (22/12/2026): página própria em 3d/, aberta num iframe só quando a pessoa toca, e apagada ao fechar para liberar memória.
    window.CIG3D passa tema, tradução e avisos; na KJA vão os versículos dela (v), e sem internet para a KJA a página fica toda na Bíblia Livre */
-const IL_3D={'trono-salomao':{src:'3d/trono-salomao.html',d:'Gire com o dedo, suba os degraus e sente no lugar do rei',b:10,v:['7:7','10:18','10:19','10:20','10:22','14/9:18','14/9:19','20/20:8']},
+const IL_3D={templo:{src:'3d/templo-salomao.html',d:'Gire com o dedo, abra a casa e entre até o Santo dos Santos',b:10,v:['6:2','6:3','6:6','6:17','6:20','6:22','6:27','6:36','7:21','7:23','7:38','7:49','8:6','8:10','14/4:1']},
+ 'trono-salomao':{src:'3d/trono-salomao.html',d:'Gire com o dedo, suba os degraus e sente no lugar do rei',b:10,v:['7:7','10:18','10:19','10:20','10:22','14/9:18','14/9:19','20/20:8']},
  acampamento:{src:'3d/acampamento.html',d:'Gire com o dedo, ande entre as tendas e veja a ordem da marcha',b:3,v:['1:53','2:4','2:6','2:8','2:9','2:11','2:13','2:15','2:16','2:17','2:19','2:21','2:23','2:24','2:26','2:28','2:30','2:31','2:32','2:34','3:23','3:29','3:35','3:38','9:16']},
  'arca-noe':{src:'3d/arca-noe.html',d:'Gire com o dedo, abra a arca, entre nela e veja as águas subirem',b:0,v:['6:14','6:15','6:16','6:19','6:21','7:13','7:16','7:17','8:11']},
  'arca-alianca':{src:'3d/arca-alianca.html',d:'Gire com o dedo, abra a arca e veja como ela era levada',b:1,v:['25:10','25:11','25:12','25:15','25:16','25:17','25:20','25:22','58/9:4','4/4:6']},
@@ -4521,6 +4522,7 @@ $('nt-l').addEventListener('keydown',e=>{const b=e.target.closest('.ax-it');if(b
 /* ---------- novidades (sininho) ---------- */
 // Para avisar algo novo: acrescente no topo desta lista e publique. id único; tipo 'att' (atualização) ou 'aviso'.
 const NOVIDADES=[
+  {id:'n20261222tp',d:'2026-12-22',tipo:'att',t:'O templo de Salomão em 3D',l:['A sétima ilustração em 3D, e a maior até agora: a casa que Salomão construiu, com o pátio, as colunas Jaquim e Boaz, o altar e o mar de fundição. No menu, abra a Bíblia ilustrada, escolha "O templo de Salomão" e toque em Ver em 3D.','A barra abre a casa aos poucos: sem o telhado, com as câmaras à vista, com o interior à vista e só a planta.','Em Por dentro, você entra pelo pórtico e vai até o Santo dos Santos, com os dois querubins e a arca.','Toque em Comparar para ver a tenda do tabernáculo ao lado da casa, no mesmo tamanho real.']},
   {id:'n20261222ts',d:'2026-12-22',tipo:'att',t:'O trono de Salomão em 3D',l:['A sexta ilustração em 3D: o trono de 1 Reis 10, com os seis degraus, os catorze leões e o encosto redondo no alto. No menu, abra a Bíblia ilustrada, escolha "O trono de Salomão" e toque em Ver em 3D.','Use a barra para ver o trono só de marfim e depois coberto de ouro.','Toque em Com o rei para ver Salomão sentado, e em Por dentro para subir os degraus e olhar a sala do lugar dele.']},
   {id:'n20261222ac',d:'2026-12-22',tipo:'att',t:'O acampamento das tribos em 3D',l:['A quinta ilustração em 3D: as 12 tribos de Números 2 em volta do tabernáculo, com uma tenda para cada 500 homens contados. No menu, abra a Bíblia ilustrada, escolha "O acampamento ao redor do tabernáculo" e toque em Ver em 3D.','Toque numa tribo para ver o número dela e o versículo.','Mude a hora do dia na barra: de noite, a nuvem parece fogo.','Toque em Marchar para ver a ordem da viagem, e em Por dentro para andar entre as tendas.']},
   {id:'n20261222cd',d:'2026-12-22',tipo:'att',t:'O candelabro de ouro em 3D',l:['A quarta ilustração em 3D: o candelabro de Êxodo 25, com os braços, os copos, os botões e as flores. No menu, abra a Bíblia ilustrada, escolha "O candelabro de ouro" e toque em Ver em 3D.','Use a barra para acender as sete lâmpadas, uma por uma, e veja a sala se iluminar.','Toque em Braços retos para comparar as duas formas que os estudiosos discutem.','Veja também o tamanho de um talento de ouro e o lugar do candelabro na tenda.']},
@@ -4968,7 +4970,7 @@ $('o-list').addEventListener('click',e=>{const b=e.target.closest('button');if(!
 /* ---------- modo de teste e cópia de segurança ---------- */
 {let tx=false;try{tx=localStorage.getItem('cig-testb-x')==='1'}catch(e){}$('h-test').hidden=TI>=0||tx;$('h-test-x').onclick=()=>{$('h-test').hidden=true;try{localStorage.setItem('cig-testb-x','1')}catch(e){}}}
 /* ---------- atualização automática ---------- */
-const APP_V='20261222045252';
+const APP_V='20261222052510';
 async function checkUpd(){
   if(APP_V==='dev'||!/^https?:/.test(location.protocol))return;
   try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const {v}=await r.json();
