@@ -75,4 +75,4 @@ Peças: `nuc.h` (formas por distância, mechas, malha), `gente.h` (rosto com ida
 - Celular sem WebGL 2 ou sem internet: fica a imagem.
 - Imagens da galeria carregadas aos poucos (`loading="lazy"`).
 - Testar, acrescentar em `NOVIDADES`, `CHANGELOG.md` e `CLAUDE.md` e publicar pelo `tools/publicar.sh`.
-- Ainda falta saber do Roger se o 3D abre rápido e gira bem no iPhone.
+- iPhone: o Roger abriu a página de teste e confirmou em 22/12/2026 que funcionou bem. Manter o mesmo peso por personagem (até uns 125 mil triângulos e 0,9 MB). Falta conferir em Android.
