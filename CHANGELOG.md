@@ -2,6 +2,16 @@
 
 Registro das mudanças já publicadas, por data. O guia de trabalho fica em `CLAUDE.md`; aqui fica o que já foi feito, para consulta. Cada nova publicação com mudança visível acrescenta uma entrada aqui e um item em `NOVIDADES` no index.html.
 
+## Atualização de 22/12/2026 (Nova Jerusalém em 3D), sem mudança no Firestore
+
+- Pedido do Roger: 14ª ilustração em 3D, página `3d/nova-jerusalem.html`. Com ela terminam as ilustrações em 3D sem ressalva.
+- A barra segue Apocalipse 21 e 22 em seis momentos (descendo do céu, o muro e as portas, a medida, ouro e pedras, sem sol nem lua, o rio e a árvore). "Ver a visão" passa tudo em sequência, com a câmera acompanhando; se a pessoa mexer na cena, a câmera para de acompanhar.
+- A cidade tem 12 x 12 x 12 blocos, cada um valendo 1.000 estádios. O botão troca entre cubo e pirâmide, porque o texto só diz que comprimento, largura e altura são iguais.
+- Em "As doze portas", a barra passa pelos nomes das tribos; em "Os doze fundamentos", pelas doze pedras; em "A árvore da vida", pelos doze meses.
+- "Tamanho real": a cidade de 2.220 km sobre o mapa de hoje, com a órbita da Estação Espacial, e o muro de 64 m ao lado de um prédio de 21 andares e de uma pessoa. "Por dentro": diante da porta, na praça de ouro (com reflexo), à beira do rio e diante do trono.
+- Deus e o Cordeiro não são desenhados: no trono há só luz. Marcado como desenho ou incerto: prédios, tamanho das portas, forma dos anjos, frutos, tanque no fim do rio, ordem dos nomes das tribos (segue Ezequiel 48) e dos apóstolos (segue Mateus 10, com Matias, de Atos 1:26), fundamentos empilhados, identificação de algumas pedras, leitura simbólica ou literal dos números, muro em altura ou espessura (a KJA traduz como altura, e o jaspe como diamante).
+- Mapa do globo: Natural Earth (domínio público), simplificado. Novidade `n20261222nj`. Testado como as anteriores, no navegador simulado; falta conferir em aparelho de verdade.
+
 ## Atualização de 22/12/2026 (casa do século I em 3D), sem mudança no Firestore
 
 - Pedido do Roger (terceira da mesma leva): 13ª ilustração em 3D, página `3d/casa-sec1.html`. Casa de Cafarnaum com paredes de basalto, pátio com forno, moinho e potes, escada de pedra por fora, teto de vigas, galhos e barro, parapeito e casas vizinhas, com a cena de Marcos 2:1-12.

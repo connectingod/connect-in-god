@@ -3844,7 +3844,8 @@ function closeIl(){$('il-sh').classList.remove('on');if(!$('sheet').classList.co
 $('il-x').onclick=closeIl;
 /* ilustrações em 3D (22/12/2026): página própria em 3d/, aberta num iframe só quando a pessoa toca, e apagada ao fechar para liberar memória.
    window.CIG3D passa tema, tradução e avisos; na KJA vão os versículos dela (v), e sem internet para a KJA a página fica toda na Bíblia Livre */
-const IL_3D={'casa-sec1':{src:'3d/casa-sec1.html',d:'Gire com o dedo, abra a casa e veja os quatro amigos descerem a maca pelo teto',b:40,v:['2:1','2:2','2:3','2:4','2:5','2:6','2:12','42/5:19','5/22:8','44/10:9']},
+const IL_3D={'nova-jerusalem':{src:'3d/nova-jerusalem.html',d:'Gire com o dedo, veja a cidade descer do céu e ande pela praça de ouro até o rio',b:65,v:['21:10','21:12','21:16','21:18','21:19','21:20','21:21','21:23','21:24','22:1','22:2','22:3','11/6:20']},
+ 'casa-sec1':{src:'3d/casa-sec1.html',d:'Gire com o dedo, abra a casa e veja os quatro amigos descerem a maca pelo teto',b:40,v:['2:1','2:2','2:3','2:4','2:5','2:6','2:12','42/5:19','5/22:8','44/10:9']},
  'barco-galileia':{src:'3d/barco-galileia.html',d:'Gire com o dedo, atravesse a tempestade e veja o mar se acalmar',b:39,v:['4:21','8:23','8:24','8:26','41/4:38','41/6:48','42/5:7','42/8:23']},
  'objetos-jesus':{src:'3d/objetos-jesus.html',d:'Gire com o dedo, toque em cada objeto e veja o que acontece com ele',b:39,v:['5:15','7:3','9:16','9:17','11:30','13:33','18:6','24:41','42/15:8']},
  'templo-ezequiel':{src:'3d/templo-ezequiel.html',d:'Gire com o dedo, siga a medição, abra as paredes e veja o rio sair da casa',b:25,v:['40:3','40:5','40:10','40:17','40:31','40:41','40:47','40:49','41:2','41:4','41:6','41:12','41:13','41:18','41:22','42:13','42:20','43:4','43:16','44:2','46:24','47:1','47:12']},
@@ -4582,6 +4583,7 @@ $('nt-l').addEventListener('keydown',e=>{const b=e.target.closest('.ax-it');if(b
 /* ---------- novidades (sininho) ---------- */
 // Para avisar algo novo: acrescente no topo desta lista e publique. id único; tipo 'att' (atualização) ou 'aviso'.
 const NOVIDADES=[
+  {id:'n20261222nj',d:'2026-12-22',tipo:'att',t:'A Nova Jerusalém em 3D',l:['A 14ª ilustração em 3D: a cidade que João viu descer do céu, com o muro, as doze portas de pérola, os doze fundamentos de pedras preciosas, o rio e a árvore da vida. No menu, abra a Bíblia ilustrada, escolha "A Nova Jerusalém" e toque em Ver em 3D.','Em Ver a visão, Apocalipse 21 e 22 passa em sequência, e a imagem acompanha. Dá também para ver a cidade como cubo ou como pirâmide, porque o texto não diz qual das duas é.','Tamanho real põe a cidade sobre o mapa de hoje e o muro ao lado de um prédio. Por dentro tem quatro lugares: a porta, a praça, a beira do rio e a frente do trono.']},
   {id:'n20261222cs',d:'2026-12-22',tipo:'att',t:'A casa do século I em 3D',l:['A 13ª ilustração em 3D: uma casa de Cafarnaum, com pátio, escada de fora e teto de barro, na história dos quatro amigos que levaram o paralítico até Jesus. No menu, abra a Bíblia ilustrada, escolha "A casa israelita do século I" e toque em Ver em 3D.','Em Ver a história, Marcos 2 passa inteiro, e a imagem acompanha: eles sobem a escada, abrem o teto, descem a maca, e o homem se levanta.','Em Por dentro, você assiste de quatro lugares: no meio do povo, no terraço, de cima do buraco e no pátio.']},
   {id:'n20261222bg',d:'2026-12-22',tipo:'att',t:'O barco da Galileia em 3D',l:['A 12ª ilustração em 3D: um barco como o dos discípulos, no tamanho do que foi achado em 1986, com Jesus e os doze a bordo. No menu, abra a Bíblia ilustrada, escolha "O barco da Galileia do século I" e toque em Ver em 3D.','A barra muda o mar: calmo, vento, tempestade e a grande calmaria. Em Ver a travessia, a história de Mateus 8 passa inteira.','Em Por dentro, você fica no meio do barco durante a tempestade. Em Na praia, veja o casco, as redes e o achado de 1986.']},
   {id:'n20261222oj',d:'2026-12-22',tipo:'att',t:'Objetos citados por Jesus em 3D',l:['A 11ª ilustração em 3D: um pátio da Galileia com nove objetos dos ensinos de Jesus, todos na mesma escala. No menu, abra a Bíblia ilustrada, escolha "Objetos citados por Jesus" e toque em Ver em 3D.','Toque num objeto e veja o que acontece: a lâmpada sai de debaixo do cesto e clareia a casa, o odre velho rasga, a massa cresce, o remendo repuxa a roupa.','Use a barra para voltar e rever cada passo. Em Por dentro, entre na casa à noite, com uma lâmpada só.']},
@@ -5038,7 +5040,7 @@ $('o-list').addEventListener('click',e=>{const b=e.target.closest('button');if(!
 /* ---------- modo de teste e cópia de segurança ---------- */
 {let tx=false;try{tx=localStorage.getItem('cig-testb-x')==='1'}catch(e){}$('h-test').hidden=TI>=0||tx;$('h-test-x').onclick=()=>{$('h-test').hidden=true;try{localStorage.setItem('cig-testb-x','1')}catch(e){}}}
 /* ---------- atualização automática ---------- */
-const APP_V='20261222094627';
+const APP_V='20261222113049';
 async function checkUpd(){
   if(APP_V==='dev'||!/^https?:/.test(location.protocol))return;
   try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const {v}=await r.json();
