@@ -1,7 +1,7 @@
 #include "gente.h"
 #include <map>
-// peças que a página põe em outro lugar (feixes de José), some e aparece (água) ou gira (vento de Jó): não fazem sombra nem escondem as outras
-static bool solto(const string&n){return n.substr(0,5)=="feixe"||n=="jorro"||n.substr(0,5)=="vento";}
+// peças que a página põe em outro lugar (tijolos de Josué), some e aparece (água) ou gira (vento de Jó): não fazem sombra nem escondem as outras
+static bool solto(const string&n){return n.substr(0,6)=="tijolo"||n=="jorro"||n.substr(0,5)=="vento";}
 #include "lista.h"
 #define X(n) vector<Parte> n(string&);
 PERSONAGENS

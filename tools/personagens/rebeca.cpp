@@ -9,7 +9,7 @@ vector<Parte> rebeca(string&meta){vector<Parte>P;
  static Mao fD{.14,.24,.20,.18,.10,.95},fE{.10,.16,.12,.05,.14,1.0};
  static M pe1=rotm(V(.095,.016,.150),12,0,0),pe2=rotm(V(-.095,.016,.170),-14,0,0);
  static F pele=[](V p){float d=cabeca(H.in(p),R);float t=smin(ell(p,V(0,1.18,.0),V(.150,.14,.105)),cap(p,V(-.13,1.255,-.01),V(.13,1.255,-.01),.050,.050),.05);d=smin(d,t,.05);
-  float a=smin(cap(p,cD,pD,.041,.027),mao(mD.in(p),fD,-1),.024),b=smin(cap(p,cE,pE,.041,.027),mao(mE.in(p),fE,1),.024);d=min(d,min(a,b));for(int s=-1;s<=1;s+=2){const M&m=s>0?pe1:pe2;d=min(d,smin(cap(p,V(s*.085,.30,.03),m.out(V(0,.085,-.002)),.045,.033),pe(m.in(p)),.03));}return d;};
+  float a=smin(cap(p,cD,pD,.041,.027),mao(mD.in(p),fD,1),.024),b=smin(cap(p,cE,pE,.041,.027),mao(mE.in(p),fE,-1),.024);d=min(d,min(a,b));for(int s=-1;s<=1;s+=2){const M&m=s>0?pe1:pe2;d=min(d,smin(cap(p,V(s*.085,.30,.03),m.out(V(0,.085,-.002)),.045,.033),pe(m.in(p)),.03));}return d;};
  P.push_back({"pele","pele",V(-.55,.0,-.32),V(.56,1.92,.62),.0040,pele,[](V p,V n){V q=H.in(p);if(len(q)<.42&&q.y>-.30)return corPele(q,n,R);return R.pele;}});
  olhosP(P,R,H,0x24120e,0x4a2817,.0092,.014,.020);
  // cabelo castanho, preso, e trança sobre o ombro

@@ -3,11 +3,11 @@ import sys
 from playwright.sync_api import sync_playwright
 from PIL import Image
 q=sys.argv[1];V=(sys.argv[2] if len(sys.argv)>2 else 'corpo,rosto,lado,costas').split(',')
-E={'jo':(.15,.10,6.2,(.0,1.02,0),700,860),'rjo':(.1,.05,2.5,(0,1.12,.05),760,860),'cot':(2.6,.1,1.6,(.38,1.02,.05),800,800),'cot2':(-2.2,.0,1.6,(-.36,1.05,.05),800,800),'dedo':(-.2,.1,1.3,(-.48,1.62,.12),700,800),'corpo':(.15,.10,6.2,(0,1.02,0),620,860),'rosto':(.1,.05,2.5,(0,1.62,.05),760,860),'busto':(.05,.07,3.3,(-.02,1.52,.03),760,860),'lado':(-1.1,.08,6.2,(0,1.02,0),620,860),'lado2':(1.1,.08,6.2,(0,1.02,0),620,860),'costas':(3.3,.12,6.2,(0,1.02,0),620,860),'pes':(.2,.45,3.0,(0,.12,.1),860,700),'mao':(-.3,.15,1.9,(-.42,1.42,.25),760,760),'mao2':(.4,.15,1.9,(.38,1.25,.15),760,760)}
+E={'hE':(-.3,.5,1.5,(-.30,1.12,.35),560,560),'hN':(-.2,.7,1.4,(-.47,1.32,.33),560,560),'hA':(-.1,.1,1.3,(-.50,1.62,.12),560,560),'hP':(.1,.1,1.4,(.12,1.14,.25),560,560),'jo':(.15,.10,6.2,(.0,1.02,0),700,860),'rjo':(.1,.05,2.5,(0,1.12,.05),760,860),'cot':(2.6,.1,1.6,(.38,1.02,.05),800,800),'cot2':(-2.2,.0,1.6,(-.36,1.05,.05),800,800),'dedo':(-.2,.1,1.3,(-.48,1.62,.12),700,800),'corpo':(.15,.10,6.2,(0,1.02,0),620,860),'rosto':(.1,.05,2.5,(0,1.62,.05),760,860),'busto':(.05,.07,3.3,(-.02,1.52,.03),760,860),'lado':(-1.1,.08,6.2,(0,1.02,0),620,860),'lado2':(1.1,.08,6.2,(0,1.02,0),620,860),'costas':(3.3,.12,6.2,(0,1.02,0),620,860),'pes':(.2,.45,3.0,(0,.12,.1),860,700),'mao':(-.3,.15,1.9,(-.42,1.42,.25),760,760),'mao2':(.4,.15,1.9,(.38,1.25,.15),760,760)}
 with sync_playwright() as p:
     b=p.chromium.launch(args=['--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']);F=[]
     for v in V:
-        az,el,d,al,W,H=E[v];g=b.new_page(viewport={'width':W,'height':H});g.on('pageerror',lambda e:print('ERRO',e));g.goto(f'http://localhost:8790/previa.html?q={q}');g.wait_for_function('window.ok',timeout=90000);g.evaluate('a=>vista(...a)',[az,el,d,al]);
+        az,el,d,al,W,H=E[v];g=b.new_page(viewport={'width':W,'height':H});N=[];g.on('pageerror',lambda e:(N.append(1),print('ERRO',e)) if len(N)<3 else None);g.goto(f'http://localhost:8790/previa.html?q={q}');g.wait_for_function('window.ok',timeout=90000);g.evaluate('a=>vista(...a)',[az,el,d,al]);
         f=f'/tmp/p3/o_{q}_{v}.png';g.evaluate("a=>vista(...a)",[az,el,d,al]);g.screenshot(path=f);F.append(f);g.close()
     b.close()
 I=[Image.open(f).convert('RGB') for f in F];h=max(i.height for i in I);c=Image.new('RGB',(sum(i.width for i in I),h));x=0

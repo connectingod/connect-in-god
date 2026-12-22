@@ -7,7 +7,7 @@ inline void olhosP(vector<Parte>&P,const Rosto&R,const M&H,uint32_t cil,uint32_t
  P.push_back({"piscac","escuro",a,b,.0026,[=](V p){return piscaC(h->in(p),*r);},[=](V,V){return hex(cil);}});
  P.push_back({"cilios","escuro",a,b,.0023,[=](V p){return cilios(h->in(p),*r);},[=](V,V){return hex(cil);}});
  P.push_back({"sobr","cabelo",a,b,.0027,[=](V p){return sobr(h->in(p),*r,g,alto,arco);},[=](V,V){return hex(sob);}});}
-inline string metaJ(const Rosto&R,const M&H,const char*iris,const char*extra=""){char b[900];V a=H.out(OE(-1)),c=H.out(OE(1));snprintf(b,900,"{\"olhos\":[[%f,%f,%f],[%f,%f,%f]],\"r\":%f,\"frente\":[%f,%f,%f],\"cima\":[%f,%f,%f],\"iris\":\"%s\",\"olhar\":[%f,%f]%s}",a.x,a.y,a.z,c.x,c.y,c.z,RO,H.z.x,H.z.y,H.z.z,H.y.x,H.y.y,H.y.z,iris,R.olharx,R.olhary,extra);return b;}
+inline string metaJ(const Rosto&R,const M&H,const char*iris,const char*extra=""){char b[900];V a=H.out(OE(-1)),c=H.out(OE(1));snprintf(b,900,"{\"olhos\":[[%f,%f,%f],[%f,%f,%f]],\"r\":%f,\"frente\":[%f,%f,%f],\"cima\":[%f,%f,%f],\"iris\":\"%s\",\"olhar\":[%f,%f]",a.x,a.y,a.z,c.x,c.y,c.z,RO,H.z.x,H.z.y,H.z.z,H.y.x,H.y.y,H.y.z,iris,R.olharx,R.olhary);return string(b)+extra+"}";}
 // cachos em espiral
 struct Cachos{vector<pair<V,V>>c;vector<float>r;float vol=.0062f,k=.010f,gira=150;void poe(V p,V n,float g){c.push_back({p,nor(n)});r.push_back(g);}
  float d(V q,float d)const{for(size_t i=0;i<c.size();i++){V w=q-c[i].first;float l=len(w)-r[i];if(l>d+.03f)continue;V n=c[i].second,u=nor(cross(n,V(.21,1,.33))),v=cross(n,u);float a=atan2f(dot(w,v),dot(w,u)),ro=sqrtf(max(dot(w,w)-dot(w,n)*dot(w,n),0.f));l+=vol*sinf(a+ro*gira*(i&1?1:-1)+i)*ss(0,.012,ro);d=smin(d,l*.8f,k);}return d;}

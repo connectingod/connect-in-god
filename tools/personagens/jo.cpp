@@ -9,7 +9,7 @@ vector<Parte> jo(string&meta){vector<Parte>P;
  static Mao fD{.10,.18,.14,.05,.14,1.10},fE{.10,.16,.12,.10,.05,1.10};
  // pés para trás, sola para cima
  static M pe1,pe2;for(int s=0;s<2;s++){M&m=s?pe1:pe2;m.o=V(s?.105f:-.105f,.115f,-.375f);m.z=nor(V(s?.10f:-.10f,-.42f,-1));m.y=nor(V(0,-1,.42f)-m.z*dot(m.z,V(0,-1,.42f)));m.x=cross(m.y,m.z);}
- static F pele=[](V p){float d=cabeca(H.in(p),R);d=min(d,min(bracoP(p,mix(oD,cD,.35f),cD,pD,mD,fD,-1,1.02),bracoP(p,mix(oE,cE,.35f),cE,pE,mE,fE,1,1.02)));for(auto&m:{pe1,pe2})d=min(d,smin(cap(p,m.out(V(0,.085,0)),V(m.o.x*.95f,.10f,-.12f),.040,.050),pe(m.in(p)),.03f));return d;};
+ static F pele=[](V p){float d=cabeca(H.in(p),R);d=min(d,min(bracoP(p,mix(oD,cD,.35f),cD,pD,mD,fD,1,1.02),bracoP(p,mix(oE,cE,.35f),cE,pE,mE,fE,-1,1.02)));for(auto&m:{pe1,pe2})d=min(d,smin(cap(p,m.out(V(0,.085,0)),V(m.o.x*.95f,.10f,-.12f),.040,.050),pe(m.in(p)),.03f));return d;};
  P.push_back({"pele","pele",V(-.62,-.01,-.62),V(.58,1.52,.62),.0042,pele,[](V p,V n){V q=H.in(p);if(len(q)<.42&&q.y>-.30){V c=corPele(q,n,R);
     // cabelo rapado: sombra dos fios nascendo
     float lin=q.y-mix(-.17f,.168f+.02f*cosf(q.x*16),ss(-.02,.16,q.z));float k=ss(-.008,.022,lin)*(fabsf(q.x)>.205f&&q.y<.06f&&q.y>-.09f?0:1);return mix(c,hex(0x46382f),k*(.66f+.24f*nz(q*170.f)));}V c=R.pele;return mix(c,V(c.x*1.02,c.y*.72,c.z*.62),max(ss(.085,.03,len(p-cE)),ss(.085,.03,len(p-cD)))*.4f)*(1+.08f*fbm(p*25.f));}});

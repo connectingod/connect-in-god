@@ -7,7 +7,7 @@ vector<Parte> ester(string&meta){vector<Parte>P;
  static V oE(.172,1.250,-.005),cE(.335,1.010,.085),pE(.165,1.085,.245);static M mE;mE.o=pE;mE.y=nor(V(-.90,.42,.10));mE.z=nor(V(-.10,.05,-1)-mE.y*dot(mE.y,V(-.10,.05,-1)));mE.x=cross(mE.y,mE.z);
  static Mao fD{.18,.30,.25,.20,.10,.94},fE{.10,.18,.14,.10,.05,.94};
  static F pele=[](V p){float d=cabeca(H.in(p),R);float t=smin(ell(p,V(0,1.18,.0),V(.150,.14,.105)),cap(p,V(-.13,1.255,-.01),V(.13,1.255,-.01),.050,.050),.05);d=smin(d,t,.05);
-  float a=smin(cap(p,cD,pD,.040,.027),mao(mD.in(p),fD,-1),.024),b=smin(cap(p,cE,pE,.040,.027),mao(mE.in(p),fE,1),.024);return min(d,min(a,b));};
+  float a=smin(cap(p,cD,pD,.040,.027),mao(mD.in(p),fD,1),.024),b=smin(cap(p,cE,pE,.040,.027),mao(mE.in(p),fE,-1),.024);return min(d,min(a,b));};
  P.push_back({"pele","pele",V(-.55,.86,-.32),V(.55,1.92,.62),.0040,pele,[](V p,V n){V q=H.in(p);if(len(q)<.42&&q.y>-.30){V c=corPele(q,n,R);float ax=fabsf(q.x);V e(ax-.092f,q.y-.052f,0);float s=expf(-(e.x*e.x/(.042f*.042f)+e.y*e.y/(.020f*.020f)))*(q.z>.10);return mix(c,hex(0x9c5a4a),s*.45f);}return R.pele;}});
  P.push_back({"pisca","pele",V(-.4,1.35,-.1),V(.4,2.0,.4),.0034,[](V p){return pisca(H.in(p),R);},[](V p,V n){V c=R.pele;return V(c.x*.93f,c.y*.82f,c.z*.76f);}});
  P.push_back({"piscac","escuro",V(-.4,1.35,-.1),V(.4,2.0,.4),.0026,[](V p){return piscaC(H.in(p),R);},[](V,V){return hex(0x120c0c);}});

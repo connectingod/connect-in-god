@@ -8,7 +8,7 @@ vector<Parte> sara(string&meta){vector<Parte>P;
  static V oE(.175,1.250,-.005),cE(.350,1.000,-.010),pE(.360,1.000,.235);static M mE=maoCima(pE,V(-.10,.02,1),V(0,1,0));
  static Mao fD{.30,.42,.30,.20,.08,.96},fE{.05,.10,.08,.05,.12,.96};
  static F pele=[](V p){float d=cabeca(H.in(p),R);float t=smin(ell(p,V(0,1.18,.0),V(.150,.14,.105)),cap(p,V(-.13,1.255,-.01),V(.13,1.255,-.01),.050,.050),.05);d=smin(d,t,.05);
-  float a=smin(cap(p,cD,pD,.040,.027),mao(mD.in(p),fD,-1),.024),b=smin(cap(p,cE,pE,.040,.027),mao(mE.in(p),fE,1),.024);return min(d,min(a,b));};
+  float a=smin(cap(p,cD,pD,.040,.027),mao(mD.in(p),fD,1),.024),b=smin(cap(p,cE,pE,.040,.027),mao(mE.in(p),fE,-1),.024);return min(d,min(a,b));};
  P.push_back({"pele","pele",V(-.55,.86,-.32),V(.55,1.92,.62),.0040,pele,[](V p,V n){V q=H.in(p);if(len(q)<.42&&q.y>-.30){V c=corPele(q,n,R);float ax=fabsf(q.x);V e(ax-.125f,q.y+.055f,0);float s=expf(-(e.x*e.x/(.045f*.045f)+e.y*e.y/(.035f*.035f)))*(q.z>.05);return mix(c,hex(0xd0705c),s*.28f);}return R.pele;}});
  olhosP(P,R,H,0x2a1a16,0x8f867e,.0088,.018,.022);
  // véu claro

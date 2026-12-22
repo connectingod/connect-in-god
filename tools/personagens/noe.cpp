@@ -7,7 +7,7 @@ vector<Parte> noe(string&meta){vector<Parte>P;
  static V oE(.225,1.290,.0),cE(.425,1.030,-.020),pE(.428,1.180,.200);static M mE;static V eixo=nor(V(.06,.80,-.55));mE.o=pE;{V y=nor(V(.0,.56,.83));mE.y=nor(y-eixo*dot(y,eixo));mE.x=eixo*-1;mE.z=cross(mE.x,mE.y);}
  static Mao fD{.12,.22,.18,.15,.09,1.12},fE{1.20,1.35,.95,.95,.02,1.12};
  static M pe1=rotm(V(.125,.012,.045),16,0,0),pe2=rotm(V(-.125,.012,.045),-16,0,0);
- static F pele=[](V p){float d=cabeca(H.in(p),R);d=min(d,min(bracoP(p,mix(oD,cD,.35f),cD,pD,mD,fD,-1,1.08),bracoP(p,mix(oE,cE,.35f),cE,pE,mE,fE,-1,1.08)));
+ static F pele=[](V p){float d=cabeca(H.in(p),R);d=min(d,min(bracoP(p,mix(oD,cD,.35f),cD,pD,mD,fD,1,1.08),bracoP(p,mix(oE,cE,.35f),cE,pE,mE,fE,-1,1.08)));
   for(int s=-1;s<=1;s+=2){V j(s*.115,.50,.02),t(s*.125,.085,.040);float a=cap(p,j,t,.068,.044);a=smin(a,ell(p,mix(j,t,.30)+V(0,0,-.028),V(.054,.105,.054)),.03);d=min(d,smin(a,pe((s>0?pe1:pe2).in(p)),.03));}return d;};
  P.push_back({"pele","pele",V(-.68,0,-.32),V(.62,2.0,.62),.0042,pele,[](V p,V n){V q=H.in(p);if(len(q)<.42&&q.y>-.30)return corPele(q,n,R);V c=R.pele;V v(c.x*1.02,c.y*.72,c.z*.62);float m=max(ss(.085,.03,len(p-cD)),ss(.085,.03,len(p-cE)));return mix(c,v,m*.40f)*(1+.08f*fbm(p*25.f));}});
  olhosP(P,R,H,0x4a3a32,0xe8e2d8,.0170,.022,.024);

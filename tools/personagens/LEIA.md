@@ -6,14 +6,16 @@ Aprovado pelo Roger em 22/12/2026: ele gostou dos bonecos de Davi, Moisés e Est
 
 - Fazer **de 3 em 3**, quando ele pedir para voltar a este trabalho, e mostrar cada grupo a ele.
 - **Só publicar no app quando os 35 estiverem prontos**, todos de uma vez, para não misturar os dois estilos. Até lá, o app continua com os desenhos de `persSVG`.
-- Prontos (9): Davi, Moisés, Ester e, desde 22/12/2026, o grupo 1 (Noé, Abraão e Sara, que ele achou perfeitos) e o grupo 2 (Rebeca, José e Jó, que ele ainda vai avaliar). Faltam 26. Próximo: grupo 3 (Miriã, Josué e Raabe), quando ele pedir.
+- Prontos (12): Davi, Moisés, Ester e, desde 22/12/2026, o grupo 1 (Noé, Abraão e Sara, que ele achou perfeitos), o grupo 2 (Rebeca, José e Jó) e o grupo 3 (Miriã, Josué e Raabe). Ele ainda vai avaliar o José novo e o grupo 3. Faltam 23. Próximo: grupo 4 (Débora, Gideão e Rute), quando ele pedir.
+- José é o **governador do Egito** (decisão do Roger, 22/12/2026). A primeira versão, com a roupa de diversas cores, foi tirada a pedido dele: não refazer. Evitar roupa em faixas de muitas cores nos próximos.
+- Mãos: `mao(p, H, lado)` com `lado` **1 na mão direita e -1 na esquerda**, sempre que x = y × z (é o caso de `maoCima` e `frame`). Em 22/12/2026 seis personagens estavam com o polegar do lado errado e foram corrigidos.
 
 ## Como será a troca (sugestões que ele aprovou)
 
 1. **Miniatura esculpida**, como um boneco de coleção, com luz, sombra e tecido. Não tentar rosto realista. Manter as proporções, os olhos e a luz dos três prontos.
 2. **Cada um com rosto, idade, pose, roupa e base próprios.** Nada de repetir o mesmo boneco com outra cor.
 3. **Galeria para escolher vendo**, no lugar da lista só com nomes: imagem e nome, homens e mulheres separados como hoje, o escolhido marcado.
-4. **Imagem pronta no perfil e 3D só ao tocar.** Nada do 3D é baixado antes do toque. Na tela do 3D: girar, aproximar (vai para o rosto), piscar e um movimento de cada personagem (Davi gira a funda, o rosto de Moisés brilha, Ester dá uma volta; a pomba de Noé sai, voa e volta com o ramo; o céu de Abraão escurece e as estrelas aparecem; Sara ri de olhos fechados; Rebeca derrama a água no bebedouro; o feixe de José cresce e os outros se inclinam; o redemoinho de Jó acelera).
+4. **Imagem pronta no perfil e 3D só ao tocar.** Nada do 3D é baixado antes do toque. Na tela do 3D: girar, aproximar (vai para o rosto), piscar e um movimento de cada personagem (Davi gira a funda, o rosto de Moisés brilha, Ester dá uma volta; a pomba de Noé sai, voa e volta com o ramo; o céu de Abraão escurece e as estrelas aparecem; Sara ri de olhos fechados; Rebeca derrama a água no bebedouro; José ergue a mão, a câmera chega perto e o anel brilha; o redemoinho de Jó acelera; Miriã dança e dá uma volta com o pandeiro; o muro de Josué cai e se levanta; o cordão de Raabe sobe e desce pela janela).
 5. **O que vem da Bíblia:** cada personagem mostra os versículos que serviram de base e avisa que o resto é imaginação.
 6. A escolha que cada pessoa já fez **continua salva** (`S.prof.pers` guarda a mesma chave). Sem mudança no Firestore.
 
@@ -27,11 +29,11 @@ Sugestão do Claude, na ordem da Bíblia; o Roger pode mudar. Os versículos for
 | 1, pronto | Abraão | Gn 15:5-6 (estrelas, creu), 12:8 (altar), 22:17 (areia). Em Gn 15 ainda se chamava Abrão (17:5) |
 | 1, pronto | Sara | Gn 21:6 (riso), 18:9 (tenda), 18:6 (pães), 18:11 (idosa), 12:11 (bela à vista) |
 | 2, pronto | Rebeca | Gn 24:15 (cântaro), 24:20 (água no bebedouro), 24:47 (argola no nariz e braceletes), 24:16 (bela) |
-| 2, pronto | José | Gn 37:3 (roupa de diversas cores), 37:7 (feixes), 37:2 (17 anos), 39:6 (belo semblante) |
+| 2, pronto | José | Gn 45:8 (governador), 41:42 (anel, linho finíssimo, colar de ouro), 41:49 (trigo), 41:14 (rapou-se a barba), 41:46 (30 anos) |
 | 2, pronto | Jó | Jó 38:1 (redemoinho, só vento), 1:20 (capa rasgada, cabeça rapada), 2:8 (cinza e caco), 42:5. Sem as chagas |
-| 3 | Miriã | Êx 15:20 (pandeiro) |
-| 3 | Josué | Js 6:4 (quem toca as trombetas são os sacerdotes) |
-| 3 | Raabe | Js 2:18 (cordão de escarlate na janela) |
+| 3, pronto | Miriã | Êx 15:19-21 (mar, pandeiro, dança, canto) |
+| 3, pronto | Josué | Js 6:20 (muro), 8:18 (lança), 1:9. Sem trombeta: quem toca são os sacerdotes (6:4) |
+| 3, pronto | Raabe | Js 2:21 (cordão de escarlate), 2:15 (casa no muro), 2:6 (talos de linho), 2:11 |
 | 4 | Débora | Jz 4:5 (sentada debaixo da palmeira) |
 | 4 | Gideão | Jz 7:16 (tocha dentro do cântaro, trombeta) |
 | 4 | Rute | Rt 2:17 (espigas) |
@@ -65,13 +67,13 @@ Regra que já vale para a lista: sem Deus, Jesus e Espírito Santo.
 3. Ver durante o trabalho, sem Blender (uns 10 segundos): `python3 -m http.server 8790` na pasta de trabalho, `./gera.sh <id>` e `python3 olha.py <id> corpo,rosto,lado,costas` (sai em `o_<id>.png`; há também vistas de perto, como `mao` e `pes`).
 4. Imagem do perfil, com Blender (o download do `bpy`, 430 MB, pode levar 20 minutos: começar por ele): acrescentar o enquadramento do id em `E['busto']` e `E['inteiro']` de `ver.py`, `./esc <id> <id>.bin .85 "" <id>.json` e `v/bin/python ver.py <id> busto 72`; reduzir para 480x540, `.webp`, qualidade 86.
 5. Versão leve: `./gera.sh <id>` cria `site/<id>.bin` (0,7 a 0,95 MB, até uns 128 mil triângulos). O erro da simplificação por parte fica em `erro-novos.json` (`erro.json` é só dos três primeiros, para não mudarem). Peça que pesa demais: subir o número dela; peça que perde a forma ou a cor: baixar.
-6. Página de teste em `site/` (artefato privado `06f56609-2174-46d5-b64e-c3aba04252d6`): acrescentar o personagem em `#dados` (com `tam`, o tamanho do `.bin`, e `at`, o movimento), as cores `[data-p=<id>]`, o movimento em `#acao` e em `site/cena.js`, e atualizar o mesmo artefato. Conferir com `testa.py` (as fotos de cada movimento saem em `v_390_light.png`) e as citações com `books/`.
+6. Página de teste em `site/` (artefato privado `06f56609-2174-46d5-b64e-c3aba04252d6`): acrescentar o personagem em `#dados` (com `tam`, o tamanho do `.bin`, e `at`, o movimento), as cores `[data-p=<id>]`, o movimento em `#acao` e em `site/cena.js`, e atualizar o mesmo artefato. Conferir com `testa.py` (as fotos de cada movimento saem em `v_390_light.png`; `mov.py <id> <propriedade> valores` para o movimento num ponto) e as citações com `books/`.
 
-Peças: `nuc.h` (formas por distância, mechas, malha), `gente.h` (rosto com idade, sexo, sorriso, pálpebras e sardas; mãos; pés; piscar), `roupa.h` (túnica, pregas, mangas), `comum.h` (olhos, cachos, `maoCima`, `bracoP`, `mangaS`, que é a manga sem emenda no cotovelo e a que deve ser usada nos novos, pedra solta, `corteM`, que corta a boca da manga sem cortar o braço dobrado, `tri`, que é pano esticado, e `metaJ`). `Mao.ind` perto de 0 estica o indicador (mão que aponta). As rugas da testa crescem com `Rosto.velho` (cheias a partir de 0,75); figura de `tools/figuras` com valor menor muda um pouco se for refeita. Partes com o nome `funda`, `pedra0`, `fogo`, `pisca*`, `risoc`, `pomba*`, `asa*` e `ramo` têm tratamento próprio em `site/cena.js`, assim como `cantaro*` e `jorro` (Rebeca), `feixe*` (José: a peça fica na origem e é repetida nos lugares de `feixes`, no JSON) e `vento*` (Jó). Em `main.cpp`, `solto()` lista as peças que não devem fazer sombra nem esconder as outras. O que fica parado enquanto o corpo respira ou ri (base, tenda, altar, animais) precisa estar na lista `chao` de lá. Cor desenhada no tecido borra na versão leve: listra, bordado e costura vão como peça separada, um pouco acima do pano. Tecido de várias cores: um pedaço do próprio tecido por cor, como em `jose.cpp`, para a divisa sair nítida.
+Peças: `nuc.h` (formas por distância, mechas, malha), `gente.h` (rosto com idade, sexo, sorriso, pálpebras e sardas; mãos; pés; piscar), `roupa.h` (túnica, pregas, mangas), `comum.h` (olhos, cachos, `maoCima`, `bracoP`, `mangaS`, que é a manga sem emenda no cotovelo e a que deve ser usada nos novos, pedra solta, `corteM`, que corta a boca da manga sem cortar o braço dobrado, `tri`, que é pano esticado, e `metaJ`). `Mao.ind` perto de 0 estica o indicador (mão que aponta). As rugas da testa crescem com `Rosto.velho` (cheias a partir de 0,75); figura de `tools/figuras` com valor menor muda um pouco se for refeita. Partes com o nome `funda`, `pedra0`, `fogo`, `pisca*`, `risoc`, `pomba*`, `asa*` e `ramo` têm tratamento próprio em `site/cena.js`, assim como `cantaro*` e `jorro` (Rebeca), `vento*` (Jó), `ant*` (antebraço de José com o anel, que gira no cotovelo), `pandeiro*` (Miriã) e `cescarlate` (Raabe). Peça repetida, como o `tijolo` de Josué: fica na origem e os lugares vão em `repete`, no JSON (`[x, y, z, giro, largura, altura, fundura]`). Nome de peça vale para todos os personagens: não reusar um que já tem tratamento próprio. Em `main.cpp`, `solto()` lista as peças que não devem fazer sombra nem esconder as outras. O que fica parado enquanto o corpo respira ou ri (base, tenda, altar, animais) precisa estar na lista `chao` de lá. Cor desenhada no tecido borra na versão leve: listra, bordado e costura vão como peça separada, um pouco acima do pano. 
 
 ## Quando os 35 estiverem prontos
 
-- Pôr `personagens/<id>.webp` e `personagens/<id>.bin` no app e levar o visor de `site/cena.js` para uma folha (como `#il-3d`), usando a biblioteca de `3d/`. Ela precisa ganhar `MeshPhysicalMaterial`, `Sprite` e `SpriteMaterial` em `tools/3d/three-partes.js`.
+- Pôr `personagens/<id>.webp` e `personagens/<id>.bin` no app e levar o visor de `site/cena.js` para uma folha (como `#il-3d`), usando a biblioteca de `3d/`. Ela precisa ganhar `MeshPhysicalMaterial`, `Sprite`, `SpriteMaterial` e `InstancedMesh` (conferir quais já estão) em `tools/3d/three-partes.js`.
 - Trocar `persSVG` nos lugares em que aparece (`rPers`, `rPfAb` e a escolha em `#pf-pers-sel`) e depois apagar `PERS_IT` e o desenho antigo.
 - Celular sem WebGL 2 ou sem internet: fica a imagem.
 - Imagens da galeria carregadas aos poucos (`loading="lazy"`).

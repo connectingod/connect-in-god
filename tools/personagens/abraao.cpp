@@ -7,7 +7,7 @@ vector<Parte> abraao(string&meta){vector<Parte>P;
  static V oE(.215,1.300,-.005),cE(.405,1.045,.060),pE(.200,1.105,.262);static M mE;mE.o=pE;mE.y=nor(V(-.93,.36,.06));mE.z=nor(V(-.05,.05,-1)-mE.y*dot(mE.y,V(-.05,.05,-1)));mE.x=cross(mE.y,mE.z);
  static Mao fD{1.15,1.40,.95,.95,.03,1.10,.05},fE{.10,.16,.12,.10,.05,1.10};
  static M pe1=rotm(V(.115,.026,.215),15,0,0),pe2=rotm(V(-.115,.026,.200),-15,0,0);
- static F pele=[](V p){float d=cabeca(H.in(p),R);d=min(d,min(bracoP(p,mix(oD,cD,.4f),cD,pD,mD,fD,-1,1.0),bracoP(p,mix(oE,cE,.4f),cE,pE,mE,fE,1,1.0)));return min(d,min(pe(pe1.in(p)),pe(pe2.in(p))));};
+ static F pele=[](V p){float d=cabeca(H.in(p),R);d=min(d,min(bracoP(p,mix(oD,cD,.4f),cD,pD,mD,fD,1,1.0),bracoP(p,mix(oE,cE,.4f),cE,pE,mE,fE,-1,1.0)));return min(d,min(pe(pe1.in(p)),pe(pe2.in(p))));};
  P.push_back({"pele","pele",V(-.72,0,-.32),V(.60,2.0,.58),.0042,pele,[](V p,V n){V q=H.in(p);if(len(q)<.42&&q.y>-.30)return corPele(q,n,R);V c=R.pele;V v(c.x*1.05,c.y*.74,c.z*.64);float pal=0;{V w=mD.in(p);pal=ss(.0,.012,w.z)*ss(-.01,.03,w.y);}return mix(c,V(c.x*1.22,c.y*1.05,c.z*1.0),pal*.6f)*(1+.08f*fbm(p*25.f))+(v-c)*(.35f*ss(.08,.03,len(p-cD)));}});
  olhosP(P,R,H,0x2f2620,0x6d655d,.0150,.026,.024);
  // barba grisalha, comprida média, mechas largas
