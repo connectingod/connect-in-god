@@ -1160,7 +1160,7 @@ html.blq-on,html.blq-on body{overflow:hidden}
     <div class="cq-bd" id="c-mil"></div>
     <div class="sec" id="sec-selos"><h3>Selos dos livros da Bíblia</h3><span class="lbl" id="c-sn"></span></div>
     <div id="c-grp"></div>
-    <p class="lbl" style="margin-top:18px">Texto bíblico: Bíblia Livre (BLIVRE), revisão de 2018 da tradução de João Ferreira de Almeida de 1819, © Diego Santos, Mario Sérgio e Marco Teles, licença Creative Commons Atribuição 4.0 Brasil. O app corrigiu erros de digitação do texto.</p>
+    <p class="lbl" style="margin-top:18px">Texto bíblico: Bíblia Livre (BLIVRE), revisão de 2018 da tradução de João Ferreira de Almeida de 1819, © Diego Santos, Mario Sérgio e Marco Teles, licença Creative Commons Atribuição 4.0 Brasil. O app corrigiu erros de digitação do texto e a redação de Levítico 8:31, Mateus 22:7 e Lucas 11:36.</p>
     <p class="lbl">Uso do texto da Bíblia King James Atualizada (c) Copyright desde 1999, sob permissão contratual da Sociedade Bíblica Ibero-Americana &amp; Abba Press - www.bibliakingjames.com.br e www.abbapress.com.br.</p>
   </section>
 </div></div>
@@ -2320,7 +2320,7 @@ function render(){calCard();prefSync();rGrifos();rProf();rObj();rHoje();rPlano()
 
 /* ---------- leitura ---------- */
 const cache={};
-const BOOK_CACHE='cig-livros-v8';/* mude o nome se os arquivos books/ mudarem */
+const BOOK_CACHE='cig-livros-v9';/* mude o nome se os arquivos books/ mudarem */
 try{if(typeof caches!=='undefined')caches.keys().then(L=>L.forEach(k=>{if(/^cig-livros-/.test(k)&&k!==BOOK_CACHE)caches.delete(k)})).catch(()=>{})}catch(e){}
 const TRS={blivre:['Bíblia Livre','BLIVRE'],kja:['King James Atualizada','KJA']};
 const trCur=()=>S.prof&&S.prof.tr==='kja'?'kja':'blivre',trNome=t=>TRS[t||trCur()][0];
@@ -4672,6 +4672,7 @@ $('nt-l').addEventListener('keydown',e=>{const b=e.target.closest('.ax-it');if(b
 const NOVIDADES=[
   {id:'n20261223pb',d:'2026-12-23',tipo:'att',t:'Perfil e barra de baixo de cara nova',l:['Meu perfil: seu personagem favorito aparece em pé na capa, ao lado da sua foto. Toque nele para ver em 3D. Logo abaixo ficam seu nível, quanto falta para o próximo e seus números.','Para mudar foto, fundo, nome, personagem ou data do batismo, toque em Editar perfil, ao lado da foto.','Barra de baixo: ícones novos e um botão laranja que desliza até a aba aberta.']},
   {id:'n20261223f3',d:'2026-12-23',tipo:'att',t:'Filtro para as ilustrações em 3D',l:['Na Bíblia ilustrada, o filtro Em 3D reúne as 22 ilustrações que podem ser vistas em 3D, separadas por parte da Bíblia. Nesse filtro, um toque já abre em 3D.','Em todas as listas, o selo 3D mostra quais ilustrações têm essa versão.']},
+  {id:'n20261223tv',d:'2026-12-23',tipo:'att',t:'Três versículos corrigidos na Bíblia Livre',l:['Levítico 8:31: Moisés mandou cozinhar a carne, e o texto dizia "Comei". Agora diz "Cozei".','Mateus 22:7: faltava dizer que o rei ficou irado ao ouvir a notícia.','Lucas 11:36: a frase voltou a ter o "se", como no texto grego.']},
   {id:'n20261223rb',d:'2026-12-23',tipo:'att',t:'Revisão das duas Bíblias',l:['As duas traduções do app foram conferidas do Gênesis ao Apocalipse. Corrigimos a escrita de 834 versículos da Bíblia Livre e de 176 da King James Atualizada: letra trocada, palavra faltando ou repetida, concordância, acento e pontuação.','São acertos de escrita, o sentido dos versículos é o mesmo. Se encontrar outro erro, conte para nós em Fale com o suporte.']},
   {id:'n20261223pe',d:'2026-12-23',tipo:'att',t:'Personagens favoritos em 3D',l:['O personagem favorito do seu perfil ganhou um desenho novo e agora pode ser visto em 3D. Toque nele para girar, aproximar e usar o botão da cena: Davi gira a funda, Pedro anda sobre as águas, Miriã dança.','Escolha vendo, numa galeria com 39 personagens. Entraram quatro novos: Lázaro, Estêvão, Joquebede e Noemi. No Perfil, toque em Editar perfil e abra Personagem favorito. A escolha que você já tinha feito continua.','Cada personagem mostra os versículos que serviram de base e avisa o que é imaginação.']},
   {id:'n20261222so',d:'2026-12-22',tipo:'att',t:'Sons de volta e sugestão de personagem',l:['Corrigimos um defeito que deixava o app mudo: em alguns celulares, os sons paravam depois que o app ia para segundo plano. Concluir a leitura, grifar, ganhar conquista e subir de nível voltam a ter som.','Em Configurações, em Sons do app, o botão Testar os sons toca um por vez. Com o celular no silencioso, eles podem não sair.','Não achou o seu personagem favorito? No Perfil, abra Personagem favorito e escolha, no fim da lista, Sugerir outro personagem. A sugestão vai para o suporte.']},
@@ -5420,7 +5421,7 @@ $('o-list').addEventListener('click',e=>{const b=e.target.closest('button');if(!
 /* ---------- modo de teste e cópia de segurança ---------- */
 {let tx=false;try{tx=localStorage.getItem('cig-testb-x')==='1'}catch(e){}$('h-test').hidden=TI>=0||tx;$('h-test-x').onclick=()=>{$('h-test').hidden=true;try{localStorage.setItem('cig-testb-x','1')}catch(e){}}}
 /* ---------- atualização automática ---------- */
-const APP_V='20261223055104';
+const APP_V='20261223085815';
 async function checkUpd(){
   if(APP_V==='dev'||!/^https?:/.test(location.protocol))return;
   try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const {v}=await r.json();

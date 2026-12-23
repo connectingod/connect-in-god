@@ -2,6 +2,15 @@
 
 Registro das mudanças já publicadas, por data. O guia de trabalho fica em `CLAUDE.md`; aqui fica o que já foi feito, para consulta. Cada nova publicação com mudança visível acrescenta uma entrada aqui e um item em `NOVIDADES` no index.html.
 
+## Atualização de 23/12/2026 (três versículos da Bíblia Livre), sem mudança no Firestore
+
+- Aprovado pelo Roger, depois de reler as correções da revisão. Não são erros de digitação: mudam a redação da Bíblia Livre, por isso os três aparecem no crédito do texto, no fim da aba Conquistas.
+- Levítico 8:31: "Comei a carne à porta" passou a "Cozei a carne à porta". O verbo hebraico é cozinhar; Almeida Corrigida Fiel, Almeida Atualizada e KJA trazem "Cozei". A edição de 2018 e a Reina-Valera 1909 têm "Comei".
+- Mateus 22:7: "Então o rei enviou os seus exércitos" passou a "Quando o rei ouviu isto, ficou irado. Então enviou os seus exércitos". A edição de 2018 traz a frase partida: "Quando o rei Então enviou".
+- Lucas 11:36: "Então sendo teu corpo todo luminoso" passou a "Então, se teu corpo todo for luminoso". A edição de 2018 traz "Então se sendo teu corpo"; o grego tem o "se".
+- Releitura das correções: as 834 da Bíblia Livre e as 176 da KJA, mais as de 21 e 22/12/2026, foram relidas uma a uma; 150 trocas de palavra foram comparadas com outras três traduções. Nenhuma outra mudança foi necessária. Em Oseias 3:3 há divergência entre traduções: ficou "e eu [esperarei] por ti", como na Almeida e na KJA.
+- `BOOK_CACHE` subiu para `cig-livros-v9`. Novidade `n20261223tv`.
+
 ## Atualização de 23/12/2026 (barra de baixo e Meu perfil), sem mudança no Firestore
 
 - Pedido do Roger: botões da barra de baixo mais modernos e aba Meu perfil mais moderna, atrativa e bonita.
