@@ -2,6 +2,16 @@
 
 Registro das mudanças já publicadas, por data. O guia de trabalho fica em `CLAUDE.md`; aqui fica o que já foi feito, para consulta. Cada nova publicação com mudança visível acrescenta uma entrada aqui e um item em `NOVIDADES` no index.html.
 
+## Atualização de 23/12/2026 (livros da Bíblia na estante e objetos para ganhar), sem mudança no Firestore
+
+- Ideia do Roger: quem lê poucos livros no ano deixaria a estante sem uso. Agora cada livro da Bíblia concluído no plano entra na estante, na parte de cima; os livros da pessoa (Meus livros, status Lido) ficam na parte de baixo. Cada parte tem a sua placa, começa com uma prateleira e ganha outra quando enche. O próximo livro da Bíblia aparece tracejado e vai enchendo com os capítulos lidos.
+- Objetos da Bíblia para ganhar com a leitura: de 2 para 16. Novos: arca de Noé, tábuas da Lei, trombeta de chifre, funda de Davi, botija de azeite, cetro de ouro, lâmpada de azeite, rolo do livro, vaso do oleiro, grande peixe, pães e peixes, capacete da salvação, âncora e coroa da vida. O candelabro e o leão continuam com a mesma meta. (O pedido dizia "objetos católicos da Bíblia"; foi entendido como "objetos icônicos da Bíblia", e o Roger foi avisado.)
+- Lugares: mesa (3), em cima da estante (3) e, agora, dentro da estante, um objeto por prateleira. Todo objeto em pé pode ir para qualquer um dos três; a aba Decoração ganhou a escolha do lugar.
+- Imagem de compartilhar com as duas partes e a contagem ("39 da Bíblia, 14 meus"). Painel de Meus livros com os livros da Bíblia também.
+- As leituras de dezembro são de teste: na virada para 2027, os livros da Bíblia e os objetos ganhos com elas saem da estante e voltam conforme a leitura.
+- Testado no navegador simulado de 320 a 1100 px, claro e escuro, nos seis modelos de estante. Falta conferir no iPhone.
+- Novidades `n20261223lb` e `n20261223ob`.
+
 ## Atualização de 23/12/2026 (estante, cards, nome no perfil e passo a passo), sem mudança no Firestore
 
 - Ideias do Roger, aprovadas nas prévias com três ajustes dele: card com as cores do app no lugar da cor do mês, meta maior para o candelabro e os dois objetos também em cima da estante. A abertura do app não muda (decisão dele).
