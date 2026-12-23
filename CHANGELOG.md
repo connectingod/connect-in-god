@@ -2,6 +2,16 @@
 
 Registro das mudanças já publicadas, por data. O guia de trabalho fica em `CLAUDE.md`; aqui fica o que já foi feito, para consulta. Cada nova publicação com mudança visível acrescenta uma entrada aqui e um item em `NOVIDADES` no index.html.
 
+## Atualização de 23/12/2026 (entrada, leitura e versículo), sem mudança no Firestore
+
+- Segunda parte da rodada, aprovada pelo Roger nas prévias.
+- Tela de entrada: o fundo escuro vira um amanhecer com a Bíblia aberta (`.gc`), botões em cápsula e a concordância em um cartão. O texto de concordância não mudou nenhuma palavra.
+- Leitura (`#sheet`): cabeçalho claro com o fio do quanto já foi rolado (`#sh-pg`, `shPg`), tradução, Ouvir e Instrumental em uma linha (`.fj-f`; o Instrumental fica só com o ícone até tocar) e cartão de fim da leitura (`#sh-fim`). A trava para concluir é a mesma.
+- Acréscimo aprovado: botão Aa (`#sh-aa`), que muda o tamanho da letra dentro da leitura. Usa o mesmo ajuste das Configurações (`S.prof.fs`).
+- Versículo (`#vsm`): a janela sobe de baixo, cores em uma linha com a atual marcada, ações em quadros. O X de tirar o grifo só aparece em versículo grifado.
+- Testado no navegador simulado de 320 a 1100 px, claro e escuro, com os toques de cada tela. Falta conferir no iPhone.
+- Novidade `n20261223lt`.
+
 ## Atualização de 23/12/2026 (ícones e lista dos níveis), sem mudança no Firestore
 
 - Primeira parte da rodada de níveis, entrada, janelas e painel, aprovada pelo Roger nas prévias.
