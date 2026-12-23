@@ -2,6 +2,16 @@
 
 Registro das mudanças já publicadas, por data. O guia de trabalho fica em `CLAUDE.md`; aqui fica o que já foi feito, para consulta. Cada nova publicação com mudança visível acrescenta uma entrada aqui e um item em `NOVIDADES` no index.html.
 
+## Atualização de 23/12/2026 (pedido de oração e carta), sem mudança no Firestore
+
+- Terceira parte da rodada, aprovada pelo Roger nas prévias.
+- Pedido de oração: cena das mãos (`PO_CENA`) no cartão da Hoje e na janela; abas Novo pedido e Meus pedidos (`poAba`); caminho Enviado, Lido e Oração feita (`poPasso`); Com meu nome ou Anônimo em dois botões (`data-poan`); explicação recolhida em Como funciona. Envio, anonimato, concordância e limite de 3 por dia iguais.
+- Carta: a escrita sai do cartão da Hoje e abre em tela cheia (`#ct-sh`, `ctEscreve`, `ctPoe`), com a data em que abre, contagem de palavras e o momento de selar (`#ct-ov`). No dia, a carta abre no papel (`cvAbre`). O lugar do cartão na Hoje não mudou.
+- Acréscimos aprovados: rascunho guardado só no aparelho até selar (`cig-ct-r`) e frases para começar (`CT_I`).
+- Corrigido: a partir de 2027, a carta não aceita mais data de 2026, que a deixaria marcada como carta de teste.
+- Testado no navegador simulado de 320 a 1100 px, claro e escuro, com os toques de cada tela. Falta conferir no iPhone.
+- Novidade `n20261223oc`.
+
 ## Atualização de 23/12/2026 (entrada, leitura e versículo), sem mudança no Firestore
 
 - Segunda parte da rodada, aprovada pelo Roger nas prévias.
