@@ -219,8 +219,6 @@ html.blq-on,html.blq-on body{overflow:hidden}
   .fadd svg{width:20px;height:20px;flex:none}.fm label.fadd,.ed label.fadd,label.fadd{display:inline-flex!important;flex-direction:row!important;align-items:center;gap:8px;width:auto;margin:0;font-size:15px}.flnk{flex-direction:row}
   .flnk{display:inline-flex;align-items:center;gap:6px;color:var(--hot);font-weight:700;font-size:14px;cursor:pointer;margin-top:6px;min-height:32px}
   .flnk svg{width:17px;height:17px}
-  .prf{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.prf .fth{width:84px;height:84px;aspect-ratio:auto}
-  .prf .rmx{border:0;background:none;color:var(--mute);font-weight:700;min-height:44px;padding:0 6px}
   #fv{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.94);display:none;flex-direction:column;align-items:center;justify-content:center;padding:calc(env(safe-area-inset-top) + 12px) 14px calc(env(safe-area-inset-bottom) + 14px)}
   #fv.on{display:flex}#fv img{max-width:100%;max-height:calc(100% - 80px);object-fit:contain;border-radius:10px}
   #fv .row{margin-top:14px;justify-content:center}
@@ -478,17 +476,7 @@ html.blq-on,html.blq-on body{overflow:hidden}
     <div id="a-preg" hidden>
       <div class="card j3"><div><b id="pr-n"></b><span id="pr-nl">pregações</span></div><div><b id="pr-j" style="color:var(--ok)"></b><span>aceitaram Jesus</span></div><div><b id="pr-i"></b><span id="pr-il">igrejas</span></div></div>
       <p class="lbl pr-exp" style="margin:0 0 12px;line-height:1.45">Use esta aba para guardar cada vez que você pregou: o dia, o local e a mensagem que Deus colocou no seu coração. Assim você tem o histórico do seu ministério sempre à mão.</p>
-      <button type="button" class="btn hot" id="pr-open" style="width:100%;margin-bottom:14px">+ Registrar pregação</button>
-      <form class="card fm" id="f-pr" hidden>
-        <div class="row" style="justify-content:space-between;align-items:center"><h3 style="margin:0">Registrar pregação</h3><button type="button" class="x" id="pr-cl" aria-label="Fechar">×</button></div>
-        <div class="half"><label>Data<input type="date" id="pr-data" required></label><label>Culto<input id="pr-culto" placeholder="Ex.: Culto da Vitória" required></label></div>
-        <label>Igreja<input id="pr-igreja" required placeholder="Ex.: Advec Iguaba Grande"></label>
-        <label>Mensagem<input id="pr-msg" list="pr-sl" required placeholder="Escolha um sermão ou escreva o título"></label><datalist id="pr-sl"></datalist>
-        <div class="half"><label>Texto bíblico<input id="pr-txt" placeholder="Ex.: João 3:16"></label><label>Gravação (link)<input id="pr-link" type="url" placeholder="https://"></label></div>
-        <div class="half"><label>Público<input id="pr-pub" type="number" min="0" inputmode="numeric" placeholder="Ex.: 80"></label><label>Aceitaram Jesus<input id="pr-ac" type="number" min="0" inputmode="numeric" placeholder="0"></label></div>
-        <label>Foto do culto (opcional)<span>Uma imagem do culto em que você pregou. Fica só neste celular.</span></label><div class="prf" id="pr-fw"><label class="fadd" for="pr-ff"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8a2 2 0 0 1 2-2h2.5l1.5-2h6l1.5 2H19a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><circle cx="12" cy="13" r="3.5"/></svg>Anexar foto</label></div><input type="file" id="pr-ff" accept="image/*" hidden>
-        <button class="btn hot">Salvar pregação</button>
-      </form>
+      <button type="button" class="btn hot pq-ab" id="pr-open"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Registrar pregação</button>
       <div id="pr-list"></div>
     </div>
   </section>
@@ -1196,7 +1184,7 @@ body.mfon .toast{bottom:calc(max(12px,env(safe-area-inset-bottom,0px)) + 134px)}
 @keyframes cqpop{0%{transform:scale(.6);opacity:.3}100%{transform:scale(1);opacity:1}}
 @keyframes cqgl{0%,100%{filter:none}40%{filter:drop-shadow(0 0 10px var(--sun))}}
 @media (prefers-reduced-motion:reduce){.badge.pop,.seal.pop,.badge.pop svg,.seal.pop svg{animation:none}}
-#s-q[hidden],#pr-open[hidden]{display:none!important}#f-pr input::placeholder{color:var(--mute);opacity:.55}#f-pr[hidden]{display:none}
+#s-q[hidden]{display:none!important}
 .h-lido{display:inline-flex;align-items:center;justify-content:center;cursor:default;pointer-events:none;-webkit-user-select:none;user-select:none}.h-lido[hidden]{display:none}
 .hou{display:inline-flex;align-items:center;gap:7px}.hou svg{width:19px;height:19px}.hou[hidden]{display:none}
 .ou-avb{position:relative;padding-top:34px}.ou-avb p{margin:0 0 10px}.ou-avb .ou-avd{margin:0;font-size:14px}.ou-avx{position:absolute;top:10px;right:10px;width:44px;height:44px;border:0;border-radius:50%;background:var(--bg);color:var(--ink);display:grid;place-items:center;cursor:pointer}.ou-avx svg{width:22px;height:22px}.ou-avn{display:inline-flex;align-items:center;gap:8px;margin-top:14px;font-size:14px;color:var(--ink);cursor:pointer;min-height:44px}.ou-avn input{width:20px;height:20px;margin:0;accent-color:var(--hot)}.ou-avi{width:64px;height:64px;margin:0 auto 4px;border-radius:50%;background:var(--bg);display:grid;place-items:center;color:var(--hot)}.mbox .ou-avi svg{width:34px;height:34px}
@@ -1267,8 +1255,8 @@ body:has(.sheet.ou.on) .toast{bottom:calc(158px + env(safe-area-inset-bottom))}
 .prg-cb[aria-expanded="true"]{border-color:var(--ink)}
 .prg-pal{position:absolute;left:0;right:0;top:100%;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 0 12px;box-shadow:0 12px 18px -14px rgba(0,0,0,.5)}.prg-pal small{display:block;color:var(--mute);font-size:13px;margin-top:8px}
 .prg-h{font:600 .6em/1.4 Outfit,sans-serif!important;color:var(--mute);margin:-6px 0 6px!important}
-.se-rg{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}.se-rg svg{width:22px;height:22px;color:var(--hot);flex:none}.se-rg span{flex:1}.se-rg b{display:block}.se-rg small{color:var(--mute);font-size:13.5px}.se-rg button{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:none;color:var(--mute);font-size:20px}
-.se-ra{display:grid;grid-template-columns:1.5fr 1fr;gap:8px;align-items:end;margin-top:12px}.se-ra .btn{grid-column:1/-1}.se-ra label{font-size:13px;margin:0}.se-ra input{width:100%;box-sizing:border-box}
+.se-rg{display:flex;align-items:center;gap:12px;width:100%;min-height:62px;padding:10px 0;border:0;border-bottom:1px solid var(--line);background:none;color:inherit;font:inherit;text-align:left}.se-rg svg:last-child{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;color:var(--mute)}.se-rg svg{width:22px;height:22px;color:var(--hot);flex:none}.se-rg span{flex:1}.se-rg b{display:block}.se-rg small{color:var(--mute);font-size:13.5px}.se-rg button{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:none;color:var(--mute);font-size:20px}
+
 .ptm{flex:1;min-width:0;display:flex;align-items:center;gap:8px;padding:0;border-radius:14px;border:0;background:none}.ptm.on{padding:4px 4px 4px 10px;border:1px solid var(--line)}.ptm.on .ptm-row{gap:6px}
 .ptm-l{font-size:13px;color:var(--mute);font-weight:700;width:100%}
 .ptm-row{display:flex;gap:8px;flex:1;min-width:0}
@@ -1323,8 +1311,7 @@ body:has(.sheet.ou.on) .toast{bottom:calc(158px + env(safe-area-inset-bottom))}
     <div class="card"><h3>Tópicos</h3><p class="lbl">Os pontos principais da mensagem, na ordem em que você vai pregar.</p><div id="se-tps"></div><button class="btn fs-m" id="se-addtp">Adicionar tópico</button></div>
     <label>Anotações<span>Introdução, ilustrações, aplicações, apelo e o que mais quiser.</span><textarea id="se-n"></textarea></label>
     <div class="card"><h3>Fotos</h3><p class="lbl">Anexe imagens que ajudem na mensagem, como uma ilustração, um esboço no papel ou um slide. Até 10 por sermão. Ficam só neste celular.</p><div class="fgal" id="se-fo"></div><label class="fadd" for="se-ff"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8a2 2 0 0 1 2-2h2.5l1.5-2h6l1.5 2H19a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><circle cx="12" cy="13" r="3.5"/></svg>Anexar foto</label><input type="file" id="se-ff" accept="image/*" multiple hidden></div>
-    <div class="card"><h3>Vezes que preguei</h3><p class="lbl">Quando você encerra o cronômetro no modo pregação, a data e o tempo entram aqui. Também dá para anotar à mão.</p><div id="se-reg"></div>
-      <div class="se-ra"><label>Data<input type="date" id="se-rd"></label><label>Minutos<input type="number" id="se-rm" min="1" max="300" inputmode="numeric" placeholder="30"></label><button class="btn fs-m" id="se-radd" type="button">Adicionar</button></div></div>
+    <div class="card"><h3>Vezes que preguei</h3><p class="lbl">As mesmas pregações da aba Pregações. Ao encerrar o cronômetro no modo pregação, ela já entra aqui.</p><div id="se-reg"></div><button class="btn fs-m" id="se-radd" type="button">Registrar pregação</button></div>
     <div class="fs-x"><button id="se-copy" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8.500" y="8.500" width="12" height="12" rx="3"/><path d="M15.500 8.500V6.500a3 3 0 0 0-3-3h-6a3 3 0 0 0-3 3v6a3 3 0 0 0 3 3h2"/></svg>Copiar sermão</button><button id="se-del" type="button" class="d"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4.500h6V7M6.500 7l1 13h9l1-13M10 11v5.500M14 11v5.500"/></svg>Excluir sermão</button></div>
   </div>
   <div class="es-ft"><button class="btn hot" id="se-prg"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-2 6H7zM12 14v5M8 21h8M12 8V5M10 5h4"/></svg>Pregar</button></div>
@@ -2715,7 +2702,6 @@ document.addEventListener('click',e=>{
   if(t.dataset.srp!==undefined){openSer(t.dataset.srp);return $('se-prg').click()}
   if(t.dataset.scor!==undefined){const x=S.sermons.find(z=>z.id===serId);if(x){x.cor=t.dataset.scor;touch();drawSerCor()}return}
   if(t.dataset.go!==undefined)return show(t.dataset.go);
-  if(t.dataset.dpr!==undefined){const id=t.dataset.dpr;return modal('cf_pregacao','Excluir esta pregação?','O registro será apagado.','Excluir',()=>{const pf=(S.preg.find(p=>p.id===id)||{}).fo;S.preg=S.preg.filter(p=>p.id!==id);if(pf)fotoDel(pf);save('pulpito');render()},true)}
   if(t.dataset.dj!==undefined){const id=t.dataset.dj;return modal('cf_jejum','Excluir este jejum?','O registro será apagado.','Excluir',()=>{S.jej=S.jej.filter(p=>p.id!==id);save('jejum');render()},true)}
   if(t.dataset.js!==undefined){S.live={ini:Date.now(),tipo:t.dataset.js};save('jejum',100);rJej();return toast('Jejum iniciado. Deus abençoe seu tempo de consagração.')}
   if(t.id==='j-stop'){S.jej=[...S.jej,{id:'j'+Date.now().toString(36),ini:S.live.ini,fim:Date.now(),tipo:S.live.tipo,mot:''}];S.live=null;save('jejum',100);render();SOM.play('jejum');return toast('Jejum concluído e registrado')}
@@ -2750,7 +2736,7 @@ function rSerm(){rPuKpi();
   const L=[...S.sermons].sort((a,b)=>(b.up||0)-(a.up||0)).filter(x=>!f||[x.t,x.b,x.n,...(x.tp||[])].join(' ').toLowerCase().includes(f));
   $('s-q').hidden=S.sermons.length<5&&!f;
   const ord=[...S.sermons].sort((a,b)=>String(a.id).localeCompare(String(b.id))).map(z=>z.id);
-  $('s-list').innerHTML=L.length?L.map(x=>{const nt=(x.tp||[]).filter(Boolean).length,ras=!(x.t||'').trim(),c=serCor(x,ord),rg=(x.reg||[]).length,sid=esc(x.id);
+  $('s-list').innerHTML=L.length?L.map(x=>{const nt=(x.tp||[]).filter(Boolean).length,ras=!(x.t||'').trim(),c=serCor(x,ord),rg=pregDe(x.id).length,sid=esc(x.id);
     return `<div class="tp-s${ras?' ras':''}"${ras?'':` style="--c:${HLC[c]};--f:${'ygo'.includes(c)?'#1d1405':'#fff'}"`}><button class="tp-b" data-sr="${sid}"><i>${ras?'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4.200L16.200 4.600a1.900 1.900 0 0 1 2.700 0l.5.5a1.900 1.900 0 0 1 0 2.700L8.200 19z"/></svg>':'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.500C9.500 4.700 6.500 4.300 3.500 5v13c3-.7 6-.3 8.500 1.500 2.500-1.800 5.500-2.200 8.500-1.500V5c-3-.7-6-.3-8.500 1.500zM12 6.500v13"/></svg>'}</i><span><b>${esc(x.t||'Sermão sem título')}</b>${ras?'<em>Rascunho</em>':x.b?`<u>${esc(x.b)}</u>`:''}<small>${ras&&!nt?'Toque para continuar':nt+' '+(nt===1?'tópico':'tópicos')}${rg?`, pregado ${rg} ${rg===1?'vez':'vezes'}`:''}</small></span></button><div class="tp-f"><small>Atualizado em ${fmtD(x.up||Date.now()).slice(0,5)}</small>${ras?'':`<button class="tp-p" data-srp="${sid}" aria-label="Pregar ${esc(x.t)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Pregar</button>`}</div></div>`}).join(''):`<div class="card"><p class="lbl" style="margin:0">${S.sermons.length?'Nenhum sermão encontrado nessa busca.':'Você ainda não criou nenhum sermão. Toque em "Iniciar sermão" para começar.'}</p></div>`;
 }
 let serId=null;
@@ -2763,13 +2749,11 @@ function tpRow(v,k,c){c=HLC[c]?c:'';return `<div class="tp${c?' c':''}"${c?` sty
 function drawTps(){const x=S.sermons.find(z=>z.id===serId);const tc=x.tc||[];$('se-tps').innerHTML=(x.tp||[]).map((v,k)=>tpRow(v,k,tc[k])).join('')}
 function openSer(id){
   serId=id;tcOpen=null;const x=S.sermons.find(z=>z.id===id);
-  $('se-t').value=x.t||'';$('se-b').value=x.b||'';$('se-n').value=x.n||'';drawTps();drawSerCor();drawFo();drawReg();$('se-rd').value=todayS;$('se-rm').value='';$('ser-st').textContent='Salvo automaticamente';
+  $('se-t').value=x.t||'';$('se-b').value=x.b||'';$('se-n').value=x.n||'';drawTps();drawSerCor();drawFo();drawReg();$('ser-st').textContent='Salvo automaticamente';
   $('ser').classList.add('on');$('ser').scrollTop=0;document.body.style.overflow='hidden';
 }
-function drawReg(){const x=S.sermons.find(z=>z.id===serId);if(!x)return;const r=(x.reg||[]).map((g,i)=>[g,i]).sort((a,b)=>a[0].d<b[0].d?1:-1);
-  $('se-reg').innerHTML=r.length?r.map(([g,i])=>`<div class="se-rg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4"/></svg><span><b>${dBR(g.d)}</b>${g.s?`<small>${durTxt(g.s)} de pregação</small>`:''}</span><button data-rgx="${i}" aria-label="Remover registro de ${dBR(g.d)}">×</button></div>`).join(''):'<p class="lbl" style="margin:0 0 10px">Nenhum registro ainda.</p>'}
-$('se-reg').addEventListener('click',e=>{const b=e.target.closest('[data-rgx]');if(!b)return;const x=S.sermons.find(z=>z.id===serId);if(!x)return;const i=+b.dataset.rgx;modal('cf_pregacao','Remover este registro?',`A pregação de ${dBR((x.reg[i]||{}).d)} sai da lista deste sermão.`,'Remover',()=>{x.reg=x.reg.filter((_,k)=>k!==i);drawReg();touch()},true)});
-$('se-radd').onclick=()=>{const x=S.sermons.find(z=>z.id===serId);if(!x)return;const d=$('se-rd').value,m=Math.round(+$('se-rm').value||0);if(!/^\d{4}-\d{2}-\d{2}$/.test(d))return toast('Escolha a data em que você pregou.');if(m<0||m>300)return toast('Informe os minutos, de 1 a 300.');x.reg=[...(x.reg||[]),{d,s:m*60,at:Date.now()}];$('se-rm').value='';drawReg();touch();toast('Pregação registrada')};
+function drawReg(){const x=S.sermons.find(z=>z.id===serId);if(!x)return;
+  $('se-reg').innerHTML=pregDe(x.id).map(p=>`<button type="button" class="se-rg" data-pr="${esc(p.id)}" aria-label="Editar a pregação de ${dBR(p.data)}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4"/></svg><span><b>${dBR(p.data)}</b><small>${[p.igreja?esc(p.igreja):'Falta dizer onde foi',p.s?durTxt(p.s):''].filter(Boolean).join(', ')}</small></span>${PN_I.lapis}</button>`).join('')||'<p class="lbl">Nenhuma pregação deste sermão ainda.</p>'}
 function touch(){const x=S.sermons.find(z=>z.id===serId);if(!x)return;x.up=Date.now();$('ser-st').textContent='Salvando…';saveSer(serId);clearTimeout(touch.t);touch.t=setTimeout(()=>$('ser-st').textContent='Salvo automaticamente',900)}
 function closeSer(){$('ser').classList.remove('on');document.body.style.overflow='';serId=null;rSerm();rConq()}
 $('s-new').onclick=()=>{const id='s'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);S.sermons=[...S.sermons,{id,t:'',b:'',n:'',tp:[''],up:Date.now()}];saveSer(id);openSer(id);$('se-t').focus()};
@@ -2793,7 +2777,7 @@ function frases(f,txt,hs){return (String(txt).match(/[^.!?…]+[.!?…]*["”’
 function rPrg(){const x=S.sermons.find(z=>z.id===serId);if(!x)return;const hs=x.hs||{},tc=x.tc||[];
   const tps=(x.tp||[]).map((t,k)=>{if(!String(t).trim())return '';const c=HLC[tc[k]]?tc[k]:'';return `<div class="prg-tp${c?' c':''}"${c?` style="--c:${HLC[c]};background:${HLC[c]}1f"`:''}><span class="prg-n">${k+1}</span><div>${frases('p',t,hs)}</div></div>`}).join('');
   const notas=String(x.n||'').split(/\n/).map(l=>l.trim()?`<p>${frases('n',l,hs)}</p>`:'').join('');
-  const reg=(x.reg||[]).slice().sort((a,b)=>b.d<a.d?-1:1),hist=reg.length?`<p class="prg-h">Pregada ${reg.length} ${reg.length===1?'vez':'vezes'} · última em ${dBR(reg[0].d)}${reg[0].s?' · '+durTxt(reg[0].s):''}</p>`:'';
+  const reg=pregDe(x.id),hist=reg.length?`<p class="prg-h">Pregada ${reg.length} ${reg.length===1?'vez':'vezes'} · última em ${dBR(reg[0].data)}${reg[0].s?' · '+durTxt(reg[0].s):''}</p>`:'';
   $('prg-b').innerHTML=`<div class="prg-bar"><div class="ptm" id="ptm"></div><div class="prg-tools"><button class="prg-cb" data-pcx="1" aria-expanded="${prgPal}" aria-label="Cor do destaque" style="--c:${HLC[prgCor]}"><i></i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></button><div class="prg-fs"><button data-fs="-2" aria-label="Diminuir letra">A−</button><button data-fs="2" aria-label="Aumentar letra">A+</button></div></div><div class="prg-pal"${prgPal?'':' hidden'}><div class="prg-sw">${Object.keys(HLC).map(h=>`<button data-pc="${h}" class="${h===prgCor?'on':''}" style="background:${HLC[h]}" aria-label="Destacar de ${HLN[h]}"></button>`).join('')}</div><small>Toque numa frase para destacar com esta cor. Toque de novo para tirar.</small></div></div>
   <div class="prg" style="--pfs:${prgFs()}px"><h2>${esc(x.t||'Sermão sem título')}</h2>${x.b?`<span class="pb">${esc(x.b)}</span>`:''}${hist}${tps?`<h4>Tópicos</h4>${tps}`:''}${notas?`<h4>Anotações</h4>${notas}`:''}${(x.fo||[]).length?`<h4>Fotos</h4><div class="prg-fo">${x.fo.map(f=>`<button class="fth" data-fv="${esc(f)}" data-fk="prg" aria-label="Ampliar foto"><img data-fid="${esc(f)}" alt="Foto do sermão"></button>`).join('')}</div>`:''}${!tps&&!notas&&!(x.fo||[]).length?'<p class="lbl">Escreva os tópicos e as anotações para ver o sermão aqui.</p>':''}</div>`;ptmDraw()}
 /* cronômetro da pregação (19/12/2026): contagem regressiva; amarelo com 10 min, vermelho com 5 min, depois conta o tempo passado */
@@ -2814,7 +2798,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('#ptm [data-pt]')
   else if(a==='play'){PT.end=Date.now()+PT.left*1000;PT.run=true}
   else if(a==='stop'){const us=Math.round(PT.min*60-ptmLeft()),zera=()=>{PT.run=false;PT.left=0;clearInterval(PT.iv);ptmDraw()};
     if(us<60)return modal('cf_crono','Parar o cronômetro?','Passou menos de um minuto, então nada será registrado. A contagem volta para o início.','Parar',zera,'Continuar');
-    return modal('cf_pregacao','Encerrar a pregação?',`Você pregou por ${durTxt(us)}. A data de hoje e esse tempo ficam registrados no sermão, em "Vezes que preguei".`,'Encerrar e registrar',()=>{const x=S.sermons.find(z=>z.id===serId);if(x){x.reg=[...(x.reg||[]),{d:todayS,s:us,at:Date.now()}];touch()}zera();rPrg();fotoHyd($('prg-b'));toast('Pregação registrada no sermão')},'Continuar pregando')}
+    return modal('cf_pregacao','Encerrar a pregação?',`Você pregou por ${durTxt(us)}. Em seguida, é só dizer onde foi.`,'Encerrar',()=>{const x=S.sermons.find(z=>z.id===serId);zera();if(!x)return;const p={id:'p'+Date.now().toString(36),ser:x.id,msg:(x.t||'').trim(),txt:x.b||'',data:pnIso(new Date()),igreja:'',culto:'',pub:'',ac:'',s:us,link:''};S.preg=[...S.preg,p];save('pulpito',100);$('prg-x').onclick();closeSer();seg('p');render();pnAbre(p,'pos')},'Continuar pregando')}
   clearInterval(PT.iv);if(PT.run)PT.iv=setInterval(ptmTick,250);ptmDraw()});
 async function prgLock(){try{if(navigator.wakeLock&&$('prg-sh').classList.contains('on'))prgWl=await navigator.wakeLock.request('screen')}catch(e){prgWl=null}}
 function prgPrune(x){if(!x.hs)return;const ok=new Set(),add=(f,t)=>(String(t).match(/[^.!?…]+[.!?…]*["”’')\]]*\s*|\s+/g)||[]).forEach(p=>{if(p.trim())ok.add(f+'|'+p.trim())});(x.tp||[]).forEach(t=>add('p',t));String(x.n||'').split(/\n/).forEach(l=>add('n',l));const hs={};let mud=false;Object.entries(x.hs).forEach(([k,v])=>{if(ok.has(k))hs[k]=v;else mud=true});if(mud){x.hs=hs;saveSer(x.id)}}
@@ -2833,23 +2817,133 @@ $('prg-b').addEventListener('click',e=>{const x=S.sermons.find(z=>z.id===serId);
 const seg=k=>{$('a-serm').hidden=k!=='s';$('a-preg').hidden=k!=='p';$('sg-s').classList.toggle('on',k==='s');$('sg-p').classList.toggle('on',k==='p')};
 $('sg-s').onclick=()=>seg('s');$('sg-p').onclick=()=>seg('p');
 const dBR=d=>d?d.split('-').reverse().join('/'):'';
-function rPreg(){rPuKpi();
-  $('pr-n').textContent=S.preg.length;$('pr-j').textContent=S.preg.reduce((a,p)=>a+(+p.ac||0),0);
-  $('pr-i').textContent=new Set(S.preg.map(p=>(p.igreja||'').trim().toLowerCase()).filter(Boolean)).size;
-  $('pr-sl').innerHTML=S.sermons.filter(x=>x.t).map(x=>`<option value="${esc(x.t)}">`).join('');
-  {const a=S.preg.length===1,b=$('pr-i').textContent==='1';$('pr-nl').textContent=a?'pregação':'pregações';$('pr-il').textContent=b?'igreja':'igrejas'}
-  document.querySelector('#a-preg .pr-exp').hidden=!!S.preg.length;
-  let ms='';const CAM='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8a2 2 0 0 1 2-2h2.500l1.500-2h6l1.500 2H19a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><circle cx="12" cy="13" r="3.500"/></svg>';
-  $('pr-list').innerHTML=S.preg.length?[...S.preg].sort((a,b)=>(b.data||'').localeCompare(a.data||'')).map(p=>{const k=(p.data||'').slice(0,4)||'0',mi=+(p.data||'').slice(5,7)-1,cab=k!==ms?`${ms?'</div>':''}<h3 class="ph-h">${k==='0'?'Sem data':'Em '+k}</h3><div class="card tp-l">`:'';ms=k;const ac=+p.ac||0;
-    return `${cab}<div class="tp-r"><span class="tp-t"><b>${+(p.data||'').slice(8)||''}</b><small>${AX_MS[mi]||''}</small></span><div><b>${esc(p.msg)}</b>${p.txt?`<u>${esc(p.txt)}</u>`:''}<span>${esc(p.culto)}, ${esc(p.igreja)}</span>${p.pub||ac?`<p>${p.pub?`<em>${esc(p.pub)} pessoas</em>`:''}${ac?`<em class="ok">${ac} ${ac===1?'decisão':'decisões'}</em>`:''}</p>`:''}${p.fo?`<button class="fth wide" data-fv="${esc(p.fo)}" data-fk="preg" data-fo="${esc(p.id)}" aria-label="Ver foto do culto"><img data-fid="${esc(p.fo)}" alt="Foto do culto"></button>`:''}<div class="tp-a">${/^https:\/\//.test(p.link||'')?`<a href="${esc(p.link)}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Gravação</a>`:''}${p.fo?'':`<label>${CAM}Foto do culto<input type="file" accept="image/*" data-prf="${esc(p.id)}" hidden></label>`}</div></div><button class="del" data-dpr="${esc(p.id)}" aria-label="Excluir pregação"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 7V4h4v3M6.5 7l1 13h9l1-13M10 11v5M14 11v5"/></svg></button></div>`}).join('')+'</div>':'<div class="card"><p class="lbl" style="margin:0">Nenhuma pregação registrada ainda.</p></div>';
-  fotoHyd($('pr-list'));
-}
 const fv=id=>$(id).value.trim();
-const prHoje=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
-function prForm(o){$('f-pr').hidden=!o;$('pr-open').hidden=o;if(o){if(!$('pr-data').value)$('pr-data').value=prHoje();$('f-pr').scrollIntoView({block:'start',behavior:'smooth'})}}
-$('pr-open').onclick=()=>prForm(true);$('pr-cl').onclick=()=>{$('f-pr').reset();prFoto=null;try{prFw()}catch(e){}prForm(false)};
-$('pr-msg').addEventListener('change',()=>{const t=fv('pr-msg').toLowerCase(),x=S.sermons.find(z=>(z.t||'').trim().toLowerCase()===t);if(x&&x.b&&!fv('pr-txt'))$('pr-txt').value=x.b});
-$('f-pr').addEventListener('submit',e=>{e.preventDefault();S.preg=[...S.preg,{id:'p'+Date.now().toString(36),data:fv('pr-data'),culto:fv('pr-culto'),igreja:fv('pr-igreja'),msg:fv('pr-msg'),txt:fv('pr-txt'),link:fv('pr-link'),pub:fv('pr-pub'),ac:fv('pr-ac'),...(prFoto?{fo:prFoto}:{})}];prFoto=null;prFw();save('pulpito');e.target.reset();prForm(false);render();toast('Pregação registrada. Glória a Deus!')});
+/* Registrar pregação (23/12/2026, aprovado pelo Roger). Um registro só: S.preg = {id, ser (id do sermão ou ''), msg, txt, data, igreja, culto,
+   pub, ac, s (segundos no púlpito), link, fo (id da foto)}. Sem mensagem, igreja ou culto a pregação fica "para completar" (pnFalta) e não dá XP.
+   pnAbre(p, modo): 'novo', 'edita', 'comp' (completar) e 'pos' (ao encerrar o modo pregação, já gravada). PN é o que está aberto. */
+const PN_D=['domingo','segunda','terça','quarta','quinta','sexta','sábado'];
+const pnIso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const pnDia=n=>{const d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()-n);return d};
+const pnNor=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+const pnFalta=p=>!p.msg||!p.igreja||!p.culto;
+const PN_I={
+ livro:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.500C9.500 4.700 6.500 4.300 3.500 5v13c3-.7 6-.3 8.500 1.500 2.500-1.800 5.500-2.200 8.500-1.500V5c-3-.7-6-.3-8.500 1.500zM12 6.500v13"/></svg>',
+ data:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.500" y="5" width="17" height="15.500" rx="4"/><path d="M3.500 10h17M8 2.800v4M16 2.800v4"/></svg>',
+ mais:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>',
+ det:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8.500" r="3.500"/><path d="M2.800 19.500c.6-3.600 3-5.500 6.200-5.500s5.600 1.900 6.200 5.500M16 5.300a3.300 3.300 0 0 1 0 6.400M17.800 14.400c2 .8 3.200 2.500 3.500 5.100"/></svg>',
+ abre:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>',
+ foto:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8a2 2 0 0 1 2-2h2.500L9 4h6l1.500 2H19a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><circle cx="12" cy="13" r="3.500"/></svg>',
+ lixo:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4.500h6V7M6.500 7l1 13h9l1-13M10 11v5.500M14 11v5.500"/></svg>',
+ visto:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg>',
+ lapis:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4.200L16.200 4.600a1.900 1.900 0 0 1 2.700 0l.5.5a1.900 1.900 0 0 1 0 2.700L8.200 19z"/></svg>',
+ mic:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2.500" width="6" height="11.500" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3.500"/></svg>',
+ play:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.500v15l12-7.500z"/></svg>'};
+/* cena: o púlpito sob a luz e o povo na frente */
+const PN_CENA=(()=>{const g=(n,x0,dx,y,r,o)=>`<g fill="#120a18" opacity="${o}">`+Array.from({length:n},(_,i)=>{const x=x0+i*dx+(i%3)*2.500,b=y+(i%2)*3.500;return `<circle cx="${x}" cy="${b}" r="${r}"/><path d="M${x-r*1.900} ${b+r*4}c0-${r*3} ${r*.7}-${r*2.700} ${r*1.900}-${r*2.700}s${r*1.900}-.3 ${r*1.900} ${r*2.700}z"/>`}).join('')+'</g>';
+ return `<svg viewBox="0 0 390 214" preserveAspectRatio="xMaxYMax slice" aria-hidden="true"><defs><linearGradient id="pnL" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3cf" stop-opacity=".62"/><stop offset="1" stop-color="#fff3cf" stop-opacity="0"/></linearGradient><linearGradient id="pnW" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#e8b07a"/><stop offset=".62" stop-color="#c98549"/><stop offset="1" stop-color="#8f5427"/></linearGradient><radialGradient id="pnG"><stop offset="0" stop-color="#ffe9b0" stop-opacity=".55"/><stop offset="1" stop-color="#ffe9b0" stop-opacity="0"/></radialGradient></defs>
+ <g class="pn-sol"><path d="M290 0h36l58 178H226z" fill="url(#pnL)"/><ellipse cx="306" cy="172" rx="86" ry="17" fill="url(#pnG)"/></g>
+ <ellipse cx="308" cy="173" rx="50" ry="6" fill="#120a18" opacity=".35"/>
+ <path d="M276 109h62l-7 58h-48z" fill="url(#pnW)"/><path d="M285 117h40l-5 43h-31z" fill="#fff" opacity=".13"/><path d="M305 123v30M296 132h18" stroke="#fff4e0" stroke-width="4.500" stroke-linecap="round"/><rect x="276" y="166" width="62" height="7" rx="3" fill="#a5642f"/><path d="M276 166h62v3h-62z" fill="#fff" opacity=".18"/>
+ <path d="M265 95h84l-9 15h-66z" fill="#b5733a"/><path d="M265 95h84v4.500h-84z" fill="#f1c394"/>
+ <path d="M307 94c-9-7-21-8.500-35-5V71c14-3.500 26-2 35 5 9-7 21-8.500 35-5v18c-14-3.500-26-2-35 5z" fill="#fffaf0"/><path d="M307 94c9-7 21-8.500 35-5V71c-14-3.500-26-2-35 5z" fill="#e9dcc8"/><path d="M280 77c7-1 13-.4 19 2.500M280 83c7-1 13-.4 19 2.500M334 77c-7-1-13-.4-19 2.500M334 83c-7-1-13-.4-19 2.500" stroke="#b9a285" stroke-width="1.600" fill="none" stroke-linecap="round"/>
+ <path d="M341 96c8-9 9-20 3-29" stroke="#2a1a30" stroke-width="2.600" fill="none" stroke-linecap="round"/><rect x="331" y="59" width="15" height="9" rx="4.500" transform="rotate(38 338 63)" fill="#2a1a30"/>
+ ${g(28,-226,23,156,6.500,.42)}${g(22,-250,31,168,8.500,.72)}</svg>`})();
+
+let PN=null;
+/* junta o que estava só em "Vezes que preguei" (x.reg, até 23/12/2026) com a aba Pregações: mesma data e mesma mensagem viram um registro.
+   O id é sempre o mesmo para cada registro antigo, então rodar de novo (backup antigo restaurado) não duplica. */
+function pregUne(){let mp=false;const usou=new Set();
+  (S.sermons||[]).forEach(x=>{const t=pnNor(x.t);
+    if(Array.isArray(x.reg)){x.reg.forEach((g,i)=>{if(!g||!g.d)return;const id='pr'+x.id+'-'+(g.at||i);if(S.preg.some(p=>p.id===id))return;
+        const p=S.preg.find(p=>!usou.has(p.id)&&p.data===g.d&&(p.ser===x.id||(!p.ser&&t&&pnNor(p.msg)===t))&&!(p.s>0));
+        if(p){p.ser=x.id;p.s=g.s||0;usou.add(p.id)}
+        else{S.preg=[...S.preg,{id,ser:x.id,msg:(x.t||'').trim(),txt:x.b||'',data:g.d,igreja:'',culto:'',pub:'',ac:'',s:g.s||0,link:''}];usou.add(id)}mp=true});
+      delete x.reg;saveSer(x.id)}
+    if(t)S.preg.forEach(p=>{if(!p.ser&&pnNor(p.msg)===t){p.ser=x.id;mp=true}})});
+  if(mp)save('pulpito',100)}
+const pregDe=id=>S.preg.filter(p=>p.ser===id).sort((a,b)=>(b.data||'').localeCompare(a.data||''));
+const pnCor=()=>{const x=PN.ser&&S.sermons.find(z=>z.id===PN.ser);return x?HLC[serCor(x)]:'#7b4fc9'};
+const pnUsa=(k,ini)=>{const m=new Map();[...S.preg].sort((a,b)=>(b.data||'').localeCompare(a.data||'')).forEach(p=>{const n=pnNor(p[k]);if(!n)return;const o=m.get(n)||{t:p[k].trim(),n:0};o.n++;m.set(n,o)});const L=[...m.values()].sort((a,b)=>b.n-a.n).map(o=>o.t);return L.length?L.slice(0,8):ini};
+/* nome parecido com um já usado: mesma primeira palavra e um contido no outro */
+const pnParece=(t,L)=>{const a=pnNor(t);if(a.length<4)return '';const A=a.split(' ');return L.find(x=>{const b=pnNor(x);if(b===a)return false;const B=b.split(' ');return A[0]===B[0]&&(b.startsWith(a)||a.startsWith(b)||A.filter(w=>B.includes(w)).length>=2)})||''};
+const pnDt=d=>{if(!d)return '';const x=new Date(d+'T12:00');return `${PN_D[x.getDay()].slice(0,3)}, ${x.getDate()} de ${AX_MS[x.getMonth()]}`};
+
+function pnAbre(p,modo){
+  const b={id:null,ser:'',msg:'',txt:'',data:pnIso(new Date()),igreja:'',culto:'',pub:'',ac:'',s:0,link:'',fo:''};
+  PN={...b,...(p||{})};PN.modo=modo||(PN.id?(pnFalta(PN)?'comp':'edita'):'novo');PN.fN=[];PN.fO=PN.fo;if(PN.ser&&!S.sermons.some(x=>x.id===PN.ser&&(x.t||'').trim()))PN.ser='';PN.outra=!PN.ser&&(!!PN.msg||PN.modo==='pos'||!S.sermons.some(x=>(x.t||'').trim()));PN.igN=false;PN.cuN=false;PN.mais=false;PN.od=false;
+  let m=$('pn-sh');if(!m){m=document.createElement('div');m.className='modal fj-b';m.id='pn-sh';m.setAttribute('role','dialog');m.setAttribute('aria-modal','true');m.setAttribute('aria-labelledby','pn-t');$('modal').before(m);pnLiga(m)}
+  m.innerHTML=`<div class="mbox pn" id="pn"><div class="pn-b" id="pn-ba" aria-hidden="true"><i></i><b id="pn-bt"></b></div><button type="button" class="x pn-x" data-pn="x" aria-label="Fechar">×</button><div class="pn-s" id="pn-s"><div class="pn-h">${PN_CENA}<small id="pn-sm"></small><h3 id="pn-t"></h3><p id="pn-tx"></p></div><div class="pn-c"><section class="pn-g" id="pn-ms"></section><section class="pn-g" id="pn-da"></section><section class="pn-g" id="pn-ig"></section><section class="pn-g" id="pn-cu"></section><section class="pn-g" id="pn-de"></section></div></div><div class="pn-p" id="pn-p"></div></div>`;
+  $('pn').style.setProperty('--pc',pnCor());$('pn-s').onscroll=e=>$('pn').classList.toggle('rol',e.target.scrollTop>118);
+  pnMs();pnDa();pnOp('ig');pnOp('cu');pnDe();pnTopo();m.classList.add('on');const on=$('pn-ms').querySelector('.pn-k .on');if(on)pnMeio(on);$('pn-s').scrollTop=0;PN.ori=JSON.stringify(pnDados())}
+/* põe o cartão no meio da fileira, sem mexer na rolagem da janela */
+const pnMeio=(b,behavior='auto')=>{const k=b.parentElement;k.scrollTo({left:b.offsetLeft-(k.clientWidth-b.offsetWidth)/2,behavior})};
+const pnNum=v=>{const n=Math.max(0,Math.round(+v||0));return n?String(n):''};
+const pnDados=()=>{const {ser,msg,txt,data,igreja,culto,pub,ac,s,link,fo}=PN;return {ser,msg:msg.trim(),txt:(txt||'').trim(),data,igreja:(igreja||'').trim(),culto:(culto||'').trim(),pub:pnNum(pub),ac:pnNum(ac),s:s||0,link:(link||'').trim(),fo:fo||''}};
+function pnTopo(){const m=$('pn');m.style.setProperty('--pc',pnCor());
+  $('pn-sm').textContent=PN.modo==='edita'?'Editar pregação':PN.modo==='comp'?'Completar pregação':PN.s&&PN.modo==='pos'?`Você pregou por ${durTxt(PN.s)}`:'Nova pregação';
+  $('pn-t').textContent=PN.msg||'O que você pregou?';$('pn-t').classList.toggle('vz',!PN.msg);$('pn-tx').textContent=PN.txt;$('pn-bt').textContent=PN.msg||'Nova pregação';
+  const f=[!PN.msg&&'a mensagem',!PN.igreja&&'a igreja',!PN.culto&&'o culto'].filter(Boolean),j=f.length>1?f.slice(0,-1).join(', ')+' e '+f.at(-1):f[0];
+  $('pn-p').innerHTML=`<p class="${f.length?'':'ok'}" role="status">${f.length?`${f.length>1?'Faltam':'Falta'} ${j}`:'Tudo certo para salvar'}</p><button type="button" class="btn hot" data-pn="ok">${PN.modo==='edita'?'Salvar alterações':'Salvar pregação'}</button>${PN.modo==='pos'?'<div class="pn-dp"><button type="button" data-pn="dep">Completar depois</button><button type="button" data-pn="ens">Foi só um ensaio</button></div>':''}`}
+function pnMs(){const L=S.sermons.filter(x=>(x.t||'').trim()).sort((a,b)=>(b.up||0)-(a.up||0));
+  $('pn-ms').innerHTML=`<div class="pn-l"><h4>Mensagem</h4>${L.length?`<button type="button" data-pn="outra">${PN.outra?'Escolher um sermão':'Outra mensagem'}</button>`:''}</div>`+(PN.outra?`<label class="pn-i"><span>Título da mensagem</span><input id="pn-im" data-pi="msg" placeholder="Ex.: A fé que vence o mundo" value="${esc(PN.msg)}" autocomplete="off" maxlength="160"></label><label class="pn-i"><span>Texto bíblico</span><input id="pn-it" data-pi="txt" placeholder="Ex.: 1 João 5:4-5" value="${esc(PN.txt)}" autocomplete="off" maxlength="160"></label>`
+   :`<div class="pn-k" role="radiogroup" aria-label="Sermões">${L.map(x=>{const c=serCor(x),on=x.id===PN.ser;return `<button type="button" role="radio" aria-checked="${on}" class="${on?'on':''}" data-ps="${esc(x.id)}" style="--c:${'ygo'.includes(c)?HLC[c]:`color-mix(in srgb,${HLC[c]} 76%,#2a1030)`};--f:${'ygo'.includes(c)?'#1d1405':'#fff'}">${PN_I.livro}<b>${esc(x.t)}</b>${x.b?`<span>${esc(x.b)}</span>`:''}</button>`}).join('')}</div>`)}
+function pnDa(){const h=new Date(),L=[['Hoje',pnIso(h)],['Ontem',pnIso(pnDia(1))]],w=h.getDay(),dm=pnDia(w||7);if((w||7)>1)L.push([`Dom, ${dm.getDate()}`,pnIso(dm)]);const fora=!L.some(x=>x[1]===PN.data);
+  $('pn-da').innerHTML=`<div class="pn-l"><h4>Quando</h4></div><div class="pn-o">${L.map(([n,d])=>`<button type="button" aria-pressed="${d===PN.data}" class="${d===PN.data?'on':''}" data-pd="${d}">${n}</button>`).join('')}<label class="pn-dt${fora?' on':''}">${PN_I.data}<span id="pn-dl">${fora?pnDt(PN.data):'Outra'}</span><input type="date" id="pn-id" max="${L[0][1]}" value="${PN.data}" aria-label="Outra data"></label></div>`}
+function pnDaM(){const B=[...$('pn-da').querySelectorAll('[data-pd]')];B.forEach(b=>{const on=b.dataset.pd===PN.data;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});const f=!B.some(b=>b.dataset.pd===PN.data);$('pn-da').querySelector('.pn-dt').classList.toggle('on',f);$('pn-dl').textContent=f?pnDt(PN.data):'Outra'}
+const PN_OP={ig:['igreja','Igreja','igN','Outra igreja','Ex.: Igreja Betel',[]],cu:['culto','Culto','cuN','Outro culto','Ex.: Culto da Vitória',['Culto de domingo','Culto de jovens','Culto de oração']]};
+function pnOp(q){const [k,t,nv,ou,ph,ini]=PN_OP[q],L=pnUsa(k,ini),v=PN[k],n=pnNor(v);if(v&&!PN[nv]&&!L.some(x=>pnNor(x)===n))L.unshift(v);const campo=PN[nv]||!L.length;
+  $('pn-'+q).innerHTML=`<div class="pn-l"><h4>${t}</h4></div><div class="pn-o">${L.map(x=>{const on=!campo&&pnNor(x)===n;return `<button type="button" aria-pressed="${on}" class="${on?'on':''}" data-po="${q}" data-v="${esc(x)}">${esc(x)}</button>`}).join('')}${L.length?`<button type="button" class="${campo?'on':'mais'}" data-pn="nv-${q}" aria-pressed="${campo}">${PN_I.mais}${ou}</button>`:''}</div>${campo?`<label class="pn-i"><input data-pi="${k}" id="pn-i${q}" placeholder="${ph}" aria-label="${t}" value="${esc(v)}" autocomplete="off" maxlength="160"></label><div id="pn-q${q}"></div>`:''}`}
+function pnQ(q){const [k,,,,,ini]=PN_OP[q],s=pnParece(PN[k],pnUsa(k,ini)),e=$('pn-q'+q);if(e)e.innerHTML=s?`<div class="pn-q"><p>Já existe <b>${esc(s)}</b>. É ${q==='ig'?'a mesma igreja':'o mesmo culto'}?</p><button type="button" data-po="${q}" data-v="${esc(s)}">É ${q==='ig'?'a mesma':'o mesmo'}</button></div>`:'';if(s&&e){const r=$('pn-s'),d=e.getBoundingClientRect().bottom+12-r.getBoundingClientRect().bottom;if(d>0)r.scrollTop+=d}}
+const pnRes=()=>[PN.pub&&`${PN.pub} ${+PN.pub===1?'pessoa':'pessoas'}`,+PN.ac?`${PN.ac} ${+PN.ac===1?'decisão':'decisões'}`:'',PN.s&&durTxt(PN.s),PN.link&&'gravação',PN.fo&&'foto'].filter(Boolean).join(', ');
+function pnDe(){const nb=(k,t,ps,cls,v)=>`<div class="pn-nb ${cls}"><label for="pn-n${k}">${t}</label><div><button type="button" data-pm="${k}:-${ps}" aria-label="Diminuir ${t.toLowerCase()}">−</button><input id="pn-n${k}" data-pi="${k}" type="number" min="0" inputmode="numeric" placeholder="0" value="${esc(v)}"><button type="button" data-pm="${k}:${ps}" aria-label="Aumentar ${t.toLowerCase()}">+</button></div></div>`;
+  $('pn-de').innerHTML=`<div class="pn-d"><button type="button" data-pn="mais" aria-expanded="${PN.mais}"><i>${PN_I.det}</i><span><b>Mais detalhes</b><small id="pn-re">${pnRes()||'Público, decisões, duração, gravação e foto'}</small></span>${PN_I.abre}</button>${PN.mais?`<div class="pn-dx"><div class="pn-n">${nb('pub','Público',10,'',PN.pub)}${nb('ac','Aceitaram Jesus',1,'ok',PN.ac)}</div>${PN.outra?'':`<label class="pn-i"><span>Texto bíblico</span><input data-pi="txt" id="pn-it2" placeholder="Ex.: João 3:16" value="${esc(PN.txt)}" autocomplete="off" maxlength="160"></label>`}<label class="pn-i"><span>Duração em minutos</span><input data-pi="min" id="pn-mi" type="number" min="1" max="300" inputmode="numeric" placeholder="Ex.: 35" value="${PN.s?Math.max(1,Math.round(PN.s/60)):''}"></label><label class="pn-i"><span>Link da gravação</span><input data-pi="link" id="pn-li" type="url" inputmode="url" placeholder="https://" value="${esc(PN.link)}" autocomplete="off" maxlength="600"></label>${PN.fo?`<div class="pn-ft" id="pn-ft"><img alt="Foto do culto"><button type="button" data-pn="fx">Tirar foto</button></div>`:`<label class="pn-f2">${PN_I.foto}<span><b>Anexar foto do culto</b><small>Fica só neste celular.</small></span><input type="file" accept="image/*" id="pn-ff"></label>`}</div>`:''}</div>${PN.id?`<button type="button" class="pn-ap" style="margin-top:14px" data-pn="ap">${PN_I.lixo}Excluir pregação</button>`:''}`;if(PN.mais&&PN.fo)fotoURL(PN.fo).then(u=>{const e=$('pn-ft');if(!e)return;if(u)e.firstChild.src=u;else e.firstChild.outerHTML='<p>A foto deste culto não está neste celular.</p>'})}
+/* fotos: a anexada e não usada sai do celular; a antiga só sai depois de salvar */
+function pnFotos(fica){PN.fN.concat(PN.fO||[]).forEach(f=>{if(f&&f!==fica)fotoDel(f)})}
+function pnSalva(inc){const d=pnDados(),id=PN.id||'p'+Date.now().toString(36),novo={...(S.preg.find(p=>p.id===id)||{}),id,...d};if(!novo.fo)delete novo.fo;if(!/^https:\/\//.test(novo.link))novo.link='';
+  S.preg=S.preg.some(p=>p.id===id)?S.preg.map(p=>p.id===id?novo:p):[...S.preg,novo];pnFotos(novo.fo);PN.fN=[];PN.fO='';save('pulpito');const ed=PN.modo==='edita',fa=pnFalta(novo),eu=PN;
+  const fim=()=>{if(PN===eu)pnFecha();render();if(serId!==null)drawReg();toast(fa?'Guardada para completar':ed?'Alterações salvas':'Pregação registrada. Glória a Deus!');
+    if(!fa&&serId===null&&!$('a-preg').hidden)setTimeout(()=>{const r=$('pr-list').querySelector(`[data-pr="${CSS.escape(id)}"]`),a=r&&r.closest('.pq-r');if(a){a.classList.add('nova');a.scrollIntoView({block:'center',behavior:'smooth'})}},60)};
+  if(inc)return fim();$('pn').classList.add('salvo');$('pn-s').scrollTo({top:0,behavior:'smooth'});const b=$('pn-p').querySelector('.btn');b.innerHTML=PN_I.visto+(ed?'Salvo':'Registrada');$('pn').inert=true;setTimeout(fim,760)}
+function pnFecha(){$('pn-sh').classList.remove('on');PN=null}
+function pnSai(){if($('pn').inert)return;if(PN.modo==='pos')return pnSalva(true);const sai=()=>{pnFotos(PN.fO);pnFecha()};if(JSON.stringify(pnDados())===PN.ori)return sai();modal('cf_pregacao','Sair sem salvar?','O que você preencheu agora será perdido.','Sair',sai,'Continuar')}
+function pnApaga(id){const f=(S.preg.find(p=>p.id===id)||{}).fo;S.preg=S.preg.filter(p=>p.id!==id);pnFotos('');if(f)fotoDel(f);save('pulpito');pnFecha();render();if(serId!==null)drawReg()}
+function pnLiga(m){
+  m.addEventListener('click',e=>{if(e.target===m)return pnSai();const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+    if(d.ps){const x=S.sermons.find(z=>z.id===d.ps);if(PN.ser===x.id){PN.ser='';PN.msg='';PN.txt=''}else{PN.ser=x.id;PN.msg=x.t;PN.txt=x.b||''}$('pn-ms').querySelectorAll('[data-ps]').forEach(z=>{const on=z.dataset.ps===PN.ser;z.classList.toggle('on',on);z.setAttribute('aria-checked',on)});if(PN.ser)pnMeio(b,'smooth');if(PN.mais)pnDe();return pnTopo()}
+    if(d.pd){PN.data=d.pd;$('pn-id').value=d.pd;return pnDaM()}
+    if(d.po){const o=PN_OP[d.po];PN[o[0]]=pnNor(PN[o[0]])===pnNor(d.v)&&!PN[o[2]]?'':d.v;PN[o[2]]=false;pnOp(d.po);return pnTopo()}
+    if(d.pm){const [k,n]=d.pm.split(':'),v=Math.max(0,(+PN[k]||0)+(+n));PN[k]=v?String(v):'';$('pn-n'+k).value=PN[k];$('pn-re').textContent=pnRes()||'Público, decisões, duração, gravação e foto';return}
+    const a=d.pn;if(!a)return;
+    if(a==='x')return pnSai();
+    if(a==='outra'){PN.outra=!PN.outra;PN.ser='';PN.msg='';PN.txt='';pnMs();pnDe();pnTopo();if(PN.outra)$('pn-im').focus();return}
+    if(a==='nv-ig'||a==='nv-cu'){const q=a.slice(3),o=PN_OP[q];PN[o[2]]=true;PN[o[0]]='';pnOp(q);pnTopo();return $('pn-i'+q).focus()}
+    if(a==='mais'){PN.mais=!PN.mais;pnDe();if(PN.mais)$('pn-de').scrollIntoView({block:'start',behavior:'smooth'});return}
+    if(a==='fx'){PN.fo='';return pnDe()}
+    if(a==='dep')return pnSalva(true);
+    if(a==='ens')return modal('cf_pregacao','Foi só um ensaio?','Nada será registrado.','Não registrar',()=>{pnApaga(PN.id);toast('Ensaio não registrado')},'Voltar');
+    if(a==='ap'){const id=PN.id;return modal('cf_pregacao','Excluir esta pregação?','O registro será apagado.','Excluir',()=>{pnApaga(id);toast('Pregação excluída')},true)}
+    if(a==='ok'){const f=!PN.msg.trim()?'ms':!PN.igreja.trim()?'ig':!PN.culto.trim()?'cu':'';if(f){const s=$('pn-'+f),l=s.querySelector('.pn-l');s.scrollIntoView({block:'center',behavior:'smooth'});l.classList.remove('pn-fa');void l.offsetWidth;l.classList.add('pn-fa');return}
+      if(PN.link&&!/^https:\/\/\S+\.\S+/.test(PN.link.trim())){PN.mais=true;pnDe();$('pn-li').scrollIntoView({block:'center'});$('pn-li').focus();return toast('O link precisa começar com https://')}
+      return pnSalva()}});
+  m.addEventListener('input',e=>{const k=e.target.dataset.pi;if(!k)return;if(k==='min')PN.s=Math.min(300,Math.max(0,Math.round(+e.target.value||0)))*60;else PN[k]=e.target.value;if(k==='igreja')pnQ('ig');if(k==='culto')pnQ('cu');if(k==='msg'||k==='txt'||k==='igreja'||k==='culto')pnTopo();if($('pn-re'))$('pn-re').textContent=pnRes()||'Público, decisões, duração, gravação e foto'});
+  m.addEventListener('change',async e=>{if(e.target.id==='pn-id'&&e.target.value){const h=pnIso(new Date());PN.data=e.target.value>h?h:e.target.value;pnDaM()}if(e.target.id==='pn-ff'&&e.target.files[0]){const de=PN;try{const id=await fotoNova(e.target.files[0]);if(PN!==de)return fotoDel(id);PN.fN.push(id);PN.fo=id;pnDe()}catch(er){fotoErr(er)}}});
+  m.addEventListener('click',e=>{if(e.target.id==='pn-id'&&matchMedia('(pointer:fine)').matches)try{e.target.showPicker()}catch(x){}});
+}
+/* lista: as que faltam completar primeiro (a partir de 4, só 2 e o botão que mostra o resto), depois as completas, por ano */
+let pqTodas=false;
+function rPreg(){const n=S.preg.length,ac=S.preg.reduce((a,p)=>a+(+p.ac||0),0),ig=new Set(S.preg.map(p=>pnNor(p.igreja)).filter(Boolean)).size;
+  rPuKpi();$('pr-n').textContent=n;$('pr-j').textContent=ac;$('pr-i').textContent=ig;$('pr-nl').textContent=n===1?'pregação':'pregações';$('pr-il').textContent=ig===1?'igreja':'igrejas';
+  document.querySelector('#a-preg .pr-exp').hidden=!!n;
+  const inc=S.preg.filter(pnFalta).sort((a,b)=>(b.data||'').localeCompare(a.data||'')),L=S.preg.filter(p=>!pnFalta(p)).sort((a,b)=>(b.data||'').localeCompare(a.data||''));let y='';
+  const vis=pqTodas||inc.length<4?inc:inc.slice(0,2);
+  $('pr-list').innerHTML=vis.map(p=>`<button type="button" class="pq-w" data-pr="${esc(p.id)}"><i>${PN_I.mic}</i><span><b>${esc(p.msg||'Pregação')}</b><small>${p.data===pnIso(new Date())?'Hoje':pnDt(p.data)}${p.s?`, ${durTxt(p.s)}`:''}<br>${!p.igreja?'Falta dizer onde foi':!p.culto?'Falta dizer o culto':'Falta a mensagem'}</small></span><u>Completar</u></button>`).join('')+(vis.length<inc.length?`<button type="button" class="pq-m" id="pq-m">Mais ${inc.length-vis.length} para completar</button>`:'')+(L.length?L.map(p=>{const k=p.data.slice(0,4),cab=k!==y?`${y?'</div>':''}<h3 class="ph-h">Em ${k}</h3><div class="card tp-l">`:'';y=k;const x=p.ser&&S.sermons.find(z=>z.id===p.ser),a=+p.ac||0;
+    const t=`${p.pub?`<span>${esc(p.pub)} pessoas</span>`:''}${a?`<span class="ok">${a} ${a===1?'decisão':'decisões'}</span>`:''}${p.s?`<span>${durTxt(p.s)}</span>`:''}${/^https:\/\//.test(p.link||'')?`<a href="${esc(p.link)}" target="_blank" rel="noopener">${PN_I.play}Gravação</a>`:''}`;
+    return `${cab}<div class="pq-r"${x?` style="--c:${HLC[serCor(x)]}"`:''}><button type="button" class="pq-e" data-pr="${esc(p.id)}" aria-label="Editar pregação ${esc(p.msg)}"><span class="pq-t"><b>${+p.data.slice(8)}</b><small>${AX_MS[+p.data.slice(5,7)-1]}</small></span><span><b>${esc(p.msg)}</b>${p.txt?`<u>${esc(p.txt)}</u>`:''}<em>${esc(p.culto)}, ${esc(p.igreja)}</em></span><i>${PN_I.lapis}</i></button>${t?`<div class="pq-c">${t}</div>`:''}${p.fo?`<button class="fth wide" data-fv="${esc(p.fo)}" data-fk="preg" data-fo="${esc(p.id)}" aria-label="Ver foto do culto"><img data-fid="${esc(p.fo)}" alt="Foto do culto"></button>`:''}</div>`}).join('')+'</div>':inc.length?'':'<div class="card"><p class="lbl" style="margin:0">Nenhuma pregação registrada ainda.</p></div>');fotoHyd($('pr-list'))}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-pr]');if(b){const p=S.preg.find(z=>z.id===b.dataset.pr);if(p)pnAbre(p)}});
+$('pr-list').addEventListener('click',e=>{if(e.target.closest('#pq-m')){pqTodas=true;rPreg()}});
+$('pr-open').onclick=()=>pnAbre();
+$('se-radd').onclick=()=>{const x=S.sermons.find(z=>z.id===serId);if(!x)return;if(!(x.t||'').trim()){$('se-t').focus();return toast('Dê um título ao sermão primeiro.')}pnAbre({ser:x.id,msg:x.t.trim(),txt:x.b||''})};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&PN&&!document.querySelector('#modal.on,#fv.on')){e.stopImmediatePropagation();pnSai()}},true);
 
 /* ---------- jejum ---------- */
 const hm=ms=>{const m=Math.max(0,Math.round(ms/6e4));return `${Math.floor(m/60)}h ${pad(m%60)}min`};
@@ -2890,7 +2984,7 @@ const LEVELS=[[0,'Semeador'],[150,'Aprendiz'],[400,'Discípulo'],[800,'Servo fie
    O que for concluído em 2027 conta, inclusive livro ou objetivo começado em dezembro e anotação antiga reescrita. */
 const xpLista=()=>({n:Object.keys(S.notes).filter(k=>(S.notes[k]||'').trim()),b:S.books.filter(b=>b.s==='Lido').map(x=>x.id),s:S.sermons.filter(x=>(x.t||'').trim()).map(x=>x.id),p:S.preg.map(x=>x.id),j:S.jej.map(x=>x.id),g:S.goals.filter(g=>g.st==='y').map(x=>x.id)});
 const xpVelho=(k,id)=>!!(S.xp0&&S.xp0[k]&&S.xp0[k].includes(String(id)));
-const xpNovos=()=>{const L=xpLista(),o={};Object.keys(L).forEach(k=>o[k]=L[k].filter(id=>!xpVelho(k,id)).length);return o};
+const xpNovos=()=>{const L=xpLista(),o={};L.p=S.preg.filter(p=>!pnFalta(p)).map(x=>x.id);Object.keys(L).forEach(k=>o[k]=L[k].filter(id=>!xpVelho(k,id)).length);return o};
 function xpParts(){const x0=xpNovos(),best=Math.max(S.best,streak());return [['Leituras concluídas',S.read.length,10],['Anotações',x0.n,5],['Livros lidos',x0.b,30],['Sermões criados',x0.s,15],['Pregações registradas',x0.p,20],['Jejuns concluídos',x0.j,25],['Objetivos alcançados',x0.g,30],['Conquistas de sequência',MARCOS.filter(m=>best>=m[0]).length,50],['Livros da Bíblia concluídos',doneBooks().filter(Boolean).length,40],['Palavras da semana assistidas',(S.pv||[]).length,5]]}
 const xpTot=()=>xpParts().reduce((a,[,n,p])=>a+n*p,0);
 /* ícones dos níveis (23/12/2026, pedido do Roger): uma cena colorida por nível, dentro da medalha.
@@ -4455,7 +4549,7 @@ function retroData(m){
   const db=doneBooks(),ult={};PLAN.forEach((p,i)=>p.forEach(([b])=>{ult[b]=i}));const bib=aj?lg.b:db.filter((d,b)=>d&&ult[b]!==undefined&&dayDate(ult[b]).getMonth()===m).length;
   const pvm=(S.pv||[]).filter(v=>(v.at||'').startsWith(`2027-${pad(m+1)}`)).length,livros=S.books.filter(b=>b.m===m&&b.s==='Lido').length;
   const r={lid:dl,tot:ids.length,caps,notas,best,livros,bib,jej:jj.length,horas:Math.round(jj.reduce((a,j)=>a+(j.fim-j.ini),0)/36e5),preg:pr.length,dec:pr.reduce((a,p)=>a+(+p.ac||0),0)};
-  r.tp=S.preg.length>0;r.xp=dp*10+nid.filter(i=>!xpVelho('n',i)).length*5+S.books.filter(b=>b.m===m&&b.s==='Lido'&&!xpVelho('b',b.id)).length*30+r.jej*25+r.preg*20+r.bib*40+pvm*5;return r;
+  r.tp=S.preg.length>0;r.xp=dp*10+nid.filter(i=>!xpVelho('n',i)).length*5+S.books.filter(b=>b.m===m&&b.s==='Lido'&&!xpVelho('b',b.id)).length*30+r.jej*25+pr.filter(p=>!pnFalta(p)&&!xpVelho('p',p.id)).length*20+r.bib*40+pvm*5;return r;
 }
 /* retrospectiva (20/12/2026, pedido do Roger): sem números zerados; [rótulo, valor, ícone, número] */
 const retroStats=d=>[['Dias de leitura',`${d.lid}/${d.tot}`,'cal',1],['XP no mês',d.xp.toLocaleString('pt-BR'),'xp',d.xp],['Maior sequência',`${d.best} ${d.best===1?'dia':'dias'}`,'fogo',d.best],['Capítulos lidos',d.caps,'cap',d.caps],['Anotações',d.notas,'nota',d.notas],['Livros da Bíblia concluídos',d.bib,'selo',d.bib],['Livros lidos',d.livros,'livro',d.livros],['Jejuns',d.jej+(d.horas?` · ${d.horas} h`:''),'jej',d.jej],...((d.tp!==undefined?d.tp:S.preg.length)?[['Pregações',d.preg,'mic',d.preg],['Aceitaram Jesus',d.dec,'cruz',d.dec]]:[])].filter(x=>x[3]);
@@ -4843,12 +4937,6 @@ const FMAX=10;
 function drawFo(){const x=S.sermons.find(z=>z.id===serId);if(!x)return;const fo=x.fo||[];$('se-fo').innerHTML=fo.map(f=>`<button class="fth" data-fv="${esc(f)}" data-fk="ser" aria-label="Ver foto"><img data-fid="${esc(f)}" alt="Foto do sermão"></button>`).join('');$('se-fo').hidden=!fo.length;fotoHyd($('se-fo'));document.querySelector('label[for="se-ff"]').hidden=fo.length>=FMAX}
 $('se-ff').addEventListener('change',async e=>{const fs=[...e.target.files];e.target.value='';const x=S.sermons.find(z=>z.id===serId);if(!x||!fs.length)return;const livre=FMAX-(x.fo||[]).length;if(fs.length>livre)toast(`Cada sermão aceita até ${FMAX} fotos.`);$('ser-st').textContent='Anexando foto…';
   for(const f of fs.slice(0,Math.max(0,livre))){try{const id=await fotoNova(f);x.fo=[...(x.fo||[]),id]}catch(er){fotoErr(er);break}}drawFo();touch()});
-let prFoto=null;
-function prFw(){const w=$('pr-fw');w.innerHTML=prFoto?`<button class="fth" type="button" data-fv="${esc(prFoto)}" data-fk="nova" aria-label="Ver foto"><img data-fid="${esc(prFoto)}" alt="Foto do culto"></button><button type="button" class="rmx" id="pr-frm">Tirar foto</button>`:`<label class="fadd" for="pr-ff">${CAMI}Anexar foto</label>`;fotoHyd(w)}
-const CAMI='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8a2 2 0 0 1 2-2h2.5l1.5-2h6l1.5 2H19a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><circle cx="12" cy="13" r="3.5"/></svg>';
-$('pr-ff').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{const id=await fotoNova(f);if(prFoto)fotoDel(prFoto);prFoto=id;prFw()}catch(er){fotoErr(er)}});
-$('pr-fw').addEventListener('click',e=>{if(e.target.id==='pr-frm'){fotoDel(prFoto);prFoto=null;prFw()}});
-$('pr-list').addEventListener('change',async e=>{const t=e.target.closest('input[data-prf]');if(!t)return;const f=t.files[0],p=S.preg.find(z=>z.id===t.dataset.prf);t.value='';if(!f||!p)return;try{const id=await fotoNova(f);p.fo=id;save('pulpito');rPreg();toast('Foto do culto anexada')}catch(er){fotoErr(er)}});
 let fvC=null;
 document.addEventListener('click',async e=>{const b=e.target.closest('[data-fv]');if(!b)return;e.preventDefault();e.stopPropagation();const u=await fotoURL(b.dataset.fv);if(!u)return toast('Esta foto não está neste celular.');fvC={f:b.dataset.fv,k:b.dataset.fk,o:b.dataset.fo};$('fv-i').src=u;$('fv-rm').hidden=b.dataset.fk==='prg';$('fv').classList.add('on')},true);
 const fvClose=()=>{$('fv').classList.remove('on');$('fv-i').removeAttribute('src');fvC=null};
@@ -4856,7 +4944,6 @@ $('fv-x').onclick=fvClose;$('fv').addEventListener('click',e=>{if(e.target.id===
 $('fv-rm').onclick=()=>{const c=fvC;if(!c)return;fvClose();modal('cf_foto','Remover esta foto?','Ela será apagada deste celular.','Remover',()=>{
   if(c.k==='ser'){const x=S.sermons.find(z=>z.id===serId);if(x){x.fo=(x.fo||[]).filter(f=>f!==c.f);drawFo();touch()}}
   else if(c.k==='preg'){const p=S.preg.find(z=>z.id===c.o);if(p){delete p.fo;save('pulpito');rPreg()}}
-  else if(c.k==='nova'){prFoto=null;prFw()}
   fotoDel(c.f);toast('Foto removida')},true)};
 
 /* ---------- capa do perfil ---------- */
@@ -4899,6 +4986,7 @@ $('nt-l').addEventListener('keydown',e=>{const b=e.target.closest('.ax-it');if(b
 /* ---------- novidades (sininho) ---------- */
 // Para avisar algo novo: acrescente no topo desta lista e publique. id único; tipo 'att' (atualização) ou 'aviso'.
 const NOVIDADES=[
+  {id:'n20261223rp',d:'2026-12-23',tipo:'att',t:'Registrar pregação ficou mais fácil',l:['Escolha o sermão, o dia, a igreja e o culto com um toque. Para corrigir, toque na pregação.','Ao encerrar o modo pregação, a mensagem e o tempo já vêm preenchidos. Se foi só um ensaio, nada fica registrado.']},
   {id:'n20261223lb',d:'2026-12-23',tipo:'att',t:'Os livros da Bíblia na sua estante',l:['Concluiu Gênesis no plano? O livro entra na estante. A parte de cima é dos livros da Bíblia, e a de baixo é dos seus livros.','As duas partes ganham prateleiras novas conforme enchem.']},
   {id:'n20261223ob',d:'2026-12-23',tipo:'att',t:'16 objetos da Bíblia para ganhar',l:['Arca de Noé, tábuas da Lei, funda de Davi, âncora, coroa da vida e outros: cada um é liberado com a leitura.','Coloque na mesa, em cima da estante ou nas prateleiras. Cada prateleira nova libera mais um lugar.']},
   {id:'n20261223ou',d:'2026-12-23',tipo:'att',t:'Candelabro e leão de ouro na estante',l:['Leia de Gênesis a Deuteronômio e ganhe o candelabro de ouro. Leia o Antigo Testamento inteiro e ganhe o leão de ouro.','Você escolhe: na mesa ou em cima da estante. Em Minha estante, veja quantos capítulos faltam.']},
@@ -5145,7 +5233,7 @@ async function bkRead(raw){
   const pb=body.replace(/=+$/,'');const b=pb+'='.repeat((4-pb.length%4)%4);
   let j;if(v==='2'){const s2=atob(b),u=new Uint8Array(s2.length);for(let k=0;k<s2.length;k++)u[k]=s2.charCodeAt(k);j=await new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).text()}else j=b64d(b);
   const d=JSON.parse(j);if(!d||!Array.isArray(d.read))throw 'dados';return d}
-function bkApply(d){modal('cf_restaurar','Restaurar seus dados?','Os dados atuais deste aparelho serão substituídos pelos da cópia de segurança.','Restaurar',()=>{S=Object.assign({read:[],days:[],best:0,notes:{},books:[],sermons:[],preg:[],jej:[],live:null,goals:[],prof:{name:'',photo:''},hl:{}},d);saveLocal();Object.keys(DOCS).forEach(n=>push(n));S.sermons.forEach(x=>pushSer(x.id));$('bk-in').value='';render();save('perfil',100);toast('Dados restaurados')},true)}
+function bkApply(d){modal('cf_restaurar','Restaurar seus dados?','Os dados atuais deste aparelho serão substituídos pelos da cópia de segurança.','Restaurar',()=>{S=Object.assign({read:[],days:[],best:0,notes:{},books:[],sermons:[],preg:[],jej:[],live:null,goals:[],prof:{name:'',photo:''},hl:{}},d);pregUne();saveLocal();Object.keys(DOCS).forEach(n=>push(n));S.sermons.forEach(x=>pushSer(x.id));$('bk-in').value='';render();save('perfil',100);toast('Dados restaurados')},true)}
 $('bk-file').onclick=async()=>{const code=await bkMake();try{localStorage.setItem(mesK(),'1')}catch(e){}
   const nome='copia-connect-in-god-'+todayS+'.txt',f=new File([code],nome,{type:'text/plain'});
   if(canNative(f)){try{await navigator.share({files:[f]});toast('Escolha "Salvar em Arquivos" para guardar a cópia');return}catch(e){if(e&&e.name==='AbortError')return}}
@@ -5212,7 +5300,7 @@ function kbLinha(e){const r=e.getBoundingClientRect(),c=getComputedStyle(e);if(e
   const d=document.createElement('div');for(const k of ['fontFamily','fontSize','fontWeight','fontStyle','lineHeight','letterSpacing','paddingTop','paddingLeft','paddingRight','borderTopWidth','boxSizing'])d.style[k]=c[k];
   d.style.cssText+=';position:absolute;visibility:hidden;left:0;top:0;height:auto;white-space:pre-wrap;overflow-wrap:break-word;width:'+e.clientWidth+'px';d.textContent=e.value.slice(0,e.selectionEnd)+'\u200b';document.body.appendChild(d);
   const y=r.top+d.offsetHeight-e.scrollTop,l=parseFloat(c.lineHeight)||parseFloat(c.fontSize)*1.5;d.remove();return[y-l,y+4]}
-function kbVe(){const e=document.activeElement;if(!KB.on||!kbCampo(e))return;const p=kbRola(e);if(!p)return;const j=p.getBoundingClientRect(),t=p.querySelector(':scope>.sh-top'),a=Math.max(j.top,KB.vt)+(t?t.offsetHeight:0)+10,b=Math.min(j.bottom,KB.vt+KB.vh)-14,[y0,y1]=kbLinha(e);
+function kbVe(){const e=document.activeElement;if(!KB.on||!kbCampo(e))return;const p=kbRola(e);if(!p)return;const j=p.getBoundingClientRect(),t=p.querySelector(':scope>.sh-top')||(p.id==='pn-s'?$('pn-ba'):null),a=Math.max(j.top,KB.vt)+(t?t.offsetHeight:0)+10,b=Math.min(j.bottom,KB.vt+KB.vh)-14,[y0,y1]=kbLinha(e);
   if(y1>b)p.scrollTop+=y1-b;else if(y0<a)p.scrollTop-=a-y0}
 function kbSync(){const v=window.visualViewport,h=document.documentElement,e=document.activeElement,T=h.clientHeight,on=!!v&&v.scale<1.05&&kbCampo(e)&&T-v.height>120;
   if(!on){if(KB.on){KB.on=false;KB.vt=KB.vh=0;h.classList.remove('kb')}return}
@@ -5840,7 +5928,7 @@ $('o-list').addEventListener('click',e=>{const b=e.target.closest('button');if(!
 /* ---------- modo de teste e cópia de segurança ---------- */
 {let tx=false;try{tx=localStorage.getItem('cig-testb-x')==='1'}catch(e){}$('h-test').hidden=TI>=0||tx;$('h-test-x').onclick=()=>{$('h-test').hidden=true;try{localStorage.setItem('cig-testb-x','1')}catch(e){}}}
 /* ---------- atualização automática ---------- */
-const APP_V='20261223172926';
+const APP_V='20261223183959';
 async function checkUpd(){
   if(APP_V==='dev'||!/^https?:/.test(location.protocol))return;
   try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const {v}=await r.json();
@@ -5859,7 +5947,7 @@ let hidAt=0;
 function viraDia(voltou){if(!booted||ds(new Date())===todayS)return;
   if(/INPUT|TEXTAREA/.test((document.activeElement||{}).tagName||''))return;
   if([...document.querySelectorAll('textarea')].some(t=>t.offsetParent&&t.value.trim()&&t.id!=='sh-note'))return;
-  if(document.querySelector('#prg-sh.on')||(!voltou&&document.querySelector('.sheet.on,.modal.on,#tour.on')))return;
+  if(document.querySelector('#prg-sh.on,#pn-sh.on')||(!voltou&&document.querySelector('.sheet.on,.modal.on,#tour.on')))return;
   try{flushNote();saveLocal()}catch(e){}location.reload()}
 document.addEventListener('visibilitychange',()=>{if(document.hidden)hidAt=Date.now();else viraDia(Date.now()-hidAt>6e5)});
 setInterval(()=>{if(!document.hidden)viraDia(false)},30000);
@@ -6131,6 +6219,7 @@ rOra();setInterval(rOra,60000);
 /* backup de dezembro restaurado em 2027: aplica a virada na hora, para as leituras de teste não voltarem nem levarem junto as de janeiro */
 function viraAno(){try{reset27();ajInit()}catch(e){}}
 function reset27(){
+  try{pregUne()}catch(e){}
   if(TI<0||S.r27)return false;
   const pre=S.days.some(d=>d<'2027-01-01');S.r27=true;
   if(pre){S.read=[];S.days=S.days.filter(d=>d>='2027-01-01');S.best=0;S.catchN=0;S.skip=0}
@@ -6805,12 +6894,7 @@ body::after{content:"";position:fixed;left:0;right:0;bottom:0;height:calc(84px +
 .tp-p{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 17px 0 13px;border:0;border-radius:999px;background:var(--c);color:var(--f,#fff);font:700 15px Outfit,sans-serif;cursor:pointer}.tp-p svg{width:18px;height:18px;fill:currentColor;stroke:none}
 .tp-s.ras{background:var(--card)}.tp-s.ras .tp-b>i{background:color-mix(in srgb,var(--ink) 9%,transparent);color:var(--mute)}.tp-s.ras .tp-b b{color:var(--mute)}
 #v-pulpito .j3{margin:0 0 14px}#v-pulpito #s-q{border:0!important;border-radius:999px;background:var(--card);box-shadow:var(--sh);padding:0 20px}
-.tp-l{padding:4px 0!important;overflow:hidden}.tp-r{position:relative;display:grid;grid-template-columns:46px minmax(0,1fr) auto;gap:14px;align-items:start;padding:14px 8px 14px 16px}.tp-r+.tp-r::before{content:"";position:absolute;left:76px;right:18px;top:0;height:1px;background:var(--line)}
-.tp-t{display:grid;place-content:center;justify-items:center;width:46px;height:52px;border-radius:15px;background:rgba(123,79,201,.14);color:light-dark(#6235b4,#c3a4f7);line-height:1}.tp-t b{font-size:20px;font-weight:800}.tp-t small{margin-top:3px;font-size:12.5px;font-weight:700}
-.tp-r>div{min-width:0}.tp-r>div>b{display:block;font:800 17.5px/1.25 Outfit,sans-serif;overflow-wrap:anywhere}.tp-r>div>u{display:block;margin-top:2px;text-decoration:none;font-size:14.5px;font-weight:600;color:light-dark(#6235b4,#c3a4f7)}.tp-r>div>span{display:block;margin-top:3px;font-size:14.5px;line-height:1.4;color:var(--mute)}
-.tp-r:has(.tp-a>*){padding-bottom:6px}.tp-r p{display:flex;flex-wrap:wrap;gap:6px;margin:9px 0 0}.tp-r em{font-style:normal;font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px;background:color-mix(in srgb,var(--ink) 7%,transparent)}.tp-r em.ok{background:color-mix(in srgb,var(--ok) 15%,transparent);color:var(--ok)}
-.tp-a{display:flex;flex-wrap:wrap;gap:0 18px;margin-top:4px}.tp-a a,.tp-a label{display:inline-flex;align-items:center;gap:6px;min-height:40px;color:var(--hot);font-weight:700;font-size:14px;text-decoration:none;cursor:pointer}.tp-a svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.tp-a a svg{fill:currentColor;stroke:none}
-.tp-r .del{width:44px;height:44px;display:grid;place-items:center;padding:0;margin-top:-6px;opacity:.6}.tp-r .del svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tp-l{padding:4px 0!important;overflow:hidden}
 @media(max-width:359px){.tp-h h3{font-size:19px;max-width:calc(100% - 92px)}.tp-d{width:92px;height:92px;right:8px;top:50px}.tp-f{padding-left:16px}}
 /* Minhas anotações */
 #v-notas .card{border:0;border-radius:26px;box-shadow:var(--sh)}#v-notas .btn{border-radius:999px}
@@ -7222,6 +7306,85 @@ html.kb :is(.es-ft,.fc-f){position:static}html.kb :is(.fs-b,.fc-b,.es-ft~.read,.
 .te-2l .btn{padding:0 6px}.te-p.ou .te-g i{width:100%;height:64px}.te-p.ou .te-g i svg{max-width:none;width:auto;height:64px;border-radius:0;overflow:visible}.te-p.ou .te-g button{align-content:start;gap:4px;padding:10px 4px 11px}.te-p.ou .te-g button>span{color:var(--ink);font-weight:700;font-size:14px;line-height:1.200}.te-g small{font-weight:600;font-size:13px;line-height:1.250;color:var(--mute)}.te-p.ou .te-g .ok{background:linear-gradient(170deg,light-dark(#fff3cf,#3a2c12),light-dark(#f8dfa0,#2a1f10))}.te-p.ou .te-g .ok small{color:light-dark(#6d5320,#e4cd9a)}.te-p.ou .te-h .anel>b{font-size:14.500px}
 .ep-lg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:4px;border-radius:22px;background:color-mix(in srgb,var(--ink) 7%,transparent)}.ep-lg button{min-height:52px;padding:6px 4px;border:0;border-radius:18px;background:none;color:var(--mute);font:700 15px/1.200 Outfit,sans-serif;cursor:pointer}.ep-lg small{display:block;margin-top:2px;font-weight:600;font-size:13px}.ep-lg .on{background:var(--card);color:var(--ink);box-shadow:var(--sh)}#ep-b .ep-lt{margin:10px 2px 14px;font:500 14.500px/1.400 Outfit,sans-serif;color:var(--mute)}#ep-pv svg{max-height:33vh}@media(max-height:640px){#ep-pv svg{max-height:25vh}}@media(max-width:349px){#ep-b .ep-g4{grid-template-columns:repeat(3,minmax(0,1fr))}}#ep-b .ep-lg+.ep-lt+.ep-g4{align-items:stretch}
 .ep-d em{font-style:normal;font-weight:700;font-size:12.500px;line-height:1.200;color:light-dark(#8f5636,#d8a27c)}.ep-d small{font-weight:600;font-size:12.500px;line-height:1.200;color:var(--mute)}.ep-d{gap:5px}.lk.ep-d span{font-size:13px;color:var(--ink)}
+/* registrar pregação (23/12/2026, aprovado pelo Roger): janela #pn-sh (prefixo pn-) e lista da aba Pregações (prefixo pq-) */
+@property --pc{syntax:'<color>';inherits:true;initial-value:#7b4fc9}
+.mbox.pn{--pc:#7b4fc9;position:relative;display:flex;flex-direction:column;max-width:520px;height:min(94dvh,860px);max-height:94vh;padding:0;text-align:left;overflow:hidden;background:var(--bg);border-radius:32px 32px 0 0;transition:--pc .45s}
+.fj-b .mbox.pn{padding:0}.fj-b .mbox.pn::before{position:absolute;z-index:4;left:50%;top:9px;margin:0 0 0 -21px;background:rgba(255,255,255,.5)}
+@media(min-width:620px){.fj-b .mbox.pn{border-radius:32px}}
+.pn button{-webkit-tap-highlight-color:transparent}
+.pn-s{flex:1;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+/* cena do alto, na cor do sermão */
+.pn-h{position:relative;isolation:isolate;overflow:hidden;min-height:214px;padding:30px 20px 58px;color:#fff;background:linear-gradient(158deg,color-mix(in srgb,var(--pc) 74%,#1a0f22),color-mix(in srgb,var(--pc) 30%,#1a0f22) 78%)}
+.mbox .pn-h>svg{position:absolute;z-index:-1;right:0;bottom:0;width:390px;height:214px;display:block;overflow:visible}
+.pn-h small{display:block;font-size:15px;font-weight:700;opacity:.9}.pn-h h3{max-width:calc(100% - 128px);margin:5px 0 0;font:800 26px/1.14 Outfit,sans-serif;letter-spacing:-.02em;overflow-wrap:anywhere;text-wrap:balance}
+.pn-h h3.vz{opacity:.82}.mbox .pn-h p{color:#fff;margin:7px 0 0;max-width:calc(100% - 128px);font-size:16px;font-weight:600;line-height:1.3;opacity:.94;overflow-wrap:anywhere}
+.pn-sol{transform-origin:300px 0;animation:pnLuz 5s ease-in-out infinite alternate}@keyframes pnLuz{from{opacity:.72}to{opacity:1}}
+.pn.salvo .pn-sol{animation:pnGl .7s ease both}@keyframes pnGl{40%{opacity:1;transform:scaleX(1.5)}to{opacity:1;transform:scaleX(1.25)}}
+.mbox.pn .pn-x{position:absolute;z-index:6;right:14px;top:14px;width:44px;height:44px;border:0;border-radius:50%;background:rgba(20,10,24,.34);color:#fff;box-shadow:none}
+.pn-b{position:absolute;z-index:5;left:0;right:0;top:0;display:flex;align-items:center;gap:10px;min-height:72px;padding:8px 68px 8px 18px;background:color-mix(in srgb,var(--bg) 92%,transparent);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);opacity:0;pointer-events:none;transform:translateY(-8px);transition:opacity .2s,transform .2s}
+.pn-b i{flex:none;width:14px;height:34px;border-radius:5px;background:var(--pc)}.pn-b b{font-size:18px;font-weight:800;letter-spacing:-.01em;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pn.rol .pn-b{opacity:1;transform:none}.mbox.pn.rol .pn-x{background:color-mix(in srgb,var(--ink) 8%,transparent);color:var(--ink)}
+/* corpo */
+.pn-c{position:relative;margin-top:-28px;padding:24px 0 20px;border-radius:28px 28px 0 0;background:var(--bg)}
+.pn-g{padding:0 18px;margin-bottom:26px;scroll-margin-top:84px}.pn-g:last-child{margin-bottom:8px}
+.pn-l{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:34px;margin:0 2px 8px}.pn-l h4{margin:0;font:800 18px/1.2 Outfit,sans-serif;letter-spacing:-.01em}
+.pn-l button{flex:none;min-height:44px;margin:-6px -8px;padding:0 8px;border:0;background:none;color:light-dark(#d23f22,#ff9a80);font-weight:700;font-size:15px}
+/* cartões dos sermões */
+.pn-k{position:relative;display:flex;gap:10px;margin:-6px -18px 0;padding:8px 18px 12px;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding:18px;scrollbar-width:none}.pn-k::-webkit-scrollbar{display:none}
+.pn-k button{position:relative;isolation:isolate;overflow:hidden;flex:0 0 152px;scroll-snap-align:start;display:flex;flex-direction:column;min-height:132px;padding:14px 14px 13px;border:0;border-radius:22px;text-align:left;color:var(--f);background:linear-gradient(160deg,color-mix(in srgb,var(--c) 88%,#fff),var(--c));box-shadow:0 12px 20px -14px var(--c);transition:transform .2s,box-shadow .2s}
+.pn-k button::before{content:"";position:absolute;z-index:-1;right:-26px;top:-30px;width:86px;height:86px;border-radius:50%;background:rgba(255,255,255,.22)}
+.mbox .pn-k svg{display:block;width:26px;height:26px;margin:0 0 auto;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.pn-k b{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;margin-top:12px;font-size:16px;font-weight:800;line-height:1.18;letter-spacing:-.01em;overflow-wrap:anywhere}.pn-k span{margin-top:5px;font-size:13.5px;font-weight:600;line-height:1.25;opacity:.92}
+.pn-k .on{box-shadow:0 0 0 3px var(--bg),0 0 0 6px var(--c)}.pn-k .on::after{content:"";position:absolute;right:11px;top:11px;width:28px;height:28px;border-radius:50%;background:#fff var(--vi) center/18px no-repeat;animation:pnPop .3s cubic-bezier(.3,1.6,.5,1)}
+@keyframes pnPop{from{transform:scale(0)}}
+.pn{--vi:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12.5l4.500 4.500L19 7.500' fill='none' stroke='%231d1724' stroke-width='3.400' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+/* botões de escolha */
+.pn-o{display:flex;flex-wrap:wrap;gap:9px}#pn-da .pn-o{gap:8px}#pn-da .pn-o>*{flex:1 1 auto;justify-content:center;padding:0 11px}.pn-o>button,.pn-dt{position:relative;display:inline-flex;align-items:center;gap:8px;max-width:100%;min-height:48px;padding:0 17px;border:0;border-radius:999px;background:var(--card);box-shadow:var(--sh);color:var(--ink);font:600 16px/1.2 Outfit,sans-serif;text-align:left;transition:background .2s,color .2s}
+.mbox .pn-o svg{flex:none;display:block;width:19px;height:19px;margin:0 0 0 -3px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.pn-o .on{background:color-mix(in srgb,var(--pc) 62%,#1a0f22);color:#fff;box-shadow:0 10px 16px -10px color-mix(in srgb,var(--pc) 60%,#1a0f22)}
+.pn-o .mais{background:none;box-shadow:inset 0 0 0 1.500px color-mix(in srgb,var(--ink) 22%,transparent);color:var(--mute)}
+.pn-dt{cursor:pointer;overflow:hidden}.pn .pn-dt input{position:absolute;inset:0;width:100%;height:100%;min-height:0;margin:0;padding:0;border:0;opacity:0;cursor:pointer}.pn-dt:focus-within{outline:3px solid var(--sun);outline-offset:2px}
+.pn-fa{animation:pnFa .5s ease 2}@keyframes pnFa{50%{background:color-mix(in srgb,var(--sun) 34%,transparent);box-shadow:0 0 0 10px color-mix(in srgb,var(--sun) 34%,transparent);border-radius:12px}}
+/* campos */
+.pn-i{display:block;margin-top:10px}.pn-i>span{display:block;margin:0 4px 6px;font-size:15px;font-weight:600;color:var(--mute)}
+.pn-i input{display:block;width:100%;min-height:54px;padding:0 18px;border:0;border-radius:18px;background:var(--card);box-shadow:var(--sh);color:var(--ink);font:500 17px Outfit,sans-serif}.pn-i input::placeholder{color:color-mix(in srgb,var(--mute) 78%,transparent)}
+.pn-q{display:flex;align-items:center;gap:12px;margin-top:10px;padding:12px 12px 12px 16px;border-radius:20px;background:color-mix(in srgb,var(--sun) 24%,var(--card));animation:pnSo .25s ease}.mbox .pn-q p{color:var(--ink);flex:1;margin:0;font-size:15.500px;line-height:1.35}.pn-q button{flex:none;min-height:44px;padding:0 16px;border:0;border-radius:999px;background:var(--ink);color:var(--bg);font-weight:700;font-size:15px}
+@keyframes pnSo{from{opacity:0;transform:translateY(-6px)}}
+/* mais detalhes */
+.pn-d{border-radius:26px;background:var(--card);box-shadow:var(--sh)}.pn-d>button{display:flex;align-items:center;gap:14px;width:100%;min-height:76px;padding:12px 16px;border:0;background:none;color:var(--ink);text-align:left}
+.pn-d>button>i{flex:none;display:grid;place-items:center;width:46px;height:46px;border-radius:15px;background:color-mix(in srgb,var(--pc) 17%,transparent);color:color-mix(in srgb,var(--pc) 58%,var(--ink))}.mbox .pn-d>button svg{display:block;width:24px;height:24px;margin:0;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.pn-d>button>span{flex:1}.pn-d>button b{display:block;font-size:17.500px;font-weight:800;letter-spacing:-.01em}.pn-d>button small{display:block;margin-top:1px;font-size:14.500px;line-height:1.35;color:var(--mute)}
+.mbox .pn-d>button>svg{width:20px;height:20px;color:var(--mute);transition:transform .25s}.pn-d>button[aria-expanded=true]>svg{transform:rotate(180deg)}
+.pn-dx{padding:4px 14px 18px;animation:pnSo .25s ease}.pn-dx .pn-i input{background:var(--bg);box-shadow:none}
+.pn-n{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.pn-nb{padding:14px 10px 12px;border-radius:22px;background:var(--bg);text-align:center}.pn-nb.ok{background:color-mix(in srgb,var(--ok) 13%,var(--card))}
+.pn-nb label{display:block;font-size:15px;font-weight:700;line-height:1.2}.pn-nb div{display:flex;align-items:center;gap:2px;margin-top:8px}.pn-nb input{flex:1;width:100%;min-height:48px;padding:0;border:0;background:none;color:inherit;text-align:center;font:800 30px/1 Outfit,sans-serif;font-variant-numeric:tabular-nums;-moz-appearance:textfield;appearance:textfield}.pn-nb.ok input{color:var(--ok)}.pn-nb input::-webkit-inner-spin-button{display:none}.pn-nb input::placeholder{color:color-mix(in srgb,var(--mute) 55%,transparent)}
+.pn-nb button{flex:none;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:var(--card);box-shadow:var(--sh);color:var(--ink);font:700 24px/1 Outfit,sans-serif}
+.pn-f2{display:flex;align-items:center;gap:14px;margin-top:14px;padding:14px;border-radius:22px;border:2px dashed color-mix(in srgb,var(--ink) 18%,transparent);cursor:pointer}.pn-f2 input{position:absolute;opacity:0;width:1px;height:1px}.pn-f2:focus-within{outline:3px solid var(--sun);outline-offset:2px}.mbox .pn-f2 svg{flex:none;display:block;width:30px;height:30px;margin:0;fill:none;stroke:var(--mute);stroke-width:1.800;stroke-linecap:round;stroke-linejoin:round}.pn-f2 b{display:block;font-size:16px;font-weight:700}.pn-f2 small{display:block;font-size:14px;line-height:1.35;color:var(--mute)}
+.pn-ft{position:relative;margin-top:14px;border-radius:22px;overflow:hidden}.pn-ft img{display:block;width:100%;max-height:240px;object-fit:cover}.pn-ft button{position:absolute;right:10px;bottom:10px;min-height:44px;padding:0 16px;border:0;border-radius:999px;background:rgba(20,10,24,.72);color:#fff;font-weight:700;font-size:15px}
+.pn-ap{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;min-height:54px;border:0;border-radius:999px;background:color-mix(in srgb,var(--late) 11%,transparent);color:light-dark(#c2282d,#ff8a8d);font-weight:700;font-size:16px}.mbox .pn-ap svg{display:block;width:21px;height:21px;margin:0;fill:none;stroke:currentColor;stroke-width:1.900;stroke-linecap:round;stroke-linejoin:round}
+/* rodapé sempre à vista */
+.pn-p{flex:none;position:relative;z-index:3;padding:10px 18px max(16px,env(safe-area-inset-bottom));background:var(--bg);box-shadow:0 -14px 22px -20px rgba(40,15,20,.55)}
+.pn-p p{margin:0 0 8px;text-align:center;font-size:14.500px;font-weight:600;line-height:1.3;color:var(--mute)}.pn-p p.ok{color:var(--ok)}
+.pn-p .btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:58px;font-size:18px;transition:background .25s}.pn.salvo .pn-p .btn{background:#0f9f68}.mbox .pn-p svg{display:block;width:24px;height:24px;margin:0;fill:none;stroke:currentColor;stroke-width:2.800;stroke-linecap:round;stroke-linejoin:round}
+.pn-dp{display:flex;gap:8px;margin-top:6px}.pn-dp button{flex:1;min-height:44px;padding:0 6px;border:0;background:none;color:var(--ink);font-weight:700;font-size:15px}.pn-dp button+button{color:var(--mute)}
+@media(max-height:640px){.pn-h{min-height:176px;padding-top:26px}.mbox .pn-h>svg{width:321px;height:176px}.pn-h h3{font-size:23px}.pn-p p{margin-bottom:6px}.pn-p .btn{min-height:52px}}
+@media(max-width:350px){.pn-g{padding:0 14px}.pn-k{margin:-6px -14px 0;padding:8px 14px 12px;scroll-padding:14px}.pn-h h3,.mbox .pn-h p{max-width:calc(100% - 108px)}.pn-h h3{font-size:23px}.pn-nb{padding:12px 4px 10px}.pn-nb label{font-size:14px}.pn-nb input{font-size:26px}.pn-o>button,.pn-dt{padding:0 14px;font-size:15px}#pn-da .pn-o{gap:6px}#pn-da .pn-o>*{padding:0 8px;gap:5px}}
+/* lista da aba Pregações */
+#v-pulpito .pq-ab{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:58px;margin-bottom:14px;font-size:18px;box-shadow:0 16px 26px -16px rgba(255,90,60,.8)}.pq-ab svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.400;stroke-linecap:round}
+.pq-r{--c:#7b4fc9;position:relative;padding:12px 14px 12px 14px}.pq-r+.pq-r::before{content:"";position:absolute;left:78px;right:18px;top:0;height:1px;background:var(--line)}
+.pq-e{display:grid;grid-template-columns:50px minmax(0,1fr) 40px;gap:14px;align-items:start;width:100%;padding:0;border:0;background:none;color:var(--ink);text-align:left}
+.pq-t{display:grid;place-content:center;justify-items:center;width:50px;height:58px;border-radius:17px;background:linear-gradient(160deg,color-mix(in srgb,var(--c) 26%,var(--card)),color-mix(in srgb,var(--c) 16%,var(--card)));color:color-mix(in srgb,var(--c) 42%,var(--ink));line-height:1}.pq-t b{font-size:22px;font-weight:800;letter-spacing:-.02em}.pq-t small{margin-top:4px;font-size:13px;font-weight:700}
+.pq-e>span:nth-child(2)>b{display:block;font:800 17.500px/1.25 Outfit,sans-serif;letter-spacing:-.01em;overflow-wrap:anywhere}.pq-e u{display:block;margin-top:2px;text-decoration:none;font-size:14.500px;font-weight:700;color:color-mix(in srgb,var(--c) 42%,var(--ink))}.pq-e em{display:block;margin-top:3px;font-style:normal;font-size:14.500px;line-height:1.4;color:var(--mute)}
+.pq-e>i{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:color-mix(in srgb,var(--ink) 6%,transparent);color:var(--mute)}.pq-e>i svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.pq-c{display:flex;flex-wrap:wrap;gap:6px;margin:9px 0 0 64px}.pq-c span,.pq-c a{display:inline-flex;align-items:center;gap:5px;padding:4px 11px;border-radius:999px;background:color-mix(in srgb,var(--ink) 7%,transparent);color:var(--ink);font-size:13.500px;font-weight:700;text-decoration:none}.pq-c .ok{background:color-mix(in srgb,var(--ok) 15%,transparent);color:var(--ok)}.pq-c a{position:relative;background:color-mix(in srgb,var(--hot) 13%,transparent);color:light-dark(#d23f22,#ff9a80)}.pq-c a::after{content:"";position:absolute;inset:-9px 0}.pq-c svg{width:13px;height:13px;fill:currentColor}
+.pq-r.nova{animation:pqNova 1.800s ease}@keyframes pqNova{0%,55%{background:color-mix(in srgb,var(--c) 20%,transparent)}}
+.pq-r .fth{width:calc(100% - 64px);max-width:360px;margin:10px 0 0 64px;border-radius:16px}
+.pq-w{display:flex;align-items:center;gap:14px;width:100%;margin:0 0 14px;padding:14px 16px 14px 14px;border:0;border-radius:26px;background:linear-gradient(130deg,color-mix(in srgb,var(--sun) 42%,var(--card)),color-mix(in srgb,var(--sun) 18%,var(--card)));box-shadow:var(--sh);color:var(--ink);text-align:left}.pq-w>i{flex:none;display:grid;place-items:center;width:46px;height:46px;border-radius:15px;background:#ffc83a;color:#2b1c02}.pq-w>i svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.pq-w>span{flex:1}.pq-w b{display:block;font-size:17px;font-weight:800;line-height:1.2}.pq-w small{display:block;margin-top:2px;font-size:14.500px;line-height:1.35}.pq-w>u{flex:none;padding:9px 15px;border-radius:999px;background:var(--ink);color:var(--bg);font-size:15px;font-weight:700;text-decoration:none}
+@media(max-width:350px){.pq-w>i{display:none}.pq-w{padding-left:18px}.pq-e{grid-template-columns:46px minmax(0,1fr) 36px;gap:11px}.pq-t{width:46px}.pq-c{margin-left:57px}.pq-e>i{width:36px;height:36px}}
+.pn-ft p{margin:0;padding:22px 16px 66px;background:var(--bg);color:var(--mute);font-size:15px}.mbox .pn-ft p{color:var(--mute)}
+.pq-m{display:block;width:100%;min-height:50px;margin:0 0 14px;border:0;border-radius:999px;background:color-mix(in srgb,var(--sun) 26%,var(--card));color:var(--ink);font:700 16px Outfit,sans-serif}
+#se-reg:not(:has(.se-rg)) .lbl{margin:0 0 12px}#se-radd{margin-top:14px}
+html.kb .modal.on .mbox.pn{height:calc(var(--vh) - 8px);overflow:hidden}html.kb .pn-p{padding:8px 18px}html.kb .pn-p :is(p,.pn-dp){display:none}html.kb .pn-p .btn{min-height:48px}
 </style>
 </body>
 </html>

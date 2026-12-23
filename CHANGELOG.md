@@ -2,6 +2,18 @@
 
 Registro das mudanças já publicadas, por data. O guia de trabalho fica em `CLAUDE.md`; aqui fica o que já foi feito, para consulta. Cada nova publicação com mudança visível acrescenta uma entrada aqui e um item em `NOVIDADES` no index.html.
 
+## Atualização de 23/12/2026 (registrar pregação), sem mudança no Firestore
+
+- O Roger pediu sugestões para a janela, viu a prévia e aprovou os sete itens, mais as duas decisões abaixo.
+- Janela nova que sobe de baixo, com o púlpito na cor do sermão e Salvar sempre à vista dizendo o que falta. Sermão por cartões, dia, igreja e culto com um toque; o resto em Mais detalhes.
+- Editar pregação (antes só dava para excluir): tocar no registro. Nome de igreja ou culto parecido com um já usado pergunta se é o mesmo.
+- Um registro só: antes, o modo pregação gravava só dentro do sermão e a aba Pregações só na aba, e as contagens não batiam. Agora a janela abre preenchida ao encerrar o cronômetro, com Completar depois e Foi só um ensaio. Os registros antigos foram juntados: mesma data e mesma mensagem viram um; os outros entram na aba para completar.
+- XP: 20 por pregação só depois de completa (mensagem, igreja e culto). Pregações de dezembro completadas em 2027 não dão XP.
+- Corrigido: o título do formulário e o X ficavam escondidos atrás da barra do Púlpito; era possível registrar pregação com data futura.
+- Saíram o formulário antigo, o campo de minutos em Vezes que preguei e os estilos sem uso.
+- Testado no navegador simulado de 320 a 1100 px, claro e escuro, com teclado simulado, virada para 2027 e reabertura. Falta conferir no iPhone.
+- Novidade `n20261223rp`.
+
 ## Atualização de 23/12/2026 (livros da Bíblia na estante e objetos para ganhar), sem mudança no Firestore
 
 - Ideia do Roger: quem lê poucos livros no ano deixaria a estante sem uso. Agora cada livro da Bíblia concluído no plano entra na estante, na parte de cima; os livros da pessoa (Meus livros, status Lido) ficam na parte de baixo. Cada parte tem a sua placa, começa com uma prateleira e ganha outra quando enche. O próximo livro da Bíblia aparece tracejado e vai enchendo com os capítulos lidos.
