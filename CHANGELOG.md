@@ -2,6 +2,16 @@
 
 Registro das mudanças já publicadas, por data. O guia de trabalho fica em `CLAUDE.md`; aqui fica o que já foi feito, para consulta. Cada nova publicação com mudança visível acrescenta uma entrada aqui e um item em `NOVIDADES` no index.html.
 
+## Atualização de 23/12/2026 (Minha estante, suporte e Configurações), sem mudança no Firestore
+
+- Terceira parte do visual novo das telas que faltavam, aprovada pelo Roger nas prévias.
+- Pedido dele: trocar o vitral com a cruz por outra decoração. Entrou a harpa de Davi (`harpa`, na parede, liberada com 10 livros; dez cordas, como o saltério de Sl 33:2). Quem já tinha o vitral recebe a harpa no mesmo lugar (`estTr`).
+- Minha estante: livros, páginas e prateleiras em um cartão, botões em cápsula e as seis decorações de prêmio à vista (`.te-g`; tocar em uma fechada diz quantos livros faltam). A cena não mudou.
+- Fale com o suporte: convite no alto (`.su-h`), tipos com ícone cheio e mensagens enviadas em um cartão só, com pergunta e resposta em balões (`.su-b`). Continua uma resposta por mensagem.
+- Configurações: conta com foto e nome (`cfTopo`), aparência por miniaturas, frase do tamanho da letra inteira e Sair da conta em um cartão no fim. As opções são as mesmas.
+- Mesmos testes das partes anteriores. Falta conferir no iPhone.
+- Novidade `n20261223es`.
+
 ## Atualização de 23/12/2026 (Notificações e Privacidade), sem mudança no Firestore
 
 - Segunda parte do visual novo das telas que faltavam, aprovada pelo Roger nas prévias.
