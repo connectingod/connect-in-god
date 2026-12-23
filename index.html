@@ -327,10 +327,10 @@ html.blq-on,html.blq-on body{overflow:hidden}
   <!-- PLANO -->
   <section class="view" id="v-plano">
     <h2>Plano anual</h2>
-    <p class="lbl" style="margin-top:-6px">365 dias, de 1º de janeiro a 31 de dezembro de 2027. Toque no dia para ler e anotar.</p>
     <div class="months" id="p-months"></div>
-    <div class="card" id="r-box" hidden></div>
+    <div class="card pmc"><div id="p-mes"></div><div id="r-box" hidden></div></div>
     <div id="p-list"></div>
+    <p class="lbl pl-d">Toque em um dia para ler e anotar.</p>
   </section>
 
   <style>
@@ -2276,12 +2276,26 @@ function rHoje(){
 }
 const newBooks=i=>PLAN[i].filter(([b,c])=>c===1).map(([b])=>NAMES[b]);
 const item=i=>{const d=dayDate(i),r=isRead(i);const aj=ajOn(),ah=ajDiasHoje();const cl=r?'done':aj?(ah.includes(i)?'today':''):(i<TI&&i>=(S.skip||0))?'late':i===TI?'today':'';return `<div class="it ${cl}"><div class="n">${i+1}</div><button class="t" data-o="${i}"><b>${esc(label(i))}</b><span>${SEM[d.getDay()]}, ${pad(d.getDate())}/${pad(d.getMonth()+1)}${(ajOn()?ah.includes(i):i===TI)?' · hoje':''}${S.notes[i]?'<span class="note-dot">· anotação</span>':''}${newBooks(i).length?'<span class="newb">Novo livro</span>':''}</span></button><button class="chk" data-c="${i}" aria-label="${r?'Desmarcar dia '+(i+1):'Abrir a leitura do dia '+(i+1)}">${r?'✓':''}</button></div>`};
+/* 23/12/2026: mês com anel e números no alto; dias em cartões por semana (domingo a sábado); só a semana de hoje abre sozinha. No plano ajustado, a data do plano não é a de hoje: o quadrinho mostra o número do dia */
+let wkAb={};
+const CHV='<svg class="chv" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5"/></svg>';
+const anelSVG=(p,t,c='')=>`<span class="anel ${c}" style="--p:${p}"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="a" cx="50" cy="50" r="42"/><circle class="b" cx="50" cy="50" r="42" pathLength="100"/></svg><b>${t}</b></span>`;
+function diaRow(i){const d=dayDate(i),r=isRead(i),aj=ajOn(),hj=aj?ajDiasHoje().includes(i):i===TI,at=!r&&!aj&&i<TI&&i>=(S.skip||0),n=PLAN[i].length;
+  return `<div class="dy${r?' ok':''}${hj?' dj':''}${at?' at':''}"><button class="dy-b" type="button" data-o="${i}"><span class="dy-d">${aj?`<b>${i+1}</b><small>dia</small>`:`<b>${d.getDate()}</b><small>${SEM[d.getDay()].slice(0,3)}</small>`}</span><span class="dy-t"><b>${esc(label(i))}</b><small>${hj?'<u>Hoje</u>':at?'<u>Atrasada</u>':''}${aj?'':`Dia ${i+1} · `}${n} ${n===1?'capítulo':'capítulos'}</small>${newBooks(i).length||(S.notes[i]||'').trim()?`<span class="dy-g">${newBooks(i).length?'<i>Novo livro</i>':''}${(S.notes[i]||'').trim()?'<i class="n">Anotação</i>':''}</span>`:''}</span></button><button class="dy-c" type="button" data-c="${i}" aria-label="${r?'Desmarcar dia '+(i+1):'Abrir a leitura do dia '+(i+1)}">${r?'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12.5l4 4 8-9"/></svg>':hj?'<em>Ler</em>':'<i></i>'}</button></div>`}
 function rPlano(){
-  $('p-months').innerHTML=MESES.map((m,i)=>`<button class="${i===pm?'on':''}" data-m="${i}">${m}</button>`).join('');
+  const nr=MESES.map(()=>[0,0]);for(let i=0;i<DAYS;i++){const m=dayDate(i).getMonth();nr[m][1]++;if(isRead(i))nr[m][0]++}
+  const pmo=$('p-months'),sl=pmo.scrollLeft;
+  pmo.innerHTML=MESES.map((m,i)=>`<button class="${i===pm?'on':''}${nr[i][0]===nr[i][1]?' ok':''}" data-m="${i}" aria-label="${m}, ${nr[i][0]} de ${nr[i][1]} leituras">${m.slice(0,3)}<span class="bf"><i style="width:${Math.round(nr[i][0]/nr[i][1]*100)}%"></i></span></button>`).join('');
+  pmo.scrollLeft=sl;const on=pmo.querySelector('.on'),A=pmo.getBoundingClientRect(),B=on.getBoundingClientRect();if(A.width&&(B.left<A.left||B.right>A.right-36))pmo.scrollLeft+=B.left+B.width/2-A.left-A.width/2;
   const ids=[];for(let i=0;i<DAYS;i++)if(dayDate(i).getMonth()===pm)ids.push(i);
-  const lid=ids.filter(i=>isRead(i)).length,pc=ids.length?Math.round(lid/ids.length*100):0;
-  $('p-list').innerHTML=`<div class="pm-h"><div><b>${MESES[pm]}</b><span>${lid} de ${ids.length} leituras</span></div><em>${pc}%</em></div><div class="bar pm-bar"><i style="width:${pc}%"></i></div>`+ids.map(item).join('');
+  const lid=nr[pm][0],pc=Math.round(lid/ids.length*100),aj=ajOn(),hoje=aj?ajDiasHoje():[TI],atr=aj?0:ids.filter(i=>!isRead(i)&&i<TI&&i>=(S.skip||0)).length;
+  $('p-mes').innerHTML=`<div class="pm-t">${anelSVG(pc,pc+'%','ok')}<div><h3>${MESES[pm]}</h3><p>${lid} de ${ids.length} leituras</p>${atr?`<span class="pm-a">${atr===1?'1 atrasada':atr+' atrasadas'}</span>`:lid===ids.length?'<span class="pm-a ok">Mês completo</span>':''}</div></div>`;
+  const W=[];ids.forEach(i=>{if(!W.length||dayDate(i).getDay()===0)W.push([]);W.at(-1).push(i)});
+  const mes=MESES[pm].toLowerCase(),fut=!aj&&ids[0]>TI,k1=W.findIndex(w=>!w.every(isRead)),tem=W.some(w=>w.some(i=>hoje.includes(i)));
+  $('p-list').innerHTML=W.map((w,k)=>{const key=pm+'-'+k,cur=w.some(i=>hoje.includes(i)),n=w.filter(isRead).length,at=aj?0:w.filter(i=>!isRead(i)&&i<TI&&i>=(S.skip||0)).length,ab=key in wkAb?wkAb[key]:cur||((fut||aj)&&!tem&&k===k1),a=dayDate(w[0]).getDate(),b=dayDate(w.at(-1)).getDate(),dn=x=>x===1?'1º':x;
+    return `<div class="card wk${cur?' cur':''}"><button class="wk-h" type="button" data-wk="${key}" aria-expanded="${ab}"><span class="wk-t"><b>${a===b?`${dn(a)} de ${mes}`:`${dn(a)} a ${b} de ${mes}`}</b><small>${cur?(aj?'Leitura de hoje · ':'Esta semana · '):''}${n===w.length?(n===1?'Lida':'Completa'):w.length===1?'Não lida':`${n} de ${w.length} lidas`}${at?` · <u>${at===1?'1 atrasada':at+' atrasadas'}</u>`:''}</small></span><span class="wk-d" aria-hidden="true">${w.map(i=>`<i class="${isRead(i)?'ok':hoje.includes(i)?'dj':!aj&&i<TI&&i>=(S.skip||0)?'at':''}"></i>`).join('')}</span>${CHV}</button>${ab?`<div class="wk-l">${w.map(diaRow).join('')}</div>`:''}</div>`}).join('');
 }
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-wk]');if(!b)return;wkAb[b.dataset.wk]=b.getAttribute('aria-expanded')!=='true';rPlano()});
 let lAdd=-1;
 let openM=new Set([Math.max(0,Math.min(11,now0().getFullYear()===2027?now0().getMonth():0))]);
 function rLivros(){
@@ -2550,7 +2564,7 @@ let tbK=null;function tbPos(k){const i=TABS.findIndex(t=>t[0]===k),p=$('tb-p');i
   document.querySelectorAll('#tabs button').forEach(b=>{const on=b.dataset.v===k;if(on)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');b.classList.toggle('go',on&&tbK!==null&&k!==tbK)});tbK=k}
 let curV='hoje',menuFrom='hoje',cfgFrom='mais';
 const SUBV=['notas','livros','est','rec','vsal','rtano','pulpito','obj','busca','grifos','ilus','pvl','lembrete','cartas','sug','admsg','adpo','adm','ler','priv'],backFrom={};let navBk=false;
-const show=k=>{if(SUBV.includes(k)&&curV!==k&&!navBk)backFrom[k]=curV;if(k!=='lembrete'){const sk=document.getElementById('cal-skip');if(sk)sk.hidden=true}if(!navBk&&k==='mais'&&curV!=='mais'&&curV!=='cfg')menuFrom=curV;if(!navBk&&k==='cfg'&&curV!=='cfg')cfgFrom=curV;if(k==='nov'&&curV!=='nov')nvFrom=curV;curV=k;if(k==='ler')rLer();if(k==='ilus')rIlus();if(k==='pvl')rPvl();if(k==='rec')rRec();if(k==='est')rEst();if(k==='vsal')rVsal();if(k==='rtano')rRtAno();if(k==='cartas')rCartas();if(k==='lembrete')lbNoite();if(k==='notas')rNotas();if(k==='nov')rNov();if(k==='sug'){rSug();sgFetch(true)}if(k==='admsg')loadMsg();if(k==='adpo')loadPo();if(k==='adm')loadAdm();else if(/painel/i.test(location.hash)){try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}const tk=['notas','nov','livros','est','rec','vsal','rtano','pulpito','obj','busca','grifos','ilus','pvl','lembrete','adm','cartas','sug','admsg','adpo','ler','priv','cfg'].includes(k)?((k==='cfg'&&cfgFrom==='perfil')||k==='vsal'||k==='rtano'?'perfil':'mais'):k;$('mn').classList.toggle('on',k==='mais');$('nv').classList.toggle('on',k==='nov');document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+k));document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.v===tk));tbPos(tk);if(k==='conq')try{rConq()}catch(e){}window.scrollTo(0,0)};
+const show=k=>{if(SUBV.includes(k)&&curV!==k&&!navBk)backFrom[k]=curV;if(k!=='lembrete'){const sk=document.getElementById('cal-skip');if(sk)sk.hidden=true}if(!navBk&&k==='mais'&&curV!=='mais'&&curV!=='cfg')menuFrom=curV;if(!navBk&&k==='cfg'&&curV!=='cfg')cfgFrom=curV;if(k==='nov'&&curV!=='nov')nvFrom=curV;curV=k;if(k==='ler')rLer();if(k==='ilus')rIlus();if(k==='pvl')rPvl();if(k==='rec')rRec();if(k==='est')rEst();if(k==='vsal')rVsal();if(k==='rtano')rRtAno();if(k==='cartas')rCartas();if(k==='lembrete')lbNoite();if(k==='notas')rNotas();if(k==='nov')rNov();if(k==='sug'){rSug();sgFetch(true)}if(k==='admsg')loadMsg();if(k==='adpo')loadPo();if(k==='adm')loadAdm();else if(/painel/i.test(location.hash)){try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}const tk=['notas','nov','livros','est','rec','vsal','rtano','pulpito','obj','busca','grifos','ilus','pvl','lembrete','adm','cartas','sug','admsg','adpo','ler','priv','cfg'].includes(k)?((k==='cfg'&&cfgFrom==='perfil')||k==='vsal'||k==='rtano'?'perfil':'mais'):k;$('mn').classList.toggle('on',k==='mais');$('nv').classList.toggle('on',k==='nov');document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+k));document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.v===tk));tbPos(tk);if(k==='conq')try{rConq()}catch(e){}if(k==='plano')rPlano();window.scrollTo(0,0)};
 const MAIS_IC={pvl:'<rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="M10 9.2v5.6l4.8-2.8z"/>',notas:'<path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/>',perfil:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',obj:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',cartas:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',livros:'<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/>',pulpito:'<rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4M8 22h8"/>',ler:'<path d="M2 5h6a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2z"/><path d="M22 5h-6a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h7z"/>',ilus:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 16l5-5 4 4 3-3 6 6"/><circle cx="15.5" cy="8.5" r="1.5"/>',busca:'<circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/>',grifos:'<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>',lembrete:'<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/>',tour:'<circle cx="12" cy="12" r="9"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01"/>',priv:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><rect x="9.5" y="11" width="5" height="4" rx="1"/><path d="M10.5 11V9.5a1.5 1.5 0 0 1 3 0V11"/>',sug:'<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',adm:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6.5 6.5 0 0 1 3.5 6"/>'};
 document.querySelectorAll('#v-mais .srm,#v-cfg .srm').forEach(b=>{const k=b.id==='tour-again'?'tour':b.dataset.go,p=MAIS_IC[k];if(!p)return;const sv=(c,d)=>`<svg class="${c}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;b.innerHTML=sv('mi',p)+'<span class="mt">'+b.innerHTML+'</span>'+sv('mc','<path d="M9 6l6 6-6 6"/>');b.classList.add('wi')});
 $('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(b.dataset.v)});
@@ -4271,13 +4285,16 @@ const rtFim=m=>{const n=now0();return n.getFullYear()>2027||(n.getFullYear()===2
 const rtAberto=m=>{const n=now0();return n.getFullYear()>2027||(n.getFullYear()===2027&&n.getMonth()>=m)};
 function retroGet(m){S.retro=S.retro||{};if(rtFim(m)){if(!S.retro[m]){S.retro[m]={...retroData(m),salvo:todayS};save('progress',300)}return S.retro[m]}return retroData(m)}
 function rtFixa(){if(!booted)return setTimeout(rtFixa,3000);for(let m=0;m<12;m++)if(rtFim(m))retroGet(m)}
+let rtTd=false;
+const rtNum=([l,v,k])=>`<div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${RT_IC[k]}"/></svg><b>${v}</b><span>${l==='Livros da Bíblia concluídos'?'Livros da Bíblia':l}</span></div>`;
 function rRetro(){
   const n=now0(),e=$('r-box');rm=pm;
   const aberto=n.getFullYear()>2027||(n.getFullYear()===2027&&n.getMonth()>=rm);
   if(!aberto){e.hidden=true;e.innerHTML='';return}
-  const d=retroGet(rm),emCurso=n.getFullYear()===2027&&n.getMonth()===rm;
-  e.hidden=false;
-  e.innerHTML=`<h3>Meu ${MESES[rm].toLowerCase()} com Deus</h3>${emCurso?'<p class="lbl" style="margin:2px 0 0">Mês em andamento: os números vão crescendo até o fim do mês.</p>':''}<div class="rgrid">${retroStats(d).map(([l,v])=>`<div><b>${v}</b><span>${l}</span></div>`).join('')}</div><button class="btn hot" id="r-card">Criar imagem da retrospectiva</button>`;
+  const L=retroStats(retroGet(rm)).filter(x=>x[2]!=='cal'),R=L.slice(3);
+  e.hidden=!L.length;
+  e.innerHTML=L.length?`<div class="rn" style="--n:${Math.min(3,L.length)}">${L.slice(0,3).map(rtNum).join('')}</div>${R.length&&rtTd?`<div class="rn mais">${R.map(rtNum).join('')}</div>`:''}<div class="rn-b">${R.length?`<button type="button" class="btn sv" id="r-mais" aria-expanded="${rtTd}">${rtTd?'Ver menos':'Ver tudo'}</button>`:''}<button type="button" class="btn sv im" id="r-card">Criar imagem do mês</button></div>`:'';
+  const b=$('r-mais');if(b)b.onclick=()=>{rtTd=!rtTd;rRetro()};
 }
 function rRetroHoje(){
   const n=now0(),e=$('h-retro');
@@ -4670,6 +4687,7 @@ $('nt-l').addEventListener('keydown',e=>{const b=e.target.closest('.ax-it');if(b
 /* ---------- novidades (sininho) ---------- */
 // Para avisar algo novo: acrescente no topo desta lista e publique. id único; tipo 'att' (atualização) ou 'aviso'.
 const NOVIDADES=[
+  {id:'n20261223pl',d:'2026-12-23',tipo:'att',t:'Plano de cara nova',l:['Os dias agora ficam agrupados por semana. A semana de hoje já vem aberta, e as outras abrem com um toque.','Cada mês mostra quanto você já leu. O mês escolhido traz o anel de progresso e seus números. Toque em Ver tudo para ver os outros ou em Criar imagem do mês para compartilhar.','A leitura de hoje tem um botão Ler, e as atrasadas aparecem em vermelho.']},
   {id:'n20261223pb',d:'2026-12-23',tipo:'att',t:'Perfil e barra de baixo de cara nova',l:['Meu perfil: seu personagem favorito aparece em pé na capa, ao lado da sua foto. Toque nele para ver em 3D. Logo abaixo ficam seu nível, quanto falta para o próximo e seus números.','Para mudar foto, fundo, nome, personagem ou data do batismo, toque em Editar perfil, ao lado da foto.','Barra de baixo: ícones novos e um botão laranja que desliza até a aba aberta.']},
   {id:'n20261223f3',d:'2026-12-23',tipo:'att',t:'Filtro para as ilustrações em 3D',l:['Na Bíblia ilustrada, o filtro Em 3D reúne as 22 ilustrações que podem ser vistas em 3D, separadas por parte da Bíblia. Nesse filtro, um toque já abre em 3D.','Em todas as listas, o selo 3D mostra quais ilustrações têm essa versão.']},
   {id:'n20261223tv',d:'2026-12-23',tipo:'att',t:'Três versículos corrigidos na Bíblia Livre',l:['Levítico 8:31: Moisés mandou cozinhar a carne, e o texto dizia "Comei". Agora diz "Cozei".','Mateus 22:7: faltava dizer que o rei ficou irado ao ouvir a notícia.','Lucas 11:36: a frase voltou a ter o "se", como no texto grego.']},
@@ -5421,7 +5439,7 @@ $('o-list').addEventListener('click',e=>{const b=e.target.closest('button');if(!
 /* ---------- modo de teste e cópia de segurança ---------- */
 {let tx=false;try{tx=localStorage.getItem('cig-testb-x')==='1'}catch(e){}$('h-test').hidden=TI>=0||tx;$('h-test-x').onclick=()=>{$('h-test').hidden=true;try{localStorage.setItem('cig-testb-x','1')}catch(e){}}}
 /* ---------- atualização automática ---------- */
-const APP_V='20261223085815';
+const APP_V='20261223094605';
 async function checkUpd(){
   if(APP_V==='dev'||!/^https?:/.test(location.protocol))return;
   try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const {v}=await r.json();
@@ -5852,8 +5870,6 @@ window.dispatchEvent(new Event('fbx'));
 body::after{content:"";position:fixed;left:0;right:0;bottom:0;height:calc(84px + env(safe-area-inset-bottom,0px));background:linear-gradient(to bottom,color-mix(in srgb,var(--bg) 0%,transparent),var(--bg) 72%);pointer-events:none;z-index:4}
 /* Plano */
 .months{-webkit-mask-image:linear-gradient(to right,#000 86%,transparent);mask-image:linear-gradient(to right,#000 86%,transparent);padding-right:30px}.months button{border-width:1px}
-.pm-h{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin:2px 2px 0}.pm-h b{display:block;font-size:19px;font-weight:800;letter-spacing:-.01em}.pm-h span{font-size:13.5px;color:var(--mute)}.pm-h em{font-style:normal;font-weight:800;font-size:15px;color:var(--ok)}
-.pm-bar{height:6px;margin:8px 2px 14px}.pm-bar i{background:var(--ok)}
 .it{min-height:56px;padding:8px 10px;border-radius:16px;margin-bottom:6px;gap:10px}
 .it .n{width:38px;height:38px;border-radius:12px;background:color-mix(in srgb,var(--ink) 7%,transparent);color:var(--mute);font-size:14px}
 .it .t{min-height:40px;padding:2px 0}.it .t b{font-size:16px}.it .t span{font-size:13px}
@@ -6163,6 +6179,43 @@ body::after{content:"";position:fixed;left:0;right:0;bottom:0;height:calc(84px +
 #trsel-bu button{min-height:34px;padding:0 11px;font-size:13px;white-space:nowrap}
 @media(max-width:359px){#f-bu .bu-tr{flex-wrap:wrap}}
 @media(max-width:359px){.tm-g .res.tema b{font-size:13.5px}}
+</style>
+<style>
+/* visual das abas (23/12/2026, aprovado pelo Roger): cartão sem contorno com sombra leve (--sh), botão em cápsula, anel (.anel, --p de 0 a 100) e barra fina (.bf), na linguagem da barra de baixo e do Perfil. Publicado por partes: Plano primeiro */
+:root{--sh:0 1px 2px light-dark(rgba(70,30,20,.05),transparent),0 12px 28px -14px light-dark(rgba(90,40,25,.2),transparent)}
+.bf{display:block;height:8px;border-radius:9px;background:color-mix(in srgb,var(--ink) 10%,transparent);overflow:hidden}.bf i{display:block;height:100%;border-radius:9px;background:var(--hot)}
+.anel{position:relative;flex:none;display:grid;place-items:center;width:84px;height:84px;--ac:var(--hot)}.anel.ok{--ac:var(--ok)}.anel.g{--ac:var(--g)}
+.anel svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}.anel circle{fill:none;stroke-width:11}.anel .a{stroke:color-mix(in srgb,var(--ink) 9%,transparent)}
+.anel .b{stroke:var(--ac);stroke-linecap:round;stroke-dasharray:var(--p,0) 200;opacity:min(1,var(--p,0))}
+.anel>b{position:relative;font:800 20px/1 Outfit,sans-serif;letter-spacing:-.02em}
+.chv{flex:none;width:22px;height:22px;fill:none;stroke:var(--mute);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s}[aria-expanded=true]>.chv{transform:rotate(180deg)}
+/* Plano: meses com o quanto já foi lido, cartão do mês (.pmc) e um cartão por semana (.wk) */
+#v-plano .card{border:0;border-radius:26px;box-shadow:var(--sh)}#v-plano .btn{border-radius:999px}
+.dy-d{flex:none;display:grid;place-content:center;justify-items:center;width:46px;height:50px;border-radius:15px;background:color-mix(in srgb,var(--ink) 6%,transparent);line-height:1}
+.dy-d b{font:800 19px/1 Outfit,sans-serif;letter-spacing:-.02em}.dy-d small{margin-top:3px;font-size:12px;font-weight:600;color:var(--mute)}
+#v-plano .months{-webkit-mask-image:linear-gradient(to right,#000 90%,transparent);mask-image:linear-gradient(to right,#000 90%,transparent);gap:8px;margin:0 -16px 10px 0;padding:6px 40px 10px 0;scrollbar-width:none}#v-plano .months::-webkit-scrollbar{display:none}
+#v-plano .months button{position:relative;overflow:hidden;width:62px;min-height:54px;padding:0 11px;border:0;border-radius:18px;background:var(--card);box-shadow:var(--sh);font:700 15px/1 Outfit,sans-serif;color:var(--ink)}
+#v-plano .months .bf{height:5px;margin-top:8px}#v-plano .months .bf i{background:var(--ok)}
+#v-plano .months button.on{background:linear-gradient(150deg,#ff7a52,#ff4c2e);color:#fff;box-shadow:0 9px 18px -8px rgba(255,76,46,.8)}#v-plano .months .on::after{content:"";position:absolute;right:-9px;top:-9px;width:24px;height:24px;border-radius:50%;background:var(--sun)}
+#v-plano .months .on .bf{background:rgba(255,255,255,.35)}#v-plano .months .on .bf i{background:#fff}
+#v-plano .pmc{padding:18px}.pm-t{display:flex;align-items:center;gap:16px}.pm-t h3{font-size:23px;font-weight:800;letter-spacing:-.015em}.pm-t p{margin:3px 0 0;font-size:15.5px;color:var(--mute)}
+.pm-a{display:inline-block;margin-top:8px;padding:4px 11px;border-radius:999px;font-size:13.5px;font-weight:700;background:color-mix(in srgb,var(--late) 12%,transparent);color:light-dark(#c22f34,#ff9a9d)}.pm-a.ok{background:color-mix(in srgb,var(--ok) 14%,transparent);color:light-dark(#0b7a50,var(--ok))}
+.rn{display:grid;grid-template-columns:repeat(var(--n,3),minmax(0,1fr));margin:18px -6px 0;padding-top:16px;border-top:1px solid var(--line)}.rn>div{padding:0 6px;text-align:center}.rn>div:nth-child(3n+2),.rn>div:nth-child(3n){border-left:1px solid var(--line)}
+.rn svg{display:block;width:22px;height:22px;margin:0 auto 5px;fill:none;stroke:var(--hot);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}.rn b{display:block;font:800 21px/1.1 Outfit,sans-serif;letter-spacing:-.015em;white-space:nowrap}.rn span{display:block;margin-top:3px;font-size:13px;line-height:1.25;color:var(--mute);text-wrap:balance}
+.rn.mais{row-gap:16px}.rn-b{display:flex;gap:10px;margin-top:18px}.btn.sv{flex:1;min-height:46px;padding:0 12px;font-size:15px;white-space:nowrap;background:light-dark(#f6ece7,#352b3c);color:var(--ink)}.btn.sv.im{flex:1.5;background:light-dark(color-mix(in srgb,var(--hot) 11%,#fff),color-mix(in srgb,var(--hot) 24%,#221b27));color:light-dark(#c4361c,#ffb09f)}
+#v-plano .wk{padding:0;margin-bottom:12px;overflow:hidden}.pl-d{margin:4px 6px 0;font-size:14px}.wk-h{display:flex;align-items:center;gap:12px;width:100%;padding:15px 14px 15px 18px;border:0;background:none;color:inherit;font:inherit;text-align:left}
+.wk-t{flex:1;min-width:0}.wk-t b{display:block;font:800 17px/1.2 Outfit,sans-serif;letter-spacing:-.01em}.wk-t small{display:block;margin-top:3px;font-size:14px;line-height:1.3;color:var(--mute)}.wk-t u{text-decoration:none;font-weight:700;color:light-dark(#c22f34,#ff9a9d)}
+.wk-d{flex:none;display:flex;gap:4px}.wk-d i{width:8px;height:22px;border-radius:5px;background:color-mix(in srgb,var(--ink) 11%,transparent)}.wk-d .ok{background:var(--ok)}.wk-d .dj{background:var(--sun)}.wk-d .at{background:color-mix(in srgb,var(--late) 60%,transparent)}
+.wk-l{padding:0 8px 8px}.dy{display:flex;align-items:center;border-radius:20px}.dy+.dy{margin-top:2px}
+.dy-b{flex:1;min-width:0;display:flex;align-items:center;gap:13px;padding:8px 4px 8px 8px;border:0;background:none;color:inherit;font:inherit;text-align:left}
+.dy-t{flex:1;min-width:0}.dy-t b{display:block;font-size:16.5px;font-weight:700;line-height:1.25}.dy-t small{display:block;margin-top:1px;font-size:13.5px;color:var(--mute)}.dy-t u{text-decoration:none;font-weight:800;color:var(--ink);margin-right:7px}
+.dy-g{display:flex;gap:6px;margin-top:5px}.dy-g i{font-style:normal;font-size:12.5px;font-weight:700;padding:2px 9px;border-radius:999px;background:color-mix(in srgb,var(--sun) 34%,transparent);color:light-dark(#6d4900,var(--sun))}.dy-g .n{background:color-mix(in srgb,var(--ink) 7%,transparent);color:var(--mute)}
+.dy-c{flex:none;display:grid;place-items:center;min-width:52px;min-height:52px;padding:0 6px;border:0;background:none;color:inherit;font:inherit}.dy-c>i,.dy-c>svg{width:30px;height:30px;border-radius:50%;box-sizing:border-box}.dy-c>i{border:2px solid color-mix(in srgb,var(--ink) 18%,transparent)}.dy-c>svg{padding:5px;background:var(--ok);fill:none;stroke:light-dark(#fff,#0d2a1e);stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}
+.dy.ok .dy-t b{font-weight:600;color:var(--mute)}.dy.ok .dy-d{background:color-mix(in srgb,var(--ok) 11%,transparent);color:light-dark(#0b7a50,var(--ok))}.dy.ok .dy-d small{color:inherit}
+.dy.at .dy-d{background:color-mix(in srgb,var(--late) 12%,transparent);color:light-dark(#c22f34,#ff9a9d)}.dy.at .dy-d small,.dy.at .dy-t u{color:light-dark(#c22f34,#ff9a9d)}
+.dy.dj{background:color-mix(in srgb,var(--sun) 20%,var(--card))}.dy.dj .dy-d{background:var(--sun);color:#241a04}.dy.dj .dy-d small{color:#241a04}
+.dy-c em{display:grid;place-items:center;min-height:38px;padding:0 18px;border-radius:999px;font:700 15px Outfit,sans-serif;background:var(--hot);color:#fff}
+@media(max-width:350px){.wk-d i{width:6px}.rn b{font-size:18px}#v-plano .rn-b .btn{font-size:14px;padding:0 4px}.btn.sv.im{flex:2}}
 </style>
 </body>
 </html>

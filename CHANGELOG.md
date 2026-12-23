@@ -2,6 +2,17 @@
 
 Registro das mudanças já publicadas, por data. O guia de trabalho fica em `CLAUDE.md`; aqui fica o que já foi feito, para consulta. Cada nova publicação com mudança visível acrescenta uma entrada aqui e um item em `NOVIDADES` no index.html.
 
+## Atualização de 23/12/2026 (Plano), sem mudança no Firestore
+
+- Pedido do Roger: depois da barra e do Perfil, analisar o layout de cada aba e mostrar prévias. Ele aprovou todas e pediu para começar pelo Plano.
+- Meses em botões com o quanto já foi lido; o escolhido fica laranja com o canto amarelo, como na barra de baixo, e aparece na tela mesmo no fim do ano.
+- Cartão do mês com anel de progresso, leituras atrasadas e três números; Ver tudo mostra os outros. "Criar imagem da retrospectiva" virou "Criar imagem do mês" (mesma imagem).
+- Dias agrupados por semana, de domingo a sábado, com um traço por dia. Só a semana de hoje abre sozinha. Cada dia mostra a data em destaque, o dia do plano e o número de capítulos. A leitura de hoje tem o botão Ler.
+- Com dados de março, a tela caiu de 3.216 para cerca de 1.600 pontos de altura, e a leitura de hoje subiu de 2.088 para cerca de 1.050.
+- Plano ajustado: o quadrinho mostra o número do dia do plano, porque a data do plano não é a de hoje.
+- Testado no navegador simulado em 320, 360, 375, 390, 430, 768 e 1100 px, claro e escuro, com conta nova, período de teste, 1º/1, março, fim de dezembro, atrasos e plano ajustado. As outras 23 telas ficaram iguais às de antes, ponto a ponto. Falta conferir no iPhone.
+- Novidade `n20261223pl`.
+
 ## Atualização de 23/12/2026 (três versículos da Bíblia Livre), sem mudança no Firestore
 
 - Aprovado pelo Roger, depois de reler as correções da revisão. Não são erros de digitação: mudam a redação da Bíblia Livre, por isso os três aparecem no crédito do texto, no fim da aba Conquistas.
