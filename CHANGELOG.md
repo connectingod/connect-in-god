@@ -2,6 +2,17 @@
 
 Registro das mudanças já publicadas, por data. O guia de trabalho fica em `CLAUDE.md`; aqui fica o que já foi feito, para consulta. Cada nova publicação com mudança visível acrescenta uma entrada aqui e um item em `NOVIDADES` no index.html.
 
+## Atualização de 23/12/2026 (Hoje), sem mudança no Firestore
+
+- Segunda tela do visual novo, aprovada pelo Roger nas prévias.
+- Cartão da leitura com o sol e a Bíblia do botão Hoje da barra, data e setas numa cápsula, botões Ler agora e Ouvir maiores.
+- Sequência com os sete dias da semana e o nível com barra de XP, como no Perfil. Pendentes com botão Ler no lugar do quadradinho vazio.
+- Palavra da semana com capa limpa e botão de tocar no canto; "Todos os vídeos" virou link. Recomendações de livros logo abaixo, no cartão verde. Com os dois vídeos por ver, a tela fica 5% mais longa que antes.
+- Versículo do dia no amarelo do ícone, sem a textura, com "Criar card" ao lado da referência. Meu 2027 com anel e o selo do livro atual. Carta para mim com o envelope de papel e o lacre.
+- A ordem dos cartões não mudou. O cartão do jejum em andamento muda junto com a aba Jejum.
+- Testado no navegador simulado em 18 situações (período de teste, 1º/1, retrospectiva, vidas em risco, em uso e em recuperação, muitas atrasadas, plano ajustado, dia lido, cartas, jejum em andamento, KJA, pedido de oração e fim do ano), em 320 e 390 px, claro e escuro. As outras 23 telas ficaram iguais às de antes, ponto a ponto. Falta conferir no iPhone.
+- Novidade `n20261223hj`.
+
 ## Atualização de 23/12/2026 (Plano), sem mudança no Firestore
 
 - Pedido do Roger: depois da barra e do Perfil, analisar o layout de cada aba e mostrar prévias. Ele aprovou todas e pediu para começar pelo Plano.
