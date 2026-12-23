@@ -2,6 +2,16 @@
 
 Registro das mudanças já publicadas, por data. O guia de trabalho fica em `CLAUDE.md`; aqui fica o que já foi feito, para consulta. Cada nova publicação com mudança visível acrescenta uma entrada aqui e um item em `NOVIDADES` no index.html.
 
+## Atualização de 23/12/2026 (Conquistas), sem mudança no Firestore
+
+- Terceira tela do visual novo, aprovada pelo Roger nas prévias.
+- Cartão do nível inteiro na cor do nível, com o canto amarelo do ícone; vidas, Meu XP e Todos os níveis dentro dele. Os nove números foram para um cartão só, cada um com o seu ícone; o que está em zero fica cinza.
+- Conquistas de sequência e de livros em medalhas redondas: douradas as conquistadas, com contorno laranja a próxima, cinza as que faltam. A próxima meta fica no alto do mesmo cartão.
+- Selos em dois cartões, Antigo e Novo Testamento. Cada divisão tem um anel com os selos já ganhos (ou o selo da divisão, quando completa) e abre com um toque. As que ainda não começaram vêm fechadas (decisão do Roger; antes todas vinham abertas).
+- Nada mudou nas regras de XP, níveis, vidas, medalhas e selos.
+- Testado no navegador simulado nos 12 níveis, com conta nova, período de teste, conquistas novas e tudo completo, de 320 a 1100 px, claro e escuro, e com o celular deitado. As outras 23 telas ficaram iguais às de antes, ponto a ponto. Falta conferir no iPhone.
+- Novidade `n20261223cq`.
+
 ## Atualização de 23/12/2026 (Hoje), sem mudança no Firestore
 
 - Segunda tela do visual novo, aprovada pelo Roger nas prévias.
