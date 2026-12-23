@@ -2,6 +2,15 @@
 
 Registro das mudanças já publicadas, por data. O guia de trabalho fica em `CLAUDE.md`; aqui fica o que já foi feito, para consulta. Cada nova publicação com mudança visível acrescenta uma entrada aqui e um item em `NOVIDADES` no index.html.
 
+## Atualização de 23/12/2026 (revisão das duas Bíblias e filtro Em 3D), sem mudança no Firestore
+
+- Pedido do Roger: conferir as duas versões da Bíblia inteiras e corrigir os erros. Os 66 livros de cada uma passaram por dicionário, comparação com outras traduções, concordância de gênero e número, crase, contrações, maiúsculas, pontuação, espaços e pares de palavras que não aparecem em nenhum outro lugar.
+- Bíblia Livre: 834 versículos corrigidos. A maioria dos erros já vem da edição original (a de 2018 foi baixada e comparada). Exemplos: "estátua de sai" → sal (Gn 19:26), "asas de águas" → águias (Êx 19:4), "um só oração" → coração (At 4:32), "velo de lã na era" → eira (Jz 6:37), "sonho" → sono (Gn 2:21, Mt 1:24), "de onde quer que tu fores" → aonde (Rt 1:16). Também saíram restos de tradução automática ("por encima", "de onde" no lugar de "onde", "da uma parte", "o um ao outro") e os espaços em "disse -lhes".
+- King James Atualizada: 176 versículos, só defeitos evidentes de digitação ou da extração do PDF (nota "1" no fim do versículo, palavra partida, acento, crase, nome próprio que a própria KJA escreve certo em outro lugar). Vocabulário e estilo não foram tocados, por causa do acordo com a Abba Press. Os casos de dúvida ficaram numa lista para o Roger (documento `kja-correcoes` do projeto).
+- `BOOK_CACHE` passou para `cig-livros-v8`. Citações das ilustrações (263), dos níveis (12), do versículo do dia, das páginas em 3D e dos personagens conferidas com `books/` depois das correções.
+- Bíblia ilustrada: filtro "Em 3D" logo depois de "Todas", com a contagem, em grade de duas colunas por seção (`.ils-g`). Nesse filtro, tocar abre a ilustração e já o 3D por cima (`data-il3a`); ao fechar, fica o desenho. Selo 3D nos cards, no destaque e no botão da leitura (`il3sel`, `il3tem`, `IC3D`). Celular sem WebGL não vê o filtro nem o selo.
+- Novidades `n20261223rb` e `n20261223f3`.
+
 ## Atualização de 23/12/2026 (personagens favoritos em 3D), sem mudança no Firestore
 
 - Pedido do Roger: os 39 personagens esculpidos entraram no app. O desenho antigo (`persSVG`, `PERS_IT`) saiu.
