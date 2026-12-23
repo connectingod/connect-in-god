@@ -2,6 +2,17 @@
 
 Registro das mudanças já publicadas, por data. O guia de trabalho fica em `CLAUDE.md`; aqui fica o que já foi feito, para consulta. Cada nova publicação com mudança visível acrescenta uma entrada aqui e um item em `NOVIDADES` no index.html.
 
+## Atualização de 23/12/2026 (arrumar objetos da estante), sem mudança no Firestore
+
+- Pedido do Roger: a pessoa escolhe onde fica cada objeto. Antes, o app punha os objetos nas pontas das prateleiras, uma de cada lado, e os do começo da fileira separavam os livros.
+- Tela nova Arrumar objetos: tocar no objeto e no lugar, ou arrastar. Lugares: entre dois livros, cantos e meio do espaço livre de cada prateleira, e três posições na mesa e em cima da estante.
+- O objeto fica preso ao lugar escolhido, mesmo quando entram livros novos. Quem já tinha objetos nas prateleiras passa a vê-los no canto direito até escolher.
+- Objeto não abre mais prateleira vazia sozinho. O limite continua sendo um objeto por prateleira, na soma, mas a pessoa pode pôr mais de um na mesma.
+- O aviso de prêmio ganhou um botão só, Escolher o lugar. A aba Decoração perdeu o seletor Mesa, Em cima e Prateleira.
+- Corrigido: duas novidades do sininho tinham o mesmo código (`n20261223ob`); a dos 16 objetos passou a `n20261223bj`.
+- Testado no navegador simulado de 320 a 1024 px, claro e escuro, com toque e arraste, virada para 2027, imagem de compartilhar e milhares de arrumações sorteadas. Falta conferir no iPhone.
+- Novidade `n20261223ao`.
+
 ## Atualização de 23/12/2026 (registrar pregação), sem mudança no Firestore
 
 - O Roger pediu sugestões para a janela, viu a prévia e aprovou os sete itens, mais as duas decisões abaixo.
