@@ -2,6 +2,15 @@
 
 Registro das mudanças já publicadas, por data. O guia de trabalho fica em `CLAUDE.md`; aqui fica o que já foi feito, para consulta. Cada nova publicação com mudança visível acrescenta uma entrada aqui e um item em `NOVIDADES` no index.html.
 
+## Atualização de 23/12/2026 (menu das três barrinhas), sem mudança no Firestore
+
+- Última tela do visual novo, aprovada pelo Roger nas prévias. Com ela, Plano, Hoje, Conquistas, Jejum e menu estão na linguagem da barra de baixo e do Perfil.
+- Funções em cartões de duas colunas, cada uma com a sua cor e um texto curto; lembrete, passo a passo e suporte em lista. Mesma ordem e mesmos grupos de antes. A tela ganhou o título Menu.
+- A altura caiu de 2.189 para cerca de 1.720 pontos em 390 px.
+- O Roger decidiu manter o número "maior jejum" na aba Jejum (sugestão de trocar por "neste mês", por haver menores no grupo).
+- Testado no navegador simulado de 320 a 1100 px, claro e escuro, com conta nova, período de teste e conta do administrador: os 13 itens abrem e voltam para o menu, Como usar o app, X para fechar e os cinco toques em "Criado por Roger Oliveira". As outras 23 telas ficaram iguais às de antes, ponto a ponto. Falta conferir no iPhone.
+- Novidade `n20261223mn`.
+
 ## Atualização de 23/12/2026 (Jejum), sem mudança no Firestore
 
 - Quarta tela do visual novo, aprovada pelo Roger nas prévias.
