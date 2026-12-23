@@ -457,12 +457,6 @@ html.blq-on,html.blq-on body{overflow:hidden}
   .srm{display:block;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;margin-bottom:10px;min-height:44px}
   .srm b{display:block;font-size:18px;line-height:1.25}.srm span{font-size:14px;color:var(--mute)}
   .srm.wi{display:flex;align-items:center;gap:14px}.srm.wi>.mi{flex:0 0 26px;width:26px;height:26px;color:var(--ink)}.srm.wi>.mt{display:block;flex:1;min-width:0;font-size:inherit;color:inherit}.srm.wi>.mc{flex:0 0 18px;width:18px;height:18px;color:var(--mute);opacity:.7}
-  .srm2{--c:var(--hot);display:flex;align-items:stretch;background:color-mix(in srgb,var(--c) 13%,var(--card));border:1px solid color-mix(in srgb,var(--c) 35%,var(--line));border-left:7px solid var(--c);border-radius:20px;margin-bottom:12px;overflow:hidden}
-  .srm2-m{flex:1;min-width:0;text-align:left;border:0;background:transparent;padding:16px 12px 16px 16px;color:inherit}.srm2-m b{display:block;font-size:20px;line-height:1.25;font-weight:800}
-  .srm2-m .base{display:inline-block;margin:8px 0 6px;background:var(--c);color:var(--f,#fff);border-radius:999px;padding:3px 11px;font-size:13.5px;font-weight:800}.srm2-m .rasc{margin:6px 0 2px}
-  .srm2-i{display:block;font-size:14.5px;color:var(--ink);font-weight:600}.srm2-d{display:block;font-size:12.5px;color:var(--mute);margin-top:2px}
-  .srm2-p{flex:none;align-self:center;margin-right:12px;display:flex;flex-direction:column;align-items:center;gap:2px;min-width:64px;min-height:64px;justify-content:center;border:0;border-radius:16px;background:var(--c);color:var(--f,#fff);font:800 12.5px Outfit,sans-serif}.srm2-p svg{width:22px;height:22px}
-  .srm2.ras{--c:var(--mute);background:var(--card);border-color:var(--line);border-left:7px dashed var(--line)}.srm2.ras b{color:var(--mute)}
   .se-cor{display:flex;flex-direction:column;gap:6px;font-size:14px;color:var(--mute);font-weight:500}#se-cor{display:flex;gap:10px;flex-wrap:wrap}#se-cor button{width:36px;height:36px;border-radius:50%;border:3px solid transparent;box-shadow:0 0 0 1px var(--line)}#se-cor button.on{border-color:var(--bg);box-shadow:0 0 0 3px var(--ink)}
   .srm .base{display:inline-block;margin:6px 0 4px;background:var(--soft);color:var(--hot);border-radius:999px;padding:2px 10px;font-size:13px;font-weight:700}
   .search{margin-bottom:12px}
@@ -483,12 +477,12 @@ html.blq-on,html.blq-on body{overflow:hidden}
     <h2>Púlpito</h2>
     <div class="seg"><button id="sg-s" class="on">Sermões</button><button id="sg-p">Pregações</button></div>
     <div id="a-serm">
-    <div class="card hero" style="padding:20px"><small>Preparar uma nova mensagem</small><h3 style="font-size:24px;margin:6px 0 14px">Título, texto base, tópicos e anotações em um só lugar.</h3><button class="btn w" id="s-new">Iniciar sermão</button></div>
+    <div class="card hero tp-h"><svg class="tp-d" viewBox="0 0 120 120" aria-hidden="true"><ellipse cx="60" cy="111" rx="40" ry="5" fill="#8f1f12" opacity=".28"/><path d="M34 60h52l-7 42H41z" fill="#fff1e4"/><path d="M34 60h14l3 42H41z" fill="#ffdcc4"/><rect x="32" y="101" width="56" height="9" rx="3" fill="#fff"/><path d="M24 50h72l-6 12H30z" fill="#fff"/><path d="M30 62h60l-1.500 4h-57z" fill="#f3c3a6"/><path d="M60 72v22M51.500 80h17" stroke="#f0432f" stroke-width="5" stroke-linecap="round"/><path d="M60 46C50 38 36 36 20 40V18c16-4 30-2 40 6z" fill="#fff"/><path d="M60 46c10-8 24-10 40-6V18c-16-4-30-2-40 6z" fill="#ffe9d8"/><path d="M60 24v22" stroke="#e0a98a" stroke-width="2"/><path d="M28 25.500c9-1.300 17-.3 24 3M28 32c9-1.300 17-.3 24 3M92 25.500c-9-1.300-17-.3-24 3M92 32c-9-1.300-17-.3-24 3" fill="none" stroke="#e8b79a" stroke-width="2" stroke-linecap="round"/><path d="M20 40c16-4 30-2 40 6 10-8 24-10 40-6v5c-16-4-30-2-40 6-10-8-24-10-40-6z" fill="#b8321f"/></svg><small>Preparar uma nova mensagem</small><h3>Título, texto base, tópicos e anotações em um só lugar</h3><button class="btn w" id="s-new">Iniciar sermão</button></div>
     <input class="search" id="s-q" type="search" placeholder="Buscar nos meus sermões" aria-label="Buscar nos meus sermões">
     <div id="s-list"></div>
     </div>
     <div id="a-preg" hidden>
-      <div class="cq-kpi"><div><b id="pr-n"></b><span>Pregações</span></div><div><b id="pr-j" style="color:var(--ok)"></b><span>Aceitaram Jesus</span></div><div><b id="pr-i"></b><span>Igrejas</span></div></div>
+      <div class="card j3"><div><b id="pr-n"></b><span id="pr-nl">pregações</span></div><div><b id="pr-j" style="color:var(--ok)"></b><span>aceitaram Jesus</span></div><div><b id="pr-i"></b><span id="pr-il">igrejas</span></div></div>
       <p class="lbl pr-exp" style="margin:0 0 12px;line-height:1.45">Use esta aba para guardar cada vez que você pregou: o dia, o local e a mensagem que Deus colocou no seu coração. Assim você tem o histórico do seu ministério sempre à mão.</p>
       <button type="button" class="btn hot" id="pr-open" style="width:100%;margin-bottom:14px">+ Registrar pregação</button>
       <form class="card fm" id="f-pr" hidden>
@@ -1243,7 +1237,6 @@ body.mfon .toast{bottom:calc(max(12px,env(safe-area-inset-bottom,0px)) + 134px)}
 @keyframes cqgl{0%,100%{filter:none}40%{filter:drop-shadow(0 0 10px var(--sun))}}
 @media (prefers-reduced-motion:reduce){.badge.pop,.seal.pop,.badge.pop svg,.seal.pop svg{animation:none}}
 #s-q[hidden],#pr-open[hidden]{display:none!important}#f-pr input::placeholder{color:var(--mute);opacity:.55}#f-pr[hidden]{display:none}
-.srm .rasc{display:inline-block;background:var(--sun);color:#241a04;font-size:12px;font-weight:800;border-radius:999px;padding:2px 9px;margin:4px 0 2px}
 .h-lido{display:inline-flex;align-items:center;justify-content:center;cursor:default;pointer-events:none;-webkit-user-select:none;user-select:none}.h-lido[hidden]{display:none}
 .hou{display:inline-flex;align-items:center;gap:7px}.hou svg{width:19px;height:19px}.hou[hidden]{display:none}
 .ou-avb{position:relative;padding-top:34px}.ou-avb p{margin:0 0 10px}.ou-avb .ou-avd{margin:0;font-size:14px}.ou-avx{position:absolute;top:10px;right:10px;width:44px;height:44px;border:0;border-radius:50%;background:var(--bg);color:var(--ink);display:grid;place-items:center;cursor:pointer}.ou-avx svg{width:22px;height:22px}.ou-avn{display:inline-flex;align-items:center;gap:8px;margin-top:14px;font-size:14px;color:var(--ink);cursor:pointer;min-height:44px}.ou-avn input{width:20px;height:20px;margin:0;accent-color:var(--hot)}.ou-avi{width:64px;height:64px;margin:0 auto 4px;border-radius:50%;background:var(--bg);display:grid;place-items:center;color:var(--hot)}.mbox .ou-avi svg{width:34px;height:34px}
@@ -2737,7 +2730,7 @@ function rSerm(){rPuKpi();
   $('s-q').hidden=S.sermons.length<5&&!f;
   const ord=[...S.sermons].sort((a,b)=>String(a.id).localeCompare(String(b.id))).map(z=>z.id);
   $('s-list').innerHTML=L.length?L.map(x=>{const nt=(x.tp||[]).filter(Boolean).length,ras=!(x.t||'').trim(),c=serCor(x,ord),rg=(x.reg||[]).length,sid=esc(x.id);
-    return `<div class="srm2${ras?' ras':''}"${ras?'':` style="--c:${HLC[c]};--f:${'ygo'.includes(c)?'#1d1405':'#fff'}"`}><button class="srm2-m" data-sr="${sid}"><b>${esc(x.t||'Sermão sem título')}</b>${ras?'<span class="rasc">Rascunho</span>':''}${x.b?`<span class="base">${esc(x.b)}</span>`:''}<span class="srm2-i">${ras&&!nt?'Toque para continuar':nt+' '+(nt===1?'tópico':'tópicos')}${rg?` · pregado ${rg} ${rg===1?'vez':'vezes'}`:''}</span><span class="srm2-d">Atualizado em ${fmtD(x.up||Date.now())}</span></button>${ras?'':`<button class="srm2-p" data-srp="${sid}" aria-label="Pregar ${esc(x.t)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>Pregar</button>`}</div>`}).join(''):`<div class="card"><p class="lbl" style="margin:0">${S.sermons.length?'Nenhum sermão encontrado nessa busca.':'Você ainda não criou nenhum sermão. Toque em "Iniciar sermão" para começar.'}</p></div>`;
+    return `<div class="tp-s${ras?' ras':''}"${ras?'':` style="--c:${HLC[c]};--f:${'ygo'.includes(c)?'#1d1405':'#fff'}"`}><button class="tp-b" data-sr="${sid}"><i>${ras?'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4.200L16.200 4.600a1.900 1.900 0 0 1 2.700 0l.5.5a1.900 1.900 0 0 1 0 2.700L8.200 19z"/></svg>':'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.500C9.500 4.700 6.500 4.300 3.500 5v13c3-.7 6-.3 8.500 1.500 2.500-1.800 5.500-2.200 8.500-1.500V5c-3-.7-6-.3-8.500 1.500zM12 6.500v13"/></svg>'}</i><span><b>${esc(x.t||'Sermão sem título')}</b>${ras?'<em>Rascunho</em>':x.b?`<u>${esc(x.b)}</u>`:''}<small>${ras&&!nt?'Toque para continuar':nt+' '+(nt===1?'tópico':'tópicos')}${rg?`, pregado ${rg} ${rg===1?'vez':'vezes'}`:''}</small></span></button><div class="tp-f"><small>Atualizado em ${fmtD(x.up||Date.now()).slice(0,5)}</small>${ras?'':`<button class="tp-p" data-srp="${sid}" aria-label="Pregar ${esc(x.t)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Pregar</button>`}</div></div>`}).join(''):`<div class="card"><p class="lbl" style="margin:0">${S.sermons.length?'Nenhum sermão encontrado nessa busca.':'Você ainda não criou nenhum sermão. Toque em "Iniciar sermão" para começar.'}</p></div>`;
 }
 let serId=null;
 /* cor do sermão (19/12/2026, pedido do Roger): x.cor com as 7 cores dos grifos; sem escolha, cor automática pela ordem de criação */
@@ -2823,7 +2816,11 @@ function rPreg(){rPuKpi();
   $('pr-n').textContent=S.preg.length;$('pr-j').textContent=S.preg.reduce((a,p)=>a+(+p.ac||0),0);
   $('pr-i').textContent=new Set(S.preg.map(p=>(p.igreja||'').trim().toLowerCase()).filter(Boolean)).size;
   $('pr-sl').innerHTML=S.sermons.filter(x=>x.t).map(x=>`<option value="${esc(x.t)}">`).join('');
-  $('pr-list').innerHTML=S.preg.length?[...S.preg].sort((a,b)=>(b.data||'').localeCompare(a.data||'')).map(p=>`<div class="rec"><div class="n">${+p.ac||0}<small>decisões</small></div><div><b>${esc(p.msg)}</b><span>${esc(dBR(p.data))} · ${esc(p.culto)} · ${esc(p.igreja)}${p.txt?' · '+esc(p.txt):''}${p.pub?' · '+esc(p.pub)+' pessoas':''}</span>${/^https:\/\//.test(p.link||'')?` <a href="${esc(p.link)}" target="_blank" rel="noopener">Gravação</a>`:''}${p.fo?`<button class="fth wide" data-fv="${esc(p.fo)}" data-fk="preg" data-fo="${esc(p.id)}" aria-label="Ver foto do culto"><img data-fid="${esc(p.fo)}" alt="Foto do culto"></button>`:`<label class="flnk"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 8a2 2 0 0 1 2-2h2.5l1.5-2h6l1.5 2H19a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\"/><circle cx=\"12\" cy=\"13\" r=\"3.5\"/></svg>Anexar foto do culto<input type="file" accept="image/*" data-prf="${esc(p.id)}" hidden></label>`}</div><button class="del" data-dpr="${esc(p.id)}" aria-label="Excluir pregação">×</button></div>`).join(''):'<div class="card"><p class="lbl" style="margin:0">Nenhuma pregação registrada ainda.</p></div>';
+  {const a=S.preg.length===1,b=$('pr-i').textContent==='1';$('pr-nl').textContent=a?'pregação':'pregações';$('pr-il').textContent=b?'igreja':'igrejas'}
+  document.querySelector('#a-preg .pr-exp').hidden=!!S.preg.length;
+  let ms='';const CAM='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8a2 2 0 0 1 2-2h2.500l1.500-2h6l1.500 2H19a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><circle cx="12" cy="13" r="3.500"/></svg>';
+  $('pr-list').innerHTML=S.preg.length?[...S.preg].sort((a,b)=>(b.data||'').localeCompare(a.data||'')).map(p=>{const k=(p.data||'').slice(0,4)||'0',mi=+(p.data||'').slice(5,7)-1,cab=k!==ms?`${ms?'</div>':''}<h3 class="ph-h">${k==='0'?'Sem data':'Em '+k}</h3><div class="card tp-l">`:'';ms=k;const ac=+p.ac||0;
+    return `${cab}<div class="tp-r"><span class="tp-t"><b>${+(p.data||'').slice(8)||''}</b><small>${AX_MS[mi]||''}</small></span><div><b>${esc(p.msg)}</b>${p.txt?`<u>${esc(p.txt)}</u>`:''}<span>${esc(p.culto)}, ${esc(p.igreja)}</span>${p.pub||ac?`<p>${p.pub?`<em>${esc(p.pub)} pessoas</em>`:''}${ac?`<em class="ok">${ac} ${ac===1?'decisão':'decisões'}</em>`:''}</p>`:''}${p.fo?`<button class="fth wide" data-fv="${esc(p.fo)}" data-fk="preg" data-fo="${esc(p.id)}" aria-label="Ver foto do culto"><img data-fid="${esc(p.fo)}" alt="Foto do culto"></button>`:''}<div class="tp-a">${/^https:\/\//.test(p.link||'')?`<a href="${esc(p.link)}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Gravação</a>`:''}${p.fo?'':`<label>${CAM}Foto do culto<input type="file" accept="image/*" data-prf="${esc(p.id)}" hidden></label>`}</div></div><button class="del" data-dpr="${esc(p.id)}" aria-label="Excluir pregação"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 7V4h4v3M6.5 7l1 13h9l1-13M10 11v5M14 11v5"/></svg></button></div>`}).join('')+'</div>':'<div class="card"><p class="lbl" style="margin:0">Nenhuma pregação registrada ainda.</p></div>';
   fotoHyd($('pr-list'));
 }
 const fv=id=>$(id).value.trim();
@@ -4821,6 +4818,7 @@ $('nt-l').addEventListener('keydown',e=>{const b=e.target.closest('.ax-it');if(b
 /* ---------- novidades (sininho) ---------- */
 // Para avisar algo novo: acrescente no topo desta lista e publique. id único; tipo 'att' (atualização) ou 'aviso'.
 const NOVIDADES=[
+  {id:'n20261223pu',d:'2026-12-23',tipo:'att',t:'Púlpito de cara nova',l:['Os sermões ficaram mais fáceis de ler, cada um com a sua cor.','Em Pregações, a data aparece em destaque, e público e decisões ficam separados.']},
   {id:'n20261223ob',d:'2026-12-23',tipo:'att',t:'Objetivos e Meus livros de cara nova',l:['Em Objetivos, o quanto você já alcançou fica em destaque, e o botão Novo objetivo está logo abaixo.','Em Meus livros, a sua estante aparece no alto. Toque em "Ver minha estante" para organizar e personalizar.','Só os meses com livros ficam na lista. Para adicionar em outro mês, toque no nome dele.']},
   {id:'n20261223mn',d:'2026-12-23',tipo:'att',t:'Menu de cara nova',l:['No menu das três barrinhas, cada função ganhou um cartão com a própria cor, para você achar mais rápido.','Nada saiu do lugar: anotações, objetivos, cartas, livros e Púlpito no alto; depois, tudo da Bíblia; no fim, lembrete, passo a passo e suporte.']},
   {id:'n20261223jj',d:'2026-12-23',tipo:'att',t:'Jejum de cara nova',l:['O relógio agora mostra o dia inteiro: o sol marca o meio-dia, e a lua, a meia-noite. Durante o jejum, o arco dourado vai da hora em que você começou até agora.','Seus jejuns ficam separados por mês, com o motivo em destaque.','Na tela Hoje, o cartão do jejum em andamento ganhou o mesmo visual.']},
@@ -5578,7 +5576,7 @@ $('o-list').addEventListener('click',e=>{const b=e.target.closest('button');if(!
 /* ---------- modo de teste e cópia de segurança ---------- */
 {let tx=false;try{tx=localStorage.getItem('cig-testb-x')==='1'}catch(e){}$('h-test').hidden=TI>=0||tx;$('h-test-x').onclick=()=>{$('h-test').hidden=true;try{localStorage.setItem('cig-testb-x','1')}catch(e){}}}
 /* ---------- atualização automática ---------- */
-const APP_V='20261223114725';
+const APP_V='20261223114805';
 async function checkUpd(){
   if(APP_V==='dev'||!/^https?:/.test(location.protocol))return;
   try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const {v}=await r.json();
@@ -6553,6 +6551,28 @@ body::after{content:"";position:fixed;left:0;right:0;bottom:0;height:calc(84px +
 .tl-v{flex:none;width:70px;height:92px;margin-left:auto}
 .tl-m .add-o,.tl-m form.add{margin:8px 18px 0;width:calc(100% - 36px)}.tl-m .add-o{border:0;border-radius:999px;background:rgba(29,130,112,.13);color:light-dark(#0f6a59,#6fd6c2)}
 .tl-m .del svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+/* Púlpito */
+#v-pulpito .card{border:0;border-radius:26px;box-shadow:var(--sh)}#v-pulpito .btn{border-radius:999px}
+#v-pulpito .seg{border-radius:999px;border:0;box-shadow:var(--sh)}#v-pulpito .seg button{border-radius:999px}
+#v-pulpito .card.hero.tp-h{border-radius:28px;padding:22px 20px 20px;box-shadow:0 18px 36px -18px rgba(255,90,60,.65)}
+.tp-h h3{max-width:calc(100% - 116px);margin:6px 0 18px;font:800 21px/1.24 Outfit,sans-serif;letter-spacing:-.01em;position:relative;z-index:1}.tp-h small{position:relative;z-index:1}
+.tp-d{position:absolute;right:12px;top:30px;width:112px;height:112px;z-index:1}
+.tp-s{--c:var(--hot);position:relative;margin-bottom:12px;border-radius:26px;background:linear-gradient(125deg,color-mix(in srgb,var(--c) 17%,var(--card)),var(--card) 62%);box-shadow:var(--sh);overflow:hidden}
+.tp-b{display:flex;align-items:flex-start;gap:14px;width:100%;padding:16px 18px 6px 16px;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.tp-b>i{flex:none;display:grid;place-items:center;width:50px;height:50px;border-radius:16px;background:var(--c);color:var(--f,#fff)}.tp-b>i svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.tp-b>span{flex:1;min-width:0;padding-top:2px}.tp-b b{display:block;font:800 18.5px/1.25 Outfit,sans-serif;letter-spacing:-.01em;overflow-wrap:anywhere}.tp-b u{display:block;margin-top:3px;text-decoration:none;font-size:15px;font-weight:700;color:color-mix(in srgb,var(--c) 45%,var(--ink))}.tp-b small{display:block;margin-top:4px;font-size:14px;color:var(--mute)}
+.tp-b em{display:inline-block;margin-top:6px;font-style:normal;font-size:13px;font-weight:700;padding:3px 11px;border-radius:999px;background:color-mix(in srgb,#e39a12 20%,transparent);color:light-dark(#8a5a00,#ffcf6b)}
+.tp-f{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 14px 14px 80px}.tp-f small{font-size:13.5px;line-height:1.45;color:var(--mute)}
+.tp-p{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 17px 0 13px;border:0;border-radius:999px;background:var(--c);color:var(--f,#fff);font:700 15px Outfit,sans-serif;cursor:pointer}.tp-p svg{width:18px;height:18px;fill:currentColor;stroke:none}
+.tp-s.ras{background:var(--card)}.tp-s.ras .tp-b>i{background:color-mix(in srgb,var(--ink) 9%,transparent);color:var(--mute)}.tp-s.ras .tp-b b{color:var(--mute)}
+#v-pulpito .j3{margin:0 0 14px}#v-pulpito #s-q{border:0!important;border-radius:999px;background:var(--card);box-shadow:var(--sh);padding:0 20px}
+.tp-l{padding:4px 0!important;overflow:hidden}.tp-r{position:relative;display:grid;grid-template-columns:46px minmax(0,1fr) auto;gap:14px;align-items:start;padding:14px 8px 14px 16px}.tp-r+.tp-r::before{content:"";position:absolute;left:76px;right:18px;top:0;height:1px;background:var(--line)}
+.tp-t{display:grid;place-content:center;justify-items:center;width:46px;height:52px;border-radius:15px;background:rgba(123,79,201,.14);color:light-dark(#6235b4,#c3a4f7);line-height:1}.tp-t b{font-size:20px;font-weight:800}.tp-t small{margin-top:3px;font-size:12.5px;font-weight:700}
+.tp-r>div{min-width:0}.tp-r>div>b{display:block;font:800 17.5px/1.25 Outfit,sans-serif;overflow-wrap:anywhere}.tp-r>div>u{display:block;margin-top:2px;text-decoration:none;font-size:14.5px;font-weight:600;color:light-dark(#6235b4,#c3a4f7)}.tp-r>div>span{display:block;margin-top:3px;font-size:14.5px;line-height:1.4;color:var(--mute)}
+.tp-r:has(.tp-a>*){padding-bottom:6px}.tp-r p{display:flex;flex-wrap:wrap;gap:6px;margin:9px 0 0}.tp-r em{font-style:normal;font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px;background:color-mix(in srgb,var(--ink) 7%,transparent)}.tp-r em.ok{background:color-mix(in srgb,var(--ok) 15%,transparent);color:var(--ok)}
+.tp-a{display:flex;flex-wrap:wrap;gap:0 18px;margin-top:4px}.tp-a a,.tp-a label{display:inline-flex;align-items:center;gap:6px;min-height:40px;color:var(--hot);font-weight:700;font-size:14px;text-decoration:none;cursor:pointer}.tp-a svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.tp-a a svg{fill:currentColor;stroke:none}
+.tp-r .del{width:44px;height:44px;display:grid;place-items:center;padding:0;margin-top:-6px;opacity:.6}.tp-r .del svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:359px){.tp-h h3{font-size:19px;max-width:calc(100% - 92px)}.tp-d{width:92px;height:92px;right:8px;top:50px}.tp-f{padding-left:16px}}
 </style>
 </body>
 </html>

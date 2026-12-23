@@ -2,6 +2,15 @@
 
 Registro das mudanças já publicadas, por data. O guia de trabalho fica em `CLAUDE.md`; aqui fica o que já foi feito, para consulta. Cada nova publicação com mudança visível acrescenta uma entrada aqui e um item em `NOVIDADES` no index.html.
 
+## Atualização de 23/12/2026 (Púlpito), sem mudança no Firestore
+
+- Segunda parte do visual novo das telas do menu, aprovada pelo Roger nas prévias.
+- Sermões: o cartão laranja "Iniciar sermão" continua, com um púlpito desenhado e o texto fora do círculo amarelo; a cor de cada sermão fica no ícone, no texto base e no botão Pregar, com fundo suave.
+- Pregações: números em um cartão; lista por ano, com a data em quadrinho, público e decisões em etiquetas (sem decisões, a etiqueta não aparece) e lixeira no lugar do ×. O texto que explica a aba aparece só enquanto não há pregação registrada.
+- Corrigidos: a etiqueta "Rascunho" estava sem cor; "pessoas" encostava em "Anexar foto do culto" quando a linha quebrava ali.
+- Mesmos testes da parte anterior. Falta conferir no iPhone.
+- Novidade `n20261223pu`.
+
 ## Atualização de 23/12/2026 (Objetivos e Meus livros), sem mudança no Firestore
 
 - Primeira parte do visual novo das telas do menu. O Roger aprovou todas as prévias e pediu o botão "Ver minha estante" no painel da estante.
