@@ -2,6 +2,16 @@
 
 Registro das mudanças já publicadas, por data. O guia de trabalho fica em `CLAUDE.md`; aqui fica o que já foi feito, para consulta. Cada nova publicação com mudança visível acrescenta uma entrada aqui e um item em `NOVIDADES` no index.html.
 
+## Atualização de 23/12/2026 (estante, cards, nome no perfil e passo a passo), sem mudança no Firestore
+
+- Ideias do Roger, aprovadas nas prévias com três ajustes dele: card com as cores do app no lugar da cor do mês, meta maior para o candelabro e os dois objetos também em cima da estante. A abertura do app não muda (decisão dele).
+- Estante: candelabro de ouro ao ler o Pentateuco inteiro (187 capítulos, 27/2 no plano) e leão de ouro ao ler o Antigo Testamento inteiro (929 capítulos, 13/10). Ficam na mesa ou em cima da estante (`EST_BI`, `EST_2L`). Aviso ao concluir a leitura que libera e quadro "Com a leitura da Bíblia" em Decorações para ganhar.
+- Cards (`CD_M`, `CD_F`, `cdPede`): fundos Cores do app, Amanhecer, Papel e Noite; tamanhos Story (1080 x 1920) e Feed (1080 x 1350); linhas do versículo equilibradas; endereço do app embaixo do nome. A última escolha fica em `S.prefs`. A retrospectiva e a estante usam os mesmos fundos. Saíram `drawCard`, `ACC` e `cShade`.
+- Perfil e alto das Configurações: nome escolhido no lugar do nome completo.
+- Passo a passo: o passo 6 junta Palavra da semana, Pedido de oração e Carta para mim (desenho novo `TRD.mais`); os passos 1, 5 e 7 falam do botão Aa, da estante e do suporte. Continuam 8 passos.
+- Testado no navegador simulado de 320 a 1100 px, claro e escuro. Falta conferir no iPhone.
+- Novidades `n20261223ou`, `n20261223cd` e `n20261223pn`.
+
 ## Atualização de 23/12/2026 (janelas com o teclado aberto), sem mudança no Firestore
 
 - Defeito visto pelo Roger no pedido de oração, no iPhone: com o teclado aberto, a janela não rolava até o fim. O iPhone encolhe só a parte visível da tela, e o fim da janela ficava preso atrás do teclado.
