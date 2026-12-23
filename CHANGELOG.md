@@ -2,6 +2,15 @@
 
 Registro das mudanças já publicadas, por data. O guia de trabalho fica em `CLAUDE.md`; aqui fica o que já foi feito, para consulta. Cada nova publicação com mudança visível acrescenta uma entrada aqui e um item em `NOVIDADES` no index.html.
 
+## Atualização de 23/12/2026 (ícones e lista dos níveis), sem mudança no Firestore
+
+- Primeira parte da rodada de níveis, entrada, janelas e painel, aprovada pelo Roger nas prévias.
+- Ícones (`LVN`, `lvIcon`): uma cena colorida por nível dentro da medalha, no lugar do símbolo branco (`LVG` saiu). Bronze redondo nos níveis 1 a 4, escudo de prata nos 5 a 8 e medalha de ouro com borda recortada nos 9 a 12. Símbolos que mudaram: Testemunha com o globo (At 1:8), Mensageiro com os montes (Is 52:7), Embaixador como rolo com selo e Bom soldado como capacete, para não repetir a forma do escudo. Nomes, XP, versículos e cores iguais.
+- Lista dos níveis (`#lvs`, `.nl`): nível da pessoa no alto (`#lvs-e`), grupos Bronze, Prata e Ouro, níveis que faltam com um pouco da cor e tabela de XP em linhas. Continua abrindo no nível da pessoa. O botão Fechar virou o X do alto.
+- Regras comuns das janelas: cabeçalho claro, X igual em todas (`.x`), botões em cápsula, cartões sem contorno e janelas que sobem de baixo (`.fj-b`). As partes seguintes acertam o conteúdo de cada uma.
+- Testado no navegador simulado de 320 a 1100 px, claro e escuro, com os toques de cada tela. Falta conferir no iPhone.
+- Novidade `n20261223ni`.
+
 ## Atualização de 23/12/2026 (Lembrete, Recomendações, Retrospectiva e Vídeos salvos), sem mudança no Firestore
 
 - Última parte do visual novo das telas que faltavam, aprovada pelo Roger nas prévias.
