@@ -2,6 +2,16 @@
 
 Registro das mudanças já publicadas, por data. O guia de trabalho fica em `CLAUDE.md`; aqui fica o que já foi feito, para consulta. Cada nova publicação com mudança visível acrescenta uma entrada aqui e um item em `NOVIDADES` no index.html.
 
+## Atualização de 23/12/2026 (Objetivos e Meus livros), sem mudança no Firestore
+
+- Primeira parte do visual novo das telas do menu. O Roger aprovou todas as prévias e pediu o botão "Ver minha estante" no painel da estante.
+- Objetivos: resumo em cartão verde com o anel e o botão Novo objetivo (dourado quando todos foram alcançados); um cartão por situação, com linhas finas; a cor da área só no círculo e no ícone; prazo vencido em vermelho, "O prazo era fevereiro".
+- Meus livros: painel da estante com as lombadas dos livros lidos, nas cores de cada pessoa, lugares tracejados para os livros a ler e o botão "Ver minha estante". Três números em um cartão. Na lista ficam os meses com livros e o mês atual; os outros viram botões que abrem o mês já com o formulário. Livro lido não é mais riscado.
+- Em 390 px, com sete livros, Meus livros caiu de 1.709 para cerca de 1.560 pontos.
+- Saíram as regras de CSS que ficaram sem uso.
+- Testado no navegador simulado de 320 a 1100 px, claro e escuro, vazio, cheio, com textos longos, no período de teste e com a conta do administrador; todos os toques. As outras telas ficaram iguais às de antes, ponto a ponto. Falta conferir no iPhone.
+- Novidade `n20261223ob`.
+
 ## Atualização de 23/12/2026 (menu das três barrinhas), sem mudança no Firestore
 
 - Última tela do visual novo, aprovada pelo Roger nas prévias. Com ela, Plano, Hoje, Conquistas, Jejum e menu estão na linguagem da barra de baixo e do Perfil.

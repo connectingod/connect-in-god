@@ -335,10 +335,6 @@ html.blq-on,html.blq-on body{overflow:hidden}
   </section>
 
   <style>
-  .mcard summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:10px;cursor:pointer;min-height:44px}
-  .mcard summary::-webkit-details-marker{display:none}
-  .mcard summary::after{content:"+";font-size:24px;font-weight:700;color:var(--hot)}
-  .mcard[open] summary::after{content:"–"}
   .cq-hero{--lc:var(--hot);--lc2:var(--lc);border-radius:24px;padding:18px;background:radial-gradient(120% 70% at 15% 0%,light-dark(color-mix(in srgb,var(--lc) 22%,transparent),color-mix(in srgb,var(--lc) 42%,transparent)),transparent 70%),var(--card);border-color:color-mix(in srgb,var(--lc) 35%,var(--line))}
 /* cartão Seu nível (20/12/2026, pedido do Roger) */
 .lv2-hd{display:flex;gap:16px;align-items:center}
@@ -368,7 +364,6 @@ html.blq-on,html.blq-on body{overflow:hidden}
 .vdband{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;text-align:left;font:inherit;color:inherit;cursor:pointer;padding:14px 18px;margin:0 0 6px}.vdb-l{display:flex;flex-direction:column;gap:2px}.vdb-l b{font-size:20px;font-weight:800;letter-spacing:-.02em}.vdb-l small{font-size:13px;color:var(--mute)}.vdb-h{display:flex;gap:6px;flex:none}.vdb-h svg{width:30px;height:30px;display:block}
 .cjump{position:sticky;top:0;z-index:5;display:flex;gap:8px;overflow-x:auto;padding:8px 0 10px;margin:-4px 0 8px;background:var(--bg)}.cjump button{flex:none;border:2px solid var(--line);background:var(--card);border-radius:999px;min-height:38px;padding:0 14px;font-weight:700;font-size:14px}.cjump button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
   #c-lvl,#sec-seq,#sec-mil,#sec-selos{scroll-margin-top:64px}
-  .mcard:not([open]){padding:12px 16px;margin-bottom:8px}.mcard:not([open]) summary{min-height:36px}.mcard:not([open]) h3{font-size:16px}.mres{font-size:13px;color:var(--mute);font-weight:600;margin-left:auto;margin-right:4px}
   .cnt{background:var(--soft);color:var(--hot);border-radius:999px;padding:2px 10px;font-size:13px;font-weight:700;margin-left:8px}
   .bk{display:grid;grid-template-columns:minmax(0,1fr) auto 44px;gap:8px;align-items:center;border-top:1px solid var(--line);padding:10px 0}
   .bk b{display:block}.bk span{font-size:14px;color:var(--mute)}
@@ -387,9 +382,9 @@ html.blq-on,html.blq-on body{overflow:hidden}
   <!-- LIVROS -->
   <section class="view" id="v-livros">
     <h2>Meus livros</h2>
-    <div class="grid g3"><div class="card"><div class="lbl">Planejados</div><div class="big" id="l-n"></div></div><div class="card"><div class="lbl">Lidos</div><div class="big" id="l-r" style="color:var(--ok)"></div></div><div class="card"><div class="lbl">Páginas lidas</div><div class="big" id="l-p"></div></div></div>
-    <button class="card pf-vs" id="l-es" type="button"><i class="pf-vs-i"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3" width="17" height="18" rx="1.5"/><path d="M3.5 12h17M7 6v6M10 5.5V12M13.5 12l1.8-6M7 15v6M10.5 14.5V21M14 15.5V21"/></svg></i><span><b>Minha estante</b><small id="l-es-n">Os livros que você ler entram nela</small></span><svg class="pf-vs-c" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
-    <button class="card pf-vs" id="l-rc" type="button"><i class="pf-vs-i"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M10 7.5v6l5-3z"/></svg></i><span><b>Recomendações</b><small id="l-rc-n">Vídeos do mês com indicações de leitura</small></span><svg class="pf-vs-c" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+    <button class="tl-e" id="l-es" type="button"><span class="tl-c"><b>Minha estante</b><small id="l-es-n"></small></span><span class="tl-p" id="tl-p"></span><span class="tl-w"></span><span class="tl-b">Ver minha estante<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span></button>
+    <div class="card j3 tl-k"><div><b id="l-r"></b><span id="tl-kl">lidos</span></div><div><b id="l-n"></b><span>no plano do ano</span></div><div><b id="l-p"></b><span>páginas lidas</span></div></div>
+    <button class="card pf-vs" id="l-rc" type="button"><i class="pf-vs-i"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M10 7.5v6l5-3z"/></svg></i><span><b>Recomendações</b><small id="l-rc-n">Um vídeo por mês com indicações</small></span><svg class="pf-vs-c" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
     <div id="l-months" style="margin-top:12px"></div>
   </section>
 
@@ -629,14 +624,12 @@ html.blq-on,html.blq-on body{overflow:hidden}
 .pg-g button{position:relative;display:flex;flex-direction:column;padding:0 0 9px;border:2.5px solid transparent;border-radius:18px;background:var(--card);color:var(--ink);font:700 15px/1.15 Outfit,sans-serif;overflow:hidden;cursor:pointer;box-shadow:0 0 0 1px var(--line)}.pg-g img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;object-position:50% 12%;background:linear-gradient(180deg,color-mix(in srgb,var(--sun) 26%,var(--card)),color-mix(in srgb,var(--hot) 9%,var(--card)));margin-bottom:8px}.pg-g button span{margin:auto;padding:0 4px;text-align:center}
 .pg-g [aria-pressed=true]{border-color:var(--hot);box-shadow:none}.pg-g [aria-pressed=true]::after{content:"";position:absolute;right:7px;top:7px;width:26px;height:26px;border-radius:50%;background:var(--hot) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center/18px no-repeat}
 .pg-ft:not([hidden]){display:flex;gap:10px;justify-content:center}.pg-ft[hidden]{display:none}.es-ft.pg-ft .btn{flex:1;max-width:314px;margin:0;min-height:52px;padding-left:10px;padding-right:10px}.pg-ft .btn.line,.pg-n .btn.line{background:var(--card);color:var(--ink);border:1.5px solid color-mix(in srgb,var(--ink) 30%,var(--line))}.pg-n .btn{width:100%}.pg-rm{display:block;margin:18px auto 0;padding:12px;border:0;background:none;color:var(--mute);font:600 15px Outfit,sans-serif;text-decoration:underline;cursor:pointer}.pg-rm[hidden]{display:none}.pg-n .ps-sg{margin-top:12px}
-
 .pfxs{background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden}
 .pfx+.pfx{border-top:1px solid var(--line)}
 .pfx summary{list-style:none;display:flex;align-items:center;gap:12px;padding:14px 16px;min-height:60px;cursor:pointer}.pfx summary::-webkit-details-marker{display:none}
 .pfx summary span{flex:1;min-width:0}.pfx summary b{display:block;font-size:16px}.pfx summary small{display:block;color:var(--mute);font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .pxi{width:22px;height:22px;flex:none;color:var(--hot)}.pxc{width:20px;height:20px;flex:none;color:var(--mute);transition:transform .2s}.pfx[open] .pxc{transform:rotate(180deg)}
 .pfx-b{padding:0 16px 16px}
-
   /* Perfil (visual de 23/12/2026, pedido do Roger): capa com o personagem favorito em pé, foto e nome à esquerda, nível, números, versículo de vida e dois quadros; a edição saiu do fim da tela e abre na folha #pe-sh (peAbre) */
   #v-perfil{--sb:light-dark(0 1px 2px rgba(60,30,20,.05),0 0 0 transparent),light-dark(0 10px 30px -8px rgba(80,35,20,.13),0 0 0 transparent)}
   #v-perfil button{-webkit-tap-highlight-color:transparent}
@@ -709,8 +702,7 @@ html.blq-on,html.blq-on body{overflow:hidden}
   </section>
   <section class="view" id="v-obj">
     <h2>Objetivos para 2027</h2>
-    <div class="og-hd" id="og-hd"></div>
-    <button class="og-new" id="og-new"><span class="og-pl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span><span><b>Novo objetivo</b><small>Escolha a área, um prazo e um versículo</small></span></button>
+    <div class="tg-h" id="tg-h"><div class="og-hd" id="og-hd"></div><button class="btn w" id="og-new" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Novo objetivo</button></div>
     <div id="o-list"></div>
   </section>
 
@@ -2396,9 +2388,22 @@ function rPlano(){
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-wk]');if(!b)return;wkAb[b.dataset.wk]=b.getAttribute('aria-expanded')!=='true';rPlano()});
 let lAdd=-1;
 let openM=new Set([Math.max(0,Math.min(11,now0().getFullYear()===2027?now0().getMonth():0))]);
-function rLivros(){
+/* lombadas dos últimos livros lidos (e o lugar dos planejados) no cartão da estante */
+function tlEst(){const e=$('tl-p');if(!e)return;const T=estLidos(),f=S.books.filter(b=>b.s==='A ler').length,W=(e.clientWidth||Math.min(innerWidth,720)-32)-40,L=[];let x=0;
+  for(let i=T.length-1;i>=0;i--){const w=Math.round(estLarg(T[i])*1.08)+3;if(x+w>W)break;x+=w;L.unshift([T[i],w-3])}
+  e.innerHTML=L.map(([b,w])=>{const v=estVis(b),h=Math.round(estAlt(b)*.92),t=estTit(b.nl||b.t,h-26,w-2);return `<i style="--k:${v.cor};--t:${v.ct};width:${w}px;height:${h}px"><u style="font-size:${t.fs}px">${t.l.map(esc).join('<br>')}</u></i>`}).join('')+Array.from({length:Math.max(L.length?0:4,Math.min(Math.floor((W-x-80)/28),f))},(_,k)=>`<i class="fa" style="width:${[24,28,22,26][k%4]}px;height:${[88,96,84,92][k%4]}px"></i>`).join('')+(W-x-f*28>86?TL_PL:'')}
+/* ao abrir a tela, girar o celular ou terminar de carregar a letra, a estante se ajusta à largura */
+if(window.ResizeObserver)new ResizeObserver(tlEst).observe($('tl-p'));if(document.fonts&&document.fonts.ready)document.fonts.ready.then(tlEst);
+/* mês sem livro: o botão abre o mês já com o formulário */
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-tlo]');if(!b)return;const m=+b.dataset.tlo;openM.add(m);lAdd=m;rLivros();const f=document.querySelector(`form[data-f="${m}"]`);if(f){f.t.focus();f.closest('details').scrollIntoView({block:'center'})}});
+const TL_PL='<svg class="tl-v" viewBox="0 0 70 92" aria-hidden="true"><g fill="#8fd6a4"><path d="M35 58C31 40 32 22 36 6c7 16 7 34 2 52z"/><path d="M33 60C22 50 14 38 10 22c14 8 23 21 27 37z" fill="#6cc087"/><path d="M38 60c9-9 17-20 21-36-14 8-22 20-25 35z" fill="#6cc087"/><path d="M32 62C20 60 11 54 4 44c13-1 24 5 31 16z" fill="#4fa872"/><path d="M39 62c11-2 20-8 26-18-13 0-23 6-29 16z" fill="#4fa872"/></g><path d="M18 60h34l-5 32H23z" fill="#d9774a"/><path d="M18 60h11l2 32h-8z" fill="#ee9466"/><rect x="15" y="56" width="40" height="8" rx="2.5" fill="#e58557"/></svg>';
+function rLivros(){tlEst();
   $('l-n').textContent=S.books.length;$('l-r').textContent=S.books.filter(b=>b.s==='Lido').length;$('l-p').textContent=S.books.filter(b=>b.s==='Lido').reduce((a,b)=>a+(+b.p||0),0).toLocaleString('pt-BR');
-  $('l-months').innerHTML=MESES.map((m,mi)=>{const bs=S.books.filter(b=>b.m===mi);return `<details class="card mcard" data-mi="${mi}" ${openM.has(mi)?'open':''}><summary><h3>${m}${bs.length?`<span class="cnt">${bs.length}</span>`:''}</h3>${bs.length?`<span class="mres">${bs.filter(b=>b.s==='Lido').length} de ${bs.length} lido${bs.length===1?'':'s'}</span>`:''}</summary>${bs.length?`<div class="bar mb-bar"><i style="width:${Math.round(bs.filter(b=>b.s==='Lido').length/bs.length*100)}%"></i></div>`:''}${bs.length?bs.map(b=>`<div class="bk ${b.s==='Lido'?'lido':''}"><div><b>${esc(b.t)}</b><span>${esc(b.a||'Autor não informado')}${b.p?' · '+esc(b.p)+' páginas':''}</span></div><select data-s="${esc(b.id)}" class="${b.s==='Lido'?'st-lido':b.s==='Não lido'?'st-nao':''}" class="${b.s==='Lido'?'st-lido':b.s==='Não lido'?'st-nao':''}" aria-label="Status de ${esc(b.t)}">${STS.map(s=>`<option ${s===b.s?'selected':''}>${s}</option>`).join('')}</select><button class="del" data-d="${esc(b.id)}" aria-label="Excluir ${esc(b.t)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 7V4h4v3M6.5 7l1 13h9l1-13M10 11v5M14 11v5"/></svg></button></div>`).join(''):'<div class="empty">Nenhum livro neste mês ainda.</div>'}<button type="button" class="add-o" data-ao="${mi}"${lAdd===mi?' hidden':''}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Adicionar livro</button><form class="add" data-f="${mi}"${lAdd===mi?'':' hidden'}><input name="t" placeholder="Nome do livro" required aria-label="Nome do livro"><div class="two"><input name="a" placeholder="Autor" aria-label="Autor"><input name="p" type="number" min="1" inputmode="numeric" placeholder="Páginas" aria-label="Páginas"></div><button class="btn hot">Adicionar livro</button></form></details>`}).join('');
+  $('tl-kl').textContent=S.books.filter(b=>b.s==='Lido').length===1?'lido':'lidos';
+  const LX='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 7V4h4v3M6.5 7l1 13h9l1-13M10 11v5M14 11v5"/></svg>',hm0=now0().getFullYear()===2027?now0().getMonth():-1;
+  const VZ=MESES.map((m,mi)=>mi).filter(mi=>mi!==hm0&&!openM.has(mi)&&!S.books.some(b=>b.m===mi));
+  $('l-months').innerHTML='<h3 class="ph-h">Mês a mês</h3><div class="card tl-m">'+MESES.map((m,mi)=>{if(VZ.includes(mi))return '';const bs=S.books.filter(b=>b.m===mi),ld=bs.filter(b=>b.s==='Lido').length;
+    return `<details data-mi="${mi}" class="${bs.length?'':'vz'}" ${openM.has(mi)?'open':''}><summary><b>${m}</b>${mi===hm0?'<em>agora</em>':''}<span class="tl-s">${bs.slice(0,8).map(b=>{const v=estVis(b);return `<i class="${b.s==='Lido'?'on':b.s==='Não lido'?'no':''}" style="--k:${v.cor};--h:${[20,24,18,22][Math.floor(estH(b.id)*4)%4]}px"></i>`}).join('')}</span><small>${bs.length?`${ld} de ${bs.length}`:''}</small>${CHV}</summary>${bs.map(b=>{const v=estVis(b);return `<div class="bk ${b.s==='Lido'?'lido':''}"><i class="tl-l" style="--k:${v.cor};--t:${v.ct}"></i><div><b>${esc(b.t)}</b><span>${esc(b.a||'Autor não informado')}${b.p?' · '+esc(b.p)+' páginas':''}</span></div><p><select data-s="${esc(b.id)}" class="${b.s==='Lido'?'st-lido':b.s==='Não lido'?'st-nao':''}" aria-label="Status de ${esc(b.t)}">${STS.map(s=>`<option ${s===b.s?'selected':''}>${s}</option>`).join('')}</select><button class="del" data-d="${esc(b.id)}" aria-label="Excluir ${esc(b.t)}">${LX}</button></p></div>`}).join('')}<button type="button" class="add-o" data-ao="${mi}"${lAdd===mi?' hidden':''}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Adicionar livro em ${m.toLowerCase()}</button><form class="add" data-f="${mi}"${lAdd===mi?'':' hidden'}><input name="t" placeholder="Nome do livro" required aria-label="Nome do livro"><div class="two"><input name="a" placeholder="Autor" aria-label="Autor"><input name="p" type="number" min="1" inputmode="numeric" placeholder="Páginas" aria-label="Páginas"></div><button class="btn hot">Adicionar livro</button></form></details>`}).join('')+'</div>'+(VZ.length?`<p class="tl-q">Adicionar livro em outro mês</p><div class="tl-o" style="--n:${VZ.length>6?Math.ceil(VZ.length/2):Math.max(4,VZ.length)}">${VZ.map(mi=>`<button type="button" data-tlo="${mi}" aria-label="Adicionar livro em ${MESES[mi].toLowerCase()}">${AX_MS[mi]}</button>`).join('')}</div>`:'');
 }
 let cqSeen=null,cqFirst=false;
 function cqNew(k,on){if(!cqSeen){try{const v=localStorage.getItem('cig-cq-seen');cqSeen=new Set(v?JSON.parse(v):[]);cqFirst=v===null}catch(e){cqSeen=new Set();cqFirst=true}}if(!on){if(cqSeen.has(k))cqSeen.delete(k);return ''}if(cqSeen.has(k))return '';cqSeen.add(k);if(cqFirst)return '';if(!$('v-conq').classList.contains('on')){cqSeen.delete(k);return ''}return ' pop'}
@@ -4816,6 +4821,7 @@ $('nt-l').addEventListener('keydown',e=>{const b=e.target.closest('.ax-it');if(b
 /* ---------- novidades (sininho) ---------- */
 // Para avisar algo novo: acrescente no topo desta lista e publique. id único; tipo 'att' (atualização) ou 'aviso'.
 const NOVIDADES=[
+  {id:'n20261223ob',d:'2026-12-23',tipo:'att',t:'Objetivos e Meus livros de cara nova',l:['Em Objetivos, o quanto você já alcançou fica em destaque, e o botão Novo objetivo está logo abaixo.','Em Meus livros, a sua estante aparece no alto. Toque em "Ver minha estante" para organizar e personalizar.','Só os meses com livros ficam na lista. Para adicionar em outro mês, toque no nome dele.']},
   {id:'n20261223mn',d:'2026-12-23',tipo:'att',t:'Menu de cara nova',l:['No menu das três barrinhas, cada função ganhou um cartão com a própria cor, para você achar mais rápido.','Nada saiu do lugar: anotações, objetivos, cartas, livros e Púlpito no alto; depois, tudo da Bíblia; no fim, lembrete, passo a passo e suporte.']},
   {id:'n20261223jj',d:'2026-12-23',tipo:'att',t:'Jejum de cara nova',l:['O relógio agora mostra o dia inteiro: o sol marca o meio-dia, e a lua, a meia-noite. Durante o jejum, o arco dourado vai da hora em que você começou até agora.','Seus jejuns ficam separados por mês, com o motivo em destaque.','Na tela Hoje, o cartão do jejum em andamento ganhou o mesmo visual.']},
   {id:'n20261223ds',d:'2026-12-23',tipo:'att',t:'Desenhos novos nas conquistas',l:['Cada conquista de sequência e de livros virou uma pequena cena colorida. Toque em uma delas para ver o desenho grande.','Na próxima conquista, o aro laranja se fecha conforme você avança.','Os selos dos livros ganharam borda nova, e cada divisão completa da Bíblia tem o próprio símbolo, como as tábuas da lei no Pentateuco.']},
@@ -5249,7 +5255,7 @@ const estVida=()=>{const l=S.prof.life;return l&&NAMES[l.b]?[NAMES[l.b],`${l.c}:
 const estPl=(n,a,b)=>`${n.toLocaleString('pt-BR')} ${n===1?a:b}`;
 const estOpc=o=>({cf:estCf(),L:estLidos(),lib:estLib,vida:estVida(),foto:S.prof.photo||'',...o});
 let estNovo=null;
-function rEstBt(){const e=$('l-es-n');if(!e)return;const n=lidosP();e.textContent=n?`${estPl(n,'livro lido','livros lidos')} na estante`:'Os livros que você ler entram nela'}
+function rEstBt(){const e=$('l-es-n');if(!e)return;tlEst();const n=lidosP();e.textContent=n?`${estPl(n,'livro lido','livros lidos')} na estante`:'Os livros que você ler entram nela'}
 function rEst(){const el=$('es-cn'),L=estLidos(),cf=estCf(),W=estW(),n=L.length,pg=L.reduce((a,b)=>a+(+b.p||0),0);
   const c=estCena(estOpc({W,P:'es',toque:true,vazio:true,novo:estNovo,rot:`Meu escritório, com ${estPl(n,'livro','livros')} na estante`}));el.innerHTML=c.svg;
   $('es-nm').innerHTML=n?`<b>${estPl(n,'livro lido','livros lidos')}</b>${pg?`<span>${estPl(pg,'página','páginas')}</span>`:''}<small>Toque em um livro para mudar as cores e ver o nome inteiro.</small>`:`<b>Sua estante está vazia</b><small>Quando você marcar um livro como Lido em Meus livros, ele entra aqui com o nome na lombada.</small>`;
@@ -5505,9 +5511,8 @@ function ogMsg(t,ok){if(!t)return 'O que você quer alcançar com Deus em 2027? 
 function ogCard(g){const [k,l,c]=ogCat(g.cat),st=g.st==='y'?'y':g.st==='n'?'n':'',m=new Date().getMonth()+1,y=new Date().getFullYear();
   const late=!st&&g.pz&&y===2027&&m>g.pz;
   const tg=[`<span class="og-cat">${ogSvg(k)}${l}</span>`];
-  if(st==='y')tg.push(`<span class="og-ok">Alcançado${g.at?' em '+ogData(g.at):''}</span>`);
-  else if(st==='n')tg.push('<span class="og-no">Não alcançado</span>');
-  else if(g.pz)tg.push(`<span class="og-pz${late?' late':''}">${late?'Prazo passou · ':'Até '}${OG_MES[g.pz-1]}</span>`);
+  if(st==='y'){if(g.at)tg.push(`<span class="og-ok">em ${ogData(g.at)}</span>`)}
+  else if(!st&&g.pz)tg.push(`<span class="og-pz${late?' late':''}">${late?'O prazo era ':'Até '}${OG_MES[g.pz-1].toLowerCase()}</span>`);
   return `<div class="og-c ${st?'st-'+st:''}" style="--c:${c}" data-gid="${esc(g.id)}">
   <button class="og-ck" data-gy="${esc(g.id)}" aria-pressed="${st==='y'}" aria-label="${st==='y'?'Desmarcar alcançado':'Marcar como alcançado'}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>
   <button class="og-bd" data-ge="${esc(g.id)}"><b>${esc(g.t)}</b><span class="og-tg">${tg.join('')}</span>${g.v?`<span class="og-vs"><i>${esc(g.v.t)}</i><small>${esc(ogRef(g.v))} · ${ogTr(g.v)}</small></span>`:''}</button>
@@ -5515,13 +5520,13 @@ function ogCard(g){const [k,l,c]=ogCat(g.cat),st=g.st==='y'?'y':g.st==='n'?'n':'
 let ogPop=null;
 function rObj(){
   const t=S.goals.length,ok=S.goals.filter(g=>g.st==='y').length,no=S.goals.filter(g=>g.st==='n').length,and=t-ok-no;
-  $('og-hd').innerHTML=`<div class="og-ring">${ogRing(t?ok/t:0)}</div><div class="og-ht"><span class="lbl">Alcançados</span><div class="og-big">${ok}<small> de ${t}</small></div><p>${ogMsg(t,ok)}</p></div>
-  <div class="og-st"><span><i class="d-a"></i>${and} em andamento</span><span><i class="d-y"></i>${ok} alcançado${ok===1?'':'s'}</span><span><i class="d-n"></i>${no} não alcançado${no===1?'':'s'}</span></div>`;
+  $('og-hd').innerHTML=!t?`<p class="tg-1">${ogMsg(t,ok)}</p>`:`<div class="og-ring">${ogRing(t?ok/t:0)}</div><div class="og-ht"><div class="og-big">${ok}<small> de ${t}</small></div><span>${ok===1?'alcançado':'alcançados'}</span></div><p>${ogMsg(t,ok)}</p>`;
+  $('tg-h').classList.toggle('all',!!t&&ok===t);$('tg-h').classList.toggle('zero',!t);
   $('og-hd').classList.toggle('all',!!t&&ok===t);
   $('h-obj').innerHTML=t?`Objetivos: <b>${ok} de ${t}</b> alcançados ›`:'Adicionar meus objetivos do ano ›';
   if(!t){$('o-list').innerHTML='<div class="og-vz"><div class="og-vzi">'+ogSvg('out')+'</div><b>Nenhum objetivo ainda</b><p>Toque em "Novo objetivo" e escreva o que você quer alcançar em 2027.</p></div>';return}
   const gs=[['','Em andamento'],['y','Alcançados'],['n','Não alcançados']].map(([s,l])=>[l,S.goals.filter(g=>(g.st||'')===s)]).filter(x=>x[1].length);
-  $('o-list').innerHTML=gs.map(([l,L])=>(gs.length>1?`<h4 class="og-sec">${l}<span>${L.length}</span></h4>`:'')+L.map(ogCard).join('')).join('');
+  $('o-list').innerHTML=gs.map(([l,L])=>`<h3 class="tg-s">${l}<span>${L.length}</span></h3><div class="card tg-l">${L.map(ogCard).join('')}</div>`).join('');
   if(ogPop){const el=document.querySelector(`.og-c[data-gid="${ogPop}"]`);ogPop=null;if(el){el.classList.add('pop');setTimeout(()=>el.classList.remove('pop'),900)}}
 }
 function ogSet(id,v){const g=S.goals.find(x=>x.id===id);if(!g)return;const n=g.st===v?'':v;
@@ -5573,7 +5578,7 @@ $('o-list').addEventListener('click',e=>{const b=e.target.closest('button');if(!
 /* ---------- modo de teste e cópia de segurança ---------- */
 {let tx=false;try{tx=localStorage.getItem('cig-testb-x')==='1'}catch(e){}$('h-test').hidden=TI>=0||tx;$('h-test-x').onclick=()=>{$('h-test').hidden=true;try{localStorage.setItem('cig-testb-x','1')}catch(e){}}}
 /* ---------- atualização automática ---------- */
-const APP_V='20261223110807';
+const APP_V='20261223114725';
 async function checkUpd(){
   if(APP_V==='dev'||!/^https?:/.test(location.protocol))return;
   try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const {v}=await r.json();
@@ -6040,8 +6045,6 @@ body::after{content:"";position:fixed;left:0;right:0;bottom:0;height:calc(84px +
 .half>label{min-width:0;overflow:hidden}
 /* Meus livros */
 .cnt{background:color-mix(in srgb,var(--ink) 9%,transparent);color:var(--mute)}
-.mcard summary::after{content:"›";font-size:22px;font-weight:600;color:var(--mute);transition:transform .2s}.mcard[open] summary::after{content:"›";transform:rotate(90deg)}
-.mb-bar{height:5px;margin:8px 0 4px}.mb-bar i{background:var(--ok)}.mcard:not([open]) .mb-bar{margin:6px 0 0}
 .bk{grid-template-columns:minmax(0,1fr) auto 36px;gap:6px}
 #v-livros .g3 .lbl,#v-jejum .g3 .lbl{white-space:nowrap;font-size:13px}
 .bk select{-webkit-appearance:none;appearance:none;min-height:34px;border-radius:999px;border:1px solid var(--line);background:color-mix(in srgb,var(--ink) 7%,transparent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%239b8f9c' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 10l5 5 5-5'/%3E%3C/svg%3E") no-repeat right 9px center/14px;padding:0 28px 0 12px;font-size:13.5px;font-weight:700;color:var(--mute);width:auto}
@@ -6189,13 +6192,6 @@ body::after{content:"";position:fixed;left:0;right:0;bottom:0;height:calc(84px +
 .og-ring b{position:absolute;inset:0;display:grid;place-items:center;font:800 19px Outfit,sans-serif}
 .og-ht .lbl{font-size:13px}.og-big{font:800 34px/1.05 Outfit,sans-serif;letter-spacing:-.02em}.og-big small{font-size:20px;color:var(--mute);font-weight:700}
 .og-ht p{margin:4px 0 0;color:var(--mute);font-size:14px;line-height:1.35}
-.og-st{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:12px;padding-top:12px;border-top:1px solid var(--line);font-size:13px;color:var(--mute);font-weight:600}
-.og-st span{display:inline-flex;align-items:center;gap:6px}.og-st i{width:8px;height:8px;border-radius:50%}.d-a{background:var(--hot)}.d-y{background:#f5b83d}.d-n{background:color-mix(in srgb,var(--mute) 70%,transparent)}
-.og-new{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:12px 14px;margin-bottom:16px;border-radius:20px;border:1.5px dashed color-mix(in srgb,var(--hot) 55%,transparent);background:color-mix(in srgb,var(--hot) 7%,transparent);color:inherit;font:inherit;cursor:pointer}
-.og-new b{display:block;font-size:16px}.og-new small{display:block;color:var(--mute);font-size:13px;margin-top:1px}
-.og-pl{flex:none;width:44px;height:44px;border-radius:14px;background:var(--hot);display:grid;place-items:center;box-shadow:0 6px 18px color-mix(in srgb,var(--hot) 40%,transparent)}
-.og-pl svg{width:24px;height:24px;fill:none;stroke:#fff;stroke-width:2.6;stroke-linecap:round}
-.og-sec{display:flex;align-items:center;gap:8px;font:800 12.5px Outfit,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin:18px 2px 8px}.og-sec span{letter-spacing:0;font-size:11.5px;background:color-mix(in srgb,var(--ink) 9%,transparent);border-radius:999px;padding:1px 8px}
 .og-c{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:start;gap:4px;padding:12px 6px 12px 12px;margin-bottom:8px;border-radius:20px;background:linear-gradient(90deg,color-mix(in srgb,var(--c) 10%,transparent),transparent 55%),var(--card);border:1px solid var(--line);overflow:hidden}
 .og-c::before{content:"";position:absolute;left:0;top:12px;bottom:12px;width:4px;border-radius:0 4px 4px 0;background:var(--c)}
 .og-ck{width:44px;height:44px;margin-top:-2px;border:0;background:transparent;display:grid;place-items:center;cursor:pointer;padding:0}
@@ -6256,10 +6252,8 @@ body::after{content:"";position:fixed;left:0;right:0;bottom:0;height:calc(84px +
 .il-g .il-card small{color:var(--mute);font-weight:600;font-size:12px;margin:4px 0 0;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .il-dia{align-self:flex-start;margin-top:auto;padding-top:8px;font-style:normal}.il-dia::before{content:"";display:none}
 .il-tx .il-dia{display:inline-block;margin-top:8px;padding:2px 9px;border-radius:999px;background:var(--soft);color:var(--hot);font-size:11.5px;font-weight:800}
-
 .vz-hp{margin-top:12px;border-radius:14px;background:color-mix(in srgb,var(--ink) 5%,transparent)}.vz-hp summary{list-style:none;display:flex;align-items:center;gap:8px;min-height:44px;padding:0 12px;cursor:pointer;font-size:14px;font-weight:700;color:var(--ink)}.vz-hp summary::-webkit-details-marker{display:none}.vz-hp summary svg{width:18px;height:18px;flex:none;fill:none;stroke:var(--hot);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.vz-hp summary span{flex:1}.vz-hp summary::after{content:"›";font-size:20px;color:var(--mute);transition:transform .2s}.vz-hp[open] summary::after{transform:rotate(90deg)}
 #vz-ajuda{padding:0 12px 12px;font-size:13.5px;color:var(--mute);line-height:1.45}#vz-ajuda ol{margin:0;padding-left:20px}#vz-ajuda li{margin-bottom:4px}#vz-ajuda b{color:var(--ink)}#vz-ajuda p{margin:8px 0 0;font-size:12.5px}
-
 .cfg-g{padding:0;overflow:hidden}.cfg-r{display:block;padding:14px 16px;border-top:1px solid var(--line)}.cfg-g>.cfg-r:first-child,.cfg-g>.cfg-r[hidden]+.cfg-r:not(:first-child){border-top:0}.cfg-g>.cfg-r:first-child{border-top:0}
 .cfg-h{display:flex;align-items:center;gap:12px}.cfg-h>div:not(.cfg-st){flex:1;min-width:0}.cfg-h b,.cfg-ac b{display:block;font-size:16px;line-height:1.25}.cfg-h small,.cfg-ac small{display:block;font-size:13px;color:var(--mute);line-height:1.35;margin-top:1px;overflow-wrap:anywhere}
 .cfg-ac{display:flex;align-items:center;gap:12px}.cfg-ac>div{flex:1;min-width:0}
@@ -6275,7 +6269,6 @@ body::after{content:"";position:fixed;left:0;right:0;bottom:0;height:calc(84px +
 .cfg-sw{cursor:pointer}.cfg-sw input{-webkit-appearance:none;appearance:none;flex:none;width:50px;height:30px;min-height:0;padding:0;margin:0;border:0;border-radius:999px;background:color-mix(in srgb,var(--ink) 20%,transparent);position:relative;transition:background .2s;cursor:pointer}.cfg-sw input::before{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:transform .2s}.cfg-sw input:checked{background:var(--ok)}.cfg-sw input:checked::before{transform:translateX(20px)}
 .cfg-end{display:flex;flex-direction:column;align-items:center;gap:2px;margin:22px 0 8px}.cfg-end button{border:0;background:none;font:600 15px Outfit,sans-serif;min-height:44px;padding:0 12px;cursor:pointer;color:var(--mute)}.cfg-end #ac-out{color:var(--late)}
 #v-cfg .msec:first-of-type{margin-top:6px}
-
 #v-cfg .cfg-r>.trsel{margin:12px 0 0;width:100%}#v-cfg .cfg-r>.trsel button{flex:1 1 auto;padding:0 12px;white-space:nowrap}
 .ci-t{color:#fff;font:800 15px/1 Outfit,sans-serif;letter-spacing:-.02em}
 .cfg-ln{width:100%;border:0;border-top:1px solid var(--line);background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}.cfg-cv{flex:none;width:18px;height:18px;fill:none;stroke:var(--mute);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
@@ -6509,6 +6502,57 @@ body::after{content:"";position:fixed;left:0;right:0;bottom:0;height:calc(84px +
 #v-mais .srm.wi>.mi{flex:none;width:46px;height:46px;box-sizing:border-box;padding:11px;border-radius:15px;color:light-dark(var(--c),color-mix(in srgb,var(--c) 45%,#fff));background:light-dark(color-mix(in srgb,var(--c) 15%,transparent),color-mix(in srgb,var(--c) 26%,transparent));fill:color-mix(in srgb,currentColor 16%,transparent)}
 #v-mais .mz .mc{display:none}#v-mais .mz .srm b{font-size:16.5px;font-weight:700;line-height:1.2;text-wrap:balance}#v-mais .srm .mt>span{display:block;margin-top:3px;font-size:14px;line-height:1.3;text-wrap:balance}
 #v-mais .ml{padding:4px 16px}#v-mais .ml .srm{border:0;border-radius:0;margin:0;padding:12px 0;background:none}#v-mais .ml .srm+.srm{border-top:1px solid var(--line)}#v-mais .ml .srm b{font-size:16.5px;font-weight:700}
+</style>
+<style>
+/* telas do menu (23/12/2026, aprovado pelo Roger): na linguagem das abas; a cor de cada tela é a do cartão dela no menu */
+/* Objetivos */
+#v-obj .card{border:0;border-radius:26px;box-shadow:var(--sh)}#v-obj .btn{border-radius:999px}
+#v-obj .og-vz{margin-top:14px;border:0;border-radius:26px;box-shadow:var(--sh)}
+.tg-1{grid-column:1/-1;margin:0 96px 0 0!important;font:800 21px/1.3 Outfit,sans-serif!important;letter-spacing:-.01em;color:#fff!important}
+.tg-h{position:relative;isolation:isolate;overflow:hidden;border-radius:28px;padding:20px;color:#fff;background:linear-gradient(155deg,#17a673,#0a6b4b);box-shadow:0 20px 34px -22px rgba(8,90,60,.9)}
+.tg-h::before{content:"";position:absolute;z-index:-1;right:-40px;top:-50px;width:140px;height:140px;border-radius:50%;background:#ffc83a}
+.tg-h.all{background:linear-gradient(155deg,#c98a10,#8f5300);box-shadow:0 20px 34px -22px rgba(140,85,0,.9)}.tg-h.all::before{background:#ffe08a}
+#v-obj .og-hd,#v-obj .og-hd.all{grid-template-columns:92px minmax(0,1fr);gap:0 16px;margin:0 0 16px;padding:0;border:0;border-radius:0;background:none}
+#v-obj .og-ring{width:92px;height:92px}#v-obj .og-ring b{font-size:21px;color:#fff}.tg-h .og-r0{stroke:rgba(255,255,255,.24)}.tg-h .og-r1{stroke:#fff}
+.tg-h .og-big{font-size:38px;color:#fff}.tg-h .og-big small{color:#fff;opacity:.85}.tg-h .og-ht span{font-size:15.5px;font-weight:600}
+.tg-h .og-hd>p{grid-column:1/-1;margin:14px 0 0;font-size:15.5px;line-height:1.4}
+#v-obj #og-new{width:100%;display:flex;align-items:center;justify-content:center;gap:8px;background:#fff;color:#0a6b4b;box-shadow:none}#v-obj .tg-h.all #og-new{color:#8a5200}#og-new svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round}
+.tg-s{display:flex;align-items:center;gap:9px;margin:26px 2px 12px;font:800 20px/1.2 Outfit,sans-serif;letter-spacing:-.01em}.tg-s span{font-size:14px;font-weight:700;color:var(--mute)}
+#v-obj .tg-l{padding:4px 0;overflow:hidden}
+#v-obj .tg-l .og-c,#v-obj .tg-l .og-c.st-y,#v-obj .tg-l .og-c.st-n{margin:0;padding:12px 6px 12px 10px;border:0;border-radius:0;background:none;overflow:visible}
+#v-obj .tg-l .og-c::before{left:58px;right:18px;top:0;bottom:auto;width:auto;height:1px;border-radius:0;background:var(--line)}#v-obj .tg-l .og-c:first-child::before{display:none}
+#v-obj .og-tg{gap:4px 12px;margin-top:5px}#v-obj .og-tg>span{padding:0;background:none;font-size:14px;font-weight:600;color:var(--mute)}
+#v-obj .og-tg .og-cat{color:color-mix(in srgb,var(--c) 72%,var(--ink))}#v-obj .og-tg svg{width:16px;height:16px}
+#v-obj .og-tg .og-pz.late{color:var(--late);font-weight:700}#v-obj .og-tg .og-ok{color:light-dark(#8a5a00,#ffcf6b)}
+#v-obj .og-vs{margin-top:9px;padding:0 0 0 12px;border-radius:0;background:none;position:relative}#v-obj .og-vs::before{content:"";position:absolute;left:0;top:3px;bottom:3px;width:3px;border-radius:3px;background:color-mix(in srgb,var(--c) 45%,transparent)}
+#v-obj .og-vs i{font:15px/1.45 Literata,Georgia,serif;-webkit-line-clamp:3}#v-obj .og-vs small{font-weight:600;font-size:13px}
+@media(max-width:359px){.tg-h::before{width:112px;height:112px}}
+/* Meus livros */
+#v-livros .card{border:0;border-radius:26px;box-shadow:var(--sh)}#v-livros .btn{border-radius:999px}
+.tl-e{position:relative;isolation:isolate;overflow:hidden;display:block;width:100%;padding:18px 0 0;border:0;border-radius:28px;text-align:left;color:#fff;font:inherit;background:linear-gradient(165deg,#24917e,#0f5548);box-shadow:0 20px 34px -22px rgba(8,70,60,.95);cursor:pointer}
+.tl-e::before{content:"";position:absolute;z-index:-1;right:-40px;top:-50px;width:132px;height:132px;border-radius:50%;background:#ffc83a}
+.tl-c{display:block;padding:0 96px 0 20px}.tl-c b{display:block;font:800 23px/1.2 Outfit,sans-serif;letter-spacing:-.01em}.tl-c small{display:block;margin-top:3px;font-size:14.5px;opacity:.95}
+.tl-p{display:flex;align-items:flex-end;gap:3px;height:122px;padding:0 20px;margin-top:8px;overflow:hidden}
+.tl-p i{flex:none;position:relative;display:grid;place-items:center;border-radius:3px 3px 1px 1px;background:linear-gradient(90deg,rgba(0,0,0,.2),transparent 26%,rgba(255,255,255,.14) 58%,rgba(0,0,0,.16)),var(--k);color:var(--t);font-style:normal;overflow:hidden}
+.tl-p i::before,.tl-p i::after{content:"";position:absolute;left:0;right:0;height:2px;background:var(--t);opacity:.55}.tl-p i::before{top:7px}.tl-p i::after{bottom:7px}
+.tl-p u{writing-mode:vertical-rl;text-decoration:none;font:700 11px/1.1 Outfit,sans-serif;white-space:nowrap;text-align:center}
+.tl-p .fa{background:rgba(255,255,255,.07);border:1.5px dashed rgba(255,255,255,.42);border-bottom:0}.tl-p .fa::before,.tl-p .fa::after{display:none}
+.tl-w{display:block;height:13px;background:linear-gradient(#b98050,#84532f);box-shadow:0 1px 0 rgba(255,255,255,.3) inset,0 7px 12px -5px rgba(0,0,0,.45)}
+.tl-b{display:flex;align-items:center;justify-content:center;gap:7px;min-height:46px;margin:18px 20px 20px;border-radius:999px;background:#fff;color:#0f5548;font:700 16.5px Outfit,sans-serif}.tl-b svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;margin-right:-5px}
+#v-livros .tl-k{margin:14px 0}
+#v-livros .pf-vs{border-radius:26px}
+.tl-m{padding:4px 0!important;overflow:hidden}.tl-m details{position:relative}.tl-m details+details::before{content:"";position:absolute;left:18px;right:18px;top:0;height:1px;background:var(--line)}
+.tl-m summary{display:flex;align-items:center;gap:10px;min-height:56px;padding:0 16px 0 18px;list-style:none;cursor:pointer}.tl-m summary::-webkit-details-marker{display:none}.tl-m summary::after,.tl-m summary::before{display:none!important}
+.tl-m summary>b{font-size:17px;font-weight:700}.tl-m .vz summary>b{font-weight:600;color:color-mix(in srgb,var(--ink) 72%,transparent)}.tl-m summary em{font-style:normal;font-size:12.5px;font-weight:700;padding:2px 9px;border-radius:999px;background:rgba(29,130,112,.16);color:light-dark(#0f6a59,#6fd6c2)}
+.tl-s{flex:1;display:flex;align-items:center;justify-content:flex-end;gap:2px;height:26px}.tl-s i{width:8px;border-radius:2px 2px 0 0;height:var(--h);box-sizing:border-box;border:1.5px dashed color-mix(in srgb,var(--ink) 30%,transparent)}.tl-s i.on{border:0;background:var(--k)}.tl-s i.no{border-style:solid;border-color:color-mix(in srgb,var(--late) 55%,transparent)}
+.tl-m summary small{flex:none;font-size:14px;color:var(--mute)}.tl-m details[open] .chv{transform:rotate(180deg)}
+.tl-m details[open]{padding-bottom:14px}.tl-m .bk{margin:0 18px;padding:13px 0 11px;display:grid;gap:0 14px;grid-template-columns:auto minmax(0,1fr);align-items:stretch}.tl-m .bk b,.tl-m .bk.lido b{text-decoration:none;opacity:1;color:var(--ink)!important;font-size:16.5px;line-height:1.3}.tl-m .bk span{font-size:14.5px}
+.tl-m .bk p{grid-column:2;display:flex;align-items:center;justify-content:space-between;margin:7px 0 0}.tl-m .bk select{min-height:38px}.tl-m .bk .del{width:44px;height:40px;margin-right:-10px}
+.tl-l{grid-row:1/3;width:14px;border-radius:3px;background:linear-gradient(90deg,rgba(0,0,0,.22),transparent 40%,rgba(255,255,255,.16)),var(--k);position:relative}.tl-l::before,.tl-l::after{content:"";position:absolute;left:0;right:0;height:2px;background:var(--t);opacity:.6}.tl-l::before{top:9px}.tl-l::after{bottom:9px}
+.tl-q{margin:18px 4px 10px;font-size:15px;color:var(--mute)}.tl-o{display:grid;grid-template-columns:repeat(var(--n,6),minmax(0,1fr));gap:8px}.tl-o button{min-height:44px;padding:0;border:0;border-radius:999px;background:var(--card);box-shadow:var(--sh);color:var(--ink);font:700 15px Outfit,sans-serif;cursor:pointer}
+.tl-v{flex:none;width:70px;height:92px;margin-left:auto}
+.tl-m .add-o,.tl-m form.add{margin:8px 18px 0;width:calc(100% - 36px)}.tl-m .add-o{border:0;border-radius:999px;background:rgba(29,130,112,.13);color:light-dark(#0f6a59,#6fd6c2)}
+.tl-m .del svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 </style>
 </body>
 </html>
