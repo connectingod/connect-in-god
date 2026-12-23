@@ -1,0 +1,8 @@
+/* contraste do texto com o fundo liso atrás dele (ignora texto sobre foto, degradê e desenho) */
+(raiz)=>{const base=raiz?document.querySelector(raiz):document.body,R=[],cv=document.createElement('canvas');cv.width=cv.height=1;const x=cv.getContext('2d',{willReadFrequently:true}),cor=c=>{x.clearRect(0,0,1,1);x.fillStyle='#000';x.fillStyle=c;x.fillRect(0,0,1,1);return [...x.getImageData(0,0,1,1).data]};
+ const lum=c=>{const f=v=>{v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)};return .2126*f(c[0])+.7152*f(c[1])+.0722*f(c[2])},mis=(a,b)=>{const t=a[3]/255;return [0,1,2].map(i=>a[i]*t+b[i]*(1-t)).concat(255)};
+ if(!base)return R;for(const e of base.querySelectorAll('*')){if(e.closest('svg'))continue;if(![...e.childNodes].some(n=>n.nodeType===3&&n.textContent.trim()))continue;const s=getComputedStyle(e),r=e.getBoundingClientRect();if(!r.width||!r.height||s.visibility==='hidden'||e.disabled||e.closest('[disabled]'))continue;
+  let pilha=[],liso=true,op=1;for(let p=e;p;p=p.parentElement){const q=getComputedStyle(p);op*=+q.opacity;if(q.backgroundImage!=='none'){liso=false;break}const c=cor(q.backgroundColor);if(c[3])pilha.push(c);if(c[3]===255)break}
+  if(!liso||op<.3)continue;let f=[255,255,255,255];if(!pilha.length||pilha[pilha.length-1][3]<255)f=cor(getComputedStyle(document.body).backgroundColor);for(const c of pilha.reverse())f=mis(c,f);
+  let t=cor(s.color);t[3]*=op;t=mis(t,f);const a=lum(t),b=lum(f),k=(Math.max(a,b)+.05)/(Math.min(a,b)+.05),px=parseFloat(s.fontSize),g=px>=24||px>=18.66&&+s.fontWeight>=700;if(k<(g?3:4.5))R.push([+k.toFixed(2),(e.id?'#'+e.id:'')+'.'+String(e.className).split(' ')[0],Math.round(px),(e.innerText||'').trim().replace(/\s+/g,' ').slice(0,40)])}
+ return R}

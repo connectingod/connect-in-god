@@ -1,0 +1,23 @@
+/* Vários aparelhos na mesma conta, uso sorteado: nada que já estava salvo na conta pode sumir sem a pessoa escolher. */
+const {Celular,RAIZ}=require('./simapp.js');const ini=+process.argv[2]||1,fim=+process.argv[3]||ini,PASSOS=+process.argv[4]||60,AP=+process.argv[5]||2;
+function rnd(s){return()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const pausa=ms=>new Promise(r=>setTimeout(r,ms));const pad=n=>String(n).padStart(2,'0');
+function fbx(DB,rede){const user={uid:'u1',email:'t@gmail.com',isAnonymous:false};const auth={currentUser:user};const cl=x=>JSON.parse(JSON.stringify(x));
+ return {auth,fs:{},onAuthStateChanged:(a,f)=>{Promise.resolve().then(()=>f(user))},signInAnonymously:async()=>{},GoogleAuthProvider:class{},doc:(f,...p)=>({path:p.length?p.join('/'):f.path+'/x'+Math.random(),id:p[p.length-1]}),collection:(f,...p)=>({path:p.join('/')}),query:c=>c,where:()=>0,
+  getDoc:async r=>{if(rede.fora)throw {code:'unavailable'};const d=DB[r.path]&&cl(DB[r.path]);return {exists:()=>!!d,data:()=>d,id:r.id}},setDoc:async(r,d)=>{if(rede.fora)return new Promise(()=>{});DB[r.path]=cl(d);if(rede.morre)return new Promise(()=>{})},deleteDoc:async r=>{if(!rede.fora)delete DB[r.path]},getDocs:async()=>({docs:[],size:0,empty:true,forEach(){}})}}
+(async()=>{let tot={perda:0,zumbi:0,perg:0,trouxe:0,passos:0};for(let sem=ini;sem<=fim;sem++){const R=rnd(sem*104729),DB={},LS=[];const base={read:[],days:[],best:0,r27:true,ini27:0,notes:{},goals:[],prof:{name:'Ana',full:'Ana Lima',user:'analima',genero:'F'}};
+  for(let i=0;i<AP;i++)LS.push({'cig-v1':JSON.stringify(base),'cig-tour27':'1','cig-cloud':'1','cig-acc':'{"e":"t","at":1}','cig-cloud-no':'','cig-cloud-ask':'1'});
+  let t=Date.parse('2027-01-02T07:00:00-03:00'),prox=1,F=new Map(),erros=0;/* F: fato -> {sal: já esteve na conta, del, fora} */
+  const lerConta=async c=>{const d=DB['backups/u1'];if(!d)return null;return c.w.__X('(async r=>{const d=await bkRead(r);return JSON.stringify({n:d.notes||{},g:(d.goals||[]).map(x=>x.id),r:d.read})})')(d.data).then(JSON.parse)};
+  const tem=(s,k)=>k[0]==='n'?s.n[k.slice(1)]!==undefined:k[0]==='g'?s.g.includes(k):s.r.includes(+k.slice(1));
+  for(let p=0;p<PASSOS;p++){t+=Math.floor((R()<.3?R()*9e5:R()*3e7)+6e4);const i=Math.floor(R()*AP),rede={fora:R()<.12,morre:false};const c=new Celular(LS[i]);c.abre(new Date(t),{fbx:fbx(DB,rede)});if(c.erros.length){console.log('ERRO',c.erros[0]);process.exit(1)}
+    c.x('gatePassed=true');const X=s=>c.x(s),local=()=>JSON.parse(c.w.__X('JSON.stringify({n:S.notes||{},g:(S.goals||[]).map(x=>x.id),r:S.read})')),toca=()=>(c.w._L.pointerdown||[]).forEach(f=>f({}));
+    const janela=async()=>{if(!c.E.modal||!c.E.modal._cls.has('on'))return;const tt=c.E['m-t'].textContent;if(/outro aparelho|Encontramos seu backup/.test(tt)){tot.perg++;const L=local(),S0=await lerConta(c),traz=R()<.6;toca();if(traz){for(const [k,f] of F)if(tem(L,k)&&!tem(S0,k))f.fora=1;c.E['m-ok'].onclick()}else{for(const [k,f] of F)if(tem(S0,k)&&!tem(L,k))f.fora=1;c.E['m-no'].onclick()}await c.passa(500)}else if(R()<.7){toca();c.E.modal._cls.delete('on')}};
+    const espera=R()<.25?200:R()<.5?2500:9000;await c.passa(espera);await pausa(2);await janela();
+    const n=R()<.35?0:1+Math.floor(R()*3);for(let a=0;a<n;a++){toca();const q=R(),L=local();if(q<.45){const k=prox++;X(`S.notes={...S.notes,${k}:'nota ${k}'};save('notes',100)`);F.set('n'+k,{})}else if(q<.75){const k='g'+(prox++);X(`S.goals=[...S.goals,{id:'${k}',t:'x',st:''}];save('objetivos',100)`);F.set(k,{})}else if(q<.9&&L.g.length){const k=L.g[Math.floor(R()*L.g.length)];X(`S.goals=S.goals.filter(g=>g.id!=='${k}');save('objetivos',100)`);F.get(k).del=1}else{const L2=X('(()=>{for(let i=0;i<=TI;i++)if(!isRead(i))return i;return -1})()');if(L2>=0){X(`setRead(${L2},true)`);if(!F.has('r'+L2))F.set('r'+L2,{})}}
+      await c.passa(R()<.5?300:5000);await pausa(1);await janela()}
+    if(R()<.2)rede.morre=true;if(R()<.1)rede.fora=!rede.fora;
+    if(R()<.85){c.w.document.hidden=true;(c.w.document._L.visibilitychange||[]).forEach(f=>f({}));await c.passa(R()<.3?1:1500);await pausa(3);await c.passa(10)}
+    if(c.erros.length){console.log('ERRO',sem,p,c.erros[0]);erros++}LS[i]=Object.fromEntries(c.ls);c.timers=[];tot.passos++;
+    const S0=await lerConta(c);if(S0)for(const [k,f] of F){const ta=tem(S0,k);if(ta)f.sal=1;if(f.sal&&!ta&&!f.del&&!f.fora){tot.perda++;f.fora=1;if(tot.perda<4)console.log('PERDA',sem,'passo',p,'aparelho',i,k)}if(ta&&f.del===2&&!f.z){f.z=1;tot.zumbi++}if(f.del===1&&!ta)f.del=2}}
+  }console.log(RAIZ.split('/').pop(),JSON.stringify(tot));process.exit(0)})();

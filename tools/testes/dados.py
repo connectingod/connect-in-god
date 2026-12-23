@@ -1,0 +1,37 @@
+"""Pessoas de teste."""
+import copy,datetime
+def ms(d):return int(datetime.datetime.fromisoformat(d+'-03:00').timestamp()*1000)
+PROF={"name":"Teste","full":"Teste Silva","user":"testesilva","genero":"M","tr":"bl","fs":18,"photo":"","life":{"b":18,"c":119,"n":105,"t":"Tua palavra é lâmpada para meus pés e luz para meu caminho.","tr":"bl"},"pers":"davi","persW":"Coração segundo Deus","bat":"2015-05-10"}
+def dias(ate,n):
+    d=datetime.date.fromisoformat(ate);return [(d-datetime.timedelta(days=i)).isoformat() for i in range(n)][::-1]
+def rico(hoje='2026-12-23',lidas=75,seq=12):
+    ano=hoje[:4]
+    return {"read":list(range(lidas)),"days":dias(hoje,seq),"best":max(seq,20),"catchN":0,"skip":0,
+     "notes":{"0":"No princípio, Deus. Tudo começa nele.","3":"Noé obedeceu sem ver a chuva.","40":"O tabernáculo fala da presença.","74":"Rute não desistiu de Noemi."},
+     "books":[{"id":f"b{i}","m":m,"t":t,"a":a,"p":p,"s":s,**({"fim":f"{ano}-{int(hoje[5:7]):02d}-{5+i:02d}"} if s=='Lido' else {})} for i,(m,t,a,p,s) in enumerate([(11,'O Peregrino','John Bunyan','220','Lido'),(11,'Cristianismo puro e simples','C. S. Lewis','280','Lido'),(11,'Em seus passos o que faria Jesus?','Charles Sheldon','310','Lido'),(0,'Celebração da disciplina','Richard Foster','260','Lendo'),(1,'O preço do discipulado','','330','A ler'),(4,'Um livro com um nome comprido demais para caber em uma linha só','Autor de Nome Também Muito Comprido','999','A ler')])],
+     "sermons":[{"id":"s1","t":"A fé que vence o mundo","b":"1 João 5:4-5","tp":["A fé nasce de Deus","A fé obedece. E continua obedecendo quando custa caro.","A fé vence"],"tc":["y","",""],"n":"Introdução: contar a história do barco.\nApelo no fim.","up":ms(hoje+'T10:00'),"hs":{}},{"id":"s2","t":"Raízes profundas","b":"Salmos 1","tp":["O caminho"],"n":"","up":ms(hoje+'T09:00')},{"id":"s3","t":"","b":"","tp":[""],"n":"","up":ms(hoje+'T08:00')}],
+     "preg":[{"id":"p1","ser":"s1","msg":"A fé que vence o mundo","txt":"1 João 5:4-5","data":dias(hoje,4)[0],"igreja":"Igreja Betel","culto":"Culto de jovens","pub":"80","ac":"3","s":2040,"link":"https://example.com/x"},{"id":"p2","ser":"s2","msg":"Raízes profundas","txt":"Salmos 1","data":dias(hoje,10)[0],"igreja":"","culto":"","pub":"","ac":"","s":1500,"link":""}],
+     "jej":[{"id":"j1","ini":ms(dias(hoje,6)[0]+'T06:00'),"fim":ms(dias(hoje,6)[0]+'T18:00'),"tipo":"Parcial","mot":"Pela família"},{"id":"j2","ini":ms(dias(hoje,16)[0]+'T00:00'),"fim":ms(dias(hoje,15)[0]+'T00:00'),"tipo":"Total","mot":""}],"live":None,
+     "goals":[{"id":"g1","t":"Ler a Bíblia inteira","st":"","cat":"esp","pz":12,"v":None},{"id":"g2","t":"Orar todos os dias pela manhã","st":"y","at":hoje,"cat":"esp","pz":0,"v":None},{"id":"g3","t":"Um objetivo que ficou para depois","st":"n","cat":"fam","pz":3,"v":None}],
+     "cartas":[{"id":"c1","t":"Querido eu, não desista da leitura.","escrita":dias(hoje,20)[0],"abre":dias(hoje,1)[0],"lida":0}],"pv":[],"pvSalvos":[],"rcSalvos":[],"hl":{"0-1-1":{"c":"y","t":"No princípio criou Deus os céus e a terra.","at":ms(hoje+"T07:00")},"18-23-1":{"c":"g","t":"O SENHOR é meu pastor, nada me faltará.","at":ms(hoje+"T07:05")},"42-3-16":{"c":"b","t":"Porque Deus amou ao mundo de tal maneira","at":ms(hoje+"T07:06")}},"prof":copy.deepcopy(PROF),
+     "est":{"m":"classica","p":"creme","a":"lisa","d":["janela","planta","biblia","arca-s"],"o":{"arca":"b:R0"},"ok":True,"vi":["arca","tabuas","candelabro","globo"]}}
+def novo():return {"read":[],"days":[],"best":0,"notes":{},"books":[],"sermons":[],"preg":[],"jej":[],"live":None,"goals":[],"cartas":[],"hl":{},"prof":copy.deepcopy({**PROF,"life":None,"pers":"","persW":"","bat":""})}
+
+def semente(b,hoje='2026-12-23',eu='uTESTE0000000000000000000001',adm='uADMIN0000000000000000000001'):
+    """Banco com gente de mentira, nos formatos que o app grava."""
+    t=ms(hoje+'T09:00');D=b.d;nomes=[('uA','Ana Clara Souza','Ana','anaclara','F'),('uB','Bruno Lima','Bruno','brunolima','M'),('uC','Carla de Oliveira Santos Pereira','Carlinha','carla.santos','F'),('uD','Davi Rocha','Davi','davirocha','M'),(eu,'Teste Silva','Teste','testesilva','M')]
+    for i,(u,n,a,h,g) in enumerate(nomes):
+        D['members/'+u]={'nome':n,'apelido':a,'user':h,'genero':g,'personagem':['Rute','Davi','','Daniel','Davi'][i],'ultimo':int(t-i*3*864e5),'leituras':[80,40,3,0,75][i],'dias':[30,12,2,0,40][i],'seq':[12,0,1,0,12][i],'xp':[1300,560,45,0,1100][i],'nivel':[5,3,1,1,4][i],'aparelho':['iPhone','Android','iPhone','Computador','iPhone'][i],'inicio':int(t-20*864e5),'meses':{} if hoje<'2027' else {'1':{'l':12,'f':31,'e':31,'c':40,'d':12,'s':5},str(int(hoje[5:7])):{'l':3,'f':31,'e':int(hoje[8:]),'c':9,'d':3,'s':2}},'versao':'20261223191234' if i%2==0 else '20261201000000','conta':'google' if i!=3 else 'anonima','email':a.lower()+'@gmail.com' if i!=3 else ''}
+        D['usuarios/'+h]={'uid':u,'at':t}
+    D['usuarios/rogeroliveira']={'uid':adm,'at':t}
+    for i,(tp,tx,st) in enumerate([('sugestao','Gostaria de sugerir um personagem para o app: Neemias','nova'),('problema','O som não toca no meu celular quando está no silencioso.','nova'),('elogio','Estou amando o app!','lida'),('denuncia','Comentário de Bruno na Palavra da semana: "texto feio"','nova'),('revisao','Peço nova avaliação do silêncio.','arquivada'),('sugestao','Uma sugestão bem comprida. '*20,'lida')]):
+        D[f'feedback/f{i}']={'uid':['uA','uB','uC','uA','uB',eu][i],'nome':['Ana Clara Souza','Bruno Lima','Carla de Oliveira Santos Pereira','Ana Clara Souza','Bruno Lima','Teste Silva'][i],'apelido':['Ana','Bruno','Carlinha','Ana','Bruno','Teste'][i],'tipo':tp,'texto':tx,'at':int(t-i*4e6),'aparelho':'iPhone','versao':'20261223191234','status':st,**({'ref':{'pid':'palavra-2026-12-14','cid':'c2','autor':'uB','nome':'Bruno'}} if tp=='denuncia' else {}),**({'resp':'Obrigado pelo carinho.','respAt':t} if i in(2,5) else {})}
+    P='palavras/palavra-2026-12-14/'
+    for i,(c,u,n,h,tx,pai,rz) in enumerate([('c1','uA','Ana','anaclara','Que palavra! Falou muito comigo.',None,None),('c2','uB','Bruno','brunolima','Amém, irmã.','c1','c1'),('c3',eu,'Teste','testesilva','@brunolima verdade','c2','c1'),('c4','uC','Carlinha','carla.santos','Um comentário bem comprido, para ver como a linha quebra no celular pequeno, com palavras e mais palavras até o limite do que cabe aqui.',None,None)]):
+        D[P+'comentarios/'+c]={'uid':u,'nome':n,'user':h,'texto':tx,'at':int(t-(9-i)*36e5),**({'pai':pai,'raiz':rz} if pai else {})}
+    for u in('uA','uB','uC'):D[P+'curtidas/'+u]={'at':t};D[P+'vistas/'+u]={'at':t}
+    D[P+'ccurtidas/c1_uB']={'cid':'c1','at':t}
+    D[f'notificacoes/{eu}/itens/r_c5']={'tipo':'resposta','de':'uB','nome':'Bruno','pid':'palavra-2026-12-14','cid':'c3','rid':'c5','trecho':'Amém, meu amigo.','at':t};D[P+'comentarios/c5']={'uid':'uB','nome':'Bruno','user':'brunolima','texto':'Amém, meu amigo.','at':int(t-36e5),'pai':'c3','raiz':'c1'}
+    for i,(tm,an,st,tx) in enumerate([(['familia'],False,'novo','Orem pela minha família.'),(['cura','familia'],True,'novo','Pela saúde da minha avó.'),(['financas'],False,'lido','Por um emprego.'),(['outros'],False,'orando','Por direção.')]):
+        D[f'oracoes/o{i}']={'temas':tm,'outro':'Trabalho' if tm==['outros'] else '','texto':tx,'anon':an,'at':int(t-i*5e6),'status':st,**({} if an else {'uid':'uA','nome':'Ana Clara Souza','apelido':'Ana','user':'anaclara'}),**({'orei':True,'oreiAt':t,'sit':'melhora','sitTx':'Já está melhor.','sitAt':t+1} if st=='orando' else {})}
+    return b

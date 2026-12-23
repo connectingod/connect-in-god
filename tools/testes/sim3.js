@@ -1,0 +1,5 @@
+/* fusos com horário de verão: leitor diário não pode perder a sequência */
+const {Celular,RAIZ}=require('./simapp.js');const pad=n=>String(n).padStart(2,'0'),ds=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`,dia=i=>new Date(2027,0,1+i);
+const de=+process.argv[2],ate=+process.argv[3];let ls={'cig-v1':JSON.stringify({read:[...Array(de).keys()],days:Array.from({length:de},(_,i)=>ds(dia(i))),best:de,r27:true,ini27:0,prof:{name:'A',full:'A B',user:'aaa',genero:'F'}}),'cig-tour27':'1'};
+(async()=>{let r=[];for(let i=de;i<ate;i++)for(const h of ['00:30','23:40']){if(h==='23:40'&&i%2)continue;const c=new Celular(ls).abre(ds(dia(i))+'T'+h);const a=c.x('({t:TI,h:todayS,o:yestS,s:streak(),pode:vdPode(),gap:vdGap(),label:$("h-date").textContent})');if(h==='00:30'){c.x(`setRead(${i},true)`)}const s=c.x('streak()');if(a.t!==i||s!==i+1||a.pode||(h==='00:30'&&a.s!==i))r.push([ds(dia(i)),h,a,s]);ls=Object.fromEntries(c.ls)}
+console.log(process.env.TZ,RAIZ.split('/').pop(),'dias',ate-de,'problemas',r.length,JSON.stringify(r.slice(0,2)));process.exit(0)})();

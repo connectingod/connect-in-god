@@ -1,0 +1,7 @@
+const {Celular,RAIZ}=require('./simapp.js');const fs=require('fs');const lv=(b,k)=>{const x=JSON.parse(fs.readFileSync(`${RAIZ}/${k==='bl'?'books':'books-kja'}/${b+1}.json`,'utf8'));return Array.isArray(x)?x:x.v};
+(async()=>{const c=new Celular({}).abre('2027-01-02T08:00');const T=c.x('TEMAS'),N=c.x('NAMES');let n=0,ruim=0;const rep=[];T.forEach(([t,r])=>{const s=new Set();r.forEach(x=>{const [b,ch,...vs]=x;n++;const k=x.join();if(s.has(k))rep.push([t,N[b],ch,vs]);s.add(k);for(const q of ['bl','kja']){const C=lv(b,q)[ch];if(!C||!vs.length||!vs.every(v=>C[v]&&C[v].trim())){ruim++;console.log('tema',t,N[b],ch,vs,q)}}})});console.log('temas',T.length,'passagens',n,'problemas',ruim,'repetidas',JSON.stringify(rep));
+ /* medidas dos botões de marcos etc: numeração diferente entre traduções */
+ let dif=[];for(let b=0;b<66;b++){const A=lv(b,'bl'),K=lv(b,'kja');A.forEach((ch,i)=>{if(ch.length!==K[i].length)dif.push(`${N[b]} ${i+1}: ${ch.length}/${K[i].length}`)})}console.log('capítulos com numeração diferente',dif.join(' | '));
+ /* busca */
+ for(const q of ['João 3:16','joao 3.16','1 cor 13','1co 13:4-7','sl 23','Salmos 23','gn 1:1','Cantares 1','ap 21:4','3 joão 1','obadias','jo 3:16','Jó 1:1','filipenses 4 13','fp 4:13','amor','xyzabc','Êxodo 20','ex 20:3','lucas 99:1','mt5:3']){let r;try{r=c.w.__X('(q=>{const r=parseRef(q);return r})')(q)}catch(e){r='erro '+e.message}console.log('  ',q,'=>',JSON.stringify(r))}
+ process.exit(0)})();

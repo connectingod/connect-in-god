@@ -1,0 +1,22 @@
+# Testes do Connect in God
+
+Feitos na revisão geral de 23/12/2026. Nada daqui entra no app. Precisa de Python com Playwright, Node 22 e o Google Chrome (`/usr/bin/google-chrome`).
+
+## Como rodar
+
+1. `tools/testes/prepara.sh` baixa as fontes e sobe o servidor na porta 8131, na raiz do repositório.
+2. `tools/testes/regressao.sh` roda os principais e mostra só as falhas. Um só: `python3 p8.py`.
+3. Para testar uma cópia de trabalho: servir a pasta dela na 8131 e usar `RAIZ=/pasta` nos testes de Node.
+
+As fotos das telas vão para `/tmp/t` (`FORA` muda a pasta). O shell não alcança o Firebase: os testes trocam os endereços do Google por simulações.
+
+## O que cada um faz
+
+- `base.py`: celular simulado (`celular`, `Aparelho`), relógio controlado, banco de mentira (`Banco`) e `a.x('código')`, que roda uma expressão com acesso às variáveis internas do app. `dados.py`: pessoas de teste (`rico`, `novo`) e o banco cheio (`semente`).
+- `regras.py`: segue as regras de `tools/firestore.rules` e recusa o que o Firestore recusaria. `REGRAS=arquivo` testa outra versão delas.
+- `simapp.js`: roda o código do app sem tela, para simular meses em segundos. `sim1.js` (faltas ao acaso, sequência e vidas contra um modelo independente; `aj` no fim testa o plano ajustado), `sim2.js` (ano perfeito, virada, aparelho novo em cada época, cópias antigas, desmarcar), `sim3.js` (fusos com horário de verão), `sim4.js` (a mesma conta em vários aparelhos: `node sim4.js 1 6 50 2`). Rodar com `TZ=America/Sao_Paulo`. No `sim2.js`, as oito falhas da tela `notas` são do simulador, que não tem `querySelector` completo.
+- `biblia.js` e `biblia2.js`: tudo que o app cita comparado com `books/` e `books-kja/`. As oito diferenças dos versículos do dia são cortes de propósito, como "(Selá)".
+- `crawl.py`: o robô que toca em todos os botões de telas e janelas (`python3 crawl.py hoje,plano 2027-07-15T21:00:00-03:00 g saida.json`; `ver.py saida.json` mostra). `varre.py`: abre as telas em várias datas e larguras. `telas.py`: deitado, tablet, computador e 280 px.
+- `p2b.py` e `p2c.py` backup em dois aparelhos; `p3a.py` e `p3b.py` entrada e conta; `p4.py` leitura do dia; `p4b.py` ouvir, cards, foto; `p5.py` jejum, objetivos, livros, anotações e carta; `p5b.py` Plano, vidas e conquistas; `p6.py` Púlpito e vídeos; `p7.py` ilustrações e pesquisa; `p7b.py` páginas em 3D; `p7c.py 'id=%&v=1'` personagens; `p8.py` comentários e moderação; `p8b.py` suporte e oração; `p9.py` o que depende de data; `seg.py` textos com código.
+- `serve.py`, `wk.py` e `wk_all.py`: o motor do Safari (WebKitGTK, `apt-get install webkit2gtk-driver xvfb`), com `python3 serve.py 8140` rodando antes.
+- `antigo.py`: navegadores antigos em `velhos/chrome-110.0.1` e `chrome-119.0.2` (binário `bin/chromium.br` do pacote npm `@sparticuz/chromium`, descompactado com brotli). Servem para conferir o que está em "Celulares antigos" no CLAUDE.md.
