@@ -2,6 +2,13 @@
 
 Registro das mudanças já publicadas, por data. O guia de trabalho fica em `CLAUDE.md`; aqui fica o que já foi feito, para consulta. Cada nova publicação com mudança visível acrescenta uma entrada aqui e um item em `NOVIDADES` no index.html.
 
+## Atualização de 23/12/2026 (Minhas cartas), sem mudança no Firestore
+
+- Última parte do visual novo das telas do menu, aprovada pelo Roger nas prévias. O envelope com o lacre e as cartas abertas ficaram como estavam.
+- "Meu ano em cartas" (`#tk-a`): doze envelopes do ano corrente, pelo mês em que a carta foi escrita: aberta na cor do mês, selada com o lacre, tracejado sem carta. Não mostra o texto de nenhuma carta.
+- Mesmos testes da parte anterior. Falta conferir no iPhone.
+- Novidade `n20261223ca`.
+
 ## Atualização de 23/12/2026 (Minhas anotações e Palavra da semana), sem mudança no Firestore
 
 - Terceira parte do visual novo das telas do menu, aprovada pelo Roger nas prévias.

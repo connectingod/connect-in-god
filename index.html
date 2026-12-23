@@ -680,8 +680,8 @@ html.blq-on,html.blq-on body{overflow:hidden}
   <!-- OBJETIVOS -->
   <section class="view" id="v-cartas">
     <h2>Minhas cartas</h2>
-    <p class="lbl" style="margin-top:-6px">Cada carta fica selada por um mês e depois aparece aqui. Só você vê.</p>
     <div id="ct-prox"></div>
+    <div id="tk-a"></div>
     <div class="cv-g" id="ct-list"></div>
   </section>
   <section class="view" id="v-obj">
@@ -4481,6 +4481,8 @@ function rCartas(){if(!S.cartas)S.cartas=[];const L=cvLidas(),P=S.cartas.find(c=
     h=`<div class="cv-p">${ab+sl}<div class="cv-in"><b>${n===1?'Falta 1 dia':'Faltam '+n+' dias'}</b><span>Sua carta abre em ${cvDt(P.abre)}.</span></div><div class="cv-cr" aria-hidden="true"><i style="width:${(100-p).toFixed(1)}%"></i></div></div>`}
   else if(!fim)h=`<div class="cv-p">${ab+vg}<div class="cv-in"><b>${L.length?'Hora de escrever a próxima':'Escreva uma carta para você'}</b><span>Ela fica selada e só abre daqui a um mês.</span><button class="btn" data-cvh="2">Escrever carta</button></div></div>`;
   $('ct-prox').innerHTML=h;
+  {const A=new Date().getFullYear(),de=m=>(S.cartas||[]).filter(c=>+c.escrita.slice(0,4)===A&&cvM(c)===m),M=MESES.map((n,m)=>{const x=de(m);return x.some(c=>c.lida)?'ab':x.length?'se':''}),na=M.filter(x=>x==='ab').length,ns=M.filter(x=>x==='se').length;
+    $('tk-a').innerHTML=`<div class="card tk-a"><div class="tk-t"><b>Meu ano em cartas</b><small>${na||ns?[na?`${na} ${na===1?'aberta':'abertas'}`:'',ns?`${ns} ${ns===1?'selada':'seladas'}`:''].filter(Boolean).join(', '):'Uma carta por mês'}</small></div><div class="tk-m">${M.map((x,m)=>`<span class="${x}" style="--mc:${CORES[m]}"><svg viewBox="0 0 32 24" aria-hidden="true"><rect x="1.500" y="1.500" width="29" height="21" rx="4"/><path d="M2.500 4.500L16 14 29.500 4.500"/>${x==='se'?'<circle cx="16" cy="13.500" r="4.600"/>':''}</svg>${AX_MS[m]}</span>`).join('')}</div><p>Cada carta fica selada por um mês. Só você vê.</p></div>${L.length?'<h3 class="ph-h">Cartas abertas</h3>':''}`}
   let g='',ant=-1;L.forEach((c,i)=>{const m=cvM(c),k=+c.escrita.slice(0,4)*12+m;
     if(i)for(let x=ant+1;x<k;x++)g+=`<div class="cv vz"><svg viewBox="0 0 176 150" aria-hidden="true">${CV_IC.v}</svg><span class="cv-t"><b>${MESES[x%12]}</b><small>Sem carta</small></span></div>`;ant=k;
     const d=ds(new Date(c.lida));g+=`<button class="cv" type="button" style="--mc:${CORES[m]}" data-cv="${esc(c.id)}" aria-label="Carta de ${cvNm(c).toLowerCase()}, aberta em ${cvDt(d)}"><svg viewBox="0 0 176 150" aria-hidden="true">${CV_IC.a}</svg><span class="cv-t"><b>${MESES[m]}</b><small>Aberta em ${d.slice(8)}/${d.slice(5,7)}</small></span></button>`});
@@ -4811,6 +4813,7 @@ $('nt-l').addEventListener('keydown',e=>{const b=e.target.closest('.ax-it');if(b
 /* ---------- novidades (sininho) ---------- */
 // Para avisar algo novo: acrescente no topo desta lista e publique. id único; tipo 'att' (atualização) ou 'aviso'.
 const NOVIDADES=[
+  {id:'n20261223ca',d:'2026-12-23',tipo:'att',t:'Meu ano em cartas',l:['Minhas cartas ganhou doze envelopes, um para cada mês, para você ver quais já escreveu e quais já abriu.']},
   {id:'n20261223nt',d:'2026-12-23',tipo:'att',t:'Anotações e Palavra da semana de cara nova',l:['A sua última anotação aparece em destaque, e as outras ficam reunidas por livro da Bíblia.','Em Palavra da semana, um anel mostra quantos vídeos você já assistiu.']},
   {id:'n20261223pu',d:'2026-12-23',tipo:'att',t:'Púlpito de cara nova',l:['Os sermões ficaram mais fáceis de ler, cada um com a sua cor.','Em Pregações, a data aparece em destaque, e público e decisões ficam separados.']},
   {id:'n20261223ob',d:'2026-12-23',tipo:'att',t:'Objetivos e Meus livros de cara nova',l:['Em Objetivos, o quanto você já alcançou fica em destaque, e o botão Novo objetivo está logo abaixo.','Em Meus livros, a sua estante aparece no alto. Toque em "Ver minha estante" para organizar e personalizar.','Só os meses com livros ficam na lista. Para adicionar em outro mês, toque no nome dele.']},
@@ -5570,7 +5573,7 @@ $('o-list').addEventListener('click',e=>{const b=e.target.closest('button');if(!
 /* ---------- modo de teste e cópia de segurança ---------- */
 {let tx=false;try{tx=localStorage.getItem('cig-testb-x')==='1'}catch(e){}$('h-test').hidden=TI>=0||tx;$('h-test-x').onclick=()=>{$('h-test').hidden=true;try{localStorage.setItem('cig-testb-x','1')}catch(e){}}}
 /* ---------- atualização automática ---------- */
-const APP_V='20261223114846';
+const APP_V='20261223114945';
 async function checkUpd(){
   if(APP_V==='dev'||!/^https?:/.test(location.protocol))return;
   try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const {v}=await r.json();
@@ -6600,6 +6603,14 @@ body::after{content:"";position:fixed;left:0;right:0;bottom:0;height:calc(84px +
 .tv-x{flex:1;min-width:0;min-height:48px;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}.tv-x b{display:block;font-size:16.5px;line-height:1.28;overflow-wrap:anywhere}.tv-x small{display:block;margin-top:3px;font-size:13.5px;color:var(--mute)}
 #v-pvl .tv-r .pv-sv,#v-pvl .tv-i .pv-sv{width:44px;height:44px;border:0;background:color-mix(in srgb,var(--ink) 6%,transparent)}#v-pvl .tv-r .pv-sv.on,#v-pvl .tv-i .pv-sv.on{background:rgba(255,90,60,.14)}
 @media(max-width:359px){.tv-t{width:74px;height:56px}}
+/* Minhas cartas */
+#v-cartas .card{border:0;border-radius:26px;box-shadow:var(--sh)}#v-cartas .btn{border-radius:999px}
+.tk-a{padding:18px!important;margin:16px 0 0!important}.tk-t{display:flex;align-items:baseline;justify-content:space-between;gap:10px}.tk-t b{font-size:17px;font-weight:800}.tk-t small{font-size:14px;color:var(--mute);text-align:right}
+.tk-m{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px 6px;margin:15px 0 0}.tk-m span{display:grid;justify-items:center;gap:4px;font-size:13px;color:var(--mute)}
+.tk-m svg{width:34px;height:26px;fill:none;stroke:color-mix(in srgb,var(--ink) 22%,transparent);stroke-width:1.6;stroke-linejoin:round;stroke-dasharray:3 2.6}.tk-m .ab svg,.tk-m .se svg{stroke-dasharray:none}
+.tk-m .ab{color:var(--ink);font-weight:700}.tk-m .ab svg{stroke:#fff}.tk-m .ab rect{fill:var(--mc);stroke:none}.tk-m .se{color:var(--ink);font-weight:700}.tk-m .se svg{stroke:color-mix(in srgb,#b98a4a 80%,var(--ink))}.tk-m .se rect{fill:#fff3d9}.tk-m .se circle{fill:#b8321f;stroke:none}
+.tk-a>p{margin:15px 0 0;padding-top:13px;border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
+#v-cartas .cv-n{margin-top:18px}
 </style>
 </body>
 </html>
