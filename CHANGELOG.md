@@ -2,6 +2,15 @@
 
 Registro das mudanças já publicadas, por data. O guia de trabalho fica em `CLAUDE.md`; aqui fica o que já foi feito, para consulta. Cada nova publicação com mudança visível acrescenta uma entrada aqui e um item em `NOVIDADES` no index.html.
 
+## Atualização de 23/12/2026 (painel do administrador), sem mudança no Firestore
+
+- Última parte da rodada, aprovada pelo Roger nas prévias. Só ele vê, então não entrou em Novidades.
+- Painel: mensagens e pedidos de oração primeiro, lado a lado; resumo (`#ad-k`); quem precisa de atenção logo depois; pessoas em uma lista só, com a medalha do nível. Corrigido: o número de mensagens novas estava vermelho sobre vermelho.
+- Pessoa (`#adp-sh`): medalha do nível no alto. Corrigido: o resumo usava a letra do texto bíblico. Moderação, caixa de mensagens e pedidos de oração no mesmo padrão.
+- Saiu o botão Voltar ao painel de Pedidos de oração, porque a seta do alto faz a mesma coisa.
+- Limpeza: saíram 46 regras de estilo e o código da animação antiga da carta, que ficaram sem uso nesta rodada (telas comparadas antes e depois, iguais).
+- Testado no navegador simulado de 320 a 1100 px, claro e escuro, com os toques de cada tela. Falta conferir no iPhone.
+
 ## Atualização de 23/12/2026 (púlpito, ilustração, perfil, vídeos e outras janelas), sem mudança no Firestore
 
 - Quarta parte da rodada, aprovada pelo Roger nas prévias.
