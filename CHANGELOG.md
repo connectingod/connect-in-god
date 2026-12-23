@@ -2,6 +2,15 @@
 
 Registro das mudanças já publicadas, por data. O guia de trabalho fica em `CLAUDE.md`; aqui fica o que já foi feito, para consulta. Cada nova publicação com mudança visível acrescenta uma entrada aqui e um item em `NOVIDADES` no index.html.
 
+## Atualização de 23/12/2026 (Notificações e Privacidade), sem mudança no Firestore
+
+- Segunda parte do visual novo das telas que faltavam, aprovada pelo Roger nas prévias.
+- Notificações: novidades reunidas por dia (`nvDias`, um `details.nd` por dia, só o mais novo aberto; com até 3 no dia, já vêm com o texto). Em 23/12, com 136 novidades, a tela cai de 47 para menos de 3 telas de rolagem. A aba Avisos continua com o texto aberto. Marca de nova em ponto laranja (`.nv-pt`).
+- Privacidade e dados: os 12 assuntos viram uma lista que abre ao tocar (`.pr-i`) e "Seus direitos" fica em destaque no fim. Nenhuma palavra da política mudou. Na tela de entrada (`#gt-pvc`), antes de a pessoa concordar, todos os textos continuam abertos.
+- Corrigido: na política aberta pela tela de entrada havia dois botões de voltar, e o segundo não funcionava.
+- Mesmos testes da parte anterior, também com a conta do administrador. Falta conferir no iPhone.
+- Novidade `n20261223nv`.
+
 ## Atualização de 23/12/2026 (passo a passo e avisos), sem mudança no Firestore
 
 - Primeira parte do visual novo das telas que faltavam, aprovada pelo Roger nas prévias.
