@@ -1,7 +1,7 @@
 #include "gente.h"
 #include <map>
 // peças que a página põe em outro lugar (tijolos de Josué, leões e pavão de Salomão, altar de Elias, águas de Eliseu, peixe de Jonas, cabeça do leão de Daniel), some e aparece (água) ou gira (vento de Jó): não fazem sombra nem escondem as outras
-static bool solto(const string&n){return n.substr(0,6)=="tijolo"||n=="haste"||n.substr(0,5)=="palma"||n=="espiga"||n=="jorro"||n.substr(0,5)=="vento"||n=="peixe"||n=="queixo"||n=="nadad"||n=="peixeb"||n=="cauda"||(n.substr(0,4)=="fera"&&n.size()==5)||n=="pedraa"||n=="lenha"||n=="rego"||n=="labar"||n=="coluna"||n=="rioe"||n=="riod"||n.substr(0,4)=="leao"||n.substr(0,5)=="pavao"||(n.substr(0,4)=="pena"&&n.size()<6);}
+static bool solto(const string&n){return n.substr(0,6)=="tijolo"||n=="haste"||n.substr(0,5)=="palma"||n=="espiga"||n=="jorro"||n.substr(0,5)=="vento"||n=="peixe"||n=="queixo"||n=="nadad"||n=="peixeb"||n=="cauda"||(n.substr(0,4)=="fera"&&n.size()==5)||n=="flora"||(n.substr(0,3)=="mbd"&&n.size()<5)||(n.substr(0,3)=="mbe"&&n.size()<5)||n=="panom"||n=="panomb"||n=="sardin"||n=="rede"||n=="pedraa"||n=="lenha"||n=="rego"||n=="labar"||n=="coluna"||n=="rioe"||n=="riod"||n.substr(0,4)=="leao"||n.substr(0,5)=="pavao"||(n.substr(0,4)=="pena"&&n.size()<6);}
 // peças que se revezam (Ana: "ora*" são os braços em oração, "tem*" os braços com o menino): um par não esconde nem sombreia o outro
 static int vez(const string&n){return n=="orap"||n=="oram"||n=="orab"?1:n.substr(0,3)=="tem"&&n.size()==4?2:0;}
 #include "lista.h"
