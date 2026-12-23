@@ -2,6 +2,17 @@
 
 Registro das mudanças já publicadas, por data. O guia de trabalho fica em `CLAUDE.md`; aqui fica o que já foi feito, para consulta. Cada nova publicação com mudança visível acrescenta uma entrada aqui e um item em `NOVIDADES` no index.html.
 
+## Atualização de 23/12/2026 (Jejum), sem mudança no Firestore
+
+- Quarta tela do visual novo, aprovada pelo Roger nas prévias.
+- Cartão do anoitecer ao amanhecer no lugar do bege, com relógio de 24 horas: sol ao meio-dia, lua à meia-noite e, durante o jejum, um arco do início até agora (volta completa a partir de 24 horas). Não há meta de duração, de propósito.
+- Os três números foram para um cartão só. Histórico separado por mês, com o motivo em linha própria e lixeira no lugar do ×.
+- O cartão do jejum em andamento na Hoje mudou junto.
+- O relógio se acerta ao voltar para o app; antes podia ficar até 30 segundos atrasado.
+- Corrigido nos testes: o tempo passava por cima de "6h" e "18h" a partir de 10 horas; botões cortados e tempo quebrado em duas linhas em tela estreita.
+- Testado no navegador simulado sem jejum, com jejum começando, atravessando a meia-noite, com 13, 30 e 101 horas, 24 jejuns no histórico e período de teste, de 320 a 1100 px, claro e escuro; iniciar, encerrar pela Hoje, registrar, término antes do início e excluir. As outras 23 telas ficaram iguais às de antes, ponto a ponto. Falta conferir no iPhone.
+- Novidade `n20261223jj`.
+
 ## Atualização de 23/12/2026 (desenhos das conquistas), sem mudança no Firestore
 
 - Pedido do Roger: analisar o desenho de cada conquista e mandar uma prévia. Ele aprovou a prévia inteira, com os selos.

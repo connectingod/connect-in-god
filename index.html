@@ -543,9 +543,9 @@ html.blq-on,html.blq-on body{overflow:hidden}
   <!-- JEJUM -->
   <section class="view" id="v-jejum">
     <h2>Jejum</h2>
-    <div class="card live" id="j-live"></div>
-    <div class="grid g3"><div class="card"><div class="lbl">Concluídos</div><div class="big" id="j-n"></div></div><div class="card"><div class="lbl">Horas</div><div class="big" id="j-h"></div></div><div class="card"><div class="lbl">Maior jejum</div><div class="big" id="j-m"></div></div></div>
-    <details class="card jreg" id="j-reg"><summary><h3>Registrar jejum já feito</h3></summary>
+    <div class="card jh" id="j-live"></div>
+    <div class="card j3"><div><b id="j-n"></b><span id="j-nl">concluídos</span></div><div><b id="j-h"></b><span>no total</span></div><div><b id="j-m"></b><span>maior jejum</span></div></div>
+    <details class="card jreg" id="j-reg"><summary><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></i><h3>Registrar jejum já feito</h3></summary>
     <form class="fm" id="f-j">
       <div class="half"><label>Data de início<input type="date" id="j-di" required></label><label>Hora de início<input type="time" id="j-hi" required></label></div>
       <div class="half"><label>Data de término<input type="date" id="j-df" required></label><label>Hora de término<input type="time" id="j-hf" required></label></div>
@@ -2842,18 +2842,33 @@ $('f-pr').addEventListener('submit',e=>{e.preventDefault();S.preg=[...S.preg,{id
 const hm=ms=>{const m=Math.max(0,Math.round(ms/6e4));return `${Math.floor(m/60)}h ${pad(m%60)}min`};
 const dt=t=>{const d=new Date(t);return `${pad(d.getDate())}/${pad(d.getMonth()+1)} ${pad(d.getHours())}:${pad(d.getMinutes())}`};
 const DS=['domingo','segunda','terça','quarta','quinta','sexta','sábado'];
+/* 23/12/2026: relógio de 24 horas (meio-dia no alto, meia-noite embaixo); o arco vai da hora em que o jejum começou até agora */
+const jHr=t=>{const d=new Date(t);return `${d.getHours()}h${pad(d.getMinutes())}`},jDm=t=>{const d=new Date(t);return `${pad(d.getDate())}/${pad(d.getMonth()+1)}`};
+const jDur=ms=>{const m=Math.round(ms/6e4);return `${Math.floor(m/60)}h${m%60?pad(m%60):''}`};
+const jFx=j=>jDm(j.ini)===jDm(j.fim)?`${jDm(j.ini)}, das ${jHr(j.ini)} às ${jHr(j.fim)}`:`${jDm(j.ini)}, ${jHr(j.ini)}, até ${jDm(j.fim)}, ${jHr(j.fim)}`;
+function jDial(L){const ang=t=>{const d=new Date(t);return (d.getHours()+d.getMinutes()/60)*15+180},P=(a,r)=>{const x=(a-90)*Math.PI/180;return [(120+r*Math.cos(x)).toFixed(1),(120+r*Math.sin(x)).toFixed(1)]};
+  let k='';for(let h=0;h<24;h++){if(h%12===0||(!L&&h%6===0))continue;const a=h*15+180,[x1,y1]=P(a,h%3?90:88),[x2,y2]=P(a,94);k+=`<path d="M${x1} ${y1}L${x2} ${y2}"/>`}
+  const ag=Date.now(),b=ang(ag),[bx,by]=P(b,108);let arc='';
+  if(L){const dur=(ag-L.ini)/36e5,a=ang(L.ini),[ax,ay]=P(a,108);arc=dur>=24?'<circle class="ar" cx="120" cy="120" r="108"/>':`<path class="ar" d="M${ax} ${ay}A108 108 0 ${dur>12?1:0} 1 ${bx} ${by}"/>`}
+  return `<svg viewBox="0 0 240 240" aria-hidden="true"><circle class="tr" cx="120" cy="120" r="108"/><g class="tk">${k}</g><g class="ms"><g transform="translate(0 2)"><circle cx="120" cy="31" r="4.500" fill="currentColor"/><path d="M120 21.500v2M120 38.500v2M110.500 31h2M127.500 31h2M113.300 24.300l1.400 1.400M125.300 36.300l1.400 1.400M126.700 24.300l-1.400 1.400M114.700 36.300l-1.400 1.400"/></g><g transform="translate(2.600 -5)"><path d="M123.500 214.500a7.500 7.500 0 1 1-6.500-11 6 6 0 0 0 6.500 11z" fill="currentColor"/></g></g>${L?'':'<text x="35" y="125" text-anchor="middle">6h</text><text x="205" y="125" text-anchor="middle">18h</text>'}${arc}<circle class="pt" cx="${bx}" cy="${by}" r="9"/></svg>`}
+const jIni=L=>{const d=new Date(L.ini),h=new Date();return `${d.toDateString()===h.toDateString()?'Desde hoje':`Desde ${DS[d.getDay()]}, ${jDm(L.ini)}`}, às\u00a0${jHr(L.ini)}`};
+const JVS='<p class="jv">"...e teu Pai, que vê em segredo, ele te recompensará em público."<small>Mateus 6:18 · Bíblia Livre</small></p>';
 function rJej(){
   const L=S.live,hj=$('h-jej');
-  hj.hidden=!L;
-  if(L){const d=new Date(L.ini);hj.innerHTML=`<div class="lbl" style="color:var(--hot);font-weight:700">Jejum ${esc(String(L.tipo).toLowerCase())} em andamento</div><div class="clock jclk">${hm(Date.now()-L.ini)}</div><div class="lbl">desde ${DS[d.getDay()]}, ${pad(d.getDate())}/${pad(d.getMonth()+1)}, às ${pad(d.getHours())}h${pad(d.getMinutes())}</div><p>"...e teu Pai, que vê em segredo, ele te recompensará em público." Mateus 6:18 · Bíblia Livre</p><div class="row"><button class="btn hot" id="j-stop">Encerrar jejum</button><button class="btn line" style="color:var(--hot)" data-go="jejum">Ver detalhes</button></div>`}else hj.innerHTML='';
-  $('j-live').innerHTML=L?`<div class="lbl">Jejum ${esc(String(L.tipo).toLowerCase())} em andamento</div><div class="clock jclk">${hm(Date.now()-L.ini)}</div><div class="lbl">desde ${dt(L.ini)}</div><div class="row" style="justify-content:center;margin-top:16px"><button class="btn hot" id="j-stop">Encerrar jejum</button></div>`:`<div class="lbl">Pronto para se consagrar?</div><div class="clock">0h 00min</div><div class="row" style="justify-content:center;margin-top:10px"><button class="btn hot" data-js="Total">Iniciar jejum total</button><button class="btn line" style="color:inherit" data-js="Parcial">Iniciar parcial</button></div>`;
+  hj.hidden=!L;hj.className='card jh mini';
+  if(L)hj.innerHTML=`<div class="jm"><span class="jdl">${jDial(L)}</span><div><small>Jejum ${esc(String(L.tipo).toLowerCase())} em\u00a0andamento</small><b class="jclk">${hm(Date.now()-L.ini)}</b><span>${jIni(L)}</span></div></div>${JVS}<div class="jb"><button class="btn w" id="j-stop">Encerrar jejum</button><button class="btn gl" data-go="jejum">Ver detalhes</button></div>`;else hj.innerHTML='';
+  $('j-live').innerHTML=`<div class="jd"><span class="jdl">${jDial(L)}</span><div class="jc">${L?`<small>Jejum ${esc(String(L.tipo).toLowerCase())}</small><b class="jclk">${hm(Date.now()-L.ini)}</b><span>${jIni(L)}</span>`:`<strong>Pronto para se consagrar?</strong><span id="j-ag">Agora são ${jHr(Date.now())}</span>`}</div></div>${L?JVS+'<div class="jb"><button class="btn w" id="j-stop">Encerrar jejum</button></div>':'<div class="jb"><button class="btn w" data-js="Total">Iniciar jejum total</button><button class="btn gl" data-js="Parcial">Iniciar parcial</button></div>'}`;
+  if(L)jTick();
   const tot=S.jej.reduce((a,j)=>a+(j.fim-j.ini),0),mx=S.jej.reduce((a,j)=>Math.max(a,j.fim-j.ini),0);
-  $('j-n').textContent=S.jej.length;$('j-h').innerHTML=Math.round(tot/36e5)+'<small>h</small>';$('j-m').innerHTML=(S.jej.length?Math.round(mx/36e5):0)+'<small>h</small>';
-  $('j-list').innerHTML=S.jej.length?[...S.jej].sort((a,b)=>b.ini-a.ini).map(j=>`<div class="rec"><div class="n" style="background:var(--hot)">${Math.round((j.fim-j.ini)/36e5)}h</div><div><b>Jejum ${esc(String(j.tipo).toLowerCase())}${j.mot?' · '+esc(j.mot):''}</b><span>${dt(j.ini)} até ${dt(j.fim)} · ${hm(j.fim-j.ini)}</span></div><button class="del" data-dj="${esc(j.id)}" aria-label="Excluir jejum">×</button></div>`).join(''):'<div class="card"><p class="lbl" style="margin:0">Nenhum jejum registrado ainda.</p></div>';
+  $('j-n').textContent=S.jej.length;$('j-nl').textContent=S.jej.length===1?'concluído':'concluídos';$('j-h').innerHTML=Math.round(tot/36e5).toLocaleString('pt-BR')+'<small>h</small>';$('j-m').innerHTML=(S.jej.length?Math.round(mx/36e5):0)+'<small>h</small>';
+  let mes='';const G=[...S.jej].sort((a,b)=>b.ini-a.ini);
+  $('j-list').innerHTML=`<h3 class="ph-h">Meus jejuns</h3>`+(G.length?'<div class="card jl">'+G.map(j=>{const d=new Date(j.ini),m=MESES[d.getMonth()]+(d.getFullYear()===2027?'':' de '+d.getFullYear()),h=m!==mes?`<p class="jl-m">${m}</p>`:'';mes=m;
+    return `${h}<div class="jr"><span class="jr-n">${jDur(j.fim-j.ini)}</span><div><b>Jejum ${esc(String(j.tipo).toLowerCase())}</b>${j.mot?`<em>${esc(j.mot)}</em>`:''}<small>${jFx(j)}</small></div><button class="del" data-dj="${esc(j.id)}" aria-label="Excluir jejum de ${jDm(j.ini)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 7V4h4v3M6.500 7l1 13h9l1-13M10 11v5M14 11v5"/></svg></button></div>`}).join('')+'</div>':'<div class="card"><p class="lbl" style="margin:0">Nenhum jejum registrado ainda.</p></div>');
 }
 $('f-j').addEventListener('submit',e=>{e.preventDefault();const a=new Date(fv('j-di')+'T'+fv('j-hi')).getTime(),b=new Date(fv('j-df')+'T'+fv('j-hf')).getTime();if(!(b>a)){toast('O término precisa ser depois do início');return}S.jej=[...S.jej,{id:'j'+Date.now().toString(36),ini:a,fim:b,tipo:fv('j-tipo'),mot:fv('j-mot')}];save('jejum');e.target.reset();$('j-reg').open=false;render();toast('Jejum registrado')});
 $('j-reg').addEventListener('toggle',()=>{if(!$('j-reg').open)return;const d=new Date(),ds=`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`,hs=`${pad(d.getHours())}:${pad(d.getMinutes())}`;[['j-di',ds],['j-df',ds],['j-hi',hs],['j-hf',hs]].forEach(([k,v])=>{if(!$(k).value)$(k).value=v})});
-const clk=setInterval(()=>{if(S.live)document.querySelectorAll('.jclk').forEach(c=>c.textContent=hm(Date.now()-S.live.ini))},30000);
+function jTick(){if(S.live)document.querySelectorAll('.jclk').forEach(c=>{const t=hm(Date.now()-S.live.ini);c.textContent=t;c.classList.toggle('lg',t.length>9)});document.querySelectorAll('.jdl').forEach(c=>c.innerHTML=jDial(S.live));const a=$('j-ag');if(a)a.textContent='Agora são '+jHr(Date.now())}
+const clk=setInterval(jTick,30000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)jTick()});
 
 /* ---------- níveis ---------- */
 const LEVELS=[[0,'Semeador'],[150,'Aprendiz'],[400,'Discípulo'],[800,'Servo fiel'],[1300,'Testemunha'],[1950,'Luz do mundo'],[2750,'Atalaia'],[3600,'Mensageiro'],[4550,'Embaixador'],[5600,'Bom soldado'],[6750,'Coluna da fé'],[8000,'Coroa da vida']];
@@ -4811,6 +4826,7 @@ $('nt-l').addEventListener('keydown',e=>{const b=e.target.closest('.ax-it');if(b
 /* ---------- novidades (sininho) ---------- */
 // Para avisar algo novo: acrescente no topo desta lista e publique. id único; tipo 'att' (atualização) ou 'aviso'.
 const NOVIDADES=[
+  {id:'n20261223jj',d:'2026-12-23',tipo:'att',t:'Jejum de cara nova',l:['O relógio agora mostra o dia inteiro: o sol marca o meio-dia, e a lua, a meia-noite. Durante o jejum, o arco dourado vai da hora em que você começou até agora.','Seus jejuns ficam separados por mês, com o motivo em destaque.','Na tela Hoje, o cartão do jejum em andamento ganhou o mesmo visual.']},
   {id:'n20261223ds',d:'2026-12-23',tipo:'att',t:'Desenhos novos nas conquistas',l:['Cada conquista de sequência e de livros virou uma pequena cena colorida. Toque em uma delas para ver o desenho grande.','Na próxima conquista, o aro laranja se fecha conforme você avança.','Os selos dos livros ganharam borda nova, e cada divisão completa da Bíblia tem o próprio símbolo, como as tábuas da lei no Pentateuco.']},
   {id:'n20261223cq',d:'2026-12-23',tipo:'att',t:'Conquistas de cara nova',l:['O cartão do topo ganha a cor do seu nível, com o XP, as vidas e quanto falta para o próximo.','As conquistas viraram medalhas redondas: as douradas são as que você já tem, e a de contorno laranja é a próxima.','Os selos dos livros ficam no Antigo e no Novo Testamento. Cada divisão mostra quantos selos você tem; toque nela para abrir. As que você ainda não começou vêm fechadas.']},
   {id:'n20261223hj',d:'2026-12-23',tipo:'att',t:'Tela Hoje de cara nova',l:['A sua sequência mostra a semana: cada dia lido ganha um sinal, e o dia de hoje fica em destaque. Logo abaixo está quanto falta para o próximo nível.','As leituras pendentes têm um botão Ler. O Meu 2027 traz o anel do ano e o andamento do livro que você está lendo.','Na Palavra da semana, toque no botão branco para assistir.']},
@@ -5566,7 +5582,7 @@ $('o-list').addEventListener('click',e=>{const b=e.target.closest('button');if(!
 /* ---------- modo de teste e cópia de segurança ---------- */
 {let tx=false;try{tx=localStorage.getItem('cig-testb-x')==='1'}catch(e){}$('h-test').hidden=TI>=0||tx;$('h-test-x').onclick=()=>{$('h-test').hidden=true;try{localStorage.setItem('cig-testb-x','1')}catch(e){}}}
 /* ---------- atualização automática ---------- */
-const APP_V='20261223104534';
+const APP_V='20261223105718';
 async function checkUpd(){
   if(APP_V==='dev'||!/^https?:/.test(location.protocol))return;
   try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const {v}=await r.json();
@@ -6470,6 +6486,29 @@ body::after{content:"";position:fixed;left:0;right:0;bottom:0;height:calc(84px +
 .badge.off .cqd *,.badge.next .cqd *,.cq-nx .cqd *{animation:none!important}#v-conq .cq-bd .badge.on:not(.vis) .cqd *{animation-play-state:paused}
 #s-ico svg.cqd{box-sizing:border-box;border:2.5px solid var(--sun);background:var(--sun)}
 @media(max-width:350px){#v-conq .cq-bd .badge svg.cqd{width:68px;height:68px}}
+</style>
+<style>
+/* Jejum (23/12/2026): do anoitecer ao amanhecer; relógio de 24 horas na aba e no cartão da Hoje */
+#v-jejum .card{border:0;border-radius:26px;box-shadow:var(--sh)}#v-jejum .btn{border-radius:999px}#v-jejum .ph-h{margin:26px 2px 12px}
+.card.jh{position:relative;overflow:hidden;isolation:isolate;color:#fff;border-radius:28px!important;padding:22px 20px;background:linear-gradient(172deg,#2a1531 0%,#5d2140 46%,#c8432f 100%);box-shadow:0 20px 36px -20px rgba(150,40,50,.8)!important}
+.card.jh::before{content:"";position:absolute;z-index:-1;right:-32px;top:-36px;width:104px;height:104px;border-radius:50%;background:radial-gradient(circle at 35% 70%,#ffd65a,#ffb52e)}
+.card.jh::after{content:"";position:absolute;z-index:-1;left:50%;bottom:-250px;width:420px;height:320px;margin-left:-210px;border-radius:50%;background:radial-gradient(rgba(255,190,80,.5),transparent 66%)}
+.jd{position:relative;width:min(248px,74vw);margin:2px auto 0}.jdl,.jdl svg{display:block;width:100%;height:auto;overflow:visible}
+.jdl .tr{fill:none;stroke:rgba(255,255,255,.17);stroke-width:12}.jdl .ar{fill:none;stroke:#ffc83a;stroke-width:12;stroke-linecap:round}.jdl .pt{fill:#fff;stroke:#ffc83a;stroke-width:5}
+.jdl .tk path{stroke:rgba(255,255,255,.4);stroke-width:2;stroke-linecap:round}.jdl .ms{color:#ffdf8f}.jdl .ms path{stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.jdl text{fill:rgba(255,255,255,.75);font:600 13px Outfit,sans-serif}
+.jc{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;text-align:center;gap:3px;padding:0 21%}.jc small{font-size:15px;font-weight:600;color:rgba(255,255,255,.9)}.jc b{font:800 35px/1.05 Outfit,sans-serif;letter-spacing:-.03em;white-space:nowrap}.jc strong{font:800 21px/1.18 Outfit,sans-serif;letter-spacing:-.01em;text-wrap:balance}.jc span{margin-top:3px;font-size:14px;line-height:1.25;color:rgba(255,255,255,.86);text-wrap:balance}
+.jb{display:flex;gap:10px;margin-top:22px}.jb .btn{flex:1;min-height:52px;padding:0 12px;white-space:nowrap}.jb .btn.w{flex:1.35;color:#a82c22}.btn.gl{background:rgba(255,255,255,.2);color:#fff}
+.jv{margin:18px 4px 0;text-align:center;font:italic 400 17px/1.45 Literata,Georgia,serif;text-wrap:balance}.jv small{display:block;margin-top:5px;font:600 13.5px Outfit,sans-serif;color:rgba(255,255,255,.88)}
+.jh.mini .jm{display:flex;align-items:center;gap:16px;padding-right:44px}.jh.mini .jdl{flex:none;width:92px}.jh.mini .jdl .tk,.jh.mini .jdl text,.jh.mini .ms{display:none}.jh.mini .jdl .tr,.jh.mini .jdl .ar{stroke-width:20}.jh.mini .jdl .pt{r:14px;stroke-width:8}
+.jm small{display:block;font-size:14.5px;font-weight:600;line-height:1.3;color:rgba(255,255,255,.92)}.jm b{display:block;font:800 31px/1.1 Outfit,sans-serif;letter-spacing:-.03em;margin:3px 0 2px}.jm div span{display:block;font-size:14px;line-height:1.35;color:rgba(255,255,255,.86);text-wrap:balance}.jm small{text-wrap:balance}.jm b{white-space:nowrap}.jc b.lg{font-size:29px}.jm b.lg{font-size:26px}
+.jh.mini .jv{text-align:left;margin:16px 0 0}
+.j3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:16px 8px!important}.j3>div{text-align:center;padding:0 4px}.j3>div+div{border-left:1px solid var(--line)}.j3 b{display:block;font:800 26px/1.1 Outfit,sans-serif;letter-spacing:-.02em}.j3 b small{font-size:.62em;font-weight:700;margin-left:1px}.j3 span{display:block;margin-top:3px;font-size:13.5px;color:var(--mute)}
+#v-jejum .jreg summary{justify-content:flex-start;gap:13px;padding:14px 18px 14px 14px}.jreg summary i{flex:none;display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:light-dark(color-mix(in srgb,var(--hot) 11%,#fff),color-mix(in srgb,var(--hot) 24%,#221b27));color:var(--hot)}.jreg summary i svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round}.jreg summary h3{flex:1}
+#v-jejum .jl{padding:14px 16px 6px}.jl-m{margin:4px 0 2px;font-size:14px;font-weight:700;color:var(--mute)}.jr+.jl-m{margin-top:12px;padding-top:14px;border-top:1px solid var(--line)}
+.jr{display:flex;align-items:center;gap:13px;padding:9px 0}.jr-n{flex:none;display:grid;place-items:center;min-width:54px;height:54px;padding:0 7px;border-radius:18px;font:800 17px Outfit,sans-serif;letter-spacing:-.02em;background:light-dark(#fbe6ea,#4a2338);color:light-dark(#8d2342,#ffb9c6)}.jr>div{flex:1;min-width:0}.jr b{display:block;font-size:16.5px;line-height:1.25}.jr em{display:block;font-style:normal;font-size:15px;line-height:1.3}.jr small{display:block;margin-top:1px;font-size:13.5px;line-height:1.35;color:var(--mute)}
+.jr .del{flex:none;margin-right:-10px;width:44px;height:44px;display:grid;place-items:center;padding:0;opacity:.6}.jr .del svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:375px){.jm b{font-size:28px}}
+@media(max-width:350px){.jb{flex-wrap:wrap}.jb .btn,.jb .btn.w{flex:1 1 100%}.card.jh{padding:20px 16px}.card.jh::before{width:84px;height:84px}.jh.mini .jm{gap:13px;padding-right:30px}.jh.mini .jdl{width:78px}.jm b{font-size:28px}.jm b.lg{font-size:23px}}
 </style>
 </body>
 </html>
