@@ -2,6 +2,14 @@
 
 Registro das mudanças já publicadas, por data. O guia de trabalho fica em `CLAUDE.md`; aqui fica o que já foi feito, para consulta. Cada nova publicação com mudança visível acrescenta uma entrada aqui e um item em `NOVIDADES` no index.html.
 
+## Atualização de 23/12/2026 (Minhas anotações e Palavra da semana), sem mudança no Firestore
+
+- Terceira parte do visual novo das telas do menu, aprovada pelo Roger nas prévias.
+- Minhas anotações: a última anotação (a do dia mais adiantado do plano) em um cartão amarelo no alto; um cartão por livro da Bíblia, com o selo dele. Busca e atalhos continuam.
+- Palavra da semana: capa do vídeo da semana sem texto por cima, com o título embaixo; anel com quantos vídeos a pessoa assistiu; miniatura com visto verde nos assistidos. Em Salvos, só a lista. Enquanto não há vídeo oficial, aparece o aviso de 1º de janeiro, como antes.
+- Mesmos testes da parte anterior, com sete vídeos de exemplo na lista. Falta conferir no iPhone.
+- Novidade `n20261223nt`.
+
 ## Atualização de 23/12/2026 (Púlpito), sem mudança no Firestore
 
 - Segunda parte do visual novo das telas do menu, aprovada pelo Roger nas prévias.
