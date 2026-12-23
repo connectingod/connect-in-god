@@ -2,6 +2,15 @@
 
 Registro das mudanças já publicadas, por data. O guia de trabalho fica em `CLAUDE.md`; aqui fica o que já foi feito, para consulta. Cada nova publicação com mudança visível acrescenta uma entrada aqui e um item em `NOVIDADES` no index.html.
 
+## Atualização de 23/12/2026 (Pesquisar na Bíblia), sem mudança no Firestore
+
+- Segunda parte do visual novo das telas da Bíblia, aprovada pelo Roger nas prévias. Continua neutra: temas sem ícone e sem cor.
+- Só o botão Buscar fica laranja; testamento, tradução e temas em tons neutros. Temas em cápsulas.
+- Resultado: quantos versículos e em quantos livros, um cartão por livro e atalhos por livro (`data-btl`, que carregam até o livro mesmo depois dos 150 primeiros). O grifo aparece no texto, não no cartão inteiro.
+- Tema aberto com título, número de passagens e "Todos os temas". Referência em um cartão com o botão de abrir o capítulo. Sem resultado, a tela sugere o que tentar.
+- Mesmos testes da parte anterior, também com a KJA (o crédito continua no fim). Falta conferir no iPhone.
+- Novidade `n20261223bs`.
+
 ## Atualização de 23/12/2026 (Meus grifos e Ler a Bíblia), sem mudança no Firestore
 
 - Primeira parte do visual novo das telas da Bíblia, aprovada pelo Roger nas prévias.

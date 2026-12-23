@@ -247,7 +247,7 @@ html.blq-on,html.blq-on body{overflow:hidden}
   .trsel button{border:0;background:transparent;color:var(--mute);font:700 14px Outfit,sans-serif;min-height:38px;padding:0 14px;border-radius:999px;cursor:pointer}
   .trsel button.on{background:var(--hot);color:#fff}
   #trsel{margin:14px auto 0}
-  .res span sup{font-size:.68em;font-weight:700;color:var(--mute);margin-right:2px}.bu-tr{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.bu-tr .lbl{margin:0;font-weight:700;color:var(--ink)}#trsel-bu{background:var(--bg)}
+  .bu-tr{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.bu-tr .lbl{margin:0;font-weight:700;color:var(--ink)}#trsel-bu{background:var(--bg)}
   #trsel-cfg{width:100%}#trsel-cfg button{flex:1;white-space:nowrap}#tema-sel{width:100%}#tema-sel button{flex:1;white-space:nowrap;padding:0 8px}
   .read h5.kt{font:800 15px/1.35 Outfit,sans-serif;color:var(--hot);margin:18px 0 6px;letter-spacing:.01em}
   .sc{font-size:.78em;letter-spacing:.04em}
@@ -716,14 +716,8 @@ html.blq-on,html.blq-on body{overflow:hidden}
 
   <style>
   .hl-y{background:rgba(255,200,58,.45)}.hl-g{background:rgba(63,212,154,.35)}.hl-b{background:rgba(80,150,255,.32)}.hl-p{background:rgba(166,120,255,.36)}.hl-k{background:rgba(255,111,181,.34)}.hl-r{background:rgba(255,77,77,.34)}.hl-o{background:rgba(255,154,61,.40)}
-  .res{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin-bottom:8px;width:100%;text-align:left;display:block;min-height:44px}
-  .res b{display:block;color:var(--hot);font-size:14px;margin-bottom:2px}
-.tm-g{display:grid;grid-template-columns:1fr 1fr;gap:8px}.tm-g .res.tema{margin:0;display:flex;align-items:center;justify-content:space-between;gap:6px;min-height:54px;padding:10px 12px 10px 14px}.tm-g .res.tema b{margin:0;font-size:14.5px;line-height:1.25}.tm-g .res.tema svg{width:16px;height:16px;flex:none;color:var(--mute)}.res span{font:16px/1.55 Literata,Georgia,serif}
-  .res mark{background:var(--sun);color:#241a04;border-radius:4px;padding:0 2px}
-  .res .dot{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px}
   .sw{display:grid;grid-template-columns:repeat(4,48px);gap:12px 16px;justify-content:center;margin:4px 0 14px}
   .sw button{width:48px;height:48px;border-radius:50%;border:3px solid var(--line)}
-  
   .sw button.on{border-color:var(--ink)}
   .acts{display:grid;gap:8px}
   </style>
@@ -733,7 +727,7 @@ html.blq-on,html.blq-on body{overflow:hidden}
     <form class="card fm" id="f-bu"><div class="bu-f"><input id="bu-q" type="search" enterkeyhint="search" autocomplete="off" aria-label="Palavra, expressão ou referência" placeholder="Palavra ou João 3:16" required><button class="bu-go">Buscar</button></div>
       <div class="seg" style="margin:0"><button type="button" class="on" data-bt="all">Tudo</button><button type="button" data-bt="at">Antigo T.</button><button type="button" data-bt="nt">Novo T.</button></div>
       <div class="bu-tr"><label class="bu-w"><input type="checkbox" id="bu-w">Palavra inteira</label><div class="trsel" id="trsel-bu" role="group" aria-label="Tradução da pesquisa"><button type="button" data-tr="blivre">Bíblia Livre</button><button type="button" data-tr="kja">KJA</button></div></div></form>
-    <p class="lbl" id="bu-st"></p>
+    <div id="bu-st"></div>
     <div id="bu-list"></div>
   </section>
 
@@ -4222,12 +4216,13 @@ function marcar(t,q,whole){
 function rBusca(){
   if(!BUQ){$('bu-list').innerHTML='';return}
   const q=BUREF?'':norm(BUQ),show=BURES.slice(0,BULIM);
-  const temasOk=BUREF?'':TEMAS.map((x,i)=>[x[0],i]).filter(([t])=>norm(t).includes(q))
-    .map(([t,i])=>`<button class="res tema" data-tm="${i}"><b>Tema: ${esc(t)}</b></button>`).join('');
-  const cap=BUREF?`<button class="btn hot" data-och="${BUREF.b}-${BUREF.c}-${BUREF.n||1}" style="margin-bottom:10px">Abrir ${NAMES[BUREF.b]} ${BUREF.c} completo</button>`:'';
-  const resto=BURES.length-BULIM;
-  $('bu-list').innerHTML=cap+temasOk+show.map(([b,c,n,t])=>{const h=S.hl[`${b}-${c}-${n}`];return `<button class="res${h?' hl-'+h.c:''}" data-bv="${b}-${c}-${n}"><b>${NAMES[b]} ${c}:${n}</b><span>${marcar(t,q,BUW)}</span></button>`}).join('')
-    +(show.length?trFoot():'')+(resto>0?`<button class="btn line" id="bu-more" style="color:var(--hot);width:100%;margin-top:6px">Mostrar mais ${Math.min(150,resto)} (restam ${resto.toLocaleString('pt-BR')})</button>`:'');
+  const temasOk=BUREF?'':TEMAS.map((x,i)=>[x[0],i]).filter(([t])=>norm(t).includes(q)).map(([t,i])=>`<button type="button" class="bt-c" data-tm="${i}">${esc(t)}</button>`).join('');
+  const li=([b,c,n,t])=>{const h=S.hl[`${b}-${c}-${n}`];return `<button type="button" class="bt-r" data-bv="${b}-${c}-${n}"><b>${NAMES[b]} ${c}:${n}</b><span class="hl-t${h?' hl-'+h.c:''}">${marcar(t,q,BUW)}</span></button>`};
+  const rs=BURES.length-BULIM,G=[],N={};show.forEach(x=>{let g=G.at(-1);if(!g||g[0]!==x[0])G.push(g=[x[0],[]]);g[1].push(x)});BURES.forEach(x=>N[x[0]]=(N[x[0]]||0)+1);const Lv=Object.keys(N).map(Number).sort((a,b)=>a-b);
+  $('bu-list').innerHTML=BUREF?`<section class="card bt-g">${show.map(li).join('')}<button type="button" class="btn hot bt-ab" data-och="${BUREF.b}-${BUREF.c}-${BUREF.n||1}">Abrir ${NAMES[BUREF.b]} ${BUREF.c} completo</button></section>`+trFoot()
+   :(temasOk?`<p class="bt-p">${/bt-c.*bt-c/.test(temasOk)?'Temas prontos':'Tema pronto'}</p><div class="bt-ts">${temasOk}</div>`:'')+(Lv.length>3?`<div class="ax-ch">${Lv.map(b=>`<button type="button" data-btl="${b}">${esc(NAMES[b])}<i>${N[b]}</i></button>`).join('')}</div>`:'')
+    +G.map(([b,L])=>`<section class="card bt-g"><header id="bt-l${b}"><h3>${esc(NAMES[b])}</h3><span>${N[b]} ${N[b]===1?'versículo':'versículos'}</span></header>${L.map(li).join('')}</section>`).join('')
+    +(show.length?trFoot():'')+(rs>0?`<button type="button" class="btn bt-m" id="bu-more">Mostrar mais ${Math.min(150,rs)} (restam ${rs.toLocaleString('pt-BR')})</button>`:'');
 }
 /* Referência bíblica: "João 3:16", "jo 3 16", "Sl 23", "1 Co 13:4-7" */
 const REF_ALIAS={salmo:18,sal:18,apocalipse:65,apoc:65,cantico:21,canticos:21,'cantico dos canticos':21};
@@ -4248,6 +4243,8 @@ function parseRef(raw){
 }
 document.addEventListener('click',e=>{
   if(e.target.closest('#bu-more')){BULIM+=150;rBusca();return}
+  /* atalho por livro: carrega até ele, se ainda não estiver na lista */
+  const bl=e.target.closest('[data-btl]');if(bl){const b=+bl.dataset.btl,k=BURES.findIndex(x=>x[0]===b);if(k>=BULIM){BULIM=Math.ceil((k+1)/150)*150;rBusca()}const h=$('bt-l'+b);if(h)h.scrollIntoView({block:'start'});return}
   const oc=e.target.closest('[data-och]');if(oc){const [b,c,n]=oc.dataset.och.split('-').map(Number);openChap(b,c,n)}
 });
 $('f-bu').addEventListener('submit',async e=>{
@@ -4258,7 +4255,7 @@ $('f-bu').addEventListener('submit',async e=>{
     try{const bk=await book(rf.b),chv=bk[rf.c-1];const a=rf.n?Math.min(rf.n,chv.length):1,z=rf.n?Math.min(rf.n2,chv.length):chv.length;
       for(let v=a;v<=z;v++)BURES.push([rf.b,rf.c,v,clean(chv[v-1])]);BUREF=rf;
       const rt=`${NAMES[rf.b]} ${rf.c}${rf.n?':'+a+(z>a?'-'+z:''):''}`;
-      $('bu-st').textContent=`Referência: ${rt}. Toque em um versículo para grifar ou criar card, ou abra o capítulo completo.`;rBusca();return}
+      $('bu-st').innerHTML=`<h3>${esc(rt)}</h3><p>Toque no versículo para grifar ou criar card.</p>`;rBusca();return}
     catch(er){$('bu-st').textContent='Não foi possível abrir a referência agora. Verifique sua conexão e tente de novo.';return}}
   const q=norm(raw),from=bt==='nt'?39:0,to=bt==='at'?39:66;BUQ=raw;BURES=[];$('bu-list').innerHTML='';
   const al=ch=>/[a-z0-9]/.test(ch||'');const tem=nt=>{if(!BUW)return nt.includes(q);for(let i=nt.indexOf(q);i>=0;i=nt.indexOf(q,i+1))if(!al(nt[i-1])&&!al(nt[i+q.length]))return true;return false};
@@ -4270,7 +4267,8 @@ $('f-bu').addEventListener('submit',async e=>{
     if(falhas===total)throw new Error('sem livros');
     res.forEach((r,k)=>{if(r.status!=='fulfilled')return;r.value.forEach((ch,ci)=>ch.forEach((v,vi)=>{const t=clean(v);if(tem(norm(t)))BURES.push([from+k,ci+1,vi+1,t])}))});
     const aviso=falhas?` Atenção: ${falhas} livro${falhas===1?'':'s'} não pôde${falhas===1?'':'ram'} ser carregado${falhas===1?'':'s'}, então o resultado pode estar incompleto. Tente de novo.`:'';
-    $('bu-st').textContent=(BURES.length?`${BURES.length.toLocaleString('pt-BR')} versículo${BURES.length===1?'':'s'} encontrado${BURES.length===1?'':'s'} para "${raw}"${BUW?' (palavra inteira)':''}. Toque em um para grifar, criar card ou ler o capítulo.`:`Nenhum versículo encontrado para "${raw}". Tente outra palavra.`)+aviso;
+    const nb=new Set(BURES.map(x=>x[0])).size;
+    $('bu-st').innerHTML=(BURES.length?`<h3>${BURES.length.toLocaleString('pt-BR')} ${BURES.length===1?'versículo':'versículos'} em ${nb} ${nb===1?'livro':'livros'}</h3><p>Toque em um para grifar, criar card ou ler o capítulo.</p>`:`<div class="ax-vz"><b>Nada encontrado para "${esc(raw)}"</b><p>Confira se escreveu certo, tente uma palavra parecida${BUW?' ou desligue "Palavra inteira"':''}${bt!=='all'?' ou procure em toda a Bíblia':''}.</p></div>`)+(aviso?`<p>${esc(aviso.trim())}</p>`:'');
     rBusca();
   }catch(er){$('bu-st').textContent='Não foi possível pesquisar agora. Verifique sua conexão e tente de novo.'}
 });
@@ -4310,18 +4308,19 @@ const TEMAS=[["Ansiedade",[[49,3,5],[59,4,5,6],[39,5,33],[18,54,21],[18,93,18],[
 ["Cura",[[18,102,2],[23,16,13],[22,52,4],[58,4,14],[1,14,25],[18,106,19],[23,29,16],[39,3,22],[18,29,1]]]];
 TEMAS.sort((a,b)=>a[0].localeCompare(b[0],'pt-BR'));/* ordem alfabética */
 function rTemas(){BUTM=-1;
-  $('bu-st').textContent='Ou escolha um tema';
-  $('bu-list').innerHTML='<div class="tm-g">'+TEMAS.map(([t],i)=>`<button class="res tema" data-tm="${i}"><b>${esc(t)}</b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>`).join('')+'</div>';
+  $('bu-st').innerHTML='<h3>Ou escolha um tema</h3>';
+  $('bu-list').innerHTML='<div class="bt-ts">'+TEMAS.map(([t],i)=>`<button type="button" class="bt-c" data-tm="${i}">${esc(t)}</button>`).join('')+'</div>';
 }
 async function abrirTema(i){
   const [t,refs]=TEMAS[i];BUTM=i;
-  $('bu-st').textContent=t;
+  $('bu-st').innerHTML=`<div class="bt-t"><div><h3>${esc(t)}</h3><p>${refs.length} ${refs.length===1?'passagem':'passagens'}</p></div><button type="button" data-tm="-1">Todos os temas</button></div>`;
   $('bu-list').innerHTML='<p class="lbl">Carregando…</p>';
   try{
-    const lidos=await Promise.all(refs.map(([b,c,n,z])=>book(b).then(bk=>{z=z===undefined?n:Math.min(z,bk[c].length-1);const vs=[];for(let v=n;v<=z;v++)vs.push((z>n?`<sup>${v+1}</sup>`:'')+esc(clean(bk[c][v])));return `<button class="res" data-bv="${b}-${c+1}-${n+1}"><b>${NAMES[b]} ${c+1}:${n+1}${z>n?'-'+(z+1):''}</b><span>${vs.join(' ')}</span></button>`})));
-    $('bu-list').innerHTML=`<button class="res tema" data-tm="-1"><b>← Todos os temas</b></button>`+lidos.join('')+trFoot();
+    const lidos=await Promise.all(refs.map(([b,c,n,z])=>book(b).then(bk=>{z=z===undefined?n:Math.min(z,bk[c].length-1);const vs=[];for(let v=n;v<=z;v++)vs.push((z>n?`<sup>${v+1}</sup>`:'')+esc(clean(bk[c][v])));return `<button type="button" class="bt-r" data-bv="${b}-${c+1}-${n+1}"><b>${NAMES[b]} ${c+1}:${n+1}${z>n?'-'+(z+1):''}</b><span class="hl-t">${vs.join(' ')}</span></button>`})));
+    if(BUTM!==i)return;$('bu-list').innerHTML=`<section class="card bt-g">${lidos.join('')}</section>`+trFoot();
   }catch(er){$('bu-st').textContent='Não foi possível abrir o tema agora. Verifique sua conexão e tente de novo.';$('bu-list').innerHTML=''}
 }
+$('bu-st').addEventListener('click',e=>{if(e.target.closest('[data-tm="-1"]')){BUQ='';rTemas()}});
 $('bu-list').addEventListener('click',e=>{
   const tm=e.target.closest('button[data-tm]');
   if(tm){const i=+tm.dataset.tm;if(i<0){BUQ='';rTemas()}else abrirTema(i);return}
@@ -4827,6 +4826,7 @@ $('nt-l').addEventListener('keydown',e=>{const b=e.target.closest('.ax-it');if(b
 /* ---------- novidades (sininho) ---------- */
 // Para avisar algo novo: acrescente no topo desta lista e publique. id único; tipo 'att' (atualização) ou 'aviso'.
 const NOVIDADES=[
+  {id:'n20261223bs',d:'2026-12-23',tipo:'att',t:'Pesquisar na Bíblia de cara nova',l:['Os resultados ficam reunidos por livro, com atalhos no alto para ir direto ao livro que você quer.']},
   {id:'n20261223gl',d:'2026-12-23',tipo:'att',t:'Meus grifos e Ler a Bíblia de cara nova',l:['Em Meus grifos, o versículo aparece grifado com a cor que você escolheu, e cada cor mostra quantos versículos tem.','Em Ler a Bíblia, a cor de cada livro enche conforme você lê no plano, e os capítulos já lidos ficam coloridos.','Antigo e Novo Testamento agora ficam em botões separados, no alto da tela.']},
   {id:'n20261223ca',d:'2026-12-23',tipo:'att',t:'Meu ano em cartas',l:['Minhas cartas ganhou doze envelopes, um para cada mês, para você ver quais já escreveu e quais já abriu.']},
   {id:'n20261223nt',d:'2026-12-23',tipo:'att',t:'Anotações e Palavra da semana de cara nova',l:['A sua última anotação aparece em destaque, e as outras ficam reunidas por livro da Bíblia.','Em Palavra da semana, um anel mostra quantos vídeos você já assistiu.']},
@@ -5588,7 +5588,7 @@ $('o-list').addEventListener('click',e=>{const b=e.target.closest('button');if(!
 /* ---------- modo de teste e cópia de segurança ---------- */
 {let tx=false;try{tx=localStorage.getItem('cig-testb-x')==='1'}catch(e){}$('h-test').hidden=TI>=0||tx;$('h-test-x').onclick=()=>{$('h-test').hidden=true;try{localStorage.setItem('cig-testb-x','1')}catch(e){}}}
 /* ---------- atualização automática ---------- */
-const APP_V='20261223124045';
+const APP_V='20261223124133';
 async function checkUpd(){
   if(APP_V==='dev'||!/^https?:/.test(location.protocol))return;
   try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const {v}=await r.json();
@@ -6040,7 +6040,6 @@ body::after{content:"";position:fixed;left:0;right:0;bottom:0;height:calc(84px +
 .fm .bu-w input::before{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:transform .2s}
 .fm .bu-w input:checked{background:var(--hot)}.fm .bu-w input:checked::before{transform:translateX(18px)}
 .bu-w .lbl{margin-left:56px}
-.tm-g .res.tema{min-height:52px;border-radius:16px}.tm-g .res.tema b{flex:1;color:var(--ink);font-weight:700}
 </style>
 <style>
 /* visual 19/12/2026, lote 2 */
@@ -6317,7 +6316,7 @@ body::after{content:"";position:fixed;left:0;right:0;bottom:0;height:calc(84px +
 #f-bu .bu-tr{flex-wrap:nowrap}#f-bu .bu-w{margin:0;gap:9px;font-size:14px;font-weight:600;flex-wrap:nowrap;white-space:nowrap}#f-bu .bu-w input{width:40px;height:24px}#f-bu .bu-w input::before{width:18px;height:18px}#f-bu .bu-w input:checked::before{transform:translateX(16px)}
 #trsel-bu button{min-height:34px;padding:0 11px;font-size:13px;white-space:nowrap}
 @media(max-width:359px){#f-bu .bu-tr{flex-wrap:wrap}}
-@media(max-width:359px){.tm-g .res.tema b{font-size:13.5px}}
+
 </style>
 <style>
 /* visual das abas (23/12/2026, aprovado pelo Roger): cartão sem contorno com sombra leve (--sh), botão em cápsula, anel (.anel, --p de 0 a 100) e barra fina (.bf), na linguagem da barra de baixo e do Perfil. Publicado por partes: Plano primeiro */
@@ -6658,6 +6657,20 @@ body::after{content:"";position:fixed;left:0;right:0;bottom:0;height:calc(84px +
 .lt-l{display:flex;flex-wrap:wrap;gap:6px 18px;margin:15px 2px 0;font-size:14px;color:var(--mute)}.lt-l span{display:inline-flex;align-items:center;gap:8px}.lt-l i{width:18px;height:18px;border-radius:6px}.lt-l i.ja{background:var(--gl)}.lt-l i.lido{box-shadow:inset 0 0 0 2.5px var(--hot)}.lt-l[hidden]{display:none}
 #v-ler .lr-back{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;min-height:48px;margin-top:4px;padding:0 20px 0 14px;border-radius:999px;background:var(--card);box-shadow:var(--sh);color:var(--ink);font:700 15.5px Outfit,sans-serif}#v-ler .lr-back svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 @media(max-width:359px){#v-ler .seg button{font-size:13.5px}#v-ler .lt-g .lr-g button{font-size:13.5px}.lt-u::before{width:116px;height:116px}.lt-d{width:88px;right:14px}.lt-u>b{max-width:calc(100% - 92px);font-size:24px}}
+/* Pesquisar na Bíblia: neutra, sem cor nem ícone nos temas (decisão do Roger); só Buscar fica laranja */
+#v-busca .card{border:0;border-radius:26px;box-shadow:var(--sh)}#v-busca .btn{border-radius:999px}
+#v-busca #f-bu{margin-bottom:0}#v-busca .bu-f input#bu-q{border-radius:999px;border-color:transparent;background-color:color-mix(in srgb,var(--ink) 6%,transparent)}#v-busca .bu-f input#bu-q:focus{border-color:var(--hot);outline:0}#v-busca .bu-go{border-radius:999px;padding:0 17px;font-size:15px}
+#v-busca #f-bu .seg,#v-busca #trsel-bu{border:0;border-radius:999px;background:color-mix(in srgb,var(--ink) 6%,transparent)}#v-busca #f-bu .seg button{border-radius:999px}#v-busca #f-bu .seg button.on,#v-busca #trsel-bu button.on{background:light-dark(#fff,#443a4b);color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.16)}
+#bu-st{margin:24px 2px 12px;color:var(--mute);font-size:15px}#bu-st h3{margin:0;font:800 20px/1.25 Outfit,sans-serif;letter-spacing:-.01em;color:var(--ink)}#bu-st p{margin:3px 0 0;font-size:15px;line-height:1.4}#bu-st .ax-vz{margin:-6px -2px 0;border:0;border-radius:26px;box-shadow:var(--sh)}#bu-st .ax-vz p{margin-top:6px}
+.bt-ts{display:flex;flex-wrap:wrap;gap:9px}.bt-c{min-height:46px;padding:0 18px;border:0;border-radius:999px;background:var(--card);box-shadow:var(--sh);color:var(--ink);font:600 16px Outfit,sans-serif;cursor:pointer}
+.bt-p{margin:2px 2px 9px;font-size:15px;color:var(--mute)}.bt-p+.bt-ts{margin-bottom:16px}
+.bt-t{display:flex;align-items:center;justify-content:space-between;gap:12px}#bu-st .bt-t h3{font-size:25px;letter-spacing:-.02em}.bt-t button{flex:none;min-height:44px;padding:0 17px;border:0;border-radius:999px;background:color-mix(in srgb,var(--ink) 8%,transparent);color:var(--ink);font:700 14.5px Outfit,sans-serif}
+#v-busca .ax-ch{margin:0 -16px 8px}#v-busca .ax-ch button{border:0;box-shadow:var(--sh)}#v-busca .ax-ch button i{background:color-mix(in srgb,var(--ink) 9%,transparent);color:var(--ink)}
+.bt-g{padding:4px 0 6px!important;margin:0 0 14px!important;overflow:hidden}.bt-g header{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:16px 18px 10px;scroll-margin-top:84px}.bt-g h3{margin:0;font:800 20px/1.2 Outfit,sans-serif;letter-spacing:-.01em}.bt-g header span{font-size:13.5px;color:var(--mute)}
+.bt-r{position:relative;display:block;width:100%;padding:13px 18px 14px;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}.bt-r+.bt-r::before,.bt-g header+.bt-r::before{content:"";position:absolute;left:18px;right:18px;top:0;height:1px;background:var(--line)}
+.bt-r>b{display:block;margin-bottom:4px;font-size:15px;font-weight:700}.bt-r .hl-t{font-size:16px;line-height:1.65}.bt-r .hl-t:not([class*="hl-t hl-"]){padding:0}.bt-r sup{font-size:.66em;font-weight:700;color:var(--mute);margin-right:2px}.bt-r mark{background:var(--sun);color:#241a04;border-radius:4px;padding:0 2px}
+.bt-ab{display:block;width:calc(100% - 36px);margin:8px 18px 14px}.bt-m{width:100%;background:var(--card);box-shadow:var(--sh);color:var(--ink)}
+#bu-st .ax-vz b{color:var(--ink)}
 </style>
 </body>
 </html>
