@@ -2,6 +2,15 @@
 
 Registro das mudanças já publicadas, por data. O guia de trabalho fica em `CLAUDE.md`; aqui fica o que já foi feito, para consulta. Cada nova publicação com mudança visível acrescenta uma entrada aqui e um item em `NOVIDADES` no index.html.
 
+## Atualização de 23/12/2026 (passo a passo e avisos), sem mudança no Firestore
+
+- Primeira parte do visual novo das telas que faltavam, aprovada pelo Roger nas prévias.
+- Passo a passo em tela cheia (`#tour .mbox.tt`): desenho grande por passo (`TRD`), uma frase e até três tópicos (`TOUR`), barra de progresso no alto, botão de voltar e gesto de arrastar. Os botões não mudam mais de lugar. Continuam oito passos.
+- Textos encurtados com a aprovação dele: a regra completa das vidas fica em Conquistas, ao tocar nos corações (`vdRegra`).
+- Avisos (`modal`): `AVI` liga cada assunto a uma cena redonda de `CQN` (novas: `aurora`, `vida`, `nuvem`, `rota`), sem o aro dourado, que é só das conquistas. Saíram os ícones antigos de `ICON` que ninguém mais usa (chama, lampada, coroa, estrela, deserto, trofeu).
+- Testado no navegador simulado de 320 a 1100 px, claro e escuro, todos os toques. As outras telas ficaram iguais às de antes, ponto a ponto. Falta conferir no iPhone, principalmente o gesto de arrastar.
+- Novidade `n20261223pa`.
+
 ## Atualização de 23/12/2026 (Bíblia ilustrada), sem mudança no Firestore
 
 - Última parte do visual novo das telas da Bíblia, aprovada pelo Roger nas prévias. Só acabamento: destaque do dia, cores por tipo, filtros e fileiras ficaram como estavam.
