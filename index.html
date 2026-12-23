@@ -9,6 +9,25 @@
 <link rel="apple-touch-icon" href="icon.png?v=2">
 <meta name="claude:search" content="Aplicativo de leitura bíblica anual com plano de 365 dias para 2027, texto da Bíblia dentro de cada dia, anotações por dia, lista de livros por mês e sequência de dias seguidos com ícones de conquista. Visual jovem em laranja-coral e amarelo, com cartões arredondados e barra de abas inferior, no estilo de um app de hábitos. Cada pessoa tem seu próprio progresso salvo.">
 <script>try{var cigT=localStorage.getItem('cig-tema');if(cigT==='light'||cigT==='dark')document.documentElement.dataset.theme=cigT}catch(e){}</script>
+<script>
+/* Celular antigo (23/12/2026): iPhone com iOS anterior ao 17.5 não entende light-dark(), e antes do 16.2 nem color-mix(). Sem isto o app abria
+   sem fundos e sem cores no iPhone 8, no X e nos anteriores. Troca, em cada <style>, pela cor do tema em uso; no color-mix() fica a cor que mais
+   pesa. Refaz quando o tema muda (temaAp e ajuste do celular). Nos celulares atuais, não faz nada. */
+(function(){var C=window.CSS&&CSS.supports?function(v){return CSS.supports('color',v)}:function(){return false},ld=C('light-dark(#000,#fff)'),cm=C('color-mix(in srgb,#000 50%,#fff)');if(ld&&cm)return;
+var R=document.documentElement,mq=window.matchMedia?matchMedia('(prefers-color-scheme:dark)'):{matches:false},ult=null;
+function esc(){var t=R.getAttribute('data-theme');return t?t==='dark':mq.matches}
+function args(s,i){var n=1,j=i,a=[],k=i,c;for(;j<s.length&&n;j++){c=s.charAt(j);if(c==='(')n++;else if(c===')'){if(!--n)a.push(s.slice(k,j))}else if(c===','&&n===1){a.push(s.slice(k,j));k=j+1}}return [a,j]}
+function troca(s,nome,f){var o='',i=0,k,r;while((k=s.indexOf(nome+'(',i))>=0){r=args(s,k+nome.length+1);o+=s.slice(i,k)+f(r[0].map(function(x){return troca(x,nome,f)}));i=r[1]}return o+s.slice(i)}
+function peso(x){var m=/(^|\s)(\d+(?:\.\d+)?)%(?=\s|$)/.exec(x);return m?+m[2]:null}
+function mais(a){var p=peso(a[1]),q=peso(a[2]);if(p===null)p=q===null?50:100-q;return a[p>=50?1:2].replace(/(^|\s)\d+(?:\.\d+)?%(?=\s|$)/,'').trim()}
+function um(e,d){var o=e.__cor;if(o===undefined){o=e.textContent;o=e.__cor=/light-dark\(|color-mix\(/.test(o)?o:''}if(!o)return;
+if(!ld)o=troca(o,'light-dark',function(a){return (a[d?1:0]||'').trim()});if(!cm)o=troca(o,'color-mix',mais);e.textContent=o}
+function novos(){var d=esc(),L=document.querySelectorAll('style');for(var i=0;i<L.length;i++)if(L[i].__cor===undefined&&(L[i].nextSibling||document.readyState!=='loading'))um(L[i],d)}
+window.cigCor=function(){var d=esc();if(d===ult)return;ult=d;var L=document.querySelectorAll('style');for(var i=0;i<L.length;i++)if(L[i].__cor!==undefined)um(L[i],d)};ult=esc();
+if(window.MutationObserver){var ob=new MutationObserver(novos);ob.observe(R,{childList:true,subtree:true})}
+document.addEventListener('DOMContentLoaded',function(){novos();if(ob)ob.disconnect()});
+try{mq.addEventListener('change',window.cigCor)}catch(e){try{mq.addListener(window.cigCor)}catch(x){}}})();
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Literata:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
 <style>
@@ -1576,11 +1595,14 @@ const MARCOS=[[3,'semente','Semente','3 dias seguidos · Marcos 4:20'],[5,'raize
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const pad=n=>String(n).padStart(2,'0');
+/* mistura duas cores #rrggbb; p: quanto da primeira, em %. Faz a conta aqui porque o iPhone com iOS anterior ao 16.2 não conhece color-mix() (23/12/2026) */
+const mist=(a,p,b)=>{const h=x=>{x=String(x).replace('#','');if(x.length===3)x=x.replace(/./g,'$&$&');return [0,2,4].map(i=>parseInt(x.slice(i,i+2),16)||0)},A=h(a),B=h(b);return '#'+A.map((v,i)=>Math.round((v*p+B[i]*(100-p))/100).toString(16).padStart(2,'0')).join('')};
 const ds=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
 const dayDate=i=>new Date(2027,0,1+i);
 const now0=()=>{const n=new Date();return new Date(n.getFullYear(),n.getMonth(),n.getDate())};
 const TI=Math.round((now0()-new Date(2027,0,1))/864e5);
-const todayS=ds(now0()),yestS=ds(new Date(now0().getTime()-864e5));
+const ontem0=()=>{const n=new Date();return new Date(n.getFullYear(),n.getMonth(),n.getDate()-1)};
+const todayS=ds(now0()),yestS=ds(ontem0());
 
 /* ---------- estado e armazenamento ---------- */
 const MARK_SVG="<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 512 512\"><defs><clipPath id=\"mkk\"><rect width=\"512\" height=\"512\" rx=\"116\"/></clipPath><linearGradient id=\"mkg\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#ff7448\"/><stop offset=\"1\" stop-color=\"#ec4127\"/></linearGradient><radialGradient id=\"mky\" cx=\".35\" cy=\".7\" r=\".8\"><stop offset=\"0\" stop-color=\"#ffd65a\"/><stop offset=\"1\" stop-color=\"#ffb52e\"/></radialGradient><linearGradient id=\"mkw\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#fff\" stop-opacity=\".22\"/><stop offset=\"1\" stop-color=\"#fff\" stop-opacity=\".04\"/></linearGradient><mask id=\"mkm\" maskUnits=\"userSpaceOnUse\" x=\"0\" y=\"0\" width=\"512\" height=\"512\"><rect width=\"512\" height=\"512\" fill=\"#fff\"/><path d=\"M407.9 154.7A86 86 0 1 0 428 210H360\" fill=\"none\" stroke=\"#000\" stroke-width=\"72\" stroke-linecap=\"round\" stroke-linejoin=\"round\" transform=\"translate(256 256) scale(.98) translate(-256 -210)\"/></mask></defs><g clip-path=\"url(#mkk)\"><rect width=\"512\" height=\"512\" fill=\"url(#mkg)\"/><circle cx=\"470\" cy=\"40\" r=\"102\" fill=\"url(#mky)\"/><circle cx=\"40\" cy=\"520\" r=\"150\" fill=\"url(#mkw)\"/></g><g mask=\"url(#mkm)\"><path d=\"M235.9 154.7A86 86 0 1 0 235.9 265.3\" fill=\"none\" stroke=\"#fff\" stroke-width=\"44\" stroke-linecap=\"round\" transform=\"translate(256 256) scale(.98) translate(-256 -210)\"/></g><path d=\"M407.9 154.7A86 86 0 1 0 428 210H360\" fill=\"none\" stroke=\"#fff\" stroke-width=\"44\" stroke-linecap=\"round\" stroke-linejoin=\"round\" transform=\"translate(256 256) scale(.98) translate(-256 -210)\"/><path d=\"M170 170V250M146 196H194\" stroke=\"#ffc83a\" stroke-width=\"20\" stroke-linecap=\"round\" transform=\"translate(256 256) scale(.98) translate(-256 -210)\"/></svg>";
@@ -1596,7 +1618,11 @@ const NV_NOVO=(()=>{try{return !localStorage.getItem(LK)&&!localStorage.getItem(
 let db=null,uid=null,cloud=false,acName='';
 const DOCS={progress:()=>({read:S.read,days:S.days,best:S.best,catchN:S.catchN||0,skip:S.skip||0,r27:!!S.r27,pv:S.pv||[],pvSalvos:S.pvSalvos||[],rcSalvos:S.rcSalvos||[],retro:S.retro||{},aj:S.aj||null,vd:S.vd||null,ini27:S.ini27===undefined?null:S.ini27,xp0:S.xp0||null,est:S.est||null}),notes:()=>({n:S.notes}),books:()=>({list:S.books}),pulpito:()=>({list:S.preg}),jejum:()=>({list:S.jej,live:S.live}),objetivos:()=>({list:S.goals}),perfil:()=>({capa:S.prof.capa||'',tr:S.prof.tr||'',name:S.prof.name,full:S.prof.full||'',photo:S.prof.photo,life:S.prof.life||null,bat:S.prof.bat||'',fs:S.prof.fs||18,pers:S.prof.pers||'',persW:S.prof.persW||'',som:S.prof.som!==false,user:S.prof.user||'',genero:S.prof.genero||''}),grifos:()=>({m:S.hl}),cartas:()=>({list:S.cartas||[]})};
 const q={},busy={},again={};
-const saveLocal=()=>{try{localStorage.setItem(LK,JSON.stringify(S))}catch(e){}};
+/* clSujo: marca que houve mudança feita pela pessoa neste aparelho desde o último envio ao backup (ver "a mesma conta em mais de um aparelho") */
+let clToque=0,clMud=0,slJ=JSON.stringify(S);['pointerdown','touchstart','keydown','click','input','change'].forEach(t=>addEventListener(t,()=>{clToque=1},{capture:true,passive:true}));
+const clLs=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,String(v))}catch(e){}return null};
+const clSujo=()=>{if(clToque){clMud++;clLs('cig-cloud-suj','1')}};
+const saveLocal=()=>{try{const j=JSON.stringify(S);if(j===slJ&&localStorage.getItem(LK))return;localStorage.setItem(LK,j);slJ=j;clSujo()}catch(e){}};
 async function push(name){
   if(!cloud)return;
   if(busy[name]){again[name]=true;return}
@@ -1612,10 +1638,11 @@ const FB=()=>window.FBX||null;
 function fbStart(){const F=FB();if(!F||fbStart.ok)return;fbStart.ok=1;
   F.onAuthStateChanged(F.auth,async u=>{
     if(!u){fbUser=null;isAdm=false;if(!fbTried){fbTried=true;try{await F.signInAnonymously(F.auth)}catch(e){}}return}
+    if(uhGarante.de!==u.uid){uhGarante.de=u.uid;uhGarante.ok=0;clOk=false}
     fbUser=u;isAdm=!u.isAnonymous&&(u.email||'').toLowerCase()===ADMIN_EMAIL;$('adm-btn').hidden=!isAdm;rCloud();rConta();gateEval();if(MOD&&MOD.uid&&MOD.uid!==u.uid&&!isAdm){MOD=null;try{localStorage.removeItem(MOD_C)}catch(e){}modUi()}if(isAdm){modUi();msgBadge()}else{mgRows=[];nvBadge();sgFetch(true);modFetch(true)}
     memIni=null;try{const ms=await wt(F.getDoc(F.doc(F.fs,'members',u.uid)),8000);if(ms)memIni=ms.exists()?(ms.data().inicio||Date.now()):Date.now()}catch(e){}
     pushMem();if($('v-adm').classList.contains('on'))loadAdm();if(!u.isAnonymous){avSync();ntFetch()}pgDepois(2500);setTimeout(poSync,4000);
-    if(!u.isAnonymous){clearTimeout(clAutoAsk.t);clAutoAsk.t=setTimeout(clAutoAsk,4000)}
+    if(!u.isAnonymous){clearTimeout(clAutoAsk.t);clAutoAsk.t=setTimeout(clAutoAsk,4000);if(clOn())setTimeout(clVai,1200)}
   });
 }
 window.addEventListener('fbx',()=>{fbStart();if($('v-adm').classList.contains('on'))loadAdm()});
@@ -1635,7 +1662,7 @@ async function pushMem(){const F=FB();if(!F||!fbUser||isAdm||!memIni||!booted||m
   try{await F.setDoc(F.doc(F.fs,'members',fbUser.uid),d)}catch(e){}}
 /* quem já entrou com o Google antes do backup automático: pede o consentimento uma vez */
 async function clAutoAsk(){const u=clUser();if(!u||isAdm||clOn())return;try{if(localStorage.getItem('cig-cloud-no')||localStorage.getItem('cig-cloud-ask'))return}catch(e){return}
-  if(!gatePassed||!$('gate').hidden||$('modal').classList.contains('on')||$('tour').classList.contains('on')||!$('cal-skip').hidden){clearTimeout(clAutoAsk.t);clAutoAsk.t=setTimeout(clAutoAsk,3000);return}
+  if(!gatePassed||!$('gate').hidden||document.querySelector('.modal.on,.sheet.on,#tour.on,#an.on')||!$('cal-skip').hidden){clearTimeout(clAutoAsk.t);clAutoAsk.t=setTimeout(clAutoAsk,3000);return}
   try{localStorage.setItem('cig-cloud-ask','1')}catch(e){}
   clConsent(async()=>{let rest='erro';try{rest=await clRestore(u,'auto')}catch(e){}clSet(true);if(rest==='erro'){clFail=true;rCloud();setTimeout(clConfere,30000);return toast('Não foi possível conferir o backup da sua conta agora. O app tenta de novo sozinho.')}const ok=await clPush();rCloud();if(ok&&rest!==true)toast('Tudo o que você já fez está salvo na sua conta')})}
 async function admLogin(){const F=FB();if(!F)return toast('Sem conexão com o servidor. Tente de novo.');try{await F.signInWithPopup(F.auth,new F.GoogleAuthProvider())}catch(e){toast('Não foi possível entrar com o Google.')}}
@@ -1682,8 +1709,8 @@ function rAdm(){
   const att=rows.filter(r=>{const d=admDias(r.ultimo);return d>=3&&d<120}).sort((a,b)=>(a.ultimo||0)-(b.ultimo||0));
   $('ad-att').innerHTML=att.length?`<div class="card aat"><h4>Precisam de atenção · ${att.length}</h4><p>Não abrem o app há 3 dias ou mais. Que tal mandar uma mensagem?</p>${att.slice(0,5).map(admRow).join('')}${att.length>5?`<button class="btn fs-m" type="button" data-adf="afast">Ver os afastados</button>`:''}</div>`:'';
   $('ad-f').innerHTML=ADM_F.map(([k,t,fn])=>`<button type="button" data-adf="${k}" class="${admF===k?'on':''}" role="tab" aria-selected="${admF===k}">${t}<i>${rows.filter(fn).length}</i></button>`).join('');
-  const q=admQ.trim().toLowerCase().replace(/^@/,''),fn=(ADM_F.find(x=>x[0]===admF)||ADM_F[0])[2];
-  let lst=rows.filter(fn).filter(r=>!q||[r.nome,r.apelido,r.user].some(v=>String(v||'').toLowerCase().includes(q)));
+  const q=psNm(admQ).replace(/^@/,''),fn=(ADM_F.find(x=>x[0]===admF)||ADM_F[0])[2];
+  let lst=rows.filter(fn).filter(r=>!q||[r.nome,r.apelido,r.user].some(v=>psNm(v).includes(q)));
   const O={ult:(a,b)=>(b.ultimo||0)-(a.ultimo||0),xp:(a,b)=>(b.xp||0)-(a.xp||0),seq:(a,b)=>(b.seq||0)-(a.seq||0),nome:(a,b)=>admNome(a).localeCompare(admNome(b),'pt-BR')};
   lst.sort(O[admO]||O.ult);
   $('ad-cnt').textContent=`${lst.length} ${lst.length===1?'pessoa':'pessoas'}${q||admF!=='todos'?(lst.length===1?' encontrada':' encontradas'):''}`;
@@ -1918,9 +1945,41 @@ async function clConfere(){clearTimeout(clConfere.t);const u=clUser();if(!clPend
   clCk=true;let x='erro';try{x=await clRestore(u,'auto')}catch(e){}clCk=false;
   if(x==='erro'){clFail=true;rCloud();clConfere.t=setTimeout(clConfere,60000);return}
   await clPush();rCloud()}
-async function clPush(){const F=FB(),u=clUser();if(!F||!u||!clOn())return false;if(clPend()){clConfere();return false}if(clBusy){clDnv=true;return false}clBusy=true;
+/* ---------- a mesma conta em mais de um aparelho (23/12/2026) ----------
+   Abrir um celular parado gravava os dados velhos dele por cima do backup mais novo da conta. Agora, antes do primeiro envio de cada abertura
+   (e da volta ao app depois de 5 min), clVe lê o backup e vê se ele ainda é o que este aparelho gravou (cig-cloud-at) ou tentou gravar (cig-cloud-env).
+   Se outro aparelho gravou depois: sem nada a perder aqui (nenhuma mudança desde o último envio, cig-cloud-suj '0', ou tudo o que há aqui já está
+   na conta, clCobre), traz os dados da conta; se é a conta que não tem nada a mais, envia os daqui; se os dois têm novidades, pergunta
+   (clOutro, em clRestore). Só lê o documento de backup que já existia; as regras do Firestore não mudam. */
+let clOk=false,clOutro=false,clSaiu=0;
+/* tudo o que b tem está em a? (gosto e aparência ficam de fora) */
+function clCobre(a,b){const L=x=>Array.isArray(x)?x:[],tem=(x,y)=>{const s=new Set(L(x));return L(y).every(v=>s.has(v))},j=JSON.stringify;
+  if(b.r27&&!a.r27||!tem(a.read,b.read)||!tem(a.days,b.days))return false;
+  if(Object.entries(b.notes||{}).some(([k,t])=>{t=String(t||'').trim();return t&&!String((a.notes||{})[k]||'').includes(t)}))return false;
+  if(['books','sermons','preg','jej','goals','cartas','po','pv'].some(k=>{const m=new Map(L(a[k]).map(x=>[x.id,x]));return L(b[k]).some(x=>{const y=m.get(x.id);if(!y)return true;if(k==='po'||k==='pv')return false;if(k==='cartas')return !!x.lida&&!y.lida;return j(y)!==j(x)&&!((y.up||0)>(x.up||0))})}))return false;
+  if(b.live&&j(b.live)!==j(a.live||null)||Object.keys(b.hl||{}).some(k=>!(a.hl||{})[k]))return false;
+  const p=a.prof||{},q=b.prof||{};return ['full','name','user','genero','photo','pers','persW','bat'].every(k=>!q[k]||q[k]===p[k])&&(!q.life||!!p.life)}
+function clAplica(d,at){clPendSet(false);clRest=true;nvVelho();S=Object.assign({read:[],days:[],best:0,notes:{},books:[],sermons:[],preg:[],jej:[],live:null,goals:[],prof:{name:'',photo:''},hl:{}},d);viraAno();saveLocal();clLast=at;clLs('cig-cloud-at',at);clLs('cig-cloud-suj','0');clOk=true;clOutro=false;render();rCloud()}
+/* true: pode enviar */
+async function clVe(){if(clOk)return true;const F=FB(),u=clUser();if(!F||!u||!clOn()||clPend()||clVe.on||!booted)return false;clVe.on=true;clearTimeout(clVe.t);
+  try{let s=null;try{s=await wt(F.getDoc(F.doc(F.fs,'backups',u.uid)),10000)}catch(e){}
+    if(!s){clFail=true;rCloud();clVe.t=setTimeout(clVai,60000);return false}
+    if(!s.exists()){clOk=true;return true}
+    const x=s.data(),at=+x.at||0;if(at===+clLs('cig-cloud-at')||at===+clLs('cig-cloud-env')){clLs('cig-cloud-at',at);clOk=true;return true}
+    let d=null;try{d=await bkRead(x.data)}catch(e){}
+    if(d&&(clLs('cig-cloud-suj')==='0'||clCobre(d,S))){
+      /* espera a leitura, o cadastro ou outra janela fechar; a saudação feita com os dados antigos é trocada */
+      const m=$('modal').classList.contains('on'),sd=m&&greet2.t&&$('m-t').textContent===greet2.t;
+      if(document.hidden||!gatePassed||!$('gate').hidden||!$('cal-skip').hidden||!$('blq').hidden||document.querySelector('.sheet.on,#tour.on')||(m&&!sd)){clVe.t=setTimeout(clVai,2500);return false}
+      if(sd)$('modal').classList.remove('on');clAplica(d,at);pushMem();toast('Seus dados foram atualizados com os da sua conta');return false}
+    if(d&&clCobre(S,d)){clLs('cig-cloud-at',at);clOk=true;return true}
+    clOutro=true;clPendSet(true);setTimeout(clConfere,300);return false}
+  finally{clVe.on=false}}
+async function clVai(){if(!clOn()||!clUser())return;if(!booted||!gatePassed){clearTimeout(clVe.t);clVe.t=setTimeout(clVai,2000);return}if(await clVe()&&clLs('cig-cloud-suj')!=='0')clLater()}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)clSaiu=Date.now();else if(clSaiu&&Date.now()-clSaiu>3e5){clOk=false;setTimeout(clVai,1500)}});
+async function clPush(){const F=FB(),u=clUser();if(!F||!u||!clOn()||modBlq())return false;if(clPend()){clConfere();return false}if(!clOk&&!await clVe())return false;if(clBusy){clDnv=true;return false}clBusy=true;const mud=clMud;
   try{let code=await bkMake();if(code.length>900000)code=await bkMake({...S,prof:{...S.prof,photo:''}});
-    const at=Date.now();await F.setDoc(F.doc(F.fs,'backups',u.uid),{data:code,at,v:1});clLast=at;clFail=false;try{localStorage.setItem('cig-cloud-at',String(at))}catch(e){}rCloud();return true}
+    const at=Date.now();clLs('cig-cloud-env',at);await F.setDoc(F.doc(F.fs,'backups',u.uid),{data:code,at,v:1});clLast=at;clFail=false;clLs('cig-cloud-at',at);if(clMud===mud)clLs('cig-cloud-suj','0');rCloud();return true}
   catch(e){clFail=true;rCloud();return false}finally{clBusy=false;if(clDnv){clDnv=false;clLater()}}}
 const clLater=()=>{if(!clOn())return;clearTimeout(clT);clT=setTimeout(clPush,4000)};
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&clOn()){clearTimeout(clT);clPush()}});
@@ -1938,12 +1997,13 @@ async function clLogin(){const F=FB();if(!F)throw 'off';const pv=new F.GoogleAut
 /* devolve true (restaurou), 'nao' (ficou com os dados do celular), false (a conta não tem backup) ou 'erro' (não deu para conferir) */
 async function clRestore(u,quiet){const F=FB();clPendSet(true);let snap=null;
   for(let k=0;k<2&&!snap;k++){if(k)await new Promise(r=>setTimeout(r,1500));try{snap=await wt(F.getDoc(F.doc(F.fs,'backups',u.uid)),10000)}catch(e){snap=null}}
-  if(!snap)return 'erro';if(!snap.exists()){clPendSet(false);return false}const x=snap.data();let d=null;
+  if(!snap)return 'erro';if(!snap.exists()){clPendSet(false);clOk=true;return false}const x=snap.data(),fica=()=>{clPendSet(false);clLs('cig-cloud-at',x.at);clOk=true;clOutro=false};let d=null;
   try{d=await bkRead(x.data);if(!d||typeof d!=='object')throw 0}catch(e){d=null}
-  if(!d)return new Promise(res=>{modal('nuvem','Não foi possível abrir o seu backup',`Existe um backup desta conta, salvo ${quando(x.at)}, mas este celular não conseguiu abrir. Ele continua guardado. Você pode tentar de novo depois ou começar um backup novo com os dados deste celular, que substitui o antigo.`,'Tentar depois',()=>res('erro'),'Substituir pelo deste celular');$('m-no').onclick=()=>{$('modal').classList.remove('on');clPendSet(false);res('nao')}});
-  const apply=()=>{clPendSet(false);clRest=true;nvVelho();S=Object.assign({read:[],days:[],best:0,notes:{},books:[],sermons:[],preg:[],jej:[],live:null,goals:[],prof:{name:'',photo:''},hl:{}},d);viraAno();saveLocal();clLast=x.at;try{localStorage.setItem('cig-cloud-at',String(x.at))}catch(e){}render();rCloud()};
+  if(!d)return new Promise(res=>{modal('nuvem','Não foi possível abrir o seu backup',`Existe um backup desta conta, salvo ${quando(x.at)}, mas este celular não conseguiu abrir. Ele continua guardado. Você pode tentar de novo depois ou começar um backup novo com os dados deste celular, que substitui o antigo.`,'Tentar depois',()=>res('erro'),'Substituir pelo deste celular');$('m-no').onclick=()=>{$('modal').classList.remove('on');fica();res('nao')}});
+  const apply=()=>clAplica(d,x.at),nl=n=>n===1?'1 leitura concluída':n+' leituras concluídas';
   if(quiet==='auto'&&!gtDados()){apply();toast('Dados recuperados da sua conta');return true}
-  return new Promise(res=>{modal('nuvem','Encontramos seu backup',`Backup salvo ${quando(x.at)}. Se restaurar, os dados deste celular são substituídos por ele. Se mantiver os dados deste celular, eles passam a ser o seu backup.`,'Restaurar',()=>{apply();toast('Dados recuperados');res(true)},'Manter os dados deste celular');$('m-no').onclick=()=>{$('modal').classList.remove('on');clPendSet(false);res('nao')}})}
+  return new Promise(res=>{const T=clOutro?['Sua conta tem dados de outro aparelho',`Outro celular ou computador com a sua conta salvou dados ${quando(x.at)}, com ${nl((d.read||[]).length)}. Neste aparelho há ${nl(S.read.length)}. Se usar os da conta, eles substituem os deste aparelho. Se usar os daqui, eles substituem os da conta.`,'Usar os da conta','Usar os daqui']:['Encontramos seu backup',`Backup salvo ${quando(x.at)}. Se restaurar, os dados deste celular são substituídos por ele. Se mantiver os dados deste celular, eles passam a ser o seu backup.`,'Restaurar','Manter os dados deste celular'];
+    modal('nuvem',T[0],T[1],T[2],()=>{apply();toast('Dados recuperados');res(true)},T[3]);$('m-no').onclick=()=>{$('modal').classList.remove('on');fica();res('nao')}})}
 function clConsent(go,no){setTimeout(()=>{$('m-no').onclick=()=>{$('modal').classList.remove('on');no&&no()}},0);modal('nuvem','Ativar backup automático?','Seus dados do app (leituras, anotações, jejuns, livros e perfil) serão guardados no servidor do Connect in God, no Google Firebase. Só o criador do app tem acesso a esse servidor, e ele se compromete a não abrir seus dados. Você pode desativar e apagar o backup quando quiser.','Concordo e quero ativar',go,true)}
 async function clAtivar(fromWelcome){
   try{const u=await clLogin();clSet(true);fbUser=u;
@@ -1960,7 +2020,7 @@ const setMode=()=>{};/* selo 'Salvo neste aparelho' retirado em 19/12/2026: com 
 
 /* ---------- sequência ---------- */
 function streak(){
-  const set=new Set(S.days);let d=set.has(todayS)?now0():set.has(yestS)?new Date(now0().getTime()-864e5):null;
+  const set=new Set(S.days);let d=set.has(todayS)?now0():set.has(yestS)?ontem0():null;
   if(!d)return 0;let n=0;while(set.has(ds(d))){n++;d=new Date(d.getFullYear(),d.getMonth(),d.getDate()-1)}return n;
 }
 const marco=n=>[...MARCOS].reverse().find(m=>n>=m[0]);
@@ -2578,7 +2638,7 @@ if(ouOk()){ouVozes();try{speechSynthesis.onvoiceschanged=()=>{OU.v=null;rVz()}}c
 const OU_N={'1':['Primeiro','Primeira'],'2':['Segundo','Segunda'],'3':['Terceiro','Terceira']};
 function ouCap(t){const m=String(t).match(/^(?:([123]) )?(.+?) (\d+)$/);if(!m)return t;const [,n,nm,c]=m;if(nm==='Salmos')return `Salmo ${c}.`;
   return `${n?OU_N[n][/Coríntios|Tessalonicenses|Pedro/.test(nm)?1:0]+' ':''}${nm}, capítulo ${c}.`}
-const ouLimpa=t=>t.replace(/(?<!\p{L})(\p{Lu})(\p{Lu}+)(?!\p{L})/gu,(w,a,b)=>a+b.toLowerCase()).replace(/\s+/g,' ').trim();
+const ouLimpa=t=>t.replace(/(^|[^\p{L}])(\p{Lu})(\p{Lu}+)(?!\p{L})/gu,(w,p,a,b)=>p+a+b.toLowerCase()).replace(/\s+/g,' ').trim();
 function ouVs(el){const c=el.cloneNode(true);c.querySelectorAll('sup').forEach(x=>x.remove());c.querySelectorAll('br').forEach(x=>x.replaceWith(' '));return ouLimpa(c.textContent)}
 function ouFila(){const out=[];$('sh-text').querySelectorAll('h4,.vs').forEach(el=>{if(el.closest('.intro'))return;
   if(el.tagName==='H4')out.push({el,t:ouCap(el.textContent),r:el.textContent});else{const t=ouVs(el);if(t)out.push({el,t,r:`${NAMES[+el.dataset.vb]} ${el.dataset.vc}:${el.dataset.vn}`})}});return out}
@@ -2683,6 +2743,7 @@ $('tabs').innerHTML='<i class="tb-p fora" id="tb-p" aria-hidden="true"><b></b></
 let tbK=null;function tbPos(k){const i=TABS.findIndex(t=>t[0]===k),p=$('tb-p');if(i>=0){if(p.classList.contains('fora')){p.style.transition='none';p.style.setProperty('--i',i);void p.offsetWidth;p.style.transition=''}else p.style.setProperty('--i',i)}p.classList.toggle('fora',i<0);
   document.querySelectorAll('#tabs button').forEach(b=>{const on=b.dataset.v===k;if(on)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');b.classList.toggle('go',on&&tbK!==null&&k!==tbK)});tbK=k}
 let curV='hoje',menuFrom='hoje',cfgFrom='mais';
+document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.v==='hoje'));tbPos('hoje');
 const SUBV=['notas','livros','est','rec','vsal','rtano','pulpito','obj','busca','grifos','ilus','pvl','lembrete','cartas','sug','admsg','adpo','adm','ler','priv'],backFrom={};let navBk=false;
 const show=k=>{if(k==='cfg')cfTopo();if(SUBV.includes(k)&&curV!==k&&!navBk)backFrom[k]=curV;if(k!=='lembrete'){const sk=document.getElementById('cal-skip');if(sk)sk.hidden=true}if(!navBk&&k==='mais'&&curV!=='mais'&&curV!=='cfg')menuFrom=curV;if(!navBk&&k==='cfg'&&curV!=='cfg')cfgFrom=curV;if(k==='nov'&&curV!=='nov')nvFrom=curV;curV=k;if(k==='ler')rLer();if(k==='ilus')rIlus();if(k==='pvl')rPvl();if(k==='rec')rRec();if(k==='est')rEst();if(k==='vsal')rVsal();if(k==='rtano')rRtAno();if(k==='cartas')rCartas();if(k==='lembrete')lbNoite();if(k==='notas')rNotas();if(k==='nov')rNov();if(k==='sug'){rSug();sgFetch(true)}if(k==='admsg')loadMsg();if(k==='adpo')loadPo();if(k==='adm')loadAdm();else if(/painel/i.test(location.hash)){try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}const tk=['notas','nov','livros','est','rec','vsal','rtano','pulpito','obj','busca','grifos','ilus','pvl','lembrete','adm','cartas','sug','admsg','adpo','ler','priv','cfg'].includes(k)?((k==='cfg'&&cfgFrom==='perfil')||k==='vsal'||k==='rtano'?'perfil':'mais'):k;$('mn').classList.toggle('on',k==='mais');$('nv').classList.toggle('on',k==='nov');document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+k));document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.v===tk));tbPos(tk);if(k==='conq')try{rConq()}catch(e){}if(k==='plano')rPlano();window.scrollTo(0,0)};
 const MAIS_IC={pvl:'<rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="M10 9.2v5.6l4.8-2.8z"/>',notas:'<path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/>',perfil:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',obj:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',cartas:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',livros:'<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/>',pulpito:'<rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4M8 22h8"/>',ler:'<path d="M2 5h6a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2z"/><path d="M22 5h-6a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h7z"/>',ilus:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 16l5-5 4 4 3-3 6 6"/><circle cx="15.5" cy="8.5" r="1.5"/>',busca:'<circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/>',grifos:'<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>',lembrete:'<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/>',tour:'<circle cx="12" cy="12" r="9"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01"/>',priv:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><rect x="9.5" y="11" width="5" height="4" rx="1"/><path d="M10.5 11V9.5a1.5 1.5 0 0 1 3 0V11"/>',sug:'<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',adm:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6.5 6.5 0 0 1 3.5 6"/>'};
@@ -2729,12 +2790,12 @@ async function pushSer(id){
   try{if(x){const {id:_,...body}=x;await serCol().doc(id).set(body)}else await serCol().doc(id).delete()}catch(e){if(e&&e.code==='invalid_argument'){cloud=false;setMode()}}
   sb[id]=false;if(sa[id]){sa[id]=false;pushSer(id)}
 }
-const sq={};const saveSer=id=>{saveLocal();clearTimeout(sq[id]);sq[id]=setTimeout(()=>pushSer(id),700)};
+const sq={};const saveSer=id=>{saveLocal();clLater();clearTimeout(sq[id]);sq[id]=setTimeout(()=>pushSer(id),700)};
 const fmtD=t=>{const d=new Date(t);return `${pad(d.getDate())}/${pad(d.getMonth()+1)}/${d.getFullYear()}`};
 function rPuKpi(){const a=$('sg-s'),b=$('sg-p');if(a)a.textContent='Sermões · '+S.sermons.length;if(b)b.textContent='Pregações · '+S.preg.length}
 function rSerm(){rPuKpi();
-  const f=$('s-q').value.trim().toLowerCase();
-  const L=[...S.sermons].sort((a,b)=>(b.up||0)-(a.up||0)).filter(x=>!f||[x.t,x.b,x.n,...(x.tp||[])].join(' ').toLowerCase().includes(f));
+  const f=psNm($('s-q').value);
+  const L=[...S.sermons].sort((a,b)=>(b.up||0)-(a.up||0)).filter(x=>!f||psNm([x.t,x.b,x.n,...(x.tp||[])].join(' ')).includes(f));
   $('s-q').hidden=S.sermons.length<5&&!f;
   const ord=[...S.sermons].sort((a,b)=>String(a.id).localeCompare(String(b.id))).map(z=>z.id);
   $('s-list').innerHTML=L.length?L.map(x=>{const nt=(x.tp||[]).filter(Boolean).length,ras=!(x.t||'').trim(),c=serCor(x,ord),rg=pregDe(x.id).length,sid=esc(x.id);
@@ -2747,11 +2808,15 @@ function serCor(x,ord){if(x.cor&&HLC[x.cor])return x.cor;const i=(ord||[...S.ser
 function drawSerCor(){const x=S.sermons.find(z=>z.id===serId);if(!x)return;const c=serCor(x);$('se-cor').innerHTML=Object.keys(HLC).map(h=>`<button type="button" data-scor="${h}" class="${h===c?'on':''}" style="background:${HLC[h]}" aria-label="Cor ${HLN[h]}" aria-pressed="${h===c}"></button>`).join('')}
 const HLC={y:'#ffc83a',g:'#3fd49a',b:'#5096ff',p:'#a678ff',k:'#ff6fb5',r:'#ff4d4d',o:'#ff9a3d'},HLN={y:'amarelo',g:'verde',b:'azul',p:'roxo',k:'rosa',r:'vermelho',o:'laranja'};let tcOpen=null;
 function tpRow(v,k,c){c=HLC[c]?c:'';return `<div class="tp${c?' c':''}"${c?` style="--c:${HLC[c]}"`:''}><button class="num" data-tc="${k}" aria-label="Escolher cor do tópico ${k+1}">${k+1}</button><textarea data-tp="${k}" rows="1" aria-label="Tópico ${k+1}" placeholder="Escreva o tópico"${c?` class="hl-${c}"`:''}>${esc(v)}</textarea><button class="del" data-rt="${k}" aria-label="Remover tópico ${k+1}">×</button>${tcOpen===k?`<div class="tp-sw"><small>Cor do tópico ${k+1}</small>${Object.keys(HLC).map(h=>`<button data-tcs="${k}:${h}" class="${h===c?'on':''}" style="background:${HLC[h]}" aria-label="Tópico ${HLN[h]}"></button>`).join('')}<button class="x0" data-tcs="${k}:" aria-label="Sem cor">×</button></div>`:''}</div>`}
-function drawTps(){const x=S.sermons.find(z=>z.id===serId);const tc=x.tc||[];$('se-tps').innerHTML=(x.tp||[]).map((v,k)=>tpRow(v,k,tc[k])).join('')}
+function drawTps(){const x=S.sermons.find(z=>z.id===serId);const tc=x.tc||[];$('se-tps').innerHTML=(x.tp||[]).map((v,k)=>tpRow(v,k,tc[k])).join('');tpAlts()}
+/* o campo do tópico cresce com o texto (23/12/2026: tópico com mais de uma linha aparecia cortado) */
+function tpAlt(t){t.style.height='auto';if(t.scrollHeight)t.style.height=t.scrollHeight+'px'}
+function tpAlts(){$('se-tps').querySelectorAll('textarea').forEach(tpAlt)}
+addEventListener('resize',()=>{if($('ser').classList.contains('on'))tpAlts()});
 function openSer(id){
   serId=id;tcOpen=null;const x=S.sermons.find(z=>z.id===id);
   $('se-t').value=x.t||'';$('se-b').value=x.b||'';$('se-n').value=x.n||'';drawTps();drawSerCor();drawFo();drawReg();$('ser-st').textContent='Salvo automaticamente';
-  $('ser').classList.add('on');$('ser').scrollTop=0;document.body.style.overflow='hidden';
+  $('ser').classList.add('on');$('ser').scrollTop=0;document.body.style.overflow='hidden';tpAlts();
 }
 function drawReg(){const x=S.sermons.find(z=>z.id===serId);if(!x)return;
   $('se-reg').innerHTML=pregDe(x.id).map(p=>`<button type="button" class="se-rg" data-pr="${esc(p.id)}" aria-label="Editar a pregação de ${dBR(p.data)}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4"/></svg><span><b>${dBR(p.data)}</b><small>${[p.igreja?esc(p.igreja):'Falta dizer onde foi',p.s?durTxt(p.s):''].filter(Boolean).join(', ')}</small></span>${PN_I.lapis}</button>`).join('')||'<p class="lbl">Nenhuma pregação deste sermão ainda.</p>'}
@@ -2760,7 +2825,7 @@ function closeSer(){$('ser').classList.remove('on');document.body.style.overflow
 $('s-new').onclick=()=>{const id='s'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);S.sermons=[...S.sermons,{id,t:'',b:'',n:'',tp:[''],up:Date.now()}];saveSer(id);openSer(id);$('se-t').focus()};
 $('s-q').oninput=rSerm;
 [['se-t','t'],['se-b','b'],['se-n','n']].forEach(([el,k])=>$(el).addEventListener('input',()=>{const x=S.sermons.find(z=>z.id===serId);if(x){x[k]=$(el).value;touch()}}));
-$('se-tps').addEventListener('input',e=>{const t=e.target.closest('textarea[data-tp]');if(!t)return;const x=S.sermons.find(z=>z.id===serId);x.tp=[...(x.tp||[])];x.tp[+t.dataset.tp]=t.value;touch()});
+$('se-tps').addEventListener('input',e=>{const t=e.target.closest('textarea[data-tp]');if(!t)return;const x=S.sermons.find(z=>z.id===serId);x.tp=[...(x.tp||[])];x.tp[+t.dataset.tp]=t.value;tpAlt(t);touch()});
 $('se-tps').addEventListener('click',e=>{const x=S.sermons.find(z=>z.id===serId);if(!x)return;
   const n=e.target.closest('button[data-tc]');if(n){const k=+n.dataset.tc;tcOpen=tcOpen===k?null:k;drawTps();return}
   const c=e.target.closest('button[data-tcs]');if(c){const [k,h]=c.dataset.tcs.split(':');const tc=[...(x.tc||[])];while(tc.length<(x.tp||[]).length)tc.push('');tc[+k]=h||'';x.tc=tc;tcOpen=null;drawTps();touch();return}
@@ -2887,7 +2952,7 @@ function pnTopo(){const m=$('pn');m.style.setProperty('--pc',pnCor());
   $('pn-p').innerHTML=`<p class="${f.length?'':'ok'}" role="status">${f.length?`${f.length>1?'Faltam':'Falta'} ${j}`:'Tudo certo para salvar'}</p><button type="button" class="btn hot" data-pn="ok">${PN.modo==='edita'?'Salvar alterações':'Salvar pregação'}</button>${PN.modo==='pos'?'<div class="pn-dp"><button type="button" data-pn="dep">Completar depois</button><button type="button" data-pn="ens">Foi só um ensaio</button></div>':''}`}
 function pnMs(){const L=S.sermons.filter(x=>(x.t||'').trim()).sort((a,b)=>(b.up||0)-(a.up||0));
   $('pn-ms').innerHTML=`<div class="pn-l"><h4>Mensagem</h4>${L.length?`<button type="button" data-pn="outra">${PN.outra?'Escolher um sermão':'Outra mensagem'}</button>`:''}</div>`+(PN.outra?`<label class="pn-i"><span>Título da mensagem</span><input id="pn-im" data-pi="msg" placeholder="Ex.: A fé que vence o mundo" value="${esc(PN.msg)}" autocomplete="off" maxlength="160"></label><label class="pn-i"><span>Texto bíblico</span><input id="pn-it" data-pi="txt" placeholder="Ex.: 1 João 5:4-5" value="${esc(PN.txt)}" autocomplete="off" maxlength="160"></label>`
-   :`<div class="pn-k" role="radiogroup" aria-label="Sermões">${L.map(x=>{const c=serCor(x),on=x.id===PN.ser;return `<button type="button" role="radio" aria-checked="${on}" class="${on?'on':''}" data-ps="${esc(x.id)}" style="--c:${'ygo'.includes(c)?HLC[c]:`color-mix(in srgb,${HLC[c]} 76%,#2a1030)`};--f:${'ygo'.includes(c)?'#1d1405':'#fff'}">${PN_I.livro}<b>${esc(x.t)}</b>${x.b?`<span>${esc(x.b)}</span>`:''}</button>`}).join('')}</div>`)}
+   :`<div class="pn-k" role="radiogroup" aria-label="Sermões">${L.map(x=>{const c=serCor(x),on=x.id===PN.ser;return `<button type="button" role="radio" aria-checked="${on}" class="${on?'on':''}" data-ps="${esc(x.id)}" style="--c:${'ygo'.includes(c)?HLC[c]:mist(HLC[c],76,'#2a1030')};--f:${'ygo'.includes(c)?'#1d1405':'#fff'}">${PN_I.livro}<b>${esc(x.t)}</b>${x.b?`<span>${esc(x.b)}</span>`:''}</button>`}).join('')}</div>`)}
 function pnDa(){const h=new Date(),L=[['Hoje',pnIso(h)],['Ontem',pnIso(pnDia(1))]],w=h.getDay(),dm=pnDia(w||7);if((w||7)>1)L.push([`Dom, ${dm.getDate()}`,pnIso(dm)]);const fora=!L.some(x=>x[1]===PN.data);
   $('pn-da').innerHTML=`<div class="pn-l"><h4>Quando</h4></div><div class="pn-o">${L.map(([n,d])=>`<button type="button" aria-pressed="${d===PN.data}" class="${d===PN.data?'on':''}" data-pd="${d}">${n}</button>`).join('')}<label class="pn-dt${fora?' on':''}">${PN_I.data}<span id="pn-dl">${fora?pnDt(PN.data):'Outra'}</span><input type="date" id="pn-id" max="${L[0][1]}" value="${PN.data}" aria-label="Outra data"></label></div>`}
 function pnDaM(){const B=[...$('pn-da').querySelectorAll('[data-pd]')];B.forEach(b=>{const on=b.dataset.pd===PN.data;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});const f=!B.some(b=>b.dataset.pd===PN.data);$('pn-da').querySelector('.pn-dt').classList.toggle('on',f);$('pn-dl').textContent=f?pnDt(PN.data):'Outra'}
@@ -2973,7 +3038,7 @@ function rJej(){
   $('j-list').innerHTML=`<h3 class="ph-h">Meus jejuns</h3>`+(G.length?'<div class="card jl">'+G.map(j=>{const d=new Date(j.ini),m=MESES[d.getMonth()]+(d.getFullYear()===2027?'':' de '+d.getFullYear()),h=m!==mes?`<p class="jl-m">${m}</p>`:'';mes=m;
     return `${h}<div class="jr"><span class="jr-n">${jDur(j.fim-j.ini)}</span><div><b>Jejum ${esc(String(j.tipo).toLowerCase())}</b>${j.mot?`<em>${esc(j.mot)}</em>`:''}<small>${jFx(j)}</small></div><button class="del" data-dj="${esc(j.id)}" aria-label="Excluir jejum de ${jDm(j.ini)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 7V4h4v3M6.500 7l1 13h9l1-13M10 11v5M14 11v5"/></svg></button></div>`}).join('')+'</div>':'<div class="card"><p class="lbl" style="margin:0">Nenhum jejum registrado ainda.</p></div>');
 }
-$('f-j').addEventListener('submit',e=>{e.preventDefault();const a=new Date(fv('j-di')+'T'+fv('j-hi')).getTime(),b=new Date(fv('j-df')+'T'+fv('j-hf')).getTime();if(!(b>a)){toast('O término precisa ser depois do início');return}S.jej=[...S.jej,{id:'j'+Date.now().toString(36),ini:a,fim:b,tipo:fv('j-tipo'),mot:fv('j-mot')}];save('jejum');e.target.reset();$('j-reg').open=false;render();toast('Jejum registrado')});
+$('f-j').addEventListener('submit',e=>{e.preventDefault();const a=new Date(fv('j-di')+'T'+fv('j-hi')).getTime(),b=new Date(fv('j-df')+'T'+fv('j-hf')).getTime();if(!(b>a)){toast('O término precisa ser depois do início');return}if(b>Date.now()+6e4){toast('Este jejum ainda não terminou. Confira as datas.');return}if(b-a>40*864e5){toast('Este período passa de 40 dias. Confira as datas.');return}if(S.jej.some(j=>j.ini<b&&j.fim>a)){toast('Já há um jejum registrado nesse período');return}S.jej=[...S.jej,{id:'j'+Date.now().toString(36),ini:a,fim:b,tipo:fv('j-tipo'),mot:fv('j-mot')}];save('jejum');e.target.reset();$('j-reg').open=false;render();toast('Jejum registrado')});
 $('j-reg').addEventListener('toggle',()=>{if(!$('j-reg').open)return;const d=new Date(),ds=`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`,hs=`${pad(d.getHours())}:${pad(d.getMinutes())}`;[['j-di',ds],['j-df',ds],['j-hi',hs],['j-hf',hs]].forEach(([k,v])=>{if(!$(k).value)$(k).value=v})});
 function jTick(){if(S.live)document.querySelectorAll('.jclk').forEach(c=>{const t=hm(Date.now()-S.live.ini);c.textContent=t;c.classList.toggle('lg',t.length>9)});document.querySelectorAll('.jdl').forEach(c=>c.innerHTML=jDial(S.live));const a=$('j-ag');if(a)a.textContent='Agora são '+jHr(Date.now())}
 const clk=setInterval(jTick,30000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)jTick()});
@@ -4303,7 +4368,7 @@ armadura:{src:'3d/armadura.html',d:'Vista a armadura peça por peça, veja o esc
 let il3dNao=false,il3dT=0,il3dN=0,il3dRe=null,il3dVolta=null;
 const il3dMsg=h=>{$('il-3w').innerHTML=h};
 async function il3dAbre(){const il=ilAtual,D=il&&IL_3D[il.id];if(!D)return;const n=++il3dN,K=ilK(il),a=ilTp(il)[1];let vs=null;il3dRe=il3dAbre;il3dVolta=null;$('il-3s').textContent='Bíblia ilustrada em 3D';
-  $('il-3t').textContent=ilG(il,'t');$('il-3d').querySelector('.sh-top').style.background=`linear-gradient(135deg,color-mix(in srgb,${a} 70%,#000),${a})`;
+  $('il-3t').textContent=ilG(il,'t');$('il-3d').querySelector('.sh-top').style.background=`linear-gradient(135deg,${mist(a,70,'#000')},${a})`;
   $('il-3f').innerHTML='';il3dMsg('<i></i><span>Montando a ilustração em 3D</span>');$('il-3d').classList.add('on');$('il-3x').focus();
   if(K)try{vs={};for(const r of D.v){const [q,o]=r.includes('/')?r.split('/'):[D.b+1,r],[c,v]=o.split(':');vs[r]=clean((await book(q-1,'kja'))[c-1][v-1])}}catch(e){vs=null}
   if(n!==il3dN)return;
@@ -4495,9 +4560,9 @@ const calDia=()=>{const v=$('cal-d').value;return CAL_BY[v]?v:'d'};
 const calOk=(d,k)=>k==='d'||(k==='s'?d.getDay()%6!==0:d.getDay()%6===0);
 function calUrl(){
   const [h,m]=($('cal-h').value||'07:00').split(':').map(Number);const n=now0(),k=calDia();let st=n>new Date(2027,0,1)?n:new Date(2027,0,1);while(!calOk(st,k))st=new Date(st.getFullYear(),st.getMonth(),st.getDate()+1);
-  const d=`${st.getFullYear()}${pad(st.getMonth()+1)}${pad(st.getDate())}`,t1=`${pad(h)}${pad(m)}00`,e=new Date(2000,0,1,h,m+15),t2=`${pad(e.getHours())}${pad(e.getMinutes())}00`;
+  const d=`${st.getFullYear()}${pad(st.getMonth()+1)}${pad(st.getDate())}`,t1=`${pad(h)}${pad(m)}00`,e=new Date(st.getFullYear(),st.getMonth(),st.getDate(),h,m+15),t2=`${ds(e).replace(/-/g,'')}T${pad(e.getHours())}${pad(e.getMinutes())}00`;
   let tz='America/Sao_Paulo';try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||tz}catch(er){}
-  const p=new URLSearchParams({action:'TEMPLATE',text:'Leitura bíblica · Connect in God',details:'Hora da leitura do dia no Connect in God: https://connectingod.github.io/connect-in-god/',dates:`${d}T${t1}/${d}T${t2}`,ctz:tz,recur:k==='d'?'RRULE:FREQ=DAILY;UNTIL=20271231T235959Z':`RRULE:FREQ=WEEKLY;BYDAY=${CAL_BY[k]};UNTIL=20271231T235959Z`});
+  const p=new URLSearchParams({action:'TEMPLATE',text:'Leitura bíblica · Connect in God',details:'Hora da leitura do dia no Connect in God: https://connectingod.github.io/connect-in-god/',dates:`${d}T${t1}/${t2}`,ctz:tz,recur:k==='d'?'RRULE:FREQ=DAILY;UNTIL=20271231T235959Z':`RRULE:FREQ=WEEKLY;BYDAY=${CAL_BY[k]};UNTIL=20271231T235959Z`});
   return 'https://calendar.google.com/calendar/render?'+p.toString();
 }
 const syncCal=()=>{$('cal-go').href=calUrl()};
@@ -4507,11 +4572,11 @@ $('tb-d').onclick=e=>{const b=e.target.closest('[data-cd]');if(!b)return;$('cal-
 function lbNoite(){const [h,mn]=($('cal-h').value||'07:00').split(':').map(v=>+v||0),nt=h>=18||h<5;const lb=$('v-lembrete').querySelector('.lb'),q=h+mn/60,f=nt?(((q+6)%24)/11):(q-5)/13;lb.style.setProperty('--sx',((f-.5)*120).toFixed(1)+'px');lb.style.setProperty('--sy',(Math.pow((f-.5)*2,2)*18).toFixed(1)+'px');lb.classList.toggle('noite',nt);lb.classList.toggle('dia',!nt);lb.classList.toggle('aurora',!nt&&h<8);lb.classList.toggle('poente',!nt&&h>=16);$('lb-s').textContent=nt?'Termine o dia na presença de Deus':'Fortaleça sua fé diariamente'}
 ['input','change'].forEach(ev=>$('cal-h').addEventListener(ev,lbNoite));lbNoite();
 function calIcs(){
-  const [h,m]=($('cal-h').value||'07:00').split(':').map(Number),hh=pad(h||0),mm=pad(m||0),em=(h*60+m+15),eh=pad(Math.floor(em/60)%24),emm=pad(em%60),k=calDia(),d0=k==='f'?'20270102':'20270101';
+  const [h,m]=($('cal-h').value||'07:00').split(':').map(Number),hh=pad(h||0),mm=pad(m||0),em=(h*60+m+15),eh=pad(Math.floor(em/60)%24),emm=pad(em%60),k=calDia(),d0=k==='f'?'20270102':'20270101',d1=em>=1440?String(+d0+1):d0;
   const L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Connect in God//PT-BR','CALSCALE:GREGORIAN','METHOD:PUBLISH',
   'BEGIN:VTIMEZONE','TZID:America/Sao_Paulo','BEGIN:STANDARD','DTSTART:19700101T000000','TZOFFSETFROM:-0300','TZOFFSETTO:-0300','TZNAME:BRT','END:STANDARD','END:VTIMEZONE',
   'BEGIN:VEVENT','UID:leitura-2027-'+(k==='d'?'':k+'-')+hh+mm+'@connectingod.github.io','DTSTAMP:'+new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d+/,''),
-  'DTSTART;TZID=America/Sao_Paulo:'+d0+'T'+hh+mm+'00','DTEND;TZID=America/Sao_Paulo:'+d0+'T'+eh+emm+'00',k==='d'?'RRULE:FREQ=DAILY;UNTIL=20280101T025959Z':'RRULE:FREQ=WEEKLY;BYDAY='+CAL_BY[k]+';UNTIL=20280101T025959Z',
+  'DTSTART;TZID=America/Sao_Paulo:'+d0+'T'+hh+mm+'00','DTEND;TZID=America/Sao_Paulo:'+d1+'T'+eh+emm+'00',k==='d'?'RRULE:FREQ=DAILY;UNTIL=20280101T025959Z':'RRULE:FREQ=WEEKLY;BYDAY='+CAL_BY[k]+';UNTIL=20280101T025959Z',
   'SUMMARY:Leitura bíblica · Connect in God','DESCRIPTION:Seu encontro diário com Deus. Abra o app: https://connectingod.github.io/connect-in-god/','URL:https://connectingod.github.io/connect-in-god/',
   'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:Hora da leitura bíblica','TRIGGER:PT0M','END:VALARM','END:VEVENT','END:VCALENDAR'];
   return L.join('\r\n')+'\r\n';
@@ -4543,12 +4608,12 @@ function retroData(m){
   const mk=`2027-${pad(m+1)}`,aj=!!(S.aj&&S.aj.on)&&(S.aj.por==='inicio'||ids.at(-1)>=(S.aj.de||0)),lg=aj&&(S.aj.log||{})[m]||{c:0,d:0,b:0},an=aj&&S.aj.nt||{};
   const vda=new Set((S.vd&&S.vd.usos||[]).flatMap(u=>[].concat(u.perd||[])));
   const nid=(aj?Object.keys(S.notes).map(Number).filter(i=>PLAN[i]&&(an[i]===undefined?ids.includes(i):an[i]===m)):ids).filter(i=>(S.notes[i]||'').trim());
-  const lp=ids.filter(isRead),dl=aj?new Set(S.days.filter(d=>d.startsWith(mk)&&!vda.has(d))).size:lp.length,dp=aj?lg.d:lp.length,caps=aj?lg.c:lp.reduce((a,i)=>a+PLAN[i].length,0),notas=nid.length;
+  const lp=ids.filter(isRead),dl=aj?new Set(S.days.filter(d=>d.startsWith(mk)&&!vda.has(d))).size:lp.length,dp=aj?lg.d:lp.length,caps=aj?lg.c:lp.reduce((a,i)=>a+PLAN[i].length,0),notas=nid.filter(i=>!xpVelho('n',i)).length;
   const ds=[...new Set(S.days)].filter(d=>d.startsWith(`2027-${pad(m+1)}`)).sort();let best=0,run=0,prev=null;ds.forEach(d=>{const t=new Date(d+'T12:00').getTime();run=prev&&t-prev<1.5*864e5?run+1:1;best=Math.max(best,run);prev=t});
   const jj=S.jej.filter(j=>{const d=new Date(j.ini);return d.getFullYear()===2027&&d.getMonth()===m});
   const pr=S.preg.filter(p=>(p.data||'').startsWith(`2027-${pad(m+1)}`));
   const db=doneBooks(),ult={};PLAN.forEach((p,i)=>p.forEach(([b])=>{ult[b]=i}));const bib=aj?lg.b:db.filter((d,b)=>d&&ult[b]!==undefined&&dayDate(ult[b]).getMonth()===m).length;
-  const pvm=(S.pv||[]).filter(v=>(v.at||'').startsWith(`2027-${pad(m+1)}`)).length,livros=S.books.filter(b=>b.m===m&&b.s==='Lido').length;
+  const pvm=(S.pv||[]).filter(v=>(v.at||'').startsWith(`2027-${pad(m+1)}`)).length,livros=S.books.filter(b=>b.m===m&&b.s==='Lido'&&!xpVelho('b',b.id)).length;
   const r={lid:dl,tot:ids.length,caps,notas,best,livros,bib,jej:jj.length,horas:Math.round(jj.reduce((a,j)=>a+(j.fim-j.ini),0)/36e5),preg:pr.length,dec:pr.reduce((a,p)=>a+(+p.ac||0),0)};
   r.tp=S.preg.length>0;r.xp=dp*10+nid.filter(i=>!xpVelho('n',i)).length*5+S.books.filter(b=>b.m===m&&b.s==='Lido'&&!xpVelho('b',b.id)).length*30+r.jej*25+pr.filter(p=>!pnFalta(p)&&!xpVelho('p',p.id)).length*20+r.bib*40+pvm*5;return r;
 }
@@ -4808,6 +4873,7 @@ function greet2(skipWelcome){
   modal('falta',`Sentimos sua falta${N?', '+N:''}!`,'Sua sequência recomeçou, mas está tudo bem.'+vf+' Organize-se de novo e retome de onde parou. Deus está esperando por você.','Recomeçar agora',()=>{if(ajOn())return $('h-open').click();cur=nu;rHoje();openDay(nu)});
 }
 
+greet2=(f=>function(){greet2.t='';const r=f.apply(this,arguments);if($('modal').classList.contains('on'))greet2.t=$('m-t').textContent;return r})(greet2);
 /* ---------- perfil ---------- */
 const nm=()=>{const n=(S.prof.name||'').trim();return S.prof.full?n:(n.split(/\s+/)[0]||'')};
 function avatar(el,big){el.innerHTML='';const p=S.prof.photo;if(p&&/^data:image\/(jpeg|png|webp);base64,/.test(p)){const im=document.createElement('img');im.src=p;im.alt=S.prof.name?`Foto de ${S.prof.name}`:'Foto de perfil';el.appendChild(im)}else{const sp=document.createElement('span');sp.textContent=(nm()[0]||'+').toUpperCase();el.appendChild(sp)}if(el.id==='av'||el.id==='pf'){const b=document.createElement('i');b.className='lvb';const k=lvOf(xpTot());b.innerHTML=lvIcon(k);b.title=LEVELS[k][1];el.appendChild(b)}}
@@ -4908,7 +4974,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button[data-aj],
 /* ---------- aparência (claro, escuro ou automático) ---------- */
 function temaCur(){return ['light','dark'].includes((S.prof||{}).tema)?S.prof.tema:'auto'}
 function temaAp(){const t=temaCur(),r=document.documentElement;if(t==='auto')delete r.dataset.theme;else r.dataset.theme=t;try{if(t==='auto')localStorage.removeItem('cig-tema');else localStorage.setItem('cig-tema',t)}catch(e){}
-  document.querySelectorAll('#tema-sel button').forEach(b=>{const on=b.dataset.tema===t;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)})}
+  if(window.cigCor)cigCor();document.querySelectorAll('#tema-sel button').forEach(b=>{const on=b.dataset.tema===t;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)})}
 function temaSet(t){if(t===temaCur())return;S.prof={...S.prof,tema:t};save('perfil',300);temaAp();toast(t==='auto'?'Aparência: automática':t==='light'?'Modo claro ligado':'Modo escuro ligado')}
 document.addEventListener('click',e=>{const b=e.target.closest('#tema-sel [data-tema]');if(b)temaSet(b.dataset.tema)});
 function trSel(){if(typeof ouBtn==='function')ouBtn();document.querySelectorAll('#trsel button,#trsel-cfg button,#trsel-bu button').forEach(b=>{const on=b.dataset.tr===trCur();b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});const l=$('sh-trl');if(l)l.textContent=trCur()==='kja'?'King James Atualizada (KJA), sob permissão da Sociedade Bíblica Ibero-Americana e da Abba Press.':'Bíblia Livre (BLIVRE), revisão de 2018 da Almeida de 1819. Licença CC BY 4.0 Brasil. Com correções de digitação feitas pelo app.'}
@@ -4949,7 +5015,7 @@ $('fv-rm').onclick=()=>{const c=fvC;if(!c)return;fvClose();modal('cf_foto','Remo
 
 /* ---------- capa do perfil ---------- */
 const CAPAS=[['nivel','Cor do nível',null],['sol','Pôr do sol',['#ff5a3c','#ff9a3d','#ffc83a']],['rosa','Rosa',['#ff4f8b','#ff8fb1','#ffb36b']],['mar','Oceano',['#0a7cff','#21c3e8','#5ce0c2']],['aurora','Aurora',['#6a3cff','#c25cff','#ff7ac8']],['floresta','Floresta',['#0c8a5f','#3fd49a','#c8f27a']],['noite','Noite estrelada',['#0f1b4d','#3b2f8f','#7a4fd6']],['vinho','Vinho',['#5c1530','#a3214a','#e0564f']]];
-const capaCores=(k,c)=>{const z=CAPAS.find(a=>a[0]===k)||CAPAS[0];if(z[2])return z[2];return [c,`color-mix(in srgb,${c} 55%,#ffc83a)`,`color-mix(in srgb,${c} 60%,#ff6fb5)`]};
+const capaCores=(k,c)=>{const z=CAPAS.find(a=>a[0]===k)||CAPAS[0];if(z[2])return z[2];return [c,mist(c,55,'#ffc83a'),mist(c,60,'#ff6fb5')]};
 const capaG=cs=>`linear-gradient(135deg,${cs[0]} 0%,${cs[1]} 55%,${cs[2]} 100%)`;
 function capaSVG(){const sp=(x,y,r,o)=>`<path d="M${x} ${y-r}C${x+r*.18} ${y-r*.18} ${x+r*.18} ${y-r*.18} ${x+r} ${y}C${x+r*.18} ${y+r*.18} ${x+r*.18} ${y+r*.18} ${x} ${y+r}C${x-r*.18} ${y+r*.18} ${x-r*.18} ${y+r*.18} ${x-r} ${y}C${x-r*.18} ${y-r*.18} ${x-r*.18} ${y-r*.18} ${x} ${y-r}z" fill="#fff" opacity="${o}"/>`;
   return `<svg viewBox="0 0 400 150" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"><circle cx="360" cy="10" r="78" fill="#fff" opacity=".16"/><circle cx="34" cy="150" r="70" fill="#fff" opacity=".1"/><circle cx="250" cy="120" r="34" fill="#fff" opacity=".08"/><path d="M-10 92 C 60 60, 120 120, 200 86 S 330 60, 410 96" fill="none" stroke="#fff" stroke-width="3" opacity=".22"/><path d="M-10 112 C 70 84, 130 136, 210 106 S 340 84, 410 114" fill="none" stroke="#fff" stroke-width="2" opacity=".14"/>${sp(84,36,11,.85)}${sp(196,62,7,.7)}${sp(150,20,6,.6)}<circle cx="110" cy="66" r="2.6" fill="#fff" opacity=".7"/><circle cx="214" cy="40" r="2" fill="#fff" opacity=".6"/><circle cx="240" cy="22" r="2.6" fill="#fff" opacity=".5"/><circle cx="24" cy="54" r="2" fill="#fff" opacity=".6"/></svg>`}
@@ -4963,11 +5029,11 @@ $('pf-capa-bt').addEventListener('click',()=>capaAbre($('pf-capas').hidden));
 /* ---------- minhas anotações ---------- */
 /* Minhas anotações (21/12/2026, pedido do Roger): só as anotações das leituras do plano; as dos sermões ficam no Púlpito. Agrupadas por livro da Bíblia, na ordem da Bíblia (o dia que pega dois livros fica no livro em que começa), com atalho por livro a partir de 4 livros. */
 const AX_MS=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
-function rNotas(){const q=$('nt-q').value.trim().toLowerCase();const it=[];
+function rNotas(){const q=norm($('nt-q').value.trim());const it=[];
   Object.keys(S.notes).forEach(k=>{const i=+k,t=S.notes[k];if(!t||!String(t).trim()||isNaN(i)||!PLAN[i])return;it.push({i,d:dayDate(i),b:label(i),t:String(t).trim()})});
   it.sort((a,b)=>a.i-b.i);
-  const L=q?it.filter(x=>(x.b+' '+x.t).toLowerCase().includes(q)):it;
-  const mk=v=>{if(!q)return esc(v);const r=new RegExp(q.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'gi');let o='',k=0;v.replace(r,(m,i)=>{o+=esc(v.slice(k,i))+`<mark>${esc(m)}</mark>`;k=i+m.length;return m});return o+esc(v.slice(k))};
+  const L=q?it.filter(x=>norm(x.b+' '+x.t).includes(q)):it;
+  const mk=v=>{const w=norm(v);if(!q||w.length!==v.length)return esc(v);let o='',k=0,i;while((i=w.indexOf(q,k))>=0){o+=esc(v.slice(k,i))+`<mark>${esc(v.slice(i,i+q.length))}</mark>`;k=i+q.length}return o+esc(v.slice(k))};
   const nl=new Set(it.map(x=>PLAN[x.i][0][0])).size,ul=it.at(-1);
   $('nt-c').textContent=q?`${L.length} ${L.length===1?'anotação encontrada':'anotações encontradas'}`:'';
   $('nt-u').innerHTML=ul&&!q?`<button type="button" class="tn-u" data-ntd="${ul.i}"><small>Sua última anotação</small><p>${esc(ul.t)}</p><span><b>${esc(ul.b)}</b>${ul.d.getDate()} de ${MESES[ul.d.getMonth()].toLowerCase()}</span></button><p class="tn-n"><b>${it.length}</b> ${it.length===1?'anotação':'anotações'} em <b>${nl}</b> ${nl===1?'livro':'livros'} da Bíblia</p>`:'';
@@ -4987,6 +5053,7 @@ $('nt-l').addEventListener('keydown',e=>{const b=e.target.closest('.ax-it');if(b
 /* ---------- novidades (sininho) ---------- */
 // Para avisar algo novo: acrescente no topo desta lista e publique. id único; tipo 'att' (atualização) ou 'aviso'.
 const NOVIDADES=[
+  {id:'n20261223tg',d:'2026-12-23',tipo:'att',t:'Revisão geral do app',l:['Conta em mais de um aparelho: abrir um celular parado não passa mais por cima do que você salvou em outro. O app traz os dados mais novos da sua conta ou pergunta quais usar.','iPhones mais antigos: o app abre com as cores certas.','Sermões: o campo do tópico cresce com o texto.','A busca das anotações e dos sermões acha a palavra com ou sem acento.','Jejum já feito: o app avisa quando a data está no futuro ou o período já foi registrado.','Ao abrir o app, aparece uma janela de cada vez, e a aba Hoje já vem marcada.']},
   {id:'n20261223ao',d:'2026-12-23',tipo:'att',t:'Você escolhe o lugar de cada objeto da estante',l:['Em Minha estante, toque em Arrumar objetos. Depois toque no objeto e no lugar: entre dois livros, no canto da prateleira, na mesa ou em cima.','Também dá para arrastar. O objeto fica onde você colocou, mesmo quando entram livros novos.']},
   {id:'n20261223rp',d:'2026-12-23',tipo:'att',t:'Registrar pregação ficou mais fácil',l:['Escolha o sermão, o dia, a igreja e o culto com um toque. Para corrigir, toque na pregação.','Ao encerrar o modo pregação, a mensagem e o tempo já vêm preenchidos. Se foi só um ensaio, nada fica registrado.']},
   {id:'n20261223lb',d:'2026-12-23',tipo:'att',t:'Os livros da Bíblia na sua estante',l:['Concluiu Gênesis no plano? O livro entra na estante. A parte de cima é dos livros da Bíblia, e a de baixo é dos seus livros.','As duas partes ganham prateleiras novas conforme enchem.']},
@@ -6010,7 +6077,7 @@ $('o-list').addEventListener('click',e=>{const b=e.target.closest('button');if(!
 /* ---------- modo de teste e cópia de segurança ---------- */
 {let tx=false;try{tx=localStorage.getItem('cig-testb-x')==='1'}catch(e){}$('h-test').hidden=TI>=0||tx;$('h-test-x').onclick=()=>{$('h-test').hidden=true;try{localStorage.setItem('cig-testb-x','1')}catch(e){}}}
 /* ---------- atualização automática ---------- */
-const APP_V='20261223191234';
+const APP_V='20261223203601';
 async function checkUpd(){
   if(APP_V==='dev'||!/^https?:/.test(location.protocol))return;
   try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const {v}=await r.json();
@@ -6038,10 +6105,10 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkUpd()
 const ANUNCIOS=[{id:'periodo-de-teste',img:'anuncios/periodo-de-teste.jpg',de:'2026-12-14T00:00:00-03:00',ate:'2026-12-30T10:00:00-03:00'}];
 function anuncio(){
   if(isPainel())return;
-  if(!gatePassed||!$('gate').hidden||!$('cal-skip').hidden||(booted&&S.prof.full&&pgModo())||$('modal').classList.contains('on')||$('tour')&&$('tour').classList.contains('on'))return setTimeout(anuncio,1500);
+  if(!gatePassed||!$('gate').hidden||!$('cal-skip').hidden||(booted&&S.prof.full&&pgModo())||document.querySelector('.modal.on,.sheet.on,#tour.on'))return setTimeout(anuncio,1500);
   const t=Date.now(),a=ANUNCIOS.find(x=>t>=Date.parse(x.de)&&t<Date.parse(x.ate));if(!a)return;
   const k='cig-an-'+a.id+'-'+todayS;try{if(localStorage.getItem(k))return;localStorage.setItem(k,'1')}catch(e){}
-  const im=$('an-img');im.onload=()=>$('an').classList.add('on');im.src=a.img;
+  const im=$('an-img'),mostra=()=>document.querySelector('.modal.on,.sheet.on,#tour.on')||!$('cal-skip').hidden||!$('gate').hidden||!$('blq').hidden?setTimeout(mostra,1500):$('an').classList.add('on');im.onload=()=>{im.onload=null;mostra()};im.src=a.img;
 }
 const anClose=()=>$('an').classList.remove('on');
 $('an-x').onclick=anClose;$('an').addEventListener('click',e=>{if(e.target.id==='an')anClose()});
@@ -7478,6 +7545,11 @@ html.kb .modal.on .mbox.pn{height:calc(var(--vh) - 8px);overflow:hidden}html.kb 
 .ea-l{position:relative;display:flex;gap:9px;max-width:640px;margin:10px auto 0;padding:4px 16px 4px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}.ea-l::-webkit-scrollbar{display:none}.ea-l button{position:relative;flex:0 0 84px;display:flex;flex-direction:column;align-items:center;gap:5px;min-height:102px;padding:9px 4px 8px;border:0;border-radius:20px;background:color-mix(in srgb,var(--ink) 5%,var(--card));color:var(--ink);font:600 13px/1.200 Outfit,sans-serif;text-align:center}.ea-l i{display:block;width:52px;height:52px}.ea-l svg{display:block;width:100%;height:100%}
 .ea-l .on{box-shadow:inset 0 0 0 3px var(--hot)}.ea-l .ps::after{content:"";position:absolute;right:6px;top:6px;width:20px;height:20px;border-radius:50%;background:var(--ok) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.500l4 4L18 8.500' fill='none' stroke='%23fff' stroke-width='3.600' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat}
 @media(max-height:640px){.ea-l button{min-height:0;flex-basis:62px;padding:6px 3px}.ea-l span{display:none}.ea-l i{width:46px;height:46px}.ea-c{padding-bottom:calc(168px + env(safe-area-inset-bottom))}.ea-f{padding-top:10px}}
+/* 23/12/2026: na tela de entrada, o título da Privacidade não usa a barra fixa das telas do menu (ficava claro sobre claro) */
+#gt-pvc .vbar{position:static;margin:0;padding:0;background:none;box-shadow:none}
+/* 23/12/2026: espaço entre os botões de moderação e os de responder (ficavam colados) e entre os comentários e o aviso de silêncio */
+.adm-sep+.mgr{margin-top:14px}#pvc-b .mdn{margin-top:14px}
+.tp textarea{resize:none;overflow:hidden}
 </style>
 </body>
 </html>

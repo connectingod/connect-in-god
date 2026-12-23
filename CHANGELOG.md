@@ -2,6 +2,25 @@
 
 Registro das mudanças já publicadas, por data. O guia de trabalho fica em `CLAUDE.md`; aqui fica o que já foi feito, para consulta. Cada nova publicação com mudança visível acrescenta uma entrada aqui e um item em `NOVIDADES` no index.html.
 
+## Atualização de 23/12/2026 (revisão geral), sem mudança no Firestore
+
+- Pedido do Roger: testar cada função e cada aba e corrigir o que estivesse errado. Feito por partes, da de maior risco para a de menor (código, datas e dados, conta, leitura, abas, menu, Bíblia e 3D, pessoas e painel).
+- **Backup com a mesma conta em mais de um aparelho:** abrir e fechar um celular parado gravava os dados velhos dele por cima do backup mais novo. Agora o app confere antes do primeiro envio de cada abertura e traz os dados da conta, envia os daqui ou pergunta. Na simulação com dois aparelhos, a versão anterior perdeu 308 itens em 300 aberturas; a nova, nenhum.
+- **Celulares antigos:** no iPhone com iOS anterior ao 16.4 o app não abria (uma expressão em Ouvir a leitura derrubava o código inteiro) e, antes do 17.5, abria sem fundos e sem cores, também nos painéis das ilustrações em 3D. Corrigido e testado em navegadores antigos de verdade.
+- Ao abrir o app, nenhuma aba vinha marcada na barra de baixo. O anúncio abria por cima do pedido de backup e do lembrete da entrada; agora espera.
+- Tela de entrada: o título Privacidade e dados ficava claro sobre claro.
+- Trocar de conta no mesmo celular: o @ da outra pessoa ficava até reabrir o app. Agora é conferido na hora.
+- Jejum já feito: aceitava data futura, período de meses e o mesmo jejum duas vezes, com XP em todos. Agora recusa.
+- Sermão: tópico com mais de uma linha aparecia cortado; o campo cresce com o texto.
+- Buscas das anotações, dos sermões e do painel: agora ignoram acento, como a da Bíblia.
+- Retrospectiva: as anotações e os livros lidos de dezembro de 2026 entravam nos números de janeiro e de dezembro de 2027. No XP já não entravam.
+- Sequência: em país com horário de verão, mostrava um dia a menos no dia seguinte à mudança.
+- Lembrete entre 23h45 e 23h59 (arquivo do Android e do computador e link do Google Agenda): o fim vinha antes do começo.
+- Painel: os botões de moderação e os de responder ficavam colados. Celular bloqueado não tenta mais gravar backup.
+- `tools/publicar.sh` não publica mais se houver no código o que derruba os iPhones antigos.
+- Testado: todas as telas e janelas de 280 a 1440 px, claro e escuro, no Chrome, no motor atual do Safari e no de 2024; todos os botões, um a um; 77 ilustrações nas duas traduções, 22 páginas em 3D e 39 personagens; oito anos de uso sorteado; três celulares ao mesmo tempo com as regras reais do banco; e textos com código em todos os campos. Falta conferir no iPhone.
+- Novidade `n20261223tg`.
+
 ## Atualização de 23/12/2026 (arrumar objetos da estante), sem mudança no Firestore
 
 - Pedido do Roger: a pessoa escolhe onde fica cada objeto. Antes, o app punha os objetos nas pontas das prateleiras, uma de cada lado, e os do começo da fileira separavam os livros.

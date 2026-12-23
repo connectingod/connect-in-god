@@ -13,8 +13,11 @@ if(APP){document.documentElement.classList.add('emb');if(APP.tema)document.docum
 const falhou=m=>{if(APP)APP.falhou(m);else{const a=document.getElementById('aviso');if(a)a.textContent=m==='3d'?'Este aparelho não consegue mostrar em 3D.':'Não deu para carregar. Confira a internet e abra de novo.'}};
 </script>
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff8f3,#16111a);--card:light-dark(#fff,#221b27);--ink:light-dark(#1d1724,#f7f1f5);--mute:light-dark(#6c6270,#b9abba);--line:light-dark(#f2e4dc,#352a3a);--hot:#ff5a3c;--sun:#ffc83a}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+/* cores escritas uma a uma: o iPhone com iOS anterior ao 17.5 não entende a função que junta as duas (23/12/2026) */
+:root{color-scheme:light dark;--bg:#fff8f3;--card:#fff;--ink:#1d1724;--mute:#6c6270;--line:#f2e4dc;--med:#c23a1f;--hot:#ff5a3c;--sun:#ffc83a}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#16111a;--card:#221b27;--ink:#f7f1f5;--mute:#b9abba;--line:#352a3a;--med:#ff8a72}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#16111a;--card:#221b27;--ink:#f7f1f5;--mute:#b9abba;--line:#352a3a;--med:#ff8a72}
+:root[data-theme=light]{color-scheme:light}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Outfit,system-ui,sans-serif;overflow:hidden;display:grid;grid-template-rows:minmax(0,1fr) auto;height:100dvh}
@@ -60,7 +63,7 @@ h1 small{display:block;font:600 13px/1.3 Outfit,system-ui,sans-serif;margin-top:
 #pecas button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 #info{padding:0 16px 22px;height:clamp(116px,23vh,170px);overflow-y:auto;-webkit-mask:linear-gradient(#000 calc(100% - 26px),transparent);mask:linear-gradient(#000 calc(100% - 26px),transparent)}
 #info h2{margin:0;font:800 19px/1.2 Outfit,system-ui,sans-serif}
-#info .md{margin:2px 0 4px;font-weight:600;color:light-dark(#c23a1f,#ff8a72)}
+#info .md{margin:2px 0 4px;font-weight:600;color:var(--med)}
 #info blockquote{margin:0 0 7px;font:16px/1.5 Literata,Georgia,serif}
 #info cite{display:block;font:600 13px/1.4 Outfit,system-ui,sans-serif;color:var(--mute);font-style:normal}
 #info .kcr{margin:10px 0 0;font-size:13px;line-height:1.4;color:var(--mute);overflow-wrap:anywhere}

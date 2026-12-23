@@ -24,6 +24,9 @@ PY
 python3 -c "
 import re;s=open('index.html',encoding='utf-8').read();open('/tmp/_cig.js','w').write(re.findall(r'<script>(.*?)</script>',s,re.S)[-1])"
 node --check /tmp/_cig.js
+# celular antigo: (?<= e (?<! derrubam o app inteiro no iPhone com iOS anterior ao 16.4; light-dark() nas páginas em 3D deixa os painéis sem cor antes do 17.5
+if grep -nE '\(\?<[=!]' /tmp/_cig.js | cut -c1-120 | grep .; then echo 'NÃO PUBLICADO: expressão que não abre em iPhone antigo (ver "Celulares antigos" no CLAUDE.md)'; exit 1; fi
+if grep -l 'light-dark(' 3d/*.css 3d/*.html personagens/*.html; then echo 'NÃO PUBLICADO: light-dark() nas páginas em 3D (ver "Celulares antigos" no CLAUDE.md)'; exit 1; fi
 printf '{"v":"%s"}\n' "$V" > version.json
 git add -A
 git -c user.name="Connect in God" -c user.email="connectingod@users.noreply.github.com" commit -qm "$MSG"
