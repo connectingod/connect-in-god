@@ -2,6 +2,17 @@
 
 Registro das mudanças já publicadas, por data. O guia de trabalho fica em `CLAUDE.md`; aqui fica o que já foi feito, para consulta. Cada nova publicação com mudança visível acrescenta uma entrada aqui e um item em `NOVIDADES` no index.html.
 
+## Atualização de 23/12/2026 (púlpito, ilustração, perfil, vídeos e outras janelas), sem mudança no Firestore
+
+- Quarta parte da rodada, aprovada pelo Roger nas prévias.
+- Sermão (`#ser`): Pregar fixo embaixo, Copiar e Excluir em um cartão no fim. Corrigido: o texto encostava nos botões Adicionar tópico e Anexar foto. Modo pregação: tópicos em cartões. Corrigido: o tempo aparecia cortado no botão.
+- Ilustração (`#il-sh`), editar perfil (`#pe-sh`) e galeria de personagens com cartões e campos novos.
+- Objetivo, opções do objetivo, escolher versículo e compartilhar sobem de baixo. Escolher versículo mostra o passo em uma barra (`#lp[data-st]`).
+- Vídeos, comentários em cartões e retrospectiva do mês com anel e ícones (`.fk-h`). O aviso de que todos veem o comentário continua à vista; as outras regras ficam em Ver as regras.
+- Cadastro, confirmações, conta suspensa e pedido de nova avaliação no mesmo padrão.
+- Testado no navegador simulado de 320 a 1100 px, claro e escuro, com os toques de cada tela. Falta conferir no iPhone.
+- Novidade `n20261223jn`.
+
 ## Atualização de 23/12/2026 (pedido de oração e carta), sem mudança no Firestore
 
 - Terceira parte da rodada, aprovada pelo Roger nas prévias.
