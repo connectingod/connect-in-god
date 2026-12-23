@@ -4879,6 +4879,7 @@ $('nt-l').addEventListener('keydown',e=>{const b=e.target.closest('.ax-it');if(b
 /* ---------- novidades (sininho) ---------- */
 // Para avisar algo novo: acrescente no topo desta lista e publique. id único; tipo 'att' (atualização) ou 'aviso'.
 const NOVIDADES=[
+  {id:'n20261223tc',d:'2026-12-23',tipo:'att',t:'Janelas com o teclado aberto',l:['Pedido de oração, carta, comentários, sermão e as outras janelas agora rolam até o fim com o teclado aberto, e a linha em que você escreve fica sempre à vista.']},
   {id:'n20261223jn',d:'2026-12-23',tipo:'att',t:'Janelas do app no mesmo visual',l:['Púlpito: o botão Pregar fica sempre à vista, e os tópicos aparecem em cartões no modo pregação.','Objetivos, perfil, ilustrações, vídeos e comentários ficaram mais fáceis de usar.','A retrospectiva do mês mostra o quanto você leu em um anel.']},
   {id:'n20261223oc',d:'2026-12-23',tipo:'att',t:'Pedido de oração e carta de cara nova',l:['Em Pedido de oração, veja seus pedidos em uma aba só deles, com o caminho de cada um: Enviado, Lido e Oração feita.','A carta para você agora é escrita em tela cheia, em papel pautado.','O rascunho da carta fica guardado neste celular até você selar.']},
   {id:'n20261223lt',d:'2026-12-23',tipo:'att',t:'Leitura mais limpa e tamanho da letra',l:['O texto ganhou mais espaço, e um fio no alto mostra quanto você já leu.','No botão Aa, mude o tamanho da letra sem sair da leitura.','O fundo instrumental agora está no botão com a nota musical.','Ao tocar em um versículo, as cores e as opções sobem de baixo.']},
@@ -5176,6 +5177,25 @@ function syncLock(){const o=!!document.querySelector(OVL),b=document.body.style;
   if(o&&lockY===null){lockY=window.scrollY;b.position='fixed';b.top=(-lockY)+'px';b.left='0';b.right='0';b.width='100%'}
   else if(!o&&lockY!==null){const y=lockY;lockY=null;b.position=b.top=b.left=b.right=b.width='';window.scrollTo(0,y)}}
 new MutationObserver(syncLock).observe(document.body,{subtree:true,attributes:true,attributeFilter:['class']});
+/* teclado aberto dentro de uma janela (23/12/2026): o iPhone não encolhe a página, só a parte visível dela, e o fim da janela ficava
+   preso atrás do teclado. Aqui a janela passa a ocupar só a parte visível (--vt: onde começa, --vh: altura, --kb: o que o teclado cobre). */
+const KB={on:false,vt:0,vh:0};
+const kbCampo=e=>!!e&&(e.tagName==='TEXTAREA'||(e.tagName==='INPUT'&&/^(text|search|email|tel|url|number|password|)$/.test(e.getAttribute('type')||'')))&&!!e.closest('.sheet.on,.modal.on');
+function kbRola(e){for(let p=e.parentElement;p;p=p.parentElement){if(/auto|scroll/.test(getComputedStyle(p).overflowY)&&p.scrollHeight>p.clientHeight+1)return p;if(p.matches('.sheet,.modal'))return null}return null}
+/* altura, na tela, da linha em que a pessoa está escrevendo */
+function kbLinha(e){const r=e.getBoundingClientRect(),c=getComputedStyle(e);if(e.tagName!=='TEXTAREA'||r.height<90)return[r.top,r.bottom];
+  const d=document.createElement('div');for(const k of ['fontFamily','fontSize','fontWeight','fontStyle','lineHeight','letterSpacing','paddingTop','paddingLeft','paddingRight','borderTopWidth','boxSizing'])d.style[k]=c[k];
+  d.style.cssText+=';position:absolute;visibility:hidden;left:0;top:0;height:auto;white-space:pre-wrap;overflow-wrap:break-word;width:'+e.clientWidth+'px';d.textContent=e.value.slice(0,e.selectionEnd)+'\u200b';document.body.appendChild(d);
+  const y=r.top+d.offsetHeight-e.scrollTop,l=parseFloat(c.lineHeight)||parseFloat(c.fontSize)*1.5;d.remove();return[y-l,y+4]}
+function kbVe(){const e=document.activeElement;if(!KB.on||!kbCampo(e))return;const p=kbRola(e);if(!p)return;const j=p.getBoundingClientRect(),t=p.querySelector(':scope>.sh-top'),a=Math.max(j.top,KB.vt)+(t?t.offsetHeight:0)+10,b=Math.min(j.bottom,KB.vt+KB.vh)-14,[y0,y1]=kbLinha(e);
+  if(y1>b)p.scrollTop+=y1-b;else if(y0<a)p.scrollTop-=a-y0}
+function kbSync(){const v=window.visualViewport,h=document.documentElement,e=document.activeElement,T=h.clientHeight,on=!!v&&v.scale<1.05&&kbCampo(e)&&T-v.height>120;
+  if(!on){if(KB.on){KB.on=false;KB.vt=KB.vh=0;h.classList.remove('kb')}return}
+  const vt=Math.max(0,Math.round(v.offsetTop)),vh=Math.round(v.height),d=vt-KB.vt;if(KB.on&&!d&&vh===KB.vh)return;
+  const p=kbRola(e)||e.closest('.sheet');KB.on=true;KB.vt=vt;KB.vh=vh;h.style.setProperty('--vt',vt+'px');h.style.setProperty('--vh',vh+'px');h.style.setProperty('--kb',Math.max(0,T-vt-vh)+'px');h.classList.add('kb');
+  if(d>0&&p)p.scrollTop+=d;kbVe()}
+if(window.visualViewport){let q=0;const f=()=>{if(!q)q=requestAnimationFrame(()=>{q=0;kbSync()})};visualViewport.addEventListener('resize',f);visualViewport.addEventListener('scroll',f);
+  document.addEventListener('focusin',f);document.addEventListener('focusout',()=>setTimeout(f,60));document.addEventListener('input',e=>{if(KB.on&&kbCampo(e.target))kbVe()})}
 $('lp-x').onclick=()=>{LP.goal=false;$('lp').classList.remove('on')};
 $('lp-ok').onclick=()=>{const t=clean(LP.bk[LP.c-1][LP.n-1]);if(LP.goal){LP.goal=false;OG.v={b:LP.b,c:LP.c,n:LP.n,t,tr:trCur()};$('lp').classList.remove('on');ogDrawEd();return}S.prof={...S.prof,life:{b:LP.b,c:LP.c,n:LP.n,t,tr:trCur()}};save('perfil',100);$('lp').classList.remove('on');rProf();toast('Versículo de vida salvo')};
 document.addEventListener('click',e=>{if(e.target.closest('[data-lp]'))lpOpen()});
@@ -5664,7 +5684,7 @@ $('o-list').addEventListener('click',e=>{const b=e.target.closest('button');if(!
 /* ---------- modo de teste e cópia de segurança ---------- */
 {let tx=false;try{tx=localStorage.getItem('cig-testb-x')==='1'}catch(e){}$('h-test').hidden=TI>=0||tx;$('h-test-x').onclick=()=>{$('h-test').hidden=true;try{localStorage.setItem('cig-testb-x','1')}catch(e){}}}
 /* ---------- atualização automática ---------- */
-const APP_V='20261223155520';
+const APP_V='20261223164207';
 async function checkUpd(){
   if(APP_V==='dev'||!/^https?:/.test(location.protocol))return;
   try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const {v}=await r.json();
@@ -7033,6 +7053,10 @@ body::after{content:"";position:fixed;left:0;right:0;bottom:0;height:calc(84px +
 @media(max-width:374px){.fa-m .am div{padding:14px 2px}.fa-m .am span{font-size:13.500px}}
 .fa-g:not(:has(>:not([hidden]))),.fa-m:has(.am:empty){display:none}
 #v-adm:has(#ad-in) :is(.ph-h,.af-bx,.fa-n,#ad-cnt,.fs-x,.af){display:none}
+/* teclado aberto (23/12/2026): a janela ocupa só a parte visível da tela (kbSync) */
+html.kb :is(.sheet,.modal).on{top:var(--vt);bottom:auto;height:var(--vh)}html.kb .modal.on:not(.fj-b){padding:10px 16px}
+html.kb .modal.on .mbox{max-height:calc(var(--vh) - 8px);overflow-y:auto;overscroll-behavior:contain}html.kb .modal.on .mbox.og-ed{overflow:hidden}
+html.kb :is(.es-ft,.fc-f){position:static}html.kb :is(.fs-b,.fc-b,.es-ft~.read,.po-b){padding-bottom:16px}html.kb .toast{bottom:calc(var(--kb) + 14px)}
 </style>
 </body>
 </html>

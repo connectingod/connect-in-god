@@ -2,6 +2,13 @@
 
 Registro das mudanças já publicadas, por data. O guia de trabalho fica em `CLAUDE.md`; aqui fica o que já foi feito, para consulta. Cada nova publicação com mudança visível acrescenta uma entrada aqui e um item em `NOVIDADES` no index.html.
 
+## Atualização de 23/12/2026 (janelas com o teclado aberto), sem mudança no Firestore
+
+- Defeito visto pelo Roger no pedido de oração, no iPhone: com o teclado aberto, a janela não rolava até o fim. O iPhone encolhe só a parte visível da tela, e o fim da janela ficava preso atrás do teclado.
+- Corrigido em todas as janelas com campo de texto (`kbSync`, `kbVe`, classe `kb` no `html`): a janela ocupa só a parte visível e acompanha a linha em que a pessoa escreve. O botão do rodapé da carta e do sermão vai para o fim do texto enquanto o teclado está aberto.
+- Testado com teclado simulado em 13 janelas, em 390 x 844 e 375 x 667. Falta o Roger confirmar no iPhone.
+- Novidade `n20261223tc`.
+
 ## Atualização de 23/12/2026 (painel do administrador), sem mudança no Firestore
 
 - Última parte da rodada, aprovada pelo Roger nas prévias. Só ele vê, então não entrou em Novidades.
