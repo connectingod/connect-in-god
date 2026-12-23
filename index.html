@@ -4085,14 +4085,14 @@ function rIlus(){const vs=ilVistas(),tot=ILUS.length,nv=ILUS.filter(x=>vs.has(x.
   if(!hj){const D=S.ilDest;hj=D&&D.d===todayS&&ILUS.find(x=>x.id===D.id);if(!hj){const pool=ILORD.filter(x=>!vs.has(x.id)),L=pool.length?pool:ILORD,n=Math.floor(now0().getTime()/864e5);hj=L[n%L.length];S.ilDest={d:todayS,id:hj.id};saveLocal()}tag='Em destaque hoje'}
   const [l,c,p]=ilTp(hj);
   $('il-top').innerHTML=`<button class="ilh" data-il="${hj.id}" style="--a:${c}"><span class="ilh-th">${ilSvg(hj)}</span><span class="ilh-tx">${il3sel(hj)}<span class="ilh-k">${tag}</span><b>${esc(ilG(hj,'t'))}</b><em>${esc(ilG(hj,'sub'))}</em><span class="ilh-f"><span class="ilc-tg">${ilIco(p)}${l}</span><small>${esc(ilG(hj,'ref'))}</small><span class="ilh-go">Ver ${ilIco('<path d="M9 6l6 6-6 6"/>')}</span></span></span></button>
-  <div class="ilp"><div><b>${nv}</b> de ${tot} ilustrações vistas no plano de leitura</div><small class="ilp-s">Contam as que você abre pelo botão que aparece na leitura do dia.</small><div class="ilp-b"><i style="width:${tot?nv/tot*100:0}%"></i></div></div>`;
+  <div class="card it-p">${anelSVG(tot?Math.round(nv/tot*100):0,nv)}<span><b>${nv} de ${tot} vistas no plano de leitura</b><small>Contam as que você abre pelo botão da leitura do dia.</small></span></div>`;
   const n3=ILUS.filter(il3tem).length;if(!n3&&ilF==='3d')ilF='todas';
   const fs=[['todas','Todas',null],...(n3?[['3d',`Em 3D <em>${n3}</em>`,null,IC3D]]:[]),...Object.entries(IL_TP).map(([k,[l,c,p]])=>[k,l,c,p]),['nv','Não vistas',null]];
   $('il-fl').innerHTML=fs.map(([k,l,c,p])=>`<button role="tab" aria-selected="${ilF===k}" class="${ilF===k?'on':''}" data-ilf="${k}"${c?` style="--a:${c}"`:''}>${p?ilIco(p):''}${l}</button>`).join('');
   const ok=il=>ilF==='todas'||(ilF==='nv'?!vs.has(il.id):ilF==='3d'?il3tem(il):IL_T[il.id]===ilF);
   const secs=IL_SEC.map(([n,a,b])=>[n,ILORD.filter(il=>il.b>=a&&il.b<=b&&ok(il))]).filter(x=>x[1].length);
   const d3=ilF==='3d';
-  $('il-list').innerHTML=secs.length?(d3?'<p class="ils-3">Toque para abrir direto em 3D. Ao fechar, ficam o desenho, os versículos e as medidas.</p>':'')+secs.map(([n,L])=>`<section class="ils"><h4 class="ils-h">${n}<span>${L.length}</span></h4><div class="${d3?'ils-g':'ils-r'}">${L.map(il=>ilCard(il,vs,'ilc',d3)).join('')}</div></section>`).join(''):'<div class="og-vz"><b>Você já viu todas</b><p>Novas ilustrações entram ao longo do ano.</p></div>'}
+  $('il-list').innerHTML=secs.length?(d3?'<p class="ils-3">Toque para abrir direto em 3D. Ao fechar, ficam o desenho, os versículos e as medidas.</p>':'')+secs.map(([n,L])=>`<section class="ils"><h3 class="ph-h it-h">${n}<span>${L.length}</span></h3><div class="${d3?'ils-g':'ils-r'}">${L.map(il=>ilCard(il,vs,'ilc',d3)).join('')}</div></section>`).join(''):'<div class="og-vz"><b>Você já viu todas</b><p>Novas ilustrações entram ao longo do ano.</p></div>'}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-ilf]');if(!b)return;ilF=b.dataset.ilf;rIlus();window.scrollTo({top:$('il-fl').getBoundingClientRect().top+window.scrollY-150,behavior:'smooth'})});
 function ilVista(id){if(!S.ilv2){S.ilv=[];S.ilv2=1}document.querySelectorAll(`.il2[data-ilp][data-il="${id}"]`).forEach(b=>{b.classList.add('vi');const m=b.querySelector('small');if(m)m.textContent='Você já viu esta ilustração';const g=b.querySelector('.il2-go');if(g)g.innerHTML=ilIco('<path d="M5 12.5l4.5 4.5L19 7.5"/>')});if((S.ilv||[]).includes(id))return;S.ilv=[...(S.ilv||[]),id];saveLocal();clLater();if(curV==='ilus')setTimeout(rIlus,400)}
 const ilLink=(b,c,vis)=>ILUS.filter(x=>x.b===b&&x.ch.includes(c)).map(il=>{if(vis){if(vis.has(il.id))return '';vis.add(il.id)}const [l,co,p]=ilTp(il),vi=vis&&ilVistas().has(il.id);
@@ -4826,6 +4826,7 @@ $('nt-l').addEventListener('keydown',e=>{const b=e.target.closest('.ax-it');if(b
 /* ---------- novidades (sininho) ---------- */
 // Para avisar algo novo: acrescente no topo desta lista e publique. id único; tipo 'att' (atualização) ou 'aviso'.
 const NOVIDADES=[
+  {id:'n20261223il',d:'2026-12-23',tipo:'att',t:'Bíblia ilustrada com novo acabamento',l:['Um anel mostra quantas ilustrações você já viu no plano de leitura.']},
   {id:'n20261223bs',d:'2026-12-23',tipo:'att',t:'Pesquisar na Bíblia de cara nova',l:['Os resultados ficam reunidos por livro, com atalhos no alto para ir direto ao livro que você quer.']},
   {id:'n20261223gl',d:'2026-12-23',tipo:'att',t:'Meus grifos e Ler a Bíblia de cara nova',l:['Em Meus grifos, o versículo aparece grifado com a cor que você escolheu, e cada cor mostra quantos versículos tem.','Em Ler a Bíblia, a cor de cada livro enche conforme você lê no plano, e os capítulos já lidos ficam coloridos.','Antigo e Novo Testamento agora ficam em botões separados, no alto da tela.']},
   {id:'n20261223ca',d:'2026-12-23',tipo:'att',t:'Meu ano em cartas',l:['Minhas cartas ganhou doze envelopes, um para cada mês, para você ver quais já escreveu e quais já abriu.']},
@@ -5588,7 +5589,7 @@ $('o-list').addEventListener('click',e=>{const b=e.target.closest('button');if(!
 /* ---------- modo de teste e cópia de segurança ---------- */
 {let tx=false;try{tx=localStorage.getItem('cig-testb-x')==='1'}catch(e){}$('h-test').hidden=TI>=0||tx;$('h-test-x').onclick=()=>{$('h-test').hidden=true;try{localStorage.setItem('cig-testb-x','1')}catch(e){}}}
 /* ---------- atualização automática ---------- */
-const APP_V='20261223124133';
+const APP_V='20261223124234';
 async function checkUpd(){
   if(APP_V==='dev'||!/^https?:/.test(location.protocol))return;
   try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const {v}=await r.json();
@@ -6159,15 +6160,11 @@ body::after{content:"";position:fixed;left:0;right:0;bottom:0;height:calc(84px +
 .ilh-f{display:flex;align-items:center;gap:8px;margin-top:12px;flex-wrap:wrap}.ilh-f small{color:var(--mute);font-size:13px;font-weight:600}
 .ilh-go{margin-left:auto;display:inline-flex;align-items:center;gap:2px;background:var(--a);color:#fff;border-radius:999px;padding:7px 10px 7px 14px;font:700 14px Outfit,sans-serif}
 .ilh-go svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
-.ilp{margin:14px 2px 4px;font-size:13.5px;color:var(--mute)}.ilp b{color:var(--ink);font-size:15px}
-.ilp-s{display:block;font-size:12.5px;margin-top:2px;opacity:.85}
-.ilp-b{height:6px;border-radius:9px;background:color-mix(in srgb,var(--ink) 9%,transparent);margin-top:7px;overflow:hidden}.ilp-b i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,#ff7a45,#e0a21c,#22c55e,#3b82f6,#a855f7);background-size:340px 100%}
 .il-fl{display:flex;gap:7px;overflow-x:auto;margin:14px -16px 2px;padding:4px 16px 6px;scrollbar-width:none}.il-fl::-webkit-scrollbar{display:none}
 .il-fl button{--a:var(--ink);flex:none;display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 13px;font:700 13.5px Outfit,sans-serif;cursor:pointer}
 .il-fl button svg{width:15px;height:15px;fill:none;stroke:var(--a);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .il-fl button.on{background:color-mix(in srgb,var(--a) 20%,var(--card));border-color:color-mix(in srgb,var(--a) 70%,transparent)}
 .il-fl button[data-ilf=todas].on,.il-fl button[data-ilf=nv].on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.ils-h{display:flex;align-items:center;gap:8px;font:800 18px Outfit,sans-serif;margin:20px 2px 10px}.ils-h span{font-size:12px;font-weight:700;color:var(--mute);background:color-mix(in srgb,var(--ink) 8%,transparent);border-radius:999px;padding:2px 9px}
 .ils-r{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -16px;padding:2px 16px 10px;scroll-padding:0 16px;scrollbar-width:none}.ils-r::-webkit-scrollbar{display:none}
 .ilc{position:relative;flex:none;width:min(78vw,300px);scroll-snap-align:start;display:flex;flex-direction:column;text-align:left;padding:0;border-radius:22px;overflow:hidden;border:1px solid var(--line);background:var(--card);color:inherit;font:inherit;cursor:pointer}
 .ilc-th{display:block;padding:38px 8px 4px;background:radial-gradient(100% 90% at 90% 0%,color-mix(in srgb,var(--a) 32%,transparent),transparent 65%),linear-gradient(180deg,color-mix(in srgb,var(--a) 13%,var(--card)),var(--card));border-bottom:1px solid color-mix(in srgb,var(--a) 25%,var(--line))}
@@ -6316,7 +6313,6 @@ body::after{content:"";position:fixed;left:0;right:0;bottom:0;height:calc(84px +
 #f-bu .bu-tr{flex-wrap:nowrap}#f-bu .bu-w{margin:0;gap:9px;font-size:14px;font-weight:600;flex-wrap:nowrap;white-space:nowrap}#f-bu .bu-w input{width:40px;height:24px}#f-bu .bu-w input::before{width:18px;height:18px}#f-bu .bu-w input:checked::before{transform:translateX(16px)}
 #trsel-bu button{min-height:34px;padding:0 11px;font-size:13px;white-space:nowrap}
 @media(max-width:359px){#f-bu .bu-tr{flex-wrap:wrap}}
-
 </style>
 <style>
 /* visual das abas (23/12/2026, aprovado pelo Roger): cartão sem contorno com sombra leve (--sh), botão em cápsula, anel (.anel, --p de 0 a 100) e barra fina (.bf), na linguagem da barra de baixo e do Perfil. Publicado por partes: Plano primeiro */
@@ -6671,6 +6667,14 @@ body::after{content:"";position:fixed;left:0;right:0;bottom:0;height:calc(84px +
 .bt-r>b{display:block;margin-bottom:4px;font-size:15px;font-weight:700}.bt-r .hl-t{font-size:16px;line-height:1.65}.bt-r .hl-t:not([class*="hl-t hl-"]){padding:0}.bt-r sup{font-size:.66em;font-weight:700;color:var(--mute);margin-right:2px}.bt-r mark{background:var(--sun);color:#241a04;border-radius:4px;padding:0 2px}
 .bt-ab{display:block;width:calc(100% - 36px);margin:8px 18px 14px}.bt-m{width:100%;background:var(--card);box-shadow:var(--sh);color:var(--ink)}
 #bu-st .ax-vz b{color:var(--ink)}
+/* Bíblia ilustrada */
+#v-ilus .ilh,#v-ilus .ilc{border:0;box-shadow:var(--sh)}#v-ilus .ilh{border-radius:28px;box-shadow:0 20px 36px -24px color-mix(in srgb,var(--a) 60%,transparent),var(--sh)}#v-ilus .ilc{border-radius:26px}
+#v-ilus .ilh-k{font:700 14px Outfit,sans-serif;letter-spacing:0;text-transform:none;color:color-mix(in srgb,var(--a) 78%,var(--ink))}#v-ilus .ilh-go{min-height:42px;padding:0 12px 0 17px;font-size:15px}#v-ilus .ilh-f small{font-size:14px}
+#v-ilus .ilc-th{border-bottom:0}#v-ilus .ilc-tg{box-shadow:none;font-size:12.5px}#v-ilus .ilc-tx{padding:13px 16px 17px}#v-ilus .ilc-tx b{font-size:17px}#v-ilus .ilc-tx small{font-size:14px;font-weight:600;color:color-mix(in srgb,var(--a) 70%,var(--ink))}
+.it-p{display:flex;align-items:center;gap:15px;margin:14px 0 4px!important;padding:15px 18px!important;border:0!important;border-radius:26px!important;box-shadow:var(--sh)}.it-p .anel{width:58px;height:58px}.it-p .anel>b{font-size:18px}.it-p>span:last-child b{display:block;font-size:16px;line-height:1.3}.it-p>span:last-child small{display:block;margin-top:2px;font-size:14px;line-height:1.4;color:var(--mute)}
+#v-ilus .il-fl button{min-height:42px;border-color:transparent;box-shadow:var(--sh);font-size:14.5px}#v-ilus .il-fl button.on{box-shadow:none}
+.it-h{display:flex;align-items:baseline;gap:9px}.it-h span{font-size:14px;font-weight:700;color:var(--mute)}
+#v-ilus .ils-r{padding-bottom:22px;margin-bottom:-10px}#v-ilus .ils-g .ilc-tx{padding:11px 13px 14px}#v-ilus .ils-g .ilc-tx b{font-size:15.5px}
 </style>
 </body>
 </html>
