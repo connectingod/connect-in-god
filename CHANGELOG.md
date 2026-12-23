@@ -2,6 +2,16 @@
 
 Registro das mudanças já publicadas, por data. O guia de trabalho fica em `CLAUDE.md`; aqui fica o que já foi feito, para consulta. Cada nova publicação com mudança visível acrescenta uma entrada aqui e um item em `NOVIDADES` no index.html.
 
+## Atualização de 23/12/2026 (Lembrete, Recomendações, Retrospectiva e Vídeos salvos), sem mudança no Firestore
+
+- Última parte do visual novo das telas que faltavam, aprovada pelo Roger nas prévias.
+- Lembrete diário: hora grande, dias em três botões (`#tb-d`; o `#cal-d` continua escondido, porque o código da agenda lê dele), sol e lua que mudam de lugar com a hora (`--sx`, `--sy`), explicações em três linhas com ícone e Criar lembrete em laranja. O arquivo da agenda é o mesmo.
+- Recomendações: vídeo do mês primeiro, anel com os assistidos e lista igual à da Palavra da semana (`rcLin`). Sem vídeo, um cartão verde avisa quando chega o primeiro (`.rv-h`).
+- Retrospectiva: mês em andamento em cartão largo no alto e próximos meses juntos em um cartão (`#rt-f`).
+- Vídeos salvos: os dois botões grandes continuam; a lista fica igual à da Palavra e à das Recomendações.
+- Mesmos testes das partes anteriores. Falta conferir no iPhone, principalmente o campo de hora do Lembrete.
+- Novidade `n20261223le`.
+
 ## Atualização de 23/12/2026 (Minha estante, suporte e Configurações), sem mudança no Firestore
 
 - Terceira parte do visual novo das telas que faltavam, aprovada pelo Roger nas prévias.
