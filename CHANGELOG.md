@@ -2,6 +2,17 @@
 
 Registro das mudanças já publicadas, por data. O guia de trabalho fica em `CLAUDE.md`; aqui fica o que já foi feito, para consulta. Cada nova publicação com mudança visível acrescenta uma entrada aqui e um item em `NOVIDADES` no index.html.
 
+## Atualização de 23/12/2026 (barra de baixo e Meu perfil), sem mudança no Firestore
+
+- Pedido do Roger: botões da barra de baixo mais modernos e aba Meu perfil mais moderna, atrativa e bonita.
+- Barra: a aba aberta fica num botão laranja com o canto amarelo, como o ícone do app, que desliza de uma aba para a outra (`.tb-p`, `tbPos`). Ícones novos, em contorno na aba parada e cheios na aberta: sol nascendo sobre a Bíblia (Hoje), calendário (Plano), medalha (Conquistas), prato com ponteiros de relógio (Jejum) e a foto (Perfil). Cada ícone faz um movimento curto ao abrir a aba; com "reduzir movimento" ligado no celular, nada se mexe. Nas telas do menu, sem aba aberta, o botão some.
+- Perfil: personagem favorito em pé na capa, com o nome num botão que abre o 3D (sem personagem, uma silhueta abre a galeria); foto e nome à esquerda; nível com barra de progresso, que abre a lista de níveis; números com ícones; versículo de vida em destaque, com letra que se ajusta ao tamanho do texto; "Por que <personagem>?"; batismo por extenso, com os anos; retrospectiva, com os 12 meses nas suas cores, e vídeos salvos em dois quadros.
+- Edição saiu do fim da tela para a folha "Editar perfil" (`#pe-sh`, `peAbre`), aberta pelo botão ao lado da foto, pela própria foto ou pelos itens de "Complete seu perfil". A folha tem uma prévia da capa com a foto. Mesmos campos, ids e botões de salvar.
+- O motivo do personagem agora fica guardado por personagem (`S.prof.persWs`): trocar de Davi para Ester não mostra mais o texto de Davi em Ester, e voltar para Davi traz o texto de volta. Só no aparelho e no backup.
+- Consertos no caminho: botões de gênero lado a lado no Perfil (estavam um embaixo do outro), texto dos campos na cor normal e a etiqueta 2027 do cabeçalho, que ficava embaixo do sininho em telas de 320 px.
+- Passo a passo (`TOUR`) com o texto novo do Perfil. Testado no navegador simulado em 320, 360, 375, 390, 430 e 1100 px, claro e escuro, com perfil cheio e vazio, nome e versículo longos; as outras 20 telas ficaram iguais às de antes. Falta conferir no iPhone.
+- Novidade `n20261223pb`.
+
 ## Atualização de 23/12/2026 (revisão das duas Bíblias e filtro Em 3D), sem mudança no Firestore
 
 - Pedido do Roger: conferir as duas versões da Bíblia inteiras e corrigir os erros. Os 66 livros de cada uma passaram por dicionário, comparação com outras traduções, concordância de gênero e número, crase, contrações, maiúsculas, pontuação, espaços e pares de palavras que não aparecem em nenhum outro lugar.
