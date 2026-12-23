@@ -2,6 +2,15 @@
 
 Registro das mudanças já publicadas, por data. O guia de trabalho fica em `CLAUDE.md`; aqui fica o que já foi feito, para consulta. Cada nova publicação com mudança visível acrescenta uma entrada aqui e um item em `NOVIDADES` no index.html.
 
+## Atualização de 23/12/2026 (Meus grifos e Ler a Bíblia), sem mudança no Firestore
+
+- Primeira parte do visual novo das telas da Bíblia, aprovada pelo Roger nas prévias.
+- Meus grifos: total, barra com a proporção das cores e filtro com a quantidade em cada cor (tocar de novo na cor volta a todos); um cartão por livro, com o selo dele, e o versículo com o grifo no próprio texto (`.hl-t`). Atalhos por livro a partir de 4 livros. A dica de como grifar aparece só enquanto não há grifo.
+- Ler a Bíblia: cartão azul "Continue de onde parou"; botões Antigo e Novo Testamento (abre no da última leitura); um cartão por divisão. Informação nova, aprovada pelo Roger: a cor do livro enche conforme os capítulos lidos no plano (`chSet`), o livro completo ganha um visto e os capítulos lidos ficam coloridos. Ler por esta tela continua sem marcar a leitura do dia.
+- Em 390 px, Ler a Bíblia caiu de 2.253 para cerca de 1.700 pontos. Meus grifos, com 19 grifos, passou de 2.971 para cerca de 3.870.
+- Testado no navegador simulado de 320 a 1100 px, claro e escuro, vazio, cheio, no período de teste e com a conta do administrador; todos os toques. As outras telas ficaram iguais às de antes, ponto a ponto. Falta conferir no iPhone.
+- Novidade `n20261223gl`.
+
 ## Atualização de 23/12/2026 (Minhas cartas), sem mudança no Firestore
 
 - Última parte do visual novo das telas do menu, aprovada pelo Roger nas prévias. O envelope com o lacre e as cartas abertas ficaram como estavam.
