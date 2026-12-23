@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<title>Personagem em 3D · Connect in God</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<!-- Página de um personagem favorito em 3D: ver.html?id=<id>. Aberta dentro do app por psAbre3d (index.html), que passa window.CIG3D: tema, verso(ref) e crédito da KJA, pronto, fecha. Sozinha, usa a Bíblia Livre.
+     Textos em dados.js e visor em visor.js, os dois gerados por tools/personagens/leva.py. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Literata:ital,wght@0,400;0,600;1,400;1,600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff8f3;--card:#fff;--ink:#1d1724;--mute:#6c6270;--line:#f0e2da;--hot:#ff5a3c;--sun:#ffc83a;--chao:#e8dfd8;--chao2:#f7f2ee}
+:root[data-theme=dark]{color-scheme:dark;--bg:#16111a;--card:#221b27;--ink:#f7f1f5;--mute:#b9abba;--line:#352a3a}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html{background:var(--bg)}body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.5 Outfit,system-ui,sans-serif;overflow-x:clip}
+h1,h2,p{margin:0}button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+.pal{height:calc(100vh - 66px);height:calc(100dvh - 66px);min-height:420px;display:grid;grid-template-rows:minmax(0,1fr) auto}
+.st{position:relative;background:linear-gradient(180deg,var(--chao),var(--chao2));overflow:hidden}
+.st::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0d1638,#2b2f66 62%,#5a4a78);opacity:0;transition:opacity 1.1s}.st.noite::before{opacity:1}
+#palco{position:absolute;inset:0}#palco canvas{display:block;touch-action:pan-y!important;cursor:grab}#palco canvas:active{cursor:grabbing}
+h1,.sub{position:absolute;left:0;right:0;padding:0 18px;text-align:center;pointer-events:none;z-index:1;transition:opacity .25s,color .9s}
+h1{top:16px;font:800 clamp(32px,9.5vw,46px)/1 Outfit,sans-serif;letter-spacing:-.03em}.sub{top:calc(22px + clamp(32px,9.5vw,46px));font-size:16px;line-height:1.3;font-weight:500;opacity:.82}
+.st.noite h1,.st.noite .sub{color:#fff}.perto h1,.perto .sub{opacity:0!important}
+.foto{position:absolute;left:0;right:0;bottom:0;margin:auto;height:80%;max-width:100%;object-fit:contain}
+.carga{position:absolute;left:50%;bottom:42%;width:190px;margin-left:-95px;text-align:center;font-weight:600}.carga i{display:block;height:6px;margin-top:10px;border-radius:9px;background:color-mix(in srgb,var(--ink) 16%,transparent);overflow:hidden}.carga i::after{content:"";display:block;height:100%;width:calc(var(--n,0)*100%);background:var(--hot);border-radius:9px;transition:width .2s}
+.lin{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 18px;min-height:74px;max-width:720px;width:100%;margin:0 auto}
+.dica{font-size:15px;line-height:1.35;color:var(--mute)}
+.bt{flex:none;min-height:50px;padding:0 22px;border:0;border-radius:999px;background:var(--hot);color:#fff;font-weight:700}
+main{max-width:720px;margin:0 auto;padding:18px 18px calc(40px + env(safe-area-inset-bottom));border-top:1px solid var(--line)}
+h2{font:800 22px/1.15 Outfit,sans-serif;letter-spacing:-.02em;margin:0 0 16px}
+.bib div{padding:14px 0;border-top:1px solid var(--line)}.bib div:first-child{border-top:0;padding-top:0}.bib b{display:block;font-weight:700;font-size:17px}.bib q{display:block;font:italic 17px/1.55 Literata,Georgia,serif;margin-top:3px}.bib small{display:block;margin-top:4px;font-size:14px;color:var(--mute)}
+.im{margin-top:8px;padding:14px 16px;border-radius:16px;background:var(--card);border:1px solid var(--line);color:var(--mute);font-size:16px}.im b{color:var(--ink)}.cr{margin-top:14px;font-size:13px;line-height:1.45;color:var(--mute)}
+@media (max-width:345px){.lin{padding:10px 12px;gap:10px}.bt{padding:0 16px;font-size:16px}.dica{font-size:14px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<div class="pal"><header class="st" id="st"><h1 id="nome"></h1><p class="sub" id="sub"></p><div id="palco"></div><div class="carga" id="carga" role="status">Carregando<i></i></div></header>
+<div class="lin"><p class="dica" id="dica">Arraste para girar. Use dois dedos para aproximar.</p><button class="bt" id="acao" type="button" hidden></button></div></div>
+<main><h2>O que vem da Bíblia</h2><div class="bib" id="bib"></div><p class="im"><b>O resto é imaginação.</b> <span id="im"></span></p><p class="cr" id="cr" hidden></p></main>
+<script>
+let APP=null;try{if(parent!==window&&parent.CIG3D)APP=parent.CIG3D}catch(e){}
+const V=(location.search.match(/[?&]v=(\w+)/)||[])[1]||'0',ID=(location.search.match(/[?&]id=(\w+)/)||[])[1]||'davi';
+document.documentElement.dataset.theme=APP&&APP.tema||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');
+const junta=(src,ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=no;document.head.append(s)},script=src=>new Promise((ok,no)=>junta(src,ok,()=>no(new Error('rede'))));
+/* o que o botão de cada personagem faz no visor: [propriedade, valor]; os que ligam e desligam ficam em ALT */
+const MOV={funda:['gira',3.6],pomba:['voo',1],riso:['ri',2.8],agua:['serve',1],vento:['sopra',4.5],anel:['mostraA',1],danca:['danca',1],muro:['cai',6.2],cordao:['solta',1],levanta:['ergueA',1],quebra:['quebra',8.2],colhe:['colhe',7],resposta:['resposta',9.6],chamado:['chamado',12.4],inclina:['inclina',1],leque:['leque',8],fogoA:['fogoA',10.6],fere:['fere',9.4],engole:['engole',11],livra:['livra',9.4],batiza:['batiza',13],salta:['salta',7],prepara:['prepara',12.6],anda:['anda',13.6],escreve:['escreve',10.4],segue:['segue',13],ouve:['ouve',11],anuncia:['anuncia',13],canta:['canta',14],estende:['estende',13],arma:['arma',13],acende:['acende',11.5],muda:['muda',13],desata:['desata',11],intercede:['intercede',12.6],poeRio:['poeRio',14]};
+const ALT={brilho:['alvoB',.30,'Apagar o brilho'],ceu:['noiteA',1,'Voltar ao dia']};
+/* ajustes para quem lê na KJA: o que dependia das palavras da Bíblia Livre */
+const KJA={timoteo:{im:['"reacenderes"','"reavives"'],carta:['Porquanto, Deus não','nos concedeu espírito','de covardia, mas de','poder, de amor','e de equilíbrio.']}};
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');let palco=null,p=null,kja=false;
+function foto(dica,bt){$('carga').hidden=true;$('palco').innerHTML=`<img class="foto" src="${ID}.webp?v=${V}" alt="${esc(p.alt)}">`;$('dica').textContent=dica;$('acao').hidden=!bt;if(bt){$('acao').textContent=bt;$('acao').onclick=()=>{$('acao').hidden=true;$('palco').innerHTML='';$('dica').textContent='Arraste para girar. Use dois dedos para aproximar.';monta()}}}
+async function monta(){
+  const c=document.createElement('canvas');if(!window.DecompressionStream||!c.getContext('webgl2'))return foto('Este celular não mostra em 3D. Aqui está a imagem.');
+  $('carga').hidden=false;$('carga').style.setProperty('--n',0);
+  try{if(!window.THREE)await script('../3d/three-0.188.0.js?v=5');if(!window.PERS3D)await script('visor.js?v='+V);
+    const M=await PERS3D.baixa(`${ID}.bin?v=${V}#${p.tam}`,n=>$('carga').style.setProperty('--n',n));
+    palco||=new PERS3D.Palco($('palco'));$('carga').hidden=true;palco.mostra(M,{...p,carta:kja&&KJA[ID]&&KJA[ID].carta});palco.r.domElement.setAttribute('aria-label',p.alt);
+    const b=$('acao');b.textContent=p.acao;b.hidden=false;b.onclick=()=>{const m=MOV[p.at],a=ALT[p.at];if(m){if(!palco[m[0]]||p.at==='funda'||p.at==='vento')palco[m[0]]=m[1]}else if(a){palco[a[0]]=palco[a[0]]?0:a[1];b.textContent=palco[a[0]]?a[2]:p.acao}else palco.dar()};
+  }catch(e){console.warn(e);const rede=e.message==='rede'||e instanceof TypeError;foto(rede?'Não deu para carregar o 3D. Confira a internet.':'O 3D não abriu neste celular. Aqui está a imagem.',rede&&'Tentar de novo')}}
+function textos(vs){const K=kja&&KJA[ID];$('bib').innerHTML=p.b.map((b,i)=>vs&&p.b.findIndex(o=>o[2]===b[2])<i?'':`<div><b>${esc(b[0])}</b><q>${esc(vs?vs[i]:b[1])}</q><small>${esc(b[2])}, ${vs?'King James Atualizada':'Bíblia Livre'}</small></div>`).join('');$('im').textContent=K&&K.im?p.im.replace(K.im[0],K.im[1]):p.im;if(vs){$('cr').textContent=APP.credito;$('cr').hidden=false}}
+(async()=>{
+  try{await script('dados.js?v='+V);p=PERSONAGENS[ID];if(!p)throw 0}catch(e){if(APP)APP.falhou();return}
+  const e=document.documentElement.dataset.theme==='dark'?1:0;document.documentElement.style.setProperty('--chao',p.cor[e]);document.documentElement.style.setProperty('--chao2',p.cor[2+e]);
+  document.title=p.nome+' em 3D · Connect in God';$('nome').textContent=p.nome;$('sub').textContent=p.sub;
+  let vs=null;if(APP&&APP.verso)try{vs=await Promise.all(p.b.map(b=>APP.verso(b[2])));if(vs.some(v=>!v))vs=null}catch(e){vs=null}
+  kja=!!vs;textos(vs);if(APP)APP.pronto();monta()})();
+addEventListener('keydown',e=>{if(e.key==='Escape'&&APP)APP.fecha()});
+window.fim3d=()=>{if(palco){palco.ativo=false;palco.r.dispose();palco.r.forceContextLoss()}};
+</script>
+</body></html>

@@ -2,6 +2,17 @@
 
 Registro das mudanças já publicadas, por data. O guia de trabalho fica em `CLAUDE.md`; aqui fica o que já foi feito, para consulta. Cada nova publicação com mudança visível acrescenta uma entrada aqui e um item em `NOVIDADES` no index.html.
 
+## Atualização de 23/12/2026 (personagens favoritos em 3D), sem mudança no Firestore
+
+- Pedido do Roger: os 39 personagens esculpidos entraram no app. O desenho antigo (`persSVG`, `PERS_IT`) saiu.
+- Perfil: imagem do personagem ao lado da foto e em Sobre mim. Tocar abre o 3D, com o movimento de cada um, os versículos que serviram de base e o aviso do que é imaginação.
+- Escolha por galeria, com filtros de homens e mulheres, no lugar da lista de nomes. Escolher já salva. A opção de sugerir outro personagem fica no fim. A escolha de cada pessoa foi mantida.
+- Quatro novos: Lázaro, Estêvão, Joquebede e Noemi. O último grupo (Lázaro, Estêvão e Joquebede) foi feito no mesmo dia.
+- Quem lê na KJA vê os versículos na KJA, com o crédito. Celular sem 3D ou sem internet fica com a imagem e os textos.
+- `personagens/` (33 MB no total; cada modelo tem uns 0,8 MB e só é baixado ao tocar), gerada por `tools/personagens/leva.py`; `PERS_V` carimbado por `tools/publicar.sh`. A biblioteca `3d/three-0.188.0.js` ganhou `MeshDepthMaterial`, `Vector4` e `NormalBlending`.
+- Citações: 177 trechos conferidos com `books/`. Testado no navegador simulado em 320, 390 e 1280 px, claro e escuro, com KJA, sem internet e sem WebGL; falta conferir em aparelho de verdade.
+- Novidade `n20261223pe`.
+
 ## Atualização de 22/12/2026 (sons e sugestão de personagem), sem mudança no Firestore
 
 - Defeito relatado pelo Roger: nenhum som saía (nível, conquista, leitura, grifo). Causa mais provável: no iPhone, o `AudioContext` fica mudo depois que o app vai para segundo plano, da voz do Ouvir, de vídeo ou de ligação, às vezes dizendo que está `running` (WebKit 291892, 263627, 283419). O app criava um só e o usava até ser fechado. O teste que imita esse comportamento deixou a versão anterior muda em tudo e a nova com som.

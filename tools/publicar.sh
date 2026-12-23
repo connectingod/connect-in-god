@@ -10,6 +10,11 @@ import re,sys
 v=sys.argv[1];s=open('index.html',encoding='utf-8').read()
 s2,n=re.subn(r"const APP_V='[^']*';",f"const APP_V='{v}';",s)
 assert n==1,'APP_V não encontrado';open('index.html','w',encoding='utf-8').write(s2)
+# personagens em 3D: o número muda só quando algum arquivo da pasta muda, para ninguém baixar tudo de novo a cada versão
+import glob,hashlib
+h=hashlib.sha1()
+for p in sorted(glob.glob('personagens/**/*.*',recursive=True)):h.update(p.encode()+open(p,'rb').read())
+s=open('index.html',encoding='utf-8').read();s3,n=re.subn(r"const PERS_V='[^']*';",f"const PERS_V='{h.hexdigest()[:8]}';",s);assert n==1,'PERS_V não encontrado';open('index.html','w',encoding='utf-8').write(s3)
 # arquivos comuns das páginas em 3D: a versão muda junto, para ninguém ficar com o antigo
 import glob
 for p in glob.glob('3d/*.html'):
