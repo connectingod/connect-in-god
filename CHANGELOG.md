@@ -2,6 +2,18 @@
 
 Registro das mudanças já publicadas, por data. O guia de trabalho fica em `CLAUDE.md`; aqui fica o que já foi feito, para consulta. Cada nova publicação com mudança visível acrescenta uma entrada aqui e um item em `NOVIDADES` no index.html.
 
+## Atualização de 23/12/2026 (desenhos das conquistas), sem mudança no Firestore
+
+- Pedido do Roger: analisar o desenho de cada conquista e mandar uma prévia. Ele aprovou a prévia inteira, com os selos.
+- Doze conquistas de sequência e seis de livros viraram cenas redondas e coloridas. Corrigidos: o pé solto da Lâmpada, a neve no Deserto, a Pomba com uma asa só, os raios cortados da Estrela, a folha de oliveira (é da pomba de Noé, Gn 8:11, não do batismo de Jesus) e Pentecostes sem as pessoas de Atos 2.
+- Livros: a cor da medalha antiga virou o fundo da cena. Leitor constante tem cinco livros na pilha, e Biblioteca em construção, quinze na estante.
+- Na próxima conquista, o aro laranja enche conforme o progresso. Na janela, o aro dourado só aparece se ela já foi conquistada.
+- Selos: borda regular com volume nos 66 livros; as dez divisões completas trocaram a coroa repetida por um símbolo próprio (tábuas, cidade murada, harpa, rolo, trombeta, cruz, barco, carta selada, tinteiro e pena de junco, Alfa e Ômega).
+- O ícone da sequência na Hoje e as janelas de conquista nova usam os mesmos desenhos. O passo a passo e alguns avisos continuam com os ícones antigos.
+- Os desenhos só se mexem enquanto aparecem na tela, para poupar bateria.
+- Testado no navegador simulado com conta nova, período de teste, os 12 níveis e tudo completo, em 320 e 390 px, claro e escuro, com conquista nova de sequência e de livro. As outras 22 telas ficaram iguais às de antes, ponto a ponto. Falta conferir no iPhone.
+- Novidade `n20261223ds`.
+
 ## Atualização de 23/12/2026 (Conquistas), sem mudança no Firestore
 
 - Terceira tela do visual novo, aprovada pelo Roger nas prévias.
