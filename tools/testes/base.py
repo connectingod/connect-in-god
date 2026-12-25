@@ -67,10 +67,10 @@ ADMIN={'uid':'uADMIN0000000000000000000001','email':'rogeroliveira1243@gmail.com
 class Aparelho:
     """Um celular: contexto próprio do navegador, com a sua conta e os seus dados guardados."""
     def __init__(s,nav,banco,conta=None,w=390,h=844,tema='light',google=GOOGLE,escala=2,movel=True):
-        s.nav=nav;s.banco=banco;s.conta=conta;s.google=google;s.w=w;s.h=h;s.tema=tema;s.erros=[];s.faltou=[];s.escala=escala;s.movel=movel;s.sem_rede=False;s.gancho=True;s.sinal=False;s.versao=None
+        s.nav=nav;s.banco=banco;s.conta=conta;s.google=google;s.w=w;s.h=h;s.tema=tema;s.erros=[];s.faltou=[];s.escala=escala;s.movel=movel;s.sem_rede=False;s.gancho=True;s.sinal=False;s.versao=None;s.ua=None
     async def liga(s,quando,dados=None,extra=None,url=U,espera=9,antes=None):
-        s.c=await s.nav.new_context(viewport={'width':s.w,'height':s.h},device_scale_factor=s.escala,color_scheme=s.tema,locale='pt-BR',timezone_id='America/Sao_Paulo',is_mobile=s.movel,has_touch=s.movel)
-        p=s.p=await s.c.new_page();p.set_default_timeout(6000)
+        s.c=await s.nav.new_context(viewport={'width':s.w,'height':s.h},device_scale_factor=s.escala,color_scheme=s.tema,locale='pt-BR',timezone_id='America/Sao_Paulo',is_mobile=s.movel,has_touch=s.movel,**({'user_agent':s.ua} if s.ua else {}))
+        p=s.p=await s.c.new_page();p.set_default_timeout(6000);p.set_default_navigation_timeout(25000)
         p.on('pageerror',lambda e:s.erros.append('ERRO '+str(e)[:300]));p.on('console',lambda m:s.erros.append('CONSOLE '+m.text[:300]) if m.type=='error' and 'net::' not in m.text and 'ERR_FAILED' not in m.text else None)
         await s.c.expose_function('__fbAuth',s._auth);await s.c.expose_function('__fbDb',s._db)
         await s.c.route('**/*',s._rota)

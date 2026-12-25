@@ -5080,7 +5080,7 @@ $('nt-l').addEventListener('keydown',e=>{const b=e.target.closest('.ax-it');if(b
 /* ---------- novidades (sininho) ---------- */
 // Para avisar algo novo: acrescente no topo desta lista e publique. id único; tipo 'att' (atualização) ou 'aviso'.
 const NOVIDADES=[
-  {id:'n20261225a',d:'2026-12-25',tipo:'att',t:'Revisão geral do app, segunda parte',l:['Virada do ano: a leitura que você concluir depois da meia-noite do dia 31 já vale para 2027, e a explicação de que as leituras e o XP de dezembro zeraram aparece mesmo se o app se atualizar na abertura.','Internet fraca: comentário, mensagem ao suporte e pedido de oração não saem mais repetidos quando você tenta de novo.','Se o celular perder os dados e a sua conta continuar conectada, o app traz tudo de volta sozinho.','Perfil: cada botão Salvar guarda só a parte dele.','Comentários: a lista carrega quando você abre a janela, e o app gasta menos internet.']},
+  {id:'n20261225a',d:'2026-12-25',tipo:'att',t:'Revisão geral do app, segunda parte',l:['Virada do ano: a leitura que você concluir depois da meia-noite do dia 31 já vale para 2027, e a explicação de que as leituras e o XP de dezembro zeraram aparece mesmo se o app se atualizar na abertura.','Android: o botão voltar do celular fecha a janela ou a tela aberta. Antes, fechava o app inteiro.','Internet fraca: comentário, mensagem ao suporte e pedido de oração não saem mais repetidos quando você tenta de novo.','Se o celular perder os dados e a sua conta continuar conectada, o app traz tudo de volta sozinho.','Perfil: cada botão Salvar guarda só a parte dele.','Comentários: a lista carrega quando você abre a janela, e o app gasta menos internet.']},
   {id:'n20261223tg',d:'2026-12-23',tipo:'att',t:'Revisão geral do app',l:['Conta em mais de um aparelho: abrir um celular parado não passa mais por cima do que você salvou em outro. O app traz os dados mais novos da sua conta ou pergunta quais usar.','iPhones mais antigos: o app abre com as cores certas.','Sermões: o campo do tópico cresce com o texto.','A busca das anotações e dos sermões acha a palavra com ou sem acento.','Jejum já feito: o app avisa quando a data está no futuro ou o período já foi registrado.','Ao abrir o app, aparece uma janela de cada vez, e a aba Hoje já vem marcada.']},
   {id:'n20261223ao',d:'2026-12-23',tipo:'att',t:'Você escolhe o lugar de cada objeto da estante',l:['Em Minha estante, toque em Arrumar objetos. Depois toque no objeto e no lugar: entre dois livros, no canto da prateleira, na mesa ou em cima.','Também dá para arrastar. O objeto fica onde você colocou, mesmo quando entram livros novos.']},
   {id:'n20261223rp',d:'2026-12-23',tipo:'att',t:'Registrar pregação ficou mais fácil',l:['Escolha o sermão, o dia, a igreja e o culto com um toque. Para corrigir, toque na pregação.','Ao encerrar o modo pregação, a mensagem e o tempo já vêm preenchidos. Se foi só um ensaio, nada fica registrado.']},
@@ -6110,7 +6110,7 @@ $('o-list').addEventListener('click',e=>{const b=e.target.closest('button');if(!
 /* ---------- modo de teste e cópia de segurança ---------- */
 {let tx=false;try{tx=localStorage.getItem('cig-testb-x')==='1'}catch(e){}$('h-test').hidden=TI>=0||tx;$('h-test-x').onclick=()=>{$('h-test').hidden=true;try{localStorage.setItem('cig-testb-x','1')}catch(e){}}}
 /* ---------- atualização automática ---------- */
-const APP_V='20261225234338';
+const APP_V='20261225235546';
 async function checkUpd(){
   if(APP_V==='dev'||!/^https?:/.test(location.protocol))return;
   try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const {v}=await r.json();
@@ -6133,6 +6133,26 @@ function viraDia(voltou){if(!booted||ds(new Date())===todayS)return;
   try{flushNote();saveLocal()}catch(e){}location.reload()}
 document.addEventListener('visibilitychange',()=>{if(document.hidden)hidAt=Date.now();else viraDia(Date.now()-hidAt>6e5)});
 setInterval(()=>{if(!document.hidden)viraDia(false)},30000);
+/* botão voltar do Android (25/12/2026): ele fechava o app inteiro, mesmo com uma leitura aberta. A cada toque ficam até 3 entradas a mais no histórico (o Chrome só
+   respeita as criadas depois de um toque); cada voltar gasta uma e fecha a janela de cima, depois a tela do menu, depois leva para a Hoje. Na Hoje, sem nada
+   aberto, avisa, e o voltar seguinte sai do app. Janela obrigatória (cadastro) continua aberta. No iPhone nada disto roda. */
+if(/Android/i.test(navigator.userAgent)&&window.history&&history.pushState)(()=>{let n=(history.state&&history.state.cigV)||0,pula=false,hs=location.hash;
+  const vis=e=>{if(!e)return false;const r=e.getBoundingClientRect();return r.width>0&&r.height>0&&getComputedStyle(e).visibility!=='hidden'},ab=k=>{const e=$(k);return !!e&&!e.hidden};
+  const cima=()=>{let t=null,z=-1;document.querySelectorAll('.modal.on,.sheet.on,[role="dialog"].on').forEach(e=>{const q=+getComputedStyle(e).zIndex||0;if(vis(e)&&q>=z){z=q;t=e}});return t};
+  /* true: havia o que fechar (ou uma janela que não pode ser fechada) */
+  function fecha(){if(ab('gate')){const b=['gt-pvx','gt-back'].map(k=>$(k)).find(vis);if(b)b.click();return !!b}
+    if(ab('intro')||ab('blq'))return false;
+    if(ab('ct-ov')){const b=$('ct-ov').querySelector('button');if(vis(b))b.click();return true}
+    const w=cima();if(w){if(w.id==='tour'){if(vis($('tr-bk')))$('tr-bk').click();return true}
+      if(w.id==='modal'){if(vis($('m-no')))$('m-no').click();else if(![...w.querySelectorAll('input,select,textarea')].some(vis))$('m-ok').click();return true}
+      const x=['.x,[id$="-x"],[data-x]','[aria-label^="Fechar"]','[aria-label^="Voltar"]'].map(s=>[...w.querySelectorAll(s)].find(vis)).find(Boolean);if(x)x.click();return true}
+    if(ab('cal-skip')){$('cal-skip').click();return true}
+    if(curV==='hoje')return false;
+    const v=document.querySelector('.view.on'),b=v&&!TABS.some(t=>t[0]===curV)&&[...v.querySelectorAll('.vbk,.vbar .x,[id$="-x"]')].find(vis);if(b)b.click();else show('hoje');return true}
+  addEventListener('popstate',e=>{const m=(e.state&&e.state.cigV)||0;if(pula){pula=false;n=m;return}if(location.hash!==hs){hs=location.hash;n=m;return}if(m>=n){n=m;return}n=m;
+    try{if(fecha())return}catch(x){}
+    if(n){pula=true;history.go(-n)}if(!ab('gate'))toast('Toque em voltar de novo para sair')});
+  document.addEventListener('click',()=>{try{hs=location.hash;while(n<3)history.pushState({cigV:++n},'')}catch(e){n=3}},true)})();
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkUpd()});
 /* ---------- anúncios de cultos ---------- */
 const ANUNCIOS=[{id:'periodo-de-teste',img:'anuncios/periodo-de-teste.jpg',de:'2026-12-14T00:00:00-03:00',ate:'2026-12-30T10:00:00-03:00'}];

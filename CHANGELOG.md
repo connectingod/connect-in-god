@@ -2,6 +2,14 @@
 
 Registro das mudanças já publicadas, por data. O guia de trabalho fica em `CLAUDE.md`; aqui fica o que já foi feito, para consulta. Cada nova publicação com mudança visível acrescenta uma entrada aqui e um item em `NOVIDADES` no index.html.
 
+## Atualização de 25/12/2026 (botão voltar do Android), sem mudança no Firestore
+
+- No Android, o botão voltar do celular fechava o app inteiro, mesmo com uma leitura aberta. Agora fecha a janela de cima, depois a tela do menu, depois leva para a Hoje. Na Hoje, sem nada aberto, avisa "Toque em voltar de novo para sair", e o toque seguinte sai.
+- Numa confirmação, voltar vale como Cancelar. O cadastro obrigatório continua aberto, e o passo a passo volta um passo.
+- No iPhone nada muda: o código só roda no Android.
+- Testado em 13 telas do menu, nas 4 abas e em 23 janelas, e também com o botão voltar do próprio Chrome. Falta conferir num Android de verdade.
+- Item novo na novidade `n20261225a`.
+
 ## Atualização de 25/12/2026 (revisão geral, segunda parte), sem mudança no Firestore
 
 - **Virada do ano:** a janela que explica por que as leituras e o XP zeraram se perdia quando o app se atualizava sozinho na abertura (1,5 s depois de abrir) ou era fechado antes de ela aparecer. O mesmo valia para o aviso de plano ajustado e o de sequência recomeçada. Agora ficam guardados até a pessoa fechar a janela.
