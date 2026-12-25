@@ -33,7 +33,8 @@ const snap=(id,d,path)=>({id,exists:()=>d!==null&&d!==undefined,data:()=>d===nul
 export const getDoc=async r=>snap(r.id,(await op('get',r.path)).d,r.path);
 export const setDoc=async(r,d,o)=>{await op('set',r.path,d,!!(o&&o.merge),o&&o.mergeFields||null)};
 export const deleteDoc=async r=>{await op('del',r.path)};
-export const getDocs=async q=>{const L=(await op('lista',q.path,q.w||[])).L.map(([id,d])=>snap(id,d,q.path+'/'+id));return {docs:L,size:L.length,empty:!L.length,forEach:f=>L.forEach(f),metadata:{fromCache:false}}};"""
+export const getDocs=async q=>{const L=(await op('lista',q.path,q.w||[])).L.map(([id,d])=>snap(id,d,q.path+'/'+id));return {docs:L,size:L.length,empty:!L.length,forEach:f=>L.forEach(f),metadata:{fromCache:false}}};
+export const getDocsFromServer=getDocs,getCountFromServer=async q=>{const n=(await op('conta',q.path,q.w||[])).n;return {data:()=>({count:n})}};"""
 class Banco:
     """Firestore de mentira, dividido entre vários aparelhos. regra(uid, usuario, op, caminho, novo, velho, banco) pode recusar."""
     def __init__(s,regra=None):s.d={};s.regra=regra;s.log=[];s.contas={};s.fora=False;s.negados=[];s._t=None
@@ -54,19 +55,19 @@ class Banco:
         if k=='del':
             if not s._ok(u,'delete',p):return {'erro':'permission-denied'}
             s.d.pop(p,None);return {'ok':1}
-        if k=='lista':
-            L=[];n=p.count('/')+1
+        if k in('lista','conta'):
+            L=[];n=p.count('/')+1;OP={'==':lambda x,y:x==y,'>':lambda x,y:isinstance(x,(int,float)) and x>y}
             for q,v in list(s.d.items()):
-                if q.startswith(p+'/') and q.count('/')==n and all((v.get(w['f'])==w['v'] if w['op']=='==' else True) for w in a[1]):L.append([q.split('/')[-1],v])
+                if q.startswith(p+'/') and q.count('/')==n and all(OP[w['op']](v.get(w['f']),w['v']) for w in a[1]):L.append([q.split('/')[-1],v])
             if s.regra is not None:
                 if not s.regra(u,'list',p,{'where':a[1]},None,s):return {'erro':'permission-denied'}
-            s.log.append((u and u['uid'],'list',p));return {'L':L}
+            s.log.append((u and u['uid'],'list',p));return {'n':len(L)} if k=='conta' else {'L':L}
 GOOGLE={'uid':'uTESTE0000000000000000000001','email':'teste@gmail.com','displayName':'Teste Silva'}
 ADMIN={'uid':'uADMIN0000000000000000000001','email':'rogeroliveira1243@gmail.com','displayName':'Roger Oliveira'}
 class Aparelho:
     """Um celular: contexto próprio do navegador, com a sua conta e os seus dados guardados."""
     def __init__(s,nav,banco,conta=None,w=390,h=844,tema='light',google=GOOGLE,escala=2,movel=True):
-        s.nav=nav;s.banco=banco;s.conta=conta;s.google=google;s.w=w;s.h=h;s.tema=tema;s.erros=[];s.faltou=[];s.escala=escala;s.movel=movel;s.sem_rede=False;s.gancho=True
+        s.nav=nav;s.banco=banco;s.conta=conta;s.google=google;s.w=w;s.h=h;s.tema=tema;s.erros=[];s.faltou=[];s.escala=escala;s.movel=movel;s.sem_rede=False;s.gancho=True;s.sinal=False;s.versao=None
     async def liga(s,quando,dados=None,extra=None,url=U,espera=9,antes=None):
         s.c=await s.nav.new_context(viewport={'width':s.w,'height':s.h},device_scale_factor=s.escala,color_scheme=s.tema,locale='pt-BR',timezone_id='America/Sao_Paulo',is_mobile=s.movel,has_touch=s.movel)
         p=s.p=await s.c.new_page();p.set_default_timeout(6000)
@@ -86,13 +87,15 @@ class Aparelho:
         if 'firebase-app.js' in u:return await r.fulfill(content_type='text/javascript',headers={'Access-Control-Allow-Origin':'*'},body=FB_APP)
         if 'firebase-auth.js' in u:return await r.fulfill(content_type='text/javascript',headers={'Access-Control-Allow-Origin':'*'},body=FB_AUTH)
         if 'firebase-firestore.js' in u:return await r.fulfill(content_type='text/javascript',headers={'Access-Control-Allow-Origin':'*'},body=FB_FS)
+        if s.versao and '/version.json' in u:return await r.fulfill(json={'v':s.versao})  # versão nova no site: o app recarrega sozinho
         if s.gancho and 'localhost' in u and '/index.html' in u:
             q=await r.fetch();t=(await q.text()).replace("const APP_V='","window.__X=__c=>eval(__c);const APP_V='",1);return await r.fulfill(response=q,body=t)
         if 'localhost' in u or u.startswith(('data:','blob:')):
             return await r.continue_()
         if 'fonts.gstatic' not in u:s.faltou.append(u[:120])
         await r.abort()
-    def _db(s,k,a,t=None):
+    async def _db(s,k,a,t=None):
+        while s.sinal:await asyncio.sleep(.03)  # sem sinal: o pedido fica na fila, como no Firestore de verdade
         s.banco._t=t;return s.banco.fala(s.conta,k,json.loads(a))
     def _auth(s,m):
         if m=='quem':return s.conta

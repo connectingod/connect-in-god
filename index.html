@@ -1621,8 +1621,15 @@ const q={},busy={},again={};
 /* clSujo: marca que houve mudança feita pela pessoa neste aparelho desde o último envio ao backup (ver "a mesma conta em mais de um aparelho") */
 let clToque=0,clMud=0,slJ=JSON.stringify(S);['pointerdown','touchstart','keydown','click','input','change'].forEach(t=>addEventListener(t,()=>{clToque=1},{capture:true,passive:true}));
 const clLs=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,String(v))}catch(e){}return null};
+/* avisos que aparecem uma vez só e são decididos logo na abertura (z: virada de 2027, aj: plano ajustado, vd: sequência recomeçada) ficam guardados até a pessoa
+   fechar a janela (25/12/2026): a atualização automática recarrega o app 1,5 s depois de abrir, e quem fechava o app na abertura também ficava sem a explicação.
+   avP(chave) lê, avP(chave, valor) guarda e avP(chave, null) apaga. */
+const avP=(k,v)=>{try{const o=JSON.parse(localStorage.getItem('cig-avp')||'{}');if(v===undefined)return o[k];if(v===null)delete o[k];else o[k]=v;localStorage.setItem('cig-avp',JSON.stringify(o))}catch(e){}};
 const clSujo=()=>{if(clToque){clMud++;clLs('cig-cloud-suj','1')}};
-const saveLocal=()=>{try{const j=JSON.stringify(S);if(j===slJ&&localStorage.getItem(LK))return;localStorage.setItem(LK,j);slJ=j;clSujo()}catch(e){}};
+const saveLocal=()=>{try{const j=JSON.stringify(S);if(j===slJ&&localStorage.getItem(LK))return;localStorage.setItem(LK,j);slJ=j;slMal=false;clSujo()}catch(e){slErr()}};
+/* o celular recusou a gravação (memória cheia): avisa, em vez de perder em silêncio (25/12/2026). Com slMal, cig-cloud-at e cig-cloud-env ficam em 1: o que está
+   guardado aqui é velho, e na próxima abertura clVe traz da conta o que foi enviado, em vez de gravar o velho por cima. */
+let slAv=0,slMal=false;function slErr(){slMal=true;clSujo();try{if(!booted||Date.now()-slAv<3e5)return;slAv=Date.now();setTimeout(()=>toast('O celular está sem espaço e não guardou a última mudança. Libere espaço para não perder o que você fez.'),400)}catch(e){}}
 async function push(name){
   if(!cloud)return;
   if(busy[name]){again[name]=true;return}
@@ -1772,11 +1779,22 @@ $('sg-go').onclick=async()=>{if(sgBusy)return;const x=$('sg-x').value.trim(),ful
   if(!full)return rSug();if(x.length<3)return toast('Escreva sua mensagem antes de enviar.');
   const b=$('sg-go');b.disabled=true;b.textContent='Enviando…';const r=await sgEnvia(sgTipo,x);b.textContent='Enviar ao suporte';sgCnt();if(r!=='ok')return;
   $('sg-x').value='';sgTipo='sugestao';rSug();SOM.play('envio');if(!fxMsg())toast('Mensagem enviada ao suporte do Connect in God.')};
+/* envio que não duplica (23/12/2026): com a internet fraca o app desiste em 12 s, mas o Firestore ainda entrega depois, e quem tentava de novo mandava
+   duas vezes. O mesmo conteúdo (txt) usa sempre o mesmo documento: se ele já chegou, vale como enviado. Se chegar depois da desistência, tarde(ref) conclui.
+   Devolve {r:'ok'|''|'regra'|'erro', ref}. */
+const ENVP={};
+async function enviaUma(k,col,txt,d,tarde){const F=FB(),e=ENVP[k]&&ENVP[k].txt===txt?ENVP[k]:(ENVP[k]={txt,ref:F.doc(col),n:0});e.n++;let r='',fora=false;
+  const p=F.setDoc(e.ref,d).then(()=>{if(fora&&ENVP[k]===e){delete ENVP[k];if(tarde)try{tarde(e.ref)}catch(x){}}return 'ok'});
+  try{r=await Promise.race([p,new Promise(z=>setTimeout(()=>{fora=true;z('')},12000))])}catch(x){r=x&&x.code==='permission-denied'?'regra':'erro'}
+  if(r!=='ok')p.catch(()=>{});
+  if(r!=='ok'&&e.n>1&&ENVP[k]===e)try{const s=await wt(F.getDoc(e.ref),6000);if(s&&s.exists()&&!(s.metadata&&s.metadata.hasPendingWrites))r='ok'}catch(x){}
+  if(r==='ok'||ENVP[k]!==e){if(ENVP[k]===e)delete ENVP[k];return {r:'ok',ref:e.ref}}
+  return {r,ref:e.ref}}
 /* grava a mensagem em feedback; usado pelo suporte e pela sugestão de personagem. Devolve 'ok' ou mostra o motivo */
 async function sgEnvia(tipo,texto){const full=sgFull(),F=FB();if(!F||!fbUser){toast('Sem conexão com o servidor. Verifique a internet e tente de novo.');return 'rede'}
   sgBusy=true;
   const d={uid:fbUser.uid,nome:full.slice(0,60),apelido:String(S.prof.name||'').trim().slice(0,30),tipo,texto:texto.slice(0,1500),at:Date.now(),aparelho:aparelhoNm(),versao:String(APP_V).slice(0,20),status:'nova'};
-  let ok=false;try{ok=await Promise.race([F.setDoc(F.doc(F.collection(F.fs,'feedback')),d).then(()=>true),new Promise(r=>setTimeout(()=>r(false),12000))])}catch(e){ok=false}
+  const ok=(await enviaUma('sg',F.collection(F.fs,'feedback'),tipo+'|'+d.texto,d,()=>{toast('A sua mensagem ao suporte foi enviada.');['sg-x','ps-tx'].forEach(i=>{const c=$(i);if(c&&c.value.trim()&&d.texto.endsWith(c.value.trim())){c.value='';if(i==='sg-x')sgCnt()}});sgFetch(true)})).r==='ok';
   sgBusy=false;
   if(!ok){toast('Não foi possível enviar agora. Verifique a internet e tente de novo.');return 'erro'}
   const h=sgHist();h.push({t:tipo,x:d.texto,at:d.at});try{localStorage.setItem('cig-sug',JSON.stringify(h.slice(-30)))}catch(e){}
@@ -1791,13 +1809,18 @@ document.addEventListener('click',async e=>{const o=e.target.closest('[data-mgr]
   let res='';try{res=await Promise.race([F.setDoc(F.doc(F.fs,'feedback',id),{resp:x.slice(0,1500),respAt:at,status:st},{merge:true}).then(()=>'ok'),new Promise(z=>setTimeout(()=>z('t'),10000))])}catch(er){res=er&&er.code==='permission-denied'?'regra':'erro'}
   if(res!=='ok'){b.disabled=false;b.textContent='Enviar resposta';return toast(res==='regra'?'Falta colar as regras novas do Firestore no console para responder.':'Não foi possível enviar a resposta. Tente de novo.')}
   if(r){r.resp=x.slice(0,1500);r.respAt=at;r.status=st}toast('Resposta enviada');if(curV==='admsg')rMsg();else{mgBadgeSet();if(curV==='nov')rSup()}});
-async function mgFetch(){const F=FB();if(!F||!isAdm)return null;const ss=await wt(F.getDocs(F.collection(F.fs,'feedback')),10000);if(!ss)throw 0;return ss.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.at||0)-(a.at||0))}
+/* caixas do painel: completas ao abrir o app, ao abrir a caixa e uma vez por hora; nas conferências de 3 em 3 minutos, só o que chegou depois da última (com 30 minutos de folga) */
+const ADB={};
+async function admBusca(col,rows,campos,tudo){const F=FB();if(!F||!isAdm)return null;const c=F.collection(F.fs,col),k=ADB[col]||(ADB[col]={at:0,ult:0}),ag=Date.now(),L=ss=>{if(!ss)throw 0;return ss.docs.map(d=>({id:d.id,...d.data()}))},ord=(a,b)=>(b.at||0)-(a.at||0);
+  if(tudo||!F.query||!F.where||!k.at||ag-k.at>36e5){const r=L(await wt(F.getDocs(c),10000));k.at=k.ult=ag;return r.sort(ord)}
+  const N=(await Promise.all(campos.map(f=>wt(F.getDocs(F.query(c,F.where(f,'>',k.ult-18e5))),10000)))).flatMap(L),m=new Map(rows().map(r=>[r.id,r]));k.ult=ag;N.forEach(r=>m.set(r.id,r));return [...m.values()].sort(ord)}
+const mgFetch=tudo=>admBusca('feedback',()=>mgRows,['at'],tudo);
 function mgBadgeSet(){const n=mgRows.filter(r=>(r.status||'nova')==='nova').length;$('ad-mg-n').hidden=!n;$('ad-mg-n').textContent=n;nvBadge();if(curV==='nov')rNov()}
-async function msgBadge(){poBadgeLoad();try{const [r]=await Promise.all([mgFetch(),modLoad()]);if(r){mgRows=r;mgBadgeSet()}}catch(e){}}
+async function msgBadge(){poBadgeLoad();try{const [r]=await Promise.all([mgFetch(),Date.now()-modLoad.at<36e5?null:modLoad()]);if(r){mgRows=r;mgBadgeSet()}}catch(e){}}
 async function loadMsg(){const L=$('mg-list');
   if(!FB()||!isAdm){L.innerHTML='<div class="card lbl">Entre no painel com a conta Google autorizada para ver as mensagens.</div>';return}
   L.innerHTML='<div class="card lbl">Carregando…</div>';
-  try{const [r]=await Promise.all([mgFetch(),modLoad()]);mgRows=r||[];rMsg();avLoad(mgRows.map(x=>x.uid))}catch(e){L.innerHTML='<div class="card lbl">Não foi possível carregar as mensagens agora. Tente de novo em instantes.</div>'}}
+  try{const [r]=await Promise.all([mgFetch(true),modLoad()]);mgRows=r||[];rMsg();avLoad(mgRows.map(x=>x.uid))}catch(e){L.innerHTML='<div class="card lbl">Não foi possível carregar as mensagens agora. Tente de novo em instantes.</div>'}}
 const mgOpen=new Set();let mgTp='';
 const MG_IC={sugestao:'<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.8 10.6c.6.6.8 1.3.8 2.4h6c0-1.1.2-1.8.8-2.4A6 6 0 0 0 12 3z"/>',problema:'<path d="M12 4l9 16H3zM12 10v4M12 17.2v.1"/>',elogio:'<path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.4 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z"/>',denuncia:'<path d="M6 21V4M6 5h12l-3 4 3 4H6"/>',revisao:'<path d="M4 12a8 8 0 1 0 2.3-5.7M4 4v4h4"/>',lida:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',arquivada:'<path d="M4 5h16v4H4zM5.5 9v10h13V9M10 13h4"/>',nova:'<path d="M9 14l-4-4 4-4M5 10h9a5 5 0 0 1 0 10h-3"/>'};
 const mgSvg=k=>`<svg viewBox="0 0 24 24" aria-hidden="true">${MG_IC[k]}</svg>`;
@@ -1891,7 +1914,7 @@ document.addEventListener('click',async e=>{if(e.target.closest('[data-rv]'))ret
   sgRows=[{id:ref.id,...d},...(sgRows||[])];SOM.play('envio');toast('Pedido enviado. O suporte vai avaliar.');if(modBlq())rBlq();if($('rv-sh').classList.contains('on'))rRv();setTimeout(()=>sgFetch(true),1500)});
 /* ---------- moderação no painel (admin) ---------- */
 let modRows={},modOk=false;
-async function modLoad(){const F=FB();if(!F||!isAdm)return;try{const ss=await wt(F.getDocs(F.collection(F.fs,'moderacao')),10000);if(!ss)return;const o={};ss.docs.forEach(d=>o[d.id]=d.data());modRows=o;modOk=true}catch(e){modOk=false}}
+async function modLoad(){const F=FB();if(!F||!isAdm)return;try{const ss=await wt(F.getDocs(F.collection(F.fs,'moderacao')),10000);if(!ss)return;const o={};ss.docs.forEach(d=>o[d.id]=d.data());modRows=o;modOk=true;modLoad.at=Date.now()}catch(e){modOk=false}}
 const modEst=uid=>{const m=modRows[uid];if(!m)return '';if(m.tipo==='bloqueio')return 'b';if(m.tipo==='silencio'&&Date.now()<m.ate)return 's';return ''};
 const modTag=uid=>{const k=modEst(uid);return k==='b'?'<span class="mdk">Bloqueado</span>':k==='s'?'<span class="mdk s">Silenciado</span>':''};
 function admModHTML(uid,nome){if(!uid)return '';const m=modRows[uid],e=esc(uid),n=esc(nome||'esta pessoa'),k=modEst(uid);
@@ -1915,7 +1938,7 @@ document.addEventListener('click',async e=>{
   if(s)return mdAbrir('silencio',s.dataset.mds,s.dataset.nm);
   if(b)return mdAbrir('bloqueio',b.dataset.mdb,b.dataset.nm);
   if(u){const uid=u.dataset.mdu,nm=u.dataset.nm,bl=modEst(uid)==='b';return modal(bl?'cf_desbloq':'cf_fala',bl?'Desbloquear o acesso?':'Retirar o silenciamento?',bl?`${nm} volta a usar o app normalmente e recebe um aviso no sininho.`:`${nm} volta a poder comentar e enviar mensagens e recebe um aviso no sininho.`,bl?'Desbloquear':'Retirar',async()=>{const F=FB();try{await F.deleteDoc(F.doc(F.fs,'moderacao',uid));delete modRows[uid];toast(bl?'Acesso liberado':'Silenciamento retirado');mdRefaz()}catch(er){toast(er&&er.code==='permission-denied'?'Falta colar as regras novas do Firestore.':'Não foi possível atualizar agora.')}},'Cancelar')}
-  if(c){const [pid,cid]=c.dataset.mdc.split('|');return modal('cf_coment','Apagar este comentário?','Ele sai para todos que usam o app.','Apagar',async()=>{const F=FB();try{await F.deleteDoc(F.doc(F.fs,'palavras',pid,'comentarios',cid));toast('Comentário apagado');if(PVS&&PVS.id===pid){PVS.cm=PVS.cm.filter(z=>z.id!==cid);try{pvSoDraw()}catch(e2){}}}catch(er){toast('Não foi possível apagar.')}},'Cancelar')}
+  if(c){const [pid,cid]=c.dataset.mdc.split('|');return modal('cf_coment','Apagar este comentário?','Ele sai para todos que usam o app.','Apagar',async()=>{const F=FB();try{await F.deleteDoc(F.doc(F.fs,'palavras',pid,'comentarios',cid));toast('Comentário apagado');if(PVS&&PVS.id===pid){if(PVS.cmOk){PVS.cm=PVS.cm.filter(z=>z.id!==cid);pvOrf()}else PVS.nc=Math.max(0,PVS.nc-1);try{pvSoDraw()}catch(e2){}}}catch(er){toast('Não foi possível apagar.')}},'Cancelar')}
   if(e.target.id==='md-go'&&MD){const m=MD,mot=($('md-mot').value||'').trim();if(mot.length<5)return toast('Escreva o motivo (pelo menos 5 letras). A pessoa vai ver.');
     const at=Date.now(),d={tipo:m.tipo,alcance:m.tipo==='bloqueio'?'tudo':m.alc,motivo:mot.slice(0,300),at,ate:m.tipo==='bloqueio'?0:at+m.dias*864e5,nome:String(m.nome||'').slice(0,60)};
     const F=FB();if(!F||!isAdm)return toast('Entre no painel com a conta autorizada.');e.target.disabled=true;e.target.textContent='Salvando…';
@@ -1959,7 +1982,9 @@ function clCobre(a,b){const L=x=>Array.isArray(x)?x:[],tem=(x,y)=>{const s=new S
   if(['books','sermons','preg','jej','goals','cartas','po','pv'].some(k=>{const m=new Map(L(a[k]).map(x=>[x.id,x]));return L(b[k]).some(x=>{const y=m.get(x.id);if(!y)return true;if(k==='po'||k==='pv')return false;if(k==='cartas')return !!x.lida&&!y.lida;return j(y)!==j(x)&&!((y.up||0)>(x.up||0))})}))return false;
   if(b.live&&j(b.live)!==j(a.live||null)||Object.keys(b.hl||{}).some(k=>!(a.hl||{})[k]))return false;
   const p=a.prof||{},q=b.prof||{};return ['full','name','user','genero','photo','pers','persW','bat'].every(k=>!q[k]||q[k]===p[k])&&(!q.life||!!p.life)}
-function clAplica(d,at){clPendSet(false);clRest=true;nvVelho();S=Object.assign({read:[],days:[],best:0,notes:{},books:[],sermons:[],preg:[],jej:[],live:null,goals:[],prof:{name:'',photo:''},hl:{}},d);viraAno();saveLocal();clLast=at;clLs('cig-cloud-at',at);clLs('cig-cloud-suj','0');clOk=true;clOutro=false;render();rCloud()}
+function clAplica(d,at){clPendSet(false);clRest=true;nvVelho();S=Object.assign({read:[],days:[],best:0,notes:{},books:[],sermons:[],preg:[],jej:[],live:null,goals:[],prof:{name:'',photo:''},hl:{}},d);viraAno();avP('aj',null);avP('vd',null);saveLocal();clLast=at;clLs('cig-cloud-at',slMal?1:at);clLs('cig-cloud-suj','0');clOk=true;clOutro=false;
+  /* nível e conquistas que já eram da pessoa não são comemorados de novo ao trazer os dados */
+  try{localStorage.removeItem('cig-lv');localStorage.removeItem('cig-cq-seen');cqSeen=null}catch(e){}render();rCloud()}
 /* true: pode enviar */
 async function clVe(){if(clOk)return true;const F=FB(),u=clUser();if(!F||!u||!clOn()||clPend()||clVe.on||!booted)return false;clVe.on=true;clearTimeout(clVe.t);
   try{let s=null;try{s=await wt(F.getDoc(F.doc(F.fs,'backups',u.uid)),10000)}catch(e){}
@@ -1979,7 +2004,7 @@ async function clVai(){if(!clOn()||!clUser())return;if(!booted||!gatePassed){cle
 document.addEventListener('visibilitychange',()=>{if(document.hidden)clSaiu=Date.now();else if(clSaiu&&Date.now()-clSaiu>3e5){clOk=false;setTimeout(clVai,1500)}});
 async function clPush(){const F=FB(),u=clUser();if(!F||!u||!clOn()||modBlq())return false;if(clPend()){clConfere();return false}if(!clOk&&!await clVe())return false;if(clBusy){clDnv=true;return false}clBusy=true;const mud=clMud;
   try{let code=await bkMake();if(code.length>900000)code=await bkMake({...S,prof:{...S.prof,photo:''}});
-    const at=Date.now();clLs('cig-cloud-env',at);await F.setDoc(F.doc(F.fs,'backups',u.uid),{data:code,at,v:1});clLast=at;clFail=false;clLs('cig-cloud-at',at);if(clMud===mud)clLs('cig-cloud-suj','0');rCloud();return true}
+    const at=Date.now();clLs('cig-cloud-env',slMal?1:at);await F.setDoc(F.doc(F.fs,'backups',u.uid),{data:code,at,v:1});clLast=at;clFail=false;clLs('cig-cloud-at',slMal?1:at);if(clMud===mud)clLs('cig-cloud-suj','0');rCloud();return true}
   catch(e){clFail=true;rCloud();return false}finally{clBusy=false;if(clDnv){clDnv=false;clLater()}}}
 const clLater=()=>{if(!clOn())return;clearTimeout(clT);clT=setTimeout(clPush,4000)};
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&clOn()){clearTimeout(clT);clPush()}});
@@ -2084,12 +2109,11 @@ function vdrPasso(Q){const r=vdRec();if(!r)return;const f=vdRecF(r),n=vdHjN();
   if(!f||vdEmDia()){S.vd={...vd(),rec:null};Q.push([ICON.falta,'Você está em dia!',`Você terminou as leituras atrasadas e manteve seus ${streak()} dias seguidos.`,'Glória a Deus']);return}
   toast(n>=2?`Recuperação de hoje feita. ${f===1?'Falta':'Faltam'} ${vdLt(f)}.`:'Leitura concluída. Falta a leitura atrasada de hoje.')}
 /* confere a recuperação na primeira abertura de cada dia */
-let vdAviso=null;
 function vdrRola(){let r=vd().rec;if(!r||r.d===todayS)return;const g=vdGap();r={...r};let fim=false;
   if(!r.sus){const n=Math.max(vdHjD(r.d),S.days.includes(r.d)?1:0);
     if(n>=2)r.falta-=n-1;
     else if(n===1){if(r.tol){const tira=new Set([...r.perd].sort().slice(-r.falta));S.days=S.days.filter(d=>!tira.has(d));fim=true;
-        vdAviso=['Sua sequência recomeçou',`Pela segunda vez ficou só uma leitura no dia, e ${r.falta===1?'faltou 1 leitura atrasada':`faltaram ${r.falta} leituras atrasadas`}. A sequência agora conta desde o dia em que você voltou. Tudo o que você leu continua valendo no plano e no XP.`]}
+        avP('vd',['Sua sequência recomeçou',`Pela segunda vez ficou só uma leitura no dia, e ${r.falta===1?'faltou 1 leitura atrasada':`faltaram ${r.falta} leituras atrasadas`}. A sequência agora conta desde o dia em que você voltou. Tudo o que você leu continua valendo no plano e no XP.`])}
       else r.tol=1}
     if(!fim&&(r.falta<=0||(n===0&&g===0)))fim=true}
   else if(g===0)fim=true;
@@ -2138,7 +2162,10 @@ function setRead(i,v){setReadL([i],v)}
 function setReadL(L,v,f){
   L=L.filter(i=>isRead(i)!==v);if(!L.length&&!f)return;
   const before=doneBooks(),aj0=ajOn()&&!ajNest?ajFoto():null;
-  S.read=v?[...S.read,...L]:S.read.filter(x=>!L.includes(x));if(v)SOM.play('leitura');else if(!ajNest)diaDesfaz(L);if(aj0)ajLog(aj0);
+  S.read=v?[...S.read,...L]:S.read.filter(x=>!L.includes(x));
+  /* noite da virada: leitura aberta em 31/12/2026 e concluída depois da meia-noite já é de 2027; reset27 a mantém (25/12/2026) */
+  if(TI<0){const h=ds(new Date()),q=(S.vira||{}).L||[];if(v&&h>='2027-01-01')S.vira={d:h,L:[...new Set([...q,...L])]};else if(!v&&q.length)S.vira={...S.vira,L:q.filter(x=>!L.includes(x))}}
+  if(v)SOM.play('leitura');else if(!ajNest)diaDesfaz(L);if(aj0)ajLog(aj0);
   const Q=[];
   if(v){const after=doneBooks();GRUPOS.forEach(g=>{let a1=true,b1=true;for(let b=g[1];b<=g[2];b++){a1=a1&&after[b];b1=b1&&before[b]}if(a1&&!b1)Q.push([grupoSVG(g),`${g[0]} completo!`,`${nm()?nm()+', você':'Você'} concluiu ${g[1]===g[2]?'o livro':'todos os livros'} desta divisão da Bíblia. Um selo especial agora brilha nas suas conquistas.`,'Glória a Deus'])});after.forEach((d,b)=>{if(d&&!before[b])Q.push([sealSVG(b,true),`Você concluiu ${NAMES[b]}!`,`${nm()?nm()+', você':'Você'} leu os ${CH[b]} ${CH[b]===1?'capítulo':'capítulos'} de ${NAMES[b]}. O selo deste livro agora brilha nas suas conquistas, e o livro entrou na sua estante.`,'Glória a Deus']);});
   }
@@ -4860,7 +4887,7 @@ function batGreet(){
 }
 function greet2(skipWelcome){
   if(window.__onbLemb){window.__onbLemb=false;if(!calVisto())return lembOnb()}
-  if(vdAviso){const a=vdAviso;vdAviso=null;return modal('falta',a[0],a[1],'Continuar')}
+  const va=avP('vd');if(va)return modal('falta',va[0],va[1],'Continuar',()=>avP('vd',null));
   if(batGreet())return;
   const k='cig-msg-'+todayS;try{if(localStorage.getItem(k))return;localStorage.setItem(k,'1')}catch(e){}
   const n=streak(),ontem=S.days.includes(yestS),hoje=S.days.includes(todayS),N=nm();
@@ -4906,7 +4933,7 @@ $('pe-x').onclick=peFecha;
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('pe-sh').classList.contains('on')&&!document.querySelector('#pg-sh.on,#il-3d.on,.modal.on'))peFecha()});
 $('v-perfil').addEventListener('click',e=>{const b=e.target.closest('[data-pfx]');if(b)return peAbre(+b.dataset.pfx,b);if(e.target.closest('#pf-pers-n'))pgAbre()});
 document.querySelectorAll('.pfx').forEach(d=>d.addEventListener('toggle',()=>{if(d.open)document.querySelectorAll('.pfx').forEach(o=>{if(o!==d)o.open=false})}));
-function rProf(){temaAp();document.documentElement.style.setProperty('--rfs',(S.prof.fs||18)+'px');$('fs-prev').style.fontSize=(S.prof.fs||18)+'px';if(document.activeElement!==$('pf-bat'))$('pf-bat').value=S.prof.bat||'';const L=S.prof.life;$('pf-life').innerHTML=`<div class="life"${L?` style="--lf:${L.t.length<70?23:L.t.length<150?20:L.t.length<260?18:16.5}px"`:''}><svg viewBox="0 0 74 60" aria-hidden="true"><path d="M0 60V34C0 14 10 3 30 0v13c-8 2-12 7-12 15h12v32zM42 60V34C42 14 52 3 72 0v13c-8 2-12 7-12 15h12v32z"/></svg><h4>Meu versículo de vida</h4>`+(L?`<blockquote>${esc(L.t)}</blockquote><cite>${NAMES[L.b]} ${L.c}:${L.n}${L.tr==='kja'?' · KJA':''}</cite><div class="row"><button class="pfb" id="life-card" type="button">Criar card</button><button class="pfl" data-lp="1" type="button">Trocar versículo</button></div></div>`:`<p>Escolha o versículo que marca a sua vida com Deus.</p><div class="row"><button class="pfb" data-lp="1" type="button">Escolher versículo</button></div></div>`);avatar($('tav'));$('tav').style.setProperty('--lvc',(LVS[lvOf(xpTot())]||LVS[0])[0]);avatar($('pf'));avatar($('pe-av'));rPfHd();const n=nm()||acName;{const H=new Date().getHours(),g=H<5?'Boa noite':H<12?'Bom dia':H<18?'Boa tarde':'Boa noite';$('hello').innerHTML=`<b>${g}${n?', '+esc(n):''}!</b><small>${new Date().toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'})}</small>`;}if(document.activeElement!==$('pf-name'))$('pf-name').value=S.prof.name||'';if(document.activeElement!==$('pf-full'))$('pf-full').value=S.prof.full||'';if(!$('pf-gn')._ed)gnSet('pf-gn',S.prof.genero||'');if(document.activeElement!==$('pf-user')&&!$('pf-user')._ed)$('pf-user').value=S.prof.user||'';$('pf-pers-sel').value=S.prof.pers||'';pgAt();if(document.activeElement!==$('pf-pers-w'))$('pf-pers-w').value=S.prof.persW||'';$('pf-som').checked=S.prof.som!==false;$('som-t').hidden=S.prof.som===false;$('som-on').hidden=S.prof.som===false;$('som-off').hidden=S.prof.som!==false;rPers()}
+function rProf(){temaAp();document.documentElement.style.setProperty('--rfs',(S.prof.fs||18)+'px');$('fs-prev').style.fontSize=(S.prof.fs||18)+'px';$('pf-bat').max=todayS;if(document.activeElement!==$('pf-bat'))$('pf-bat').value=S.prof.bat||'';const L=S.prof.life;$('pf-life').innerHTML=`<div class="life"${L?` style="--lf:${L.t.length<70?23:L.t.length<150?20:L.t.length<260?18:16.5}px"`:''}><svg viewBox="0 0 74 60" aria-hidden="true"><path d="M0 60V34C0 14 10 3 30 0v13c-8 2-12 7-12 15h12v32zM42 60V34C42 14 52 3 72 0v13c-8 2-12 7-12 15h12v32z"/></svg><h4>Meu versículo de vida</h4>`+(L?`<blockquote>${esc(L.t)}</blockquote><cite>${NAMES[L.b]} ${L.c}:${L.n}${L.tr==='kja'?' · KJA':''}</cite><div class="row"><button class="pfb" id="life-card" type="button">Criar card</button><button class="pfl" data-lp="1" type="button">Trocar versículo</button></div></div>`:`<p>Escolha o versículo que marca a sua vida com Deus.</p><div class="row"><button class="pfb" data-lp="1" type="button">Escolher versículo</button></div></div>`);avatar($('tav'));$('tav').style.setProperty('--lvc',(LVS[lvOf(xpTot())]||LVS[0])[0]);avatar($('pf'));avatar($('pe-av'));rPfHd();const n=nm()||acName;{const H=new Date().getHours(),g=H<5?'Boa noite':H<12?'Bom dia':H<18?'Boa tarde':'Boa noite';$('hello').innerHTML=`<b>${g}${n?', '+esc(n):''}!</b><small>${new Date().toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'})}</small>`;}if(document.activeElement!==$('pf-name'))$('pf-name').value=S.prof.name||'';if(document.activeElement!==$('pf-full'))$('pf-full').value=S.prof.full||'';if(!$('pf-gn')._ed)gnSet('pf-gn',S.prof.genero||'');if(document.activeElement!==$('pf-user')&&!$('pf-user')._ed)$('pf-user').value=S.prof.user||'';$('pf-pers-sel').value=S.prof.pers||'';pgAt();if(document.activeElement!==$('pf-pers-w'))$('pf-pers-w').value=S.prof.persW||'';$('pf-som').checked=S.prof.som!==false;$('som-t').hidden=S.prof.som===false;$('som-on').hidden=S.prof.som===false;$('som-off').hidden=S.prof.som!==false;rPers()}
 
 
 /* ---------- plano ajustado ----------
@@ -4964,7 +4991,7 @@ function rHojeAj(){const cs=ajHoje()||[],d=now0(),feito=ajFeito(cs);
 }
 function ajHTML(){const x=ajInfo();if(!x.n)return '';
   return `<div class="card aj-c"><h3>Seu plano foi ajustado</h3><p class="lbl" style="margin:6px 0 0">Faltam ${x.n} ${x.n===1?'capítulo':'capítulos'} em ${x.L} ${x.L===1?'dia':'dias'}, divididos por igual até 31 de dezembro: ${ritmoTxt(x)}. Cada dia do plano que você completa vale 10 XP, a mesma pontuação de quem começou em 1º de janeiro.</p>${S.aj.por==='atraso'?'<button class="btn line" data-ajoff="1" style="color:var(--mute);min-height:42px;margin-top:10px">Voltar ao plano normal</button>':''}</div>`}
-function ajInit(){if(TI<0||TI>=DAYS||S.aj||(S.ini27!==undefined&&S.ini27!==null))return false;S.ini27=TI;let novo=false;if(TI>=1&&!S.read.length){S.aj={on:true,por:'inicio',de:TI};S.catchN=0;S.skip=0;novo=true}save('progress',300);return novo}
+function ajInit(){if(TI<0||TI>=DAYS||S.aj||(S.ini27!==undefined&&S.ini27!==null))return false;S.ini27=TI;let novo=false;if(TI>=1&&!S.read.length){S.aj={on:true,por:'inicio',de:TI};S.catchN=0;S.skip=0;novo=true;avP('aj',1)}save('progress',300);return novo}
 function ajAviso(fn){const N=nm();ajHoje();modal('plano',`Seu plano foi ajustado${N?', '+N:''}!`,`Você está começando depois de 1º de janeiro. Para ler a Bíblia inteira até 31 de dezembro, o app divide os capítulos que faltam por igual entre os dias até 31 de dezembro: serão ${ritmoTxt(ajInfo())}. Cada dia do plano que você completa vale 10 XP, então você pode chegar à mesma pontuação de quem começou no início do ano.`,'Começar',fn)}
 document.addEventListener('click',e=>{const b=e.target.closest('button[data-aj],button[data-ajoff]');if(!b)return;
   if(b.dataset.ajoff){return modal('plano','Voltar ao plano normal?','As leituras que ainda faltam voltam para os dias originais do plano, e as que já passaram aparecem como atrasadas.','Voltar',()=>{S.aj=null;save('progress');render();toast('Plano normal ativado')},true)}
@@ -5053,6 +5080,7 @@ $('nt-l').addEventListener('keydown',e=>{const b=e.target.closest('.ax-it');if(b
 /* ---------- novidades (sininho) ---------- */
 // Para avisar algo novo: acrescente no topo desta lista e publique. id único; tipo 'att' (atualização) ou 'aviso'.
 const NOVIDADES=[
+  {id:'n20261225a',d:'2026-12-25',tipo:'att',t:'Revisão geral do app, segunda parte',l:['Virada do ano: a leitura que você concluir depois da meia-noite do dia 31 já vale para 2027, e a explicação de que as leituras e o XP de dezembro zeraram aparece mesmo se o app se atualizar na abertura.','Internet fraca: comentário, mensagem ao suporte e pedido de oração não saem mais repetidos quando você tenta de novo.','Se o celular perder os dados e a sua conta continuar conectada, o app traz tudo de volta sozinho.','Perfil: cada botão Salvar guarda só a parte dele.','Comentários: a lista carrega quando você abre a janela, e o app gasta menos internet.']},
   {id:'n20261223tg',d:'2026-12-23',tipo:'att',t:'Revisão geral do app',l:['Conta em mais de um aparelho: abrir um celular parado não passa mais por cima do que você salvou em outro. O app traz os dados mais novos da sua conta ou pergunta quais usar.','iPhones mais antigos: o app abre com as cores certas.','Sermões: o campo do tópico cresce com o texto.','A busca das anotações e dos sermões acha a palavra com ou sem acento.','Jejum já feito: o app avisa quando a data está no futuro ou o período já foi registrado.','Ao abrir o app, aparece uma janela de cada vez, e a aba Hoje já vem marcada.']},
   {id:'n20261223ao',d:'2026-12-23',tipo:'att',t:'Você escolhe o lugar de cada objeto da estante',l:['Em Minha estante, toque em Arrumar objetos. Depois toque no objeto e no lugar: entre dois livros, no canto da prateleira, na mesa ou em cima.','Também dá para arrastar. O objeto fica onde você colocou, mesmo quando entram livros novos.']},
   {id:'n20261223rp',d:'2026-12-23',tipo:'att',t:'Registrar pregação ficou mais fácil',l:['Escolha o sermão, o dia, a igreja e o culto com um toque. Para corrigir, toque na pregação.','Ao encerrar o modo pregação, a mensagem e o tempo já vêm preenchidos. Se foi só um ensaio, nada fica registrado.']},
@@ -5252,7 +5280,7 @@ function rNovL(){const v=nvSeen(),av=nvTab==='av';
   try{localStorage.setItem('cig-nov',JSON.stringify([...new Set([...v,...ids])]))}catch(e){}nvBadge();
   const c=nvCont(),bd=(id,n)=>{const e=$(id);e.hidden=!n;e.textContent=n>9?'9+':n};bd('nv-nb',av?c.nov:0);bd('nv-ab',av?0:c.av)}
 $('nv').onclick=()=>{if(curV!=='nov'){const c=nvCont();nvTab=isAdm&&c.po?'po':isAdm&&c.sup&&!c.nov&&!c.av?'sup':c.av&&!c.nov?'av':c.nov?'nov':nvTab}show(curV==='nov'?nvFrom:'nov')};
-document.addEventListener('visibilitychange',()=>{if(!document.hidden){if(isAdm)msgBadge();else{sgFetch();modFetch()}}});setInterval(()=>{if(!document.hidden){if(isAdm)msgBadge();else{sgFetch(true);modFetch(true)}}modFim()},180000);$('nv-x').onclick=()=>show(nvFrom);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){if(isAdm)msgBadge();else{sgFetch();modFetch()}}});setInterval(()=>{if(!document.hidden){if(isAdm)msgBadge();else{if(!sgRows||sgRows.some(r=>!r.resp))sgFetch(true);modFetch(true)}}modFim()},180000);$('nv-x').onclick=()=>show(nvFrom);
 nvBadge();
 $('mn').onclick=()=>show(curV==='mais'?menuFrom:'mais');$('mn-x').onclick=()=>show(menuFrom);$('cfg-x').onclick=()=>show(cfgFrom);
 const PF_IC={sq:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.6 2.2c.6 3.9 5.9 6.2 5.9 11.9a6.5 6.5 0 0 1-13 0c0-2.7 1.3-4.6 2.6-5.9.2 1.7.9 2.7 1.9 3.2-.4-3.8.6-7.1 2.6-9.2z" fill="#ff5a3c"/><path d="M12.2 12.4c.3 1.7 2.4 2.4 2.4 4.5a2.7 2.7 0 0 1-5.4 0c0-1.9 2.2-2.7 3-4.5z" fill="#ffc83a"/></svg>',mx:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 20.5L9.2 8.3a1.2 1.2 0 0 1 2.1 0L18.5 20.5z" fill="#e39a0b"/><path d="M12 20.5l4.3-7.2a1.1 1.1 0 0 1 1.9 0L22.5 20.5z" fill="#e39a0b" opacity=".5"/><path d="M10.25 8.5V2.6l5 1.9-5 1.9" fill="#ff5a3c" stroke="#ff5a3c" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/></svg>',lt:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 5.3Q8 3.7 11.4 6.2V20Q8 17.7 2.5 19z" fill="#2f7be0"/><path d="M21.5 5.3Q16 3.7 12.6 6.2V20Q16 17.7 21.5 19z" fill="#2f7be0" opacity=".6"/></svg>'};
@@ -5288,7 +5316,12 @@ $('ps-sg-go').onclick=async()=>{if(sgBusy)return;const x=$('ps-sg-x').value.trim
   if(!sgFull())return toast('Antes, preencha seu nome completo em Nome, gênero e usuário.');
   const b=$('ps-sg-go');b.disabled=true;b.textContent='Enviando…';const r=await sgEnvia('sugestao',PS_TX+x);b.disabled=false;b.textContent='Enviar';if(r!=='ok')return;
   psFecha();SOM.play('envio');toast('Sugestão enviada. Obrigado por ajudar!')};
-document.querySelectorAll('.pf-sv').forEach(b=>b.onclick=async()=>{const d=b.closest('details');if(b.id==='pf-sv-n'){const f=$('pf-full').value.trim().replace(/\s+/g,' '),a=$('pf-name').value.trim(),u=uhLimpa($('pf-user').value);if(f.split(' ').length<2)return toast('Escreva seu nome completo, com sobrenome.');if(!gnGet('pf-gn'))return toast('Escolha seu gênero: masculino ou feminino.');if(!a)return toast('Escreva como quer ser chamado.');const e=uhErro(u);if(e)return toast(e);if(u!==S.prof.user){b.disabled=true;const r=await uhClaim(u);b.disabled=false;if(!r.ok)return toast(r.msg)}$('pf-user')._ed=0;$('pf-gn')._ed=0}S.prof={...S.prof,full:$('pf-full').value.trim().replace(/\s+/g,' ')||S.prof.full||'',name:$('pf-name').value.trim()||S.prof.name||'',genero:gnGet('pf-gn')||S.prof.genero||'',bat:$('pf-bat').value,pers:$('pf-pers-sel').value,persW:$('pf-pers-w').value.trim().slice(0,300)};save('perfil',100);pushMem();render();if(d)d.open=false;toast('Perfil salvo')});
+/* cada botão salva só a sua seção (23/12/2026: nome digitado e abandonado entrava junto quando a pessoa salvava o batismo) */
+document.querySelectorAll('.pf-sv').forEach(b=>b.onclick=async()=>{const d=b.closest('details'),N={};
+  if(b.id==='pf-sv-n'){const f=$('pf-full').value.trim().replace(/\s+/g,' '),a=$('pf-name').value.trim(),u=uhLimpa($('pf-user').value);if(f.split(' ').length<2)return toast('Escreva seu nome completo, com sobrenome.');if(!gnGet('pf-gn'))return toast('Escolha seu gênero: masculino ou feminino.');if(!a)return toast('Escreva como quer ser chamado.');const e=uhErro(u);if(e)return toast(e);if(u!==S.prof.user){b.disabled=true;const r=await uhClaim(u);b.disabled=false;if(!r.ok)return toast(r.msg)}$('pf-user')._ed=0;$('pf-gn')._ed=0;N.full=f;N.name=a;N.genero=gnGet('pf-gn')||S.prof.genero||''}
+  if(d.contains($('pf-bat'))){N.bat=$('pf-bat').value;if(N.bat>todayS)return toast('Confira a data do batismo: ela não pode ser no futuro.')}
+  if(d.contains($('pf-pers-w'))){N.pers=$('pf-pers-sel').value;N.persW=$('pf-pers-w').value.trim().slice(0,300)}
+  S.prof={...S.prof,...N};save('perfil',100);pushMem();render();d.open=false;toast('Perfil salvo')});
 {const pu=$('pf-user');pu.addEventListener('focus',()=>{pu._ed=1;if(!pu._uh){pu._uh=1;uhCampo(pu,$('pf-user-st'))}})}
 $('fs-m').onclick=()=>{S.prof={...S.prof,fs:Math.max(14,(S.prof.fs||18)-2)};save('perfil',300);rProf()};
 $('fs-p').onclick=()=>{S.prof={...S.prof,fs:Math.min(28,(S.prof.fs||18)+2)};save('perfil',300);rProf()};
@@ -5905,16 +5938,16 @@ async function poEnviar(){const tx=$('po-tx').value.trim(),ou=$('po-ou').value.t
   if(!PO.anon&&String(S.prof.full||'').trim().split(/\s+/).length<2)return toast('Para enviar com o seu nome, preencha seu nome completo em Meu perfil, ou envie de forma anônima.');
   const at=Date.now(),d={temas:[...PO.tm],outro:PO.tm.includes('outros')?ou:'',texto:tx.slice(0,1000),anon:PO.anon,at,status:'novo'};
   if(!PO.anon)Object.assign(d,{uid:fbUser.uid,nome:String(S.prof.full).slice(0,60),apelido:String(S.prof.name||'').slice(0,30),user:String(S.prof.user||'').slice(0,20)});
-  const g=$('po-go');g.disabled=true;g.textContent='Enviando…';const ref=F.doc(F.collection(F.fs,'oracoes'));let r='';
-  try{r=await Promise.race([F.setDoc(ref,d).then(()=>'ok'),new Promise(z=>setTimeout(()=>z('t'),12000))])}catch(e){r=e&&e.code==='permission-denied'?'regra':'erro'}
+  const g=$('po-go');g.disabled=true;g.textContent='Enviando…';
+  const guarda=ref=>{if(!(S.po||[]).some(p=>p.id===ref.id))S.po=[{id:ref.id,at,temas:d.temas,outro:d.outro,texto:d.texto,anon:d.anon,st:'novo'},...(S.po||[])].slice(0,50);S.poCons=true;saveLocal();clLater();rPoH();poHist()};
+  const {r,ref}=await enviaUma('po',F.collection(F.fs,'oracoes'),JSON.stringify([d.texto,d.temas,d.outro,d.anon]),d,z=>{guarda(z);if($('po-tx').value.trim()===tx)$('po-tx').value='';poCnt();toast('O seu pedido de oração foi enviado.')});
   g.textContent='Enviar pedido';
   if(r!=='ok'){poCnt();return toast(r==='regra'?'Não foi possível enviar o pedido agora. Tente de novo mais tarde.':'Sem conexão para enviar. Verifique a internet e tente de novo.')}
-  S.po=[{id:ref.id,at,temas:d.temas,outro:d.outro,texto:d.texto,anon:d.anon,st:'novo'},...(S.po||[])].slice(0,50);S.poCons=true;saveLocal();clLater();
-  SOM.play('envio');$('po-f').hidden=true;$('po-ok').hidden=false;$('po-sh').scrollTop=0;rPoH();poHist()}
+  guarda(ref);SOM.play('envio');$('po-f').hidden=true;$('po-ok').hidden=false;$('po-sh').scrollTop=0}
 let poSyncAt=0;
 async function poSync(){const F=FB();if(!F||!fbUser||Date.now()-poSyncAt<20000)return;poSyncAt=Date.now();
   const L=(S.po||[]).filter(x=>x.st!=='fim'&&(x.st!=='orei'||(x.sit&&!x.sitV))&&Date.now()-Math.max(x.at,x.sitAt||0)<120*864e5).slice(0,12);if(!L.length)return;let mud=false;
-  await Promise.all(L.map(async x=>{try{const s=await wt(F.getDoc(F.doc(F.fs,'oracoes',x.id)),8000);if(!s)return;const v=s.exists()?s.data():null,n=!v?'fim':v.orei?'orei':['lido','orando','arquivado'].includes(v.status)?v.status:'novo';
+  await Promise.all(L.map(async x=>{try{const s=await wt(F.getDoc(F.doc(F.fs,'oracoes',x.id)),8000);if(!s||(s.metadata&&s.metadata.hasPendingWrites))return;const v=s.exists()?s.data():null,n=!v?'fim':v.orei?'orei':['lido','orando','arquivado'].includes(v.status)?v.status:'novo';
     /* situação vista (21/12/2026, pedido do Roger): sitV 1 = vista, -1 = pedido apagado antes de ser vista */
     if(x.sit&&!x.sitV){if(!v){x.sitV=-1;mud=true}else if((v.sitVi||0)>=x.sitAt){x.sitV=1;mud=true;avAdd('po-s-'+x.id+'-'+x.sitAt,'Mensagem vista',`A mensagem que você enviou sobre o seu pedido de oração de ${poData(x.at)} foi vista.`)}}
     if(n!==x.st&&x.st!=='orei'){const era=x.st;x.st=n;mud=true;if(era==='novo'&&n!=='orei'&&n!=='fim')avAdd('po-l-'+x.id,'Seu pedido de oração foi lido',`O pedido que você enviou em ${poData(x.at)} foi lido. Se quiser, você já pode excluí-lo em Pedido de oração › Meus pedidos.`);if(n==='orei')avAdd('po-'+x.id,'Alguém orou por você',`Seu pedido de oração de ${poData(x.at)} foi recebido e alguém orou por você. Quando tiver novidade, conte como está a situação em Pedido de oração › Meus pedidos. Lá você também pode excluir o pedido.`)}}catch(e){}}));
@@ -5945,7 +5978,7 @@ rPoH();setTimeout(poSync,6000);
 let poRows=[],poF='novo';
 const poSitN=r=>!!r.sit&&(r.sitAt||0)>(r.sitVi||0);
 const poQ=r=>!!r.quarta&&r.status!=='arquivado';
-async function poFetch(){const F=FB();if(!F||!isAdm)return null;const ss=await wt(F.getDocs(F.collection(F.fs,'oracoes')),10000);if(!ss)throw 0;return ss.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.at||0)-(a.at||0))}
+const poFetch=tudo=>admBusca('oracoes',()=>poRows,['at','sitAt'],tudo);
 async function poLimpa(){const F=FB(),lim=Date.now()-90*864e5;const vel=poRows.filter(r=>r.status==='arquivado'&&!poSitN(r)&&(r.arqAt||r.at||0)<lim);
   for(const r of vel){try{await F.deleteDoc(F.doc(F.fs,'oracoes',r.id));poRows=poRows.filter(x=>x.id!==r.id)}catch(e){}}}
 function poBadge(){const n=poNovos().length;$('ad-po-n').hidden=!n;$('ad-po-n').textContent=n;nvBadge();if(curV==='nov')rNov()}
@@ -5964,7 +5997,7 @@ function rPoN(){const N=poNovos();$('nv-s').innerHTML=(N.length?N.map(r=>`<div c
 async function loadPo(){const L=$('apo-list');
   if(!FB()||!isAdm){L.innerHTML='<div class="card lbl">Entre no painel com a conta Google autorizada para ver os pedidos.</div>';return}
   L.innerHTML='<div class="card lbl">Carregando…</div>';
-  try{const r=await poFetch();poRows=r||[];await poLimpa();rApo()}catch(e){L.innerHTML='<div class="card lbl">Não foi possível carregar os pedidos agora. Se acabou de publicar a versão nova, confira se as regras do Firestore foram coladas.</div>'}}
+  try{const r=await poFetch(true);poRows=r||[];await poLimpa();rApo()}catch(e){L.innerHTML='<div class="card lbl">Não foi possível carregar os pedidos agora. Se acabou de publicar a versão nova, confira se as regras do Firestore foram coladas.</div>'}}
 function rApo(){poBadge();const st=r=>r.status||'novo',T=[['novo','Novos',r=>st(r)==='novo'],['lido','Lidos',r=>st(r)==='lido'],['orando','Orando',r=>st(r)==='orando'],['quarta','Quarta',poQ],['sit','Situação',r=>!!r.sit],['arquivado','Arquivados',r=>st(r)==='arquivado']];
   const cont={};PO_T.forEach(([k])=>cont[k]=poRows.filter(r=>st(r)!=='arquivado'&&(r.temas||[]).includes(k)).length);
   $('apo-top').innerHTML=`<div class="apo-k"><div><b>${poRows.filter(r=>st(r)==='novo').length}</b><span>Novos</span></div><div><b>${poRows.filter(r=>r.orei).length}</b><span>Orados</span></div><div><b>${poRows.filter(r=>r.anon).length}</b><span>Anônimos</span></div></div><div class="apo-tc">${PO_T.filter(([k])=>cont[k]).map(([k,l,c])=>`<i style="--c:${c}">${poSvg(k)}${l} · ${cont[k]}</i>`).join('')}</div>`;
@@ -6077,7 +6110,7 @@ $('o-list').addEventListener('click',e=>{const b=e.target.closest('button');if(!
 /* ---------- modo de teste e cópia de segurança ---------- */
 {let tx=false;try{tx=localStorage.getItem('cig-testb-x')==='1'}catch(e){}$('h-test').hidden=TI>=0||tx;$('h-test-x').onclick=()=>{$('h-test').hidden=true;try{localStorage.setItem('cig-testb-x','1')}catch(e){}}}
 /* ---------- atualização automática ---------- */
-const APP_V='20261223203601';
+const APP_V='20261225234338';
 async function checkUpd(){
   if(APP_V==='dev'||!/^https?:/.test(location.protocol))return;
   try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const {v}=await r.json();
@@ -6180,21 +6213,33 @@ $('pvp-x').onclick=pvPlayFecha;
 
 /* ---------- curtidas, visualizações e comentários da Palavra da semana (19/12/2026) ----------
    Firestore: palavras/{id}/curtidas/{uid}, palavras/{id}/vistas/{uid}, palavras/{id}/comentarios/{cid}.
-   Se as regras ainda não foram coladas no console, a barra fica escondida. */
-const PVS={id:null,ok:false,lk:[],vw:0,cm:[],busy:false,at:0,cl:{},cok:false,av:{},rp:null,uh:{}};
+   Se as regras ainda não foram coladas no console, a barra fica escondida.
+   Economia de leituras (25/12/2026): o plano gratuito dá 50 mil leituras por dia ao app inteiro e cada documento devolvido conta uma. Por isso a barra só pede as
+   contagens (pvConta, uma leitura cada, por mais gente que haja), e os comentários só são buscados com a janela aberta (cmOk). nc é o total no banco e orf, as
+   respostas que ficaram sem o comentário principal, que não aparecem. */
+const PVS={id:null,ok:false,eu:false,nl:0,vw:0,nc:0,orf:0,cm:[],cmOk:false,busy:false,at:0,cl:{},cok:false,av:{},rp:null,uh:{}};
 const pvCol=(id,c)=>{const F=FB();return F.collection(F.fs,'palavras',id,c)};
 const pvMe=()=>fbUser&&!fbUser.isAnonymous?fbUser.uid:null;
-function pvTroca(id){if(PVS.id===id)return;PVS.id=id;PVS.lk=[];PVS.vw=0;PVS.cm=[];PVS.cl={};PVS.at=0}
-async function pvSoLoad(id,force){const F=FB();if(!F||!fbUser){clearTimeout(pvSoLoad.t);pvSoLoad.t=setTimeout(()=>pvSoLoad(id,force),3000);return}
+function pvTroca(id){if(PVS.id===id)return;Object.assign(PVS,{id,eu:false,nl:0,vw:0,nc:0,orf:+clLs('cig-pvo-'+id)||0,cm:[],cmOk:false,cmEr:false,cl:{},at:0})}
+const pvJan=()=>$('pvc-sh').classList.contains('on');
+/* sem conexão: tenta de novo a cada 30 s, enquanto o vídeo continuar na tela */
+function pvTenta(id){clearTimeout(pvSoLoad.r);pvSoLoad.r=setTimeout(()=>{if(document.hidden)return pvTenta(id);if((pvAtual||'').split(':')[0]===id||rcCur===id||(pvJan()&&PVS.id===id))pvSoLoad(id,true)},30000)}
+async function pvConta(id,k){const F=FB(),q=pvCol(id,k);if(F.count){const s=await wt(F.count(q),10000);return s?s.data().count:null}const s=await wt(F.getDocs(q),10000);return s?s.docs.length:null}
+/* guarda quantas respostas ficaram sem o comentário principal, para a barra contar igual à janela */
+function pvOrf(){if(!PVS.cmOk)return;PVS.nc=PVS.cm.length;const o=PVS.nc-pvVis().length;if(o!==(+clLs('cig-pvo-'+PVS.id)||0))clLs('cig-pvo-'+PVS.id,o);PVS.orf=o}
+/* espera a conta Google (23/12/2026): na tela de entrada a sessão ainda é sem conta, e a barra ficava escondida até reabrir o app se a leitura fosse recusada */
+async function pvSoLoad(id,force){const F=FB();if(!F||!fbUser||fbUser.isAnonymous){clearTimeout(pvSoLoad.t);pvSoLoad.t=setTimeout(()=>pvSoLoad(id,force),3000);return}
   /* um pedido por vez: se outro vídeo for aberto durante a busca, ele é buscado logo em seguida */
-  if(PVS.busy){if(PVS.bid!==id)PVS.prox=id;return pvSoDraw()}if(!force&&PVS.id===id&&Date.now()-PVS.at<60000)return pvSoDraw();PVS.busy=true;PVS.bid=id;
-  try{const [a,b,c]=await Promise.all(['curtidas','vistas','comentarios'].map(k=>wt(F.getDocs(pvCol(id,k)),10000)));if(!a||!b||!c)throw 0;
-    PVS.id=id;PVS.ok=true;PVS.lk=a.docs.map(d=>d.id);PVS.vw=b.docs.length;PVS.cm=c.docs.map(d=>({id:d.id,...d.data()})).sort((x,y)=>(x.at||0)-(y.at||0));PVS.at=Date.now();
-    const q=await wt(F.getDocs(pvCol(id,'ccurtidas')).catch(()=>null),8000);PVS.cok=!!q;PVS.cl={};if(q)q.docs.forEach(d=>{const x=d.data(),u=d.id.slice(String(x.cid).length+1);(PVS.cl[x.cid]=PVS.cl[x.cid]||[]).push(u)});avLoad()}
-  catch(e){if(e&&e.code==='permission-denied')PVS.ok=false}
-  finally{PVS.busy=false}const px=PVS.prox;PVS.prox=null;if(px&&px!==id){pvTroca(px);return pvSoLoad(px,true)}pvSoDraw();if($('pvc-sh').classList.contains('on'))rPvc()}
+  if(PVS.busy){if(PVS.bid!==id||(pvJan()&&!PVS.bt))PVS.prox=id;return pvSoDraw()}if(!force&&PVS.id===id&&Date.now()-PVS.at<60000)return pvSoDraw();PVS.busy=true;PVS.bid=id;PVS.bt=pvJan();clearTimeout(pvSoLoad.r);
+  try{const [nl,vw,eu,c]=await Promise.all([pvConta(id,'curtidas'),pvConta(id,'vistas'),wt(F.getDoc(F.doc(F.fs,'palavras',id,'curtidas',fbUser.uid)),10000),PVS.bt?wt(F.getDocs(pvCol(id,'comentarios')),10000):pvConta(id,'comentarios')]);if(nl===null||vw===null||!eu||c===null)throw 0;
+    pvTroca(id);PVS.ok=true;PVS.fal=0;PVS.nl=nl;PVS.vw=vw;PVS.eu=eu.exists();PVS.at=Date.now();
+    if(!PVS.bt){pvOrf();PVS.nc=c;if(PVS.cm.length!==c)PVS.cmOk=false}
+    else{const q=await wt(F.getDocs(pvCol(id,'ccurtidas')).catch(()=>null),8000);
+      if(PVS.id===id){PVS.cm=c.docs.map(d=>({id:d.id,...d.data()})).sort((x,y)=>(x.at||0)-(y.at||0));PVS.cmOk=true;PVS.cmEr=false;pvOrf();PVS.cok=!!q;PVS.cl={};if(q)q.docs.forEach(d=>{const x=d.data(),u=d.id.slice(String(x.cid).length+1);(PVS.cl[x.cid]=PVS.cl[x.cid]||[]).push(u)});avLoad()}}}
+  catch(e){if(e&&e.code==='permission-denied')PVS.ok=false;else if((PVS.fal=(PVS.fal||0)+1)<20)pvTenta(id);if(PVS.id===id&&PVS.bt&&!PVS.cmOk)PVS.cmEr=true}
+  finally{PVS.busy=false}const px=PVS.prox;PVS.prox=null;if(px&&(px!==id||(!PVS.bt&&pvJan()))){pvTroca(px);return pvSoLoad(px,true)}pvSoDraw();if(pvJan())rPvc()}
 const nfmt=n=>n.toLocaleString('pt-BR');
-function pvBarH(){const me=pvMe(),eu=me&&PVS.lk.includes(me),nl=PVS.lk.length,nc=pvVis().length;
+function pvBarH(){const eu=PVS.eu,nl=PVS.nl,nc=PVS.cmOk?pvVis().length:Math.max(0,PVS.nc-PVS.orf);
   return `<button class="pvs-b${eu?' on':''}" data-pvs="lk" aria-pressed="${!!eu}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-7.5-10.3A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.6c0 5.7-7.5 10.3-7.5 10.3z"/></svg><span>${nl?nfmt(nl):'Curtir'}</span></button><button class="pvs-b" data-pvs="cm" aria-label="Comentários"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg><span>${nc?nfmt(nc):'Comentar'}</span></button><span class="pvs-v"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span>${nfmt(PVS.vw)} ${PVS.vw===1?'visualização':'visualizações'}</span></span>`}
 function pvSoDraw(){rcSoDraw();const el=$('pvso');if(!el)return;if(!PVS.ok||!pvAtual||PVS.id!==pvAtual.split(':')[0]){el.hidden=true;return}
   el.innerHTML=pvBarH();
@@ -6202,9 +6247,9 @@ function pvSoDraw(){rcSoDraw();const el=$('pvso');if(!el)return;if(!PVS.ok||!pvA
 async function pvVista(id){const F=FB(),me=fbUser&&fbUser.uid;if(!F||!me)return;const k='cig-pvv-'+id;try{if(localStorage.getItem(k))return}catch(e){}
   try{await F.setDoc(F.doc(F.fs,'palavras',id,'vistas',me),{at:Date.now()});try{localStorage.setItem(k,'1')}catch(e){}if(PVS.id===id){PVS.vw++;pvSoDraw()}}catch(e){if(e&&e.code==='permission-denied'){try{localStorage.setItem(k,'1')}catch(er){}}}}
 async function pvLike(){const F=FB(),me=pvMe(),id=PVS.id;if(!F||!id)return;if(!me)return toast('Entre com sua conta Google para curtir.');
-  const eu=PVS.lk.includes(me);PVS.lk=eu?PVS.lk.filter(x=>x!==me):[...PVS.lk,me];pvSoDraw();
+  const eu=PVS.eu,poe=v=>{if(PVS.id!==id||PVS.eu===v)return;PVS.eu=v;PVS.nl=Math.max(0,PVS.nl+(v?1:-1));pvSoDraw()};poe(!eu);
   try{const d=F.doc(F.fs,'palavras',id,'curtidas',me);if(eu)await F.deleteDoc(d);else await F.setDoc(d,{at:Date.now()})}
-  catch(e){PVS.lk=eu?[...PVS.lk,me]:PVS.lk.filter(x=>x!==me);pvSoDraw();toast('Não foi possível curtir agora.')}}
+  catch(e){poe(eu);toast('Não foi possível curtir agora.')}}
 const pvNome=()=>{const a=String(S.prof.name||'').trim(),f=String(S.prof.full||'').trim();return (a||f.split(/\s+/)[0]||'').slice(0,30)};
 /* comentários (20/12/2026, pedidos do Roger): respostas em vários níveis (pai = comentário respondido, raiz = comentário principal),
    curtidas, foto de perfil automática (com opção de desligar) e notificações de curtida e resposta no sininho */
@@ -6219,8 +6264,11 @@ const pvU=c=>c.user||PVS.uh[c.uid]||'';
 async function uhLoad(){const F=FB();if(!F||!F.query||!F.where)return;const us=[...new Set(PVS.cm.filter(c=>!c.user&&c.uid).map(c=>c.uid).filter(u=>!(u in PVS.uh)))];if(!us.length)return;
   await Promise.all(us.map(async u=>{try{const q=await wt(F.getDocs(F.query(F.collection(F.fs,'usuarios'),F.where('uid','==',u))),8000);if(!q)return;const d=q.docs.map(x=>({id:x.id,at:(x.data()||{}).at||0})).sort((a,b)=>b.at-a.at)[0];PVS.uh[u]=d?d.id:null}catch(e){PVS.uh[u]=null}}));
   if($('pvc-sh').classList.contains('on'))rPvc()}
-async function avLoad(extra){uhLoad();const F=FB();if(!F||!F.getDoc)return;const us=[...new Set([...PVS.cm.map(c=>c.uid),...(extra||[])].filter(u=>u&&!(u in PVS.av)))];if(!us.length)return;
-  await Promise.all(us.map(async u=>{try{const d=await wt(F.getDoc(F.doc(F.fs,'avatares',u)),8000);PVS.av[u]=d&&d.exists()?(d.data().foto||null):null}catch(e){PVS.av[u]=null}}));
+/* fotos de quem comenta ou curte: guardadas por 24 h no aparelho (cig-avf), para não buscar as mesmas a cada abertura */
+const AVD=(()=>{try{const o=JSON.parse(localStorage.getItem('cig-avf')||'{}'),l=Date.now()-864e5;Object.keys(o).forEach(u=>{if(!Array.isArray(o[u])||!(o[u][1]>l))delete o[u]});return o}catch(e){return {}}})();
+function avGuarda(L){L.forEach(([u,f])=>AVD[u]=[f,Date.now()]);const K=Object.keys(AVD).sort((a,b)=>AVD[b][1]-AVD[a][1]);K.slice(80).forEach(u=>delete AVD[u]);try{localStorage.setItem('cig-avf',JSON.stringify(AVD))}catch(e){}}
+async function avLoad(extra){uhLoad();const F=FB();if(!F||!F.getDoc)return;const us=[...new Set([...PVS.cm.map(c=>c.uid),...(extra||[])].filter(u=>u&&!(u in PVS.av)))];if(!us.length)return;const nov=[];
+  await Promise.all(us.map(async u=>{if(AVD[u]&&u!==pvMe()){PVS.av[u]=AVD[u][0];return}try{const d=await wt(F.getDoc(F.doc(F.fs,'avatares',u)),8000);PVS.av[u]=d&&d.exists()?(d.data().foto||null):null;if(d)nov.push([u,PVS.av[u]])}catch(e){PVS.av[u]=null}}));if(nov.length)avGuarda(nov);
   if($('pvc-sh').classList.contains('on'))rPvc();if(curV==='nov'&&nvTab==='av')rNovL();if(curV==='admsg')document.querySelectorAll('#mg-list .mg-i').forEach(c=>{const r=mgRows.find(x=>x.id===c.querySelector('[data-mgo]').dataset.mgo),h=c.querySelector('.mg-av'),f=r&&PVS.av[r.uid];if(avOk(f)&&h.firstElementChild.tagName==='SPAN')h.firstElementChild.outerHTML=avHtml(r)})}
 /* foto automática: só fica de fora quem desligar a opção (cig-pvc-foto = '0') */
 const avPref=()=>'1';
@@ -6240,20 +6288,23 @@ function rPvc(){const B=$('pvc-b'),me=pvMe(),p=vidAch(PVS.id),ehR=vidEhRec(PVS.i
     const acoes=`${PVS.cok?`<button class="pvc-lk${eu?' on':''}" data-pvl="${esc(c.id)}" aria-pressed="${!!eu}" aria-label="Curtir">${SVG_LK}${L.length?`<span>${nfmt(L.length)}</span>`:''}</button>`:''}${pode?`<button data-pvp="${esc(c.id)}">Responder</button>`:''}${meu||isAdm?`<button data-pvd="${esc(c.id)}">Apagar</button>`:''}${!meu&&!modSilT()?`<button data-pvr="${esc(c.id)}">Denunciar</button>`:''}`;
     const sub=rp?fRp(c):`${fRp(c)}${(R[c.id]||[]).length?`<div class="pvc-rs">${R[c.id].map(x=>it(x,true)).join('')}</div>`:''}`;
     return `<div class="pvc-it${rp?' rp':''}" id="pvc-${esc(c.id)}"><div class="pvc-av">${avHtml(c)}</div><div class="pvc-bd"><div class="pvc-h"><span class="pvc-who"><b>${esc(c.nome||'Participante')}</b>${pvU(c)?`<i class="pvc-u">${uhTag(pvU(c))}</i>`:''}</span><span>${esc(quando(c.at))}</span></div><p>${pai&&!/@[a-z0-9_]/.test(c.texto||'')?`<span class="pvc-at">@${esc(pvU(pai)||pai.nome||'Participante')}</span> `:''}${pvMen(c.texto)}</p><div class="pvc-a">${acoes}</div>${sub}</div></div>`};
-  const tops=V.filter(c=>!c.pai),lista=tops.length?tops.map(c=>it(c,false)).join(''):'<div class="fk-v"><b>Ainda não há comentários</b><span>Seja o primeiro a comentar.</span></div>';
+  const tops=V.filter(c=>!c.pai),lista=tops.length?tops.map(c=>it(c,false)).join(''):PVS.cmOk?'<div class="fk-v"><b>Ainda não há comentários</b><span>Seja o primeiro a comentar.</span></div>':PVS.cmEr?'<div class="fk-v"><b>Sem conexão</b><span>Não foi possível buscar os comentários agora.</span><button class="btn fs-m" type="button" data-pvre="1">Tentar de novo</button></div>':'<div class="fk-v" aria-busy="true"><b>Buscando os comentários…</b></div>';
   const form=!me?'<p class="lbl">Entre com sua conta Google para comentar.</p>':modSilC()?modNota('com'):!temNome?'<p class="lbl">Para comentar, informe seu nome completo em Perfil › Editar perfil.</p>':!S.prof.user?'<p class="lbl">Para comentar, escolha seu nome de usuário (@) em Perfil › Editar perfil.</p>':`<div class="pvc-f"><textarea id="pvc-t" maxlength="300" rows="3" placeholder="Escreva um comentário sobre ${ehR?'as recomendações':'a palavra'}"></textarea><div class="pvc-fr"><span class="lbl" id="pvc-n">0/300</span><button class="btn hot" id="pvc-go">Comentar</button></div></div><p class="lbl fk-q">Todos que usam o app veem o comentário, com o seu apelido e o seu nome de usuário${S.prof.photo?", e a sua foto":""}.</p><details class="fk-r"><summary>Ver as regras</summary><p class="lbl pvc-rg">Comentários e respostas aparecem para todos que usam o app, com o seu apelido (${esc(pvNome()||'seu primeiro nome')}), o seu @${esc(S.prof.user||'')}${S.prof.photo?' e a sua foto de perfil':''}. Quem recebe curtida ou resposta é avisado no sininho. Seja respeitoso e não compartilhe dados pessoais, como telefone ou endereço. O criador do app pode apagar comentários e respostas.</p></details>`;
-  const keep=$('pvc-t')?$('pvc-t').value:'',keepR=$('pvc-rt')?$('pvc-rt').value:'';
+  const keep=$('pvc-t')?$('pvc-t').value:'',keepR=$('pvc-rt')?$('pvc-rt').value:'',fc=/^pvc-r?t$/.test((document.activeElement||{}).id||'')?[document.activeElement.id,document.activeElement.selectionStart]:null;
   B.innerHTML=`${p?`<p class="fk-t">${esc(vidSub(p))}</p>`:''}<div class="pvc-l">${lista}</div>${form}`;
   const t=$('pvc-t');if(t){t.value=keep;t.oninput=()=>{$('pvc-n').textContent=t.value.length+'/300'};t.oninput()}
   const rt=$('pvc-rt');if(rt&&keepR)rt.value=keepR;
+  /* os comentários chegaram com a pessoa já escrevendo: continua no mesmo campo */
+  if(fc&&$(fc[0])){$(fc[0]).focus({preventScroll:true});$(fc[0]).setSelectionRange(fc[1],fc[1])}
   if(PVS.alvo){const el=$('pvc-'+PVS.alvo);if(el){PVS.alvo=null;el.classList.add('pvc-new');setTimeout(()=>el.scrollIntoView({block:'center',behavior:'smooth'}),80)}}}
 async function pvComenta(pai){const F=FB(),me=pvMe(),t=$(pai?'pvc-rt':'pvc-t'),x=(t&&t.value||'').trim();if(!F||!me||!PVS.id)return;if(!S.prof.user)return toast('Escolha seu nome de usuário (@) no Perfil para comentar.');if(x.length<2)return toast(pai?'Escreva a resposta antes de enviar.':'Escreva o comentário antes de enviar.');
   const alvo=pai?PVS.cm.find(c=>c.id===pai):null;if(pai&&!alvo)return toast('Este comentário não existe mais.');
   const b=$(pai?'pvc-rgo':'pvc-go');if(b)b.disabled=true;const d={uid:me,nome:pvNome()||'Participante',texto:x.slice(0,300),at:Date.now()};if(S.prof.user)d.user=S.prof.user;if(pai){d.pai=pai;d.raiz=cRaiz(alvo)||alvo.id}
   avSync();
-  try{const ref=F.doc(pvCol(PVS.id,'comentarios'));const ok=await Promise.race([F.setDoc(ref,d).then(()=>true),new Promise(r=>setTimeout(()=>r(false),12000))]);if(!ok)throw 0;PVS.cm=[...PVS.cm,{id:ref.id,...d}];
-    if(t)t.value='';if(pai)PVS.rp=null;PVS.alvo=ref.id;rPvc();pvSoDraw();SOM.play('envio');toast(pai?'Resposta publicada':'Comentário publicado');
-    if(alvo&&alvo.uid&&alvo.uid!==me)ntEnvia(alvo.uid,'r_'+ref.id,{tipo:'resposta',cid:alvo.id,rid:ref.id,trecho:x.slice(0,90)})}
+  const vid=PVS.id,feito=ref=>{toast(pai?'Resposta publicada':'Comentário publicado');if(PVS.id!==vid)return;if(!PVS.cm.some(c=>c.id===ref.id)){PVS.cm=[...PVS.cm,{id:ref.id,...d}];if(PVS.cmOk)pvOrf();else PVS.nc++}
+    const c=$(pai?'pvc-rt':'pvc-t');if(c&&c.value.trim()===x)c.value='';if(pai&&PVS.rp===pai)PVS.rp=null;PVS.alvo=ref.id;rPvc();pvSoDraw();SOM.play('envio');
+    if(alvo&&alvo.uid&&alvo.uid!==me)ntEnvia(alvo.uid,'r_'+ref.id,{tipo:'resposta',cid:alvo.id,rid:ref.id,trecho:x.slice(0,90)})};
+  try{const e=await enviaUma('cm'+(pai||''),pvCol(vid,'comentarios'),vid+'|'+x,d,feito);if(e.r!=='ok')throw 0;feito(e.ref)}
   catch(e){if(b)b.disabled=false;toast(pai?'Não foi possível responder agora. Tente de novo.':'Não foi possível comentar agora. Tente de novo.')}}
 async function pvcLike(cid){const F=FB(),me=pvMe(),id=PVS.id;if(!F||!id)return;if(!me)return toast('Entre com sua conta Google para curtir.');if(modBlq())return;
   const L=PVS.cl[cid]||[],eu=L.includes(me),c=PVS.cm.find(z=>z.id===cid);PVS.cl[cid]=eu?L.filter(x=>x!==me):[...L,me];rPvc();
@@ -6265,8 +6316,10 @@ async function pvcLike(cid){const F=FB(),me=pvMe(),id=PVS.id;if(!F||!id)return;i
 async function ntEnvia(para,nid,x){const F=FB(),me=pvMe();if(!F||!me||para===me)return;try{await F.setDoc(F.doc(F.fs,'notificacoes',para,'itens',nid),{...x,de:me,nome:pvNome()||'Participante',pid:String(PVS.id),at:Date.now()})}catch(e){}}
 var NT=(()=>{try{const a=JSON.parse(localStorage.getItem('cig-nt')||'[]');return Array.isArray(a)?a:[]}catch(e){return []}})();
 async function ntFetch(){const F=FB();if(!F||!fbUser){clearTimeout(ntFetch.t);ntFetch.t=setTimeout(ntFetch,5000);return}const me=pvMe();if(!me){NT=[];return}
-  try{const q=await wt(F.getDocs(F.collection(F.fs,'notificacoes',me,'itens')),10000);if(!q)return;const lim=Date.now()-30*864e5,antes=ntNovas().length;
-    NT=q.docs.map(d=>({id:'nt-'+d.id,did:d.id,...d.data()})).filter(n=>{if((n.at||0)<lim){F.deleteDoc(F.doc(F.fs,'notificacoes',me,'itens',n.did)).catch(()=>{});return false}return true}).sort((a,b)=>(b.at||0)-(a.at||0));
+  /* busca completa a cada 6 h (é ela que tira as curtidas desfeitas); entre uma e outra, só o que chegou, com 10 minutos de folga para relógios diferentes. cig-nt-f = conta|completa|última */
+  const c=F.collection(F.fs,'notificacoes',me,'itens'),g=(clLs('cig-nt-f')||'').split('|'),ag=Date.now(),tudo=!F.query||!F.where||g[0]!==me||!(ag-g[1]<216e5)||!(ag-g[2]<216e5);
+  try{const q=await wt(F.getDocs(tudo?c:F.query(c,F.where('at','>',Math.min(g[2]-6e5,Math.max(0,...NT.map(n=>n.at||0)))))),10000);if(!q)return;const lim=Date.now()-30*864e5,antes=ntNovas().length,nv0=q.docs.map(d=>({id:'nt-'+d.id,did:d.id,...d.data()})),ids=new Set(nv0.map(n=>n.id));clLs('cig-nt-f',me+'|'+(tudo?ag:g[1])+'|'+ag);
+    NT=(tudo?nv0:[...NT.filter(n=>!ids.has(n.id)),...nv0]).filter(n=>{if((n.at||0)<lim){F.deleteDoc(F.doc(F.fs,'notificacoes',me,'itens',n.did)).catch(()=>{});return false}return true}).sort((a,b)=>(b.at||0)-(a.at||0));
     try{localStorage.setItem('cig-nt',JSON.stringify(NT.slice(0,60)))}catch(e){}
     const nv=ntNovas();if(nv.length>antes&&ntFetch.ok&&curV!=='nov'){const n=nv[0];toast(n.tipo==='resposta'?`${n.nome} respondeu seu comentário`:`${n.nome} curtiu seu comentário`)}ntFetch.ok=1;
     avLoad(NT.map(n=>n.de));nvBadge();if(curV==='nov'&&nvTab==='av')rNovL()}catch(e){}}
@@ -6282,17 +6335,18 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)ntFetch()}
 
 $('pvc-x').onclick=()=>$('pvc-sh').classList.remove('on');
 document.addEventListener('click',e=>{const s=e.target.closest('#pvso [data-pvs],#rcso [data-pvs]');if(s){if(s.dataset.pvs==='lk')pvLike();else{rPvc();$('pvc-sh').classList.add('on');$('pvc-sh').scrollTop=0;pvSoLoad(PVS.id,true)}return}
+  if(e.target.closest('[data-pvre]')){PVS.cmEr=false;rPvc();return pvSoLoad(PVS.id,true)}
   if(e.target.id==='pvc-go')return pvComenta();
   if(e.target.id==='pvc-rgo')return pvComenta(e.target.dataset.pai);
   const lk=e.target.closest('#pvc-b [data-pvl]');if(lk)return pvcLike(lk.dataset.pvl);
   const rpb=e.target.closest('#pvc-b [data-pvp]');if(rpb){if($('pvc-rt'))$('pvc-rt').value='';PVS.rp=rpb.dataset.pvp;rPvc();const rt=$('pvc-rt'),al=PVS.cm.find(c=>c.id===PVS.rp);if(rt){if(al&&pvU(al)&&al.uid!==pvMe())rt.value='@'+pvU(al)+' ';rt.focus();rt.setSelectionRange(rt.value.length,rt.value.length);rt.scrollIntoView({block:'center',behavior:'smooth'})}return}
   if(e.target.closest('#pvc-b [data-pvpx]')){PVS.rp=null;return rPvc()}
-  const d=e.target.closest('#pvc-b [data-pvd]');if(d){const id=d.dataset.pvd,c0=PVS.cm.find(c=>c.id===id)||{},fil=PVS.cm.filter(c=>!c0.pai&&cRaiz(c)===id),rp=!!c0.pai;return modal('cf_coment',rp?'Apagar esta resposta?':'Apagar este comentário?',rp?'Ela sai para todos que usam o app.':fil.length?`Ele sai para todos que usam o app, e ${fil.length===1?'a resposta também deixa':'as '+fil.length+' respostas também deixam'} de aparecer.`:'Ele sai para todos que usam o app.','Apagar',async()=>{const F=FB();try{await F.deleteDoc(F.doc(F.fs,'palavras',PVS.id,'comentarios',id));if(isAdm)for(const f of fil){try{await F.deleteDoc(F.doc(F.fs,'palavras',PVS.id,'comentarios',f.id))}catch(er){}}PVS.cm=PVS.cm.filter(c=>c.id!==id&&(!isAdm||!fil.includes(c)));rPvc();pvSoDraw();toast(rp?'Resposta apagada':'Comentário apagado')}catch(er){toast('Não foi possível apagar.')}},true)}
+  const d=e.target.closest('#pvc-b [data-pvd]');if(d){const id=d.dataset.pvd,c0=PVS.cm.find(c=>c.id===id)||{},fil=PVS.cm.filter(c=>!c0.pai&&cRaiz(c)===id),rp=!!c0.pai;return modal('cf_coment',rp?'Apagar esta resposta?':'Apagar este comentário?',rp?'Ela sai para todos que usam o app.':fil.length?`Ele sai para todos que usam o app, e ${fil.length===1?'a resposta também deixa':'as '+fil.length+' respostas também deixam'} de aparecer.`:'Ele sai para todos que usam o app.','Apagar',async()=>{const F=FB();try{await F.deleteDoc(F.doc(F.fs,'palavras',PVS.id,'comentarios',id));if(isAdm)for(const f of fil){try{await F.deleteDoc(F.doc(F.fs,'palavras',PVS.id,'comentarios',f.id))}catch(er){}}PVS.cm=PVS.cm.filter(c=>c.id!==id&&(!isAdm||!fil.includes(c)));pvOrf();rPvc();pvSoDraw();toast(rp?'Resposta apagada':'Comentário apagado')}catch(er){toast('Não foi possível apagar.')}},true)}
   const r=e.target.closest('#pvc-b [data-pvr]');if(r){const c=PVS.cm.find(z=>z.id===r.dataset.pvr);if(!c)return;const F=FB(),full=String(S.prof.full||'').trim();
     if(!fbUser||full.split(/\s+/).length<2)return toast('Para denunciar, informe seu nome completo em Perfil › Editar perfil.');
     return modal('cf_denuncia','Denunciar este comentário?','O suporte do Connect in God recebe a denúncia e decide o que fazer: apagar o comentário, silenciar ou bloquear quem escreveu.','Denunciar',async()=>{const base={uid:fbUser.uid,nome:full.slice(0,60),apelido:String(S.prof.name||'').trim().slice(0,30),at:Date.now(),aparelho:aparelhoNm(),versao:String(APP_V).slice(0,20),status:'nova'};
       const d={...base,tipo:'denuncia',texto:`${c.pai?'Resposta':'Comentário'} de ${c.nome||'Participante'} ${vidEhRec(PVS.id)?'nas Recomendações de livros':'na Palavra da semana'}: "${String(c.texto||'').slice(0,300)}"`.slice(0,1500),ref:{pid:String(PVS.id),cid:String(c.id),autor:String(c.uid||''),nome:String(c.nome||'').slice(0,30)}};
-      try{await F.setDoc(F.doc(F.collection(F.fs,'feedback')),d);toast('Denúncia enviada. Obrigado.')}catch(er){
+      {const e=await enviaUma('dn'+c.id,F.collection(F.fs,'feedback'),String(c.id),d,()=>toast('Denúncia enviada. Obrigado.'));if(e.r==='ok')return toast('Denúncia enviada. Obrigado.');if(e.r!=='regra')return toast('Sem conexão para enviar a denúncia. Verifique a internet e tente de novo.');
         /* sem as regras novas: manda no formato antigo */
         try{await F.setDoc(F.doc(F.collection(F.fs,'feedback')),{...base,tipo:'problema',texto:`Denúncia de comentário ${vidEhRec(PVS.id)?'nas Recomendações de livros':'na Palavra da semana'} (${PVS.id}). Autor: ${c.nome||'?'} (uid ${c.uid}). Comentário: "${String(c.texto||'').slice(0,300)}"`.slice(0,1500)});toast('Denúncia enviada. Obrigado.')}catch(e2){toast('Não foi possível enviar a denúncia agora.')}}},true)}});
 document.addEventListener('click',e=>{if(e.target.closest('#pv-rever')){pvAberto=true;rPalavra()}});
@@ -6370,12 +6424,12 @@ function viraAno(){try{reset27();ajInit()}catch(e){}}
 function reset27(){
   try{pregUne()}catch(e){}
   if(TI<0||S.r27)return false;
-  const pre=S.days.some(d=>d<'2027-01-01');S.r27=true;
-  if(pre){S.read=[];S.days=S.days.filter(d=>d>='2027-01-01');S.best=0;S.catchN=0;S.skip=0}
+  const pre=S.days.some(d=>d<'2027-01-01'),V=((S.vira||{}).L||[]).filter(i=>i<=TI),VD=V.length?S.vira.d:'';S.r27=true;delete S.vira;
+  if(pre){S.read=V;S.days=[...new Set([...S.days.filter(d=>d>='2027-01-01'),...(VD?[VD]:[])])].sort();S.best=VD?1:0;S.catchN=0;S.skip=0}
   const xa=xpTot();S.xp0=xpLista();Object.keys(S.xp0).forEach(k=>S.xp0[k]=S.xp0[k].map(String));try{localStorage.removeItem('cig-lv')}catch(e){}
-  S.vd={n:VD_MAX,m:VD_M,uso:null,rec:null,hj:null,usos:[]};S.retro={};S.ilv=[];S.ilDest=null;
+  S.vd={n:VD_MAX,m:VD_M,uso:null,rec:null,hj:pre&&VD===todayS?{d:VD,dias:V,n:0}:null,usos:[]};S.retro={};S.ilv=[];S.ilDest=null;
   S.pv=(S.pv||[]).filter(x=>x.at>='2027-01-01');const nc=(S.cartas||[]).length;S.cartas=(S.cartas||[]).filter(c=>c.escrita>='2027-01-01');if(S.cartas.length!==nc)save('cartas',100);
-  save('progress',100);return pre||xa>0;
+  save('progress',100);const z=pre||xa>0;if(z)avP('z',1);return z;
 }
 const temDados=()=>S.read.length+S.books.length+S.sermons.length+S.preg.length+S.jej.length+S.goals.length+Object.keys(S.notes).length>0;
 const mesK=()=>'cig-bk-'+todayS.slice(0,7);
@@ -6473,8 +6527,12 @@ async function boot(){
   booted=true;setMode();render();fbStart();pushMem();
   gateNext=()=>{
   if(isPainel()){$('modal').classList.remove('on');show('adm');return}
-  if(zerou){try{localStorage.setItem('cig-msg-'+todayS,'1')}catch(e){}const N=nm();modal('inicio',`O plano de 2027 começou${N?', '+N:''}!`,'As leituras e o XP do período de teste foram zerados, e todos começam juntos. Suas anotações, seus livros e o resto continuam guardados. Agora é para valer: um encontro diário com Deus, de uns 15 minutos. Toque em "Ler agora" para começar.','Começar minha jornada',()=>{if(!tourVisto())boasVindas()})}
-  else if(ajNovo&&ajOn()&&!clRest)ajAviso(()=>greet());
+  /* o celular perdeu os dados guardados, mas a conta Google continua conectada (23/12/2026): traz o backup antes de pedir o cadastro de novo */
+  const u0=clUser();if(u0&&!gtDados()&&!clOn()&&!clLs('cig-cloud-no')){clSet(true);toast('Buscando os dados da sua conta…');clRestore(u0,'auto').catch(()=>'erro').then(r=>{if(r==='erro'){clFail=true;setTimeout(clConfere,30000)}else if(r!==true)clPush();segue()});return}
+  segue()};
+  const segue=()=>{
+  if(zerou||avP('z')){try{localStorage.setItem('cig-msg-'+todayS,'1')}catch(e){}const N=nm();modal('inicio',`O plano de 2027 começou${N?', '+N:''}!`,'As leituras e o XP do período de teste foram zerados, e todos começam juntos. Suas anotações, seus livros e o resto continuam guardados. Agora é para valer: um encontro diário com Deus, de uns 15 minutos. Toque em "Ler agora" para começar.','Começar minha jornada',()=>{avP('z',null);if(!tourVisto())boasVindas()})}
+  else if((ajNovo||avP('aj'))&&ajOn()&&!clRest)ajAviso(()=>{avP('aj',null);greet()});
   else greet();
   /* aviso da retrospectiva agora é o card na tela Hoje (dias 1 a 3) */
   if(!$('modal').classList.contains('on'))bkPrompt();
@@ -6489,7 +6547,7 @@ const V='10.12.2',B='https://www.gstatic.com/firebasejs/'+V+'/';
 try{
 const [{initializeApp},A,S]=await Promise.all([import(B+'firebase-app.js'),import(B+'firebase-auth.js'),import(B+'firebase-firestore.js')]);
 const app=initializeApp({apiKey:"AIzaSyAr4qfb-Owmao72N8SqOMleUtSluBtsHOM",authDomain:"connect-in-god.firebaseapp.com",projectId:"connect-in-god",storageBucket:"connect-in-god.firebasestorage.app",messagingSenderId:"8444770813",appId:"1:8444770813:web:48a2e592076ba9ed05c194"});
-window.FBX={auth:A.getAuth(app),fs:S.getFirestore(app),onAuthStateChanged:A.onAuthStateChanged,signInAnonymously:A.signInAnonymously,signInWithPopup:A.signInWithPopup,linkWithPopup:A.linkWithPopup,signInWithCredential:A.signInWithCredential,signOut:A.signOut,GoogleAuthProvider:A.GoogleAuthProvider,doc:S.doc,getDoc:S.getDoc,setDoc:S.setDoc,deleteDoc:S.deleteDoc,getDocs:S.getDocs,collection:S.collection,query:S.query,where:S.where};
+window.FBX={auth:A.getAuth(app),fs:S.getFirestore(app),onAuthStateChanged:A.onAuthStateChanged,signInAnonymously:A.signInAnonymously,signInWithPopup:A.signInWithPopup,linkWithPopup:A.linkWithPopup,signInWithCredential:A.signInWithCredential,signOut:A.signOut,GoogleAuthProvider:A.GoogleAuthProvider,doc:S.doc,getDoc:S.getDoc,setDoc:S.setDoc,deleteDoc:S.deleteDoc,getDocs:S.getDocsFromServer,count:S.getCountFromServer,collection:S.collection,query:S.query,where:S.where};
 window.dispatchEvent(new Event('fbx'));
 }catch(e){console.warn('firebase',e)}
 </script>
@@ -7550,6 +7608,8 @@ html.kb .modal.on .mbox.pn{height:calc(var(--vh) - 8px);overflow:hidden}html.kb 
 /* 23/12/2026: espaço entre os botões de moderação e os de responder (ficavam colados) e entre os comentários e o aviso de silêncio */
 .adm-sep+.mgr{margin-top:14px}#pvc-b .mdn{margin-top:14px}
 .tp textarea{resize:none;overflow:hidden}
+.prg h2,.prg-tp{overflow-wrap:anywhere}
+.fk-v .fs-m{display:block;width:auto;margin:16px auto 0;padding-left:26px;padding-right:26px}
 </style>
 </body>
 </html>

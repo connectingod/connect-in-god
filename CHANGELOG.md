@@ -2,6 +2,21 @@
 
 Registro das mudanças já publicadas, por data. O guia de trabalho fica em `CLAUDE.md`; aqui fica o que já foi feito, para consulta. Cada nova publicação com mudança visível acrescenta uma entrada aqui e um item em `NOVIDADES` no index.html.
 
+## Atualização de 25/12/2026 (revisão geral, segunda parte), sem mudança no Firestore
+
+- **Virada do ano:** a janela que explica por que as leituras e o XP zeraram se perdia quando o app se atualizava sozinho na abertura (1,5 s depois de abrir) ou era fechado antes de ela aparecer. O mesmo valia para o aviso de plano ajustado e o de sequência recomeçada. Agora ficam guardados até a pessoa fechar a janela.
+- **Noite de 31/12:** a leitura aberta antes da meia-noite e concluída depois era zerada junto com as de dezembro. Agora vale como o dia 1 de 2027.
+- **Uso do banco:** cada abertura do app baixava todas as curtidas, visualizações e comentários do vídeo, e o gasto crescia com o quadrado do número de pessoas: com umas 60 a 80 pessoas ativas por dia (estimativa, com 2 a 4 aberturas cada), o limite gratuito (50 mil leituras por dia) acabaria e o app ficaria sem servidor até a madrugada. Agora a barra pede só as contagens, os comentários vêm ao abrir a janela, as fotos ficam 24 h no aparelho e as notificações e as caixas do painel buscam só o que é novo. Medido com 200 pessoas: de 687 leituras por abertura para 11, e o número não cresce mais com o grupo.
+- **Internet fraca:** comentário, mensagem ao suporte e pedido de oração saíam repetidos quando a pessoa tentava de novo, porque a primeira tentativa ainda chegava depois. Agora sai um só, e o que chega atrasado aparece como enviado.
+- **Sem internet:** a janela de comentários dizia "Ainda não há comentários", a barra mostrava zeros e as notificações sumiam. Agora a janela diz que está sem conexão e oferece tentar de novo, e o resto continua como estava.
+- **Celular que perdeu os dados com a conta ainda conectada:** o app pedia o cadastro de novo; agora traz o backup sozinho. Depois de trazer, não comemora mais um nível que a pessoa já tinha.
+- Perfil: cada botão Salvar grava só a sua parte (um nome digitado e abandonado entrava ao salvar o batismo). Batismo não aceita data futura.
+- Barra de comentários: espera a conta Google conectar; antes, em quem acabava de entrar, podia ficar escondida até reabrir o app. Se os comentários chegam com a pessoa já escrevendo, o campo continua aberto.
+- Modo pregação: palavra muito comprida no título ou no tópico não passa mais da tela.
+- **Celular sem espaço:** quando ele recusava a gravação, o app não dizia nada e, na abertura seguinte, gravava a cópia velha por cima do backup bom. Agora avisa e, ao reabrir, traz da conta o que já tinha sido enviado. Na simulação, a versão anterior perdeu 65 itens em 300 aberturas; a nova, nenhum.
+- Testado: ensaio da noite da virada com um e dois celulares, idas e voltas entre telas, envio sem sinal e com sinal voltando, conta sem dados no celular, pessoa nova em 1º/1, 20/1 e 20/12/2027, letra da leitura no máximo em tela de 320 px, robô de toques em quatro datas e o SDK oficial do Firebase sem conexão. Falta conferir no iPhone.
+- Novidade `n20261225a`.
+
 ## Atualização de 23/12/2026 (revisão geral), sem mudança no Firestore
 
 - Pedido do Roger: testar cada função e cada aba e corrigir o que estivesse errado. Feito por partes, da de maior risco para a de menor (código, datas e dados, conta, leitura, abas, menu, Bíblia e 3D, pessoas e painel).

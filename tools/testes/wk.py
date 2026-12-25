@@ -13,7 +13,7 @@ class WK:
         pre=[] if nova else ['chroot','/opt/wk/noble']
         s.x=subprocess.Popen(['Xvfb',f':{tela}','-screen','0','1400x1400x24','-nolisten','tcp'],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL);time.sleep(1.2)
         if not nova:os.makedirs('/opt/wk/noble/tmp/.X11-unix',exist_ok=True);subprocess.run(['mount','--bind','/tmp/.X11-unix','/opt/wk/noble/tmp/.X11-unix']);subprocess.run(['mount','-t','proc','proc','/opt/wk/noble/proc'],stderr=subprocess.DEVNULL);subprocess.run(['mount','--bind','/dev','/opt/wk/noble/dev'],stderr=subprocess.DEVNULL)
-        s.d=subprocess.Popen(pre+['WebKitWebDriver',f'--port={porta}'],env=env,stdout=subprocess.DEVNULL,stderr=open(f'/tmp/wk{porta}.log','w'),preexec_fn=os.setsid);time.sleep(1.5)
+        s.d=subprocess.Popen(pre+['WebKitWebDriver',f'--port={porta}'],env=env,stdout=subprocess.DEVNULL,stderr=open(f'/tmp/wk{porta}.log','w'),preexec_fn=os.setsid);time.sleep(1.5 if nova else 8)
         r=post(B%porta+'/session',{'capabilities':{'alwaysMatch':{'webkitgtk:browserOptions':{'binary':'/usr/lib/x86_64-linux-gnu/webkit2gtk-4.1/MiniBrowser','args':['--automation']}}}})
         s.cap=r['value']['capabilities'];s.u=B%porta+'/session/'+r['value']['sessionId'];s.tam(w,h)
     def tam(s,w,h):

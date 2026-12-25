@@ -1,6 +1,6 @@
 /* Roda o código do app sem tela, com relógio e armazenamento controlados: serve para simular meses de uso em segundos. */
 const fs=require('fs'),vm=require('vm'),path=require('path');
-const RAIZ=process.env.RAIZ||path.join(__dirname,'../..');
+const RAIZ=process.env.RAIZ||'/home/claude/connect-in-god';
 const html=fs.readFileSync(RAIZ+'/index.html','utf8');
 const blocos=[...html.matchAll(/<script([^>]*)>([\s\S]*?)<\/script>/g)].filter(m=>!/src=|module/.test(m[1])).map(m=>m[2]);
 let main=blocos.sort((a,b)=>b.length-a.length)[0];
@@ -26,7 +26,7 @@ class Celular{
     Object.assign(doc,{getElementById:id=>naoTem.has(id)?null:(E[id]=E[id]||elem(id,doc)),querySelector:q=>/\.on|\[|:/.test(q)?null:(E['q '+q]=E['q '+q]||elem('?'+q,doc)),querySelectorAll:()=>[],createElement:t=>{const e=elem('',doc);e.tagName=String(t).toUpperCase();return e},createElementNS:()=>elem('',doc),createDocumentFragment:()=>elem('',doc),createTextNode:()=>({}),addEventListener:(t,f)=>{(doc._L[t]=doc._L[t]||[]).push(f)},removeEventListener:nada,dispatchEvent:()=>true,execCommand:nada,elementFromPoint:()=>null});
     doc.documentElement=elem('html',doc);doc.body=elem('body',doc);doc.head=elem('head',doc);doc.activeElement=doc.body;
     ['gate','cal-skip','blq'].forEach(i=>doc.getElementById(i).hidden=true);
-    const ls=this.ls,guarda={getItem:k=>ls.has(k)?ls.get(k):null,setItem:(k,v)=>{ls.set(String(k),String(v))},removeItem:k=>{ls.delete(k)},clear:()=>ls.clear(),key:i=>[...ls.keys()][i]??null,get length(){return ls.size}};
+    const dono=this,ls=this.ls,guarda={getItem:k=>ls.has(k)?ls.get(k):null,setItem:(k,v)=>{if(dono.cheio&&k==='cig-v1'&&ls.has(k)&&String(v).length>ls.get(k).length)throw new Error('QuotaExceededError');ls.set(String(k),String(v))},removeItem:k=>{ls.delete(k)},clear:()=>ls.clear(),key:i=>[...ls.keys()][i]??null,get length(){return ls.size}};
     const ss=new Map(),sess={getItem:k=>ss.has(k)?ss.get(k):null,setItem:(k,v)=>ss.set(k,String(v)),removeItem:k=>ss.delete(k)};
     const w={document:doc,localStorage:guarda,sessionStorage:sess,Date:D,console:{log:nada,warn:nada,error:(...a)=>cel.erros.push('console '+a.join(' '))},navigator:{userAgent:'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) Safari',language:'pt-BR',onLine:true,vibrate:nada,clipboard:{writeText:()=>Promise.resolve()},serviceWorker:undefined,platform:'iPhone',maxTouchPoints:5},location:{hash:'',href:'https://connectingod.github.io/connect-in-god/',search:'',origin:'https://connectingod.github.io',pathname:'/connect-in-god/',reload(){cel.recarregou=(cel.recarregou||0)+1},replace:nada},history:{replaceState:nada,pushState:nada,back:nada},
       innerWidth:390,innerHeight:844,devicePixelRatio:2,scrollY:0,pageYOffset:0,scrollTo:nada,scrollBy:nada,matchMedia:()=>({matches:false,addEventListener:nada,addListener:nada,removeEventListener:nada}),getComputedStyle:()=>new Proxy({},{get:(_,k)=>k==='getPropertyValue'?()=>'':''}),
