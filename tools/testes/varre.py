@@ -2,12 +2,12 @@
 from base import *;import dados,sys
 from collections import Counter,defaultdict
 AUD=open(AQUI+'/auditor.js').read();CON=open(AQUI+'/contraste.js').read()
-TELAS=['hoje','plano','conq','jejum','perfil','mais','livros','est','rec','pulpito','busca','grifos','ilus','ler','notas','obj','pvl','cartas','vsal','rtano','sec','lembrete','cfg','nov','sug','priv','adm','admsg','adpo']
+TELAS=['hoje','plano','conq','jejum','perfil','mais','livros','est','rec','pulpito','busca','grifos','ilus','ler','notas','obj','pvl','cartas','vsal','rtano','sec','lembrete','cfg','nov','sug','priv','adm','admsg','adpo','adav']
 async def telas(nav,quando,D,w,tema,conta,saida):
     b=Banco();a=Aparelho(nav,b,conta,w=w,h=844 if w>350 else 568,tema=tema,escala=1);await a.liga(quando,D,{'cig-acc':json.dumps({'e':conta['email'],'at':1})})
     await a.limpa();cab=f"{quando[:10]} {w}px {tema}"
     for t in TELAS:
-        if t in('adm','admsg','adpo') and conta is not ADMIN:continue
+        if t in('adm','admsg','adpo','adav') and conta is not ADMIN:continue
         n=len(a.erros);await a.vai(t);await a.passa(700);ok=await a.js("k=>{const v=document.getElementById('v-'+k);return !!v&&v.classList.contains('on')}",t)
         await a.limpa()
         for r in await a.js(AUD,'#v-'+t):saida[(t,r[0],str(r[1]))].append((cab,r[2:]))

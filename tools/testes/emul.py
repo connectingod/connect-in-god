@@ -59,7 +59,7 @@ class Emul:
         off=0 if ms is None else ms/1000-time.time()
         if s.relogio:
             t='%+.3f'%off
-            if getattr(s,'_h',None)!=t:open(s.rc,'w').write(t+'\n');s._h=t;time.sleep(1.6)  # o faketime relê a hora a cada segundo
+            if getattr(s,'_h',None)!=t:open(s.rc,'w').write(t+'\n');s._h=t;time.sleep(3)  # o faketime relê a hora a cada segundo
         elif abs(off-s._off)>20:s._off=off;c,j=s.poe_regras(s.txt.replace('request.time',"(request.time + duration.value(%d, 's'))"%off));assert c==200,j
     def pede(s,m,cam,corpo=None,u=None):
         h={'Content-Type':'application/json'};c=cracha(u)

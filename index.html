@@ -2191,10 +2191,11 @@ async function clPush(){const F=FB(),u=clUser();if(!F||!u||!clOn()||modBlq()||dn
   catch(e){clFail=true;rCloud();return false}finally{clBusy=false;if(clDnv){clDnv=false;clLater()}}}
 const clLater=()=>{if(!clOn())return;clearTimeout(clT);clT=setTimeout(clPush,4000)};
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&clOn()){clearTimeout(clT);clPush()}});
-function rCloud(){const on=clOn()&&clUser();bkOpen=false;$('bk-show').hidden=true;$('bk-card').hidden=true;$('cl-warn').hidden=!!on;$('cl-on').hidden=!!on;$('cl-now').hidden=true;$('cl-off').hidden=!on;
+/* esp: o backup está ligado, mas o app ainda não falou com a conta (abriu sem internet) */
+function rCloud(){const on=clOn()&&clUser(),esp=!on&&clOn()&&!fbUser&&!emU&&!!accGet();bkOpen=false;$('bk-show').hidden=true;$('bk-card').hidden=true;$('cl-warn').hidden=!!(on||esp);$('cl-on').hidden=!!(on||esp);$('cl-now').hidden=true;$('cl-off').hidden=!on;
   let at=clLast;try{at=at||+localStorage.getItem('cig-cloud-at')||0}catch(e){}
-  const pend=on&&(clFail||(at&&Date.now()-at>864e5));$('cl-dot').className=on?(pend?'pend':'ok'):'';
-  $('cl-txt').textContent=on?(clGrd?'Backup parado · seus dados passaram do tamanho aceito. Escreva para o suporte':pend?'Backup pendente · conecte-se à internet':at?`Backup ativo · último ${quando(at)}`:'Backup ativo · salvando agora'):'Desativado. Seus dados ficam só neste celular.'}
+  const pend=on&&(clFail||(at&&Date.now()-at>864e5));$('cl-dot').className=on?(pend?'pend':'ok'):esp?'pend':'';
+  $('cl-txt').textContent=on?(clGrd?'Backup parado · seus dados passaram do tamanho aceito. Escreva para o suporte':pend?'Backup pendente · conecte-se à internet':at?`Backup ativo · último ${quando(at)}`:'Backup ativo · salvando agora'):esp?'Backup ligado · esperando a internet':'Desativado. Seus dados ficam só neste celular.'}
 async function clLogin(){const F=FB();if(!F)throw 'off';const pv=new F.GoogleAuthProvider();
   const cur=F.auth.currentUser;
   if(cur&&!cur.isAnonymous&&!emPend(cur))return cur;
@@ -3009,7 +3010,7 @@ let tbK=null;function tbPos(k){const i=TABS.findIndex(t=>t[0]===k),p=$('tb-p');i
 let curV='hoje',menuFrom='hoje',cfgFrom='mais';
 document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.v==='hoje'));tbPos('hoje');
 const SUBV=['notas','livros','est','rec','vsal','rtano','pulpito','obj','busca','grifos','ilus','pvl','lembrete','cartas','sec','sug','admsg','adpo','adav','adm','ler','priv'],backFrom={};let navBk=false;
-const show=k=>{if(k!=='perfil')pvvFecha();if(k==='cfg')cfTopo();if(SUBV.includes(k)&&curV!==k&&!navBk)backFrom[k]=curV;if(k!=='lembrete'){const sk=document.getElementById('cal-skip');if(sk)sk.hidden=true}if(!navBk&&k==='mais'&&curV!=='mais'&&curV!=='cfg')menuFrom=curV;if(!navBk&&k==='cfg'&&curV!=='cfg')cfgFrom=curV;if(k==='nov'&&curV!=='nov')nvFrom=curV;curV=k;if(k==='ler')rLer();if(k==='ilus')rIlus();if(k==='pvl')rPvl();if(k==='rec')rRec();if(k==='est')rEst();if(k==='vsal')rVsal();if(k==='rtano')rRtAno();if(k==='cartas')rCartas();if(k==='sec'){rSec();setTimeout(SOM.prepara,400)}if(k==='lembrete')lbNoite();if(k==='notas')rNotas();if(k==='nov')rNov();if(k==='sug'){rSug();sgFetch(true)}if(k==='admsg')loadMsg();if(k==='adpo')loadPo();if(k==='adav')loadMu();if(k==='adm')loadAdm();else if(/painel/i.test(location.hash)){try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}const tk=['notas','nov','livros','est','rec','vsal','rtano','pulpito','obj','busca','grifos','ilus','pvl','lembrete','adm','cartas','sec','sug','admsg','adpo','adav','ler','priv','cfg'].includes(k)?((k==='cfg'&&cfgFrom==='perfil')||k==='vsal'||k==='rtano'||k==='sec'?'perfil':'mais'):k;$('mn').classList.toggle('on',k==='mais');$('nv').classList.toggle('on',k==='nov');document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+k));document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.v===tk));tbPos(tk);if(k==='conq')try{rConq()}catch(e){}if(k==='plano')rPlano();window.scrollTo(0,0)};
+const show=k=>{if(k!=='perfil')pvvFecha();if(k==='cfg'){cfTopo();rCloud()}if(SUBV.includes(k)&&curV!==k&&!navBk)backFrom[k]=curV;if(k!=='lembrete'){const sk=document.getElementById('cal-skip');if(sk)sk.hidden=true}if(!navBk&&k==='mais'&&curV!=='mais'&&curV!=='cfg')menuFrom=curV;if(!navBk&&k==='cfg'&&curV!=='cfg')cfgFrom=curV;if(k==='nov'&&curV!=='nov')nvFrom=curV;curV=k;if(k==='ler')rLer();if(k==='ilus')rIlus();if(k==='pvl')rPvl();if(k==='rec')rRec();if(k==='est')rEst();if(k==='vsal')rVsal();if(k==='rtano')rRtAno();if(k==='cartas')rCartas();if(k==='sec'){rSec();setTimeout(SOM.prepara,400)}if(k==='lembrete')lbNoite();if(k==='notas')rNotas();if(k==='nov')rNov();if(k==='sug'){rSug();sgFetch(true)}if(k==='admsg')loadMsg();if(k==='adpo')loadPo();if(k==='adav')loadMu();if(k==='adm')loadAdm();else if(/painel/i.test(location.hash)){try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}const tk=['notas','nov','livros','est','rec','vsal','rtano','pulpito','obj','busca','grifos','ilus','pvl','lembrete','adm','cartas','sec','sug','admsg','adpo','adav','ler','priv','cfg'].includes(k)?((k==='cfg'&&cfgFrom==='perfil')||k==='vsal'||k==='rtano'||k==='sec'?'perfil':'mais'):k;$('mn').classList.toggle('on',k==='mais');$('nv').classList.toggle('on',k==='nov');document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+k));document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.v===tk));tbPos(tk);if(k==='conq')try{rConq()}catch(e){}if(k==='plano')rPlano();window.scrollTo(0,0)};
 const MAIS_IC={pvl:'<rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="M10 9.2v5.6l4.8-2.8z"/>',notas:'<path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/>',perfil:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',obj:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',cartas:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',livros:'<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/>',pulpito:'<rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4M8 22h8"/>',ler:'<path d="M2 5h6a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2z"/><path d="M22 5h-6a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h7z"/>',ilus:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 16l5-5 4 4 3-3 6 6"/><circle cx="15.5" cy="8.5" r="1.5"/>',busca:'<circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/>',grifos:'<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>',lembrete:'<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/>',tour:'<circle cx="12" cy="12" r="9"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01"/>',priv:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><rect x="9.5" y="11" width="5" height="4" rx="1"/><path d="M10.5 11V9.5a1.5 1.5 0 0 1 3 0V11"/>',sug:'<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',adm:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6.5 6.5 0 0 1 3.5 6"/>'};
 /* Connect Play: enquanto a área de jogos estiver fechada, o toque balança o cadeado e explica */
 function cplAviso(){const b=$('cpl-b');b.classList.remove('nao');void b.offsetWidth;b.classList.add('nao');modalSvg('<span class="cpl-m"><img src="jogos/controle.webp" alt="" width="680" height="427"></span>','Projeto em desenvolvimento','O Connect Play, a área de jogos bíblicos do Connect in God, ainda está sendo preparado. Quando estiver pronto, o aviso chega aqui no app.','Entendi')}
@@ -6552,7 +6553,7 @@ let poAbaA='f';
 function poAba(a){const n=(S.po||[]).length;if(!n)a='f';poAbaA=a;$('po-ab').hidden=!n||!$('po-ok').hidden;$('po-abn').textContent=n;document.querySelectorAll('[data-poab]').forEach(b=>{const o=b.dataset.poab===a;b.classList.toggle('on',o);b.setAttribute('aria-selected',o)});
   $('po-hist').hidden=a!=='h'||!$('po-ok').hidden;$('po-f').hidden=a!=='f'||!$('po-ok').hidden;document.querySelector('.fp-h').hidden=a!=='f'||!$('po-ok').hidden}
 const poPasso=x=>{const n={novo:1,lido:2,arquivado:2,orando:2,orei:3}[x.st||'novo'];return x.st==='fim'||!n?'<p class="fp-f">Encerrado</p>':`<ol class="fp-p p${n}" aria-label="${poSt(x)[1]}">${['Enviado',x.st==='arquivado'?'Recebido':'Lido',x.st==='orando'?'Em oração':'Oração feita'].map((t,i)=>`<li class="${i<n?'ok':''}${x.st==='orando'&&i===2?' ag':''}"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.500 12.500l4.300 4.300L18.500 8"/></svg></i>${t}</li>`).join('')}</ol>${x.st==='orei'?'<p class="fp-o">Alguém orou por você.</p>':''}`};
-function poHist(){const L=S.po||[];$('po-hist').innerHTML=L.length?L.map(x=>`<div class="po-it"><div class="fp-t"><span class="po-tgs">${x.temas.map(k=>{const t=poT(k);return `<i style="--c:${t[2]}">${poSvg(k)}${k==='outros'&&x.outro?esc(x.outro):t[1]}</i>`}).join('')}</span></div><p>${esc(x.texto)}</p><small>${poData(x.at)} · ${x.anon?'Anônimo':'Com o seu nome'}</small>${poPasso(x)}${PS.id===x.id?poSitF(x):poSitB(x)+(x.st==='fim'?'':`<button type="button" class="po-sb" data-poss="${esc(x.id)}">${x.sit?'Atualizar a situação':'Contar como está a situação'}</button>`)}${PS.id===x.id?'':poPodeEx(x)?`<button type="button" class="po-ex" data-poex="${esc(x.id)}">Excluir pedido</button>`:'<small class="po-exn">Você poderá excluir depois que o pedido for lido.</small>'}</div>`).join('')+'<details class="fp-d"><summary>Como funciona</summary><p>Seus pedidos ficam guardados neste celular e no seu backup Google. Quando algo mudar, toque em Contar como está a situação e a liderança fica sabendo. Depois de lido, você pode excluir o pedido quando quiser: ele sai só da sua conta, e a liderança continua com ele para orar por você.</p></details>':'';poAba(poAbaA)}
+function poHist(){const L=S.po||[];$('po-hist').innerHTML=L.length?L.map(x=>`<div class="po-it"><div class="fp-t"><span class="po-tgs">${x.temas.map(k=>{const t=poT(k);return `<i style="--c:${t[2]}">${poSvg(k)}${k==='outros'&&x.outro?esc(x.outro):t[1]}</i>`}).join('')}</span></div><p>${esc(x.texto)}</p><small>${poData(x.at)} · ${x.anon?'Anônimo':'Com o seu nome'}</small>${poPasso(x)}${PS.id===x.id?poSitF(x):poSitB(x)+(x.st==='fim'?'':`<button type="button" class="po-sb" data-poss="${esc(x.id)}">${x.sit?'Atualizar a situação':'Contar como está a situação'}</button>`)}${PS.id===x.id?'':poPodeEx(x)?`<button type="button" class="po-ex" data-poex="${esc(x.id)}">Excluir pedido</button>`:'<small class="po-exn">Você poderá excluir depois que o pedido for lido.</small>'}</div>`).join('')+'<details class="fp-d"><summary>Como funciona</summary><p>Seus pedidos ficam guardados neste celular e no backup da sua conta. Quando algo mudar, toque em Contar como está a situação e a liderança fica sabendo. Depois de lido, você pode excluir o pedido quando quiser: ele sai só da sua conta, e a liderança continua com ele para orar por você.</p></details>':'';poAba(poAbaA)}
 function poSitF(x){return `<div class="po-sf"><b class="po-lb">Como está a situação?</b><div class="po-tm">${PO_S.map(([k,l,c])=>`<button type="button" class="po-t${PS.k===k?' on':''}" data-posk="${k}" style="--c:${c}" aria-pressed="${PS.k===k}">${poSIc(k)}<span>${l}</span></button>`).join('')}</div>
   <label class="po-lb" for="ps-tx">Sua mensagem <span>Opcional</span></label><textarea id="ps-tx" rows="3" maxlength="500" placeholder="${esc(PS.k?poS(PS.k)[4]:'Conte o que aconteceu.')}">${esc(PS.tx)}</textarea><small class="po-cn" id="ps-cn">${PS.tx.length}/500</small>
   <p class="po-nt">${x.anon?'Este pedido é anônimo e continua assim: o seu nome não vai junto. Evite escrever algo que identifique você.':'Vai junto com o seu pedido, com o seu nome.'} Ao enviar, você concorda que a liderança do Connect in God leia esta mensagem.${x.sit?' Ela substitui a anterior.':''}</p>
@@ -6752,14 +6753,14 @@ $('o-list').addEventListener('click',e=>{const b=e.target.closest('button');if(!
 /* ---------- modo de teste e cópia de segurança ---------- */
 {let tx=false;try{tx=localStorage.getItem('cig-testb-x')==='1'}catch(e){}$('h-test').hidden=TI>=0||tx;$('h-test-x').onclick=()=>{$('h-test').hidden=true;try{localStorage.setItem('cig-testb-x','1')}catch(e){}}}
 /* ---------- atualização automática ---------- */
-const APP_V='20261226220533';
+const APP_V='20261226233235';
+const appOcup=()=>$('modal').classList.contains('on')||!!document.querySelector('.modal.on,.sheet.on,#tour.on')||MF.on||/INPUT|TEXTAREA/.test((document.activeElement||{}).tagName||'')||[...document.querySelectorAll('textarea')].some(t=>t.offsetParent&&t.value.trim());
 async function checkUpd(){
   if(APP_V==='dev'||!/^https?:/.test(location.protocol))return;
   try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const {v}=await r.json();
     if(!v||v===APP_V)return;
     const k='cig-upd-'+v;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');
-    const busy=!$('gate').hidden||$('modal').classList.contains('on')||!!document.querySelector('.modal.on,.sheet.on,#tour.on')||MF.on||/INPUT|TEXTAREA/.test((document.activeElement||{}).tagName||'')||[...document.querySelectorAll('textarea')].some(t=>t.offsetParent&&t.value.trim());
-    if(busy)return sessionStorage.removeItem(k);
+    if(!$('gate').hidden||appOcup())return sessionStorage.removeItem(k);
     try{saveLocal()}catch(e){}
     location.replace(location.pathname+'?v='+encodeURIComponent(v)+location.hash);
   }catch(e){}
@@ -6789,10 +6790,27 @@ async function bibBaixa(){const vez=++bbVez,tr=trCur(),q=$('bb-of');
   }catch(e){}}
 setTimeout(bibBaixa,12000);
 addEventListener('online',()=>setTimeout(bibBaixa,5000));
+/* o Firebase não carregou na abertura (internet fraca ou sem internet) e o app abriu mesmo assim (26/12/2026): sem isto, a entrada e o backup só voltavam ao fechar e
+   abrir o app. Espera os três arquivos responderem e tenta de novo. O Safari guarda a falha e recusa a segunda tentativa na mesma página: aí o app recarrega, só na
+   tela Hoje ou na entrada, com a pessoa parada e nada aberto, no máximo duas vezes por abertura. ja: a pessoa tocou em Entrar e espera a resposta. */
+let fbvOn=false,fbvTq=Date.now();
+['pointerdown','keydown','scroll'].forEach(k=>addEventListener(k,()=>{fbvTq=Date.now()},{capture:true,passive:true}));
+async function fbVolta(ja){
+  if(FB()||fbvOn||!window.__fbTenta||window.__fbIndo()||navigator.onLine===false||document.hidden)return;fbvOn=true;
+  try{const r=await wt(Promise.all(window.__fbArq.map(u=>fetch(u,{mode:'cors',credentials:'omit'}).then(x=>{if(!x.ok)throw 0;return x.arrayBuffer()}))),30000);
+    if(!r||await window.__fbTenta())return;
+    const n=+sessionStorage.getItem('cig-fbv')||0,par=Date.now()-fbvTq;if(n>=2)return;
+    if(!ja&&(!$('gate').hidden?par<3000||($('gt-a').hidden&&$('gt-b').hidden):!booted||curV!=='hoje'||par<8000||OU.on||appOcup()||[...document.querySelectorAll('video')].some(v=>!v.paused)))return;
+    sessionStorage.setItem('cig-fbv',n+1);try{flushNote();saveLocal()}catch(e){}location.reload()
+  }catch(e){}finally{fbvOn=false}}
+addEventListener('fbx',()=>{try{sessionStorage.removeItem('cig-fbv')}catch(e){}});
+addEventListener('online',()=>setTimeout(fbVolta,1500));document.addEventListener('visibilitychange',()=>{if(!document.hidden)setTimeout(fbVolta,1500)});setInterval(fbVolta,12000);
 /* virada do dia com o app aberto na memória (no iPhone ele costuma ficar): todayS e TI são fixos desde a abertura, então recarrega.
    Espera se a pessoa estiver digitando, com texto não enviado ou, com o app na frente, lendo. */
 let hidAt=0;
 function viraDia(voltou){if(!booted||ds(new Date())===todayS)return;
+  /* sem internet e sem a cópia do sw.js, recarregar daria a página de erro do navegador: espera a conexão (26/12/2026) */
+  if(navigator.onLine===false&&!(navigator.serviceWorker&&navigator.serviceWorker.controller))return;
   if(/INPUT|TEXTAREA/.test((document.activeElement||{}).tagName||''))return;
   if([...document.querySelectorAll('textarea')].some(t=>t.offsetParent&&t.value.trim()&&t.id!=='sh-note'))return;
   if(document.querySelector('#prg-sh.on,#pn-sh.on')||(!voltou&&document.querySelector('.sheet.on,.modal.on,#tour.on')))return;
@@ -7238,9 +7256,10 @@ $('gt-new').onclick=()=>gateModo(gVolta?'have':'new');$('gt-have').onclick=()=>g
 $('gt-ck').onchange=gCk;
 $('gt-priv').onclick=e=>{e.preventDefault();e.stopPropagation();$('gt-pvc').innerHTML=$('v-priv').innerHTML.replace(' Toque em um assunto para ler.','');$('gt-pvc').querySelectorAll('details').forEach(d=>d.open=true);{const vb=$('gt-pvc').querySelector('.vbk');if(vb)vb.remove()}gateScr('gt-c')};
 $('gt-pvx').onclick=()=>gateScr('gt-b');
+const emSemFb=()=>{if(navigator.onLine===false)return 'Sem internet. Verifique a conexão e tente de novo.';fbVolta(true);return 'Conectando ao servidor. Tente de novo em alguns segundos.'};
 async function gLogin(){
   if(!$('gt-ck').checked||gBusy)return;
-  const F=FB();if(!F)return gMsg('Sem conexão com o servidor. Verifique a internet e tente de novo.');
+  const F=FB();if(!F){gMsg(emSemFb());return}
   gBusy=true;const b=$('gt-go');b.disabled=true;b.classList.add('busy');gMsg('');
   try{
     const novo=!S.prof.name;
@@ -7305,7 +7324,7 @@ $('ge-f').onsubmit=async e=>{e.preventDefault();if(gBusy)return;const F=FB(),m=$
   if(!emOk(m))return emX(m?'Esse e-mail não parece certo. Confira e tente de novo.':'Escreva o seu e-mail.','ge-m');
   if(md==='new'&&w.length<8)return emX(w?'A senha precisa ter pelo menos 8 caracteres.':'Crie uma senha com pelo menos 8 caracteres.','ge-w');
   if(md==='have'&&!w)return emX('Escreva a sua senha.','ge-w');
-  if(!F)return emX('Sem conexão com o servidor. Verifique a internet e tente de novo.');
+  if(!F)return emX(emSemFb());
   const b=$('ge-go'),novo=!S.prof.name;gBusy=true;b.disabled=true;emX('');if(document.activeElement)document.activeElement.blur();
   try{
     if(md==='esq'){await emSenha(m);gBusy=false;emTM='esq';emPara=m;return emTela()}
@@ -7397,13 +7416,19 @@ $('ct-t').addEventListener('input',()=>{ctRascPoe($('ct-t').value);ctPoe()});$('
 </script>
 <script type="module">
 const V='10.12.2',B='https://www.gstatic.com/firebasejs/'+V+'/';
-try{
+window.__fbArq=['app','auth','firestore'].map(n=>B+'firebase-'+n+'.js');
+/* true: ligado; false: não carregou (quem tenta de novo é fbVolta); enquanto carrega, todos recebem a mesma resposta */
+let vez=null;
+window.__fbTenta=()=>window.FBX?Promise.resolve(true):vez||(vez=liga().finally(()=>{vez=null}));
+window.__fbIndo=()=>!!vez;
+async function liga(){try{
 const [{initializeApp},A,S]=await Promise.all([import(B+'firebase-app.js'),import(B+'firebase-auth.js'),import(B+'firebase-firestore.js')]);
 const app=initializeApp({apiKey:"AIzaSyAr4qfb-Owmao72N8SqOMleUtSluBtsHOM",authDomain:"connect-in-god.firebaseapp.com",projectId:"connect-in-god",storageBucket:"connect-in-god.firebasestorage.app",messagingSenderId:"8444770813",appId:"1:8444770813:web:48a2e592076ba9ed05c194"});
 window.FBX={auth:A.getAuth(app),fs:S.getFirestore(app),onAuthStateChanged:A.onAuthStateChanged,signInAnonymously:A.signInAnonymously,signInWithPopup:A.signInWithPopup,linkWithPopup:A.linkWithPopup,signInWithCredential:A.signInWithCredential,signOut:A.signOut,GoogleAuthProvider:A.GoogleAuthProvider,EmailAuthProvider:A.EmailAuthProvider,linkWithCredential:A.linkWithCredential,createUserWithEmailAndPassword:A.createUserWithEmailAndPassword,signInWithEmailAndPassword:A.signInWithEmailAndPassword,sendEmailVerification:A.sendEmailVerification,sendPasswordResetEmail:A.sendPasswordResetEmail,deleteUser:A.deleteUser,doc:S.doc,getDoc:S.getDoc,setDoc:S.setDoc,deleteDoc:S.deleteDoc,getDocs:S.getDocsFromServer,count:S.getCountFromServer,collection:S.collection,query:S.query,where:S.where,orderBy:S.orderBy,limit:S.limit};
 window.FBX.auth.languageCode='pt-BR';/* idioma dos e-mails de confirmação e de senha */
-window.dispatchEvent(new Event('fbx'));
-}catch(e){console.warn('firebase',e)}
+window.dispatchEvent(new Event('fbx'));return true;
+}catch(e){console.warn('firebase',e);return false}}
+window.__fbTenta();
 </script>
 <style>
 /* visual 19/12/2026 */

@@ -2,6 +2,17 @@
 
 Registro das mudanças já publicadas, por data. O guia de trabalho fica em `CLAUDE.md`; aqui fica o que já foi feito, para consulta. Cada nova publicação com mudança visível acrescenta uma entrada aqui e um item em `NOVIDADES` no index.html.
 
+## Atualização de 26/12/2026 (conferência do que entrou depois dos testes extras), sem mudança no Firestore
+
+- **Pedido do Roger:** testar o que foi publicado depois da última bateria (abrir sem internet, avisos pelo painel e conta com e-mail), corrigir o que aparecesse e não avisar os usuários. Sem item em `NOVIDADES`.
+- **Corrigido, conexão que não voltava:** quando a biblioteca do Firebase não carregava na abertura (internet fraca), o app abria, mas a entrada na conta e o backup só voltavam ao fechar e abrir de novo, mesmo com a internet de volta. Quem estava criando a conta ficava lendo "Sem conexão com o servidor". Agora `fbVolta` religa sozinho. O motor do Safari guarda a falha e recusa a segunda tentativa na mesma página: ali o app recarrega, só na Hoje ou na entrada, com a pessoa parada e nada aberto, no máximo duas vezes por abertura.
+- **Corrigido, Configurações:** nesse mesmo caso, quem já tinha backup via "Ativar backup automático" e o aviso de que os dados estavam só no celular. Agora aparece "Backup ligado · esperando a internet".
+- **Corrigido, meia-noite sem internet:** `viraDia` não recarrega o app sem internet se o celular ainda não tem a cópia do `sw.js` (daria a página de erro do navegador).
+- **Texto:** em Pedido de oração, "backup Google" virou "backup da sua conta".
+- **Testado:** os 30 testes gerais que não tinham sido repetidos nas três mudanças, antes e depois da correção; conta com e-mail (136 conferências no Chrome e 8 no motor do Safari); sem internet (19 e 8); avisos (29); regras no simulador oficial (114, mais 3.000 pedidos sorteados e 72 fixos); app com a biblioteca oficial (58); cruzamentos entre as três funções (19); virada do ano sem internet (7); teclado nas telas novas (32); acessibilidade; todos os botões das telas novas; 900 toques seguidos; gasto do banco (12 leituras por abertura, uma a mais, dos avisos; no dia 1º, com 200 pessoas muito ativas, 43,4 mil das 50 mil).
+- Falta o que só dá para ver em celular de verdade: a chegada do e-mail de confirmação e o modo avião no iPhone.
+- Testes novos: `semfb.py`, `offline/volta_wk.py`, `offline/virada_off.py`, `email/cruza.py` e `email/teclado.py`.
+
 ## Atualização de 26/12/2026 (entrada com e-mail ligada), sem mudança no Firestore
 
 - O Roger colou as regras (18h51), ligou E-mail/senha no console e mandou publicar. O botão Continuar com e-mail passa a ser fixo (`EM_FIXO=true`) e o "Não tem Gmail?" saiu. Novidade `n20261226t`.
