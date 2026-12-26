@@ -2,6 +2,12 @@
 
 Registro das mudanças já publicadas, por data. O guia de trabalho fica em `CLAUDE.md`; aqui fica o que já foi feito, para consulta. Cada nova publicação com mudança visível acrescenta uma entrada aqui e um item em `NOVIDADES` no index.html.
 
+## Atualização de 26/12/2026 (sem o vídeo de teste na Hoje), sem mudança no Firestore
+
+- **Tela Hoje sem vídeo** (pedido do Roger): saiu o vídeo de teste de dezembro, e a tela fica sem vídeo até ele mandar o de 1º de janeiro. `PALAVRAS` ficou vazia; o vídeo e o pôster foram apagados do repositório.
+- A tela Palavra da semana, no menu, continua dizendo que o primeiro vídeo chega em 1º de janeiro. Os 5 XP de quem assistiu ficam até a virada.
+- Novidade `n20261226l`.
+
 ## Atualização de 26/12/2026 (o menino na manjedoura, na ação de Maria), sem mudança no Firestore
 
 - **Noite em Belém** (sugestão do Claude, aprovada pelo Roger): cai a noite, a cena escurece um instante e Maria está com o menino no colo, enrolado em panos com a mesma listra azul; ela o nina, deita-o na manjedoura (Lc 2:7) e leva as mãos ao coração (2:19). Antes, só os panos dobrados iam para a manjedoura.

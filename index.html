@@ -5511,6 +5511,7 @@ $('nt-l').addEventListener('keydown',e=>{const b=e.target.closest('.ax-it');if(b
 /* ---------- novidades (sininho) ---------- */
 // Para avisar algo novo: acrescente no topo desta lista e publique. id único; tipo 'att' (atualização) ou 'aviso'.
 const NOVIDADES=[
+  {id:'n20261226l',d:'2026-12-26',tipo:'att',t:'Palavra da semana em 1º de janeiro',l:['O vídeo de teste saiu da tela Hoje. O primeiro vídeo oficial da Palavra da semana chega em 1º de janeiro.']},
   {id:'n20261226k',d:'2026-12-26',tipo:'att',t:'Noite em Belém',l:['Na ação de Maria, no perfil, ela agora aparece com o menino enrolado nos panos, deita-o na manjedoura e leva as mãos ao coração (Lucas 2:7 e 2:19).','O livrinho da capa mostra os versículos e diz o que é imaginação.']},
   {id:'n20261226j',d:'2026-12-26',tipo:'att',t:'Jesus nas ações dos personagens',l:['No perfil, Jesus agora aparece na ação de cinco personagens: segura a mão de Pedro sobre as águas, chama Mateus na coletoria, chama Maria Madalena pelo nome, conversa com Marta e chama Lázaro para fora.','Para ver, escolha o personagem no seu perfil e toque no botão da capa. O livrinho abre os versículos e diz o que é imaginação.']},
   {id:'n20261226i',d:'2026-12-26',tipo:'att',t:'Jesus nas cenas de Jerusalém',l:['Em Jerusalém no tempo de Jesus, toque em No chão: ele desce o monte das Oliveiras no jumentinho, vira a mesa dos cambistas no Templo e ora no Getsêmani.','O Gólgota ganhou um lugar próprio, visto de longe, durante as trevas da sexta-feira. O botão Ver em 3D de O letreiro e as horas da cruz abre direto ali.','O rosto, a roupa e a posição são imaginação, porque a Bíblia não os descreve.']},
@@ -6563,7 +6564,7 @@ $('o-list').addEventListener('click',e=>{const b=e.target.closest('button');if(!
 /* ---------- modo de teste e cópia de segurança ---------- */
 {let tx=false;try{tx=localStorage.getItem('cig-testb-x')==='1'}catch(e){}$('h-test').hidden=TI>=0||tx;$('h-test-x').onclick=()=>{$('h-test').hidden=true;try{localStorage.setItem('cig-testb-x','1')}catch(e){}}}
 /* ---------- atualização automática ---------- */
-const APP_V='20261226123805';
+const APP_V='20261226124720';
 async function checkUpd(){
   if(APP_V==='dev'||!/^https?:/.test(location.protocol))return;
   try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const {v}=await r.json();
@@ -6620,7 +6621,7 @@ const anClose=()=>$('an').classList.remove('on');
 $('an-x').onclick=anClose;$('an').addEventListener('click',e=>{if(e.target.id==='an')anClose()});
 setTimeout(anuncio,2500);
 /* ---------- palavra da semana (vídeo) ---------- */
-const PALAVRAS=[{id:'palavra-2026-12-14',src:'videos/palavra-2026-12-14.mp4',poster:'videos/palavra-2026-12-14.jpg',titulo:'Palavra da semana',sub:'Uma palavra para começar a semana',de:'2026-12-14T00:00:00-03:00',ate:'2026-12-31T22:00:00-03:00'}];
+const PALAVRAS=[];
 let pvAtual=null;
 function rPalavra(){
   const t=Date.now(),p=PALAVRAS.find(x=>t>=Date.parse(x.de)&&t<Date.parse(x.ate)),el=$('h-pv');
