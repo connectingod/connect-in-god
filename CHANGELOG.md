@@ -2,6 +2,14 @@
 
 Registro das mudanças já publicadas, por data. O guia de trabalho fica em `CLAUDE.md`; aqui fica o que já foi feito, para consulta. Cada nova publicação com mudança visível acrescenta uma entrada aqui e um item em `NOVIDADES` no index.html.
 
+## Atualização de 25/12/2026 (sons da porta no Meu secreto), sem mudança no Firestore
+
+- Pedido do Roger: som de porta fechando e de porta abrindo nos botões Fechar a porta e Abrir a porta.
+- A porta agora gira pela dobradiça: fecha em 0,45 s, junto com a batida e o trinco, e se abre de novo em 1 s, com o trinco e o rangido. Antes ela deslizava para fechar, e a tela só sumia ao abrir.
+- Sons feitos em código (`portaSom`), sem gravação de terceiros. Seguem Sons do app e entram no teste das Configurações. Escrever no caderno, de dentro do quarto, sai sem som.
+- Com Reduzir movimento, a porta não gira, mas o som toca.
+- Testado: um som por toque (mesmo com dois toques seguidos), Sons do app desligado, abrir no meio da animação, claro e escuro. Volume e duração medidos; falta ouvir num celular de verdade. Novidade `n20261225i`.
+
 ## Atualização de 25/12/2026 (Meu secreto: canto de oração e caderno), sem mudança no Firestore
 
 - Pedido do Roger: começar o Meu secreto já com o canto de oração e um caderno em que a pessoa escreve a oração e deixa a data. O escritório completo continua para o meio de 2027.
