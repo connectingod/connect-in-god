@@ -226,7 +226,7 @@ O iPhone 8 e o X param no iOS 16; o 7 e os anteriores, no 15.
 
 - Regras do Firestore de 25/12/2026 à noite: falta o Roger confirmar que colou (faixa etária no painel e resposta longa do suporte).
 - Personagem na capa do perfil, comentários com o vídeo e data de nascimento: publicados em 25/12/2026. Falta conferir em iPhone e Android de verdade, principalmente o vídeo continuar tocando ao abrir os comentários e com o teclado aberto.
-- Menores de 16 anos: agora o app sabe a faixa de cada um. O ECA Digital (Lei 15.211/2025, art. 24) pede conta vinculada à do responsável em redes sociais; o app tem comentários públicos. Risco apontado ao Roger em 25/12/2026; ideia sugerida, sem pedido: autorização do responsável, ou comentários fechados, para quem tem menos de 16.
+- Menores de 16 anos: risco do ECA Digital (Lei 15.211/2025, art. 24: conta vinculada à do responsável em redes sociais) apontado ao Roger em 25/12/2026. Ele decidiu não preparar autorização do responsável nem fechar os comentários para essa faixa. Não propor de novo, a não ser que ele pergunte ou que uma ideia nova amplie o contato entre usuários.
 - Ouvir (velocidade sem recomeçar o versículo, 1,1x e tela livre): publicado em 25/12/2026. Falta conferir a voz num iPhone e num Android de verdade.
 - Jejum, ideia sugerida em 25/12/2026, sem pedido: um aviso curto na aba Jejum sobre jejum longo (água, saúde, e menores só com os pais e a liderança sabendo).
 - Conferido pelo Roger em celular de verdade (confirmado em 25/12/2026, não cobrar de novo): a mesma conta em dois aparelhos, duas contas Google no mesmo celular, o botão voltar do Android, o teclado na carta, no sermão e no pedido de oração, e arrastar objetos na estante.
