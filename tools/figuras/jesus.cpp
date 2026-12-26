@@ -1,11 +1,15 @@
 // Jesus, nas ilustrações em que ele aparece (pedido do Roger, 26/12/2026). A Bíblia não descreve o rosto nem o cabelo dele: é um homem judeu de uns 30 anos, como muitos daquele tempo. Sem auréola e sem faixa azul, para não copiar os quadros
 #include "corpo.h"
-vector<Parte> jesus(string&meta){vector<Parte>P;auto poe=[&](int cam,Parte q){camadaDe[q.nome]=cam;P.push_back(q);};
+// jesuscruz: a mesma pessoa só com um pano na cintura, para a crucificação vista de longe (sem ferimento e sem sangue)
+static vector<Parte> faz(string&meta,bool cruz){vector<Parte>P;auto poe=[&](int cam,Parte q){camadaDe[q.nome]=cam;P.push_back(q);};
  static Corpo B;B.f=1.0f;B.KH=.700f;B.H=rotm(V(0,1.624f,.034f),0,0,0);Rosto&R=B.R;R.velho=.14f;R.pele=hex(0xb9835c);R.labio=hex(0x9f5f4e);R.iris=hex(0x46301e);R.palp=.26;R.sorri=1.35;R.maxi=1.0;
  B.mD=B.mE=Mao{.24,.32,.22,.20,.05,1.0};
- poePele(B,poe,.0048f,false);
+ poePele(B,poe,.0048f,cruz);
+ if(cruz)for(auto&q:P)if(q.nome=="tronco"){F g=q.f;q.f=[g](V p){return smin(g(p),cap(p,V(0,1.32,-.02),V(0,1.50,.0),.076f,.062f),.05f);};q.hi=V(.27,1.50,.17);}
+ if(!cruz){
  for(auto&q:P)if(q.nome=="bracoD"||q.nome=="bracoE"){int l=q.nome=="bracoD"?-1:1;F g=q.f;q.f=[g,l](V p){V a=esp(p,l);float L=len(JW-JE),s=dot(a-JE,nor(JW-JE))/L;return smax(g(p),(.35f-s)*L,.004f);};}
  for(auto&q:P)if(q.nome=="pernaD"||q.nome=="pernaE"){F g=q.f;q.f=[g](V p){return smax(g(p),p.y-.215f,.004f);};}
+ }
  static Mechas cb;if(cb.c.empty()){Mechas t=cabeloLongo(21,.0235f,-.275f,.012f,.018f,2,.0065f,0,0);cb.k=.0120f;int n=t.c.size()/4;for(size_t i=0;i<t.c.size();i++)if((int)(i%n)>n*.36f)cb.c.push_back(t.c[i]);
    auto cr=[](float g,float y,float e){float yy=cl((y-.035f)/.232f,-1,1);float ra=y<.035f?1:sqrtf(1-yy*yy);return V(sinf(g)*(.222f*ra+e),y,-.02f+cosf(g)*(.232f*ra+e));};
    for(int c=0;c<2;c++)for(int s=-1;s<=1;s+=2)for(int i=0;i<=12;i++){float u=(i+.5f*c)/12.f;if(u>1.02f)continue;float a=u*1.42f;V r0(s*(.012f+.196f*sinf(a)),.222f-.175f*powf(u,1.7f),.150f-.085f*u*u);float g=s*mix(168,104,powf(u,.7f))*M_PI/180,o=.014f+.012f*c+.003f*hsh(i*3.7f+c*5+s);
@@ -21,6 +25,10 @@ vector<Parte> jesus(string&meta){vector<Parte>P;auto poe=[&](int cam,Parte q){ca
  poe(0,{"cabelo","cabelo",V(-.30,1.34,-.28),V(.30,1.92,.26),.0046,cabelo,cast});
  poe(0,{"barba","cabelo",V(-.21,1.32,-.02),V(.21,1.72,.31),.0040,barba,cast});
  poe(0,{"sobr","cabelo",V(-.24,1.4,-.1),V(.24,1.9,.34),.0024,[](V p){return sobr(B.hd(p),B.R,.0112,.004,.010)*B.KH;},[](V,V){return hex(0x2a1b10);}});
+ if(cruz){// pano de linho amarrado na cintura
+  static F pano=[](V p){float a=atan2f(p.x,p.z);V q(fabsf(p.x),p.y,p.z);float d=ell(p,V(0,.87f,-.005f),V(.168f,.115f,.122f));d=smin(d,cap(q,V(.086f,.82f,.0f),V(.094f,.60f,.008f),.094f,.090f),.060f);d=d-.016f-.007f*prega(a+.5f*(p.y-.8f)*6.f,11,.4f)*ss(.93f,.84f,p.y);
+   d=smax(d,p.y-(.925f+.012f*sinf(a+.6f)),.008f);d=smax(d,(.625f+.020f*sinf(2*a+1.f)+.035f*ss(.02f,-.14f,p.x))-p.y,.008f);d=smin(d,smin(sph(p,V(.186f,.895f,.050f),.030f),cap(p,V(.190f,.89f,.055f),V(.205f,.70f,.075f),.020f,.034f),.02f),.016f);return d*.85f;};
+  poe(1,{"calcapano","pano",V(-.32,.56,-.24),V(.32,.98,.26),.0056,pano,[](V p,V){return hex(0xe6dcc6)*(1+.10f*fbm(p*20.f));}});meta="{"+B.olhos("#46301e")+"}";return P;}
  // túnica comprida, de mangas longas
  static Saia T;T.rx={{.13,.262},{.40,.246},{.70,.222},{.94,.188},{1.12,.206},{1.26,.200},{1.34,.156},{1.42,.092}};T.rz={{.13,.232},{.40,.214},{.70,.188},{.94,.152},{1.12,.162},{1.26,.148},{1.34,.121},{1.42,.088}};T.y0=.13;T.y1=1.412;
  T.dob=[](float th,float y){float w=th+.24f*sinf(2*th+.7f)+.12f*sinf(3*th+2.f);float b=ss(.98,.4,y);return b*(.022f*prega(w,9,1.1f+y*1.0f)+.009f*prega(w,15,2.f-y*2.f))+.007f*ss(.98,1.12,y)*ss(1.34,1.2,y)*prega(w,8,.5f+y*4);};
@@ -35,3 +43,5 @@ vector<Parte> jesus(string&meta){vector<Parte>P;auto poe=[&](int cam,Parte q){ca
  poe(2,{"tunicam","pano",V(-.42,.26,-.36),V(.50,1.52,.38),.0060,man,[](V p,V){float w=plano(p);float f=fabsf(w+.034f)-.007f;V c=hex(0x8a3f36)*(1+.10f*fbm(p*18.f));if(p.x>.18f&&p.y>.8f)return c;return mix(hex(0xe9dcc0),c,ss(-.002f,.002f,f));}});
  for(int l=-1;l<=1;l+=2)poe(0,{l<0?"sandD":"sandE","couro",l<0?V(-.24,-.02,-.12):V(.02,-.02,-.12),l<0?V(-.02,.16,.22):V(.24,.16,.22),.0044,[l](V p){V t=(l>0?B.pE:B.pD).in(p);float a=peA(t,l>0?-1.f:1.f)-.0045f;float t1=fabsf(t.z-.088+.25*t.y)-.009,t2=fabsf(t.y-.082)-.008,t3=fabsf(t.z-.046+.55*(t.y-.03))-.008;return min(sola(t),max(a,min(t1,min(t2,t3))));},[](V p,V){return hex(0x5f3a22)*(1+.2f*fbm(p*30.f));}});
  meta="{"+B.olhos("#46301e")+"}";return P;}
+vector<Parte> jesus(string&meta){return faz(meta,false);}
+vector<Parte> jesuscruz(string&meta){return faz(meta,true);}

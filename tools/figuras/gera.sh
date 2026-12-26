@@ -16,6 +16,7 @@ case "$q" in palma|bolsa) P='{"manga":0.45,"bolsa":1.5,"corda":1.2}'; ERRO=.0003
 [ "$q" = legionario ] && { P="${P%\}},\"tunica\":1.2,\"capacete\":0.7,\"cinto\":0.8,\"cintoavental\":0.8,\"penacho\":1.2,\"sandD\":0.9,\"sandE\":0.9}"; ERRO=.0015; ESC=1.0; }
 [ "$q" = filisteu ] && { P='{"cabeca":0.6,"cabelo":1.0,"sobr":0.8,"cilios":0.8,"pisca":0.8,"piscac":0.8,"bracoD":0.9,"bracoE":0.9,"pernaD":0.9,"pernaE":0.9,"elmo":0.9}'; ERRO=.0040; }
 [ "$q" = jesus ] && { P="${P%\}},\"tunica\":1.3,\"tunicam\":1.1,\"cabelo\":1.5,\"barba\":1.1}"; ERRO=.0019; }
+[ "$q" = jesuscruz ] && { P="${P%\}},\"tronco\":1.3,\"calcapano\":1.2,\"cabelo\":1.5,\"barba\":1.1}"; ERRO=.0021; }
 case "$q" in pedro|joao) P="${P%\}},\"tunica\":1.3,\"tunicam\":1.1,\"cabelo\":1.4,\"barba\":1.1}"; ERRO=.0019;; esac
 [ "$q" = madalena ] && { P='{"cabeca":0.45,"sobr":0.6,"bracoD":0.7,"bracoE":0.7,"veu":0.9,"tunica":1.2,"tunicap":1.1}'; ERRO=.0019; ESC=1.0; }
 [ "$q" = moisesj ] && { P="${P%\}},\"tunica\":1.3,\"tunicap\":1.0,\"cabelo\":1.6,\"barba\":1.2}"; ERRO=.0020; }

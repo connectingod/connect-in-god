@@ -2,6 +2,13 @@
 
 Registro das mudanças já publicadas, por data. O guia de trabalho fica em `CLAUDE.md`; aqui fica o que já foi feito, para consulta. Cada nova publicação com mudança visível acrescenta uma entrada aqui e um item em `NOVIDADES` no index.html.
 
+## Atualização de 26/12/2026 (Jesus nas cenas de Jerusalém e crucificação), sem mudança no Firestore
+
+- **Jesus em `jerusalem.html`, vista No chão** (pedido do Roger): no monte das Oliveiras, montado no jumentinho, com ramos e roupas no caminho (Lc 19:35-37); no pátio do Templo, com a mesa do cambista virada (Jo 2:14-16); no Getsêmani, de joelhos, com os três dormindo mais perto (Lc 22:41).
+- **Crucificação** (pedido do Roger, depois de o Claude apontar a ressalva dos menores): lugar novo, o Gólgota, visto de longe, do lado das mulheres de Mc 15:40, durante as trevas. Sem feridas, sem sangue e sem cravos, com pano na cintura; perto da cruz, a mãe dele e o discípulo (Jo 19:25-26). Figura nova `jesuscruz.bin`.
+- A barra Você está aqui ficou na ordem dos acontecimentos, com oito lugares. O Ver em 3D de O letreiro e as horas da cruz e de A porta Formosa abre direto na cena.
+- Testado: os oito lugares dentro do app, nas duas traduções, claro e escuro, 390 e 320 px. Falta conferir em celular de verdade. Novidade `n20261226i`.
+
 ## Atualização de 26/12/2026 (revisão das 90 ilustrações 2D), sem mudança no Firestore
 
 - Revisão pedida pelo Roger: textos, contas, distâncias, 231 referências abertas uma a uma, frases entre aspas (existem na Bíblia Livre ou na KJA), ajustes da KJA e os 90 desenhos, claro e escuro.
