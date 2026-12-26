@@ -4,7 +4,7 @@ Registro das mudanças já publicadas, por data. O guia de trabalho fica em `CLA
 
 ## Atualização de 25/12/2026 (comentar assistindo, personagem no perfil, data de nascimento), com regras novas no Firestore
 
-- Cinco pedidos do Roger. **Precisa colar as regras novas** (`tools/firestore.rules`): `members.faixa` e `feedback.resp` sem limite. Sem elas o app funciona, mas a faixa etária não chega ao painel e respostas com mais de 1.500 caracteres são recusadas (o texto fica no campo).
+- Cinco pedidos do Roger. Regras novas (`tools/firestore.rules`): `members.faixa` e `feedback.resp` sem limite, publicadas pelo Roger em 25/12/2026, às 22h07.
 - **Personagem no Meu perfil:** o botão da capa agora traz a ação (Soltar a pomba, Girar a funda...). A capa cresce, o boneco aparece de corpo inteiro com o fundo escolhido pela pessoa e faz a ação sozinho; dá para repetir, girar e aproximar. Os versículos ficam no botão do livro.
 - **Resposta do suporte** sem limite de caracteres. O texto em andamento não se perde mais quando a lista se atualiza sozinha.
 - **Data de nascimento** obrigatória no cadastro e no perfil; quem já usa o app é perguntado ao abrir. A janela de pendências mostra só os campos que faltam. A data fica no aparelho e no backup da pessoa; ao painel vai só a faixa (até 11, 12 a 15, 16 e 17, 18 a 24, 25 a 34, 35 a 49, 50 ou mais), com gráfico, total de menores de 18 e a linha em cada pessoa. Privacidade e dados atualizada.

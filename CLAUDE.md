@@ -31,7 +31,7 @@ Leia este guia inteiro antes de mexer no app.
 - `lembretes/HHMM.ics`: 96 arquivos de agenda (de 15 em 15 min) para o botão "Adicionar à agenda do celular" no iPhone.
 - `version.json` e `const APP_V` no index.html: atualização automática. O app compara as duas versões ao abrir e recarrega se houver nova (não recarrega com a tela de entrada aberta).
 - `tools/publicar.sh`: **sempre publique por ele**. Ele carimba a versão, confere a sintaxe do JS, faz commit e push.
-- `tools/firestore.rules`: as regras atuais do Firestore. **A versão de 25/12/2026 à noite (`members.faixa` e `feedback.resp` sem limite) foi mandada ao Roger e falta ele confirmar que colou**; ao confirmar, atualizar esta linha. Antes dela, eram as mesmas publicadas no console (última colagem confirmada pelo Roger: 25/12/2026, 21h32, com leitura de curtidas, vistas, comentários e fotos só para conta Google, fotos e @ consultados um por vez, sem listar, `oracoes.sit`, `sitTx`, `sitAt` e `sitVi`, `oracoes.status` `lido`, moderação, respostas em vários níveis, `ccurtidas`, `avatares`, `notificacoes`, `usuarios`, `members.genero` e `oracoes`).
+- `tools/firestore.rules`: as regras atuais do Firestore, as mesmas publicadas no console (última colagem confirmada pelo Roger: 25/12/2026, 22h07, com `members.faixa`, `feedback.resp` sem limite de tamanho, leitura de curtidas, vistas, comentários e fotos só para conta Google, fotos e @ consultados um por vez, sem listar, `oracoes.sit`, `sitTx`, `sitAt` e `sitVi`, `oracoes.status` `lido`, moderação, respostas em vários níveis, `ccurtidas`, `avatares`, `notificacoes`, `usuarios`, `members.genero` e `oracoes`).
 - `tools/moedas/`: relevo das moedas da página `3d/moedas.html`, desenhado em código. `gera.sh <pasta de trabalho>` refaz os quatro `3d/moeda-*.webp`.
 - `tools/video/` (do vídeo de apresentação retirado): roteiro de filmagem (`film3.py`, `w3.html`, `state.py`), trilha (`music.py`) e legendas do vídeo de apresentação. Os caminhos dentro deles apontam para `/tmp/vid` e precisam de ajuste.
 
@@ -224,7 +224,6 @@ O iPhone 8 e o X param no iOS 16; o 7 e os anteriores, no 15.
 
 ## Pendências
 
-- Regras do Firestore de 25/12/2026 à noite: falta o Roger confirmar que colou (faixa etária no painel e resposta longa do suporte).
 - Personagem na capa do perfil, comentários com o vídeo e data de nascimento: publicados em 25/12/2026. Falta conferir em iPhone e Android de verdade, principalmente o vídeo continuar tocando ao abrir os comentários e com o teclado aberto.
 - Menores de 16 anos: risco do ECA Digital (Lei 15.211/2025, art. 24: conta vinculada à do responsável em redes sociais) apontado ao Roger em 25/12/2026. Ele decidiu não preparar autorização do responsável nem fechar os comentários para essa faixa. Não propor de novo, a não ser que ele pergunte ou que uma ideia nova amplie o contato entre usuários.
 - Ouvir (velocidade sem recomeçar o versículo, 1,1x e tela livre): publicado em 25/12/2026. Falta conferir a voz num iPhone e num Android de verdade.
