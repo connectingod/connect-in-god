@@ -2,6 +2,16 @@
 
 Registro das mudanças já publicadas, por data. O guia de trabalho fica em `CLAUDE.md`; aqui fica o que já foi feito, para consulta. Cada nova publicação com mudança visível acrescenta uma entrada aqui e um item em `NOVIDADES` no index.html.
 
+## Atualização de 26/12/2026 (conta com e-mail e senha), com regras novas no Firestore
+
+- **Pedido do Roger:** deixar pronta a entrada com e-mail, além do Google.
+- Entrada: Continuar com e-mail, com criar conta (senha de 8 letras ou mais), confirmar o e-mail por link, entrar e Esqueci a senha. Enquanto o e-mail não é confirmado, nada é gravado no banco. Em Configurações, quem usa senha tem Trocar a senha.
+- O botão só aparece depois que E-mail/senha é ligado no console do Firebase; até lá a tela de entrada fica como era.
+- Regras: `isGoogle` virou `temConta`, que também aceita e-mail confirmado; `members.conta` aceita `email`; o painel não abre por senha, só pela conta Google. O texto inclui `mural/avisos`.
+- Quem sai e entra na mesma conta, no mesmo celular, não vê mais a pergunta do backup quando não há nada a decidir.
+- Política de Privacidade e painel atualizados: conta Google ou e-mail e senha.
+- Testado com a biblioteca oficial e os simuladores do Google: 140 conferências do app no Chrome e 8 no motor do Safari (pessoa nova, outro celular, senha errada, e-mail errado, confirmação com o app fechado, mesmo e-mail no Google e na senha, duas pessoas no mesmo celular, e-mail do líder com senha) e 114 das regras. Falta o teste com e-mail de verdade, depois de ligado no console. Os testes de `base.py` não foram repetidos. Sem item em `NOVIDADES` até a entrada estar ligada.
+
 ## Atualização de 26/12/2026 (avisos pelo painel), com regras novas no Firestore
 
 - **Pedido do Roger:** escrever e enviar avisos do grupo pelo próprio painel, sem depender de uma versão nova do app.

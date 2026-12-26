@@ -39,5 +39,5 @@ class G(http.server.BaseHTTPRequestHandler):
         elif 'www.gstatic' in h:b=open(AQ+'/'+FB+'/'+s.path.split('/')[-1],'rb').read();t='text/javascript'
         s.send_response(200 if b else 404);b=b or b'';s.send_header('Access-Control-Allow-Origin','*');s.send_header('Content-Type',t if b else 'text/plain');s.send_header('Content-Length',str(len(b)));s.end_headers();s.wfile.write(b)
 class S(socketserver.ThreadingMixIn,http.server.HTTPServer):daemon_threads=True;allow_reuse_address=True
-g=S(('127.0.0.1',8443),G);cx=ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER);cx.load_cert_chain('/tmp/offline/c.pem','/tmp/offline/k.pem');g.socket=cx.wrap_socket(g.socket,server_side=True)
+g=S(('127.0.0.1',8443),G);cx=ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER);cx.load_cert_chain('/tmp/offline/c.pem','/tmp/offline/k.pem');g.socket=cx.wrap_socket(g.socket,server_side=True,do_handshake_on_connect=False)
 threading.Thread(target=g.serve_forever,daemon=True).start();S(('127.0.0.1',8200),H).serve_forever()

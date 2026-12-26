@@ -4,7 +4,9 @@ service cloud.firestore {
     function isAdmin() {
       return request.auth != null
         && request.auth.token.email == "rogeroliveira1243@gmail.com"
-        && request.auth.token.email_verified == true;
+        && request.auth.token.email_verified == true
+        // 26/12/2026: o painel só abre pela conta Google, nunca por e-mail e senha
+        && request.auth.token.firebase.sign_in_provider != 'password';
     }
     // moderação (20/12/2026): bloqueio e silenciamento, gravados só pelo admin em moderacao/{uid}
     function modRef() {
@@ -63,21 +65,24 @@ service cloud.firestore {
         && request.resource.data.get('meses', {}).size() <= 12
         && request.resource.data.get('versao', '') is string
         && request.resource.data.get('versao', '').size() <= 20
-        && request.resource.data.get('conta', 'anonima') in ['anonima','google']
+        && request.resource.data.get('conta', 'anonima') in ['anonima','google','email']
         && request.resource.data.get('leituras', 0) is int
         && (request.time < timestamp.date(2027, 1, 1) + duration.value(3, 'h')
           || request.resource.data.get('leituras', 0) <= (request.time.toMillis() - 1798772400000) / 86400000 + 2);
       allow delete: if isAdmin();
     }
-    function isGoogle() {
+    // 26/12/2026: quem entrou com o Google, ou com e-mail e senha depois de confirmar o e-mail
+    function temConta() {
       return request.auth != null
-        && request.auth.token.firebase.sign_in_provider != 'anonymous';
+        && request.auth.token.firebase.sign_in_provider != 'anonymous'
+        && (request.auth.token.firebase.sign_in_provider != 'password'
+          || request.auth.token.email_verified == true);
     }
-    // 23/12/2026: curtidas, visualizações e comentários só aparecem para quem entrou com o Google
+    // 23/12/2026: curtidas, visualizações e comentários só aparecem para quem entrou na conta
     match /palavras/{pid} {
       match /curtidas/{uid} {
-        allow read: if isGoogle();
-        allow create: if isGoogle()
+        allow read: if temConta();
+        allow create: if temConta()
           && request.auth.uid == uid
           && !bloqueado()
           && request.resource.data.keys().hasOnly(['at'])
@@ -85,7 +90,7 @@ service cloud.firestore {
         allow delete: if request.auth != null && request.auth.uid == uid;
       }
       match /vistas/{uid} {
-        allow read: if isGoogle();
+        allow read: if temConta();
         allow create: if request.auth != null
           && request.auth.uid == uid
           && !bloqueado()
@@ -95,8 +100,8 @@ service cloud.firestore {
       }
       // ccurtidas (20/12/2026): curtidas em comentários, id = <cid>_<uid>
       match /ccurtidas/{lid} {
-        allow read: if isGoogle();
-        allow create: if isGoogle()
+        allow read: if temConta();
+        allow create: if temConta()
           && !bloqueado()
           && request.resource.data.keys().hasOnly(['cid','at'])
           && request.resource.data.cid is string
@@ -107,9 +112,9 @@ service cloud.firestore {
           || (request.auth != null && lid == resource.data.cid + '_' + request.auth.uid);
       }
       match /comentarios/{cid} {
-        allow read: if isGoogle();
+        allow read: if temConta();
         // respostas (20/12/2026): pai = comentário respondido (qualquer nível), raiz = comentário principal da conversa
-        allow create: if isGoogle()
+        allow create: if temConta()
           && !semComentar()
           && request.resource.data.keys().hasOnly(['uid','nome','user','texto','at','pai','raiz'])
           // user (20/12/2026): o @ de quem comenta, que precisa ser dele em usuarios/{user}
@@ -139,10 +144,10 @@ service cloud.firestore {
       }
     }
     // avatares (20/12/2026): foto pequena (96 px) da pessoa nos comentários; sai se ela desligar a opção ou remover a foto
-    // 23/12/2026: só abre uma foto por vez (get), e só quem entrou com o Google; sem isso, dava para baixar as fotos de todos de uma vez
+    // 23/12/2026: só abre uma foto por vez (get), e só quem entrou na conta; sem isso, dava para baixar as fotos de todos de uma vez
     match /avatares/{uid} {
-      allow get: if isGoogle();
-      allow create, update: if isGoogle()
+      allow get: if temConta();
+      allow create, update: if temConta()
         && request.auth.uid == uid
         && !bloqueado()
         && request.resource.data.keys().hasOnly(['foto','at'])
@@ -158,7 +163,7 @@ service cloud.firestore {
       allow read: if request.auth != null && request.auth.uid == uid;
       allow delete: if isAdmin()
         || (request.auth != null && (request.auth.uid == uid || resource.data.de == request.auth.uid));
-      allow create: if isGoogle()
+      allow create: if temConta()
         && !bloqueado()
         && request.auth.uid != uid
         && request.resource.data.keys().hasOnly(['tipo','de','nome','pid','cid','rid','trecho','at'])
@@ -188,9 +193,9 @@ service cloud.firestore {
             && get(/databases/$(database)/documents/palavras/$(request.resource.data.pid)/comentarios/$(request.resource.data.rid)).data.pai == request.resource.data.cid));
     }
     // mural (26/12/2026): avisos do líder para o grupo, todos num documento só (mural/avisos), para gastar uma leitura por abertura.
-    // Lê quem entrou com o Google; só o admin escreve. Ninguém lista a coleção nem apaga o documento.
+    // Lê quem entrou na conta; só o admin escreve. Ninguém lista a coleção nem apaga o documento.
     match /mural/avisos {
-      allow get: if isGoogle();
+      allow get: if temConta();
       allow create, update: if isAdmin()
         && request.resource.data.keys().hasOnly(['L','at'])
         && request.resource.data.L is list
@@ -213,12 +218,10 @@ service cloud.firestore {
         || (request.auth != null && resource.data.uid == request.auth.uid);
     }
     match /backups/{uid} {
-      allow read, delete: if request.auth != null
+      allow read, delete: if temConta()
+        && request.auth.uid == uid;
+      allow create, update: if temConta()
         && request.auth.uid == uid
-        && request.auth.token.firebase.sign_in_provider != 'anonymous';
-      allow create, update: if request.auth != null
-        && request.auth.uid == uid
-        && request.auth.token.firebase.sign_in_provider != 'anonymous'
         && !bloqueado()
         && request.resource.data.keys().hasOnly(['data','at','v'])
         && request.resource.data.data is string

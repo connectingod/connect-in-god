@@ -104,7 +104,7 @@ setTimeout(()=>{if(!window.__gateHold){fim();st.hide()}},15000);
     <div class="gt-hero">
       <div class="gt-brand"><svg viewBox="0 0 512 512" aria-hidden="true"><defs><clipPath id="gtk"><rect width="512" height="512" rx="116"/></clipPath><linearGradient id="gtg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff7448"/><stop offset="1" stop-color="#ec4127"/></linearGradient><radialGradient id="gty" cx=".35" cy=".7" r=".8"><stop offset="0" stop-color="#ffd65a"/><stop offset="1" stop-color="#ffb52e"/></radialGradient><linearGradient id="gtw" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset="1" stop-color="#fff" stop-opacity=".04"/></linearGradient><mask id="gtm" maskUnits="userSpaceOnUse" x="0" y="0" width="512" height="512"><rect width="512" height="512" fill="#fff"/><path d="M407.9 154.7A86 86 0 1 0 428 210H360" fill="none" stroke="#000" stroke-width="72" stroke-linecap="round" stroke-linejoin="round" transform="translate(256 256) scale(.98) translate(-256 -210)"/></mask></defs><g clip-path="url(#gtk)"><rect width="512" height="512" fill="url(#gtg)"/><circle cx="470" cy="40" r="102" fill="url(#gty)"/><circle cx="40" cy="520" r="150" fill="url(#gtw)"/></g><g mask="url(#gtm)"><path d="M235.9 154.7A86 86 0 1 0 235.9 265.3" fill="none" stroke="#fff" stroke-width="44" stroke-linecap="round" transform="translate(256 256) scale(.98) translate(-256 -210)"/></g><path d="M407.9 154.7A86 86 0 1 0 428 210H360" fill="none" stroke="#fff" stroke-width="44" stroke-linecap="round" stroke-linejoin="round" transform="translate(256 256) scale(.98) translate(-256 -210)"/><path d="M170 170V250M146 196H194" stroke="#ffc83a" stroke-width="20" stroke-linecap="round" transform="translate(256 256) scale(.98) translate(-256 -210)"/></svg><b>Connect in God</b><span>2027</span></div>
       <h1 id="gt-h1">Um encontro diário com Deus, para ler a Bíblia inteira em 2027.</h1>
-      <p class="gt-old" id="gt-old" hidden>O app agora pede uma conta. Seus dados deste celular continuam aqui: é só conectar sua conta Google.</p>
+      <p class="gt-old" id="gt-old" hidden>Entre na sua conta para continuar. Seus dados deste celular continuam aqui.</p>
     </div>
     <div class="gt-act">
       <button class="gt-main" id="gt-new" type="button">Criar minha conta</button>
@@ -117,9 +117,35 @@ setTimeout(()=>{if(!window.__gateHold){fim();st.hide()}},15000);
     <p class="gt-sub" id="gt-sub">Aproxime-se de Deus com seu plano de leitura diário.</p>
     <label class="gt-ok"><input type="checkbox" id="gt-ck"><i aria-hidden="true"></i><span>Reconheço que este é um aplicativo baseado na fé cristã e concordo que meus dados do app fiquem salvos na minha conta (backup automático, que posso desativar nas Configurações) e com a forma como são tratados, explicada em <button type="button" id="gt-priv">Privacidade e dados</button>. Se tenho menos de 18 anos, meu pai, mãe ou responsável sabe que uso o app.</span></label>
     <button class="gt-g" id="gt-go" type="button" disabled><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg><span id="gt-gl">Continuar com o Google</span></button>
+    <button class="gt-g gt-eb" id="gt-em" type="button" disabled hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M4 7.500l8 6 8-6"/></svg><span>Continuar com e-mail</span></button>
     <p class="gt-msg" id="gt-msg" hidden></p>
     <details class="gt-gm" id="gt-gm"><summary>Não tem Gmail?</summary><div><p>Não precisa ter. Uma conta Google é grátis e funciona com o e-mail que você já usa, como Hotmail, Outlook ou iCloud.</p><ol><li>Toque em "Criar conta Google" e preencha seus dados.</li><li>Na hora de escolher o e-mail, marque a opção de usar o seu e-mail atual.</li><li>Digite o código que o Google mandar para esse e-mail.</li><li>Volte para cá e toque em "Continuar com o Google".</li></ol><a href="https://accounts.google.com/SignUpWithoutGmail?hl=pt-BR" target="_blank" rel="noopener noreferrer">Criar conta Google</a></div></details>
-    <p class="gt-note">Usamos sua conta Google só para criar seu acesso e guardar seu progresso com segurança. Seu e-mail não aparece para outras pessoas do app.</p>
+    <p class="gt-note">Usamos sua conta só para criar seu acesso e guardar seu progresso com segurança. Seu e-mail não aparece para outras pessoas do app.</p>
+  </section>
+  <section class="gt-s" id="gt-e" hidden>
+    <button class="gt-back" id="ge-bk" type="button" aria-label="Voltar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <h2 id="ge-h">Crie sua conta</h2>
+    <p class="gt-sub" id="ge-s"></p>
+    <form id="ge-f" novalidate>
+      <label class="ge-c"><span>E-mail</span><input id="ge-m" type="email" name="email" autocomplete="username" inputmode="email" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="100" placeholder="nome@exemplo.com"></label>
+      <div class="ge-c" id="ge-pc"><label for="ge-w">Senha</label><span class="ge-p"><input id="ge-w" type="password" name="password" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="128"><button type="button" id="ge-v" aria-pressed="false" aria-label="Mostrar a senha">Mostrar</button></span><small id="ge-d">Use pelo menos 8 caracteres.</small></div>
+      <p class="gt-msg" id="ge-x" role="alert" hidden></p>
+      <button class="gt-main" id="ge-go" type="submit">Criar conta</button>
+    </form>
+    <button class="gt-lk" id="ge-fg" type="button">Esqueci a senha</button>
+    <button class="gt-lk" id="ge-tr" type="button">Já tenho conta com e-mail</button>
+    <p class="gt-note" id="ge-n">Menor de 13 anos: crie a conta junto com seu pai, sua mãe ou seu responsável.</p>
+  </section>
+  <section class="gt-s" id="gt-v" hidden>
+    <svg class="gv-i" viewBox="0 0 120 92" aria-hidden="true"><path d="M12 34L60 4l48 30v48a8 8 0 0 1-8 8H20a8 8 0 0 1-8-8z" fill="#c9452c"/><rect x="24" y="16" width="72" height="54" rx="6" fill="#fff8ef"/><path d="M36 30h48M36 40h48M36 50h28" stroke="#e3cdb8" stroke-width="5" stroke-linecap="round"/><path d="M12 36l48 30 48-30v46a8 8 0 0 1-8 8H20a8 8 0 0 1-8-8z" fill="#ff5a3c"/><path d="M14 88l36-28M106 88L70 60" stroke="#e0432a" stroke-width="3" stroke-linecap="round"/><circle cx="98" cy="22" r="18" fill="#ffc83a"/><path d="M94 17l5.500-4V31" fill="none" stroke="#1d1724" stroke-width="4.500" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <h2 id="gv-h">Confirme seu e-mail</h2>
+    <p class="gt-sub" id="gv-p"></p>
+    <ol class="gv-l" id="gv-l"></ol>
+    <button class="gt-main" id="gv-ok" type="button">Já confirmei</button>
+    <button class="gt-txt" id="gv-re" type="button">Enviar de novo</button>
+    <p class="gt-msg" id="gv-x" role="status" hidden></p>
+    <button class="gt-lk" id="gv-tr" type="button">Usar outro e-mail</button>
+    <p class="gt-note">Não chegou em alguns minutos? Procure no spam ou no lixo eletrônico. Quem envia é noreply@connect-in-god.firebaseapp.com.</p>
   </section>
   <section class="gt-s gt-pv" id="gt-c" hidden>
     <button class="gt-back" id="gt-pvx" type="button" aria-label="Voltar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
@@ -956,7 +982,8 @@ html.blq-on,html.blq-on body{overflow:hidden}
     <div class="vbar" style="justify-content:flex-start"><button class="ib" id="cfg-x" aria-label="Voltar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><h2>Configurações</h2></div>
     <h3 class="ph-h">Conta</h3>
     <div class="card cfg-g" id="ac-card">
-      <button type="button" class="cfg-r cf-u" data-go="perfil"><span class="cf-av" id="cf-av"></span><span class="cf-n"><b id="cf-nm"></b><small id="ac-txt">Conectada com o Google.</small></span><svg class="cfg-cv" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+      <button type="button" class="cfg-r cf-u" data-go="perfil"><span class="cf-av" id="cf-av"></span><span class="cf-n"><b id="cf-nm"></b><small id="ac-txt">Conta conectada</small></span><svg class="cfg-cv" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+      <button type="button" class="cfg-r cfg-h cfg-ln" id="ac-pw" hidden><i class="ci" style="--ic:#7a5cff"><svg viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="M11 12l8.500-8.500M16 7l2.500 2.500M13.500 9.500l2 2"/></svg></i><div><b>Trocar a senha</b><small>Enviamos um link para o seu e-mail.</small></div><svg class="cfg-cv" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
       <div class="cfg-r" id="cl-card"><div class="cfg-h"><i class="ci" style="--ic:#22b5c9"><svg viewBox="0 0 24 24"><path d="M7 18h10a4 4 0 0 0 .5-8 6 6 0 0 0-11.4 1.6A3.3 3.3 0 0 0 7 18z"/></svg></i><div><b>Backup automático</b><small class="cl-st"><i id="cl-dot"></i><span id="cl-txt"></span></small></div></div>
         <p class="lbl" id="cl-warn">Sem o backup, seus dados ficam só neste celular e se perdem se você trocar de aparelho ou apagar o ícone.</p>
         <button class="btn hot" id="cl-on" style="width:100%;margin-top:12px">Ativar backup automático</button>
@@ -1052,17 +1079,17 @@ html.blq-on,html.blq-on body{overflow:hidden}
     <p class="lbl" style="margin:-4px 0 14px">Como o Connect in God cuida das suas informações. Toque em um assunto para ler. Atualizado em dezembro de 2026.</p>
     <div class="card pr-l">
       <details class="pr-i"><summary><i style="--ic:#ff5a3c"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></i><h3>Quem é o responsável</h3><svg class="chv" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5"/></svg></summary><p>O app foi criado e é mantido por Roger Oliveira, líder de jovens, para o grupo de leitura bíblica de 2027. Não tem fins lucrativos e não mostra propaganda.</p></details>
-      <details class="pr-i"><summary><i style="--ic:#4f8dff"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="10" r="3"/><path d="M6.500 18.500a6.500 6.500 0 0 1 11 0"/></svg></i><h3>Sua conta</h3><svg class="chv" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5"/></svg></summary><p>Para usar o app é preciso entrar com uma conta Google. O login é feito pelo Firebase, serviço do Google, que guarda o nome e o e-mail da sua conta para identificar você. O e-mail é visto só pelo administrador do app e não aparece para outros usuários. Você pode sair da conta em Configurações. Se outra conta entrar no mesmo celular, o app pergunta de quem são os dados antes de juntar qualquer coisa. Ao começar do zero, o que ainda não estava no backup da primeira conta fica guardado neste celular até ela entrar de novo.</p></details>
+      <details class="pr-i"><summary><i style="--ic:#4f8dff"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="10" r="3"/><path d="M6.500 18.500a6.500 6.500 0 0 1 11 0"/></svg></i><h3>Sua conta</h3><svg class="chv" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5"/></svg></summary><p>Para usar o app é preciso entrar com uma conta Google ou com e-mail e senha. O acesso é feito pelo Firebase, serviço do Google, que guarda o e-mail da conta (e o nome, quando é conta Google) para identificar você. A senha vai direto para o Firebase, que a guarda codificada: ninguém do app consegue vê-la. Esse e-mail recebe mensagens do app só para confirmar a conta ou trocar a senha. O e-mail é visto só pelo administrador do app e não aparece para outros usuários. Você pode sair da conta em Configurações. Se outra conta entrar no mesmo celular, o app pergunta de quem são os dados antes de juntar qualquer coisa. Ao começar do zero, o que ainda não estava no backup da primeira conta fica guardado neste celular até ela entrar de novo.</p></details>
       <details class="pr-i"><summary><i style="--ic:#0f9f68"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9.500" rx="2.500"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></i><h3>O que é só seu</h3><svg class="chv" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5"/></svg></summary><p>Data de nascimento, anotações, caderno de oração, grifos, cartas, jejuns, sermões do Púlpito, objetivos, livros, versículo de vida e o motivo do personagem favorito. Esses dados ficam no seu celular e na cópia de segurança da sua conta. Não aparecem no painel nem para outras pessoas. As fotos anexadas no Púlpito ficam só neste celular.</p></details>
       <details class="pr-i"><summary><i style="--ic:#e8701c"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.500 12S6 5.500 12 5.500 21.500 12 21.500 12 18 18.500 12 18.500 2.500 12 2.500 12z"/><circle cx="12" cy="12" r="3"/></svg></i><h3>O que aparece para outras pessoas</h3><svg class="chv" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5"/></svg></summary><p>Seu apelido, seu nome de usuário (@) e sua foto de perfil aparecem nos comentários dos vídeos, se você comentar. A foto é enviada ao servidor do app em tamanho pequeno. Se não quiser que ela apareça, toque em Remover foto, em Meu perfil.</p></details>
-      <details class="pr-i"><summary><i style="--ic:#e39a12"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V11M10 20V4M16 20v-7M21 20H3"/></svg></i><h3>O que o líder vê no painel</h3><svg class="chv" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5"/></svg></summary><p>Nome completo, apelido, nome de usuário (@), foto, e-mail da conta Google, gênero, faixa de idade (por exemplo, 18 a 24 anos, sem a data de nascimento), nível, XP, leituras concluídas, dias lidos por mês, sequência, personagem favorito, tipo de aparelho, versão do app, data de início e último acesso. Serve para acompanhar o grupo, dar suporte e incentivar a leitura.</p></details>
-      <details class="pr-i"><summary><i style="--ic:#22a5c0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18h10a4 4 0 0 0 .5-8 6 6 0 0 0-11.400 1.600A3.300 3.300 0 0 0 7 18z"/></svg></i><h3>Backup na sua conta</h3><svg class="chv" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5"/></svg></summary><p>Ao entrar com o Google, o backup automático é ligado (você concorda com isso na tela de entrada): uma cópia dos seus dados fica guardada no servidor do app, ligada à sua conta Google, para recuperar ao trocar de celular. Ela não aparece no painel do líder. Você pode desativar e apagar a cópia quando quiser em Configurações, na engrenagem do menu ou do perfil. As fotos anexadas no Púlpito não entram no backup e ficam só neste celular.</p></details>
+      <details class="pr-i"><summary><i style="--ic:#e39a12"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V11M10 20V4M16 20v-7M21 20H3"/></svg></i><h3>O que o líder vê no painel</h3><svg class="chv" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5"/></svg></summary><p>Nome completo, apelido, nome de usuário (@), foto, e-mail da conta, gênero, faixa de idade (por exemplo, 18 a 24 anos, sem a data de nascimento), nível, XP, leituras concluídas, dias lidos por mês, sequência, personagem favorito, tipo de aparelho, versão do app, data de início e último acesso. Serve para acompanhar o grupo, dar suporte e incentivar a leitura.</p></details>
+      <details class="pr-i"><summary><i style="--ic:#22a5c0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18h10a4 4 0 0 0 .5-8 6 6 0 0 0-11.400 1.600A3.300 3.300 0 0 0 7 18z"/></svg></i><h3>Backup na sua conta</h3><svg class="chv" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5"/></svg></summary><p>Ao entrar na sua conta, o backup automático é ligado (você concorda com isso na tela de entrada): uma cópia dos seus dados fica guardada no servidor do app, ligada à sua conta, para recuperar ao trocar de celular. Ela não aparece no painel do líder. Você pode desativar e apagar a cópia quando quiser em Configurações, na engrenagem do menu ou do perfil. As fotos anexadas no Púlpito não entram no backup e ficam só neste celular.</p></details>
       <details class="pr-i"><summary><i style="--ic:#7b4fc9"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></i><h3>Mensagens ao suporte</h3><svg class="chv" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5"/></svg></summary><p>Quando você fala com o suporte, o suporte do Connect in God recebe a mensagem com o seu nome. A resposta aparece só para você, em Fale com o suporte, junto com a sua mensagem.</p></details>
       <details class="pr-i"><summary><i style="--ic:#c2338f"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7.500-4.600-7.500-10A4.300 4.300 0 0 1 12 7.400 4.300 4.300 0 0 1 19.500 10c0 5.400-7.500 10-7.500 10z"/></svg></i><h3>Pedidos de oração</h3><svg class="chv" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5"/></svg></summary><p>Só o administrador do app lê os pedidos. Com nome, o pedido vai com seu nome completo, apelido e @. Anônimo, nada que identifique você é guardado junto. A lista que o app prepara para a oração do grupo sai sem nomes. Se você excluir um pedido em Meus pedidos, ele sai da sua conta, mas continua com a liderança; para apagar também de lá, peça ao suporte. Pedidos arquivados são apagados depois de 90 dias.</p></details>
       <details class="pr-i"><summary><i style="--ic:#ff5a3c"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.500" y="5" width="19" height="14" rx="3"/><path d="M10 9.200v5.600l4.800-2.800z"/></svg></i><h3>Vídeos e comentários</h3><svg class="chv" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5"/></svg></summary><p>Quando você assiste a um vídeo, o app conta uma visualização ligada à sua conta, sem mostrar quem foi. As curtidas do vídeo também aparecem só como número. Os comentários aparecem para todos que usam o app. Se você curtir um comentário ou responder a ele, quem escreveu recebe um aviso com o seu apelido. Você pode apagar os seus comentários quando quiser, e qualquer pessoa pode denunciar um comentário. Não escreva dados pessoais, como telefone ou endereço.</p></details>
       <details class="pr-i"><summary><i style="--ic:#6b7a8f"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.500 8-8 9-4.500-1-8-4-8-9V6z"/><path d="M9 12l2.200 2.200L15.500 10"/></svg></i><h3>Moderação</h3><svg class="chv" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5"/></svg></summary><p>O administrador pode apagar comentários e silenciar ou bloquear quem desrespeitar outras pessoas. Ficam guardados o motivo e as datas, vistos só por você e pelo administrador. Você pode pedir nova avaliação pelo próprio app.</p></details>
       <details class="pr-i"><summary><i style="--ic:#2f6bff"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="7" rx="2.500"/><rect x="4" y="13" width="16" height="7" rx="2.500"/><path d="M8 7.500h.01M8 16.500h.01"/></svg></i><h3>Onde os dados ficam</h3><svg class="chv" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5"/></svg></summary><p>No Firebase, serviço do Google, com servidores em São Paulo. Só o administrador do app tem acesso ao banco de dados. Nada é vendido ou repassado a outras pessoas ou empresas.</p></details>
-      <details class="pr-i"><summary><i style="--ic:#1d8270"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="7.500" r="3.500"/><path d="M2.500 20a6.500 6.500 0 0 1 13 0"/><circle cx="18" cy="12" r="2.500"/><path d="M15.500 20a3.600 3.600 0 0 1 6 0"/></svg></i><h3>Menores de idade</h3><svg class="chv" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5"/></svg></summary><p>Quem tem menos de 18 anos deve usar o app com o conhecimento dos pais ou responsáveis. Contas Google de crianças com menos de 13 anos são supervisionadas pelos pais (Family Link), e pode ser preciso a autorização deles para entrar.</p></details>
+      <details class="pr-i"><summary><i style="--ic:#1d8270"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="7.500" r="3.500"/><path d="M2.500 20a6.500 6.500 0 0 1 13 0"/><circle cx="18" cy="12" r="2.500"/><path d="M15.500 20a3.600 3.600 0 0 1 6 0"/></svg></i><h3>Menores de idade</h3><svg class="chv" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5"/></svg></summary><p>Quem tem menos de 18 anos deve usar o app com o conhecimento dos pais ou responsáveis. Contas Google de crianças com menos de 13 anos são supervisionadas pelos pais (Family Link), e pode ser preciso a autorização deles para entrar. Com e-mail e senha, quem tem menos de 13 anos deve criar a conta junto com o pai, a mãe ou o responsável.</p></details>
     </div>
     <div class="card pv-c pr-d"><h3>Seus direitos</h3><p>Você pode pedir para ver, corrigir ou apagar qualquer dado seu que esteja no servidor do app. É só mandar uma mensagem pelo botão abaixo.</p><button class="btn hot" data-go="sug" type="button">Pedir pelo app</button></div>
   </section>
@@ -1131,7 +1158,7 @@ html.blq-on,html.blq-on body{overflow:hidden}
     <div class="af" id="ad-f" role="tablist" aria-label="Filtros"></div>
     <p class="lbl" id="ad-cnt"></p>
     <div id="ad-list"></div>
-    <p class="lbl fa-n">Cada conta aparece uma vez. Quem nunca conectou o Google e troca de celular ou apaga os dados do navegador aparece de novo como uma nova pessoa.</p>
+    <p class="lbl fa-n">Cada conta aparece uma vez. Quem nunca conectou uma conta e troca de celular ou apaga os dados do navegador aparece de novo como uma nova pessoa.</p>
     </div>
     <div id="ad-p-num" hidden>
     <div class="card fa-m"><label for="ad-m"><b>Relatório do mês</b></label><select id="ad-m"></select><div class="am" id="ad-g"></div></div>
@@ -1639,6 +1666,7 @@ Object.assign(ICON,{
  cf_fperfil:CFI('#e0508f','<circle cx="32" cy="26.5" r="6.5"/><path d="M20.5 45c1.6-6.5 6.2-9.5 11.5-9.5s9.9 3 11.5 9.5"/>','menos'),
  cf_coment:CFI('#3b7be0','<path d="M18.5 22a4 4 0 0 1 4-4h19a4 4 0 0 1 4 4v13a4 4 0 0 1-4 4h-12l-7 6v-6a4 4 0 0 1-4-4zM24.5 26h15M24.5 31h9"/>','x'),
  cf_denuncia:CFI('#e0a000','<path d="M22 46.5V17M22 18.5h19l-3.5 6.5 3.5 6.5H22"/>'),
+ cf_senha:CFI('#7a5cff','<circle cx="26" cy="37" r="7.500"/><path d="M31.500 31.500L45 18M39 24l5 5M34.500 28.500l3.500 3.500"/>'),
  cf_sair:CFI('#8a8fa3','<path d="M30 17h-6.5a2.5 2.5 0 0 0-2.5 2.5v25a2.5 2.5 0 0 0 2.5 2.5H30M36 24l8 8-8 8M44 32H28"/>'),
  cf_restaurar:CFI('#2f9bd6',G_NUVEM+'<path d="M32 29v15M27 39.5l5 5 5-5"/>'),
  cf_nuvemoff:CFI('#2f9bd6',G_NUVEM+'<path d="M19 19l26 26"/>'),
@@ -1701,11 +1729,22 @@ async function push(name){
 const ADMIN_EMAIL='rogeroliveira1243@gmail.com';
 let memT=0,memIni=null,isAdm=false,fbUser=null,fbTried=false;
 const FB=()=>window.FBX||null;
+/* conta com e-mail e senha (26/12/2026, pedido do Roger). Enquanto a pessoa não confirma o e-mail, a conta fica só em emU e fbUser continua vazio: para o resto
+   do app é como se ninguém tivesse entrado. As regras do Firestore (temConta) também só aceitam conta de senha com o e-mail confirmado. O painel é só do Google. */
+let emU=null;
+const temSn=u=>!!u&&(u.providerData||[]).some(p=>p&&p.providerId==='password');
+const emSo=u=>temSn(u)&&!u.isAnonymous&&!u.providerData.some(p=>p&&p.providerId!=='password');
+const emPend=u=>emSo(u)&&!u.emailVerified;
+const ehAdm=u=>!!u&&!u.isAnonymous&&!emSo(u)&&(u.email||'').toLowerCase()===ADMIN_EMAIL;
+/* quem confirmou o e-mail com o app fechado ainda traz no aparelho o crachá antigo (dura 1 hora), e o banco recusaria tudo: pede um novo, uma vez só */
+async function emCracha(u){try{const r=await u.getIdTokenResult();if(!r.claims.email_verified)await u.getIdToken(true);clLs('cig-em-ok',u.uid)}catch(e){}}
 function fbStart(){const F=FB();if(!F||fbStart.ok)return;fbStart.ok=1;
   F.onAuthStateChanged(F.auth,async u=>{
-    if(!u){fbUser=null;isAdm=false;if(!fbTried){fbTried=true;try{await F.signInAnonymously(F.auth)}catch(e){}}return}
+    if(!u){if(fbUser&&!fbUser.isAnonymous&&!gBusy)fbTried=false;fbUser=null;emU=null;isAdm=false;if(!fbTried){fbTried=true;try{await F.signInAnonymously(F.auth)}catch(e){}}return}
     if(uhGarante.de!==u.uid){uhGarante.de=u.uid;uhGarante.ok=0;clOk=false}
-    fbUser=u;isAdm=!u.isAnonymous&&(u.email||'').toLowerCase()===ADMIN_EMAIL;$('adm-btn').hidden=!isAdm;rCloud();rConta();if(!u.isAnonymous&&!gBusy){if(!clLs('cig-dono')&&!isPainel())clLs('cig-dono',u.uid);else if(dnPend()){clearTimeout(dnConf.t);dnConf.t=setTimeout(dnConf,900)}}gateEval();if(MOD&&MOD.uid&&MOD.uid!==u.uid&&!isAdm){MOD=null;try{localStorage.removeItem(MOD_C)}catch(e){}modUi()}if(isAdm){modUi();msgBadge()}else{mgRows=[];nvBadge();sgFetch(true);modFetch(true)}
+    if(emPend(u)){emU=u;fbUser=null;isAdm=false;$('adm-btn').hidden=true;rCloud();rConta();gateEval();return}
+    if(emSo(u)&&clLs('cig-em-ok')!==u.uid){await wt(emCracha(u),8000);if(F.auth.currentUser!==u)return}
+    emU=null;fbUser=u;isAdm=ehAdm(u);$('adm-btn').hidden=!isAdm;rCloud();rConta();if(!u.isAnonymous&&!gBusy){if(!clLs('cig-dono')&&!isPainel())clLs('cig-dono',u.uid);else if(dnPend()){clearTimeout(dnConf.t);dnConf.t=setTimeout(dnConf,900)}}gateEval();if(MOD&&MOD.uid&&MOD.uid!==u.uid&&!isAdm){MOD=null;try{localStorage.removeItem(MOD_C)}catch(e){}modUi()}if(isAdm){modUi();msgBadge()}else{mgRows=[];nvBadge();sgFetch(true);modFetch(true)}
     memIni=null;try{const ms=await wt(F.getDoc(F.doc(F.fs,'members',u.uid)),8000);if(ms)memIni=ms.exists()?(ms.data().inicio||Date.now()):Date.now()}catch(e){}
     pushMem();if($('v-adm').classList.contains('on'))loadAdm();if(!u.isAnonymous){avSync();ntFetch();muFetch()}pgDepois(2500);setTimeout(poSync,4000);
     if(!u.isAnonymous){clearTimeout(clAutoAsk.t);clAutoAsk.t=setTimeout(clAutoAsk,4000);if(clOn())setTimeout(clVai,1200)}
@@ -1726,7 +1765,7 @@ const nsFaixa=b=>nsErro(b)?'':FXE.find(x=>nsAnos(b)<=x[2])[0];
 /* depois de sair da conta, a sessão anônima da tela de entrada não registra ninguém (25/12/2026): gravava a pessoa uma segunda vez no painel, e a próxima conta podia herdar o registro. */
 /* email (20/12/2026): o e-mail da conta Google aparece no painel, para o Roger poder achar a conta no Firebase. Sem as regras novas, grava sem ele. */
 async function pushMem(){const F=FB();if(!F||!fbUser||isAdm||!memIni||!booted||modBlq()||gBusy||dnPend()||(fbUser.isAnonymous&&(clLs('cig-dono')||+clLs('cig-cloud-at')>0)))return;if(String(S.prof.full||'').trim().split(/\s+/).length<2)return;
-  const d={...memData(),inicio:memIni},v2={versao:String(APP_V).slice(0,20),conta:fbUser.isAnonymous?'anonima':'google'},em=!fbUser.isAnonymous&&fbUser.email?{email:String(fbUser.email).slice(0,100)}:{};
+  const d={...memData(),inicio:memIni},v2={versao:String(APP_V).slice(0,20),conta:fbUser.isAnonymous?'anonima':emSo(fbUser)?'email':'google'},em=!fbUser.isAnonymous&&fbUser.email?{email:String(fbUser.email).slice(0,100)}:{};
   const fx=nsFaixa(S.prof.nasc);
   /* na abertura, três partes do app pedem o mesmo registro: grava uma vez (26/12/2026) */
   {const k=JSON.stringify([fbUser.uid,{...d,ultimo:0},v2,em,S.prof.user,S.prof.genero,fx]);if(k===pushMem.k&&Date.now()-pushMem.t<6e5)return;pushMem.k=k;pushMem.t=Date.now()}
@@ -1759,6 +1798,7 @@ const ADM_FL='<svg viewBox="0 0 24 24" style="width:11px;height:11px;display:inl
 const admAv=r=>{const f=PVS.av[r.id],n=admNome(r);return avOk(f)?`<img src="${f}" alt="">`:`<span>${esc((n.trim()[0]||'?').toUpperCase())}</span>`};
 const admDot=r=>{const d=admDias(r.ultimo);return d<1?'g':d<7?'y':''};
 const admModOn=id=>['b','s'].includes(modEst(id));
+const admCt=r=>r.conta==='google'||r.conta==='email';
 const admAten=r=>{const d=admDias(r.ultimo);return d>=3&&d<120};
 /* três partes (Resumo, Pessoas e Números); em Pessoas, a lista vem por último acesso, em grupos que abrem e fecham, de ADM_P em ADM_P pessoas */
 const ADM_P=20,ADM_G=[['Hoje','g',d=>d<1],['Nos últimos 7 dias','y',d=>d>=1&&d<7],['De 7 a 30 dias','',d=>d>=7&&d<30],['Mais de 30 dias','',d=>d>=30]];
@@ -1766,7 +1806,7 @@ let admAb='res',admGA=null,admN={};
 function admVai(k){admAb=k;['res','pes','num'].forEach(x=>$('ad-p-'+x).hidden=x!==k);document.querySelectorAll('#ad-ab button').forEach(b=>{const o=b.dataset.adab===k;b.classList.toggle('on',o);b.setAttribute('aria-selected',o)})}
 /* só as fotos de quem está na tela são buscadas */
 function admFotos(){const v=[...document.querySelectorAll('#v-adm [data-adp]')].filter(b=>b.offsetParent).map(b=>b.dataset.adp).filter(u=>!(u in PVS.av)&&!AVB.has(u));if(v.length)avLoad(v).then(()=>{if(curV==='adm')rAdm()})}
-const ADM_F=[['todos','Todos',r=>true],['afast','Precisam de atenção',admAten],['semg','Sem conta Google',r=>r.conta!=='google'],['desat','App desatualizado',r=>r.versao!==APP_V],['mod','Com moderação',r=>admModOn(r.id)]];
+const ADM_F=[['todos','Todos',r=>true],['afast','Precisam de atenção',admAten],['semg','Sem conta conectada',r=>!admCt(r)],['desat','App desatualizado',r=>r.versao!==APP_V],['mod','Com moderação',r=>admModOn(r.id)]];
 /* conexão, login e erro aparecem em #ad-msg, acima das três partes; sem a lista carregada, só o aviso (classe so) */
 function admMsg(h){$('ad-msg').innerHTML=h;$('v-adm').classList.toggle('so',!!h&&!(isAdm&&ADM.rows.length))}
 async function loadAdm(forca){
@@ -1791,8 +1831,8 @@ function rAdm(){
   /* faixa etária (25/12/2026): só a faixa chega ao painel, nunca a data */
   const fq=FXE.map(x=>rows.filter(r=>r.faixa===x[0]).length),fs=fq.reduce((a,b)=>a+b,0),fm=Math.max(1,...fq),mn=fq[0]+fq[1]+fq[2];
   $('ad-fx').hidden=!n;$('ad-fx').innerHTML=`<h4>Faixa etária</h4>${fs?FXE.map((x,i)=>`<div class="r${fq[i]?'':' z'}"><span>${x[1]}</span><i><u style="width:${fq[i]/fm*100}%"></u></i><b>${fq[i]}</b></div>`).join('')+`<p>${mn?`${mn} ${mn===1?'pessoa tem':'pessoas têm'} menos de 18 anos (${pct(mn,fs)}%).`:'Ninguém com menos de 18 anos.'}</p>`:''}${n-fs?`<p>${n-fs} ${n-fs===1?'pessoa ainda não informou':'pessoas ainda não informaram'} (o app pede ao abrir a versão nova).</p>`:''}`;
-  const gg=rows.filter(r=>r.conta==='google').length,vv=rows.filter(r=>r.versao===APP_V).length;
-  $('ad-bars').hidden=!n;$('ad-bars').innerHTML=[['Conta Google conectada',gg],['Na versão mais recente do app',vv]].map(([t,v])=>`<div class="r"><div class="t"><span>${t}</span><b>${v} de ${n}</b></div><div class="br"><i style="width:${pct(v,n)}%"></i></div></div>`).join('');
+  const gg=rows.filter(admCt).length,ge=rows.filter(r=>r.conta==='email').length,vv=rows.filter(r=>r.versao===APP_V).length;
+  $('ad-bars').hidden=!n;$('ad-bars').innerHTML=[[`Conta conectada${ge?` (${ge} com e-mail e senha)`:''}`,gg],['Na versão mais recente do app',vv]].map(([t,v])=>`<div class="r"><div class="t"><span>${t}</span><b>${v} de ${n}</b></div><div class="br"><i style="width:${pct(v,n)}%"></i></div></div>`).join('');
   $('ad-g').innerHTML=`<div><b>${at.length}</b><span>Leram no mês</span></div><div><b>${med}%</b><span>Média das leituras</span></div><div><b>${comp}</b><span>Completaram o mês</span></div>`;
   if(!n){$('ad-att').innerHTML='';$('ad-f').innerHTML='';$('ad-cnt').textContent='';L.innerHTML='<div class="card lbl">Ninguém registrado ainda. As pessoas aparecem aqui quando abrirem o app e informarem o nome completo.</div>';return}
   const att=rows.filter(admAten).sort((a,b)=>(a.ultimo||0)-(b.ultimo||0));
@@ -1811,7 +1851,7 @@ function rAdm(){
   if(admP&&$('adp-sh').classList.contains('on'))rAdp();
 }
 function admRow(r){const k=Math.max(0,Math.min(11,(r.nivel||1)-1)),tg=[];
-  if(r.conta!=='google'&&admF!=='semg')tg.push('<em>Sem conta Google</em>');const m=modEst(r.id);if(m==='b')tg.push('<em>Bloqueado</em>');else if(m==='s')tg.push('<em>Silenciado</em>');
+  if(!admCt(r)&&admF!=='semg')tg.push('<em>Sem conta conectada</em>');const m=modEst(r.id);if(m==='b')tg.push('<em>Bloqueado</em>');else if(m==='s')tg.push('<em>Silenciado</em>');
   return `<button type="button" class="au" data-adp="${esc(r.id)}"><span class="au-av">${admAv(r)}<i class="au-dot ${admDot(r)}" aria-hidden="true"></i></span><span class="au-t"><b>${esc(admNome(r))}</b><small>${r.user?'@'+esc(r.user)+' · ':''}${esc(admHa(r.ultimo))}</small>${tg.length?`<span class="au-tg">${tg.join('')}</span>`:''}</span><span class="au-r">${lvIcon(k,false)}${(r.seq||0)>0?`<small>${ADM_FL+esc(r.seq)}</small>`:''}</span></button>`}
 function rAdp(){const r=ADM.rows.find(x=>x.id===admP);if(!r){$('adp-sh').classList.remove('on');return}
   const k=Math.max(0,Math.min(11,(r.nivel||1)-1)),nome=admNome(r),M=ADM.M,mk=String(M),x=r.meses&&r.meses[mk];
@@ -1821,7 +1861,7 @@ function rAdp(){const r=ADM.rows.find(x=>x.id===admP);if(!r){$('adp-sh').classLi
   let body='';
   if(admTab==='res')body=`<div class="adp-g"><div><b>${esc(r.leituras||0)}</b><span>Leituras concluídas</span></div><div><b>${esc(r.seq||0)}</b><span>Sequência atual</span></div><div><b>${esc((r.xp||0).toLocaleString('pt-BR'))}</b><span>XP</span></div><div><b>${esc(r.dias||0)}</b><span>Dias com leitura</span></div></div>`+L([['Nível',`${k+1} · ${esc(LEVELS[k][1])}`],['Gênero',GN_N[r.genero]||'Não informado'],['Faixa etária',(FXE.find(x=>x[0]===r.faixa)||[0,'Não informada'])[1]],['Último acesso',esc(quando(r.ultimo))],['Começou em',esc(r.inicio?new Date(r.inicio).toLocaleDateString('pt-BR'):'–')],...(r.personagem?[['Personagem favorito',esc(r.personagem)]]:[])]);
   else if(admTab==='mes'){const nm=MESES[M-1];if(!x)body=`<div class="card lbl">${nm}: nenhuma leitura registrada.</div>`;else{const base=x.e||x.f;body=`<div class="adp-g"><div><b>${pct(x.l,base)}%</b><span>Leituras de ${nm.toLowerCase()}${x.e&&x.e<x.f?' até hoje':''}</span></div><div><b>${esc(x.l)} de ${esc(base)}</b><span>Leituras feitas</span></div><div><b>${esc(x.c)}</b><span>Capítulos</span></div><div><b>${esc(x.d)}</b><span>Dias em que leu</span></div></div>`+L([['Maior sequência no mês',`${esc(x.s)} dia(s)`]])}body+='<p class="lbl" style="margin:10px 2px 0">Para ver outro mês, troque o mês em Números, no painel.</p>'}
-  else if(admTab==='conta')body=L([['Conta Google',r.conta==='google'?'conectada':r.conta==='anonima'?'<span style="color:#e0533f">ainda não conectou</span>':'sem informação'],...(r.email?[['E-mail',esc(r.email)]]:[]),['Versão do app',r.versao?esc(verTxt(r.versao))+(r.versao===APP_V?' (a mais recente)':' (desatualizada)'):'anterior a 19/12/2026'],['Aparelho',esc(r.aparelho||'–')]])+`<div class="adm-uid" style="margin-top:12px"><span>UID: <code>${esc(r.id)}</code></span><button type="button" data-aduid="${esc(r.id)}">Copiar</button></div><button class="btn fa-x" data-adrm="${esc(r.id)}" data-nm="${esc(nome)}" type="button">Remover registro</button>`;
+  else if(admTab==='conta')body=L([['Conta',r.conta==='google'?'Google':r.conta==='email'?'E-mail e senha':r.conta==='anonima'?'<span style="color:#e0533f">ainda não conectou</span>':'sem informação'],...(r.email?[['E-mail',esc(r.email)]]:[]),['Versão do app',r.versao?esc(verTxt(r.versao))+(r.versao===APP_V?' (a mais recente)':' (desatualizada)'):'anterior a 19/12/2026'],['Aparelho',esc(r.aparelho||'–')]])+`<div class="adm-uid" style="margin-top:12px"><span>UID: <code>${esc(r.id)}</code></span><button type="button" data-aduid="${esc(r.id)}">Copiar</button></div><button class="btn fa-x" data-adrm="${esc(r.id)}" data-nm="${esc(nome)}" type="button">Remover registro</button>`;
   else body=admModHTML(r.id,nome).replace('class="adm-sep adm-mod"','class="adm-mod card"');
   $('adp-b').innerHTML=`<div class="adp-hd" style="--lc:${LVS[k][0]}"><span class="au-av">${admAv(r)}<i class="au-dot ${admDot(r)}" aria-hidden="true"></i></span><div><b>${esc(nome)}</b><small>${r.apelido?'Chamado de '+esc(r.apelido):''}${r.user?(r.apelido?' · ':'')+'@'+esc(r.user):''}</small></div>${lvIcon(k)}</div><div class="adp-tb" role="tablist">${tabs.map(([t,n])=>`<button type="button" data-adt="${t}" class="${admTab===t?'on':''}" role="tab" aria-selected="${admTab===t}">${n}</button>`).join('')}</div>${body}`}
 document.addEventListener('click',e=>{
@@ -2158,9 +2198,11 @@ function rCloud(){const on=clOn()&&clUser();bkOpen=false;$('bk-show').hidden=tru
   $('cl-txt').textContent=on?(clGrd?'Backup parado · seus dados passaram do tamanho aceito. Escreva para o suporte':pend?'Backup pendente · conecte-se à internet':at?`Backup ativo · último ${quando(at)}`:'Backup ativo · salvando agora'):'Desativado. Seus dados ficam só neste celular.'}
 async function clLogin(){const F=FB();if(!F)throw 'off';const pv=new F.GoogleAuthProvider();
   const cur=F.auth.currentUser;
-  if(cur&&!cur.isAnonymous)return cur;
-  if(cur&&cur.isAnonymous){try{const r=await F.linkWithPopup(cur,pv);return r.user}catch(e){const c=e&&e.code;
-      if(c==='auth/credential-already-in-use'||c==='auth/email-already-in-use'){const cr=F.GoogleAuthProvider.credentialFromError(e);if(cr){const r=await F.signInWithCredential(F.auth,cr);return r.user}}
+  if(cur&&!cur.isAnonymous&&!emPend(cur))return cur;
+  if(cur&&cur.isAnonymous&&!clLogin.novo){try{const r=await F.linkWithPopup(cur,pv);return r.user}catch(e){const c=e&&e.code;
+      if(c==='auth/credential-already-in-use'||c==='auth/email-already-in-use'){const cr=F.GoogleAuthProvider.credentialFromError(e);if(cr){const r=await F.signInWithCredential(F.auth,cr);return r.user}
+        /* a conta já existe e a resposta veio sem o crachá do Google: no próximo toque, entra direto, sem aproveitar a sessão sem conta (26/12/2026) */
+        clLogin.novo=true;throw {code:'cig/de-novo'}}
       throw e}}
   const r=await F.signInWithPopup(F.auth,pv);return r.user}
 /* devolve true (restaurou), 'nao' (ficou com os dados do celular), false (a conta não tem backup) ou 'erro' (não deu para conferir) */
@@ -5996,8 +6038,8 @@ new MutationObserver(syncLock).observe(document.body,{subtree:true,attributes:tr
 /* teclado aberto dentro de uma janela (23/12/2026): o iPhone não encolhe a página, só a parte visível dela, e o fim da janela ficava
    preso atrás do teclado. Aqui a janela passa a ocupar só a parte visível (--vt: onde começa, --vh: altura, --kb: o que o teclado cobre). */
 const KB={on:false,vt:0,vh:0};
-const kbCampo=e=>!!e&&(e.tagName==='TEXTAREA'||(e.tagName==='INPUT'&&/^(text|search|email|tel|url|number|password|)$/.test(e.getAttribute('type')||'')))&&!!e.closest('.sheet.on,.modal.on');
-function kbRola(e){for(let p=e.parentElement;p;p=p.parentElement){if(/auto|scroll/.test(getComputedStyle(p).overflowY)&&p.scrollHeight>p.clientHeight+1)return p;if(p.matches('.sheet,.modal'))return null}return null}
+const kbCampo=e=>!!e&&(e.tagName==='TEXTAREA'||(e.tagName==='INPUT'&&/^(text|search|email|tel|url|number|password|)$/.test(e.getAttribute('type')||'')))&&!!e.closest('.sheet.on,.modal.on,#gate');
+function kbRola(e){for(let p=e.parentElement;p;p=p.parentElement){if(/auto|scroll/.test(getComputedStyle(p).overflowY)&&p.scrollHeight>p.clientHeight+1)return p;if(p.matches('.sheet,.modal,#gate'))return null}return null}
 /* altura, na tela, da linha em que a pessoa está escrevendo */
 function kbLinha(e){const r=e.getBoundingClientRect(),c=getComputedStyle(e);if(e.tagName!=='TEXTAREA'||r.height<90)return[r.top,r.bottom];
   const d=document.createElement('div');for(const k of ['fontFamily','fontSize','fontWeight','fontStyle','lineHeight','letterSpacing','paddingTop','paddingLeft','paddingRight','borderTopWidth','boxSizing'])d.style[k]=c[k];
@@ -6711,7 +6753,7 @@ $('o-list').addEventListener('click',e=>{const b=e.target.closest('button');if(!
 /* ---------- modo de teste e cópia de segurança ---------- */
 {let tx=false;try{tx=localStorage.getItem('cig-testb-x')==='1'}catch(e){}$('h-test').hidden=TI>=0||tx;$('h-test-x').onclick=()=>{$('h-test').hidden=true;try{localStorage.setItem('cig-testb-x','1')}catch(e){}}}
 /* ---------- atualização automática ---------- */
-const APP_V='20261226205757';
+const APP_V='20261226214547';
 async function checkUpd(){
   if(APP_V==='dev'||!/^https?:/.test(location.protocol))return;
   try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const {v}=await r.json();
@@ -6765,7 +6807,7 @@ if(/Android/i.test(navigator.userAgent)&&window.history&&history.pushState)(()=>
   const vis=e=>{if(!e)return false;const r=e.getBoundingClientRect();return r.width>0&&r.height>0&&getComputedStyle(e).visibility!=='hidden'},ab=k=>{const e=$(k);return !!e&&!e.hidden};
   const cima=()=>{let t=null,z=-1;document.querySelectorAll('.modal.on,.sheet.on,[role="dialog"].on').forEach(e=>{const q=+getComputedStyle(e).zIndex||0;if(vis(e)&&q>=z){z=q;t=e}});return t};
   /* true: havia o que fechar (ou uma janela que não pode ser fechada) */
-  function fecha(){if($('dn').classList.contains('on'))return true;if(ab('gate')){const b=['gt-pvx','gt-back'].map(k=>$(k)).find(vis);if(b)b.click();return !!b}
+  function fecha(){if($('dn').classList.contains('on'))return true;if(ab('gate')){const b=['gt-pvx','ge-bk','gt-back'].map(k=>$(k)).find(vis);if(b)b.click();return !!b}
     if(ab('intro')||ab('blq'))return false;
     if(ab('ct-ov')){const b=$('ct-ov').querySelector('button');if(vis(b))b.click();return true}
     const w=cima();if(w){if(w.id==='tour'){if(vis($('tr-bk')))$('tr-bk').click();return true}
@@ -6945,7 +6987,7 @@ function pvSoDraw(){rcSoDraw();const el=$('pvso');if(!el)return;if(!PVS.ok||!pvA
   el.hidden=false}
 async function pvVista(id){const F=FB(),me=fbUser&&fbUser.uid;if(!F||!me)return;const k='cig-pvv-'+id;try{if(localStorage.getItem(k))return}catch(e){}
   try{await F.setDoc(F.doc(F.fs,'palavras',id,'vistas',me),{at:Date.now()});try{localStorage.setItem(k,'1')}catch(e){}if(PVS.id===id){PVS.vw++;pvSoDraw()}}catch(e){if(e&&e.code==='permission-denied'){try{localStorage.setItem(k,'1')}catch(er){}}}}
-async function pvLike(){const F=FB(),me=pvMe(),id=PVS.id;if(!F||!id)return;if(!me)return toast('Entre com sua conta Google para curtir.');
+async function pvLike(){const F=FB(),me=pvMe(),id=PVS.id;if(!F||!id)return;if(!me)return toast('Entre na sua conta para curtir.');
   const eu=PVS.eu,poe=v=>{if(PVS.id!==id||PVS.eu===v)return;PVS.eu=v;PVS.nl=Math.max(0,PVS.nl+(v?1:-1));pvSoDraw()};poe(!eu);
   try{const d=F.doc(F.fs,'palavras',id,'curtidas',me);if(eu)await F.deleteDoc(d);else await F.setDoc(d,{at:Date.now()})}
   catch(e){poe(eu);toast('Não foi possível curtir agora.')}}
@@ -6990,7 +7032,7 @@ function rPvc(){const B=$('pvc-b'),me=pvMe(),p=vidAch(PVS.id),ehR=vidEhRec(PVS.i
     const sub=rp?fRp(c):`${fRp(c)}${(R[c.id]||[]).length?`<div class="pvc-rs">${R[c.id].map(x=>it(x,true)).join('')}</div>`:''}`;
     return `<div class="pvc-it${rp?' rp':''}" id="pvc-${esc(c.id)}"><div class="pvc-av">${avHtml(c)}</div><div class="pvc-bd"><div class="pvc-h"><span class="pvc-who"><b>${esc(c.nome||'Participante')}</b>${pvU(c)?`<i class="pvc-u">${uhTag(pvU(c))}</i>`:''}</span><span>${esc(quando(c.at))}</span></div><p>${pai&&!/@[a-z0-9_]/.test(c.texto||'')?`<span class="pvc-at">@${esc(pvU(pai)||pai.nome||'Participante')}</span> `:''}${pvMen(c.texto)}</p><div class="pvc-a">${acoes}</div>${sub}</div></div>`};
   const tops=V.filter(c=>!c.pai),lista=tops.length?tops.map(c=>it(c,false)).join(''):PVS.cmOk?'<div class="fk-v"><b>Ainda não há comentários</b><span>Seja o primeiro a comentar.</span></div>':PVS.cmEr?'<div class="fk-v"><b>Sem conexão</b><span>Não foi possível buscar os comentários agora.</span><button class="btn fs-m" type="button" data-pvre="1">Tentar de novo</button></div>':'<div class="fk-v" aria-busy="true"><b>Buscando os comentários…</b></div>';
-  const form=!me?'<p class="lbl">Entre com sua conta Google para comentar.</p>':modSilC()?modNota('com'):!temNome?'<p class="lbl">Para comentar, informe seu nome completo em Perfil › Editar perfil.</p>':!S.prof.user?'<p class="lbl">Para comentar, escolha seu nome de usuário (@) em Perfil › Editar perfil.</p>':`<div class="pvc-f"><textarea id="pvc-t" maxlength="300" rows="3" placeholder="${cvV?'Comente aqui':`Escreva um comentário sobre ${ehR?'as recomendações':'a palavra'}`}"></textarea><div class="pvc-fr"><span class="lbl" id="pvc-n">0/300</span><button class="btn hot" id="pvc-go">Comentar</button></div></div><p class="lbl fk-q">Todos que usam o app veem o comentário, com o seu apelido e o seu nome de usuário${S.prof.photo?", e a sua foto":""}.</p><details class="fk-r"><summary>Ver as regras</summary><p class="lbl pvc-rg">Comentários e respostas aparecem para todos que usam o app, com o seu apelido (${esc(pvNome()||'seu primeiro nome')}), o seu @${esc(S.prof.user||'')}${S.prof.photo?' e a sua foto de perfil':''}. Quem recebe curtida ou resposta é avisado no sininho. Seja respeitoso e não compartilhe dados pessoais, como telefone ou endereço. O criador do app pode apagar comentários e respostas.</p></details>`;
+  const form=!me?'<p class="lbl">Entre na sua conta para comentar.</p>':modSilC()?modNota('com'):!temNome?'<p class="lbl">Para comentar, informe seu nome completo em Perfil › Editar perfil.</p>':!S.prof.user?'<p class="lbl">Para comentar, escolha seu nome de usuário (@) em Perfil › Editar perfil.</p>':`<div class="pvc-f"><textarea id="pvc-t" maxlength="300" rows="3" placeholder="${cvV?'Comente aqui':`Escreva um comentário sobre ${ehR?'as recomendações':'a palavra'}`}"></textarea><div class="pvc-fr"><span class="lbl" id="pvc-n">0/300</span><button class="btn hot" id="pvc-go">Comentar</button></div></div><p class="lbl fk-q">Todos que usam o app veem o comentário, com o seu apelido e o seu nome de usuário${S.prof.photo?", e a sua foto":""}.</p><details class="fk-r"><summary>Ver as regras</summary><p class="lbl pvc-rg">Comentários e respostas aparecem para todos que usam o app, com o seu apelido (${esc(pvNome()||'seu primeiro nome')}), o seu @${esc(S.prof.user||'')}${S.prof.photo?' e a sua foto de perfil':''}. Quem recebe curtida ou resposta é avisado no sininho. Seja respeitoso e não compartilhe dados pessoais, como telefone ou endereço. O criador do app pode apagar comentários e respostas.</p></details>`;
   const keep=$('pvc-t')?$('pvc-t').value:'',keepR=$('pvc-rt')?$('pvc-rt').value:'',fc=/^pvc-r?t$/.test((document.activeElement||{}).id||'')?[document.activeElement.id,document.activeElement.selectionStart]:null;
   B.innerHTML=`${p?`<p class="fk-t">${esc(vidSub(p))}</p>`:''}<div class="pvc-l">${PVS.cmOk&&PVS.mais?'<button class="btn fs-m" type="button" id="pvc-an">Ver comentários anteriores</button>':''}${lista}</div>${form}`;
   const t=$('pvc-t');if(t){t.value=keep;t.oninput=()=>{$('pvc-n').textContent=t.value.length+'/300'};t.oninput()}
@@ -7007,7 +7049,7 @@ async function pvComenta(pai){const F=FB(),me=pvMe(),t=$(pai?'pvc-rt':'pvc-t'),x
     if(alvo&&alvo.uid&&alvo.uid!==me)ntEnvia(alvo.uid,'r_'+ref.id,{tipo:'resposta',cid:alvo.id,rid:ref.id,trecho:x.slice(0,90)})};
   try{const e=await enviaUma('cm'+(pai||''),pvCol(vid,'comentarios'),vid+'|'+x,d,feito);if(e.r!=='ok')throw 0;feito(e.ref)}
   catch(e){if(b)b.disabled=false;toast(pai?'Não foi possível responder agora. Tente de novo.':'Não foi possível comentar agora. Tente de novo.')}}
-async function pvcLike(cid){const F=FB(),me=pvMe(),id=PVS.id;if(!F||!id)return;if(!me)return toast('Entre com sua conta Google para curtir.');if(modBlq())return;
+async function pvcLike(cid){const F=FB(),me=pvMe(),id=PVS.id;if(!F||!id)return;if(!me)return toast('Entre na sua conta para curtir.');if(modBlq())return;
   const eu=PVS.ce.has(cid),c=PVS.cm.find(z=>z.id===cid),poe=v=>{if(PVS.id!==id||PVS.ce.has(cid)===v)return;const n=PVS.cn[cid]||[0,0];PVS.ce[v?'add':'delete'](cid);PVS.cn[cid]=[Math.max(0,n[0]+(v?1:-1)),n[1]];PVS.ct=Math.max(0,(PVS.ct||0)+(v?1:-1));rPvc()};poe(!eu);
   const d=F.doc(F.fs,'palavras',id,'ccurtidas',cid+'_'+me);
   try{if(eu){await F.deleteDoc(d);cclPoe(id,cid,false);if(c&&c.uid!==me)try{await F.deleteDoc(F.doc(F.fs,'notificacoes',c.uid,'itens','c_'+cid+'_'+me))}catch(er){}}
@@ -7150,47 +7192,51 @@ function bkGo(){show('cfg');setTimeout(()=>{const b=$('cl-card');b.scrollIntoVie
 function bkPrompt(){if(clOn())return;
   if(cloud||!temDados())return;
   try{let f=localStorage.getItem('cig-first');if(!f){localStorage.setItem('cig-first',todayS);return}if((now0()-new Date(f+'T00:00'))/864e5<7)return;if(localStorage.getItem(mesK()))return;localStorage.setItem(mesK(),'1')}catch(e){return}
-  modal('nuvem','Proteja seus dados','Seus dados estão salvos só neste celular. Ative o backup automático com sua conta Google e, se trocar de aparelho ou apagar o ícone, é só entrar de novo para recuperar tudo.','Ativar backup',bkGo,'Agora não');
+  modal('nuvem','Proteja seus dados','Seus dados estão salvos só neste celular. Ative o backup automático na sua conta e, se trocar de aparelho ou apagar o ícone, é só entrar de novo para recuperar tudo.','Ativar backup',bkGo,'Agora não');
 }
 function modeInfo(){
   if(cloud)return modal('nuvem','Salvo na sua conta','Seus dados ficam guardados na sua conta do Claude e aparecem em qualquer aparelho em que você entrar com ela. O criador do app vê apenas seu nome no app, seu nível, quantas leituras você concluiu e a data do último acesso, para acompanhar quem está participando. Suas anotações, grifos, jejuns e demais dados continuam privados.','Entendi');
-  modal('cf_aparelho','Salvo neste aparelho','Seus dados ficam guardados só neste celular e neste navegador. Se você trocar de aparelho, usar outro navegador ou limpar os dados do navegador, eles se perdem. Para não perder nada, ative o backup automático com sua conta Google nas Configurações.','Ativar backup',bkGo,'Agora não');
+  modal('cf_aparelho','Salvo neste aparelho','Seus dados ficam guardados só neste celular e neste navegador. Se você trocar de aparelho, usar outro navegador ou limpar os dados do navegador, eles se perdem. Para não perder nada, ative o backup automático nas Configurações.','Ativar backup',bkGo,'Agora não');
 }
 $('ad-up').onclick=()=>loadAdm(true);{let n=0,t=0;$('criador').onclick=()=>{clearTimeout(t);t=setTimeout(()=>n=0,1500);if(++n>=5){n=0;show('adm')}}}$('ad-out').onclick=admSair;
 
 
 /* ---------- conta ---------- */
-/* ---------- entrada com conta Google (obrigatória desde 19/12/2026) ---------- */
+/* ---------- entrada com conta (obrigatória desde 19/12/2026): Google ou, desde 26/12/2026, e-mail e senha ---------- */
 let gateNext=null,gateArmed=false,gatePassed=false,gateOn=false,gBusy=false,gName='';
 const accGet=()=>{try{return JSON.parse(localStorage.getItem('cig-acc')||'null')}catch(e){return null}};
 const accSet=u=>{try{localStorage.setItem('cig-acc',JSON.stringify({e:u.email||'',at:Date.now()}))}catch(e){}};
 const gtDados=()=>!!(S.prof.name||S.read.length||S.days.length);
 $('gate').style.setProperty('--g',MARCA);
-function gateScr(id){['gt-a','gt-b','gt-c'].forEach(x=>{const e=$(x);e.hidden=x!==id;e.classList.toggle('in',x===id)});$('gate').scrollTop=0}
+function gateScr(id){['gt-a','gt-b','gt-c','gt-e','gt-v'].forEach(x=>{const e=$(x);e.hidden=x!==id;e.classList.toggle('in',x===id)});$('gate').scrollTop=0}
 function gMsg(t){const m=$('gt-msg');m.textContent=t;m.hidden=!t}
-function gateShow(){if(gateOn)return;gateOn=true;const old=gtDados();$('gt-old').hidden=!old;$('gt-new').textContent=old?'Conectar minha conta':'Criar minha conta';gMsg('');
-  try{$('gt-ck').checked=!!localStorage.getItem('cig-cons')}catch(e){}$('gt-go').disabled=!$('gt-ck').checked;
+/* quem já teve conta neste celular vê primeiro Entrar */
+let gVolta=false;
+const gCk=()=>{$('gt-go').disabled=$('gt-em').disabled=!$('gt-ck').checked};
+function gateShow(){if(gateOn)return;gateOn=true;const old=gtDados();gVolta=old&&!!clLs('cig-dono');$('gt-old').hidden=!old;$('gt-new').textContent=gVolta?'Entrar na minha conta':old?'Conectar minha conta':'Criar minha conta';$('gt-have').textContent=gVolta?'Usar outra conta':'Eu já tenho uma conta';gMsg('');emVe();
+  try{$('gt-ck').checked=!!localStorage.getItem('cig-cons')}catch(e){}gCk();
   gateScr('gt-a');$('gate').hidden=false;$('modal').classList.remove('on');window.__intro.hide()}
 function gateHide(){gateOn=false;$('gate').hidden=true}
 function gatePass(){gatePassed=true;if(navigator.onLine===false)setTimeout(()=>toast('Sem internet. O que você fizer fica guardado neste celular.'),900);gateHide();window.__intro.hide();const f=gateNext;gateNext=null;if(f)f()}
 function gateArm(){gateArmed=true;window.__intro.wait(gateEval)}
 function gateEval(){
   if(!gateArmed||!window.__intro.done||gBusy)return;
-  const u=fbUser;
+  const u=fbUser;if(emU)return emTela();
   if(u&&!u.isAnonymous){accSet(u);if(gateOn)gateHide();if(!gatePassed)gatePass();return}
-  if(u&&u.isAnonymous){gateShow();return}
+  if(u&&u.isAnonymous){if(gateOn&&!$('gt-v').hidden&&emTM==='conf')gateScr('gt-a');gateShow();return}
   if(gatePassed||gateOn)return;
   if(navigator.onLine===false&&accGet())return gatePass();/* 26/12/2026: abrir sem internet não espera o Google */
   if(Date.now()-window.__intro.t0<9000){clearTimeout(gateEval.t);gateEval.t=setTimeout(gateEval,400);return}
   if(accGet())return gatePass();
   gateShow();
 }
-function gateModo(m){const old=gtDados();
+let gM='new';
+function gateModo(m){const old=gtDados();gM=m;emVe();
   $('gt-h2').textContent=m==='have'?'Bem-vindo de volta':old?'Conecte sua conta':'Junte-se a nós';
-  $('gt-sub').textContent=m==='have'?'Entre com a mesma conta Google que você usou antes. Se o backup estava ativado, seus dados voltam para este celular.':old?'Para continuar usando o app, conecte sua conta Google. Tudo o que você já fez neste celular continua aqui e fica salvo na sua conta.':'Aproxime-se de Deus com seu plano de leitura diário.';
+  $('gt-sub').textContent=m==='have'?'Entre com a mesma conta que você usou antes. Se o backup estava ativado, seus dados voltam para este celular.':old?'Para continuar usando o app, conecte uma conta. Tudo o que você já fez neste celular continua aqui e fica salvo na sua conta.':'Aproxime-se de Deus com seu plano de leitura diário.';
   gMsg('');gateScr('gt-b')}
-$('gt-new').onclick=()=>gateModo('new');$('gt-have').onclick=()=>gateModo('have');$('gt-back').onclick=()=>gateScr('gt-a');
-$('gt-ck').onchange=()=>{$('gt-go').disabled=!$('gt-ck').checked};
+$('gt-new').onclick=()=>gateModo(gVolta?'have':'new');$('gt-have').onclick=()=>gateModo(gVolta?'new':'have');$('gt-back').onclick=()=>gateScr('gt-a');
+$('gt-ck').onchange=gCk;
 $('gt-priv').onclick=e=>{e.preventDefault();e.stopPropagation();$('gt-pvc').innerHTML=$('v-priv').innerHTML.replace(' Toque em um assunto para ler.','');$('gt-pvc').querySelectorAll('details').forEach(d=>d.open=true);{const vb=$('gt-pvc').querySelector('.vbk');if(vb)vb.remove()}gateScr('gt-c')};
 $('gt-pvx').onclick=()=>gateScr('gt-b');
 async function gLogin(){
@@ -7199,28 +7245,120 @@ async function gLogin(){
   gBusy=true;const b=$('gt-go');b.disabled=true;b.classList.add('busy');gMsg('');
   try{
     const novo=!S.prof.name;
-    const u=await clLogin();fbUser=u;isAdm=(u.email||'').toLowerCase()===ADMIN_EMAIL;$('adm-btn').hidden=!isAdm;accSet(u);
+    const u=await clLogin();emU=null;await gEntra(u,novo);
+  }catch(e){gBusy=false;const c=e&&e.code;
+    gMsg(c==='auth/popup-closed-by-user'||c==='auth/cancelled-popup-request'?'A janela do Google foi fechada antes de terminar. Toque no botão para tentar de novo.':c==='auth/popup-blocked'?'O celular bloqueou a janela do Google. Permita janelas para este site e tente de novo.':c==='auth/network-request-failed'?'Sem internet. Verifique a conexão e tente de novo.':c==='cig/de-novo'?'Falta um passo: toque de novo em Continuar com o Google.':c==='auth/account-exists-with-different-credential'?'Esse e-mail já tem uma conta com senha no app. Toque em Continuar com e-mail para entrar.':'Não foi possível entrar com o Google agora. Tente de novo em instantes.')}
+  finally{b.classList.remove('busy');gCk()}
+}
+/* depois de entrar, pelo Google ou pelo e-mail */
+async function gEntra(u,novo){
+    fbUser=u;isAdm=ehAdm(u);$('adm-btn').hidden=!isAdm;accSet(u);
     try{localStorage.setItem('cig-cons',String(Date.now()))}catch(e){}
     if(u.displayName){gName=String(u.displayName).trim().replace(/\s+/g,' ');if(!acName)acName=gName.split(' ')[0]}
+    /* a mesma conta de volta no mesmo celular (saiu e entrou, ou trocou a senha): a conferência de sempre resolve sem perguntar à toa (26/12/2026) */
+    const meu=clLs('cig-dono')===u.uid&&gtDados()&&clOn()&&!clPend()&&+clLs('cig-cloud-at')>0;
     if(await dnVe(u)!==true){gBusy=false;return}
     gateHide();window.__intro.hide();
-    clSet(true);let rest='erro';try{rest=await clRestore(u,'auto')}catch(e){}
+    clSet(true);let rest='erro';if(meu){clOk=false;setTimeout(clVai,600)}else try{rest=await clRestore(u,'auto')}catch(e){}
     /* desde 19/12/2026 o backup liga junto com a conta (o consentimento está na tela de entrada) e já salva tudo o que a pessoa fez */
-    if(rest==='erro'){clFail=true;setTimeout(clConfere,30000);toast('Não foi possível conferir o backup da sua conta agora. O app tenta de novo sozinho.')}
+    if(meu);else if(rest==='erro'){clFail=true;setTimeout(clConfere,30000);toast('Não foi possível conferir o backup da sua conta agora. O app tenta de novo sozinho.')}
     else clPush().then(ok=>{if(ok&&rest!==true)toast('Tudo o que você já fez está salvo na sua conta')});
     if(novo&&!S.prof.name)window.__onbLemb=true;
     gBusy=false;rCloud();rConta();
     if(!gatePassed)gatePass();else{render();if(!S.prof.full)greet()}
     memIni=memIni||Date.now();pushMem();avSync();pgDepois(2500);if(isAdm)msgBadge();
-  }catch(e){gBusy=false;const c=e&&e.code;
-    gMsg(c==='auth/popup-closed-by-user'||c==='auth/cancelled-popup-request'?'A janela do Google foi fechada antes de terminar. Toque no botão para tentar de novo.':c==='auth/popup-blocked'?'O celular bloqueou a janela do Google. Permita janelas para este site e tente de novo.':c==='auth/network-request-failed'?'Sem internet. Verifique a conexão e tente de novo.':'Não foi possível entrar com o Google agora. Tente de novo em instantes.')}
-  finally{b.classList.remove('busy');b.disabled=!$('gt-ck').checked}
 }
 $('gt-go').onclick=gLogin;
+/* ---------- entrada com e-mail e senha (26/12/2026, pedido do Roger) ----------
+   gt-e é o formulário (emM: 'new' criar, 'have' entrar, 'esq' esqueci a senha) e gt-v a tela de espera (emTM: 'conf' confirmar o e-mail, 'esq' link da senha
+   enviado). Quem envia os e-mails e guarda a senha é o Firebase; o app só repassa e nunca guarda a senha. A conta sem confirmação fica em emU (ver FB).
+   O botão só aparece se E-mail/senha estiver ligado no console do Firebase: emVe tenta entrar com um endereço que não existe e olha o motivo da recusa.
+   Assim o Roger liga e desliga pelo console. EM_FIXO true ou false dispensa a pergunta. */
+const EM_FIXO=null,EM_ESP=60;
+let emOn=EM_FIXO,emM='new',emTM='conf',emPara='';
+function emBot(){$('gt-em').hidden=emOn!==true;$('gt-gm').hidden=emOn===true}
+async function emVe(){emBot();const F=FB();if(emOn!==null||emVe.on||!F||!F.signInWithEmailAndPassword||navigator.onLine===false)return;emVe.on=true;
+  try{await F.signInWithEmailAndPassword(F.auth,'teste-'+Date.now().toString(36)+'@connectingod.github.io','nao-existe-1')}
+  catch(e){const c=String(e&&e.code);if(c!=='auth/network-request-failed'&&c!=='auth/timeout')emOn=/(invalid-credential|invalid-login-credentials|user-not-found|wrong-password|too-many-requests)$/.test(c)}
+  emVe.on=false;emBot()}
+window.addEventListener('fbx',()=>{if(gateOn)emVe()});
+const emOk=v=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
+function emX(t,campo){const m=$('ge-x');m.textContent=t||'';m.hidden=!t;['ge-m','ge-w'].forEach(k=>$(k).setAttribute('aria-invalid',k===campo));if(campo)$(campo).focus()}
+function emForm(m,msg){emM=m;const N=m==='new',E=m==='esq';
+  $('ge-h').innerHTML=N?'Crie sua conta':E?'Esqueceu a senha?':'Entre com <span>e-mail</span>';
+  $('ge-s').textContent=N?'Você vai receber um e-mail com um link para confirmar que o endereço é seu.':E?'Escreva o e-mail da sua conta. Você vai receber um link para criar uma senha nova.':'Use o e-mail e a senha que você criou no app.';
+  $('ge-pc').hidden=E;$('ge-d').hidden=!N;$('ge-n').hidden=!N;$('ge-fg').hidden=m!=='have';$('ge-w').autocomplete=N?'new-password':'current-password';$('ge-m').enterKeyHint=E?'send':'next';$('ge-w').enterKeyHint='go';
+  $('ge-go').textContent=N?'Criar conta':E?'Enviar o link':'Entrar';$('ge-tr').textContent=N?'Já tenho conta com e-mail':E?'Voltar para entrar':'Criar uma conta com e-mail';
+  emVer(false);emX(msg);if($('gt-e').hidden)gateScr('gt-e');else $('gate').scrollTop=0}
+function emVer(v){$('ge-w').type=v?'text':'password';const b=$('ge-v');b.textContent=v?'Ocultar':'Mostrar';b.setAttribute('aria-pressed',v);b.setAttribute('aria-label',v?'Ocultar a senha':'Mostrar a senha')}
+$('gt-em').onclick=()=>{if(!$('gt-ck').checked||gBusy)return;gMsg('');emForm(gM==='have'?'have':'new')};
+$('ge-bk').onclick=()=>{if(gBusy)return;if(emM==='esq')return emForm('have');$('ge-w').value='';gateScr('gt-b')};
+$('ge-tr').onclick=()=>{if(!gBusy)emForm(emM==='new'||emM==='esq'?'have':'new')};
+$('ge-fg').onclick=()=>{if(!gBusy)emForm('esq')};
+$('ge-v').onclick=()=>{emVer($('ge-w').type==='password');$('ge-w').focus()};
+/* com o teclado aberto, o botão Entrar fica à vista junto com a senha */
+$('ge-w').addEventListener('focus',()=>setTimeout(()=>{if(!KB.on)return;const d=$('ge-go').getBoundingClientRect().bottom+12-KB.vt-KB.vh;if(d>0)$('gate').scrollTop+=d},400));
+$('ge-m').addEventListener('keydown',e=>{if(e.key==='Enter'&&emM!=='esq'&&!$('ge-w').value){e.preventDefault();$('ge-w').focus()}});
+const emErro=c=>({'auth/invalid-email':'Esse e-mail não parece certo. Confira e tente de novo.','auth/weak-password':'Escolha uma senha mais forte, com pelo menos 8 caracteres.','auth/password-does-not-meet-requirements':'Escolha uma senha mais forte, com pelo menos 8 caracteres.',
+  'auth/too-many-requests':'Foram muitas tentativas. Espere alguns minutos e tente de novo.','auth/network-request-failed':'Sem internet. Verifique a conexão e tente de novo.','auth/user-disabled':'Essa conta foi desativada. Fale com o seu líder.',
+  'auth/operation-not-allowed':'A entrada com e-mail não está disponível agora. Volte e use o Google.'}[c]||(/(invalid-credential|invalid-login-credentials|user-not-found|wrong-password)$/.test(String(c))?'E-mail ou senha não conferem. Se você costuma entrar com o Google, volte e toque em Continuar com o Google.':'Não foi possível concluir agora. Tente de novo em instantes.'));
+$('ge-f').onsubmit=async e=>{e.preventDefault();if(gBusy)return;const F=FB(),m=$('ge-m').value.trim(),w=$('ge-w').value,md=emM;
+  if(!emOk(m))return emX(m?'Esse e-mail não parece certo. Confira e tente de novo.':'Escreva o seu e-mail.','ge-m');
+  if(md==='new'&&w.length<8)return emX(w?'A senha precisa ter pelo menos 8 caracteres.':'Crie uma senha com pelo menos 8 caracteres.','ge-w');
+  if(md==='have'&&!w)return emX('Escreva a sua senha.','ge-w');
+  if(!F)return emX('Sem conexão com o servidor. Verifique a internet e tente de novo.');
+  const b=$('ge-go'),novo=!S.prof.name;gBusy=true;b.disabled=true;emX('');if(document.activeElement)document.activeElement.blur();
+  try{
+    if(md==='esq'){await emSenha(m);gBusy=false;emTM='esq';emPara=m;return emTela()}
+    const u=await(md==='new'?emCria(m,w):F.signInWithEmailAndPassword(F.auth,m,w).then(r=>r.user));
+    $('ge-w').value='';clLs('cig-cons',clLs('cig-cons')||Date.now());
+    if(emPend(u)){emU=u;fbUser=null;let av='';if(md==='new'||!emEspera())try{await emManda(u)}catch(x){av=emErro(x&&x.code)}gBusy=false;emTela(av);return}
+    await emSegue(u,novo)}
+  catch(x){gBusy=false;const c=x&&x.code;if(c==='auth/operation-not-allowed'){emOn=false;emBot()}
+    if(c==='auth/email-already-in-use'||c==='auth/credential-already-in-use')emForm('have','Já existe uma conta com esse e-mail. Se foi com o Google, volte e toque em Continuar com o Google. Se foi com senha, entre aqui ou toque em Esqueci a senha.');
+    else emX(emErro(c))}
+  finally{b.disabled=false}};
+/* a sessão sem conta deste celular vira a conta nova, como no Google; se a conta já existe e a senha é a mesma, entra nela */
+async function emCria(m,w){const F=FB(),cur=F.auth.currentUser;
+  try{return (await(cur&&cur.isAnonymous?F.linkWithCredential(cur,F.EmailAuthProvider.credential(m,w)):F.createUserWithEmailAndPassword(F.auth,m,w))).user}
+  catch(e){if(!/(email|credential)-already-in-use$/.test(String(e&&e.code)))throw e;try{return (await F.signInWithEmailAndPassword(F.auth,m,w)).user}catch(x){throw /invalid|wrong|not-found/.test(String(x&&x.code))?e:x}}}
+/* sem dizer se o e-mail tem conta ou não: assim ninguém usa a tela para descobrir quem está no app */
+async function emSenha(m){const F=FB();try{await F.sendPasswordResetEmail(F.auth,m)}catch(e){if(!/user-not-found$/.test(String(e&&e.code)))throw e}clLs('cig-em-t',Date.now())}
+async function emManda(u){await FB().sendEmailVerification(u);clLs('cig-em-t',Date.now())}
+const emEspera=()=>Math.max(0,Math.ceil(EM_ESP-(Date.now()-(+clLs('cig-em-t')||0))/1000));
+async function emSegue(u,novo){gBusy=true;await u.getIdToken(true);emU=null;clLs('cig-em-ok',u.uid);await gEntra(u,novo)}
+function emV(t){const m=$('gv-x');m.textContent=t||'';m.hidden=!t}
+function emConta(){clearTimeout(emConta.t);const n=emEspera(),b=$('gv-re');b.disabled=n>0;b.textContent=n?`Enviar de novo em ${n} s`:'Enviar de novo';if(n&&!$('gt-v').hidden)emConta.t=setTimeout(emConta,1000)}
+/* tela de espera: enquanto está à vista, pergunta ao Firebase a cada 5 s (por até 15 minutos) se o e-mail já foi confirmado */
+function emTela(av){if(emU)emTM='conf';const E=emTM==='esq',m=E?emPara:emU.email;gateShow();emOlha.d=Date.now();
+  if($('gt-v').hidden||$('gv-p').dataset.m!==emTM+m){$('gv-p').dataset.m=emTM+m;$('gv-h').innerHTML=(E?'Veja o seu':'Confirme seu')+' <span>e-mail</span>';
+    $('gv-p').innerHTML=E?`Se <b>${esc(m)}</b> tem conta no app, o link chega em alguns minutos.`:`Enviamos um link para <b>${esc(m)}</b>.`;
+    $('gv-l').innerHTML=(E?['Abra o e-mail e toque no link.','Crie a senha nova na página que abrir.','Volte para o app e entre com ela.']:['Abra o e-mail e toque no link.','Volte para o app pelo mesmo ícone.','Ele continua sozinho.']).map(x=>`<li>${x}</li>`).join('');
+    $('gv-ok').textContent=E?'Voltar para entrar':'Já confirmei';$('gv-tr').hidden=E;gateScr('gt-v')}
+  emV(av);emConta();emOlha()}
+function emOlha(){clearTimeout(emOlha.t);if(!emU||$('gt-v').hidden)return;if(!document.hidden&&Date.now()-emOlha.d<9e5)emConf();emOlha.t=setTimeout(emOlha,5000)}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&emU){emOlha.d=Date.now();emOlha()}});
+const emLivre=async()=>{while(emConf.on)await new Promise(r=>setTimeout(r,80))};
+async function emConf(toque){if(toque)await emLivre();const u=emU;if(!u||emConf.on||gBusy)return;emConf.on=true;
+  try{await u.reload();if(emU===u){if(u.emailVerified)await emSegue(u,!S.prof.name);else if(toque)emV('A confirmação ainda não chegou. Abra o e-mail, toque no link e volte aqui.')}}
+  catch(e){gBusy=false;const c=String(e&&e.code);
+    if(/user-token-expired|user-not-found|user-disabled/.test(c)){emU=null;try{await FB().signOut(FB().auth)}catch(x){}emForm('have','Entre de novo com o seu e-mail e a sua senha.')}
+    else if(toque)emV(emErro(c))}
+  finally{emConf.on=false}}
+$('gv-ok').onclick=()=>emTM==='esq'?emForm('have'):emConf(true);
+$('gv-re').onclick=async()=>{if(emEspera()||gBusy)return;const b=$('gv-re');b.disabled=true;try{if(emTM==='esq')await emSenha(emPara);else await emManda(emU);emV('Enviamos de novo. Use o link do e-mail mais recente.')}catch(e){emV(emErro(e&&e.code))}emConta()};
+/* outro e-mail: apaga a conta que não foi confirmada, para não prender o endereço errado. Só apaga depois de conferir que ela continua sem confirmação */
+$('gv-tr').onclick=async()=>{await emLivre();const u=emU,F=FB();if(!u||!F||gBusy)return;gBusy=true;let ap=false;
+  try{await u.reload();if(u.emailVerified){await emSegue(u,!S.prof.name);return}await F.deleteUser(u);ap=true}catch(e){}
+  if(!ap)try{await F.signOut(F.auth)}catch(e){}
+  gBusy=false;emU=null;clLs('cig-em-t',0);emForm('new')};
+/* trocar a senha, em Configurações: o link vai para o e-mail da conta */
+$('ac-pw').onclick=()=>{const u=clUser();if(!u||!u.email)return;modal('cf_senha','Trocar a senha?',`Vamos enviar um link para ${u.email}. Depois de criar a senha nova, o app pede para você entrar de novo. Nada do que está neste celular se perde.`,'Enviar o link',async()=>{
+  if(emEspera())return toast('O link já foi enviado. Veja o seu e-mail.');try{await emSenha(u.email);toast('Link enviado. Veja o seu e-mail, e também o spam.')}catch(e){toast(emErro(e&&e.code))}},true)};
 /* foto e nome no alto das Configurações */
 function cfTopo(){const f=S.prof.photo,n=String(nm()||S.prof.full||'').trim();$('cf-av').innerHTML=f?`<img src="${esc(f)}" alt="">`:esc((n||'?')[0].toUpperCase());$('cf-nm').textContent=n||'Meu perfil'}
-function rConta(){cfTopo();const u=fbUser&&!fbUser.isAnonymous?fbUser:null;$('ac-txt').textContent=u?(u.email||'Conectada com o Google'):'Nenhuma conta conectada';$('ac-out').hidden=!u}
-$('ac-out').onclick=()=>modal('cf_sair','Sair da conta?','Seus dados continuam neste celular. Para voltar a usar o app, será preciso entrar de novo com o Google.','Sair',ctSai,true);
+function rConta(){cfTopo();const u=fbUser&&!fbUser.isAnonymous?fbUser:null;$('ac-txt').textContent=u?(u.email||'Conta conectada'):'Nenhuma conta conectada';$('ac-out').hidden=!u;$('ac-pw').hidden=!temSn(u)}
+$('ac-out').onclick=()=>modal('cf_sair','Sair da conta?','Seus dados continuam neste celular. Para voltar a usar o app, será preciso entrar de novo na mesma conta.','Sair',ctSai,true);
 render();setMode();
 const wt=(p,ms)=>Promise.race([p,new Promise(r=>setTimeout(()=>r(null),ms))]);
 async function boot(){
@@ -7263,7 +7401,8 @@ const V='10.12.2',B='https://www.gstatic.com/firebasejs/'+V+'/';
 try{
 const [{initializeApp},A,S]=await Promise.all([import(B+'firebase-app.js'),import(B+'firebase-auth.js'),import(B+'firebase-firestore.js')]);
 const app=initializeApp({apiKey:"AIzaSyAr4qfb-Owmao72N8SqOMleUtSluBtsHOM",authDomain:"connect-in-god.firebaseapp.com",projectId:"connect-in-god",storageBucket:"connect-in-god.firebasestorage.app",messagingSenderId:"8444770813",appId:"1:8444770813:web:48a2e592076ba9ed05c194"});
-window.FBX={auth:A.getAuth(app),fs:S.getFirestore(app),onAuthStateChanged:A.onAuthStateChanged,signInAnonymously:A.signInAnonymously,signInWithPopup:A.signInWithPopup,linkWithPopup:A.linkWithPopup,signInWithCredential:A.signInWithCredential,signOut:A.signOut,GoogleAuthProvider:A.GoogleAuthProvider,doc:S.doc,getDoc:S.getDoc,setDoc:S.setDoc,deleteDoc:S.deleteDoc,getDocs:S.getDocsFromServer,count:S.getCountFromServer,collection:S.collection,query:S.query,where:S.where,orderBy:S.orderBy,limit:S.limit};
+window.FBX={auth:A.getAuth(app),fs:S.getFirestore(app),onAuthStateChanged:A.onAuthStateChanged,signInAnonymously:A.signInAnonymously,signInWithPopup:A.signInWithPopup,linkWithPopup:A.linkWithPopup,signInWithCredential:A.signInWithCredential,signOut:A.signOut,GoogleAuthProvider:A.GoogleAuthProvider,EmailAuthProvider:A.EmailAuthProvider,linkWithCredential:A.linkWithCredential,createUserWithEmailAndPassword:A.createUserWithEmailAndPassword,signInWithEmailAndPassword:A.signInWithEmailAndPassword,sendEmailVerification:A.sendEmailVerification,sendPasswordResetEmail:A.sendPasswordResetEmail,deleteUser:A.deleteUser,doc:S.doc,getDoc:S.getDoc,setDoc:S.setDoc,deleteDoc:S.deleteDoc,getDocs:S.getDocsFromServer,count:S.getCountFromServer,collection:S.collection,query:S.query,where:S.where,orderBy:S.orderBy,limit:S.limit};
+window.FBX.auth.languageCode='pt-BR';/* idioma dos e-mails de confirmação e de senha */
 window.dispatchEvent(new Event('fbx'));
 }catch(e){console.warn('firebase',e)}
 </script>
@@ -8223,7 +8362,7 @@ body::after{content:"";position:fixed;left:0;right:0;bottom:0;height:calc(84px +
 #modal.cad #m-ico svg.cqd.avi{width:88px;height:88px;margin-bottom:10px}
 #m-names .cp-f input,#m-names .cp-f .uh-w,#m-names .cp-f .gn button{box-shadow:0 0 0 2px var(--late)}#m-names .cp-f .uh-w input{box-shadow:none}
 /* teclado aberto (23/12/2026): a janela ocupa só a parte visível da tela (kbSync) */
-html.kb :is(.sheet,.modal).on{top:var(--vt);bottom:auto;height:var(--vh)}html.kb .modal.on:not(.fj-b){padding:10px 16px}
+html.kb :is(.sheet,.modal).on,html.kb #gate{top:var(--vt);bottom:auto;height:var(--vh)}html.kb .modal.on:not(.fj-b){padding:10px 16px}
 html.kb .modal.on .mbox{max-height:calc(var(--vh) - 8px);overflow-y:auto;overscroll-behavior:contain}html.kb .modal.on .mbox.og-ed{overflow:hidden}
 html.kb #modal.cad{padding:4px 12px}html.kb #modal.cad .mbox{max-height:calc(var(--vh) - 8px)}html.kb #modal.cad .row{position:static;box-shadow:none}
 html.kb :is(.es-ft,.fc-f){position:static}html.kb :is(.fs-b,.fc-b,.es-ft~.read,.po-b){padding-bottom:16px}html.kb .toast{bottom:calc(var(--kb) + 14px)}
@@ -8433,6 +8572,21 @@ html.kb #pvc-sh.vcm-s.on{top:calc(var(--vt) + var(--cvk) + env(safe-area-inset-t
 #v-adav .card{border:0;border-radius:26px;box-shadow:var(--sh)}.av-f{padding:20px 18px}.av-f>h3{font-size:20px;margin-bottom:14px}.av-f label{display:block;margin-bottom:14px}.av-f label>span{display:block;margin-bottom:6px;font-size:15.500px;font-weight:600}.av-f #mu-t{display:block;width:100%;min-height:54px;padding:14px 16px;border:2px solid transparent;border-radius:18px;font-size:17px;background:color-mix(in srgb,var(--ink) 5%,transparent)}.av-f #mu-t:focus{border-color:var(--hot);outline:0}.av-f #mu-p{font-size:17px;line-height:1.45;resize:none;min-height:128px}.av-l{margin:4px 0 8px;font-size:14px;font-weight:600;color:var(--mute)}.av-n{margin:14px 0;font-size:14px;line-height:1.45;color:var(--mute)}.av-f .btn{width:100%;min-height:56px;font-size:17px;border-radius:999px}.av-f .btn+.btn{margin-top:10px}
 #v-adav .nv-it{border:0;border-radius:22px;padding:16px;margin:0;background:color-mix(in srgb,var(--sun) 13%,var(--card))}#v-adav .nv-it h3{font-size:18px;font-weight:800}.mu-i p{white-space:pre-line;overflow-wrap:anywhere}.mu-i p a{color:light-dark(#c9371b,#ff9a80);font-weight:600;text-decoration:underline;text-underline-offset:2px}
 .mu-c{padding:14px;margin-bottom:12px;border-radius:28px;background:var(--card);box-shadow:var(--sh)}.mu-x{margin:12px 4px;font-size:14px;color:var(--mute)}
+/* entrada com e-mail e senha (26/12/2026) */
+#gt-e,#gt-v{max-width:none;padding-left:max(24px,calc(50% - 236px));padding-right:max(24px,calc(50% - 236px));background:radial-gradient(90% 40% at 100% 0%,rgba(255,120,70,.34),transparent),radial-gradient(70% 34% at 0% 6%,rgba(125,50,110,.4),transparent)}
+.gt-g[hidden],.gt-gm[hidden]{display:none}.gt-eb{margin-top:12px;background:rgba(255,255,255,.13);color:#fff}.gt-eb:disabled{background:rgba(255,255,255,.08)}.gt-eb:disabled svg{filter:none}
+#gate h2 span{white-space:nowrap}#ge-f{display:grid;gap:16px;margin:0}.ge-c{display:grid;gap:7px;min-width:0}.ge-c[hidden]{display:none}.ge-c>span:first-child,.ge-c>label{font:600 16px/1.2 Outfit,sans-serif;color:#fff}.ge-c small{color:#c9bcc8;font-size:14px}
+.ge-c input{width:100%;min-width:0;min-height:56px;padding:0 18px;border:2px solid transparent;border-radius:20px;background:rgba(255,255,255,.12);color:#fff;font:500 17px Outfit,system-ui,sans-serif;-webkit-appearance:none;appearance:none}.ge-c input::placeholder{color:rgba(255,255,255,.62)}
+.ge-c input:focus{outline:0;border-color:#ffc83a;background:rgba(255,255,255,.16)}.ge-c input[aria-invalid=true]{border-color:#ff8f78}
+.ge-c input:-webkit-autofill{-webkit-text-fill-color:#fff;box-shadow:0 0 0 60px #3b2f3f inset;caret-color:#fff}
+.ge-p{position:relative;display:block}.ge-p input{padding-right:104px}.ge-p button{position:absolute;right:6px;top:6px;min-width:88px;height:44px;border:0;border-radius:15px;background:none;color:#ffd9a0;font:700 15px Outfit,sans-serif}
+#ge-f .gt-msg{margin:0;text-align:left;font-size:15.500px;line-height:1.4;color:#ffc4b8}#ge-f .gt-main:disabled{opacity:.6}
+.gt-lk{align-self:center;min-height:48px;margin-top:8px;padding:0 16px;border:0;background:none;color:#fff;font:700 16px Outfit,sans-serif;text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--g);text-decoration-thickness:2px}.gt-lk[hidden]{display:none}
+.gt-lk+.gt-lk{margin-top:0}
+.gv-i{width:min(46vw,168px);height:auto;margin:18px 0 22px}#gt-v .gt-sub{margin-bottom:18px;overflow-wrap:anywhere}#gt-v .gt-sub b{color:#fff}
+.gv-l{list-style:none;counter-reset:n;display:grid;gap:12px;margin:0 0 26px;padding:0;font-size:17px;line-height:1.35}.gv-l li{counter-increment:n;display:flex;align-items:center;gap:13px}.gv-l li::before{content:counter(n);flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#ffc83a;color:#1d1724;font-weight:800;font-size:16px}
+#gt-v .gt-txt{margin-top:12px}#gt-v .gt-txt:disabled{color:rgba(255,255,255,.66);font-variant-numeric:tabular-nums}#gt-v .gt-note{overflow-wrap:anywhere}
+@media(max-height:640px){.gt-back{margin-bottom:12px}#gt-e .gt-sub{margin-bottom:16px}.gv-i{width:112px;margin:4px 0 14px}}
 </style>
 </body>
 </html>
