@@ -2,6 +2,15 @@
 
 Registro das mudanças já publicadas, por data. O guia de trabalho fica em `CLAUDE.md`; aqui fica o que já foi feito, para consulta. Cada nova publicação com mudança visível acrescenta uma entrada aqui e um item em `NOVIDADES` no index.html.
 
+## Atualização de 26/12/2026 (revisão das 90 ilustrações 2D), sem mudança no Firestore
+
+- Revisão pedida pelo Roger: textos, contas, distâncias, 231 referências abertas uma a uma, frases entre aspas (existem na Bíblia Livre ou na KJA), ajustes da KJA e os 90 desenhos, claro e escuro.
+- **Armadura de Deus:** o soldado segurava o escudo com a mão direita e a espada com a esquerda. Trocado, porque os romanos usavam o contrário.
+- **Vinho novo e odres velhos:** a roupa velha parecia uma camiseta de hoje; virou uma túnica daquele tempo.
+- **Textos:** a última semana ocupa cerca de um terço de Mateus (antes, "quase um terço"); em Jerusalém, "Largura da cidade murada" (antes, "Área"); no mar de fundição, a conta diz que desconta a espessura; nas horas da cruz e no vale dos ossos secos, três referências ganharam o nome do livro, para não parecerem de outro.
+- **Bíblia Livre, Êxodo 14:16:** "os filhos de Israel entre" virou "entrem" (concordância). `BOOK_CACHE` subiu para `cig-livros-v10`.
+- Novidade `n20261226h`.
+
 ## Atualização de 26/12/2026 (ilustrações novas, grupo 5 de 5), sem mudança no Firestore
 
 - Túmulo vazio (Jo 20) e porta Formosa (At 3): desenho comum, versículos nas duas traduções e 3D. Naufrágio de Paulo (At 27): o desenho já existia e ganhou o 3D. São 90 ilustrações, 38 delas com o botão 3D.
