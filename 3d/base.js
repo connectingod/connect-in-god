@@ -158,7 +158,7 @@ monta(cfg){
   /* só desenha quando algo muda; animação contínua (água) vai a uns 30 quadros por segundo, para poupar bateria */
   if(sujo>0||(r===2&&t-ultimo>30)){if(sujo>0)sujo--;if(seguido)ritmo(real);seguido=true;ultimo=t;this_.domo.position.copy(cam.position);ren.render(S,cam);rotula()}else if(r!==2){seguido=false;soma=conta=0}}
 
- Object.assign(this,{ctl,pede,para,voa,olha,ver,escolhe,barra,mostra,marca,folga,emPe,V,tema,vista:()=>vista,peca:()=>peca,nBarra:()=>nBarra,limpaPeca(){peca='';vista='';marca();mostra()}});
+ Object.assign(this,{ctl,voo:()=>voo,pede,para,voa,olha,ver,escolhe,barra,mostra,marca,folga,emPe,V,tema,vista:()=>vista,peca:()=>peca,nBarra:()=>nBarra,limpaPeca(){peca='';vista='';marca();mostra()}});
  tam();tema();barra(cfg.barra.inicio||0);const v0=cfg.inicio;cfg.vistas[v0].vai();cam.position.copy(voo.p1);ctl.target.copy(voo.t1);voo=null;vista=v0;modo(false);marca();mostra();
  $('aviso').remove();ren.shadowMap.needsUpdate=true;requestAnimationFrame(quadro);
  if(APP)requestAnimationFrame(()=>requestAnimationFrame(()=>APP.pronto()));

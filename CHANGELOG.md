@@ -2,6 +2,16 @@
 
 Registro das mudanças já publicadas, por data. O guia de trabalho fica em `CLAUDE.md`; aqui fica o que já foi feito, para consulta. Cada nova publicação com mudança visível acrescenta uma entrada aqui e um item em `NOVIDADES` no index.html.
 
+## Atualização de 26/12/2026 (ilustrações novas, grupo 1 de 5), sem mudança no Firestore
+
+- Pedido do Roger: fazer em grupos as ilustrações do parecer de 23/12/2026. Grupo 1: sonhos de Faraó (Gn 41), travessia do mar (Êx 14) e muralhas de Jericó (Js 6), cada uma com desenho comum, versículos nas duas traduções e página em 3D. São 80 ilustrações, 25 delas em 3D.
+- **Sonhos de Faraó:** o primeiro sonho, o segundo sonho e os catorze anos, com os celeiros enchendo e esvaziando. As vacas gordas viram luz, em vez de serem comidas.
+- **Travessia do mar:** a história da noite inteira, a caminhada pelo fundo e o mapa com os três lugares mais citados.
+- **Jericó:** as treze voltas, a ordem da fila e um pedaço do muro cortado, com o que as escavações acharam e a discussão da data. Sem cena de luta; a casa de Raabe fica em pé.
+- **Ver a história:** botão que faz a cena andar sozinha, com a câmera junto. Ao tocar na cena, a câmera fica livre e a história continua.
+- Bases novas para os próximos grupos: `3d/historia.js`, `3d/cenario.js`, povo em quatro níveis de detalhe e versículos copiados direto de `books/` por `tools/3d/versos.py`.
+- Testado: 80 desenhos em 390 e 320 px, claro e escuro, nas duas traduções; as três páginas dentro do app, com barra, peças e história até o fim; deitado, computador e Reduzir movimento. Falta conferir em celular de verdade. Novidade `n20261226a`.
+
 ## Atualização de 25/12/2026 (sons da porta no Meu secreto), sem mudança no Firestore
 
 - Pedido do Roger: som de porta fechando e de porta abrindo nos botões Fechar a porta e Abrir a porta.
