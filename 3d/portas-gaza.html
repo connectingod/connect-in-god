@@ -4,11 +4,12 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Literata:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="base.css?v=20261226161346">
-<script src="base.js?v=20261226161346"></script>
-<script src="figura.js?v=20261226161346"></script>
-<script src="relevo.js?v=20261226161346"></script>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Literata:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="base.css?v=20261226184748">
+<script src="base.js?v=20261226184748"></script>
+<script src="figura.js?v=20261226184748"></script>
+<script src="relevo.js?v=20261226184748"></script>
 <style>@media (max-width:345px){.vis button{padding:0 10px;font-size:13px}}.mapa #nomes .cota{background:rgba(32,26,42,.74);font-weight:600;font-size:12px;padding:3px 8px;box-shadow:none}.mapa #nomes .cota[data-c=km]{background:var(--hot);font-size:14px;font-weight:800;padding:5px 10px}</style>
 </head><body>
 <main id="cena"><div id="aviso">Preparando a cidade...</div></main>
@@ -39,11 +40,11 @@ const PECAS={
  trancas:{n:'As sete tranças',m:'O cabelo que nunca foi cortado',v:'16:13',r:'As sete tranças aparecem na história de Dalila. O cabelo comprido era o sinal do voto de nazireu (13:5; Números 6:5), e não a fonte da força.',se:[-1.1,1.95,-1.7],sa:[0,1.45,0],b:1},
  forca:{n:'De onde vinha a força',m:'Do Espírito do SENHOR',v:'14:6',r:'Juízes repete isso em 13:25, 14:6, 14:19 e 15:14. Aqui, na porta de Gaza, o texto não explica: só conta o que ele fez.',se:[2.2,1.25,2.3],sa:[0,1.35,0],b:3},
  monte:{n:'Que monte era esse?',m:'Perto de Hebrom ou perto de Gaza?',r:'O hebraico pode indicar um monte perto de Hebrom, a 60 km dali e quase 900 m acima, ou um morro perto de Gaza, voltado para Hebrom. A tradição aponta Muntar, a uns 2 km da cidade. O mapa mostra as duas leituras.',mp:1,k:1},
- inimigos:{n:'A porta dos inimigos',m:'Uma promessa feita a Abraão',v:'1/22:17',ref:'Gênesis 22:17',r:'A porta era a defesa da cidade. Tomar a porta era tomar a cidade. Muitos leitores lembram desta promessa ao ler a história de Gaza.',se:[-4.2,1.5,5.2],sa:[0,1.5,0],b:3},
+ inimigos:{n:'A porta dos inimigos',m:'Uma promessa feita a Abraão',v:'1/22:17',ref:'Gênesis 22:17',r:'A porta era a defesa da cidade. Tomar a porta era tomar a cidade. Muitos leitores se lembram desta promessa ao ler a história de Gaza.',se:[-4.2,1.5,5.2],sa:[0,1.5,0],b:3},
  fraco:{n:'Quando a força se foi',m:'O resto do capítulo 16',v:'16:20',r:'Sansão contou seu segredo a Dalila e voltou a Gaza preso e cego (16:21). Ali ele orou, e Deus lhe deu força mais uma vez (16:28-30).',de:[7.5,3.6,15],pa:[0,2.4,0],b:0},
  fe:{n:'Na lista da fé',m:'Com as suas falhas',v:'58/11:32',ref:'Hebreus 11:32',r:'Hebreus cita Sansão entre os que, pela fé, "da fraqueza tiraram força'+(KJA?'':'s')+'" (11:34).',se:[-5.5,2.6,-5.2],sa:[0,1.6,1.5],b:5}
 };
-if(KJA)Object.entries({porta:{n:'A porta',m:'Duas folhas de madeira',r:'O texto fala em porta, batentes e trancas, mas não dá medidas. O modelo segue portas de cidade escavadas em Israel: tábuas grossas, travessas e reforços de metal.'},pilares:{n:'Os dois batentes',r:'Não havia dobradiças como as de hoje. Cada folha era presa num pilar, o batente, que girava num encaixe de pedra no chão. Por isso, sair com os batentes era tirar a porta inteira do lugar.'},ferrolho:{n:'As trancas',m:'A trave que fechava a cidade',r:'Uma trave passava por argolas atrás das duas folhas e fechava a porta por dentro. Podia ser de madeira ou de bronze, como nas cidades citadas aqui. Na história de Sansão, as trancas foram junto.'},inimigos:{r:'A porta era a defesa da cidade. No hebraico, a promessa fala em possuir "a porta dos seus inimigos". Muitos leitores lembram dela ao ler a história de Gaza.'},monte:{n:'Que colina era essa?'}}).forEach(([k,o])=>Object.assign(PECAS[k],o));
+if(KJA)Object.entries({porta:{n:'A porta',m:'Duas folhas de madeira',r:'O texto fala em porta, batentes e trancas, mas não dá medidas. O modelo segue portas de cidade escavadas em Israel: tábuas grossas, travessas e reforços de metal.'},pilares:{n:'Os dois batentes',r:'Não havia dobradiças como as de hoje. Cada folha era presa num pilar, o batente, que girava num encaixe de pedra no chão. Por isso, sair com os batentes era tirar a porta inteira do lugar.'},ferrolho:{n:'As trancas',m:'A trave que fechava a cidade',r:'Uma trave passava por argolas atrás das duas folhas e fechava a porta por dentro. Podia ser de madeira ou de bronze, como nas cidades citadas aqui. Na história de Sansão, as trancas foram junto.'},inimigos:{r:'A porta era a defesa da cidade. No hebraico, a promessa fala em possuir "a porta dos seus inimigos". Muitos leitores se lembram dela ao ler a história de Gaza.'},monte:{n:'Que colina era essa?'}}).forEach(([k,o])=>Object.assign(PECAS[k],o));
 const NO=['A cidade fechada','Meia-noite','A porta arrancada','Nos ombros','Monte acima','No alto do monte'];
 const GUIA=['Os homens de Gaza cercaram Sansão e ficaram de espia a noite toda, à porta da cidade. Queriam esperar a luz da manhã para matá-lo (16:2).','Sansão dormiu só até a meia-noite. Levantou-se e foi até a porta (16:3). O texto não diz como ele passou pelos espias.',KJA?'Ele agarrou a porta com os dois batentes e arrancou tudo, "com trancas e tudo" (16:3).':'Ele tomou as portas da cidade com os dois pilares e o ferrolho: saiu tudo junto (16:3).',KJA?'"Pôs toda a peça sobre os ombros" (16:3). No modelo, ele leva a porta deitada nas costas, com as mãos na trave.':'"Lançou-as ao ombro, e foi-se" (16:3). No modelo, ele leva a porta deitada nas costas, com as mãos no ferrolho.','O caminho está encurtado no desenho. No texto, ele sobe até o alto '+(KJA?'da colina que está em frente de':'do monte que está diante de')+' Hebrom. Toque em O caminho para ver a distância no mapa.','O nascer do sol é do desenho. O texto não diz a que horas ele chegou nem como deixou as portas.'];
 const CAMI=['Um morro perto de Gaza','Um monte perto de Hebrom'];

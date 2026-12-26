@@ -28,7 +28,7 @@ const novo=()=>Array.from(crypto.getRandomValues(new Uint8Array(20)),b=>'ABCDEFG
 export const getFirestore=()=>({fs:1});
 export const collection=(b,...p)=>({t:'c',path:(b.path?[b.path]:[]).concat(p).join('/')});
 export const doc=(b,...p)=>{const path=(b.path?[b.path]:[]).concat(p.length?p:b.t==='c'?[novo()]:[]).join('/');return {t:'d',path,id:path.split('/').pop()}};
-export const where=(f,op,v)=>({f,op,v});export const query=(c,...w)=>({t:'q',path:c.path,w});
+export const where=(f,op,v)=>({f,op,v}),orderBy=(f,d)=>({or:f,d:d||'asc'}),limit=n=>({lim:n});export const query=(c,...w)=>({t:'q',path:c.path,w:(c.w||[]).concat(w)});
 const op=async(k,...a)=>{const r=await W.__fbDb(k,JSON.stringify(a),Date.now());if(r&&r.erro){const e=new Error('Missing or insufficient permissions.');e.code=r.erro;e.name='FirebaseError';throw e}return r};
 const snap=(id,d,path)=>({id,exists:()=>d!==null&&d!==undefined,data:()=>d===null?undefined:JSON.parse(JSON.stringify(d)),ref:{t:'d',path,id},metadata:{fromCache:false}});
 export const getDoc=async r=>snap(r.id,(await op('get',r.path)).d,r.path);
@@ -57,11 +57,14 @@ class Banco:
             if not s._ok(u,'delete',p):return {'erro':'permission-denied'}
             s.d.pop(p,None);return {'ok':1}
         if k in('lista','conta'):
-            L=[];n=p.count('/')+1;OP={'==':lambda x,y:x==y,'>':lambda x,y:isinstance(x,(int,float)) and x>y}
+            L=[];n=p.count('/')+1;OP={'==':lambda x,y:x==y,'>':lambda x,y:isinstance(x,(int,float)) and x>y,'<':lambda x,y:isinstance(x,(int,float)) and x<y}
+            W=[w for w in a[1] if 'f' in w];O=[w for w in a[1] if 'or' in w];T=[w['lim'] for w in a[1] if 'lim' in w]
             for q,v in list(s.d.items()):
-                if q.startswith(p+'/') and q.count('/')==n and all(OP[w['op']](v.get(w['f']),w['v']) for w in a[1]):L.append([q.split('/')[-1],v])
+                if q.startswith(p+'/') and q.count('/')==n and all(OP[w['op']](v.get(w['f']),w['v']) for w in W):L.append([q.split('/')[-1],v])
+            for w in O:L=sorted([x for x in L if w['or'] in x[1]],key=lambda x:x[1][w['or']],reverse=w['d']=='desc')
+            if T:L=L[:T[0]]
             if s.regra is not None:
-                if not s.regra(u,'list',p,{'where':a[1]},None,s):return {'erro':'permission-denied'}
+                if not s.regra(u,'list',p,{'where':W},None,s):return {'erro':'permission-denied'}
             s.log.append((u and u['uid'],'list',p));return {'n':len(L)} if k=='conta' else {'L':L}
 GOOGLE={'uid':'uTESTE0000000000000000000001','email':'teste@gmail.com','displayName':'Teste Silva'}
 ADMIN={'uid':'uADMIN0000000000000000000001','email':'rogeroliveira1243@gmail.com','displayName':'Roger Oliveira'}

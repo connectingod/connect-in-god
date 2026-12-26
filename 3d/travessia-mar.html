@@ -4,15 +4,16 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Literata:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="base.css?v=20261226161346">
-<script src="base.js?v=20261226161346"></script>
-<script src="figura.js?v=20261226161346"></script>
-<script src="gente.js?v=20261226161346"></script>
-<script src="bichos.js?v=20261226161346"></script>
-<script src="relevo.js?v=20261226161346"></script>
-<script src="historia.js?v=20261226161346"></script>
-<script src="cenario.js?v=20261226161346"></script>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Literata:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="base.css?v=20261226184748">
+<script src="base.js?v=20261226184748"></script>
+<script src="figura.js?v=20261226184748"></script>
+<script src="gente.js?v=20261226184748"></script>
+<script src="bichos.js?v=20261226184748"></script>
+<script src="relevo.js?v=20261226184748"></script>
+<script src="historia.js?v=20261226184748"></script>
+<script src="cenario.js?v=20261226184748"></script>
 <style>@media (max-width:345px){.vis button{padding:0 10px;font-size:13px}}h1{max-width:200px}.emb h1{display:none}</style>
 </head><body>
 <main id="cena"><div id="aviso">Chegando à beira do mar...</div></main>
@@ -52,7 +53,7 @@ let H=null;const livre=()=>!X.peca||!X.peca(),noModo=m=>H&&H.st.modo===m,hq=()=>
  carros:{n:'Os carros do Egito',m:'Seiscentos escolhidos, e todos os outros',v:'14:7',r:'O desenho mostra só alguns. Cada carro egípcio era puxado por dois cavalos e levava, em geral, dois homens.',md:'hist',q:0,de:[-133,2.6,9],pa:[-149,1.0,-1]},
  vento:{n:'Vento a noite toda',m:'Forte vento oriental',v:'14:21',r:'O mar não se abriu de uma vez: levou a noite toda. Como o vento vinha do leste, o desenho abre o caminho a partir do outro lado.',md:'hist',q:1,de:[-81,5.6,7.4],pa:[-52,1.0,-2.6]},
  muro:{n:'Água como muro',m:'À direita e à esquerda',v:'14:22',r:'O texto não dá a altura nem a largura do caminho. No desenho, a água chega a 7 metros, para comparar com as pessoas.',p:()=>[-22,1.4,larg(-22)+.4],on:(d,s)=>s||livre()&&noModo('hist')&&hq()>1.8&&hq()<2.6,md:'hist',q:2},
- seco:{n:'Em terra seca',m:'O texto repete quatro vezes',v:'14:29',r:'Em seco: 14:16, 21, 22 e 29. Séculos depois, o povo ainda lembrava disso nos Salmos (66:6) e em Neemias (9:11).',md:'hist',q:3},
+ seco:{n:'Em terra seca',m:'O texto repete quatro vezes',v:'14:29',r:'Em seco: 14:16, 21, 22 e 29. Séculos depois, o povo ainda se lembrava disso nos Salmos (66:6) e em Neemias (9:11).',md:'hist',q:3},
  povo:{n:'Quem atravessou',m:'Cerca de seiscentos mil homens a pé',v:'12:37',r:'Havia ainda mulheres e crianças, e gente de outros povos (12:38). Alguns estudiosos entendem o número de outro modo, porque a palavra para "mil" também quer dizer "grupo" ou "clã". O desenho mostra só algumas pessoas.',md:'dentro',q:1},
  gado:{n:'O gado',m:'Ovelhas, cabras e bois',v:'12:38',r:'Moisés tinha dito a Faraó que não ficaria para trás nem um animal (10:26).',md:'dentro',q:2},
  rodas:{n:KJA?'As rodas emperradas':'As rodas dos carros',m:'De madrugada, no meio do mar',v:'14:25',r:'Os próprios egípcios reconheceram que o SENHOR lutava por Israel.',p:()=>[8,-5.0,-2],on:(d,s)=>s||livre()&&noModo('hist')&&hq()>3.6&&hq()<4.12,md:'hist',q:3.95},

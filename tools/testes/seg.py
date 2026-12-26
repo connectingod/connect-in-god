@@ -29,6 +29,7 @@ async def main():
             for s in('#mg-list [data-mgo]','#v-adpo [data-pof]','#v-admsg [data-mf]'):
                 for i in range(await a.js("s=>document.querySelectorAll(s).length",s)):await a.js("([s,i])=>{const e=document.querySelectorAll(s)[i];e&&e.click()}",[s,i]);await a.passa(150)
             if t=='adm':
+                await a.x("admVai('pes');admGA=new Set([0,1,2,3]);rAdm()");await a.passa(400)
                 for u in('uA','uB'):
                     await cl(a,f'[data-adp="{u}"]',300)
                     for i in range(4):await a.js("i=>{const e=document.querySelectorAll('#adp-sh [data-adt]')[i];e&&e.click()}",i);await a.passa(150)

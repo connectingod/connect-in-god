@@ -65,12 +65,15 @@ Leia este guia inteiro antes de mexer no app.
   - Envio de texto (25/12/2026): comentário, suporte, oração e denúncia passam por `enviaUma(k, col, txt, d, tarde)`. Com internet fraca o app desiste em 12 s, mas o Firestore ainda entrega depois; o mesmo texto usa sempre o mesmo documento, para a nova tentativa não duplicar, e `tarde(ref)` conclui o que chegou atrasado. Envio novo deve usar a mesma função.
   - `pvSoLoad` só lê curtidas e comentários com a conta Google conectada (na tela de entrada a sessão ainda é anônima) e tenta de novo a cada 3 s; sem internet, `pvTenta` repete a cada 30 s.
   - Economia de leituras (25/12/2026): o plano gratuito dá 50 mil leituras por dia ao app inteiro; cada documento devolvido conta uma, e `F.count` conta uma por até mil. Nada que rode a cada abertura ou de tempos em tempos pode baixar uma coleção que cresce com o número de pessoas. Hoje são 11 leituras por abertura, com 20 ou com 200 pessoas (medir com `tools/testes/cota.py` ao mexer nisso).
-    - Barra do vídeo: `pvConta` traz só os totais (`PVS.nl`, `vw`, `nc`) e `PVS.eu` diz se a pessoa curtiu. Os comentários só são buscados com a janela aberta (`pvJan`, `PVS.cmOk`; `PVS.cmEr` sem conexão). `PVS.orf` (`cig-pvo-<id>`) desconta as respostas que ficaram sem o comentário principal.
-    - Fotos: `AVD` (`cig-avf`) guarda por 24 h as de até 80 pessoas.
-    - Notificações: `ntFetch` busca tudo a cada 6 h e, entre uma e outra, só o que chegou (`cig-nt-f` = conta, última completa e última).
+    - Barra do vídeo: `pvConta` traz só os totais (`PVS.nl`, `vw`, `nc`) e `PVS.eu` diz se a pessoa curtiu. Os comentários só são buscados com a janela aberta (`pvJan`, `PVS.cmOk`; `PVS.cmEr` sem conexão).
+    - Comentários em partes (26/12/2026, teste do dia 1º): vêm os 25 mais recentes (`PVN`, `cmPagina`) e os anteriores pelo botão no alto (`cmAntes`). `cmRaizes` busca o comentário principal de uma resposta nova e o que foi aberto pelo sininho. O que já veio fica no aparelho (`cig-cm`, 3 vídeos), e a volta pede só o que chegou depois; se a soma com `PVS.fora` não bater com o total do servidor, busca a parte de novo. Curtidas dos comentários: `PVS.cn` (total por comentário, contagem válida por 10 min), `PVS.ce` (as minhas) e `S.ccl` (lista das minhas, no backup). Antes baixava tudo a cada abertura: com 200 pessoas ativas, 653 mil leituras num dia; agora, cerca de 43 mil (`tools/testes/dia1.py`). Nunca voltar a pedir a coleção inteira.
+    - As regras também gastam: cada `exists()` ou `get()` de uma regra conta como leitura a cada gravação. `pushMem` não repete em 10 minutos o registro que não mudou (`pushMem.k`).
+    - `PVS.orf` (`cig-pvo-<id>`) desconta as respostas que ficaram sem o comentário principal.
+    - Fotos: `AVD` (`cig-avf`) guarda por 3 dias as de até 80 pessoas. `AVB` são as que já foram pedidas e estão a caminho: quem redesenha a tela depois de `avLoad` precisa tirar essas da lista, senão entra em laço.
+    - Notificações: `ntFetch` busca tudo a cada 6 h e, a cada 5 min com o app aberto, só o que chegou (`cig-nt-f` = conta, última completa e última).
     - Painel: `admBusca(coleção, linhas, campos, tudo)` faz o mesmo para `feedback` e `oracoes`; abrir a caixa busca tudo.
     - `FBX.getDocs` é o `getDocsFromServer`: sem internet ele falha, em vez de devolver lista vazia. Consulta nova precisa tratar a falha.
-  - `backups/{uid}`: backup automático opcional com Google, com consentimento (LGPD, dados religiosos). Campo `data` com o código `CIG2:` compactado (deflate-raw + base64), mais `at` e `v`.
+  - `backups/{uid}`: backup automático opcional com Google, com consentimento (LGPD, dados religiosos). Campo `data` com o código `CIG2:` compactado (deflate-raw + base64), mais `at` e `v`. A regra aceita menos de 1 milhão de letras. Medido em 26/12/2026 (`cheio_ano.py`): um ano de uso normal dá 114 mil e o de um líder que prega muito, 641 mil; acima do limite, `clGrd` avisa que o backup parou por tamanho. Celular sem `CompressionStream` (iOS antes do 16.4) compacta e abre com `zFecha` e `zAbre`, escritos no próprio app: sem eles, o backup feito num celular novo não abria no antigo.
 - Se mudar os campos enviados, **atualize `tools/firestore.rules`** e mande ao Roger o texto completo para colar em: https://console.firebase.google.com/project/connect-in-god/firestore/databases/-default-/rules
 
 ## Funções principais já prontas
@@ -244,6 +247,18 @@ O iPhone 8 e o X param no iOS 16; o 7 e os anteriores, no 15.
 - Nunca usar `(?<=` nem `(?<!` em expressões: antes do iOS 16.4 o código inteiro não roda. `tools/publicar.sh` barra.
 - `light-dark()` e `color-mix()` só dentro dos blocos `<style>` do index.html: um script no alto do `<head>` troca pela cor do tema em uso (`light-dark`, antes do iOS 17.5) ou pela que mais pesa (`color-mix`, antes do 16.2). Em cor montada no JavaScript, usar `mist(cor1, %, cor2)`. Nas páginas de `3d/` e `personagens/`, escrever as cores do claro e do escuro uma a uma (`3d/base.css`).
 
+## Abertura com internet fraca (26/12/2026)
+
+As letras do Google entram com `media="print" onload="this.media='all'"` no index.html, nas páginas de `3d/` e em `personagens/ver.html`. Com a folha de estilo pedida direto, a tela ficava em branco até o Google responder (9 s num caso medido; sem resposta, sem prazo). Nada de fora do repositório pode segurar a primeira imagem. Quem desenha com as letras usa `fontes([...])`, que espera no máximo 4 s, ou o evento `loadingdone`. Medir com `tools/testes/lenta.py`.
+
+## Leitor de tela e letras (26/12/2026)
+
+- Um bloco depois do botão voltar do Android cuida do foco em toda janela filha direta do `body` com `.sheet`, `.modal` ou `role="dialog"`, inclusive as criadas depois: o foco entra na janela de cima, a tela de trás recebe `aria-hidden`, o Tab não sai e, ao fechar, volta ao botão que abriu. Com o vídeo no alto dos comentários (`html.vcm`), a tela de trás continua à mostra para o leitor. Janela nova precisa de `role="dialog"`, `aria-modal` e nome.
+- `aria-label` substitui o texto de dentro: em botão com informação (contagem, sequência), ela tem de ir no rótulo (`hmLab` faz isso no cartão da sequência).
+- Texto branco sobre as cores vivas: `--at` nas etiquetas da Bíblia ilustrada e os tons do botão Pregar são versões mais escuras, para ler melhor. O laranja da marca com branco (contraste 3,1) não foi mexido: é a cor do app.
+- `body` tem `overflow-wrap:break-word`: nome, link ou "kkkk" sem espaço quebra a linha em vez de sair da tela.
+- Testes: `leitor.py` (axe-core e foco), `letra_sis.py` (letra do sistema 1,3 vez maior) e `compridos.py`.
+
 ## Testes (23/12/2026)
 
 `tools/testes/`: navegador simulado com relógio controlado, Firebase de mentira que segue as regras de `tools/firestore.rules`, simulador sem tela para meses de uso e o robô que toca em todos os botões. Como rodar em `tools/testes/LEIA.md`. Antes de publicar mudança em leitura, sequência, XP, backup ou conta, rodar pelo menos os testes daquela parte.
@@ -260,6 +275,9 @@ O iPhone 8 e o X param no iOS 16; o 7 e os anteriores, no 15.
 - Mídia que sai do app é apagada do repositório (pedido do Roger, 20/12/2026): ao tirar um anúncio de `ANUNCIOS` ou um vídeo de `PALAVRAS`, apagar no mesmo commit o arquivo dele (`anuncios/*.jpg`, `videos/*.mp4` e o pôster `.jpg`). Antes de cada publicação, conferir se há arquivo em `anuncios/` ou `videos/` que o index.html não usa mais e apagá-lo. Exceção: vídeos oficiais (`oficial:true`) ficam na tela de vídeos e continuam no repositório; só sai o vídeo que o Roger mandar tirar. O histórico do git não é reescrito para apagar as cópias antigas (decisão do Roger, 20/12/2026).
 
 ## Pendências
+
+- Sete testes extras (26/12/2026, pedido do Roger): feitos e corrigidos seis; as regras no simulador oficial do Google não puderam ser testadas, porque o ambiente bloqueia `storage.googleapis.com`, de onde ele é baixado. Se o Roger liberar esse endereço em Configurações › Capacidades, no claude.ai pelo navegador: `npx firebase setup:emulators:firestore` e repetir `seg.py` e `p8.py` contra ele.
+- Ideias sugeridas nesses testes, sem pedido: escolher o tamanho da letra do app inteiro (no iPhone, o app da tela inicial não segue a letra grande do sistema); dividir o backup em partes antes de 2028 (exige regras novas; quem prega muito passa do limite no segundo ano); plano Blaze com alerta de orçamento, se o grupo passar de umas 200 pessoas ativas no mesmo dia.
 
 - Conferido pelo Roger no iPhone em 26/12/2026 (não cobrar de novo): cadastro do primeiro acesso, painel em três partes, personagem na capa e data de nascimento, Raquel e Lia, ações com Jesus, Moisés, Davi e Maria, ilustrações novas em 3D (os cinco grupos), livros da Bíblia e objetos na estante, e registrar pregação. A página da prévia do painel (artefato privado `a5cb1ffc-9e4b-4ece-9549-52d2db6430f8`) tem pessoas inventadas e uma versão anterior do código: não aplicar.
 - Menores de 16 anos: risco do ECA Digital (Lei 15.211/2025, art. 24: conta vinculada à do responsável em redes sociais) apontado ao Roger em 25/12/2026. Ele decidiu não preparar autorização do responsável nem fechar os comentários para essa faixa. Não propor de novo, a não ser que ele pergunte ou que uma ideia nova amplie o contato entre usuários.

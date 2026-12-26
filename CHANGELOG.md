@@ -2,6 +2,19 @@
 
 Registro das mudanças já publicadas, por data. O guia de trabalho fica em `CLAUDE.md`; aqui fica o que já foi feito, para consulta. Cada nova publicação com mudança visível acrescenta uma entrada aqui e um item em `NOVIDADES` no index.html.
 
+## Atualização de 26/12/2026 (sete testes extras), sem mudança no Firestore
+
+- **Pedido do Roger:** movimento do dia 1º, backup de um ano, celular lento e internet fraca, painel cheio, português, acessibilidade e regras no simulador oficial, corrigindo o que aparecesse.
+- **Corrigido, limite do Firestore no dia 1º:** abrir os comentários baixava todos os comentários, todas as curtidas e todas as fotos, a cada vez. Com 50 pessoas muito ativas, o dia gastaria 44 mil das 50 mil leituras gratuitas; com 200, 653 mil. Agora vêm os 25 mais recentes, com o botão Ver comentários anteriores, a curtida vem só como número e o que já foi buscado fica no aparelho. A mesma pessoa passou de 3.268 para 214 leituras no dia, e 200 pessoas gastam cerca de 43 mil. O registro do painel, gravado três vezes a cada abertura, agora vai uma vez.
+- **Corrigido, tela em branco com internet fraca:** o app esperava as letras do Google antes de mostrar qualquer coisa. Se elas demoravam 8 s, a tela ficava 9 s em branco; se não respondiam, ficava em branco sem prazo. Agora a primeira imagem aparece em 0,3 s. O mesmo nas 35 páginas em 3D e na dos personagens.
+- **Corrigido, backup em celular antigo:** iPhone antes do iOS 16.4 não abria um backup feito num celular novo e oferecia substituí-lo, e gravava sem compactar, o que podia passar do limite. O app ganhou a compactação própria. Backup recusado por tamanho agora diz o motivo, em vez de pedir internet.
+- **Corrigido, painel:** tocar duas vezes em Mostrar mais pedia as mesmas fotos de novo. Nome comprido sem espaço saía da ficha. Conferido com 300 e 1.000 pessoas: números, busca, filtros, ordens e fichas.
+- **Corrigido, textos compridos sem espaço** (nome, motivo do jejum, apelido nos comentários): quebram a linha em vez de sair da tela.
+- **Acessibilidade:** ao abrir uma janela, o foco do leitor de tela ficava na tela de trás. Agora entra na janela, não sai dela e volta ao botão ao fechar. O cartão da sequência, na Hoje, dizia só "Ver conquistas": agora diz a sequência, as vidas e o nível. Curtir e Comentários dizem a quantidade. Etiquetas da Bíblia ilustrada e botão Pregar com tons mais escuros, para ler melhor. Com a letra do sistema 1,3 vez maior, nada é cortado.
+- **Português:** todas as palavras do app e das páginas em 3D passaram por dicionário e por regras de crase, concordância, repetição e pontuação; os textos das telas foram lidos por inteiro, e as páginas em 3D, por amostra. Corrigidos: "respondeu ao seu comentário", "Assistir às recomendações", "se lembram desta promessa" (três páginas em 3D), a frase repetida do plano ajustado e o aviso do Perfil sobre o que o líder vê, que estava incompleto.
+- **Não deu para fazer:** as regras no simulador oficial do Google (o endereço de onde ele é baixado está bloqueado no ambiente). Elas continuam testadas pelo nosso simulador.
+- Testes novos: `dia1.py`, `coment.py`, `cheio_ano.py`, `lenta.py`, `painel_mil.py`, `leitor.py`, `letra_sis.py` e `compridos.py`. Novidade `n20261226q`.
+
 ## Atualização de 26/12/2026 (teste geral e ensaio da virada), sem mudança no Firestore
 
 - **Pedido do Roger:** ensaiar a virada e testar o app inteiro, botão por botão, corrigindo o que aparecesse.
