@@ -257,6 +257,7 @@ O iPhone 8 e o X param no iOS 16; o 7 e os anteriores, no 15.
 
 ## Pendências
 
+- Painel de usuários em três partes (Resumo, Pessoas e Números), pedido pelo Roger em 26/12/2026 para a página não ficar longa: prévia feita, aguarda a aprovação dele. Não publicar antes. Página da prévia, com pessoas inventadas e o código novo dentro do app inteiro: artefato privado `a5cb1ffc-9e4b-4ece-9549-52d2db6430f8`. Ao aprovar, levar só as partes do painel (HTML de `#v-adm`, `ADM_P`, `ADM_G`, `admVai`, `admFotos`, `admHa`, `loadAdm`, `rAdm` e o último bloco de CSS), sem os dados inventados.
 - Personagem na capa do perfil, comentários com o vídeo e data de nascimento: publicados em 25/12/2026. Comentários com o vídeo tocando, inclusive com o teclado aberto: conferidos pelo Roger no celular (26/12/2026, não cobrar de novo). Falta conferir o personagem na capa e a data de nascimento.
 - Menores de 16 anos: risco do ECA Digital (Lei 15.211/2025, art. 24: conta vinculada à do responsável em redes sociais) apontado ao Roger em 25/12/2026. Ele decidiu não preparar autorização do responsável nem fechar os comentários para essa faixa. Não propor de novo, a não ser que ele pergunte ou que uma ideia nova amplie o contato entre usuários.
 - Jesus nas ilustrações (poço, Betesda, pães, cenáculo, túmulo e os lugares de Jerusalém, com o Gólgota), Jesus nas ações de Pedro, Mateus, Maria Madalena, Marta e Lázaro, e ações de Moisés e Davi: publicados em 26/12/2026. Falta conferir no iPhone. O menino na manjedoura, na ação de Maria, entrou no mesmo dia.
