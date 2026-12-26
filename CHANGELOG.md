@@ -2,6 +2,15 @@
 
 Registro das mudanças já publicadas, por data. O guia de trabalho fica em `CLAUDE.md`; aqui fica o que já foi feito, para consulta. Cada nova publicação com mudança visível acrescenta uma entrada aqui e um item em `NOVIDADES` no index.html.
 
+## Atualização de 26/12/2026 (ilustrações novas, grupo 4 de 5), sem mudança no Firestore
+
+- Cenáculo preparado (Lc 22), poço de Jacó (Jo 4) e tanque de Betesda (Jo 5): desenho comum, versículos nas duas traduções e 3D. Letreiro e horas da cruz (Jo 19): desenho comum, e o botão Ver em 3D abre direto o Gólgota de `jerusalem.html`. São 88 ilustrações, 35 delas com o botão 3D.
+- **Cenáculo:** ninguém aparece. A sala é arrumada da limpeza do fermento até acenderem as lâmpadas. Modo Os lugares compara esteiras no chão, mesa em U e a mesa comprida dos quadros; modo A casa mostra o prédio por fora, com a escada, e sem o teto.
+- **Poço de Jacó:** a conversa do meio-dia até "vinde ver" (Jesus não é desenhado), a descida de 41 metros com um prédio de 13 andares ao lado e o mapa do caminho por Samaria e pelo Jordão.
+- **Betesda:** a cura vista do lado em que Jesus estava, do homem deitado até o encontro com os líderes no sábado. Modo Como era: os dois tanques, as cinco entradas contadas, os degraus e o chão cortado (13 metros). A nota explica por que João 5:4 falta nas cópias mais antigas.
+- **Letreiro e horas da cruz:** as três línguas (reconstruídas de João 19:19), a linha das horas de Marcos 15 e as diferenças entre os Evangelhos. Sem a cena, como combinado.
+- Testado: 88 desenhos em 390 e 320 px, claro e escuro, nas duas traduções; as páginas dentro do app, com barra, peças e história até o fim; todas as páginas em 3D abertas em seguida. Falta conferir em celular de verdade. Novidade `n20261226d`.
+
 ## Atualização de 26/12/2026 (ilustrações novas, grupo 3 de 5), sem mudança no Firestore
 
 - Casa na rocha e casa na areia (Mt 7:24-27): desenho comum, versículos nas duas traduções e 3D. Multiplicação dos pães (Mc 6): 3D para o desenho que já existia. Vinho novo e odres velhos (Lc 5:36-39): desenho comum, e o botão Ver em 3D abre direto a peça dos odres de `objetos-jesus.html`. São 84 ilustrações, 31 delas com o botão 3D.
