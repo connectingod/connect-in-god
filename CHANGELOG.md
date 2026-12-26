@@ -2,6 +2,15 @@
 
 Registro das mudanças já publicadas, por data. O guia de trabalho fica em `CLAUDE.md`; aqui fica o que já foi feito, para consulta. Cada nova publicação com mudança visível acrescenta uma entrada aqui e um item em `NOVIDADES` no index.html.
 
+## Atualização de 26/12/2026 (Jesus nas ilustrações, Moisés e Davi), sem mudança no Firestore
+
+- **Jesus nas ilustrações em 3D** (pedido do Roger; antes a regra era não desenhar): ele aparece no poço de Jacó, no tanque de Betesda, na multiplicação dos pães e no cenáculo. Figura nova `3d/jesus.bin`, sem auréola, com a mesma roupa da figura do barco e da casa do século I. Cada página diz que a Bíblia não descreve o rosto nem a roupa dele.
+- **Cenáculo:** ponto novo no fim da história, com Jesus e os doze à mesa (Lc 22:14, 19).
+- **Betesda:** Jesus chega, fala com o homem e vai embora depois da cura (Jo 5:13).
+- **Personagens favoritos:** a ação de Moisés passou a ser Abrir o mar (Êx 14:16, 21-22) e a de Davi, Derrubar Golias (1Sm 17:48-50, sem a espada e sem ferimento). O braço direito dos dois foi refeito com juntas.
+- Correção: nas cenas em que a câmera dá a volta, o boneco saía do quadro no primeiro segundo.
+- Testado: as quatro páginas dentro do app, nas duas traduções, claro e escuro, 390 e 320 px; as duas ações no perfil. Falta conferir em celular de verdade. Novidade `n20261226f`.
+
 ## Atualização de 26/12/2026 (estante e som da porta), sem mudança no Firestore
 
 - **Arrumar objetos não abria em Personalizar** (achado por um usuário e pelo Roger): a janela abria atrás de Meu escritório, porque vinha antes dela no HTML e as duas têm a mesma altura. O mesmo valia para tocar num objeto da lista. A ordem foi trocada.

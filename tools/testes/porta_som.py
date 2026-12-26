@@ -8,7 +8,7 @@ async def main():
         nav=await navegador(pw)
         for nome,w,h,at in(('iPad',820,1180,0),('iPad deitado',1180,820,0),('iPhone',390,844,0),('iPad lento',820,1180,1800)):
             a=await celular(nav,'2027-06-15T15:00:00-03:00',dados.rico('2027-06-15',160,12),Banco(),w=w,h=h,escala=1);p=a.p;await p.evaluate(ESPIA%at);await a.p.clock.resume()
-            await a.x("show('sec')");await p.wait_for_timeout(900)
+            await a.x("S.prof.nasc='2000-05-05';S.prof.genero=S.prof.genero||'M';show('sec')");await p.wait_for_timeout(900)
             async def toca(s):
                 e=p.locator(s);await e.evaluate("e=>e.scrollIntoView({block:'center'})");await p.wait_for_timeout(150);b=await e.bounding_box();await p.mouse.click(b['x']+b['width']/2,b['y']+b['height']/2);await p.wait_for_timeout(2600 if at else 900)
             await toca('#sc-p');s=await p.evaluate('__s');C.ok(f'{nome}: som ao fechar',[x[0] for x in s]==[1.05],s)

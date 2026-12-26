@@ -5,19 +5,19 @@
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Literata:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="base.css?v=20261226085508">
-<script src="base.js?v=20261226085508"></script>
-<script src="figura.js?v=20261226085508"></script>
-<script src="relevo.js?v=20261226085508"></script>
-<script src="historia.js?v=20261226085508"></script>
-<script src="cenario.js?v=20261226085508"></script>
+<link rel="stylesheet" href="base.css?v=20261226095619">
+<script src="base.js?v=20261226095619"></script>
+<script src="figura.js?v=20261226095619"></script>
+<script src="relevo.js?v=20261226095619"></script>
+<script src="historia.js?v=20261226095619"></script>
+<script src="cenario.js?v=20261226095619"></script>
 <style>@media (max-width:400px){.vis button{padding:0 10px;font-size:13px}}h1{max-width:200px}.emb h1{display:none}</style>
 </head><body>
 <main id="cena"><div id="aviso">Descendo até a água...</div></main>
 <script src="three-0.188.0.js?v=4" onerror="falhou('rede')"></script>
 <script>
 if(window.THREE){(async()=>{
-/* Medidas em metros. O poço fica na origem; a câmera da história fica do lado de +z, onde Jesus estava sentado (ele não é desenhado), e olha para o oeste (-z): Gerizim à esquerda, Ebal e a vila à direita.
+/* Medidas em metros. O poço fica na origem; Jesus está sentado na beirada, do lado leste (+z), e a mulher vem pelo oeste (-z). Jesus é desenhado a pedido do Roger (26/12/2026): figura `jesus.bin`, sem auréola; o rosto e a roupa são imaginação. A câmera da história olha para o oeste (-z): Gerizim à esquerda, Ebal e a vila à direita.
    Três modos: hist (q de 0 a 4), fundo (o chão cortado em z = 0, 0 a 4) e onde (mapa em relevo, 0 a 2). */
 const PI=Math.PI,VERSOS=/*V 43 4:4 4:5 4:6 4:7 4:9 4:11 4:14 4:20 4:28 4:30 4:35 4:42 1/33:19 6/24:32 V*/{
  "4:4": "E foi necessário passar por Samaria.",
@@ -38,7 +38,8 @@ const PI=Math.PI,VERSOS=/*V 43 4:4 4:5 4:6 4:7 4:9 4:11 4:14 4:20 4:28 4:30 4:35
 let H=null;const livre=()=>!X.peca||!X.peca(),noModo=m=>H&&H.st.modo===m,hq=()=>H?H.v.hist:0,fq=()=>H?H.v.fundo:0,CA=KJA?'cântaro':'vaso',PECAS={
  poco:{n:'O poço de Jacó',m:'Um dos lugares mais bem aceitos da Bíblia',v:'4:6',r:'Judeus, samaritanos, cristãos e muçulmanos ligam o mesmo poço a Jacó. Ele existe até hoje, dentro de uma igreja em Nablus, perto da antiga Siquém.',p:()=>[0,1.0,0],on:(d,s)=>s||livre()&&noModo('hist')&&hq()<.6,md:'hist',q:0,de:[2.6,2.2,4.2],pa:[0,.2,-.6]},
  hora:{n:'A hora sexta',m:'Perto do meio-dia',r:'Contando do nascer do sol, a sexta hora é o meio-dia, a hora mais quente. Alguns estudiosos acham que João conta as horas de outro jeito, e seria o fim da tarde.',md:'hist',q:0},
- sede:{n:'"Dá-me de beber"',m:KJA?'Judeus e samaritanos':'Um judeu e uma samaritana',v:'4:9',r:'Os dois povos se evitavam havia séculos. Jesus não é desenhado: você vê a cena do lado em que ele estava sentado.',md:'hist',q:1.3},
+ sede:{n:'"Dá-me de beber"',m:KJA?'Judeus e samaritanos':'Um judeu e uma samaritana',v:'4:9',r:'Os dois povos se evitavam havia séculos.',md:'hist',q:1.3},
+ jesus:{n:'Jesus, cansado do caminho',m:'Sentado junto ao poço',v:'4:6',r:'A Bíblia não descreve o rosto nem a roupa de Jesus. A figura é imaginação, com trajes comuns de um judeu daquele tempo.',p:()=>[1.0,1.95,.2],on:(d,s)=>s||livre()&&noModo('hist')&&hq()<.6,md:'hist',q:.7,de:[-1.7,1.6,1.7],pa:[.75,.95,.05]},
  mulher:{n:'A mulher de Samaria',m:'Ela veio sozinha',v:'4:7',r:'O nome dela não aparece. O rosto e a roupa são do desenho.',p:()=>MU.p?[MU.p[0],MU.p[1]+2.05,MU.p[2]]:[0,-99,0],on:(d,s)=>s||livre()&&noModo('hist')&&hq()>.5&&hq()<2.4,md:'hist',q:1,de:[-1.0,1.7,3.6],pa:[.1,1.0,-1.2]},
  viva:{n:'Água viva',m:'Água que corre, de nascente',v:'4:14',r:'Era assim que se chamava a água de fonte, diferente da água parada. Jesus usa o nome para falar do que só ele dá.',md:'hist',q:2},
  monte:{n:'"Este monte"',m:'Gerizim',v:'4:20',r:'Fica bem ao lado do poço. Os samaritanos tiveram um templo lá em cima, destruído mais de cem anos antes dessa conversa.',p:()=>[-118,66,-215],on:(d,s)=>s||livre()&&noModo('hist')&&hq()<.6,md:'hist',q:0,de:[7,3.4,12],pa:[-14,9,-30]},
@@ -59,7 +60,7 @@ const G_FU=['O chão cortado, para ver o poço por dentro. A boca é estreita.',
 const G_ON=['Da Judeia para a Galileia, o caminho mais curto passava por Samaria (4:4).','Pelo vale do Jordão era mais longe.','O poço fica na entrada do vale entre os montes Gerizim e Ebal, perto de Siquém.'];
 
 const X=B3.inicia({nevoa:[90,520],perto:.05,longe:1300,sombra:8}),{T,S,cam,ren,sol,hemi,tela,ale,graos,mat,malha,caixa,cil,inst,grupo,uv,junta,liga}=X,V3=T.Vector3,CE=cenario(X),{passa,mancha,rui,R}=CE;
-let FG,h1,h2,h3,h4,w1,w2,w3,w4;try{FG=figura(X);[h1,h2,h3,h4,w1,w2,w3,w4]=await Promise.all(['povoh','povoh2','povoh3','povoh4','povom','povom2','povom3','povom4'].map(n=>FG.carrega(n+'.bin')))}catch(e){return}
+let FG,h1,h2,h3,h4,w1,w2,w3,w4,fJ;try{FG=figura(X);[h1,h2,h3,h4,w1,w2,w3,w4,fJ]=await Promise.all(['povoh','povoh2','povoh3','povoh4','povom','povom2','povom3','povom4','jesus'].map(n=>FG.carrega(n+'.bin')))}catch(e){return}
 const calmo=matchMedia('(prefers-reduced-motion:reduce)').matches,lin=(a,b,x)=>Math.min(1,Math.max(0,(x-a)/(b-a))),sua=(a,b,x)=>{const t=lin(a,b,x);return t*t*(3-2*t)},mi=(a,b,t)=>a+(b-a)*t,som=o=>{o.castShadow=o.receiveShadow=true;return o};
 const mV=mat({vertexColors:true,roughness:.92,envMapIntensity:.45,side:T.DoubleSide}),mH=mat({vertexColors:true,roughness:.86,envMapIntensity:.5,side:T.DoubleSide});
 
@@ -123,6 +124,10 @@ const poeGente=(q,t)=>{const V=(o,g,x,z,ry,y=alt(x,z))=>{o.visible=true;o.geomet
  if(!(q>=1.35&&q<2.55&&balde.position.y+.33<=.60))corda2.visible=false;
  if(jc)jarro.position.set(jc[0],jc[1]-.10,jc[2]);else jarro.position.set(...JR);jarro.rotation.y=.6;
  const L=[];if(q>3.3){const av=mi(-26,0,sua(3.3,4,q)),pa=q<3.999&&!calmo;for(const p of PV){const s=LT-p.a-1.2+av,c=noCam(s),x=c[0]+Math.cos(c[2])*p.l,z=c[1]-Math.sin(c[2])*p.l;L.push({x,y:Y0(x,z),z,ry:c[2],t:p.t,f:(p.f+(pa?qd(s):0))%NQ,e:p.e})}const s=LT-1.9+av,c=noCam(s);V(mul,q>3.99?wf:wa[qd(s)],c[0],c[1],c[2],Y0(c[0],c[1]))}povo.desenha(L)};
+/* Jesus, sentado na beirada do poço, do lado leste, virado para ela (4:6) */
+const gJ=grupo('jesus',gG),bJ=FG.boneco(fJ,{escala:.93});gJ.add(bJ.g);bJ.todos.forEach(som);gJ.position.set(.90,.16,.22);gJ.rotation.y=PI-.34;
+const SJ={pos:[0,-.300,-.02],tronco:[.10,.16,0],cabeca:[.10,.10,0],pD:[-.15,.085,.40],pE:[.14,.085,.33],jD:[-.35,.5,1],jE:[.30,.5,1],mD:[-.17,.62,.34],mE:[.17,.63,.32],cD:[-1,-.2,-.5],cE:[1,-.2,-.5],dD:[.25,-.35,1],dE:[-.25,-.35,1],nD:[0,-1,.1],nE:[0,-1,.1]},PJ=[{...SJ,tronco:[.20,.05,0],cabeca:[.24,.05,0]},{...SJ,tronco:[.04,.30,0],cabeca:[-.10,.62,0],mE:[.30,1.02,.42],cE:[.8,-.7,-.3],dE:[.25,.15,1],nE:[-.25,1,0]},{...SJ,tronco:[.08,.26,0],cabeca:[.02,.60,0],mE:[.26,.92,.38],cE:[.8,-.7,-.3],dE:[.35,.05,1],nE:[-.3,1,0],mD:[-.10,.80,.40],cD:[-.9,-.6,-.2],dD:[.5,.1,1],nD:[.3,1,0]},{...SJ,tronco:[.02,.10,0],cabeca:[-.08,.30,0]},{...SJ,tronco:[0,-.02,0],cabeca:[-.12,.10,0],mE:[.36,1.06,.36],cE:[.9,-.6,-.3],dE:[.3,.35,1],nE:[-.3,1,0]}];
+let qJ=-1;const poeJ=(q,t)=>{const x=Math.min(3.999,q<.7?0:q<1?sua(.7,1,q):q),k=Math.round((x+(q>1&&q<2.6&&!calmo?.10*Math.sin(t*1.1):0))*50)/50;if(k===qJ)return;qJ=k;const i=Math.min(3,Math.max(0,Math.floor(k)));bJ.pose(FG.entre(PJ[i],PJ[i+1],sua(0,1,k-i)))};
 const corda2=malha(cil(.010,.010,1,6),corda.material,0,0,0,gG),poeC2=(a,b)=>{corda2.position.set((a[0]+b[0])/2,(a[1]+b[1])/2,(a[2]+b[2])/2);const d=new V3(b[0]-a[0],b[1]-a[1],b[2]-a[2]),l=d.length();corda2.scale.set(1,l,1);corda2.quaternion.setFromUnitVectors(new V3(0,1,0),d.normalize())};passa(corda2);corda2.visible=false;
 /* no corte, o balde desce com a barra */
 const yBal=q=>q<1?mi(.95,-5.0,sua(.1,1,q)):q<2?mi(-5.0,-20.2,sua(1,2,q)):mi(-20.2,YA_-.02,sua(2,2.9,q));
@@ -140,17 +145,17 @@ const noMapa=(a,s=0)=>{if(!RE)return[0,0,0];const p=RE.P(a[0],a[1]);return[p[0]*
 /* ---- luz ---- */
 let luzK='';const luz=n=>{const m=H.st.modo,k=n+m;if(k===luzK)return;luzK=k;const u=m==='fundo';S.fog.near=m==='onde'?160:u?140:90;S.fog.far=m==='onde'?460:u?460:520;X.pintaCeu(n?'#efc096':'#e8eee6',n?'#7a7fb0':'#79b2de');sol.color.set(n?'#ffc890':'#fff2da');sol.intensity=m==='onde'?(n?2.1:2.3):n?2.7:3.2;hemi.color.set(n?'#e0cfe6':'#e6f0ff');hemi.groundColor.set('#b09a68');hemi.intensity=m==='onde'?.42:u?.95:n?.58:.66;S.environmentIntensity=u?.62:n?.42:.5};
 
-const KH=[[0,[4.6,3.1,9.4],[.3,1.9,-8]],[.6,[1.6,2.1,4.6],[1.4,1.0,-5]],[1,[-.35,1.55,3.0],[.12,.95,-1.1]],[2,[-.55,1.62,2.55],[.02,.78,-1.0]],[2.6,[-.6,1.65,2.9],[.6,.8,-1.5]],[3,[-.75,1.42,2.1],[.55,.45,-2.9]],[3.4,[-1.0,2.1,3.2],[2.6,.7,-5]],[4,[-1.5,2.35,4.3],[1.9,.8,-5]]];
+const KH=[[0,[-4.2,2.5,6.0],[.7,1.1,-1.6]],[.6,[-2.9,2.0,3.4],[1.1,.95,-1.9]],[1,[-2.45,1.72,2.05],[.62,1.06,-.36]],[2,[-2.25,1.72,1.85],[.60,1.02,-.36]],[2.6,[-2.3,1.75,1.95],[.72,1.02,-.7]],[3,[-2.45,1.72,1.85],[.95,.95,-1.0]],[3.4,[-2.5,2.0,2.4],[1.9,1.0,-3.0]],[4,[-2.4,2.25,3.1],[1.6,1.05,-3.4]]];
 const KF=[[0,[2.3,1.7,5.4],[0,-.35,0]],[1,[2.6,-3.6,9.4],[0,-5.0,0]],[2,[2.4,-18.8,10.4],[0,-20.4,0]],[3,[2.4,-34.6,9.4],[0,-37.4,0]],[4,[10,-15.5,62],[4.6,-19.6,0]]];
 const KO=[[0,[-20,62,60],[0,0,2.5]],[1,[20,62,60],[-1,0,2.5]],[2,[5.8,12.2,9.2],[-6.6,3.7,4.0]]];
 H=historia(X,{inicio:'hist',modos:{
  hist:{t:'A conversa',barra:'Junto ao poço',nomes:['Ao meio-dia','Ela chega','O poço é fundo',KJA?'O cântaro ficou':'O vaso ficou','Vinde ver'],guia:GUIA,kc:KH,vel:[.15,.16,.16,.16],passo:.36,voo:1800,largo:.95},
  fundo:{t:'O fundo',barra:'Quarenta metros para baixo',nomes:['A boca','A parede','A rocha','A água','Inteiro'],guia:G_FU,kc:KF,passo:.36,voo:1900,largo:.95},
  onde:{t:'Onde fica',barra:'O caminho por Samaria',nomes:['Por Samaria','Pelo Jordão','O poço'],guia:G_ON,kc:KO,passo:.5,voo:1700,largo:1.0}},
- poe(m,q){const t=H.st.relogio,f=m==='fundo';gG.visible=m!=='onde';gM.visible=m==='onde';luz(H.st.noite);if(m==='onde'){poeMapa(q);return}uZ.value=f?ZF:1e3;gFr.visible=!f;gC.visible=f;if(f){mul.visible=false;MU.p=null;povo.desenha([]);corda2.visible=false;jarro.position.set(-.72,.56,-.45);const y=yBal(q);balde.visible=corda.visible=true;balde.position.set(0,y,-.02);poeCorda([0,y+.33,-.02],[0,1.9,-.02]);const k=sua(3.2,3.9,q);gPr.visible=k>.01;mPr.opacity=.80*k;return}poeGente(q,t)},
+ poe(m,q){const t=H.st.relogio,f=m==='fundo';gG.visible=m!=='onde';gM.visible=m==='onde';gJ.visible=m==='hist';luz(H.st.noite);if(m==='onde'){poeMapa(q);return}uZ.value=f?ZF:1e3;gFr.visible=!f;gC.visible=f;if(f){mul.visible=false;MU.p=null;povo.desenha([]);corda2.visible=false;jarro.position.set(-.72,.56,-.45);const y=yBal(q);balde.visible=corda.visible=true;balde.position.set(0,y,-.02);poeCorda([0,y+.33,-.02],[0,1.9,-.02]);const k=sua(3.2,3.9,q);gPr.visible=k>.01;mPr.opacity=.80*k;return}poeGente(q,t);poeJ(q,t)},
  foco(m,q){if(m==='onde')return[0,0,0,50];if(m==='fundo'){const y=q<3?mi(0,-37,q/3):mi(-37,-20,q-3);return[0,y,0,q>3?mi(8,34,q-3):8]}return q<.8?[1,.5,-3,9]:q>3.2?[2.2,.5,-4.5,8.5]:[.5,.5,-1.2,5]},
  sol:{dia:[1,1,1],noite:[1,1,1]},solDir:(m,q,n)=>m==='fundo'?[.35,.55,1]:m==='onde'?[-.7,.85,-.35]:n?[-.75,.62,.45]:[-.42,1,.34],chao:(x,z)=>H&&H.st.modo!=='hist'?-99:Math.hypot(x,z)<1.2?.6:alt(x,z)+.1,ver:'Ver a história',
- anima(dt){if(calmo||H.st.modo!=='hist')return 0;X.tq=(X.tq||0)+dt;if(X.tq<.05)return 0;X.tq=0;const q=hq();if(q>1.3&&q<2.55){poeGente(q,H.st.relogio);return 1}return 0}});
+ anima(dt){if(calmo||H.st.modo!=='hist')return 0;X.tq=(X.tq||0)+dt;if(X.tq<.05)return 0;X.tq=0;const q=hq();if(q>1.3&&q<2.55){poeGente(q,H.st.relogio);poeJ(q,H.st.relogio);return 1}return 0}});
 H.monta({titulo:'O poço de Jacó',ref:'João 4:1-42',livro:'João',versos:VERSOS,pecas:PECAS,zoom:[.8,130],polar:1.56,
  cotas:{hoje:{t:'Uns 20 m: fundo de hoje',p:()=>[-2.9,-20.2,0],on:()=>noModo('fundo')&&(Math.abs(fq()-2)<.5||fq()>3.6)},f35:{t:'41 m: medida de 1935',p:()=>[-2.9,-41.6,0],on:()=>noModo('fundo')&&fq()>2.8},pre:{t:'Prédio de 13 andares',p:()=>[11,.9,0],on:()=>noModo('fundo')&&fq()>3.7},
   jer:{t:'Jerusalém',p:()=>noMapa(JER,3.4),on:()=>noModo('onde')&&H.v.onde<1.6},naz:{t:'Galileia',p:()=>noMapa(NAZ,3.4),on:()=>noModo('onde')&&H.v.onde<1.6},poc:{t:'Poço de Jacó',p:()=>H.v.onde>1.6?noMapa([32.196,35.36],1.0):noMapa(POC,3.0),on:()=>noModo('onde')},ger:{t:'Gerizim',p:()=>noMapa([32.17,35.262],.6),on:()=>noModo('onde')&&H.v.onde>1.6},eba:{t:'Ebal',p:()=>noMapa([32.255,35.262],1.6),on:()=>noModo('onde')&&H.v.onde>1.6}},

@@ -25,5 +25,5 @@ async def main():
             await c.close()
         print('com problema:',ruim);await nav.close()
 QS=lambda k:PAR.replace('%',k)
-PAR=sys.argv[1]
+PAR=sys.argv[1] if len(sys.argv)>1 else 'id=%'
 asyncio.run(main())

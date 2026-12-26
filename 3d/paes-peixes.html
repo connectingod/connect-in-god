@@ -5,18 +5,18 @@
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Literata:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="base.css?v=20261226085508">
-<script src="base.js?v=20261226085508"></script>
-<script src="figura.js?v=20261226085508"></script>
-<script src="historia.js?v=20261226085508"></script>
-<script src="cenario.js?v=20261226085508"></script>
+<link rel="stylesheet" href="base.css?v=20261226095619">
+<script src="base.js?v=20261226095619"></script>
+<script src="figura.js?v=20261226095619"></script>
+<script src="historia.js?v=20261226095619"></script>
+<script src="cenario.js?v=20261226095619"></script>
 <style>@media (max-width:400px){.vis button{padding:0 10px;font-size:13px}}h1{max-width:200px}.emb h1{display:none}</style>
 </head><body>
 <main id="cena"><div id="aviso">Juntando o povo...</div></main>
 <script src="three-0.188.0.js?v=4" onerror="falhou('rede')"></script>
 <script>
 if(window.THREE){(async()=>{
-/* Medidas em metros. O pano com os pães fica na origem; o povo senta em arcos para o lado de -z, olhando para cá, e o mar da Galileia fica atrás dele. A cena é vista do lado em que Jesus estava, e ele não é desenhado.
+/* Medidas em metros. O pano com os pães fica na origem; o povo senta em arcos para o lado de -z, olhando para cá, e o mar da Galileia fica atrás dele. Jesus fica em JP, ao lado do pano, virado para o povo; é desenhado a pedido do Roger (26/12/2026): figura `jesus.bin`, sem auréola; o rosto e a roupa são imaginação.
    Três modos: hist (q de 0 a 5), gente (0 a 3) e conta (0 a 2).
    Turma: 50 homens (5 fileiras de 10) e 50 mulheres e crianças (fileiras no meio). Um grupo de cinquenta é uma turma; um grupo de cem, duas. São 30 grupos de cem e 40 de cinquenta: cem turmas, 5.000 homens. */
 const PI=Math.PI,VERSOS=/*V 41 6:35 6:37 6:38 6:39 6:40 6:41 6:42 6:43 6:44 40/14:21 42/9:10 43/6:7 43/6:9 43/6:12 43/6:13 43/6:35 12/4:43 V*/{
@@ -45,7 +45,8 @@ let H=null;const livre=()=>!X.peca||!X.peca(),noModo=m=>H&&H.st.modo===m,hq=()=>
  deserto:{n:'Lugar deserto',m:'Longe das aldeias',v:'6:35',r:'Aqui, "deserto" é lugar sem moradores, e não areia.',md:'hist',q:4},
  grama:{n:KJA?'Relva verde':'Grama verde',m:'Era primavera',v:'6:39',r:'João conta que a Páscoa estava perto (6:4). É a época em que os montes da Galileia ficam verdes e floridos.',md:'hist',q:1,de:[1.3,.55,1.7],pa:[.35,.45,-4]},
  grupos:{n:'Cem e cinquenta',m:'O povo em grupos',v:'6:40',r:'Em grego, Marcos usa a palavra de canteiros de horta: grupos arrumados, com caminhos no meio. O desenho tem 30 grupos de cem e 40 de cinquenta; o texto não dá essa conta.',md:'hist',q:1},
- partiu:{n:KJA?'Deu graças e partiu':'Abençoou e partiu',m:'Cinco pães e dois peixes',v:'6:41',r:'Jesus não é desenhado. Você vê a cena do lado em que ele estava.',md:'hist',q:2},
+ jesus:{n:'Jesus',m:'Quatro Evangelhos contam este sinal',v:'6:41',r:'A Bíblia não descreve o rosto nem a roupa de Jesus. A figura é imaginação, com trajes comuns de um judeu daquele tempo.',p:()=>[JP[0],alt(...JP)+2.0,JP[1]],on:(d,s)=>s||livre()&&noModo('hist')&&hq()>1.3&&hq()<2.4,md:'hist',q:1.45},
+ partiu:{n:KJA?'Deu graças e partiu':'Abençoou e partiu',m:'Cinco pães e dois peixes',v:'6:41',r:'Era costume dar graças antes de comer. Ele levantou os olhos ao céu, partiu os pães e deu aos discípulos.',md:'hist',q:1.6},
  quando:{n:'Quando aumentou?',m:'O texto não explica',r:'Nenhum dos quatro Evangelhos diz em que momento o pão aumentou. O desenho mostra os cestos enchendo, e isso é só um jeito de contar.',md:'hist',q:2,de:[.9,2.3,3.4],pa:[0,.1,-1.0]},
  doze:{n:'Os doze servem',m:KJA?'"Provede-lhes vós mesmos de comer"':'"Dai-lhes vós mesmos de comer"',v:'6:37',r:'Eles queriam mandar o povo embora (6:36). No fim, o pão passou pelas mãos deles. O texto não diz em que levaram o pão; o desenho usa cestos.',md:'hist',q:3},
  saciados:{n:'Todos comeram',m:'E ficaram satisfeitos',v:'6:42',r:'Não foi só um pedacinho para cada um, como Filipe tinha calculado (João 6:7).',md:'hist',q:4,de:[2.0,1.5,-7.2],pa:[.3,-.35,-12]},
@@ -64,7 +65,7 @@ const G_GE=['Cinquenta homens: cinco fileiras de dez.','Cem homens: dois grupos 
 const G_CO=['Tudo o que havia: cinco pães e dois peixes (6:38).','Duzentos denários comprariam uns 2.400 pães. Para tanta gente, ainda seria pouco (João 6:7).','E o que sobrou, depois que todos comeram: doze cestos (6:43).'];
 
 const X=B3.inicia({nevoa:[120,620],perto:.05,longe:1500,sombra:8}),{T,S,cam,ren,sol,hemi,tela,ale,graos,mat,malha,caixa,cil,inst,grupo,uv,junta,liga,loft}=X,V3=T.Vector3,CE=cenario(X),{passa,mancha,rui,R,semCor}=CE;
-let FG,h1,h2,h3,h4,w1,w2,w3,w4,jo;try{FG=figura(X);[h1,h2,h3,h4,w1,w2,w3,w4,jo]=await Promise.all(['povoh','povoh2','povoh3','povoh4','povom','povom2','povom3','povom4','pastor'].map(n=>FG.carrega(n+'.bin')))}catch(e){return}
+let FG,h1,h2,h3,h4,w1,w2,w3,w4,jo,fJ;try{FG=figura(X);[h1,h2,h3,h4,w1,w2,w3,w4,jo,fJ]=await Promise.all(['povoh','povoh2','povoh3','povoh4','povom','povom2','povom3','povom4','pastor','jesus'].map(n=>FG.carrega(n+'.bin')))}catch(e){return}
 const calmo=matchMedia('(prefers-reduced-motion:reduce)').matches,lin=(a,b,x)=>Math.min(1,Math.max(0,(x-a)/(b-a))),sua=(a,b,x)=>{const t=lin(a,b,x);return t*t*(3-2*t)},mi=(a,b,t)=>a+(b-a)*t,som=o=>{o.castShadow=o.receiveShadow=true;return o},nrm=a=>{const n=Math.hypot(...a);return a.map(v=>v/n)};
 const mV=mat({vertexColors:true,roughness:.92,envMapIntensity:.45,side:T.DoubleSide}),MN=[.62,0,-.75];
 
@@ -163,6 +164,19 @@ const poeDoze=(q,t)=>{const L=[],vis=q!==null;gCs.visible=vis;if(!vis){doze.dese
   const kx=x+Math.sin(ry)*.42,kz=z+Math.cos(ry)*.42,ky=y+.92*.92,no=volta_>=1?1:0,G=no?CEI[i]:[ESP[i][0]*.60,ESP[i][1]*.60-.0],m=no?0:sua(2.28,2.40,q);const bx=mi(G[0],kx,m),bz=mi(G[1],kz,m);poeCesto(i,bx,mi(alt(G[0],G[1])+.01,ky,m),bz,ry,ch,q<1.4?0:sua(1.4,1.7,q))}
  void fim;doze.desenha(L);CS.instanceMatrix.needsUpdate=PD_.instanceMatrix.needsUpdate=true};
 
+/* ---- Jesus: recebe o cesto, manda sentar, dá graças, parte o pão e entrega ---- */
+const JP=[-.98,.34],gJ=grupo('jesus'),bJ=FG.boneco(fJ,{escala:.97});gJ.add(bJ.g);bJ.todos.forEach(som);gJ.position.set(JP[0],alt(...JP),JP[1]);
+const PJb={pos:[0,-.012,0]},SGJ={mD:[-.075,1.10,.32],mE:[.075,1.10,.32],cD:[-1,-.5,-.2],cE:[1,-.5,-.2],dD:[.35,.12,1],dE:[-.35,.12,1],nD:[.75,.65,0],nE:[-.75,.65,0]},PRJ=[
+ [0,{...PJb,tronco:[.06,0,0],cabeca:[.20,.0,0],mD:[-.24,.98,.40],cD:[-1,-.5,-.2],dD:[.1,.0,1],nD:[.5,1,0],mE:[.24,.98,.40],cE:[1,-.5,-.2],dE:[-.1,.0,1],nE:[-.5,1,0]},2.24],
+ [.5,{...PJb,tronco:[.0,.05,0],cabeca:[.02,.05,0],mD:[-.40,1.18,.42],cD:[-1,-.6,0],dD:[-.35,-.05,1],nD:[.2,-1,0],mE:[.40,1.18,.42],cE:[1,-.6,0],dE:[.35,-.05,1],nE:[-.2,-1,0]},2.75],
+ [1.15,{...PJb,tronco:[.0,.05,0],cabeca:[.02,.05,0],mD:[-.42,1.16,.42],cD:[-1,-.6,0],dD:[-.35,-.05,1],nD:[.2,-1,0],mE:[.42,1.16,.42],cE:[1,-.6,0],dE:[.35,-.05,1],nE:[-.2,-1,0]},2.75],
+ [1.38,{...PJb,tronco:[.0,0,0],cabeca:[-.30,0,0],...SGJ},1.80],[1.52,{...PJb,tronco:[-.05,0,0],cabeca:[-.52,0,0],...SGJ,mD:[-.075,1.18,.33],mE:[.075,1.18,.33]},1.72],[1.66,{...PJb,tronco:[-.05,0,0],cabeca:[-.52,0,0],...SGJ,mD:[-.075,1.18,.33],mE:[.075,1.18,.33]},1.72],
+ [1.78,{...PJb,tronco:[.04,0,0],cabeca:[.22,0,0],...SGJ},1.72],[1.95,{...PJb,tronco:[.05,0,0],cabeca:[.22,0,0],...SGJ,mD:[-.17,1.08,.32],mE:[.17,1.08,.32]},1.75],[2.12,{...PJb,tronco:[.10,0,0],cabeca:[.12,0,0],mD:[-.24,1.0,.42],cD:[-1,-.5,-.2],dD:[.05,.0,1],nD:[.5,1,0],mE:[.24,1.0,.42],cE:[1,-.5,-.2],dE:[-.05,0,1],nE:[-.5,1,0]},2.05],
+ [2.5,{...PJb,tronco:[.02,0,0],cabeca:[.04,0,0],mD:[-.28,1.0,.36],cD:[-1,-.5,-.2],dD:[-.1,.0,1],nD:[.4,1,0],mE:[.28,1.0,.36],cE:[1,-.5,-.2],dE:[.1,0,1],nE:[-.4,1,0]},2.7],[2.9,{...PJb,cabeca:[.02,.05,0]},2.8],[4.5,{...PJb,cabeca:[.04,-.05,0]},2.7],[5,{...PJb,tronco:[.04,0,0],cabeca:[.14,.0,0],mE:[.30,1.02,.38],cE:[1,-.5,-.2],dE:[.05,.0,1],nE:[-.4,1,0]},2.55]];
+let qJ=-1;const poeJ=q=>{gJ.visible=q>=0;if(q<0)return;const k=Math.round(q*60)/60;if(k===qJ)return;qJ=k;let i=0;while(i<PRJ.length-2&&k>PRJ[i+1][0])i++;const [a,A,ya]=PRJ[i],[b,B,yb]=PRJ[i+1],t=sua(a,b,k);bJ.pose(FG.entre(A,B,t));gJ.rotation.y=mi(ya,yb,t)};
+/* a mão: lugar do pão que ele segura (l = -1 direita, 1 esquerda), no chão do mundo */
+const naMaoJ=(q,l)=>{const p=q<1.52?[.075,1.10,.32]:q<1.66?[.075,1.18,.33]:[.075,1.10,.32],k=sua(1.78,1.95,q),x=l*mi(.012,.12,k),y=(p[1]+.055+(q<1.66?.08*sua(1.38,1.52,q)*0:0))*.97,z=.44*.97,c=Math.cos(gJ.rotation.y),s=Math.sin(gJ.rotation.y);return[JP[0]+x*c+z*s,gJ.position.y+y,JP[1]-x*s+z*c]};
+
 /* ---- a conta: 2.400 pães, 200 moedas e doze cestos ---- */
 const gCt=grupo('denarios');{const g=(()=>{const a=new T.LatheGeometry([[.088,0],[.101,.018],[.075,.040],[.0005,.045]].map(p=>new T.Vector2(...p)),8);return crosta(a)})(),L=[];for(let k=0;k<10;k++)for(let j=0;j<12;j++)for(let i=0;i<20;i++)L.push([(i-9.5)*.212+R(-.006,.006),.012+k*.0465,-2.9+(j-5.5)*.212+R(-.006,.006),ale()*6,R(.97,1.02)]);const o=inst(g,mPao,L,gCt);o.receiveShadow=true;const cx_=som(malha(caixa(4.1,.40,2.4),mat({color:0x6b4522,roughness:1}),0,.21,-2.9,gCt));cx_.receiveShadow=false;const s=malha(new T.PlaneGeometry(4.9,3.2).rotateX(-PI/2),new T.MeshBasicMaterial({map:tSm,color:0x1d2a0c,transparent:true,opacity:.5,depthWrite:false}),0,.03,-2.9,gCt);passa(s);
  const mo=[];for(let i=0;i<20;i++)for(let k=0;k<10;k++)mo.push([.52+(i%5)*.034+R(-.002,.002),.036+k*.0032,-.62+(i/5|0)*.034+R(-.002,.002)]);const m=som(inst(cil(.0145,.0145,.003,16),mat({color:0xd9dbe0,metalness:.9,roughness:.32,envMapIntensity:1.3}),mo,gCt));m.userData.id='denarios'}
@@ -172,7 +186,7 @@ const brilho=CE.fumo(6,'#ffe2a0',{luz:true,fog:false});brilho.L.forEach(s=>{s.ma
 let luzK='';const cA=new T.Color(),cB=new T.Color(),mc=(a,b,t)=>'#'+cA.set(a).lerp(cB.set(b),t).getHexString();
 const luz=(k,n)=>{const c=k.toFixed(2)+n;if(c===luzK)return;luzK=c;const u=n?mi(.55,1,k):k;X.pintaCeu(mc('#e9efe8','#f5cf9d',u),mc('#6fb0e0','#8390bb',u));sol.color.set(mc('#fff0d6','#ffbf80',u));sol.intensity=mi(3.1,2.7,u);hemi.color.set(mc('#e6f0ff','#e6d5e6',u));hemi.groundColor.set('#8f9a58');hemi.intensity=.62;S.environmentIntensity=mi(.5,.44,u);X.mMo.color.set(mc('#ffffff','#f3cfae',u));lago.material.color.set(mc('#3f7f9c','#6d86a0',u))};
 
-const KH=[[0,[.02,1.50,1.75],[.42,.86,-.80]],[.55,[.2,3.6,6.5],[0,.2,-6]],[1,[1.5,8.6,8.5],[0,-1.4,-17]],[1.6,[.5,3.2,5.0],[0,.2,-4]],[2,[.12,1.28,1.72],[.02,.26,-.62]],[2.45,[.3,4.2,5.6],[0,.0,-5]],[3,[2.2,5.0,1.6],[-.3,-.7,-12.2]],[3.5,[1.4,10,6],[0,-2,-26]],[4,[0,19,14],[0,-6,-44]],[4.5,[0,5.5,7.5],[0,0,-6]],[5,[.35,2.15,2.75],[0,.42,-1.75]]];
+const KH=[[0,[1.55,1.60,2.2],[-.20,.98,-.35]],[.55,[.2,3.6,6.5],[0,.2,-6]],[1,[1.5,8.6,8.5],[0,-1.4,-17]],[1.42,[1.75,1.75,2.75],[-.45,1.02,-.45]],[1.6,[1.5,1.6,2.5],[-.40,.98,-.30]],[2,[1.4,1.66,2.3],[-.36,.86,-.28]],[2.3,[1.2,2.3,3.2],[-.3,.7,-1.2]],[2.6,[.3,4.2,5.6],[0,.0,-5]],[3,[2.2,5.0,1.6],[-.3,-.7,-12.2]],[3.5,[1.4,10,6],[0,-2,-26]],[4,[0,19,14],[0,-6,-44]],[4.5,[0,5.5,7.5],[0,0,-6]],[5,[1.5,2.15,3.0],[-.12,.72,-.75]]];
 const KG=[[0,[-4.8,3.4,-4.2],[-5.0,-.3,-14.4]],[1,[0,6.4,-.5],[0,-.7,-15]],[2,[0,44,22],[0,-6,-50]],[3,[0,36,16],[0,-6,-46]]];
 const KC_=[[0,[.10,1.15,1.35],[0,.05,-.05]],[1,[1.1,2.15,2.7],[.05,.15,-1.75]],[2,[.35,1.75,2.4],[0,.22,-1.1]]];
 H=historia(X,{inicio:'hist',modos:{
@@ -183,7 +197,7 @@ H=historia(X,{inicio:'hist',modos:{
   if(h)PO={n:NT,m:1,pe:1-sua(.35,.95,q),pao:sua(2.5,3.75,q)*1.02,com:sua(3.7,4.5,q)};else if(m==='gente')PO={n:q<.02?1:q<1.02?(q<.5?1:2):2+Math.round((NT-2)*sua(1.02,1.95,q)),m:q>2.2?1:0,pe:0,pao:0,com:0};else PO={n:NT,m:1,pe:0,pao:0,com:0};
   poePovo(true);poeDoze(h?q:m==='conta'&&q>1.5?5:null,t);if(m==='conta')doze.desenha([]);
   const u=gMe.userData;gMe.visible=h&&(q<.45||q>1.35);const se=q>1;u.p.visible=!se;u.s.visible=se;u.c.visible=!se;u.s.castShadow=q<2.5||q>4.6;gMe.position.set(se?1.55:MN[0],0,se?-.45:MN[2]);gMe.rotation.y=se?-1.0:-.42;
-  gPn.visible=m==='conta'||h&&q>1.25;const p=h?sua(1.62,2.0,q):0,ac=h?1-sua(2.35,2.75,q):1;gLp.visible=h?q<4.4:true;for(const a of MT){const g=.012+.075*p,x=a.l*Math.cos(a.r),z=-a.l*Math.sin(a.r);a.o.position.set(a.x+x*(p>0?g*.5:0),.030+.055*Math.sin(PI*lin(1.62,2.0,h?q:0)),a.z+z*(p>0?g*.5:0));a.o.rotation.set(0,a.r+(a.l>0?0:PI),0);a.o.scale.setScalar(1)}void ac;gPx.visible=h?q<4.4:true;
+  gPn.visible=m==='conta'||h&&q>1.25;const p=h?sua(2.12,2.42,q):0;poeJ(h?q:-1);gLp.visible=h?q<4.4:true;for(const a of MT){const g=.012+.075*p,x=a.l*Math.cos(a.r),z=-a.l*Math.sin(a.r);a.o.position.set(a.x+x*(p>0?g*.5:0),.030,a.z+z*(p>0?g*.5:0));a.o.rotation.set(0,a.r+(a.l>0?0:PI),0)}if(h&&q>1.36&&q<2.3)for(const a of MT.slice(-2)){const m=naMaoJ(q,a.l),k=sua(2.02,2.22,q),n=a.o.position.clone();a.o.position.set(mi(m[0],n.x,k),mi(m[1],n.y,k)+.12*Math.sin(PI*k),mi(m[2],n.z,k));a.o.rotation.set(0,mi(gJ.rotation.y,a.r,k)+(a.l>0?0:PI),0)}gPx.visible=h?q<4.4:true;
   gCt.visible=m==='conta'&&q>.05&&q<1.95;if(gCt.visible){const s=q<1?sua(.05,.75,q):1-sua(1.2,1.9,q);gCt.scale.set(1,Math.max(.01,s),1)}
   X.bri=h?sua(1.7,2.05,q)*(1-sua(2.5,3,q)):0;brilha(t)},
  foco(m,q){if(m==='gente')return q<.6?[-5,-.4,-14,8]:q<1.6?[0,-.5,-14,12]:[0,-3,-30,30];if(m==='conta')return[0,.2,-1.4,3.2];return q<.35?[.4,.6,-.8,2.2]:q>1.8&&q<2.3?[0,.3,-1.8,4.6]:q>4.75?[0,.6,-2,4.8]:q>3.6&&q<4.4?[0,-3,-20,24]:[0,-.5,-11,15]},

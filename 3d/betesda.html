@@ -5,11 +5,11 @@
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Literata:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="base.css?v=20261226085508">
-<script src="base.js?v=20261226085508"></script>
-<script src="figura.js?v=20261226085508"></script>
-<script src="historia.js?v=20261226085508"></script>
-<script src="cenario.js?v=20261226085508"></script>
+<link rel="stylesheet" href="base.css?v=20261226095619">
+<script src="base.js?v=20261226095619"></script>
+<script src="figura.js?v=20261226095619"></script>
+<script src="historia.js?v=20261226095619"></script>
+<script src="cenario.js?v=20261226095619"></script>
 <style>h1{max-width:200px}.emb h1{display:none}</style>
 </head><body>
 <main id="cena"><div id="aviso">Enchendo os dois tanques...</div></main>
@@ -17,7 +17,7 @@
 <script>
 if(window.THREE){(async()=>{
 /* Medidas em metros, as mesmas do tanque que aparece em jerusalem.html. Norte em -z, sul (e o Templo) em +z, oeste em -x; origem no meio da parede que separa os dois tanques. Água em y = AG, piso em y = PI_.
-   Dois modos: hist (q de 0 a 5) e como (0 a 3; no ponto 3 o chão aparece cortado em z = ZC). Jesus não é desenhado: a câmera fica do lado em que ele estava. */
+   Dois modos: hist (q de 0 a 5) e como (0 a 3; no ponto 3 o chão aparece cortado em z = ZC). Jesus é desenhado a pedido do Roger (26/12/2026): figura `jesus.bin`, sem auréola; o rosto e a roupa são imaginação. */
 const PI=Math.PI,VERSOS=/*V 43 5:2 5:3 5:4 5:5 5:6 5:7 5:8 5:9 5:10 5:14 5:17 16/3:1 V*/{
  "5:2": "E há em Jerusalém à [porta] das ovelhas um tanque, que em hebraico se chama Betesda, que tem cinco entradas cobertas.",
  "5:3": "Nestes jazia grande multidão de enfermos, cegos, mancos, [e de corpo] ressecado, aguardando o movimento da água.",
@@ -41,8 +41,9 @@ let H=null;const livre=()=>!X.peca||!X.peca(),noModo=m=>H&&H.st.modo===m,hq=()=>
  multidao:{n:'A multidão',m:KJA?'Cegos, mancos e paralíticos':'Doentes, cegos e mancos',v:'5:3',r:'O desenho põe umas sessenta pessoas. O texto diz só que eram muitas.',md:'hist',q:1},
  anjo:{n:'O anjo e a água',m:'Um trecho que falta nas cópias mais antigas',v:'5:4',r:'O fim do versículo 3 e o versículo 4 não estão nos manuscritos mais antigos de João. Muitas Bíblias trazem o trecho entre colchetes ou no rodapé. O que o povo esperava aparece de qualquer jeito, na fala do homem (5:7).',md:'hist',q:2,de:[-28.2,3.2,14.6],pa:[-15.5,-1.1,10]},
  homem:{n:'O homem',m:'Doente havia 38 anos',v:'5:5',r:'O texto não diz qual era a doença, a idade nem o nome dele.',p:()=>HO.p?[HO.p[0],HO.p[1],HO.p[2]]:[0,-99,0],on:(d,s)=>s||livre()&&noModo('hist')&&hq()>1.6,md:'hist',q:2},
+ jesus:{n:'Jesus',m:'Ele viu aquele homem',v:'5:6',r:'A Bíblia não descreve o rosto nem a roupa de Jesus. A figura é imaginação, com trajes comuns de um judeu daquele tempo. Depois da cura ele saiu dali, porque havia muita gente (5:13).',p:()=>[JS.x,PI_+2.1,JS.z],on:(d,s)=>s||livre()&&noModo('hist')&&hq()>1.8&&hq()<3.7,md:'hist',q:1.95},
  ninguem:{n:'"Não tenho '+(KJA?'ninguém':'homem algum')+'"',m:'A resposta dele',v:'5:7',r:'Jesus perguntou se ele queria sarar. Ele respondeu explicando por que nunca conseguia.',md:'hist',q:2.3,de:[-35.9,2.35,10.6],pa:[-24,.0,9.2]},
- levanta:{n:KJA?'"Levanta-te"':'"Levanta-te"',m:'Sem entrar na água',v:'5:8',r:'Jesus não é desenhado. Você vê a cena do lado em que ele estava.',md:'hist',q:3},
+ levanta:{n:KJA?'"Levanta-te"':'"Levanta-te"',m:'Sem entrar na água',v:'5:8',r:'O homem não desceu no tanque. Bastou a palavra de Jesus.',md:'hist',q:3},
  leito:{n:'O leito',m:'Uma esteira que dá para enrolar',v:'5:9',r:'A palavra é a mesma da maca de Marcos 2: a cama simples de gente pobre. A forma é do desenho.',md:'hist',q:4},
  sabado:{n:'Era sábado',m:'A reclamação',v:'5:10',r:'Os líderes viram um homem carregando peso no dia de descanso. Não perguntaram pela cura de 38 anos, e sim por quem tinha mandado.',md:'hist',q:5},
  pai:{n:'"Meu Pai até agora trabalha"',m:'A resposta de Jesus',v:'5:17',r:'É por causa desta cura que começa a discussão mais longa sobre quem é Jesus em João (5:16-47).',md:'hist',q:5},
@@ -54,7 +55,7 @@ const GUIA=['Em Jerusalém havia um tanque com cinco '+PV+' (5:2). Leve a barra 
 const G_CO=['Dois tanques, um ao lado do outro, com uma parede no meio.','Conte as '+PV+': quatro em volta e a quinta sobre a parede do meio.','No tanque do sul, a escada larga descia para dentro da água.','O chão cortado: no ponto mais fundo, cerca de 13 metros.'];
 
 const X=B3.inicia({nevoa:[120,620],perto:.06,longe:1500,sombra:12}),{T,S,cam,ren,sol,hemi,tela,ale,graos,mat,malha,caixa,cil,inst,grupo,uv,junta,liga}=X,V3=T.Vector3,CE=cenario(X),{passa,mancha,rui,R}=CE,PI_=.25,AG=-1.15,ZC=22;
-let FG,h1,h2,h3,h4,w1,w2,w3,w4;try{FG=figura(X);[h1,h2,h3,h4,w1,w2,w3,w4]=await Promise.all(['povoh','povoh2','povoh3','povoh4','povom','povom2','povom3','povom4'].map(n=>FG.carrega(n+'.bin')))}catch(e){return}
+let FG,h1,h2,h3,h4,w1,w2,w3,w4,fJ;try{FG=figura(X);[h1,h2,h3,h4,w1,w2,w3,w4,fJ]=await Promise.all(['povoh','povoh2','povoh3','povoh4','povom','povom2','povom3','povom4','jesus'].map(n=>FG.carrega(n+'.bin')))}catch(e){return}
 const calmo=matchMedia('(prefers-reduced-motion:reduce)').matches,lin=(a,b,x)=>Math.min(1,Math.max(0,(x-a)/(b-a))),sua=(a,b,x)=>{const t=lin(a,b,x);return t*t*(3-2*t)},mi=(a,b,t)=>a+(b-a)*t,som=o=>{o.castShadow=o.receiveShadow=true;return o};
 const mV=mat({vertexColors:true,roughness:.92,envMapIntensity:.45,side:T.DoubleSide}),mH=mat({vertexColors:true,roughness:.86,envMapIntensity:.5,side:T.DoubleSide});
 const uZ={value:1e3},corta=m=>{m.onBeforeCompile=s=>{s.uniforms.uZ=uZ;s.vertexShader='varying float vZq;\n'+s.vertexShader.replace('#include <project_vertex>','#include <project_vertex>\n{vec4 q=vec4(transformed,1.);\n#ifdef USE_INSTANCING\nq=instanceMatrix*q;\n#endif\nvZq=(modelMatrix*q).z;}');s.fragmentShader='varying float vZq;uniform float uZ;\n'+s.fragmentShader.replace('#include <clipping_planes_fragment>','#include <clipping_planes_fragment>\nif(vZq>uZ)discard;')};return m};
@@ -116,9 +117,9 @@ const tE=tela(256,128,(g,w,h)=>{g.fillStyle='#c9a76a';g.fillRect(0,0,w,h);for(le
 const TH={tunica:'#c79a6a',tunicap:'#6d5a48',veu:'#d8c59c'},EH=.91,bo=FG.boneco(h1,{escala:EH,sem:['tunicap'],mat:undefined}),gHo=grupo('homem',gG);gHo.add(bo.g);bo.todos.forEach(m=>{const t=TH[m.name];if(t){m.material=m.material.clone();m.material.color.set(t)}som(m)});
 const P_=[/* deitado, meio erguido no cotovelo, sentado, de cócoras, de pé */
  {pos:[0,-.745,0],gira:[-1.30,0,0],tronco:[.10,0,0],cabeca:[.40,-.25,0],pD:[-.13,.10,.80],pE:[.13,.10,.82],jD:[-.2,1,0],jE:[.2,1,0],qD:[-.7,0,0],qE:[-.7,0,0],mD:[-.36,.10,-.30],mE:[.26,.36,.10],cD:[-1,0,-.4],cE:[1,.1,-.3],dD:[-.2,0,1],dE:[-.4,0,1],nD:[0,-1,0],nE:[0,-1,0]},
- {pos:[0,-.70,0],gira:[-.38,0,0],tronco:[.16,0,0],cabeca:[.05,-.25,0],pD:[-.13,.10,.66],pE:[.13,.10,.52],jD:[-.25,1,.1],jE:[.25,1,.1],mD:[-.34,.12,-.24],mE:[.20,.52,.40],cD:[-1,.1,-.5],cE:[1,-.2,-.2],dD:[-.1,0,1],dE:[-.3,-.1,1],nD:[0,-1,0],nE:[0,-1,0]},
- {pos:[0,-.42,.16],gira:[.22,0,0],tronco:[.30,0,0],cabeca:[-.25,0,0],pD:[-.15,.085,.34],pE:[.15,.10,.10],jD:[-.35,.4,1],jE:[.35,.2,1],qE:[.4,0,0],mD:[-.30,.55,.52],mE:[.30,.52,.44],cD:[-1,0,-.4],cE:[1,0,-.4],dD:[.1,-.3,1],dE:[-.1,-.3,1],nD:[0,-1,0],nE:[0,-1,0]},
- {pos:[0,-.012,.22],gira:[0,0,0],tronco:[.02,0,0],cabeca:[-.12,0,0],pD:[-.12,.085,.30],pE:[.12,.085,.16],jD:[-.1,.1,1],jE:[.1,.1,1],mD:[-.40,1.05,.34],mE:[.40,1.05,.34],cD:[-1,-.6,-.2],cE:[1,-.6,-.2],dD:[.2,.4,1],dE:[-.2,.4,1],nD:[.4,1,0],nE:[-.4,1,0]}];
+ {pos:[0,-.70,0],gira:[-.38,0,0],tronco:[.16,0,0],cabeca:[.0,.35,0],pD:[-.13,.10,.66],pE:[.13,.10,.52],jD:[-.25,1,.1],jE:[.25,1,.1],mD:[-.34,.12,-.24],mE:[.20,.52,.40],cD:[-1,.1,-.5],cE:[1,-.2,-.2],dD:[-.1,0,1],dE:[-.3,-.1,1],nD:[0,-1,0],nE:[0,-1,0]},
+ {pos:[0,-.42,.16],gira:[.22,0,0],tronco:[.30,0,0],cabeca:[-.28,.42,0],pD:[-.15,.085,.34],pE:[.15,.10,.10],jD:[-.35,.4,1],jE:[.35,.2,1],qE:[.4,0,0],mD:[-.30,.55,.52],mE:[.30,.52,.44],cD:[-1,0,-.4],cE:[1,0,-.4],dD:[.1,-.3,1],dE:[-.1,-.3,1],nD:[0,-1,0],nE:[0,-1,0]},
+ {pos:[0,-.012,.22],gira:[0,0,0],tronco:[.02,.10,0],cabeca:[-.06,.50,0],pD:[-.12,.085,.30],pE:[.12,.085,.16],jD:[-.1,.1,1],jE:[.1,.1,1],mD:[-.40,1.05,.34],mE:[.40,1.05,.34],cD:[-1,-.6,-.2],cE:[1,-.6,-.2],dD:[.2,.4,1],dE:[-.2,.4,1],nD:[.4,1,0],nE:[-.4,1,0]}];
 const est1=som(malha(gEs,mEs,0,0,0,gG)),rolo=junta([[cil(.105,.105,.86,16),'#c9a76a',[0,0,0],[0,0,PI/2]],[new T.TorusGeometry(.107,.012,6,18),'#7a4f28',[-.24,0,0],[0,PI/2,0]],[new T.TorusGeometry(.107,.012,6,18),'#7a4f28',[.24,0,0],[0,PI/2,0]],[cil(.075,.075,.875,14),'#a5823f',[0,0,0],[0,0,PI/2]]]),ro=som(malha(rolo,mV,0,0,0,gG));
 const NQ=8,leva=[...Array(NQ)].map((_,j)=>{const f=j/NQ*2*PI,r=rolo.clone();r.rotateY(PI/2+.12);r.translate(-.235*EH,1.535*EH,.06);return assa(X,FG,h1,{pose:{pos:[0,-.012+.014*Math.cos(2*f),0],tronco:[.04,.03*Math.sin(f),.02],cabeca:[-.02,.12,.06],...pesQueAndam(f,1,.17),mD:[-.26,1.50,.34],cD:[-1,-.5,.3],dD:[.3,.9,.2],nD:[.6,.2,-1],mE:[.42,.87,.06+.16*Math.cos(f)]},tinta:TH,sem:['tunicap'],olhos:2,corta:sobManto,escala:EH,mais:[r]})}),anH=som(malha(leva[0],mH,0,0,0,grupo('homem',gG))),HO={p:null};
 /* quem desce antes, e os dois que reclamam no sábado */
@@ -131,17 +132,24 @@ const poeH=q=>{/* a esteira fica no lugar até ele se levantar */const [x,z]=OND
  /* outro desce antes, quando a água se mexe */
  const d=lin(1.7,2.35,q);dsc.visible=q>1.55&&q<2.9;if(dsc.visible){const xx=mi(-30.2,-20.2,d),zz=mi(7.6,9.6,d);dsc.position.set(xx,yDeg(xx),zz);dsc.rotation.y=PI/2-.15;dsc.geometry=desce[qd(d*10)]}
  fa.forEach((o,i)=>{const k=lin(4.25,4.75,q);o.visible=q>4.2;const fim=[[-33.55,38.6],[-34.95,38.9]][i],c=LC.at(-1)-3.4,p=noCam(c);o.position.set(mi(i?-36.4:-32.4,fim[0],k),PI_,mi(43.6,fim[1]-.35,k));o.rotation.y=Math.atan2(p[0]-o.position.x,p[1]-o.position.z)})};
+/* Jesus vem pela ala, para junto do homem e, depois da cura, vai embora pelo mesmo caminho (5:13) */
+const gJ=grupo('jesus',gG),bJ=FG.boneco(fJ,{escala:.97}),JS={x:0,z:0,k:''};gJ.add(bJ.g);bJ.todos.forEach(som);
+const CJ=[[-34.15,-20],[-34.15,-3],[-34.1,6.4],[-33.4,7.7],[-31.75,7.85]],LJ=[0];for(let i=1;i<CJ.length;i++)LJ.push(LJ[i-1]+Math.hypot(CJ[i][0]-CJ[i-1][0],CJ[i][1]-CJ[i-1][1]));const FJ=LJ.at(-1),noCJ=s=>{s=Math.min(FJ-1e-3,Math.max(0,s));let i=0;while(i<CJ.length-2&&LJ[i+1]<s)i++;const k=(s-LJ[i])/(LJ[i+1]-LJ[i]),a=CJ[i],b=CJ[i+1];return[mi(a[0],b[0],k),mi(a[1],b[1],k),Math.atan2(b[0]-a[0],b[1]-a[1])]};
+const pzJ=[{pos:[0,-.012,0],tronco:[.10,0,0],cabeca:[.26,0,0],mE:[.30,1.02,.40],cE:[1,-.5,-.2],dE:[-.05,.05,1],nE:[-.3,1,0]},{pos:[0,-.012,0],tronco:[.03,0,0],cabeca:[.16,0,0],mE:[.30,1.20,.44],cE:[1,-.4,-.1],dE:[-.05,.35,1],nE:[-.3,1,0]},{pos:[0,-.012,0],cabeca:[.02,0,0]}];
+const poeJ=q=>{const vem=lin(.95,1.75,q),vai=lin(3.72,4.45,q);gJ.visible=q<4.44;if(!gJ.visible)return;const s=q<2?mi(LJ[1],FJ,vem):mi(FJ,0,vai),c=noCJ(s),and=q<2?vem>0&&vem<1:vai>0,fim=Math.atan2(ONDE[0]-c[0],ONDE[1]-c[1]),ch=q<2?sua(.93,1,vem):0;let y=q<2?c[2]:q<3.6?fim:c[2]+PI;if(q<2)y=c[2]+((fim-c[2]+3*PI)%(2*PI)-PI)*ch;if(q>=3.6&&q<3.74)y=fim+((c[2]+PI-fim+3*PI)%(2*PI)-PI)*sua(3.6,3.74,q);JS.x=c[0];JS.z=c[1];gJ.position.set(c[0],PI_,c[1]);gJ.rotation.y=y;
+ const k=[and&&ch<1?'a'+(s*20|0):'p',Math.round(Math.min(3.6,q)*50)].join();if(k===JS.k)return;JS.k=k;if(and&&ch<1){const f=s/.62*PI;bJ.pose({pos:[0,-.012+.012*Math.cos(2*f),0],tronco:[.04,.04*Math.sin(f),0],...pesQueAndam(f,1,.16),mD:[-.40,.90,.05-.13*Math.cos(f)],mE:[.40,.90,.05+.13*Math.cos(f)]});return}
+ const L=[[1.7,2],[1.95,0],[2.4,0],[2.62,1],[3.1,1],[3.5,2]];let i=0;while(i<L.length-2&&q>L[i+1][0])i++;bJ.pose(FG.entre(pzJ[L[i][1]],pzJ[L[i+1][1]],sua(L[i][0],L[i+1][0],q)))};
 const agita=(q,t)=>{const k=sua(1.5,1.8,q)*(1-sua(2.5,2.9,q));anel.forEach((o,i)=>{const u=((calmo?.35:t*.32)+i/4)%1;o.visible=k>.01;o.scale.setScalar(.4+5.2*u);o.material.opacity=.55*k*(1-u)*Math.min(1,u*6)});for(let i=0;i<10;i++){const u=((calmo?.4:t*.8)+i/10)%1,a=i*2.4;esp.poe(i,ONX+Math.cos(a)*.7*u,AG+.05+.22*Math.sin(PI*u),ONZ+Math.sin(a)*.7*u,.5+.5*u,.42*k*Math.sin(PI*u))}};
 
 /* ---- luz ---- */
 let luzK='';const luz=n=>{const k=''+n;if(k===luzK)return;luzK=k;X.pintaCeu(n?'#f1c39a':'#e7ede6',n?'#7780b2':'#73b0de');sol.color.set(n?'#ffc58c':'#fff1d8');sol.intensity=n?2.8:3.2;hemi.color.set(n?'#e2cfe4':'#e8f1ff');hemi.groundColor.set('#cbb387');hemi.intensity=n?.72:.85;S.environmentIntensity=n?.46:.56};
 
-const [MX,MZ]=ONDE,KH=[[0,[-25.2,4.2,46.0],[-28.4,.9,18]],[.6,[-32.2,2.4,27],[-30,.8,10]],[1,[-36.4,2.0,20.0],[-31.9,.75,8.5]],[2,[MX+3.0,1.75,MZ+2.7],[MX+.4,.62,MZ-.5]],[2.6,[MX+3.1,1.55,MZ+2.5],[MX+.3,.75,MZ-.2]],[3,[MX+3.5,1.62,MZ+2.6],[MX+.1,1.05,MZ-.1]],[3.6,[MX+3.3,1.66,MZ+1.5],[MX+.0,1.0,MZ-.1]],[4,[-35.6,2.0,25.0],[-33.9,1.25,17.4]],[4.5,[-36.6,2.0,28.6],[-33.6,1.3,30.6]],[5,[-36.7,2.1,30.4],[-33.6,1.75,36.4]]];
+const [MX,MZ]=ONDE,KH=[[0,[-25.2,4.2,46.0],[-28.4,.9,18]],[.6,[-32.2,2.4,27],[-30,.8,10]],[1,[-36.4,2.0,20.0],[-31.9,.75,8.5]],[2,[MX+3.0,1.75,MZ+3.0],[MX+.62,1.02,MZ-.72]],[2.6,[MX+3.1,1.6,MZ+3.0],[MX+.62,1.08,MZ-.62]],[3,[MX+3.2,1.62,MZ+3.2],[MX+.55,1.28,MZ-.55]],[3.6,[MX+2.9,1.66,MZ+3.3],[MX+.45,1.24,MZ-.6]],[3.76,[-33.1,1.85,15.8],[-33.3,1.15,10.4]],[4,[-35.6,2.0,25.0],[-33.9,1.25,17.4]],[4.5,[-36.6,2.0,28.6],[-33.6,1.3,30.6]],[5,[-36.7,2.1,30.4],[-33.6,1.75,36.4]]];
 const KC=[[0,[-64,46,92],[0,-3,2]],[1,[-20,84,66],[0,-2,-1]],[2,[-13,9.5,37],[-22.5,-1.5,20.5]],[3,[1,.6,63],[1.5,-5.4,22]]];
 H=historia(X,{inicio:'hist',modos:{
  hist:{t:'A cura',barra:'Junto ao tanque',nomes:['O tanque','A espera','38 anos','De pé',KJA?'Ele andou':'Ele andou','É sábado'],guia:GUIA,kc:KH,vel:[.16,.17,.13,.14,.15],passo:.36,voo:1900,largo:.92},
  como:{t:'Como era',barra:'Por fora e por dentro',nomes:['Dois tanques','Cinco '+(KJA?'pavilhões':'entradas'),'Os degraus','A fundura'],guia:G_CO,kc:KC,passo:.45,voo:1900,largo:1.1}},
- poe(m,q){const h=m==='hist',t=H.st.relogio,c=!h&&q>2.55;luz(H.st.noite);uZ.value=c?ZC:1e3;gC.visible=c;TELH.forEach((o,i)=>{const k=!h&&q<2?sua(.35+i*.10,.55+i*.10,q)*(1-sua(1.4,1.8,q)):0;o.material.emissiveIntensity=.42*k});povo.desenha(c?GT.filter(p=>p.z<ZC-1):GT);poeH(h?q:2);if(!h){dsc.visible=false;fa.forEach(o=>{o.visible=false})}agita(h?q:0,t)},
+ poe(m,q){const h=m==='hist',t=H.st.relogio,c=!h&&q>2.55;luz(H.st.noite);uZ.value=c?ZC:1e3;gC.visible=c;TELH.forEach((o,i)=>{const k=!h&&q<2?sua(.35+i*.10,.55+i*.10,q)*(1-sua(1.4,1.8,q)):0;o.material.emissiveIntensity=.42*k});povo.desenha(c?GT.filter(p=>p.z<ZC-1):GT);poeH(h?q:2);poeJ(h?q:9);if(!h){dsc.visible=false;fa.forEach(o=>{o.visible=false})}agita(h?q:0,t)},
  foco(m,q){if(m==='como')return q<1.5?[0,0,0,62]:q<2.5?[-22,0,22,20]:[0,-2,12,42];return q<.5?[-14,0,26,30]:q>3.7?[-34,.6,mi(12,34,lin(3.7,5,q)),9]:[MX+1.6,.4,MZ+.5,8]},
  sol:{dia:[1,1,1],noite:[1,1,1]},solDir:(m,q,n)=>m==='como'?q>2.5?[.4,.8,.8]:[.7,1.05,.62]:n?[.95,.62,.30]:[.86,.86,.30],chao:(x,z)=>H&&H.st.modo==='como'?H.v.como>2.5?-13:PI_:PI_+.2,ver:'Ver a história',
  anima(dt){X.tq=(X.tq||0)+dt;if(calmo||X.tq<.04)return 0;X.tq=0;const t=H.st.relogio;mW.bumpMap.offset.set(t*.010,t*.016);if(H.st.modo==='hist'){agita(hq(),t)}return 3}});
