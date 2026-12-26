@@ -28,6 +28,7 @@ async def main(alvo,quando,quem,saida):
         async def novo(w=390,h=844):
             D=dados.rico(hoje,L0,12)
             if hoje>'2027':D['r27']=True
+            if os.environ.get('TR'):D['prof']['tr']=os.environ['TR']  # TR=kja: o app na King James
             a=Aparelho(nav,dados.semente(Banco(REG),hoje),dict(conta),escala=1,w=w,h=h);await a.liga(quando,D,{'cig-acc':json.dumps({'e':'teste@gmail.com','at':1}),'cig-cloud-no':'1','cig-cloud-ask':'1','cig-an-periodo-de-teste-'+hoje:'1','cig-msg-'+hoje:'1','cig-ou-sil':'1','cig-cloud':'1'},espera=6);await a.limpa();return a
         async def vai(a,cam):
             """repete o caminho; devolve o que apareceu depois do último toque"""

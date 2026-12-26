@@ -2,6 +2,17 @@
 
 Registro das mudanças já publicadas, por data. O guia de trabalho fica em `CLAUDE.md`; aqui fica o que já foi feito, para consulta. Cada nova publicação com mudança visível acrescenta uma entrada aqui e um item em `NOVIDADES` no index.html.
 
+## Atualização de 26/12/2026 (teste geral e ensaio da virada), sem mudança no Firestore
+
+- **Pedido do Roger:** ensaiar a virada e testar o app inteiro, botão por botão, corrigindo o que aparecesse.
+- **Corrigido, cadastro pedido de novo:** no celular sem espaço, que guarda as marcas pequenas e não os dados (`cig-v1`), `gateNext` pedia o cadastro a cada abertura, porque só buscava o backup se ele ainda não estivesse ligado. Agora busca sempre que não há dados e a conta está conectada. O backup nunca foi apagado nem sobrescrito nesse caso.
+- **Corrigido, Salmo 119 e Cantares:** `clean` tirava só os colchetes, e o nome da letra ("Nun: Tua palavra é lâmpada...") ou de quem fala ("Ela: Beije-me...") aparecia colado ao versículo citado sozinho (versículo de vida, cards, pesquisa, temas, versículo de apoio). Agora sai na citação (`semLetra`) e continua na leitura do capítulo. Palavra suprida, como "Dizendo:", fica. Quem já tinha salvado um versículo de vida do Salmo 119 é acertado em `lifeTr`. Nenhum arquivo das Bíblias mudou.
+- **Corrigido, aviso vencido:** sem vídeo publicado, as telas Palavra da semana e Recomendações continuariam dizendo "chega em 1º de janeiro" depois da data. A partir de 1º/1/2027 dizem "em breve".
+- **Corrigido, privacidade:** Carta para mim e data de nascimento diziam "só você vê", o que não é exato, porque o backup não é criptografado. Agora dizem quem não vê: o painel do líder e as outras pessoas.
+- **Corrigido, visual:** o nome Automático, em Configurações › Aparência, encostava na borda em celular de 320 px.
+- **Testado:** virada (18 conferências) e volta de quem só abre depois (2, 5 e 20/1, 15/3, 20/12 e 2028); 38 anos de uso simulados (sequência, vidas e XP contra um modelo independente, sem diferença); robô com 816 toques, um em cada botão, recarregando o app a cada um: em julho, no painel do Roger, em 1º/1 e na KJA; uso contínuo com 7.700 toques seguidos em doze situações; as 365 leituras nas duas traduções, versículo por versículo; 29 telas em quatro datas, dois tamanhos e dois temas; motor do Safari (41 telas); navegadores de 2023; deitado, tablet, computador e 280 px; as páginas em 3D e os 41 personagens.
+- **Testes novos:** `passeio.py`, `ano.py`, `secreto.py`, `volta.py`, `letra119.py`, `temas.js` e `videos_teste.py` (vídeos de mentira, que voltam a dar serviço a `p6.py`, `p8.py`, `cont.py`, `cota.py` e `letra.py`). Novidade `n20261226p`.
+
 ## Atualização de 26/12/2026 (rolagem do primeiro acesso e aspas dos versículos), sem mudança no Firestore
 
 - **Primeiro acesso travado** (dois usuários avisaram o Roger): a janela de cadastro ficou mais alta que a tela com os campos novos (gênero em 20/12, data de nascimento em 25/12) e só rolava com o teclado aberto. Medido: o botão Começar ficava fora da tela em todos os tamanhos testados, de 320 x 568 a 430 x 932.

@@ -2,6 +2,7 @@
 O app roda sem nenhuma alteração: só os endereços do Google (Firebase e fontes) são respondidos daqui."""
 import asyncio,json,base64,datetime,copy,re,os,time
 from playwright.async_api import async_playwright
+import videos_teste
 AQUI=os.path.dirname(os.path.abspath(__file__));RAIZ=os.environ.get('RAIZ') or os.path.abspath(AQUI+'/../..');FORA=os.environ.get('FORA','/tmp/t');os.makedirs(FORA,exist_ok=True)
 PORTA=int(os.environ.get('PORTA','8131'));U=f'http://localhost:{PORTA}/index.html'
 def _b64(f):
@@ -88,8 +89,9 @@ class Aparelho:
         if 'firebase-auth.js' in u:return await r.fulfill(content_type='text/javascript',headers={'Access-Control-Allow-Origin':'*'},body=FB_AUTH)
         if 'firebase-firestore.js' in u:return await r.fulfill(content_type='text/javascript',headers={'Access-Control-Allow-Origin':'*'},body=FB_FS)
         if s.versao and '/version.json' in u:return await r.fulfill(json={'v':s.versao})  # versão nova no site: o app recarrega sozinho
+        if videos_teste.arquivo(u):return await r.fulfill(path=videos_teste.arquivo(u))
         if s.gancho and 'localhost' in u and '/index.html' in u:
-            q=await r.fetch();t=(await q.text()).replace("const APP_V='","window.__X=__c=>eval(__c);const APP_V='",1);return await r.fulfill(response=q,body=t)
+            q=await r.fetch();t=videos_teste.poe((await q.text()).replace("const APP_V='","window.__X=__c=>eval(__c);const APP_V='",1));return await r.fulfill(response=q,body=t)
         if 'localhost' in u or u.startswith(('data:','blob:')):
             return await r.continue_()
         if 'fonts.gstatic' not in u:s.faltou.append(u[:120])

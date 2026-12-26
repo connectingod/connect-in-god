@@ -2,7 +2,7 @@
 from base import *;import dados,sys
 from collections import Counter,defaultdict
 AUD=open(AQUI+'/auditor.js').read();CON=open(AQUI+'/contraste.js').read()
-TELAS=['hoje','plano','conq','jejum','perfil','mais','livros','est','rec','pulpito','busca','grifos','ilus','ler','notas','obj','pvl','cartas','vsal','rtano','lembrete','cfg','nov','sug','priv','adm','admsg','adpo']
+TELAS=['hoje','plano','conq','jejum','perfil','mais','livros','est','rec','pulpito','busca','grifos','ilus','ler','notas','obj','pvl','cartas','vsal','rtano','sec','lembrete','cfg','nov','sug','priv','adm','admsg','adpo']
 async def telas(nav,quando,D,w,tema,conta,saida):
     b=Banco();a=Aparelho(nav,b,conta,w=w,h=844 if w>350 else 568,tema=tema,escala=1);await a.liga(quando,D,{'cig-acc':json.dumps({'e':conta['email'],'at':1})})
     await a.limpa();cab=f"{quando[:10]} {w}px {tema}"
