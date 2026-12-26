@@ -975,7 +975,7 @@ html.blq-on,html.blq-on body{overflow:hidden}
     </div>
     <h3 class="ph-h">Leitura</h3>
     <div class="card cfg-g">
-      <div class="cfg-r"><div class="cfg-h"><i class="ci" style="--ic:#ff6a45"><svg viewBox="0 0 24 24"><path d="M12 6.5C10 5 7 4.5 4 5v13.5c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5V5c-3-.5-6 0-8 1.5zM12 6.5V20"/></svg></i><div><b>Tradução da Bíblia</b><small>Vale para a leitura, a pesquisa, o versículo do dia e as ilustrações.</small></div></div><div class="trsel" id="trsel-cfg" role="group" aria-label="Tradução da Bíblia"><button data-tr="blivre">Bíblia Livre</button><button data-tr="kja">King James (KJA)</button></div><details class="kcr-d"><summary>Direitos de uso da KJA</summary><p class="lbl kcr">Uso do texto da Bíblia King James Atualizada (c) Copyright desde 1999, sob permissão contratual da Sociedade Bíblica Ibero-Americana &amp; Abba Press - www.bibliakingjames.com.br e www.abbapress.com.br</p></details></div>
+      <div class="cfg-r"><div class="cfg-h"><i class="ci" style="--ic:#ff6a45"><svg viewBox="0 0 24 24"><path d="M12 6.5C10 5 7 4.5 4 5v13.5c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5V5c-3-.5-6 0-8 1.5zM12 6.5V20"/></svg></i><div><b>Tradução da Bíblia</b><small>Vale para a leitura, a pesquisa, o versículo do dia e as ilustrações.</small><small id="bb-of"></small></div></div><div class="trsel" id="trsel-cfg" role="group" aria-label="Tradução da Bíblia"><button data-tr="blivre">Bíblia Livre</button><button data-tr="kja">King James (KJA)</button></div><details class="kcr-d"><summary>Direitos de uso da KJA</summary><p class="lbl kcr">Uso do texto da Bíblia King James Atualizada (c) Copyright desde 1999, sob permissão contratual da Sociedade Bíblica Ibero-Americana &amp; Abba Press - www.bibliakingjames.com.br e www.abbapress.com.br</p></details></div>
       <div class="cfg-r" id="vz-card" hidden><button type="button" class="cfg-h vz-hd" id="vz-hd" aria-expanded="false" aria-controls="vz-bx"><i class="ci" style="--ic:#9b6bff"><svg viewBox="0 0 24 24"><path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3zM5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg></i><div><b>Voz do narrador</b><small id="vz-cur">Quem lê a Bíblia em "Ouvir"</small></div><svg class="vz-ch" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div id="vz-bx" hidden><p class="vz-ex">Quem lê a Bíblia em "Ouvir". Toque em Testar para ouvir cada voz.</p><div class="vz-l" id="vz-l" role="radiogroup" aria-label="Voz do narrador"></div><details class="vz-hp" id="vz-hp"><summary><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.3a2.5 2.5 0 0 1 4.8.9c0 1.7-2.4 2-2.4 3.6M12 17h.01"/></svg><span id="vz-hs">Não achou a voz que queria?</span></summary><div id="vz-ajuda"></div></details></div></div>
       <div class="cfg-r"><div class="cfg-h"><i class="ci ci-t" style="--ic:#2fbf87">Aa</i><div><b>Tamanho da letra</b><small>Para o texto bíblico da leitura.</small></div><div class="cfg-st"><button id="fs-m" aria-label="Diminuir letra">A−</button><button id="fs-p" aria-label="Aumentar letra">A+</button></div></div><p id="fs-prev" class="cfg-fsp">No princípio criou Deus os céus e a terra.</p></div>
     </div>
@@ -5483,7 +5483,7 @@ function temaAp(){const t=temaCur(),r=document.documentElement;if(t==='auto')del
 function temaSet(t){if(t===temaCur())return;S.prof={...S.prof,tema:t};save('perfil',300);temaAp();toast(t==='auto'?'Aparência: automática':t==='light'?'Modo claro ligado':'Modo escuro ligado')}
 document.addEventListener('click',e=>{const b=e.target.closest('#tema-sel [data-tema]');if(b)temaSet(b.dataset.tema)});
 function trSel(){if(typeof ouBtn==='function')ouBtn();document.querySelectorAll('#trsel button,#trsel-cfg button,#trsel-bu button').forEach(b=>{const on=b.dataset.tr===trCur();b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});const l=$('sh-trl');if(l)l.textContent=trCur()==='kja'?'King James Atualizada (KJA), sob permissão da Sociedade Bíblica Ibero-Americana e da Abba Press.':'Bíblia Livre (BLIVRE), revisão de 2018 da Almeida de 1819. Licença CC BY 4.0 Brasil. Com correções de digitação feitas pelo app.'}
-function trSet(t){if(t===trCur())return;flushNote();S.prof={...S.prof,tr:t};save('perfil',300);trSel();toast(`Tradução: ${trNome(t)}`);vvShow();lifeTr(t);
+function trSet(t){if(t===trCur())return;flushNote();S.prof={...S.prof,tr:t};save('perfil',300);trSel();toast(`Tradução: ${trNome(t)}`);vvShow();lifeTr(t);setTimeout(bibBaixa,4000);
   if($('sheet').classList.contains('on')){const y=$('sheet').scrollTop;const done=()=>setTimeout(()=>$('sheet').scrollTop=y,30);if(shDay!==null)openDay(shDay,shIds,shCs&&shCs.map(([b,c])=>b*1000+c)).then(done);else if(chB!==null)openChap(chB,chC).then(done)}
   buTr()}
 document.addEventListener('click',e=>{const b=e.target.closest('#trsel [data-tr],#trsel-cfg [data-tr],#trsel-bu [data-tr]');if(b)trSet(b.dataset.tr)});
@@ -5558,6 +5558,7 @@ $('nt-l').addEventListener('keydown',e=>{const b=e.target.closest('.ax-it');if(b
 /* ---------- novidades (sininho) ---------- */
 // Para avisar algo novo: acrescente no topo desta lista e publique. id único; tipo 'att' (atualização) ou 'aviso'.
 const NOVIDADES=[
+  {id:'n20261226r',d:'2026-12-26',tipo:'att',t:'O app agora abre sem internet',l:['Toque no ícone mesmo sem sinal: o app abre, com a leitura do dia, o seu plano e as suas anotações.','A Bíblia na tradução que você usa é guardada no celular sozinha, aos poucos, enquanto o app está aberto com internet (cerca de 1,5 MB, uma vez só). Em Configurações › Tradução da Bíblia aparece quantos livros já estão guardados.','O que você fizer sem internet fica no celular e vai para a sua conta quando a conexão voltar, com o app aberto.','Ainda precisam de internet: vídeos, comentários, pedidos de oração, músicas, ilustrações em 3D e a entrada com a conta Google.']},
   {id:'n20261226q',d:'2026-12-26',tipo:'att',t:'App mais rápido e mais leve',l:['Com internet fraca, o app abre sem ficar com a tela em branco.','Nos vídeos, a janela de comentários mostra os 25 mais recentes. Para ver os outros, toque em Ver comentários anteriores, no alto.','Em celulares antigos, o backup feito em um celular novo agora abre normalmente.','Quem usa leitor de tela (VoiceOver ou TalkBack) consegue acompanhar as janelas que se abrem por cima.','Textos e etiquetas ficaram mais fáceis de ler na Bíblia ilustrada e no Púlpito.']},
   {id:'n20261226p',d:'2026-12-26',tipo:'att',t:'Teste geral do app',l:['Todas as abas, telas e janelas foram testadas de novo, botão por botão, e a virada para 1º de janeiro foi ensaiada.','No Salmo 119, o nome da letra hebraica ("Nun:", "Bete:") não aparece mais grudado no versículo de vida, nos cards e na pesquisa. Na leitura do capítulo, ele continua.','Em celular sem espaço, o app não pede mais o cadastro de novo: busca os seus dados na conta.']},
   {id:'n20261226o',d:'2026-12-26',tipo:'att',t:'Primeiro acesso corrigido',l:['A janela do cadastro não rolava para baixo, e o botão Começar ficava fora da tela. Agora ela rola em qualquer celular, e o botão fica sempre à vista.','Se faltar algum campo, a janela vai até ele e o destaca.','Nos versículos citados sozinhos, a aspa que fecha a fala voltou a aparecer.']},
@@ -6645,7 +6646,7 @@ $('o-list').addEventListener('click',e=>{const b=e.target.closest('button');if(!
 /* ---------- modo de teste e cópia de segurança ---------- */
 {let tx=false;try{tx=localStorage.getItem('cig-testb-x')==='1'}catch(e){}$('h-test').hidden=TI>=0||tx;$('h-test-x').onclick=()=>{$('h-test').hidden=true;try{localStorage.setItem('cig-testb-x','1')}catch(e){}}}
 /* ---------- atualização automática ---------- */
-const APP_V='20261226184748';
+const APP_V='20261226204207';
 async function checkUpd(){
   if(APP_V==='dev'||!/^https?:/.test(location.protocol))return;
   try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const {v}=await r.json();
@@ -6658,6 +6659,30 @@ async function checkUpd(){
   }catch(e){}
 }
 setTimeout(checkUpd,1500);
+/* ---------- abrir sem internet pelo ícone (26/12/2026, pedido do Roger) ----------
+   sw.js guarda a última versão do app no celular. Aqui: liga o sw.js, avisa quando o app abriu sem internet e baixa aos poucos a tradução em uso
+   (cerca de 1,5 MB, uma vez), para a leitura do dia abrir em qualquer lugar. Se algo der errado, publicar com SW_ON=false desliga em todos. */
+const SW_ON=true;
+if('serviceWorker' in navigator&&(location.protocol==='https:'||clLs('cig-sw-teste')))setTimeout(()=>{try{
+  if(SW_ON)navigator.serviceWorker.register('sw.js',{scope:'./',updateViaCache:'none'}).catch(()=>{});
+  else{navigator.serviceWorker.getRegistrations().then(L=>L.forEach(r=>{if(r.active&&/\/sw\.js$/.test(r.active.scriptURL))r.unregister()})).catch(()=>{});caches.keys().then(L=>L.forEach(k=>{if(/^cig-app-/.test(k))caches.delete(k)})).catch(()=>{})}
+}catch(e){}},4000);
+let bbVez=0;
+async function bibBaixa(){const vez=++bbVez,tr=trCur(),q=$('bb-of');
+  const diz=n=>{if(vez===bbVez&&q)q.textContent=n>=66?`Para ler sem internet: ${trNome(tr)} inteira guardada neste celular.`:n?`Para ler sem internet: ${n} de 66 livros guardados neste celular.`:'Para ler sem internet: os livros são guardados neste celular aos poucos.'};
+  if(typeof caches==='undefined'){if(q)q.hidden=true;return}
+  try{const c=await caches.open(BOOK_CACHE),d=tr==='kja'?'books-kja/':'books/',tem=new Set((await c.keys()).map(r=>r.url)),end=b=>new URL(`${d}${b+1}.json`,location.href.split(/[?#]/)[0]).href;
+    let n=0;for(let b=0;b<66;b++)if(tem.has(end(b)))n++;diz(n);if(n>=66)return;
+    const W=navigator.connection;if(navigator.onLine===false||W&&(W.saveData||/2g/.test(W.effectiveType||'')))return;
+    if(navigator.storage&&navigator.storage.estimate){const e=await navigator.storage.estimate().catch(()=>null);if(e&&e.quota&&e.quota-e.usage<4e7)return}
+    const p0=PLAN[Math.min(Math.max(TI,0),DAYS-1)][0][0];/* começa no livro da leitura de hoje */
+    for(let k=0;k<66;k++){const b=(p0+k)%66,u=end(b);if(tem.has(u))continue;
+      while(document.hidden){await new Promise(r=>setTimeout(r,3000));if(vez!==bbVez)return}
+      if(vez!==bbVez||navigator.onLine===false)return;
+      const r=await fetch(u);if(!r.ok)return;await c.put(u,r);diz(++n);await new Promise(r=>setTimeout(r,250))}
+  }catch(e){}}
+setTimeout(bibBaixa,12000);
+addEventListener('online',()=>setTimeout(bibBaixa,5000));
 /* virada do dia com o app aberto na memória (no iPhone ele costuma ficar): todayS e TI são fixos desde a abertura, então recarrega.
    Espera se a pessoa estiver digitando, com texto não enviado ou, com o app na frente, lendo. */
 let hidAt=0;
@@ -7082,7 +7107,7 @@ function gateShow(){if(gateOn)return;gateOn=true;const old=gtDados();$('gt-old')
   try{$('gt-ck').checked=!!localStorage.getItem('cig-cons')}catch(e){}$('gt-go').disabled=!$('gt-ck').checked;
   gateScr('gt-a');$('gate').hidden=false;$('modal').classList.remove('on');window.__intro.hide()}
 function gateHide(){gateOn=false;$('gate').hidden=true}
-function gatePass(){gatePassed=true;gateHide();window.__intro.hide();const f=gateNext;gateNext=null;if(f)f()}
+function gatePass(){gatePassed=true;if(navigator.onLine===false)setTimeout(()=>toast('Sem internet. O que você fizer fica guardado neste celular.'),900);gateHide();window.__intro.hide();const f=gateNext;gateNext=null;if(f)f()}
 function gateArm(){gateArmed=true;window.__intro.wait(gateEval)}
 function gateEval(){
   if(!gateArmed||!window.__intro.done||gBusy)return;
@@ -7090,6 +7115,7 @@ function gateEval(){
   if(u&&!u.isAnonymous){accSet(u);if(gateOn)gateHide();if(!gatePassed)gatePass();return}
   if(u&&u.isAnonymous){gateShow();return}
   if(gatePassed||gateOn)return;
+  if(navigator.onLine===false&&accGet())return gatePass();/* 26/12/2026: abrir sem internet não espera o Google */
   if(Date.now()-window.__intro.t0<9000){clearTimeout(gateEval.t);gateEval.t=setTimeout(gateEval,400);return}
   if(accGet())return gatePass();
   gateShow();

@@ -2,6 +2,15 @@
 
 Registro das mudanças já publicadas, por data. O guia de trabalho fica em `CLAUDE.md`; aqui fica o que já foi feito, para consulta. Cada nova publicação com mudança visível acrescenta uma entrada aqui e um item em `NOVIDADES` no index.html.
 
+## Atualização de 26/12/2026 (abrir sem internet), sem mudança no Firestore
+
+- **Pedido do Roger:** o app abrir sem internet pelo ícone.
+- `sw.js` guarda no celular a última versão do app, as letras, a biblioteca do Firebase e as imagens dos personagens já vistas. Com internet, a rede continua vindo primeiro; a cópia entra sem internet, com o servidor fora do ar ou quando a rede passa de 4 s sem responder. Uma versão mais antiga nunca troca a mais nova.
+- A tradução em uso é baixada aos poucos (`bibBaixa`), a partir do livro da leitura do dia, e as Configurações mostram quantos livros já estão guardados.
+- Sem internet, quem já tem conta entra direto, sem esperar 9 s, e recebe um aviso. O que fizer fica no celular e segue para o backup quando a conexão volta com o app aberto.
+- Testado: 19 conferências no Chrome e 8 no motor do Safari (WebKitGTK), mais o desligamento por `SW_ON=false` e a entrada de pessoa nova. Falta conferir no iPhone, em modo avião. Os testes de `base.py` não foram repetidos nesta mudança.
+- Testes novos em `tools/testes/offline/`. Novidade `n20261226r`.
+
 ## Atualização de 26/12/2026 (sete testes extras), sem mudança no Firestore
 
 - **Pedido do Roger:** movimento do dia 1º, backup de um ano, celular lento e internet fraca, painel cheio, português, acessibilidade e regras no simulador oficial, corrigindo o que aparecesse.
