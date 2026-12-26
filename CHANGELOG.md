@@ -2,6 +2,15 @@
 
 Registro das mudanças já publicadas, por data. O guia de trabalho fica em `CLAUDE.md`; aqui fica o que já foi feito, para consulta. Cada nova publicação com mudança visível acrescenta uma entrada aqui e um item em `NOVIDADES` no index.html.
 
+## Atualização de 26/12/2026 (ilustrações novas, grupo 5 de 5), sem mudança no Firestore
+
+- Túmulo vazio (Jo 20) e porta Formosa (At 3): desenho comum, versículos nas duas traduções e 3D. Naufrágio de Paulo (At 27): o desenho já existia e ganhou o 3D. São 90 ilustrações, 38 delas com o botão 3D.
+- **Túmulo:** história em sete momentos (Maria Madalena no escuro, a corrida, Pedro entra, o outro discípulo crê, os dois anjos, "Maria!" e o recado aos discípulos), a sala por dentro (banco e nichos) e as duas pedras, fechadas e abertas. Os anjos são só luz. Figuras novas: Pedro, João e Maria Madalena.
+- **Naufrágio:** oito momentos, do vento brando até a praia de Malta, o navio cortado ao meio, o tamanho dele, as 276 pessoas e o prumo medindo o fundo (na KJA, em metros).
+- **Porta Formosa:** sétimo lugar da vista No chão de `jerusalem.html`, às três da tarde, com o botão Ver a cena (Pedro estende a mão, o homem se levanta, anda e salta). A porta leste do pátio das mulheres passou a ficar aberta, com degraus na frente. O texto diz que o lugar é discutido e aponta as outras duas portas.
+- **Pedra do túmulo em Jerusalém:** agora aparece a pedra em forma de tampão, a mais comum daquele tempo, e o botão Pedra redonda troca pela outra.
+- Testado: 90 desenhos em 390 e 320 px, claro e escuro, nas duas traduções; as três páginas dentro do app; as 38 páginas em 3D abertas em seguida. Falta conferir em celular de verdade. Testes: `hist3d.py` e `jer_porta.py` (novo). Novidade `n20261226g`.
+
 ## Atualização de 26/12/2026 (Jesus nas ilustrações, Moisés e Davi), sem mudança no Firestore
 
 - **Jesus nas ilustrações em 3D** (pedido do Roger; antes a regra era não desenhar): ele aparece no poço de Jacó, no tanque de Betesda, na multiplicação dos pães e no cenáculo. Figura nova `3d/jesus.bin`, sem auréola, com a mesma roupa da figura do barco e da casa do século I. Cada página diz que a Bíblia não descreve o rosto nem a roupa dele.

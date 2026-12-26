@@ -1,4 +1,4 @@
-"""Bíblia: 88 ilustrações nas duas traduções, pesquisa, leitura livre, grifos."""
+"""Bíblia: 90 ilustrações nas duas traduções, pesquisa, leitura livre, grifos."""
 from base import *;import dados
 from p5 import poe,cl,toast
 MEDE="""()=>{const R=[],s=document.querySelector('#il-sh.on svg.ilsvg,#il-sh.on #il-amp svg');if(!s)return [['sem desenho']];const vb=s.viewBox.baseVal,m=s.getScreenCTM();const L=[...s.querySelectorAll('text')].map(t=>{const r=t.getBoundingClientRect();return {t:t.textContent.trim(),r}}).filter(x=>x.t);const S=s.getBoundingClientRect();for(const x of L)if(x.r.left<S.left-1||x.r.right>S.right+1||x.r.top<S.top-2||x.r.bottom>S.bottom+3)R.push(['texto fora do desenho',x.t.slice(0,40)]);
@@ -15,7 +15,7 @@ async def main():
                     await a.x(f"openIl('{i}')");await a.passa(250)
                     if tr=='kja':await a.passa(250)
                     for m in await a.js(MEDE):R.append([i]+m)
-                C.ok(f'88 ilustrações {tr} {w}px {tema}',not R and not a.erros,[len(R),R[:14],a.erros[:3]])
+                C.ok(f'90 ilustrações {tr} {w}px {tema}',not R and not a.erros,[len(R),R[:14],a.erros[:3]])
                 for r in R[:25]:print('     ',r)
                 if w==390 and tr=='blivre':
                     # ampliar, fechar, contagem de vistas só pelo plano
