@@ -1211,6 +1211,7 @@ body.mfon .toast{bottom:calc(max(12px,env(safe-area-inset-bottom,0px)) + 134px)}
 .ou-go.pulse{animation:oupl 1.1s ease-in-out 3;border-color:var(--hot)}@keyframes oupl{0%,100%{box-shadow:0 0 0 0 rgba(255,90,54,.0)}50%{box-shadow:0 0 0 8px rgba(255,90,54,.28);transform:scale(1.04)}}
 .read .ou-cur{background:color-mix(in srgb,var(--sun) 30%,transparent);box-shadow:0 0 0 3px color-mix(in srgb,var(--sun) 30%,transparent);border-radius:6px}.read h4.ou-cur{background:none;box-shadow:none;text-decoration:underline 3px var(--sun);text-underline-offset:6px}
 .ou-bar{position:sticky;bottom:0;z-index:3;max-width:680px;margin:0 auto;background:var(--card);border:1px solid var(--line);border-bottom:0;border-radius:20px 20px 0 0;box-shadow:0 -8px 24px rgba(0,0,0,.14);padding:10px 14px calc(12px + env(safe-area-inset-bottom))}
+.ou-vl{position:absolute;left:50%;top:-58px;transform:translateX(-50%);display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px 0 14px;border:0;border-radius:999px;background:var(--ink);color:var(--bg);font:700 15px Outfit,sans-serif;white-space:nowrap;box-shadow:0 10px 24px -8px rgba(0,0,0,.5);cursor:pointer}.ou-vl[hidden]{display:none}.ou-vl svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}.ou-vl.ac svg{transform:rotate(180deg)}
 .ou-l{font:700 13px Outfit,sans-serif;color:var(--mute);text-align:center;margin-bottom:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ou-c{display:flex;align-items:center;justify-content:center;gap:12px}.ou-c button{flex:none;width:46px;height:46px;border-radius:50%;border:0;background:var(--soft);color:var(--ink);display:grid;place-items:center;cursor:pointer;padding:0}.ou-c button svg{width:20px;height:20px}
 #ou-pp{width:60px;height:60px;background:var(--hot);color:#fff}#ou-pp svg{width:26px;height:26px}#ou-r{width:auto;min-width:56px;padding:0 10px;border-radius:999px;font:800 14px Outfit,sans-serif}
@@ -1254,7 +1255,7 @@ body:has(.sheet.ou.on) .toast{bottom:calc(158px + env(safe-area-inset-bottom))}
     <div class="q" id="sh-q" style="margin-top:22px"></div><div class="notes card fj-n"><h3>Minhas anotações do dia</h3><p class="lbl">O que Deus falou com você nesta leitura? Fica salvo automaticamente.</p><textarea id="sh-note" aria-label="Anotações do dia"></textarea><div class="saved" id="sh-saved"></div></div></div>
     <p class="lbl" id="sh-trl">Bíblia Livre (BLIVRE), revisão de 2018 da Almeida de 1819. Licença CC BY 4.0 Brasil. Com correções de digitação feitas pelo app.</p>
   </div>
-  <div class="ou-bar" id="ou-bar" hidden role="region" aria-label="Áudio da leitura"><div class="ou-l" id="ou-l" aria-live="polite"></div>
+  <div class="ou-bar" id="ou-bar" hidden role="region" aria-label="Áudio da leitura"><button type="button" class="ou-vl" id="ou-vl" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>Voltar ao versículo</button><div class="ou-l" id="ou-l" aria-live="polite"></div>
     <div class="ou-c"><button id="ou-r" aria-label="Velocidade da voz">1x</button><button id="ou-p" aria-label="Versículo anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h2v14H6zM20 5v14L9 12z" fill="currentColor"/></svg></button><button id="ou-pp" aria-label="Pausar"></button><button id="ou-n" aria-label="Próximo versículo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 5h2v14h-2zM4 5v14l11-7z" fill="currentColor"/></svg></button><button id="ou-x" aria-label="Fechar o áudio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button></div></div>
 </div>
 <style>
@@ -2683,8 +2684,8 @@ const LEIA='Leia até o fim e toque em "Concluí esta leitura".';
    (chegar ao fim do texto e tempo mínimo). Pausa quando a tela apaga ou o app sai da frente (no iPhone a voz para de qualquer jeito). */
 /* OU_KJA: narração também na KJA (19/12/2026, pedido do Roger). Se a Abba Press não aprovar o áudio, trocar para false. */
 const OU_KJA=true;
-const OU={on:false,play:false,i:0,q:[],g:0,wl:null,v:null,cur:null};
-const OU_R=[0.8,1,1.2,1.5];let ouR=1;try{const r=+localStorage.getItem('cig-ou-r');if(OU_R.includes(r))ouR=r}catch(e){}
+const OU={on:false,play:false,i:0,q:[],g:0,wl:null,v:null,cur:null,c:0,ci:-1,b:0,t0:0,bd:false,cps:14,livre:false,au:0,ur:0,rt:0,st:0};
+const OU_R=[0.8,1,1.1,1.2,1.5];let ouR=1;try{const r=+localStorage.getItem('cig-ou-r');if(OU_R.includes(r))ouR=r}catch(e){}
 /* preferências que acompanham a conta (20/12/2026, pedido do Roger): velocidade da voz, aviso do silencioso e letra do modo pregação ficam em S.prefs (vai no backup Google) e também no aparelho. A voz do narrador fica só no aparelho, porque cada celular tem vozes diferentes. */
 function prefGet(k,ls){const p=S.prefs||{};if(p[k]!==undefined)return p[k];let v=null;try{v=localStorage.getItem(ls)}catch(e){}if(v!==null&&booted){S.prefs={...(S.prefs||{}),[k]:v};save('perfil',2000)}return v}
 function prefSet(k,ls,v){try{localStorage.setItem(ls,v)}catch(e){}S.prefs={...(S.prefs||{}),[k]:v};save('perfil',300)}
@@ -2729,23 +2730,39 @@ function ouUi(){const b=$('ou-bar');b.hidden=!OU.on;$('sheet').classList.toggle(
   $('ou-r').textContent=String(ouR).replace('.',',')+'x';const it=OU.q[OU.i];
   $('ou-l').textContent=it?`${OU.play?'Ouvindo':'Pausado'} · ${it.r}`:'Leitura ouvida até o fim';
   $('ou-p').disabled=OU.i<=0;$('ou-n').disabled=OU.i>=OU.q.length-1}
-function ouMarca(){if(OU.cur)OU.cur.classList.remove('ou-cur');const it=OU.q[OU.i];OU.cur=it?it.el:null;if(!OU.cur)return;OU.cur.classList.add('ou-cur');
-  const r=OU.cur.getBoundingClientRect(),top=$('sheet').querySelector('.sh-top').getBoundingClientRect().bottom,bot=$('ou-bar').getBoundingClientRect().top||innerHeight;
-  if(r.top<top+10||r.bottom>bot-20)OU.cur.scrollIntoView({block:'center',behavior:'smooth'})}
+/* tela livre (25/12/2026, sugestão recebida pelo suporte): depois que a pessoa rola o texto, a tela não volta sozinha para o versículo ouvido. Ela volta a acompanhar quando a pessoa toca em Voltar ao versículo, usa anterior ou próximo, ou quando o versículo ouvido está de novo na parte de cima da tela */
+function ouArea(){const r=OU.cur.getBoundingClientRect(),top=$('sheet').querySelector('.sh-top').getBoundingClientRect().bottom,bot=$('ou-bar').getBoundingClientRect().top||innerHeight;return {r,top,bot}}
+function ouRola(){if(!OU.cur)return;OU.au=Date.now()+1100;OU.cur.scrollIntoView({block:'center',behavior:'smooth'})}
+function ouVolta(){const b=$('ou-vl');if(!OU.on||!OU.livre||!OU.cur){b.hidden=true;return}const {r,top,bot}=ouArea(),ac=r.bottom<top+10;b.hidden=!(ac||r.top>bot-20);b.classList.toggle('ac',ac)}
+function ouPerto(){if(!OU.livre||!OU.cur)return;const {r,top,bot}=ouArea();if(r.top>=top-4&&r.top<=top+(bot-top)*.6)OU.livre=false;ouVolta()}
+function ouLivre(){if(!OU.on||!OU.cur)return;OU.livre=true;ouVolta();clearTimeout(OU.st);OU.st=setTimeout(ouPerto,500)}
+function ouMarca(){if(OU.cur)OU.cur.classList.remove('ou-cur');const it=OU.q[OU.i];OU.cur=it?it.el:null;if(!OU.cur)return ouVolta();OU.cur.classList.add('ou-cur');
+  if(Date.now()-OU.ur>600)ouPerto();if(OU.livre)return ouVolta();
+  const {r,top,bot}=ouArea();if(r.top<top+10||r.bottom>bot-20)ouRola();ouVolta()}
 async function ouLock(){try{if(navigator.wakeLock&&OU.play&&!OU.wl&&!document.hidden){OU.wl=await navigator.wakeLock.request('screen');OU.wl.addEventListener('release',()=>{OU.wl=null})}}catch(e){OU.wl=null}}
 function ouSolta(){try{OU.wl&&OU.wl.release()}catch(e){}OU.wl=null}
-function ouFala(){const g=++OU.g,it=OU.q[OU.i];if(!it)return ouFim();ouMarca();ouUi();
-  const u=new SpeechSynthesisUtterance(it.t);const v=OU.v||(OU.v=ouVoz());u.lang=v?v.lang:'pt-BR';if(v)u.voice=v;u.rate=ouR;
-  u.onend=()=>{if(g!==OU.g||!OU.play)return;OU.i++;ouFala()};
-  u.onerror=e=>{if(g!==OU.g||!OU.play||/interrupted|canceled/.test(e.error||''))return;OU.play=false;ouSolta();ouUi();toast('O áudio parou. Toque no play para continuar.')};
+/* ponto do versículo em que a voz está (25/12/2026): mudar a velocidade ou pausar continua da palavra, e não do começo do versículo. O celular avisa cada palavra (onboundary); quando não avisa, o ponto é calculado pelo tempo, com folga para repetir uma ou duas palavras em vez de pular */
+function ouPonto(){const it=OU.q[OU.i];if(!it||OU.ci!==OU.i)return 0;if(OU.bd||!OU.t0)return OU.c;
+  const p=OU.b+Math.floor((Date.now()-OU.t0)/1000*OU.cps*ouRF*.85);const k=it.t.lastIndexOf(' ',Math.min(p,it.t.length-1));return Math.max(OU.b,OU.c,k+1)}
+let ouRF=1;
+function ouGuarda(){if(OU.ci===OU.i)OU.c=ouPonto();OU.t0=0}
+function ouFala(){const g=++OU.g,it=OU.q[OU.i];if(!it)return ouFim();clearTimeout(OU.rt);if(OU.ci!==OU.i){OU.ci=OU.i;OU.c=0}
+  if(OU.c&&!/[\p{L}\d]/u.test(it.t.slice(OU.c)))OU.c=0;
+  const b=OU.b=OU.c;OU.t0=0;OU.bd=false;ouRF=ouR;if(OU.cur!==it.el||!it.el.classList.contains('ou-cur'))ouMarca();ouUi();
+  const u=new SpeechSynthesisUtterance(it.t.slice(b));const v=OU.v||(OU.v=ouVoz());u.lang=v?v.lang:'pt-BR';if(v)u.voice=v;u.rate=ouR;
+  u.onstart=()=>{if(g===OU.g)OU.t0=Date.now()};
+  u.onboundary=e=>{if(g!==OU.g||!OU.play||!(e.charIndex>=0))return;const c=b+e.charIndex;if(c<it.t.length&&c>=OU.c){OU.c=c;if(e.charIndex>0&&e.name!=='sentence')OU.bd=true}};
+  u.onend=()=>{if(g!==OU.g||!OU.play)return;const s=(Date.now()-OU.t0)/1000,n=it.t.length-b;if(OU.t0&&n>40&&s>1)OU.cps=Math.min(22,Math.max(8,n/s/ouRF));OU.i++;ouFala()};
+  u.onerror=e=>{if(g!==OU.g||!OU.play||/interrupted|canceled/.test(e.error||''))return;ouGuarda();OU.play=false;ouSolta();ouUi();toast('O áudio parou. Toque no play para continuar.')};
   const go=()=>{if(g===OU.g&&OU.play)speechSynthesis.speak(u)};
   if(speechSynthesis.speaking||speechSynthesis.pending){speechSynthesis.cancel();setTimeout(go,80)}else go()}
-function ouFim(){SOM.renova();OU.play=false;OU.g++;mfOu(false);ouSolta();if(OU.cur)OU.cur.classList.remove('ou-cur');OU.cur=null;OU.i=OU.q.length;ouUi();
+function ouFim(){SOM.renova();const livre=OU.livre;OU.livre=false;OU.ci=-1;OU.play=false;OU.g++;mfOu(false);ouSolta();if(OU.cur)OU.cur.classList.remove('ou-cur');OU.cur=null;OU.i=OU.q.length;ouUi();ouVolta();
+  if(livre){if(shDay!==null&&!shLido())toast('Fim da leitura. No fim do texto, toque em "Concluí esta leitura".');return}
   if(shDay!==null){$('sh-done').scrollIntoView({block:'center',behavior:'smooth'});setTimeout(()=>{gtFim();gtBtn()},700);if(!shLido())toast('Fim da leitura. Toque em "Concluí esta leitura".')}
   else if(chB!==null)$('sh-chnav').scrollIntoView({block:'center',behavior:'smooth'})}
-function ouPausa(){SOM.renova();OU.play=false;OU.g++;mfOu(false);try{speechSynthesis.cancel()}catch(e){}ouSolta();ouUi()}
-function ouToca(){if(OU.i>=OU.q.length)OU.i=0;OU.play=true;mfOu(true);ouLock();ouFala()}
-function ouStop(){if(!OU.on)return;ouPausa();if(OU.cur)OU.cur.classList.remove('ou-cur');OU.cur=null;OU.on=false;OU.q=[];ouUi()}
+function ouPausa(){SOM.renova();if(OU.play)ouGuarda();clearTimeout(OU.rt);OU.play=false;OU.g++;mfOu(false);try{speechSynthesis.cancel()}catch(e){}ouSolta();ouUi()}
+function ouToca(){if(OU.i>=OU.q.length){OU.i=0;OU.ci=-1}OU.play=true;mfOu(true);ouLock();ouFala()}
+function ouStop(){if(!OU.on)return;ouPausa();if(OU.cur)OU.cur.classList.remove('ou-cur');OU.cur=null;OU.on=false;OU.q=[];OU.livre=false;OU.ci=-1;clearTimeout(OU.st);ouUi();ouVolta()}
 function ouGo(){if(trCur()==='kja'&&!OU_KJA)return toast('O áudio usa a Bíblia Livre. Para ouvir, troque a tradução para Bíblia Livre no alto da leitura.');
   const vz=ouVozes();if(vz.length&&!vz.some(v=>/^pt/i.test(v.lang)))return toast('Seu celular não tem voz em português instalada. Instale uma nos ajustes de acessibilidade do aparelho.');
   if(!ouFila().length)return toast('Aguarde o texto abrir.');
@@ -2756,14 +2773,20 @@ function ouGo(){if(trCur()==='kja'&&!OU_KJA)return toast('O áudio usa a Bíblia
   ouIni()}
 function ouIni(){const q=ouFila();if(!q.length)return toast('Aguarde o texto abrir.');
   if(OU.on&&OU.play)return;OU.q=q;OU.on=true;
-  const top=$('sheet').querySelector('.sh-top').getBoundingClientRect().bottom;let i=q.findIndex(x=>x.el.getBoundingClientRect().bottom>top+8);OU.i=i<0?0:i;
+  const top=$('sheet').querySelector('.sh-top').getBoundingClientRect().bottom;let i=q.findIndex(x=>x.el.getBoundingClientRect().bottom>top+8);OU.i=i<0?0:i;OU.livre=false;OU.ci=-1;
   ouToca()}
 $('ou-go').onclick=ouGo;
 $('ou-pp').onclick=()=>OU.play?ouPausa():ouToca();
-$('ou-p').onclick=()=>{if(OU.i>0){OU.i=Math.min(OU.i,OU.q.length)-1;OU.play?ouFala():(ouMarca(),ouUi())}};
-$('ou-n').onclick=()=>{if(OU.i<OU.q.length-1){OU.i++;OU.play?ouFala():(ouMarca(),ouUi())}};
+$('ou-p').onclick=()=>{if(OU.i>0){OU.livre=false;OU.i=Math.min(OU.i,OU.q.length)-1;OU.play?ouFala():(ouMarca(),ouUi())}};
+$('ou-n').onclick=()=>{if(OU.i<OU.q.length-1){OU.livre=false;OU.i++;OU.play?ouFala():(ouMarca(),ouUi())}};
 $('ou-x').onclick=ouStop;
-$('ou-r').onclick=()=>{ouR=OU_R[(OU_R.indexOf(ouR)+1)%OU_R.length];prefSet('ouR','cig-ou-r',String(ouR));if(OU.play)ouFala();else ouUi()};
+$('ou-r').onclick=()=>{ouR=OU_R[(OU_R.indexOf(ouR)+1)%OU_R.length];prefSet('ouR','cig-ou-r',String(ouR));ouUi();
+  /* espera a pessoa parar de tocar no botão (ele passa pelas velocidades em roda) e troca a voz na palavra em que ela está */
+  if(OU.play){clearTimeout(OU.rt);OU.rt=setTimeout(()=>{if(OU.play){ouGuarda();ouFala()}},350)}};
+$('ou-vl').onclick=()=>{OU.livre=false;ouRola();ouVolta()};
+(()=>{const sh=$('sheet'),mao=e=>{if(!OU.on||(e.target.closest&&e.target.closest('.ou-bar')))return;OU.au=0};
+  sh.addEventListener('touchmove',mao,{passive:true});sh.addEventListener('wheel',mao,{passive:true});sh.addEventListener('keydown',e=>{if(/^(Arrow(Up|Down)|Page(Up|Down)|Home|End)$/.test(e.key))mao(e)});
+  sh.addEventListener('scroll',()=>{if(!OU.on)return;if(Date.now()<OU.au)return;OU.ur=Date.now();ouLivre()},{passive:true})})();
 document.addEventListener('visibilitychange',()=>{if(!OU.on)return;if(document.hidden){if(OU.play){ouPausa();OU.saiu=true}}else if(OU.saiu){OU.saiu=false;toast('Áudio pausado. Toque no play para continuar.')}});
 /* texto trocado (outra tradução, outro capítulo, reabrir) encerra o áudio */
 new MutationObserver(()=>ouStop()).observe($('sh-text'),{childList:true});
@@ -3101,17 +3124,21 @@ const DS=['domingo','segunda','terça','quarta','quinta','sexta','sábado'];
 const jHr=t=>{const d=new Date(t);return `${d.getHours()}h${pad(d.getMinutes())}`},jDm=t=>{const d=new Date(t);return `${pad(d.getDate())}/${pad(d.getMonth()+1)}`};
 const jDur=ms=>{const m=Math.round(ms/6e4);return `${Math.floor(m/60)}h${m%60?pad(m%60):''}`};
 const jFx=j=>jDm(j.ini)===jDm(j.fim)?`${jDm(j.ini)}, das ${jHr(j.ini)} às ${jHr(j.fim)}`:`${jDm(j.ini)}, ${jHr(j.ini)}, até ${jDm(j.fim)}, ${jHr(j.fim)}`;
-function jDial(L){const ang=t=>{const d=new Date(t);return (d.getHours()+d.getMinutes()/60)*15+180},P=(a,r)=>{const x=(a-90)*Math.PI/180;return [(120+r*Math.cos(x)).toFixed(1),(120+r*Math.sin(x)).toFixed(1)]};
-  let k='';for(let h=0;h<24;h++){if(h%12===0||(!L&&h%6===0))continue;const a=h*15+180,[x1,y1]=P(a,h%3?90:88),[x2,y2]=P(a,94);k+=`<path d="M${x1} ${y1}L${x2} ${y2}"/>`}
-  const ag=Date.now(),b=ang(ag),[bx,by]=P(b,108);let arc='';
-  if(L){const dur=(ag-L.ini)/36e5,a=ang(L.ini),[ax,ay]=P(a,108);arc=dur>=24?'<circle class="ar" cx="120" cy="120" r="108"/>':`<path class="ar" d="M${ax} ${ay}A108 108 0 ${dur>12?1:0} 1 ${bx} ${by}"/>`}
-  return `<svg viewBox="0 0 240 240" aria-hidden="true"><circle class="tr" cx="120" cy="120" r="108"/><g class="tk">${k}</g><g class="ms"><g transform="translate(0 2)"><circle cx="120" cy="31" r="4.500" fill="currentColor"/><path d="M120 21.500v2M120 38.500v2M110.500 31h2M127.500 31h2M113.300 24.300l1.400 1.400M125.300 36.300l1.400 1.400M126.700 24.300l-1.400 1.400M114.700 36.300l-1.400 1.400"/></g><g transform="translate(2.600 -5)"><path d="M123.500 214.500a7.500 7.500 0 1 1-6.500-11 6 6 0 0 0 6.500 11z" fill="currentColor"/></g></g>${L?'':'<text x="35" y="125" text-anchor="middle">6h</text><text x="205" y="125" text-anchor="middle">18h</text>'}${arc}<circle class="pt" cx="${bx}" cy="${by}" r="9"/></svg>`}
+/* 25/12/2026 (pedido do Roger): a cada 24 horas completas, o círculo fechado fica e outro menor começa por dentro. jAn dá o raio e a grossura de cada um; até 7 círculos, para continuarem visíveis (depois disso, o de dentro recomeça a cada 24 horas) */
+const JAN=7,jAn=(n,mini)=>{const w=Math.min(mini?20:12,(mini?98:34)/(n+.42*(n-1))),g=w*.42;return Array.from({length:n},(_,i)=>({r:+((mini?118:114)-w/2-i*(w+g)).toFixed(1),w:+w.toFixed(1)}))};
+function jDial(L,mini){const ang=t=>{const d=new Date(t);return (d.getHours()+d.getMinutes()/60)*15+180},P=(a,r)=>{const x=(a-90)*Math.PI/180;return [(120+r*Math.cos(x)).toFixed(1),(120+r*Math.sin(x)).toFixed(1)]};
+  const min=L?Math.max(0,Math.round((Date.now()-L.ini)/6e4)):0,volta=Math.max(1,Math.ceil(min/1440)),n=Math.min(JAN,volta),resto=min-(volta-1)*1440,A=n>1?jAn(n,mini):[{r:108,w:0}],u=A[n-1],est=x=>x.w?` style="stroke-width:${x.w}px"`:'';
+  let k='';if(n===1)for(let h=0;h<24;h++){if(h%12===0||(!L&&h%6===0))continue;const a=h*15+180,[x1,y1]=P(a,h%3?90:88),[x2,y2]=P(a,94);k+=`<path d="M${x1} ${y1}L${x2} ${y2}"/>`}
+  const a=L?ang(L.ini):0,b=L?a+resto/4:ang(Date.now()),[bx,by]=P(b,u.r);let arc=A.slice(0,-1).map(x=>`<circle class="ar ok" cx="120" cy="120" r="${x.r}"${est(x)}/>`).join('');
+  if(L&&resto){const [ax,ay]=P(a,u.r);arc+=resto>=1440?`<circle class="ar" cx="120" cy="120" r="${u.r}"${est(u)}/>`:`<path class="ar" d="M${ax} ${ay}A${u.r} ${u.r} 0 ${resto>720?1:0} 1 ${bx} ${by}"${est(u)}/>`}
+  const sd=n>1?21:0,pt=n>1?` style="r:${(u.w*(mini?.7:.75)).toFixed(1)}px;stroke-width:${(u.w*.4).toFixed(1)}px"`:'';
+  return `<svg viewBox="0 0 240 240" aria-hidden="true"><circle class="tr" cx="120" cy="120" r="${u.r}"${est(u)}/><g class="tk">${k}</g><g class="ms"><g transform="translate(0 ${2+sd})"><circle cx="120" cy="31" r="4.500" fill="currentColor"/><path d="M120 21.500v2M120 38.500v2M110.500 31h2M127.500 31h2M113.300 24.300l1.400 1.400M125.300 36.300l1.400 1.400M126.700 24.300l-1.400 1.400M114.700 36.300l-1.400 1.400"/></g><g transform="translate(2.600 ${-5-sd})"><path d="M123.500 214.500a7.500 7.500 0 1 1-6.500-11 6 6 0 0 0 6.500 11z" fill="currentColor"/></g></g>${L?'':'<text x="35" y="125" text-anchor="middle">6h</text><text x="205" y="125" text-anchor="middle">18h</text>'}${arc}<circle class="pt" cx="${bx}" cy="${by}" r="9"${pt}/></svg>`}
 const jIni=L=>{const d=new Date(L.ini),h=new Date();return `${d.toDateString()===h.toDateString()?'Desde hoje':`Desde ${DS[d.getDay()]}, ${jDm(L.ini)}`}, às\u00a0${jHr(L.ini)}`};
 const JVS='<p class="jv">"...e teu Pai, que vê em segredo, ele te recompensará em público."<small>Mateus 6:18 · Bíblia Livre</small></p>';
 function rJej(){
   const L=S.live,hj=$('h-jej');
   hj.hidden=!L;hj.className='card jh mini';
-  if(L)hj.innerHTML=`<div class="jm"><span class="jdl">${jDial(L)}</span><div><small>Jejum ${esc(String(L.tipo).toLowerCase())} em\u00a0andamento</small><b class="jclk">${hm(Date.now()-L.ini)}</b><span>${jIni(L)}</span></div></div>${JVS}<div class="jb"><button class="btn w" id="j-stop">Encerrar jejum</button><button class="btn gl" data-go="jejum">Ver detalhes</button></div>`;else hj.innerHTML='';
+  if(L)hj.innerHTML=`<div class="jm"><span class="jdl">${jDial(L,true)}</span><div><small>Jejum ${esc(String(L.tipo).toLowerCase())} em\u00a0andamento</small><b class="jclk">${hm(Date.now()-L.ini)}</b><span>${jIni(L)}</span></div></div>${JVS}<div class="jb"><button class="btn w" id="j-stop">Encerrar jejum</button><button class="btn gl" data-go="jejum">Ver detalhes</button></div>`;else hj.innerHTML='';
   $('j-live').innerHTML=`<div class="jd"><span class="jdl">${jDial(L)}</span><div class="jc">${L?`<small>Jejum ${esc(String(L.tipo).toLowerCase())}</small><b class="jclk">${hm(Date.now()-L.ini)}</b><span>${jIni(L)}</span>`:`<strong>Pronto para se consagrar?</strong><span id="j-ag">Agora são ${jHr(Date.now())}</span>`}</div></div>${L?JVS+'<div class="jb"><button class="btn w" id="j-stop">Encerrar jejum</button></div>':'<div class="jb"><button class="btn w" data-js="Total">Iniciar jejum total</button><button class="btn gl" data-js="Parcial">Iniciar parcial</button></div>'}`;
   if(L)jTick();
   const tot=S.jej.reduce((a,j)=>a+(j.fim-j.ini),0),mx=S.jej.reduce((a,j)=>Math.max(a,j.fim-j.ini),0);
@@ -3122,7 +3149,7 @@ function rJej(){
 }
 $('f-j').addEventListener('submit',e=>{e.preventDefault();const a=new Date(fv('j-di')+'T'+fv('j-hi')).getTime(),b=new Date(fv('j-df')+'T'+fv('j-hf')).getTime();if(!(b>a)){toast('O término precisa ser depois do início');return}if(b>Date.now()+6e4){toast('Este jejum ainda não terminou. Confira as datas.');return}if(b-a>40*864e5){toast('Este período passa de 40 dias. Confira as datas.');return}if(S.jej.some(j=>j.ini<b&&j.fim>a)){toast('Já há um jejum registrado nesse período');return}S.jej=[...S.jej,{id:'j'+Date.now().toString(36),ini:a,fim:b,tipo:fv('j-tipo'),mot:fv('j-mot')}];save('jejum');e.target.reset();$('j-reg').open=false;render();toast('Jejum registrado')});
 $('j-reg').addEventListener('toggle',()=>{if(!$('j-reg').open)return;const d=new Date(),ds=`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`,hs=`${pad(d.getHours())}:${pad(d.getMinutes())}`;[['j-di',ds],['j-df',ds],['j-hi',hs],['j-hf',hs]].forEach(([k,v])=>{if(!$(k).value)$(k).value=v})});
-function jTick(){if(S.live)document.querySelectorAll('.jclk').forEach(c=>{const t=hm(Date.now()-S.live.ini);c.textContent=t;c.classList.toggle('lg',t.length>9)});document.querySelectorAll('.jdl').forEach(c=>c.innerHTML=jDial(S.live));const a=$('j-ag');if(a)a.textContent='Agora são '+jHr(Date.now())}
+function jTick(){if(S.live)document.querySelectorAll('.jclk').forEach(c=>{const t=hm(Date.now()-S.live.ini);c.textContent=t;c.classList.toggle('lg',t.length>9||(Date.now()-S.live.ini>864e5&&!!c.closest('.jc')))});document.querySelectorAll('.jdl').forEach(c=>c.innerHTML=jDial(S.live,!!c.closest('.mini')));const a=$('j-ag');if(a)a.textContent='Agora são '+jHr(Date.now())}
 const clk=setInterval(jTick,30000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)jTick()});
 
 /* ---------- níveis ---------- */
@@ -5135,6 +5162,7 @@ $('nt-l').addEventListener('keydown',e=>{const b=e.target.closest('.ax-it');if(b
 /* ---------- novidades (sininho) ---------- */
 // Para avisar algo novo: acrescente no topo desta lista e publique. id único; tipo 'att' (atualização) ou 'aviso'.
 const NOVIDADES=[
+  {id:'n20261225c',d:'2026-12-25',tipo:'att',t:'Ouvir a leitura e relógio do jejum',l:['Ouvir: mudar a velocidade continua de onde a voz está, sem voltar ao começo do versículo. Pausar também.','Nova velocidade: 1,1x, entre 1x e 1,2x.','Com o áudio tocando, você pode rolar o texto à vontade. O botão Voltar ao versículo leva para onde a voz está.','Jejum: depois de 24 horas, o círculo completo fica e outro começa por dentro. O mesmo acontece a cada 24 horas.','Obrigado a quem mandou a sugestão pelo Fale com o suporte.']},
   {id:'n20261225b',d:'2026-12-25',tipo:'att',t:'Duas pessoas no mesmo celular',l:['Quando outra conta entra em um celular que já tem dados, o app pergunta: Estes dados são seus?','Começar do zero abre o app só com o que é da conta que entrou. Os dados da outra pessoa ficam guardados e voltam quando ela entrar de novo.','Trazer para a minha conta serve para quem trocou de conta Google e quer continuar de onde parou.','Ao sair da conta, o app envia antes para o backup o que ainda faltava.']},
   {id:'n20261225a',d:'2026-12-25',tipo:'att',t:'Revisão geral do app, segunda parte',l:['Virada do ano: a leitura que você concluir depois da meia-noite do dia 31 já vale para 2027, e a explicação de que as leituras e o XP de dezembro zeraram aparece mesmo se o app se atualizar na abertura.','Android: o botão voltar do celular fecha a janela ou a tela aberta. Antes, fechava o app inteiro.','Internet fraca: comentário, mensagem ao suporte e pedido de oração não saem mais repetidos quando você tenta de novo.','Se o celular perder os dados e a sua conta continuar conectada, o app traz tudo de volta sozinho.','Perfil: cada botão Salvar guarda só a parte dele.','Comentários: a lista carrega quando você abre a janela, e o app gasta menos internet.']},
   {id:'n20261223tg',d:'2026-12-23',tipo:'att',t:'Revisão geral do app',l:['Conta em mais de um aparelho: abrir um celular parado não passa mais por cima do que você salvou em outro. O app traz os dados mais novos da sua conta ou pergunta quais usar.','iPhones mais antigos: o app abre com as cores certas.','Sermões: o campo do tópico cresce com o texto.','A busca das anotações e dos sermões acha a palavra com ou sem acento.','Jejum já feito: o app avisa quando a data está no futuro ou o período já foi registrado.','Ao abrir o app, aparece uma janela de cada vez, e a aba Hoje já vem marcada.']},
@@ -6166,7 +6194,7 @@ $('o-list').addEventListener('click',e=>{const b=e.target.closest('button');if(!
 /* ---------- modo de teste e cópia de segurança ---------- */
 {let tx=false;try{tx=localStorage.getItem('cig-testb-x')==='1'}catch(e){}$('h-test').hidden=TI>=0||tx;$('h-test-x').onclick=()=>{$('h-test').hidden=true;try{localStorage.setItem('cig-testb-x','1')}catch(e){}}}
 /* ---------- atualização automática ---------- */
-const APP_V='20261226001928';
+const APP_V='20261226004755';
 async function checkUpd(){
   if(APP_V==='dev'||!/^https?:/.test(location.protocol))return;
   try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const {v}=await r.json();
@@ -7095,7 +7123,7 @@ body::after{content:"";position:fixed;left:0;right:0;bottom:0;height:calc(84px +
 .jb{display:flex;gap:10px;margin-top:22px}.jb .btn{flex:1;min-height:52px;padding:0 12px;white-space:nowrap}.jb .btn.w{flex:1.35;color:#a82c22}.btn.gl{background:rgba(255,255,255,.2);color:#fff}
 .jv{margin:18px 4px 0;text-align:center;font:italic 400 17px/1.45 Literata,Georgia,serif;text-wrap:balance}.jv small{display:block;margin-top:5px;font:600 13.5px Outfit,sans-serif;color:rgba(255,255,255,.88)}
 .jh.mini .jm{display:flex;align-items:center;gap:16px;padding-right:44px}.jh.mini .jdl{flex:none;width:92px}.jh.mini .jdl .tk,.jh.mini .jdl text,.jh.mini .ms{display:none}.jh.mini .jdl .tr,.jh.mini .jdl .ar{stroke-width:20}.jh.mini .jdl .pt{r:14px;stroke-width:8}
-.jm small{display:block;font-size:14.5px;font-weight:600;line-height:1.3;color:rgba(255,255,255,.92)}.jm b{display:block;font:800 31px/1.1 Outfit,sans-serif;letter-spacing:-.03em;margin:3px 0 2px}.jm div span{display:block;font-size:14px;line-height:1.35;color:rgba(255,255,255,.86);text-wrap:balance}.jm small{text-wrap:balance}.jm b{white-space:nowrap}.jc b.lg{font-size:29px}.jm b.lg{font-size:26px}
+.jm small{display:block;font-size:14.5px;font-weight:600;line-height:1.3;color:rgba(255,255,255,.92)}.jm b{display:block;font:800 31px/1.1 Outfit,sans-serif;letter-spacing:-.03em;margin:3px 0 2px}.jm div span{display:block;font-size:14px;line-height:1.35;color:rgba(255,255,255,.86);text-wrap:balance}.jm small{text-wrap:balance}.jm b{white-space:nowrap}.jc b.lg{font-size:min(29px,8.4vw)}.jm b.lg{font-size:26px}
 .jh.mini .jv{text-align:left;margin:16px 0 0}
 .j3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:16px 8px!important}.j3>div{text-align:center;padding:0 4px}.j3>div+div{border-left:1px solid var(--line)}.j3 b{display:block;font:800 26px/1.1 Outfit,sans-serif;letter-spacing:-.02em}.j3 b small{font-size:.62em;font-weight:700;margin-left:1px}.j3 span{display:block;margin-top:3px;font-size:13.5px;color:var(--mute)}
 #v-jejum .jreg summary{justify-content:flex-start;gap:13px;padding:14px 18px 14px 14px}.jreg summary i{flex:none;display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:light-dark(color-mix(in srgb,var(--hot) 11%,#fff),color-mix(in srgb,var(--hot) 24%,#221b27));color:var(--hot)}.jreg summary i svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round}.jreg summary h3{flex:1}

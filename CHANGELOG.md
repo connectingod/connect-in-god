@@ -2,6 +2,14 @@
 
 Registro das mudanças já publicadas, por data. O guia de trabalho fica em `CLAUDE.md`; aqui fica o que já foi feito, para consulta. Cada nova publicação com mudança visível acrescenta uma entrada aqui e um item em `NOVIDADES` no index.html.
 
+## Atualização de 25/12/2026 (Ouvir e relógio do jejum), sem mudança no Firestore
+
+- **Ouvir** (sugestão recebida pelo suporte, aprovada pelo Roger): mudar a velocidade continua da palavra em que a voz está; antes, o versículo recomeçava. O mesmo vale para pausar e tocar. Vários toques seguidos no botão fazem uma troca só.
+- Velocidade nova: 1,1x (agora são 0,8, 1, 1,1, 1,2 e 1,5).
+- A tela fica livre quando a pessoa rola o texto: não volta mais sozinha para o versículo ouvido. O botão Voltar ao versículo aparece quando ele está fora da tela, e trazer o texto de volta com a mão também retoma o acompanhamento. No fim do áudio, com a tela livre, o app não rola até o botão de concluir.
+- **Jejum** (pedido do Roger): passou de 24 horas, o círculo completo fica e outro menor começa por dentro; de novo em 48, 72 e assim por diante, na aba Jejum e no cartão da Hoje. Até sete círculos. Depois de 24 horas, saem os tracinhos das horas e o sol e a lua vão mais para dentro.
+- Testado com voz simulada, com e sem o aviso de cada palavra, e o relógio de 0 a 250 horas em telas de 390 e 320 px. Falta conferir a voz num iPhone e num Android de verdade. Novidade `n20261225c`.
+
 ## Regras do Firestore de 25/12/2026 (publicadas pelo Roger às 21h32)
 
 - Curtidas, visualizações, comentários e fotos de perfil só podem ser lidos por quem entrou com a conta Google.
