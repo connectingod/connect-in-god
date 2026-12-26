@@ -58,7 +58,7 @@ const assa=(X,FG,fig,o={})=>{
 /* pele sempre escondida pela roupa (braço dentro da manga e orelha debaixo do pano): sem ela, nada atravessa o tecido nas poses */
 const sobPano=(n,x,y,z)=>/^braco/.test(n)&&Math.abs(x)<.40||n==='cabeca'&&y>1.5&&y<1.76&&Math.abs(x)>.135&&z<.08;
 /* f: menor que zero é o avesso do tecido; o avesso do manto sai, porque nas versões simples ele fura o lado de fora */
-const sobManto=(n,x,y,z,f)=>sobPano(n,x,y,z)||n==='tunicap'&&f<0&&y<1.3||(n==='tunica'||n==='cinto')&&y<1.36&&(y<.8||Math.abs(x)<.195)&&Math.abs(Math.atan2(x/.22,z/.19))>1.12;
+const sobManto=(n,x,y,z,f)=>sobPano(n,x,y,z)||n==='tunicap'&&f<0&&y<1.3||(n==='cinto'||n==='tunica'&&y<1.36&&(y<.8||Math.abs(x)<.195))&&Math.abs(Math.atan2(x/.22,z/.19))>1.12;
 /* pés de quem anda: fase em radianos, a de 0 a 1, A tamanho do passo, ab abertura */
 const pesQueAndam=(fase,a=1,A=.17,ab=.108)=>{const s=Math.sin(fase),c=Math.cos(fase),f=(l,c_,s_)=>[l*ab,.085+.09*a*Math.max(0,-s_),-.012+a*A*c_];return{pD:f(-1,c,s),pE:f(1,-c,-s),qD:[a*.5*Math.max(0,-s),0,0],qE:[a*.5*Math.max(0,s),0,0]}};
 /* Multidão: tipos = [{perto:[quadros], meio:[quadros], longe:[quadros], fundo:[quadros]}], cada quadro uma forma de assa(). desenha(L) com L = [{x,y,z,ry,t (tipo),f (quadro),e (escala)}]; escolhe o detalhe pela distância da câmera */

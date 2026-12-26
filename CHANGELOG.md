@@ -2,6 +2,16 @@
 
 Registro das mudanças já publicadas, por data. O guia de trabalho fica em `CLAUDE.md`; aqui fica o que já foi feito, para consulta. Cada nova publicação com mudança visível acrescenta uma entrada aqui e um item em `NOVIDADES` no index.html.
 
+## Atualização de 26/12/2026 (ilustrações novas, grupo 2 de 5), sem mudança no Firestore
+
+- Oleiro (Jr 18) e vale dos ossos secos (Ez 37): desenho comum, versículos nas duas traduções e 3D. Rio de Ezequiel (Ez 47): 3D para o desenho que já existia. São 82 ilustrações, 28 delas em 3D.
+- **Oleiro:** o vaso é uma forma só, que muda na mão do oleiro (sobe, estraga, volta a ser bola e vira outro vaso). Passo a passo do barro ao forno, e a roda aberta para ver o par de pedras.
+- **Vale dos ossos secos:** dos ossos juntos direto para o povo de pé, sem mostrar corpos, como combinado. Mapa do exílio e da volta.
+- **Rio de Ezequiel:** Ezequiel e o homem do cordel atravessam a água nas quatro medições; o mar Morto antes e depois; mapa em relevo de Jerusalém ao mar Morto.
+- **Correção no desenho do rio de Ezequiel:** as distâncias usavam o côvado comum. A visão usa o longo (Ez 40:5), então passaram a 520 m, 1 km, 1,6 km e 2,1 km. A tabela continua com os dois.
+- Correção nas multidões das páginas do grupo 1: com Reduzir movimento, o detalhe das pessoas agora acompanha a câmera; o cinto não atravessa mais o manto.
+- Testado: 82 desenhos em 390 e 320 px, claro e escuro, nas duas traduções; as páginas dentro do app, com barra, peças e história até o fim. Falta conferir em celular de verdade. Novidade `n20261226b`.
+
 ## Atualização de 26/12/2026 (ilustrações novas, grupo 1 de 5), sem mudança no Firestore
 
 - Pedido do Roger: fazer em grupos as ilustrações do parecer de 23/12/2026. Grupo 1: sonhos de Faraó (Gn 41), travessia do mar (Êx 14) e muralhas de Jericó (Js 6), cada uma com desenho comum, versículos nas duas traduções e página em 3D. São 80 ilustrações, 25 delas em 3D.
