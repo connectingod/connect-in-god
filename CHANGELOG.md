@@ -2,6 +2,13 @@
 
 Registro das mudanças já publicadas, por data. O guia de trabalho fica em `CLAUDE.md`; aqui fica o que já foi feito, para consulta. Cada nova publicação com mudança visível acrescenta uma entrada aqui e um item em `NOVIDADES` no index.html.
 
+## Atualização de 26/12/2026 (o menino na manjedoura, na ação de Maria), sem mudança no Firestore
+
+- **Noite em Belém** (sugestão do Claude, aprovada pelo Roger): cai a noite, a cena escurece um instante e Maria está com o menino no colo, enrolado em panos com a mesma listra azul; ela o nina, deita-o na manjedoura (Lc 2:7) e leva as mãos ao coração (2:19). Antes, só os panos dobrados iam para a manjedoura.
+- O nascimento não é mostrado. Sem auréola e sem Maria ajoelhada. A miniatura parada e a imagem da galeria não mudaram.
+- O texto de O resto é imaginação foi refeito: o rosto de Jesus e o lugar não são descritos, e José e os pastores (Lc 2:16) não aparecem.
+- Testado: `jesus_pers.py`, `p7c.py`, dentro do perfil em 390 e 320 px, claro e escuro. Falta conferir em celular de verdade. Novidade `n20261226k`.
+
 ## Atualização de 26/12/2026 (Jesus nas ações dos personagens), sem mudança no Firestore
 
 - **Cinco personagens do perfil** (pedido do Roger): onde antes havia só uma luz, agora aparece Jesus. Pedro (Mt 14:29-31): ele chama, segura a mão e levanta Pedro da água. Mateus (Mt 9:9): chama ao lado da mesa e põe a mão no ombro dele. Maria Madalena (Jo 20:14-16): fica atrás dela, chama pelo nome, e ela não o toca (20:17). Marta (Lc 10:41-42): fala com ela, que para e ouve. Lázaro (Jo 11:43-44): chama com o braço erguido antes de ele sair.

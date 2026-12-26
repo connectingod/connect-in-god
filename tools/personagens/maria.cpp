@@ -1,8 +1,8 @@
 #include "comum.h"
 #include <array>
 Mechas cabeloLongo(int J,float r,float fim,float onda,float abre,int cam,float k,float corte,float meio);
-// Maria: na noite de Belém, prepara a manjedoura com os panos (Lc 2:7); depois, a mão no coração (2:19). A cena é de antes do nascimento: Jesus não é desenhado
-// Os antebraços ("mbd*" e "mbe*") giram no cotovelo e os panos dobrados ("panom") vão das mãos para a manjedoura
+// Maria: com os panos prontos nas mãos; na noite de Belém, tem o menino no colo, enrolado nos panos, deita-o na manjedoura (Lc 2:7) e leva a mão ao coração (2:19). O menino entrou em 26/12/2026, com a aprovação do Roger; sem auréola
+// Os antebraços ("mbd*" e "mbe*") giram no cotovelo e os panos dobrados ("panom") dão lugar ao menino ("mn*"), que vai das mãos para a manjedoura
 vector<Parte> maria(string&meta){vector<Parte>P;
  static Rosto R;R.fem=1;R.jovem=.55;R.pele=hex(0xcb966f);R.labio=hex(0xb0544a);R.iris=hex(0x5a3a1e);R.palp=.195;R.sorri=1.20;R.olharx=.02;R.olhary=-.02;
  static M H=rotm(V(.0,1.600,.038),3,5,-3);
@@ -43,6 +43,16 @@ vector<Parte> maria(string&meta){vector<Parte>P;
  static F pan=[](V p){V q=PM.in(p);float d=1e9;for(int i=0;i<3;i++){float y=-.020f+.021f*i;d=min(d,box(q-V(.003f*sinf(i*2.f),y+.0035f*sinf(q.x*24+i*2.f)+.002f*sinf(q.z*40+i),.004f*sinf(i*3.f)),V(.128f-.004f*i,.0115f,.082f-.003f*i),.0110f));}{float o=.0055f*sinf(q.x*52)+.004f*sinf(q.x*23+1);float t=cl((q.z-.055f)/.035f);V w(q.x-.004f,q.y-.030f+.030f*t*t,q.z);d=smin(d,box(w-V(0,0,.030f),V(.120f,.0085f,.060f),.008f),.006f);d=smin(d,max(max(fabsf(q.z-.090f-o)-.0070f,fabsf(q.x-.004f)-.118f),max(q.y-.010f,-.062f-.006f*sinf(q.x*31)-q.y)),.010f);}return d*.62f;};
  P.push_back({"panom","pano",pc-V(.17,.07,.13),pc+V(.17,.07,.13),.0038,pan,[](V p,V n){return hex(0xfaf1df)*(1+.06f*fbm(p*28.f));}});
  P.push_back({"panomb","pano",pc-V(.17,.07,.13),pc+V(.17,.07,.13),.0034,[](V p){V q=PM.in(p);return max(fabsf(pan(p))-.0042f,min(fabsf(q.x-.094f)-.0050f,fabsf(q.x-.074f)-.0030f));},[](V,V){return hex(0x47719f);}});
+ // o menino, enrolado em panos com a mesma listra azul, dormindo; comprido em x, com a cabeça para +x, no lugar dos panos dobrados
+ static M Mb=frame(pc+V(.098,.046,.004),nor(V(1,.16,.0)),nor(V(-.12,.80,.60)));static V nA=pc+V(.028,.038,.002),nB=pc+V(-.128,.018,.0);
+ static F bebe=[](V p){V q=Mb.in(p);float d=ell(q,V(0,.004,-.004),V(.074,.080,.076));d=smin(d,ell(q,V(0,-.030,.018),V(.062,.046,.056)),.03f);V a(fabsf(q.x),q.y,q.z);d=smin(d,sph(a,V(.034,-.028,.048),.024),.02f);d=smin(d,sph(q,V(0,-.016,.076),.0105),.010f);return d;};
+ static auto naf=[](float x,float y,float e){float z=.13f;for(int i=0;i<40;i++){float d=bebe(Mb.out(V(x,y,z)));if(d<.0004f)break;z-=d*.9f;}return V(x,y,z+e);};
+ static vector<pair<V,V>>olh,boc;if(olh.empty()){for(int s=-1;s<=1;s+=2)for(int i=0;i<7;i++){auto pt=[&](float u){return naf(s*.031f+(u-.5f)*.030f,.006f-.0105f*sinf(M_PI*u),.0008f);};olh.push_back({pt(i/7.f),pt((i+1)/7.f)});}for(int i=0;i<6;i++){auto pt=[&](float u){return naf((u-.5f)*.026f,-.040f-.0060f*sinf(M_PI*u),.0006f);};boc.push_back({pt(i/6.f),pt((i+1)/6.f)});}}
+ static F manta=[](V p){V q=Mb.in(p);float h;float c=capt(p,nA,nB,h);float d=c-mix(.078f,.052f,h);d=smin(d,ell(q,V(0,.006,-.010),V(.090,.096,.086)),.04f);float s=dot(p-nA,nor(nB-nA));d+=.0042f*sinf(s*62+atan2f(p.y-pc.y-.03f,p.z-pc.z)*1.4f);float ro=len(V(q.x*1.02f,(q.y+.012f)*.92f,q.z-.090f))-.068f;d=smax(d,-ro,.010f);return d*.8f;};
+ P.push_back({"mnr","pele",pc+V(.0,-.05,-.12),pc+V(.22,.18,.16),.0032,bebe,[](V p,V n){V q=Mb.in(p);V c=hex(0xc58d63);float b=ss(.030,.008,len(V(fabsf(q.x)-.036f,q.y+.030f,(q.z-.060f)*.5f)));c=mix(c,hex(0xda8068),b*.6f);return mix(c,hex(0x2a1810),ss(.050,.066,q.y-.10f*(q.z-.03f)));}});
+ P.push_back({"mnt","escuro",pc+V(.0,-.05,-.12),pc+V(.22,.18,.18),.0018,[](V p){V q=Mb.in(p);float d=1e9;for(auto&k:olh)d=min(d,cap(q,k.first,k.second,.0030,.0030));for(auto&k:boc)d=min(d,cap(q,k.first,k.second,.0024,.0024));return d;},[](V p,V){V q=Mb.in(p);return q.y<-.03f?hex(0x9a463c):hex(0x26150d);}});
+ P.push_back({"mnv","pano",pc+V(-.24,-.09,-.15),pc+V(.24,.20,.17),.0040,manta,[](V p,V n){float s=dot(p-nA,nor(nB-nA));return mix(hex(0xe9dcc0),hex(0xfffaf0),cl(.5f+.5f*sinf(s*62+atan2f(p.y-pc.y-.03f,p.z-pc.z)*1.4f)));}});
+ P.push_back({"mnf","pano",pc+V(-.24,-.09,-.15),pc+V(.10,.17,.17),.0034,[](V p){float s=dot(p-nA,nor(nB-nA))-.010f*sinf(atan2f(p.y-pc.y-.03f,p.z-pc.z)*2);return max(fabsf(manta(p))-.0046f,min(fabsf(s-.060f)-.0075f,fabsf(s-.128f)-.0075f));},[](V,V){return hex(0x47719f);}});
  // manjedoura com palha
  static const V MC(-.430,0,.235);static const float MG=-61.3f;static M MJ=rotm(MC,MG,0,0);static const float YM=.560f;
  P.push_back({"manjed","madeira",V(-.82,-.03,-.16),V(-.08,.68,.62),.0050,[](V p){V q=MJ.in(p);float d=1e9;V a(fabsf(q.x),q.y,q.z);float t=cl((q.y-YM+.18f)/.20f);

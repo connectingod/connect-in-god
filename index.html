@@ -5322,7 +5322,7 @@ greet2=(f=>function(){greet2.t='';const r=f.apply(this,arguments);if($('modal').
 const nm=()=>{const n=(S.prof.name||'').trim();return S.prof.full?n:(n.split(/\s+/)[0]||'')};
 function avatar(el,big){el.innerHTML='';const p=S.prof.photo;if(p&&/^data:image\/(jpeg|png|webp);base64,/.test(p)){const im=document.createElement('img');im.src=p;im.alt=S.prof.name?`Foto de ${S.prof.name}`:'Foto de perfil';el.appendChild(im)}else{const sp=document.createElement('span');sp.textContent=(nm()[0]||'+').toUpperCase();el.appendChild(sp)}if(el.id==='av'||el.id==='pf'){const b=document.createElement('i');b.className='lvb';const k=lvOf(xpTot());b.innerHTML=lvIcon(k);b.title=LEVELS[k][1];el.appendChild(b)}}
 /* Personagens favoritos em 3D (23/12/2026): [chave, nome, sexo], na ordem da Bíblia. Imagens e modelos em personagens/ (tools/personagens/leva.py); PERS_V é carimbado por tools/publicar.sh quando algo muda na pasta */
-const PERS_V='ea7f036d';
+const PERS_V='8b9f45c6';
 const PERS=[
  ['noe','Noé','m'],['abraao','Abraão','m'],['jose','José','m'],['jo','Jó','m'],['moises','Moisés','m'],['josue','Josué','m'],['gideao','Gideão','m'],['samuel','Samuel','m'],['davi','Davi','m'],['salomao','Salomão','m'],['elias','Elias','m'],['eliseu','Eliseu','m'],['jonas','Jonas','m'],['daniel','Daniel','m'],['joaobatista','João Batista','m'],['pedro','Pedro','m'],['joao','João','m'],['mateus','Mateus','m'],['lazaro','Lázaro','m'],['estevao','Estêvão','m'],['paulo','Paulo','m'],['timoteo','Timóteo','m'],
  ['sara','Sara','f'],['rebeca','Rebeca','f'],['joquebede','Joquebede','f'],['miria','Miriã','f'],['raabe','Raabe','f'],['debora','Débora','f'],['rute','Rute','f'],['noemi','Noemi','f'],['ana','Ana','f'],['abigail','Abigail','f'],['ester','Ester','f'],['isabel','Isabel','f'],['maria','Maria','f'],['marta','Marta','f'],['madalena','Maria Madalena','f'],['lidia','Lídia','f'],['priscila','Priscila','f']];
@@ -5511,6 +5511,7 @@ $('nt-l').addEventListener('keydown',e=>{const b=e.target.closest('.ax-it');if(b
 /* ---------- novidades (sininho) ---------- */
 // Para avisar algo novo: acrescente no topo desta lista e publique. id único; tipo 'att' (atualização) ou 'aviso'.
 const NOVIDADES=[
+  {id:'n20261226k',d:'2026-12-26',tipo:'att',t:'Noite em Belém',l:['Na ação de Maria, no perfil, ela agora aparece com o menino enrolado nos panos, deita-o na manjedoura e leva as mãos ao coração (Lucas 2:7 e 2:19).','O livrinho da capa mostra os versículos e diz o que é imaginação.']},
   {id:'n20261226j',d:'2026-12-26',tipo:'att',t:'Jesus nas ações dos personagens',l:['No perfil, Jesus agora aparece na ação de cinco personagens: segura a mão de Pedro sobre as águas, chama Mateus na coletoria, chama Maria Madalena pelo nome, conversa com Marta e chama Lázaro para fora.','Para ver, escolha o personagem no seu perfil e toque no botão da capa. O livrinho abre os versículos e diz o que é imaginação.']},
   {id:'n20261226i',d:'2026-12-26',tipo:'att',t:'Jesus nas cenas de Jerusalém',l:['Em Jerusalém no tempo de Jesus, toque em No chão: ele desce o monte das Oliveiras no jumentinho, vira a mesa dos cambistas no Templo e ora no Getsêmani.','O Gólgota ganhou um lugar próprio, visto de longe, durante as trevas da sexta-feira. O botão Ver em 3D de O letreiro e as horas da cruz abre direto ali.','O rosto, a roupa e a posição são imaginação, porque a Bíblia não os descreve.']},
   {id:'n20261226h',d:'2026-12-26',tipo:'att',t:'Ilustrações revisadas',l:['As 90 ilustrações da Bíblia ilustrada foram conferidas uma por uma: textos, contas, versículos e desenho.','Na armadura de Deus, o escudo passou para o braço esquerdo e a espada para a mão direita, como usavam os soldados romanos.']},
@@ -6562,7 +6563,7 @@ $('o-list').addEventListener('click',e=>{const b=e.target.closest('button');if(!
 /* ---------- modo de teste e cópia de segurança ---------- */
 {let tx=false;try{tx=localStorage.getItem('cig-testb-x')==='1'}catch(e){}$('h-test').hidden=TI>=0||tx;$('h-test-x').onclick=()=>{$('h-test').hidden=true;try{localStorage.setItem('cig-testb-x','1')}catch(e){}}}
 /* ---------- atualização automática ---------- */
-const APP_V='20261226122604';
+const APP_V='20261226123805';
 async function checkUpd(){
   if(APP_V==='dev'||!/^https?:/.test(location.protocol))return;
   try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const {v}=await r.json();
