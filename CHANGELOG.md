@@ -2,6 +2,12 @@
 
 Registro das mudanças já publicadas, por data. O guia de trabalho fica em `CLAUDE.md`; aqui fica o que já foi feito, para consulta. Cada nova publicação com mudança visível acrescenta uma entrada aqui e um item em `NOVIDADES` no index.html.
 
+## Regras do Firestore de 25/12/2026 (publicadas pelo Roger às 21h32)
+
+- Curtidas, visualizações, comentários e fotos de perfil só podem ser lidos por quem entrou com a conta Google.
+- Fotos e nomes de usuário (@) só podem ser consultados um por vez; não dá mais para listar todos.
+- O app não mudou. Comentários de antes de 20/12 podem aparecer sem o @.
+
 ## Atualização de 25/12/2026 (duas pessoas no mesmo celular), sem mudança no Firestore
 
 - Pedido do Roger: quando outra conta Google entra num celular que já tem dados, a tela "Estes dados são seus?" (`#dn`) oferece Começar do zero, Trazer para a minha conta ou Entrar com outra conta. Antes, os dados da primeira pessoa iam direto para a conta da segunda.

@@ -71,9 +71,10 @@ service cloud.firestore {
       return request.auth != null
         && request.auth.token.firebase.sign_in_provider != 'anonymous';
     }
+    // 23/12/2026: curtidas, visualizações e comentários só aparecem para quem entrou com o Google
     match /palavras/{pid} {
       match /curtidas/{uid} {
-        allow read: if request.auth != null;
+        allow read: if isGoogle();
         allow create: if isGoogle()
           && request.auth.uid == uid
           && !bloqueado()
@@ -82,7 +83,7 @@ service cloud.firestore {
         allow delete: if request.auth != null && request.auth.uid == uid;
       }
       match /vistas/{uid} {
-        allow read: if request.auth != null;
+        allow read: if isGoogle();
         allow create: if request.auth != null
           && request.auth.uid == uid
           && !bloqueado()
@@ -92,7 +93,7 @@ service cloud.firestore {
       }
       // ccurtidas (20/12/2026): curtidas em comentários, id = <cid>_<uid>
       match /ccurtidas/{lid} {
-        allow read: if request.auth != null;
+        allow read: if isGoogle();
         allow create: if isGoogle()
           && !bloqueado()
           && request.resource.data.keys().hasOnly(['cid','at'])
@@ -104,7 +105,7 @@ service cloud.firestore {
           || (request.auth != null && lid == resource.data.cid + '_' + request.auth.uid);
       }
       match /comentarios/{cid} {
-        allow read: if request.auth != null;
+        allow read: if isGoogle();
         // respostas (20/12/2026): pai = comentário respondido (qualquer nível), raiz = comentário principal da conversa
         allow create: if isGoogle()
           && !semComentar()
@@ -136,8 +137,9 @@ service cloud.firestore {
       }
     }
     // avatares (20/12/2026): foto pequena (96 px) da pessoa nos comentários; sai se ela desligar a opção ou remover a foto
+    // 23/12/2026: só abre uma foto por vez (get), e só quem entrou com o Google; sem isso, dava para baixar as fotos de todos de uma vez
     match /avatares/{uid} {
-      allow read: if request.auth != null;
+      allow get: if isGoogle();
       allow create, update: if isGoogle()
         && request.auth.uid == uid
         && !bloqueado()
@@ -185,8 +187,9 @@ service cloud.firestore {
     }
     // usuarios (20/12/2026): nome de usuário (@) único; o id do documento é o próprio @, então dois não podem existir.
     // Não há update: para trocar, a pessoa cria o novo e apaga o antigo.
+    // 23/12/2026: consulta um @ por vez (get); não dá para listar todos
     match /usuarios/{h} {
-      allow read: if request.auth != null;
+      allow get: if request.auth != null;
       allow create: if request.auth != null
         && !bloqueado()
         && h.matches('^[a-z0-9_][a-z0-9._]{1,18}[a-z0-9_]$')
