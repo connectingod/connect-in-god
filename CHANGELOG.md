@@ -2,6 +2,15 @@
 
 Registro das mudanças já publicadas, por data. O guia de trabalho fica em `CLAUDE.md`; aqui fica o que já foi feito, para consulta. Cada nova publicação com mudança visível acrescenta uma entrada aqui e um item em `NOVIDADES` no index.html.
 
+## Atualização de 25/12/2026 (duas pessoas no mesmo celular), sem mudança no Firestore
+
+- Pedido do Roger: quando outra conta Google entra num celular que já tem dados, a tela "Estes dados são seus?" (`#dn`) oferece Começar do zero, Trazer para a minha conta ou Entrar com outra conta. Antes, os dados da primeira pessoa iam direto para a conta da segunda.
+- Até a resposta, nada vai para a conta nova: nem backup, nem registro no painel, nem foto. Se o app for fechado no meio, a pergunta volta ao abrir.
+- Começar do zero tira do celular os dados da outra pessoa. O que ainda não estava no backup dela fica guardado só neste celular e volta quando ela entrar de novo, assim como o rascunho da carta. Sem espaço para guardar, avisa e não apaga nada.
+- Sair da conta envia antes para o backup o que faltava (até 6 segundos).
+- Defeito achado no teste: ao sair da conta, a pessoa era gravada uma segunda vez no painel, pela sessão sem conta da tela de entrada. Corrigido.
+- Privacidade e dados, em Sua conta, explica a pergunta. Teste novo: `tools/testes/dono.py`. Falta conferir em celular de verdade. Novidade `n20261225b`.
+
 ## Atualização de 25/12/2026 (botão voltar do Android), sem mudança no Firestore
 
 - No Android, o botão voltar do celular fechava o app inteiro, mesmo com uma leitura aberta. Agora fecha a janela de cima, depois a tela do menu, depois leva para a Hoje. Na Hoje, sem nada aberto, avisa "Toque em voltar de novo para sair", e o toque seguinte sai.
