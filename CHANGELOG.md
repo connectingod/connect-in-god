@@ -2,6 +2,14 @@
 
 Registro das mudanças já publicadas, por data. O guia de trabalho fica em `CLAUDE.md`; aqui fica o que já foi feito, para consulta. Cada nova publicação com mudança visível acrescenta uma entrada aqui e um item em `NOVIDADES` no index.html.
 
+## Atualização de 26/12/2026 (avisos pelo painel), com regras novas no Firestore
+
+- **Pedido do Roger:** escrever e enviar avisos do grupo pelo próprio painel, sem depender de uma versão nova do app.
+- Painel › Avisos para o grupo: título, mensagem (até 1.000 letras, com link), prévia, confirmação, corrigir e excluir. O aviso vai para a aba Avisos do sininho, com contador, e sai depois de 10 dias.
+- Regras: entrou `mural/avisos` (lê quem entrou com o Google, só o líder escreve). O resto das regras é igual. Sem elas, o app segue normal e o painel avisa que faltam.
+- Gasto: uma leitura por abertura e no máximo uma a cada 9 minutos com o app em uso.
+- Testado: 32 conferências das regras no simulador oficial do Google e 29 do app (envio com rede lenta sem duplicar, dois aparelhos, correção, exclusão, prazo, 320 px, tema escuro). Novidade `n20261226s`.
+
 ## Atualização de 26/12/2026 (abrir sem internet), sem mudança no Firestore
 
 - **Pedido do Roger:** o app abrir sem internet pelo ícone.

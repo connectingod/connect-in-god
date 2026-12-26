@@ -187,6 +187,16 @@ service cloud.firestore {
             && get(/databases/$(database)/documents/palavras/$(request.resource.data.pid)/comentarios/$(request.resource.data.rid)).data.uid == request.auth.uid
             && get(/databases/$(database)/documents/palavras/$(request.resource.data.pid)/comentarios/$(request.resource.data.rid)).data.pai == request.resource.data.cid));
     }
+    // mural (26/12/2026): avisos do líder para o grupo, todos num documento só (mural/avisos), para gastar uma leitura por abertura.
+    // Lê quem entrou com o Google; só o admin escreve. Ninguém lista a coleção nem apaga o documento.
+    match /mural/avisos {
+      allow get: if isGoogle();
+      allow create, update: if isAdmin()
+        && request.resource.data.keys().hasOnly(['L','at'])
+        && request.resource.data.L is list
+        && request.resource.data.L.size() <= 10
+        && request.resource.data.at is int;
+    }
     // usuarios (20/12/2026): nome de usuário (@) único; o id do documento é o próprio @, então dois não podem existir.
     // Não há update: para trocar, a pessoa cria o novo e apaga o antigo.
     // 23/12/2026: consulta um @ por vez (get); não dá para listar todos

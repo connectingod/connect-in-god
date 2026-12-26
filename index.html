@@ -1099,13 +1099,29 @@ html.blq-on,html.blq-on body{overflow:hidden}
     <div class="fs-x"><button id="apo-up" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.300-5.700"/><path d="M20 3.500V8h-4.500"/></svg>Atualizar pedidos</button></div>
   </section>
 
+  <section class="view" id="v-adav">
+    <h2>Avisos para o grupo</h2>
+    <div class="card fm av-f" id="mu-f">
+      <h3 id="mu-h">Novo aviso</h3>
+      <label><span>Título</span><input id="mu-t" type="text" maxlength="80" autocomplete="off" placeholder="Exemplo: Oração hoje às 22h30"></label>
+      <label class="su-m"><span>Mensagem</span><textarea id="mu-p" maxlength="1000" rows="4" placeholder="Escreva o aviso. Você pode colar um link."></textarea><small id="mu-c">0 / 1.000</small></label>
+      <div id="mu-v" hidden><p class="av-l">Como o grupo vai ver</p><div id="mu-vx"></div></div>
+      <p class="av-n">Aparece no sininho de quem entrou com a conta, na aba Avisos, quando a pessoa abre o app. Sai sozinho depois de 10 dias. Todos leem, inclusive menores de idade: não escreva telefone, endereço nem dados de outras pessoas.</p>
+      <button class="btn hot" id="mu-go" type="button" disabled>Enviar para todos</button>
+      <button class="btn line" id="mu-no" type="button" hidden>Cancelar a edição</button>
+    </div>
+    <h3 class="ph-h" id="mu-lh">Avisos no ar</h3>
+    <div id="mu-l"></div>
+    <div class="fs-x"><button id="mu-up" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.300-5.700"/><path d="M20 3.500V8h-4.500"/></svg>Atualizar a lista</button></div>
+  </section>
+
   <section class="view" id="v-adm">
     <h2>Painel de usuários</h2>
     <button class="ib" id="ad-up" type="button" aria-label="Atualizar lista"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.7"/><path d="M20 3.5V8h-4.5"/></svg></button>
     <div class="seg" id="ad-ab" role="tablist" aria-label="Partes do painel"><button type="button" role="tab" data-adab="res">Resumo</button><button type="button" role="tab" data-adab="pes">Pessoas</button><button type="button" role="tab" data-adab="num">Números</button></div>
     <div id="ad-msg"></div>
     <div id="ad-p-res">
-    <div class="fa-t"><button data-go="admsg" id="ad-mg" type="button" hidden style="--c:var(--hot)"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.500h16v11.500H9.500L5 20.500V17H4z"/></svg></i><b>Mensagens</b><span>Sugestões, problemas e elogios</span><em class="sgn" id="ad-mg-n" hidden></em></button><button data-go="adpo" id="ad-po" type="button" hidden style="--c:#7c4dff"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.500s-7.500-4.600-9-9.400A4.800 4.800 0 0 1 12 7.600a4.800 4.800 0 0 1 9 3.500c-1.500 4.800-9 9.400-9 9.400z"/><path d="M12 10.500v5.500M9.300 13.200h5.400"/></svg></i><b>Pedidos de oração</b><span>Com nome ou anônimos</span><em class="sgn" id="ad-po-n" hidden></em></button></div>
+    <div class="fa-t"><button data-go="admsg" id="ad-mg" type="button" hidden style="--c:var(--hot)"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.500h16v11.500H9.500L5 20.500V17H4z"/></svg></i><b>Mensagens</b><span>Sugestões, problemas e elogios</span><em class="sgn" id="ad-mg-n" hidden></em></button><button data-go="adpo" id="ad-po" type="button" hidden style="--c:#7c4dff"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.500s-7.500-4.600-9-9.400A4.800 4.800 0 0 1 12 7.600a4.800 4.800 0 0 1 9 3.500c-1.500 4.800-9 9.400-9 9.400z"/><path d="M12 10.500v5.500M9.300 13.200h5.400"/></svg></i><b>Pedidos de oração</b><span>Com nome ou anônimos</span><em class="sgn" id="ad-po-n" hidden></em></button><button data-go="adav" id="ad-av" class="fa-w" type="button" hidden style="--c:#e08a00"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4a1.500 1.500 0 0 0 1.500 1.500H8L17 20V4L8 8.500H5.500A1.500 1.500 0 0 0 4 10z"/><path d="M8 15.500V20M20 9.500a4 4 0 0 1 0 5"/></svg></i><b>Avisos para o grupo<small id="ad-av-s">Escreva e envie para o sininho de todos</small></b><svg class="fa-s" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button></div>
     <div class="ak" id="ad-k"></div>
     <div id="ad-att"></div>
     <div class="fs-x"><button id="ad-out" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h4M15 8l4 4-4 4M19 12H9"/></svg>Sair da conta Google</button></div>
@@ -1630,6 +1646,7 @@ Object.assign(ICON,{
  cf_pessoa:CFI('#3b7be0','<circle cx="32" cy="26.5" r="6.5"/><path d="M20.5 45c1.6-6.5 6.2-9.5 11.5-9.5s9.9 3 11.5 9.5"/>','menos'),
  cf_desbloq:CFI('#34a16f','<rect x="21.5" y="30" width="21" height="15" rx="3.5"/><path d="M26.5 30v-5a6 6 0 0 1 11.3-2.8M32 36v3"/>'),
  cf_fala:CFI('#34a16f','<path d="M18.5 22a4 4 0 0 1 4-4h19a4 4 0 0 1 4 4v13a4 4 0 0 1-4 4h-12l-7 6v-6a4 4 0 0 1-4-4zM24.5 26h15M24.5 31h9"/>','ok'),
+ cf_aviso:CFI('#e08a00','<path d="M19 29v6a2.500 2.500 0 0 0 2.500 2.500h4L40 45V19L25.500 26.500h-4A2.500 2.500 0 0 0 19 29z"/><path d="M25.500 37.500V45M44.500 27a7 7 0 0 1 0 10"/>'),
  cf_mensagem:CFI('#ff5a3c','<rect x="17" y="20" width="30" height="22" rx="4"/><path d="M18 22.5l14 10 14-10"/>','x'),
 });
 const MARCOS=[[3,'semente','Semente','3 dias seguidos · Marcos 4:20'],[5,'raizes','Raízes','5 dias seguidos · Colossenses 2:7'],[7,'broto','Primeira semana','7 dias seguidos · Marcos 4:27'],[15,'lampada','Lâmpada para os pés','15 dias seguidos · Salmos 119:105'],[21,'chama','Chama acesa','21 dias seguidos · Levítico 6:13'],[30,'pomba','Pomba','30 dias seguidos · Mateus 3:16'],[40,'deserto','Deserto vencido','40 dias seguidos · Mateus 4:2'],[50,'duas','Pentecostes','50 dias seguidos · Atos 2:1-3'],[100,'ancora','Âncora firme','100 dias seguidos · Hebreus 6:19'],[150,'estrela','Estrela','150 dias seguidos · Daniel 12:3'],[200,'trofeu','Prêmio da corrida','200 dias seguidos · 1 Coríntios 9:24'],[365,'coroa','Ano inteiro','365 dias seguidos · 2 Timóteo 4:7-8']];/* ordem revista em 19/12/2026: crescimento (semente, raízes, broto), luz e fogo, Espírito, perseverança e a coroa no fim */
@@ -1690,7 +1707,7 @@ function fbStart(){const F=FB();if(!F||fbStart.ok)return;fbStart.ok=1;
     if(uhGarante.de!==u.uid){uhGarante.de=u.uid;uhGarante.ok=0;clOk=false}
     fbUser=u;isAdm=!u.isAnonymous&&(u.email||'').toLowerCase()===ADMIN_EMAIL;$('adm-btn').hidden=!isAdm;rCloud();rConta();if(!u.isAnonymous&&!gBusy){if(!clLs('cig-dono')&&!isPainel())clLs('cig-dono',u.uid);else if(dnPend()){clearTimeout(dnConf.t);dnConf.t=setTimeout(dnConf,900)}}gateEval();if(MOD&&MOD.uid&&MOD.uid!==u.uid&&!isAdm){MOD=null;try{localStorage.removeItem(MOD_C)}catch(e){}modUi()}if(isAdm){modUi();msgBadge()}else{mgRows=[];nvBadge();sgFetch(true);modFetch(true)}
     memIni=null;try{const ms=await wt(F.getDoc(F.doc(F.fs,'members',u.uid)),8000);if(ms)memIni=ms.exists()?(ms.data().inicio||Date.now()):Date.now()}catch(e){}
-    pushMem();if($('v-adm').classList.contains('on'))loadAdm();if(!u.isAnonymous){avSync();ntFetch()}pgDepois(2500);setTimeout(poSync,4000);
+    pushMem();if($('v-adm').classList.contains('on'))loadAdm();if(!u.isAnonymous){avSync();ntFetch();muFetch()}pgDepois(2500);setTimeout(poSync,4000);
     if(!u.isAnonymous){clearTimeout(clAutoAsk.t);clAutoAsk.t=setTimeout(clAutoAsk,4000);if(clOn())setTimeout(clVai,1200)}
   });
 }
@@ -1755,7 +1772,7 @@ function admMsg(h){$('ad-msg').innerHTML=h;$('v-adm').classList.toggle('so',!!h&
 async function loadAdm(forca){
   const F=FB();admVai(admAb);$('ad-ab').hidden=!isAdm;$('ad-out').hidden=!isAdm;
   if(!F)return admMsg('<div class="card lbl">Conectando ao servidor… Se demorar, verifique a internet e toque em Atualizar, no alto da tela.</div>');
-  $('ad-mg').hidden=!isAdm;$('ad-po').hidden=!isAdm;if(isAdm)msgBadge();
+  $('ad-mg').hidden=!isAdm;$('ad-po').hidden=!isAdm;$('ad-av').hidden=!isAdm;muTile();if(isAdm)msgBadge();
   if(!isAdm){ADM.rows=[];admMsg('<div class="card"><p class="lbl" style="margin:0 0 12px">Área restrita ao criador do app. Entre com a conta Google autorizada.</p><button class="btn hot" id="ad-in" style="width:100%">Entrar com Google</button></div>');$('ad-in').onclick=admLogin;return}
   if(!forca&&ADM.rows.length&&Date.now()-ADM.at<3e5){admMsg('');rAdm();return}
   if(!ADM.rows.length)admMsg('<div class="card lbl">Carregando…</div>');
@@ -2950,8 +2967,8 @@ let tbK=null;function tbPos(k){const i=TABS.findIndex(t=>t[0]===k),p=$('tb-p');i
   document.querySelectorAll('#tabs button').forEach(b=>{const on=b.dataset.v===k;if(on)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');b.classList.toggle('go',on&&tbK!==null&&k!==tbK)});tbK=k}
 let curV='hoje',menuFrom='hoje',cfgFrom='mais';
 document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.v==='hoje'));tbPos('hoje');
-const SUBV=['notas','livros','est','rec','vsal','rtano','pulpito','obj','busca','grifos','ilus','pvl','lembrete','cartas','sec','sug','admsg','adpo','adm','ler','priv'],backFrom={};let navBk=false;
-const show=k=>{if(k!=='perfil')pvvFecha();if(k==='cfg')cfTopo();if(SUBV.includes(k)&&curV!==k&&!navBk)backFrom[k]=curV;if(k!=='lembrete'){const sk=document.getElementById('cal-skip');if(sk)sk.hidden=true}if(!navBk&&k==='mais'&&curV!=='mais'&&curV!=='cfg')menuFrom=curV;if(!navBk&&k==='cfg'&&curV!=='cfg')cfgFrom=curV;if(k==='nov'&&curV!=='nov')nvFrom=curV;curV=k;if(k==='ler')rLer();if(k==='ilus')rIlus();if(k==='pvl')rPvl();if(k==='rec')rRec();if(k==='est')rEst();if(k==='vsal')rVsal();if(k==='rtano')rRtAno();if(k==='cartas')rCartas();if(k==='sec'){rSec();setTimeout(SOM.prepara,400)}if(k==='lembrete')lbNoite();if(k==='notas')rNotas();if(k==='nov')rNov();if(k==='sug'){rSug();sgFetch(true)}if(k==='admsg')loadMsg();if(k==='adpo')loadPo();if(k==='adm')loadAdm();else if(/painel/i.test(location.hash)){try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}const tk=['notas','nov','livros','est','rec','vsal','rtano','pulpito','obj','busca','grifos','ilus','pvl','lembrete','adm','cartas','sec','sug','admsg','adpo','ler','priv','cfg'].includes(k)?((k==='cfg'&&cfgFrom==='perfil')||k==='vsal'||k==='rtano'||k==='sec'?'perfil':'mais'):k;$('mn').classList.toggle('on',k==='mais');$('nv').classList.toggle('on',k==='nov');document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+k));document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.v===tk));tbPos(tk);if(k==='conq')try{rConq()}catch(e){}if(k==='plano')rPlano();window.scrollTo(0,0)};
+const SUBV=['notas','livros','est','rec','vsal','rtano','pulpito','obj','busca','grifos','ilus','pvl','lembrete','cartas','sec','sug','admsg','adpo','adav','adm','ler','priv'],backFrom={};let navBk=false;
+const show=k=>{if(k!=='perfil')pvvFecha();if(k==='cfg')cfTopo();if(SUBV.includes(k)&&curV!==k&&!navBk)backFrom[k]=curV;if(k!=='lembrete'){const sk=document.getElementById('cal-skip');if(sk)sk.hidden=true}if(!navBk&&k==='mais'&&curV!=='mais'&&curV!=='cfg')menuFrom=curV;if(!navBk&&k==='cfg'&&curV!=='cfg')cfgFrom=curV;if(k==='nov'&&curV!=='nov')nvFrom=curV;curV=k;if(k==='ler')rLer();if(k==='ilus')rIlus();if(k==='pvl')rPvl();if(k==='rec')rRec();if(k==='est')rEst();if(k==='vsal')rVsal();if(k==='rtano')rRtAno();if(k==='cartas')rCartas();if(k==='sec'){rSec();setTimeout(SOM.prepara,400)}if(k==='lembrete')lbNoite();if(k==='notas')rNotas();if(k==='nov')rNov();if(k==='sug'){rSug();sgFetch(true)}if(k==='admsg')loadMsg();if(k==='adpo')loadPo();if(k==='adav')loadMu();if(k==='adm')loadAdm();else if(/painel/i.test(location.hash)){try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}const tk=['notas','nov','livros','est','rec','vsal','rtano','pulpito','obj','busca','grifos','ilus','pvl','lembrete','adm','cartas','sec','sug','admsg','adpo','adav','ler','priv','cfg'].includes(k)?((k==='cfg'&&cfgFrom==='perfil')||k==='vsal'||k==='rtano'||k==='sec'?'perfil':'mais'):k;$('mn').classList.toggle('on',k==='mais');$('nv').classList.toggle('on',k==='nov');document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+k));document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.v===tk));tbPos(tk);if(k==='conq')try{rConq()}catch(e){}if(k==='plano')rPlano();window.scrollTo(0,0)};
 const MAIS_IC={pvl:'<rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="M10 9.2v5.6l4.8-2.8z"/>',notas:'<path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/>',perfil:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',obj:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',cartas:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',livros:'<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/>',pulpito:'<rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4M8 22h8"/>',ler:'<path d="M2 5h6a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2z"/><path d="M22 5h-6a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h7z"/>',ilus:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 16l5-5 4 4 3-3 6 6"/><circle cx="15.5" cy="8.5" r="1.5"/>',busca:'<circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/>',grifos:'<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>',lembrete:'<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/>',tour:'<circle cx="12" cy="12" r="9"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01"/>',priv:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><rect x="9.5" y="11" width="5" height="4" rx="1"/><path d="M10.5 11V9.5a1.5 1.5 0 0 1 3 0V11"/>',sug:'<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',adm:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6.5 6.5 0 0 1 3.5 6"/>'};
 /* Connect Play: enquanto a área de jogos estiver fechada, o toque balança o cadeado e explica */
 function cplAviso(){const b=$('cpl-b');b.classList.remove('nao');void b.offsetWidth;b.classList.add('nao');modalSvg('<span class="cpl-m"><img src="jogos/controle.webp" alt="" width="680" height="427"></span>','Projeto em desenvolvimento','O Connect Play, a área de jogos bíblicos do Connect in God, ainda está sendo preparado. Quando estiver pronto, o aviso chega aqui no app.','Entendi')}
@@ -5558,6 +5575,7 @@ $('nt-l').addEventListener('keydown',e=>{const b=e.target.closest('.ax-it');if(b
 /* ---------- novidades (sininho) ---------- */
 // Para avisar algo novo: acrescente no topo desta lista e publique. id único; tipo 'att' (atualização) ou 'aviso'.
 const NOVIDADES=[
+  {id:'n20261226s',d:'2026-12-26',tipo:'att',t:'Avisos do grupo no sininho',l:['Recados sobre encontros, oração e outras datas do grupo agora chegam direto na aba Avisos do sininho, sem esperar uma atualização do app.','O número vermelho no sininho mostra quando há um aviso que você ainda não viu. Cada aviso fica ali por 10 dias.']},
   {id:'n20261226r',d:'2026-12-26',tipo:'att',t:'O app agora abre sem internet',l:['Toque no ícone mesmo sem sinal: o app abre, com a leitura do dia, o seu plano e as suas anotações.','A Bíblia na tradução que você usa é guardada no celular sozinha, aos poucos, enquanto o app está aberto com internet (cerca de 1,5 MB, uma vez só). Em Configurações › Tradução da Bíblia aparece quantos livros já estão guardados.','O que você fizer sem internet fica no celular e vai para a sua conta quando a conexão voltar, com o app aberto.','Ainda precisam de internet: vídeos, comentários, pedidos de oração, músicas, ilustrações em 3D e a entrada com a conta Google.']},
   {id:'n20261226q',d:'2026-12-26',tipo:'att',t:'App mais rápido e mais leve',l:['Com internet fraca, o app abre sem ficar com a tela em branco.','Nos vídeos, a janela de comentários mostra os 25 mais recentes. Para ver os outros, toque em Ver comentários anteriores, no alto.','Em celulares antigos, o backup feito em um celular novo agora abre normalmente.','Quem usa leitor de tela (VoiceOver ou TalkBack) consegue acompanhar as janelas que se abrem por cima.','Textos e etiquetas ficaram mais fáceis de ler na Bíblia ilustrada e no Púlpito.']},
   {id:'n20261226p',d:'2026-12-26',tipo:'att',t:'Teste geral do app',l:['Todas as abas, telas e janelas foram testadas de novo, botão por botão, e a virada para 1º de janeiro foi ensaiada.','No Salmo 119, o nome da letra hebraica ("Nun:", "Bete:") não aparece mais grudado no versículo de vida, nos cards e na pesquisa. Na leitura do capítulo, ele continua.','Em celular sem espaço, o app não pede mais o cadastro de novo: busca os seus dados na conta.']},
@@ -5742,6 +5760,53 @@ const NOVIDADES=[
   {id:'n20261214a',d:'2026-12-14',tipo:'aviso',t:'Dezembro é o período de teste',p:'Use o app à vontade para conhecer as funções. No dia 1º de janeiro de 2027 as leituras marcadas e o XP voltam a zero e o plano começa de verdade. Anotações, grifos, livros e o resto continuam guardados.'}
 ];
 let nvFrom='hoje';
+/* ---------- avisos para o grupo, escritos no painel (26/12/2026, pedido do Roger) ----------
+   Tudo num documento só, mural/avisos = {L:[{id,t,p,at,up}],at}: cada abertura gasta uma leitura, com qualquer número de pessoas. Só o admin grava; lê quem entrou
+   com a conta Google. MU é a cópia deste celular (cig-mural), que vale também sem internet. Cada aviso fica 10 dias; os vencidos saem do documento no próximo envio.
+   O id nasce no primeiro toque em Enviar e fica no rascunho (cig-mural-r): tentar de novo com internet fraca não duplica. */
+const MU_D=10*864e5,MU_N=10,MU_DOC=F=>F.doc(F.fs,'mural','avisos');
+let MU=(()=>{try{const x=JSON.parse(localStorage.getItem('cig-mural')||'null');return x&&Array.isArray(x.L)?x:{L:[],f:0}}catch(e){return {L:[],f:0}}})(),MUE=null,muBz=false;
+const muVale=m=>m&&m.id&&m.t&&Date.now()-(m.at||0)<MU_D,muAr=()=>(MU.L||[]).filter(muVale).sort((a,b)=>b.at-a.at);
+const muNovos=()=>{const v=nvSeen();return muAr().filter(m=>!v.has(m.id))};
+function muGuarda(L){MU={L:L.filter(muVale),f:Date.now()};try{localStorage.setItem('cig-mural',JSON.stringify(MU))}catch(e){}}
+/* endereço vira link; o resto do texto passa por esc */
+const muTx=t=>String(t||'').split(/(https?:\/\/[^\s"'<>]+)/).map((x,i)=>{if(!(i%2))return esc(x);const u=x.replace(/[.,;:!?)\]]+$/,'');return `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(u)}</a>${esc(x.slice(u.length))}`}).join('');
+const muArt=(m,nova)=>`<article class="nv-it mu-i${nova?' new':''}"><div class="nv-tg"><span class="k kav">Aviso do grupo</span><span>${esc(quando(m.at))}</span>${nova?'<span class="nw">Novo</span>':''}</div><h3>${esc(m.t)}</h3>${m.p?`<p>${muTx(m.p)}</p>`:''}</article>`;
+async function muFetch(ja){const F=FB();if(!F||!pvMe()||muFetch.b||(!ja&&Date.now()-(muFetch.u||0)<54e4))return;muFetch.b=true;muFetch.u=Date.now();
+  try{const s=await wt(F.getDoc(MU_DOC(F)),10000);if(!s){muFetch.u=0;return}
+    const antes=new Set(muNovos().map(m=>m.id));muGuarda(s.exists()&&Array.isArray(s.data().L)?s.data().L:[]);nvBadge();muTile();
+    const n=muNovos().filter(m=>!antes.has(m.id)).length;if(curV==='nov'&&nvTab==='av')rNov();else if(n&&!document.hidden&&!document.querySelector('.sheet.on,.modal.on,#tour.on'))toast(n===1?'Chegou um aviso do grupo. Toque no sininho.':`Chegaram ${n} avisos do grupo. Toque no sininho.`)
+  }catch(e){if(!e||e.code!=='permission-denied')muFetch.u=0}finally{muFetch.b=false}}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)muFetch()});setInterval(()=>{if(!document.hidden)muFetch()},6e5);addEventListener('online',()=>setTimeout(muFetch,3000));
+/* painel */
+function muTile(){const n=muAr().length;$('ad-av-s').textContent=n?`${n===1?'1 aviso':n+' avisos'} no ar agora`:'Escreva e envie para o sininho de todos'}
+const muRasc=x=>{try{if(x===undefined)return JSON.parse(localStorage.getItem('cig-mural-r')||'null')||{};if(x)localStorage.setItem('cig-mural-r',JSON.stringify(x));else localStorage.removeItem('cig-mural-r')}catch(e){}return {}};
+function muVe(){const t=$('mu-t').value.trim(),p=$('mu-p').value.trim(),n=$('mu-p').value.length,ok=t.length>=3;$('mu-c').textContent=`${n.toLocaleString('pt-BR')} / 1.000`;$('mu-c').classList.toggle('lim',n>=950);
+  $('mu-v').hidden=!ok;if(ok)$('mu-vx').innerHTML=muArt({t,p,at:MUE?MUE.at:Date.now()},!MUE);$('mu-go').disabled=!ok||muBz;$('mu-go').textContent=muBz?'Enviando…':MUE?'Salvar a correção':'Enviar para todos';
+  $('mu-h').textContent=MUE?'Corrigir aviso':'Novo aviso';$('mu-no').hidden=!MUE;mgCresce($('mu-p'))}
+function muPoe(t,p){$('mu-t').value=t||'';$('mu-p').value=p||'';muVe()}
+function rAdav(){const L=muAr();$('mu-l').innerHTML=L.length?L.map(m=>`<div class="mu-c">${muArt(m,false)}<p class="mu-x">${m.up?'Corrigido '+esc(quando(m.up))+'. ':''}Sai em ${esc(new Date(m.at+MU_D).toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'}))}.</p><div class="apo-b"><button type="button" data-mue="${esc(m.id)}">Corrigir</button><button type="button" class="ex" data-mud="${esc(m.id)}">Excluir</button></div></div>`).join(''):'<div class="card lbl">Nenhum aviso no ar. O que você enviar aparece aqui.</div>';muTile()}
+async function loadMu(){MUE=null;const r=muRasc();muPoe(r.t,r.p);rAdav();if(!FB()||!isAdm){$('mu-l').innerHTML='<div class="card lbl">Entre no painel com a conta Google autorizada para enviar avisos.</div>';return}
+  try{const s=await wt(FB().getDoc(MU_DOC(FB())),10000);if(!s)throw 0;muGuarda(s.exists()&&Array.isArray(s.data().L)?s.data().L:[]);if(curV==='adav')rAdav()}
+  catch(e){if(curV==='adav')$('mu-l').innerHTML=`<div class="card lbl">${e&&e.code==='permission-denied'?'Falta colar as regras novas do Firestore no console. Depois de publicar as regras, volte aqui.':'Não foi possível buscar os avisos agora. Verifique a internet e toque em Atualizar a lista.'}</div>`}}
+/* lê o documento antes de gravar, para não apagar um aviso enviado de outro aparelho; devolve 'ok', 'regra', 'cheio' ou 'rede' */
+async function muGrava(fn){const F=FB();if(!F||!isAdm)return 'rede';
+  try{const s=await wt(F.getDoc(MU_DOC(F)),10000);if(!s)return 'rede';const L=fn((s.exists()&&Array.isArray(s.data().L)?s.data().L:[]).filter(muVale));if(!L)return 'cheio';
+    const ok=await wt(F.setDoc(MU_DOC(F),{L,at:Date.now()}).then(()=>true),12000);if(!ok)return 'rede';muGuarda(L);return 'ok'}
+  catch(e){return e&&e.code==='permission-denied'?'regra':'rede'}}
+const MU_ER={regra:'Falta colar as regras novas do Firestore no console. O texto continua aqui.',cheio:`Já há ${MU_N} avisos no ar. Exclua um para enviar outro.`,rede:'Não foi possível confirmar o envio. Verifique a internet e tente de novo. O texto continua aqui.'};
+async function muEnvia(){const t=$('mu-t').value.trim().slice(0,80),p=$('mu-p').value.trim().slice(0,1000),ed=MUE;if(muBz||t.length<3)return;
+  let m;if(ed)m={...ed,t,p,up:Date.now()};else{const r=muRasc(),id=r.id&&r.t0===t+'|'+p?r.id:'m'+Date.now().toString(36);muRasc({t,p,id,t0:t+'|'+p});m={id,t,p,at:Date.now()}}
+  muBz=true;muVe();const r=await muGrava(L=>{const tem=L.some(x=>x.id===m.id);if(!tem&&ed)return [m,...L];return tem?L.map(x=>x.id===m.id?{...m,at:x.at}:x):L.length>=MU_N?null:[m,...L]});muBz=false;
+  if(r!=='ok'){muVe();return toast(MU_ER[r])}
+  try{localStorage.setItem('cig-nov',JSON.stringify([...new Set([...nvSeen(),m.id])]))}catch(e){}
+  if(!ed)muRasc(null);MUE=null;const d=ed?muRasc():{};muPoe(d.t,d.p);nvBadge();if(curV==='adav')rAdav();SOM.play('envio');toast(ed?'Aviso corrigido':'Aviso enviado para todos')}
+$('mu-t').oninput=$('mu-p').oninput=()=>{muVe();if(!MUE){const r=muRasc();muRasc({...r,t:$('mu-t').value,p:$('mu-p').value})}};
+$('mu-go').onclick=()=>{if($('mu-t').value.trim().length<3)return;const ed=MUE;modal('cf_aviso',ed?'Salvar a correção?':'Enviar para todos?',ed?'O texto muda para todos. Quem já leu não recebe de novo como novidade.':'O aviso vai para o sininho de todas as pessoas que usam o app.',ed?'Salvar':'Enviar',muEnvia,true)};
+$('mu-no').onclick=()=>{MUE=null;const r=muRasc();muPoe(r.t,r.p)};$('mu-up').onclick=loadMu;
+$('mu-l').onclick=e=>{const a=e.target.closest('[data-mue]'),b=e.target.closest('[data-mud]');
+  if(a){const m=muAr().find(x=>x.id===a.dataset.mue);if(!m)return;MUE=m;muPoe(m.t,m.p);$('mu-f').scrollIntoView({block:'start',behavior:'smooth'});return}
+  if(b){const m=muAr().find(x=>x.id===b.dataset.mud);if(!m)return;modal('cf_lixo','Excluir este aviso?',`"${m.t}" sai do sininho de todos na próxima vez que cada pessoa abrir o app com internet.`,'Excluir',async()=>{const r=await muGrava(L=>L.filter(x=>x.id!==m.id));if(r!=='ok')return toast(r==='rede'?'Não foi possível excluir agora. Verifique a internet e tente de novo.':MU_ER[r]);if(MUE&&MUE.id===m.id){MUE=null;const d=muRasc();muPoe(d.t,d.p)}nvBadge();if(curV==='adav')rAdav();toast('Aviso excluído')},true)}};
 const nvSeen=()=>{try{return new Set(JSON.parse(localStorage.getItem('cig-nov')||'[]'))}catch(e){return new Set()}};
 /* regras das novidades (19/12/2026): atualizações ('att') e avisos ficam 10 dias (desde 19/12/2026, pedido do Roger; antes 20 e 60); em 30/12/2026 tudo o que foi enviado antes some, para começar 2027 sem novidades antigas; quem entra pela primeira vez neste aparelho não vê as que já existiam (cig-nv-base) */
 const NV_CORTE='2026-12-30';
@@ -5752,7 +5817,7 @@ const nvList=()=>{const hoje=ds(new Date()),att=ds(new Date(Date.now()-10*864e5)
 const supN=()=>isAdm?mgRows.filter(r=>(r.status||'nova')==='nova').length:0;
 const nvNovas=()=>{const v=nvSeen();return nvList().filter(x=>!v.has(x.id)).length};
 /* sininho em abas (20/12/2026, pedido do Roger): Novidades (atualizações do app) e Avisos (comunicados, respostas do suporte e avisos da conta); o admin tem também Suporte */
-function nvCont(){const v=nvSeen(),L=nvList().filter(x=>!v.has(x.id));return {nov:L.filter(x=>x.tipo==='att').length,av:L.filter(x=>x.tipo!=='att').length+avList().filter(a=>!v.has(a.id)).length+respNovas().length+(NT||[]).filter(n=>!v.has(n.id)).length,sup:supN(),po:isAdm?poNovos().length:0}}
+function nvCont(){const v=nvSeen(),L=nvList().filter(x=>!v.has(x.id));return {nov:L.filter(x=>x.tipo==='att').length,av:L.filter(x=>x.tipo!=='att').length+avList().filter(a=>!v.has(a.id)).length+muNovos().length+respNovas().length+(NT||[]).filter(n=>!v.has(n.id)).length,sup:supN(),po:isAdm?poNovos().length:0}}
 function nvBadge(){const c=nvCont(),n=c.nov+c.av+c.sup+c.po,b=$('nv-b');b.hidden=!n;b.textContent=n>9?'9+':n;$('nv').setAttribute('aria-label',n?`Notificações, ${n} ${n===1?'nova':'novas'}`:'Notificações');if(n&&!nvBadge.p){nvBadge.p=1;b.classList.add('pulse')}}
 let nvTab='nov',supAt=0;
 function rNov(){const adm=isAdm;$('nv-sup').hidden=$('nv-po').hidden=!adm;$('nv-tb').classList.toggle('adm',adm);if(!adm&&(nvTab==='sup'||nvTab==='po'))nvTab='nov';$('nv-h').textContent='Notificações';
@@ -5774,8 +5839,8 @@ const nvDias=(N,v)=>{const D={};N.forEach(n=>(D[n.d]=D[n.d]||[]).push(n));const 
 function rNovL(){const v=nvSeen(),av=nvTab==='av';if(av&&NT.slice(0,40).some(n=>n.de&&!(n.de in PVS.av)))avLoad(NT.slice(0,40).map(n=>n.de));
   const nvArt=(n,ix,L)=>{const nw=!v.has(n.id),aviso=n.tipo!=='att';const hd=(ix===0||L[ix-1].d!==n.d)?`<p class="nv-dt">${esc(nvDia(n.d))}</p>`:'';return hd+`<article class="nv-it${nw?' new':''}">${av&&aviso?'<div class="nv-tg"><span class="k kav">Aviso</span></div>':''}<h3>${nw?'<i class="nv-pt" aria-label="Nova"></i>':''}${esc(n.t)}</h3>${n.p?`<p>${esc(n.p)}</p>`:''}${n.l?`<ul>${n.l.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}</article>`};
   let html='',ids=[];
-  if(av){const rn=respNovas(),loc=avList(),N=nvList().filter(n=>n.tipo!=='att');ids=[...N.map(n=>n.id),...loc.map(a=>a.id),...(NT||[]).map(n=>n.id)];
-    html=((NT||[]).length?`<p class="nv-dt">Curtidas e respostas</p>${ntHtml(v)}`:'')+rn.map(r=>`<article class="nv-it new"><div class="nv-tg"><span class="k kav">Resposta</span><span>${esc(quando(r.respAt))}</span><span class="nw">Nova</span></div><div class="sup-hd"><img src="icon.png" alt="" width="36" height="36"><h3>O Suporte do Connect in God respondeu ${r.tipo==='revisao'?'seu pedido de nova avaliação':'sua mensagem'}</h3></div><p>${esc(String(r.resp).length>140?String(r.resp).slice(0,140)+'…':r.resp)}</p><button class="btn hot" type="button" ${r.tipo==='revisao'?'data-rv':'data-go="sug"'} style="width:100%;margin-top:10px;min-height:44px">Ver resposta</button></article>`).join('')
+  if(av){const rn=respNovas(),loc=avList(),N=nvList().filter(n=>n.tipo!=='att');ids=[...N.map(n=>n.id),...loc.map(a=>a.id),...(NT||[]).map(n=>n.id),...muAr().map(m=>m.id)];
+    html=muAr().map(m=>muArt(m,!v.has(m.id))).join('')+((NT||[]).length?`<p class="nv-dt">Curtidas e respostas</p>${ntHtml(v)}`:'')+rn.map(r=>`<article class="nv-it new"><div class="nv-tg"><span class="k kav">Resposta</span><span>${esc(quando(r.respAt))}</span><span class="nw">Nova</span></div><div class="sup-hd"><img src="icon.png" alt="" width="36" height="36"><h3>O Suporte do Connect in God respondeu ${r.tipo==='revisao'?'seu pedido de nova avaliação':'sua mensagem'}</h3></div><p>${esc(String(r.resp).length>140?String(r.resp).slice(0,140)+'…':r.resp)}</p><button class="btn hot" type="button" ${r.tipo==='revisao'?'data-rv':'data-go="sug"'} style="width:100%;margin-top:10px;min-height:44px">Ver resposta</button></article>`).join('')
       +loc.map(a=>{const nw=!v.has(a.id);return `<article class="nv-it${nw?' new':''}"><div class="nv-tg"><span class="k kav">Sua conta</span><span>${esc(quando(a.at))}</span>${nw?'<span class="nw">Nova</span>':''}</div><h3>${esc(a.t)}</h3>${a.p?`<p>${esc(a.p)}</p>`:''}</article>`}).join('')
       +N.map((n,ix)=>nvArt(n,ix,N)).join('');
     if(!html)html='<div class="card nv-vz"><svg viewBox="0 0 96 84" aria-hidden="true"><circle cx="48" cy="40" r="36" fill="#ffc83a" opacity=".28"/><path d="M48 12a20 20 0 0 1 20 20c0 20 8 26 8 26H20s8-6 8-26a20 20 0 0 1 20-20z" fill="#ff5a3c"/><path d="M48 12a20 20 0 0 1 20 20c0 20 8 26 8 26H48z" fill="#e0432b"/><path d="M39 64a9 9 0 0 0 18 0z" fill="#ffc83a"/><circle cx="48" cy="10" r="4" fill="#ffc83a"/></svg><b>Nenhum aviso por enquanto</b><span>Curtidas, respostas e comunicados do grupo aparecem aqui.</span></div>';
@@ -5784,7 +5849,7 @@ function rNovL(){const v=nvSeen(),av=nvTab==='av';if(av&&NT.slice(0,40).some(n=>
   $('nv-l').innerHTML=html;
   try{localStorage.setItem('cig-nov',JSON.stringify([...new Set([...v,...ids])]))}catch(e){}nvBadge();
   const c=nvCont(),bd=(id,n)=>{const e=$(id);e.hidden=!n;e.textContent=n>9?'9+':n};bd('nv-nb',av?c.nov:0);bd('nv-ab',av?0:c.av)}
-$('nv').onclick=()=>{if(curV!=='nov'){const c=nvCont();nvTab=isAdm&&c.po?'po':isAdm&&c.sup&&!c.nov&&!c.av?'sup':c.av&&!c.nov?'av':c.nov?'nov':nvTab}show(curV==='nov'?nvFrom:'nov')};
+$('nv').onclick=()=>{if(curV!=='nov'){const c=nvCont();nvTab=muNovos().length?'av':isAdm&&c.po?'po':isAdm&&c.sup&&!c.nov&&!c.av?'sup':c.av&&!c.nov?'av':c.nov?'nov':nvTab}show(curV==='nov'?nvFrom:'nov')};
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){if(isAdm)msgBadge();else{sgFetch();modFetch()}}});setInterval(()=>{if(!document.hidden){if(isAdm)msgBadge();else{if(!sgRows||sgRows.some(r=>!r.resp))sgFetch(true);if(Date.now()-modAt>54e4)modFetch(true)}}modFim()},180000);$('nv-x').onclick=()=>show(nvFrom);
 nvBadge();
 $('mn').onclick=()=>show(curV==='mais'?menuFrom:'mais');$('mn-x').onclick=()=>show(menuFrom);$('cfg-x').onclick=()=>show(cfgFrom);
@@ -6646,7 +6711,7 @@ $('o-list').addEventListener('click',e=>{const b=e.target.closest('button');if(!
 /* ---------- modo de teste e cópia de segurança ---------- */
 {let tx=false;try{tx=localStorage.getItem('cig-testb-x')==='1'}catch(e){}$('h-test').hidden=TI>=0||tx;$('h-test-x').onclick=()=>{$('h-test').hidden=true;try{localStorage.setItem('cig-testb-x','1')}catch(e){}}}
 /* ---------- atualização automática ---------- */
-const APP_V='20261226204207';
+const APP_V='20261226205757';
 async function checkUpd(){
   if(APP_V==='dev'||!/^https?:/.test(location.protocol))return;
   try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const {v}=await r.json();
@@ -7887,7 +7952,7 @@ body::after{content:"";position:fixed;left:0;right:0;bottom:0;height:calc(84px +
 #v-nov .nv-it,#v-nov .nv-it.new{border:0;border-radius:24px;padding:17px 18px;margin-bottom:12px;box-shadow:var(--sh)}#v-nov .nv-it h3{font-size:18px;font-weight:800;letter-spacing:-.01em}#v-nov .nv-it p{font-size:15.5px}
 .nv-pt{display:inline-block;width:10px;height:10px;margin-right:8px;border-radius:50%;background:var(--hot);vertical-align:1px}
 #v-nov .nv-it ul{display:grid;gap:8px;margin:10px 0 0;padding:0;list-style:none;font-size:15.5px;line-height:1.45}#v-nov .nv-it li{position:relative;margin:0;padding-left:18px}#v-nov .nv-it li::before{content:"";position:absolute;left:2px;top:.55em;width:6px;height:6px;border-radius:50%;background:color-mix(in srgb,var(--hot) 55%,transparent)}
-#v-nov .nv-tg{font-size:13px;font-weight:700;letter-spacing:0;text-transform:none}#v-nov .nv-tg .k,#v-nov .nv-tg .nw{padding:3px 11px}
+#v-nov .nv-tg,#v-adav .nv-tg{font-size:13px;font-weight:700;letter-spacing:0;text-transform:none}#v-nov .nv-tg .k,#v-nov .nv-tg .nw,#v-adav .nv-tg .k,#v-adav .nv-tg .nw{padding:3px 11px}
 .nv-vz{display:grid;justify-items:center;margin-top:18px;padding:26px 24px 28px!important;text-align:center}.nv-vz svg{width:104px;height:auto;margin-bottom:10px}.nv-vz b{font:800 20px/1.25 Outfit,sans-serif;letter-spacing:-.01em}.nv-vz span{margin-top:5px;font-size:15.5px;line-height:1.42;color:var(--mute);text-wrap:balance}
 #v-nov .nd{padding:0;margin:0 0 12px;overflow:hidden}#v-nov .nv-seg+#nv-l>.nd:first-child{margin-top:16px}.nd summary,.nd-i summary{display:flex;align-items:center;list-style:none;cursor:pointer}.nd summary::-webkit-details-marker{display:none}
 .nd>summary{gap:10px;min-height:62px;padding:8px 14px 8px 18px}.nd>summary b{flex:1;font:800 20px/1.2 Outfit,sans-serif;letter-spacing:-.01em}.nd>summary span{font-size:14px;color:var(--mute)}.nd>summary em{padding:3px 11px;border-radius:999px;background:var(--soft);color:light-dark(#c8371d,#ff9d86);font-style:normal;font-size:13px;font-weight:700}
@@ -8363,6 +8428,11 @@ html.kb #pvc-sh.vcm-s.on{top:calc(var(--vt) + var(--cvk) + env(safe-area-inset-t
 .fa-ms{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:54px;border:0;border-top:1px solid var(--line);background:none;color:light-dark(#d23f22,#ff9a80);font:700 16px Outfit,sans-serif;cursor:pointer}.fa-ms small{font-size:14px;font-weight:500;color:var(--mute)}
 #ad-p-res .fs-x:has(>#ad-out[hidden]){display:none}
 @media(max-width:350px){#v-adm .ak::before{width:72px;height:72px;right:-24px;top:-30px}.ak .fa-1 span{font-size:16px}#ad-p-res .fa-t button{padding:9px;gap:9px;min-height:64px}#ad-p-res .fa-t i{width:36px;height:36px}#ad-p-res .fa-t b{font-size:14.500px}#ad-ab button{font-size:14.500px}}
+/* avisos para o grupo (26/12/2026) */
+.fa-t .fa-w{grid-column:1/-1;display:flex;align-items:center;gap:14px;min-height:0;padding:16px}.fa-t .fa-w[hidden]{display:none}.fa-w i{flex:none;margin:0}.fa-w b{flex:1;min-width:0;margin:0}.fa-w small{display:block;margin-top:2px;font-size:14px;font-weight:500;line-height:1.3;color:var(--mute)}.fa-w .fa-s{flex:none;width:22px;height:22px;stroke:var(--mute)}
+#v-adav .card{border:0;border-radius:26px;box-shadow:var(--sh)}.av-f{padding:20px 18px}.av-f>h3{font-size:20px;margin-bottom:14px}.av-f label{display:block;margin-bottom:14px}.av-f label>span{display:block;margin-bottom:6px;font-size:15.500px;font-weight:600}.av-f #mu-t{display:block;width:100%;min-height:54px;padding:14px 16px;border:2px solid transparent;border-radius:18px;font-size:17px;background:color-mix(in srgb,var(--ink) 5%,transparent)}.av-f #mu-t:focus{border-color:var(--hot);outline:0}.av-f #mu-p{font-size:17px;line-height:1.45;resize:none;min-height:128px}.av-l{margin:4px 0 8px;font-size:14px;font-weight:600;color:var(--mute)}.av-n{margin:14px 0;font-size:14px;line-height:1.45;color:var(--mute)}.av-f .btn{width:100%;min-height:56px;font-size:17px;border-radius:999px}.av-f .btn+.btn{margin-top:10px}
+#v-adav .nv-it{border:0;border-radius:22px;padding:16px;margin:0;background:color-mix(in srgb,var(--sun) 13%,var(--card))}#v-adav .nv-it h3{font-size:18px;font-weight:800}.mu-i p{white-space:pre-line;overflow-wrap:anywhere}.mu-i p a{color:light-dark(#c9371b,#ff9a80);font-weight:600;text-decoration:underline;text-underline-offset:2px}
+.mu-c{padding:14px;margin-bottom:12px;border-radius:28px;background:var(--card);box-shadow:var(--sh)}.mu-x{margin:12px 4px;font-size:14px;color:var(--mute)}
 </style>
 </body>
 </html>

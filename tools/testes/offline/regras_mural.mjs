@@ -1,0 +1,21 @@
+import {initializeTestEnvironment as I,assertSucceeds as S,assertFails as F} from '@firebase/rules-unit-testing';
+import {doc,getDoc,getDocs,setDoc,deleteDoc,collection,updateDoc} from 'firebase/firestore';import {readFileSync} from 'fs';
+const e=await I({projectId:'demo-cig',firestore:{rules:readFileSync('r.rules','utf8'),host:'127.0.0.1',port:8085}});
+const g={firebase:{sign_in_provider:'google.com'}},an={firebase:{sign_in_provider:'anonymous'}};
+const adm=e.authenticatedContext('adm',{email:'lider@exemplo.com',email_verified:true,...g}).firestore(),falso=e.authenticatedContext('f',{email:'lider@exemplo.com',email_verified:false,...g}).firestore(),u=e.authenticatedContext('u1',{email:'maria@exemplo.com',email_verified:true,...g}).firestore(),a=e.authenticatedContext('a1',an).firestore(),n=e.unauthenticatedContext().firestore();
+let ok=0,r=0;const T=async(t,p)=>{try{await p;ok++}catch(x){r++;console.log('FALHA',t,String(x).slice(0,160))}};
+const M=d=>doc(d,'mural/avisos'),L=[{id:'m1',t:'Aviso',p:'Texto',at:1}],D={L,at:1};
+await T('ler vazio',S(getDoc(M(u))));
+await T('admin cria',S(setDoc(M(adm),D)));await T('admin muda',S(setDoc(M(adm),{L:[...L,...L],at:2})));await T('admin esvazia',S(setDoc(M(adm),{L:[],at:3})));
+await T('google lê',S(getDoc(M(u))));await T('anônimo não lê',F(getDoc(M(a))));await T('sem conta não lê',F(getDoc(M(n))));
+await T('usuário não grava',F(setDoc(M(u),D)));await T('anônimo não grava',F(setDoc(M(a),D)));await T('e-mail não verificado não grava',F(setDoc(M(falso),D)));
+await T('11 avisos não',F(setDoc(M(adm),{L:Array(11).fill(L[0]),at:1})));await T('campo a mais não',F(setDoc(M(adm),{...D,z:1})));await T('L texto não',F(setDoc(M(adm),{L:'x',at:1})));await T('sem at não',F(setDoc(M(adm),{L})));
+await T('ninguém apaga',F(deleteDoc(M(adm))));await T('usuário não apaga',F(deleteDoc(M(u))));await T('ninguém lista',F(getDocs(collection(u,'mural'))));await T('outro documento não',F(setDoc(doc(adm,'mural/outro'),D)));await T('outro documento não lê',F(getDoc(doc(u,'mural/outro'))));
+// o que já existia continua igual
+await T('members próprio',S(setDoc(doc(u,'members/u1'),{nome:'Maria Exemplo',apelido:'Maria',leituras:3,conta:'google',genero:'F',faixa:'18a24'})));await T('members alheio',F(getDoc(doc(u,'members/x'))));await T('admin lista members',S(getDocs(collection(adm,'members'))));
+await T('usuarios cria',S(setDoc(doc(u,'usuarios/maria.ex'),{uid:'u1',at:1})));
+await T('comenta',S(setDoc(doc(u,'palavras/p1/comentarios/c1'),{uid:'u1',nome:'Maria',user:'maria.ex',texto:'Amém',at:1})));await T('anônimo não lê comentário',F(getDocs(collection(a,'palavras/p1/comentarios'))));
+await T('oração anônima',S(setDoc(doc(u,'oracoes/o1'),{temas:['familia'],texto:'Pela família',anon:true,at:1,status:'novo'})));await T('oração lista',F(getDocs(collection(u,'oracoes'))));
+await T('feedback',S(setDoc(doc(u,'feedback/f1'),{uid:'u1',nome:'Maria Exemplo',tipo:'sugestao',texto:'Boa ideia',at:1,status:'nova'})));await T('responde',S(updateDoc(doc(adm,'feedback/f1'),{resp:'Obrigado',respAt:2,status:'lida'})));
+await T('backup',S(setDoc(doc(u,'backups/u1'),{data:'CIG2:x',at:1,v:1})));await T('backup alheio',F(getDoc(doc(adm,'backups/u1'))));await T('moderação',F(setDoc(doc(u,'moderacao/u1'),{tipo:'silencio'})));
+console.log(ok,'certas',r,'falhas');await e.cleanup();process.exit(r?1:0);
