@@ -2,6 +2,15 @@
 
 Registro das mudanças já publicadas, por data. O guia de trabalho fica em `CLAUDE.md`; aqui fica o que já foi feito, para consulta. Cada nova publicação com mudança visível acrescenta uma entrada aqui e um item em `NOVIDADES` no index.html.
 
+## Atualização de 26/12/2026 (Jesus nas ações dos personagens), sem mudança no Firestore
+
+- **Cinco personagens do perfil** (pedido do Roger): onde antes havia só uma luz, agora aparece Jesus. Pedro (Mt 14:29-31): ele chama, segura a mão e levanta Pedro da água. Mateus (Mt 9:9): chama ao lado da mesa e põe a mão no ombro dele. Maria Madalena (Jo 20:14-16): fica atrás dela, chama pelo nome, e ela não o toca (20:17). Marta (Lc 10:41-42): fala com ela, que para e ouve. Lázaro (Jo 11:43-44): chama com o braço erguido antes de ele sair.
+- Boneco novo no mesmo estilo dos 39 (`tools/personagens/jesus.cpp`, `personagens/jesus.bin`, 0,68 MB), fora da galeria e baixado só quando uma dessas ações começa. Sem internet, a cena segue só com a luz, como antes.
+- O chão da miniatura cresce para o lado, a câmera abre um pouco e depois volta. A ação de Lázaro passou de 11 para 12,6 segundos.
+- Os textos de O resto é imaginação dos cinco foram refeitos: a Bíblia não descreve o rosto nem a roupa dele, a mão no ombro de Mateus é imaginação, Jesus entrou no barco com Pedro, e a irmã de Marta não aparece.
+- Estêvão continua só com a luz do alto: ali é a visão da glória de Deus.
+- Testado: `jesus_pers.py` (novo), `p7c.py`, dentro do perfil em 390 e 320 px, claro e escuro. Falta conferir em celular de verdade. Novidade `n20261226j`.
+
 ## Atualização de 26/12/2026 (Jesus nas cenas de Jerusalém e crucificação), sem mudança no Firestore
 
 - **Jesus em `jerusalem.html`, vista No chão** (pedido do Roger): no monte das Oliveiras, montado no jumentinho, com ramos e roupas no caminho (Lc 19:35-37); no pátio do Templo, com a mesa do cambista virada (Jo 2:14-16); no Getsêmani, de joelhos, com os três dormindo mais perto (Lc 22:41).
