@@ -1,7 +1,7 @@
 """Pessoas de teste."""
 import copy,datetime
 def ms(d):return int(datetime.datetime.fromisoformat(d+'-03:00').timestamp()*1000)
-PROF={"name":"Teste","full":"Teste Silva","user":"testesilva","genero":"M","tr":"bl","fs":18,"photo":"","life":{"b":18,"c":119,"n":105,"t":"Tua palavra é lâmpada para meus pés e luz para meu caminho.","tr":"bl"},"pers":"davi","persW":"Coração segundo Deus","bat":"2015-05-10"}
+PROF={"nasc":"2000-05-05","name":"Teste","full":"Teste Silva","user":"testesilva","genero":"M","tr":"bl","fs":18,"photo":"","life":{"b":18,"c":119,"n":105,"t":"Tua palavra é lâmpada para meus pés e luz para meu caminho.","tr":"bl"},"pers":"davi","persW":"Coração segundo Deus","bat":"2015-05-10"}
 def dias(ate,n):
     d=datetime.date.fromisoformat(ate);return [(d-datetime.timedelta(days=i)).isoformat() for i in range(n)][::-1]
 def rico(hoje='2026-12-23',lidas=75,seq=12):

@@ -1,4 +1,4 @@
-"""39 personagens em 3D: abre cada um, espera ficar pronto, confere o texto e anota erros."""
+"""Todos os personagens em 3D: abre cada um, espera ficar pronto, confere o texto e anota erros."""
 from base import *;import sys,time as T
 async def main():
     async with async_playwright() as pw:

@@ -2,6 +2,17 @@
 
 Registro das mudanças já publicadas, por data. O guia de trabalho fica em `CLAUDE.md`; aqui fica o que já foi feito, para consulta. Cada nova publicação com mudança visível acrescenta uma entrada aqui e um item em `NOVIDADES` no index.html.
 
+## Atualização de 26/12/2026 (Raquel e Lia nos personagens, passo a passo revisado), sem mudança no Firestore
+
+- **Raquel e Lia** (pedido do Roger): duas personagens novas na galeria do perfil, que passa a ter 41. Cada uma com rosto, roupa, cenário, versículos e ação próprios, no padrão das outras.
+- **Raquel, "Chamar o rebanho":** pastora de cajado, lenço lilás e vestido verde-claro, ao lado do poço de pedras (Gn 29:2-10). Ela chama, as ovelhas vêm beber e ela se ajoelha para acariciar a menor. No texto foi Jacó quem tirou a pedra do poço: ele não aparece, e a página diz isso.
+- **Lia, "Louvar ao Senhor":** véu cor de mostarda e vestido azul, com trigo e mandrágoras (Gn 30:14). Anoitece, e uma lâmpada se acende para cada filho: Rúben, Simeão, Levi e Judá. Em Judá ela ergue a sua, louva, e amanhece (Gn 29:32-35). As lâmpadas são símbolo nosso, e a página diz isso.
+- Citações conferidas por programa com `books/`; quem lê na KJA vê os mesmos versículos na KJA.
+- **Passo a passo revisado** (pedido do Roger): os oito passos foram conferidos com o app atual. Faltava o Meu secreto, que entrou no passo 7, junto do Perfil. No passo 4, a frase do plano ajustado ficou mais curta, porque o texto passava 2 pontos da tela no celular menor.
+- Galeria: "Escolha entre N personagens em 3D" agora conta a lista sozinho.
+- Regras do Firestore iguais: `members.personagem` já aceitava qualquer nome de até 30 letras.
+- Testado: `acoes.py` (novo), `p7c.py` com as 41, `perfil.py`, `letra.py`, `nav.py` e `p5b.py`; galeria, capa do perfil e passo a passo em 390 e 320 px, claro e escuro. Os dados de teste ganharam a data de nascimento, porque a janela Complete seu perfil fazia `p5b.py` falhar; `letra.py` continua parado no vídeo de teste, retirado em 26/12 (ver pendências do CLAUDE.md). Novidade `n20261226n`.
+
 ## Atualização de 26/12/2026 (segunda revisão das duas Bíblias), sem mudança no Firestore
 
 - **Pedido do Roger:** ler as duas traduções atrás de erros de digitação e ortografia e corrigir. Bíblia Livre: 341 versículos. KJA: 233 versículos e 24 títulos de seção (os títulos não tinham entrado na revisão de 23/12).
