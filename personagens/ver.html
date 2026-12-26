@@ -29,6 +29,9 @@ main{max-width:720px;margin:0 auto;padding:18px 18px calc(40px + env(safe-area-i
 h2{font:800 22px/1.15 Outfit,sans-serif;letter-spacing:-.02em;margin:0 0 16px}
 .bib div{padding:14px 0;border-top:1px solid var(--line)}.bib div:first-child{border-top:0;padding-top:0}.bib b{display:block;font-weight:700;font-size:17px}.bib q{display:block;font:italic 17px/1.55 Literata,Georgia,serif;margin-top:3px}.bib small{display:block;margin-top:4px;font-size:14px;color:var(--mute)}
 .im{margin-top:8px;padding:14px 16px;border-radius:16px;background:var(--card);border:1px solid var(--line);color:var(--mute);font-size:16px}.im b{color:var(--ink)}.cr{margin-top:14px;font-size:13px;line-height:1.45;color:var(--mute)}
+/* modo=perfil (25/12/2026): dentro da capa do perfil, só o boneco, com o fundo da pessoa aparecendo por trás */
+:root.pf{color-scheme:light}html.pf,html.pf body{background:transparent;height:100%;overflow:hidden}.pf .pal{height:100%;min-height:0;display:block}.pf .st{height:100%;background:none}.pf :is(h1,.sub,.lin,main){display:none}
+.pf #palco{top:-30px;bottom:58px}.pf .carga{color:#fff;bottom:46%;text-shadow:0 1px 8px rgba(20,8,20,.6)}.pf .carga i{background:rgba(255,255,255,.35)}.pf .carga i::after{background:#fff}
 @media (max-width:345px){.lin{padding:10px 12px;gap:10px}.bt{padding:0 16px;font-size:16px}.dica{font-size:14px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body>
@@ -36,7 +39,8 @@ h2{font:800 22px/1.15 Outfit,sans-serif;letter-spacing:-.02em;margin:0 0 16px}
 <div class="lin"><p class="dica" id="dica">Arraste para girar. Use dois dedos para aproximar.</p><button class="bt" id="acao" type="button" hidden></button></div></div>
 <main><h2>O que vem da Bíblia</h2><div class="bib" id="bib"></div><p class="im"><b>O resto é imaginação.</b> <span id="im"></span></p><p class="cr" id="cr" hidden></p></main>
 <script>
-let APP=null;try{if(parent!==window&&parent.CIG3D)APP=parent.CIG3D}catch(e){}
+let APP=null,PF=null;try{if(parent!==window){if(/[?&]modo=perfil/.test(location.search))PF=parent.CIG3DP;else if(parent.CIG3D)APP=parent.CIG3D}}catch(e){}
+if(PF)document.documentElement.classList.add('pf');
 const V=(location.search.match(/[?&]v=(\w+)/)||[])[1]||'0',ID=(location.search.match(/[?&]id=(\w+)/)||[])[1]||'davi';
 document.documentElement.dataset.theme=APP&&APP.tema||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');
 const junta=(src,ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=no;document.head.append(s)},script=src=>new Promise((ok,no)=>junta(src,ok,()=>no(new Error('rede'))));
@@ -46,18 +50,19 @@ const ALT={brilho:['alvoB',.30,'Apagar o brilho'],ceu:['noiteA',1,'Voltar ao dia
 /* ajustes para quem lê na KJA: o que dependia das palavras da Bíblia Livre */
 const KJA={timoteo:{im:['"reacenderes"','"reavives"'],carta:['Porquanto, Deus não','nos concedeu espírito','de covardia, mas de','poder, de amor','e de equilíbrio.']}};
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');let palco=null,p=null,kja=false;
-function foto(dica,bt){$('carga').hidden=true;$('palco').innerHTML=`<img class="foto" src="${ID}.webp?v=${V}" alt="${esc(p.alt)}">`;$('dica').textContent=dica;$('acao').hidden=!bt;if(bt){$('acao').textContent=bt;$('acao').onclick=()=>{$('acao').hidden=true;$('palco').innerHTML='';$('dica').textContent='Arraste para girar. Use dois dedos para aproximar.';monta()}}}
+function foto(dica,bt){if(PF){$('carga').hidden=true;return PF.falhou(dica,!!bt)}$('carga').hidden=true;$('palco').innerHTML=`<img class="foto" src="${ID}.webp?v=${V}" alt="${esc(p.alt)}">`;$('dica').textContent=dica;$('acao').hidden=!bt;if(bt){$('acao').textContent=bt;$('acao').onclick=()=>{$('acao').hidden=true;$('palco').innerHTML='';$('dica').textContent='Arraste para girar. Use dois dedos para aproximar.';monta()}}}
 async function monta(){
   const c=document.createElement('canvas');if(!window.DecompressionStream||!c.getContext('webgl2'))return foto('Este celular não mostra em 3D. Aqui está a imagem.');
   $('carga').hidden=false;$('carga').style.setProperty('--n',0);
   try{if(!window.THREE)await script('../3d/three-0.188.0.js?v=5');if(!window.PERS3D)await script('visor.js?v='+V);
     const M=await PERS3D.baixa(`${ID}.bin?v=${V}#${p.tam}`,n=>$('carga').style.setProperty('--n',n));
     palco||=new PERS3D.Palco($('palco'));$('carga').hidden=true;palco.mostra(M,{...p,carta:kja&&KJA[ID]&&KJA[ID].carta});palco.r.domElement.setAttribute('aria-label',p.alt);
-    const b=$('acao');b.textContent=p.acao;b.hidden=false;b.onclick=()=>{const m=MOV[p.at],a=ALT[p.at];if(m){if(!palco[m[0]]||p.at==='funda'||p.at==='vento')palco[m[0]]=m[1]}else if(a){palco[a[0]]=palco[a[0]]?0:a[1];b.textContent=palco[a[0]]?a[2]:p.acao}else palco.dar()};
+    const b=$('acao'),rot=t=>{b.textContent=t;if(PF)PF.rotulo(t)};b.textContent=p.acao;b.hidden=false;b.onclick=()=>{const m=MOV[p.at],a=ALT[p.at];if(m){if(!palco[m[0]]||p.at==='funda'||p.at==='vento')palco[m[0]]=m[1]}else if(a){palco[a[0]]=palco[a[0]]?0:a[1];rot(palco[a[0]]?a[2]:p.acao)}else palco.dar()};
+    if(PF){PF.pronto(()=>b.onclick());setTimeout(()=>b.onclick(),1500)}/* no perfil, a ação começa sozinha depois que a câmera chega */
   }catch(e){console.warn(e);const rede=e.message==='rede'||e instanceof TypeError;foto(rede?'Não deu para carregar o 3D. Confira a internet.':'O 3D não abriu neste celular. Aqui está a imagem.',rede&&'Tentar de novo')}}
 function textos(vs){const K=kja&&KJA[ID];$('bib').innerHTML=p.b.map((b,i)=>vs&&p.b.findIndex(o=>o[2]===b[2])<i?'':`<div><b>${esc(b[0])}</b><q>${esc(vs?vs[i]:b[1])}</q><small>${esc(b[2])}, ${vs?'King James Atualizada':'Bíblia Livre'}</small></div>`).join('');$('im').textContent=K&&K.im?p.im.replace(K.im[0],K.im[1]):p.im;if(vs){$('cr').textContent=APP.credito;$('cr').hidden=false}}
 (async()=>{
-  try{await script('dados.js?v='+V);p=PERSONAGENS[ID];if(!p)throw 0}catch(e){if(APP)APP.falhou();return}
+  try{await script('dados.js?v='+V);p=PERSONAGENS[ID];if(!p)throw 0}catch(e){if(APP)APP.falhou();if(PF)PF.falhou('Não deu para carregar. Confira a internet.',true);return}
   const e=document.documentElement.dataset.theme==='dark'?1:0;document.documentElement.style.setProperty('--chao',p.cor[e]);document.documentElement.style.setProperty('--chao2',p.cor[2+e]);
   document.title=p.nome+' em 3D · Connect in God';$('nome').textContent=p.nome;$('sub').textContent=p.sub;
   let vs=null;if(APP&&APP.verso)try{vs=await Promise.all(p.b.map(b=>APP.verso(b[2])));if(vs.some(v=>!v))vs=null}catch(e){vs=null}

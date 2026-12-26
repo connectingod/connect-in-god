@@ -2,6 +2,17 @@
 
 Registro das mudanças já publicadas, por data. O guia de trabalho fica em `CLAUDE.md`; aqui fica o que já foi feito, para consulta. Cada nova publicação com mudança visível acrescenta uma entrada aqui e um item em `NOVIDADES` no index.html.
 
+## Atualização de 25/12/2026 (comentar assistindo, personagem no perfil, data de nascimento), com regras novas no Firestore
+
+- Cinco pedidos do Roger. **Precisa colar as regras novas** (`tools/firestore.rules`): `members.faixa` e `feedback.resp` sem limite. Sem elas o app funciona, mas a faixa etária não chega ao painel e respostas com mais de 1.500 caracteres são recusadas (o texto fica no campo).
+- **Personagem no Meu perfil:** o botão da capa agora traz a ação (Soltar a pomba, Girar a funda...). A capa cresce, o boneco aparece de corpo inteiro com o fundo escolhido pela pessoa e faz a ação sozinho; dá para repetir, girar e aproximar. Os versículos ficam no botão do livro.
+- **Resposta do suporte** sem limite de caracteres. O texto em andamento não se perde mais quando a lista se atualiza sozinha.
+- **Data de nascimento** obrigatória no cadastro e no perfil; quem já usa o app é perguntado ao abrir. A janela de pendências mostra só os campos que faltam. A data fica no aparelho e no backup da pessoa; ao painel vai só a faixa (até 11, 12 a 15, 16 e 17, 18 a 24, 25 a 34, 35 a 49, 50 ou mais), com gráfico, total de menores de 18 e a linha em cada pessoa. Privacidade e dados atualizada.
+- **Comentários com o vídeo na tela**, na Hoje, na tela de vídeos e nas recomendações de livros: o vídeo sobe para o alto sem parar e o campo de comentar fica fixo embaixo. Com o teclado aberto, o vídeo diminui.
+- Defeito achado no teste: na tela de vídeos, os comentários abriam atrás do player (ainda não havia vídeo oficial, então ninguém tinha visto). Corrigido.
+- **Logo antiga** trocada pela atual no lacre das cartas (Hoje, Minhas cartas, escrita, abertura e passo a passo) e na imagem do anúncio do período de teste.
+- Testado em telas de 390 e 320 px, nos temas claro e escuro, com teclado simulado, regras antigas e novas. Falta conferir em iPhone e Android de verdade. Novidade `n20261225d`.
+
 ## Atualização de 25/12/2026 (Ouvir e relógio do jejum), sem mudança no Firestore
 
 - **Ouvir** (sugestão recebida pelo suporte, aprovada pelo Roger): mudar a velocidade continua da palavra em que a voz está; antes, o versículo recomeçava. O mesmo vale para pausar e tocar. Vários toques seguidos no botão fazem uma troca só.

@@ -94,6 +94,7 @@ Peças: `nuc.h` (formas por distância, mechas, malha), `gente.h` (rosto com ida
 - `tools/publicar.sh` carimba `PERS_V` no index.html com um resumo da pasta `personagens/`: o número só muda quando algo nela muda, e ninguém baixa os modelos de novo a cada versão.
 - No index.html: `PERS` (`[chave, nome, sexo]`), `persImg(k, grande)`, `pgAt`/`pgAbre`/`pgLista`/`pgPe`/`pgSalva` (galeria `#pg-sh`), `pers3d(k)` (na mesma folha `#il-3d` das ilustrações) e qualquer botão com `data-p3d`. `#pf-pers-sel` virou campo oculto.
 - Quem lê na KJA vê os versículos inteiros de `books-kja`, com o crédito; dois trechos do mesmo versículo aparecem uma vez só. A carta de Timóteo também muda.
+- `ver.html?modo=perfil` (25/12/2026): só o boneco, com fundo transparente, dentro da capa do perfil. Personagem novo também entra em `PERS_A` no index.html (o texto do botão).
 - Celular sem WebGL 2 ou sem `DecompressionStream` (iOS anterior ao 16.4) e falta de internet: a página mostra a imagem e os textos; sem internet, com "Tentar de novo".
 - Personagem novo: esculpir, pôr os textos no bloco `dados` e a cor (`data-p`) em `site/index.html`, conferir as citações com `books/`, rodar `leva.py`, acrescentar em `PERS` e em `MOV` (se o botão for novo).
 - iPhone: o Roger abriu a página de teste e confirmou em 22/12/2026 que funcionou bem. Manter o mesmo peso por personagem (até uns 125 mil triângulos e 0,9 MB). Falta conferir em Android e, no app, em aparelho de verdade.

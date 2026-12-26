@@ -45,8 +45,10 @@ service cloud.firestore {
       allow create, update: if request.auth != null
         && request.auth.uid == uid
         && !bloqueado()
-        && request.resource.data.keys().hasOnly(['nome','apelido','ultimo','leituras','dias','seq','xp','nivel','aparelho','inicio','meses','personagem','versao','conta','email','user','genero'])
+        && request.resource.data.keys().hasOnly(['nome','apelido','ultimo','leituras','dias','seq','xp','nivel','aparelho','inicio','meses','personagem','versao','conta','email','user','genero','faixa'])
         && request.resource.data.get('genero', 'M') in ['M','F']
+        // 25/12/2026: só a faixa etária; a data de nascimento não vai para o servidor do painel
+        && request.resource.data.get('faixa', '18a24') in ['ate11','12a15','16a17','18a24','25a34','35a49','50mais']
         && request.resource.data.get('user', '') is string
         && request.resource.data.get('user', '').size() <= 20
         && request.resource.data.get('email', '') is string
@@ -290,8 +292,8 @@ service cloud.firestore {
       allow update: if isAdmin()
         && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status','resp','respAt'])
         && request.resource.data.status in ['nova','lida','arquivada']
+        // 25/12/2026: resposta do suporte sem limite de caracteres (só o admin escreve)
         && request.resource.data.get('resp', '') is string
-        && request.resource.data.get('resp', '').size() <= 1500
         && request.resource.data.get('respAt', 0) is int;
     }
   }
