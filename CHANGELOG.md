@@ -2,6 +2,14 @@
 
 Registro das mudanças já publicadas, por data. O guia de trabalho fica em `CLAUDE.md`; aqui fica o que já foi feito, para consulta. Cada nova publicação com mudança visível acrescenta uma entrada aqui e um item em `NOVIDADES` no index.html.
 
+## Atualização de 26/12/2026 (rolagem do primeiro acesso e aspas dos versículos), sem mudança no Firestore
+
+- **Primeiro acesso travado** (dois usuários avisaram o Roger): a janela de cadastro ficou mais alta que a tela com os campos novos (gênero em 20/12, data de nascimento em 25/12) e só rolava com o teclado aberto. Medido: o botão Começar ficava fora da tela em todos os tamanhos testados, de 320 x 568 a 430 x 932.
+- **Correção:** a janela rola sempre, com o dedo, com ou sem teclado. O botão fica fixo embaixo, à vista. Fechar o teclado não joga a tela de volta para o alto. Quando falta um campo, a janela vai até ele e o destaca em vermelho até ser preenchido (antes voltava ao começo). No primeiro acesso, o cursor não vai mais sozinho para um campo fora da tela.
+- As outras janelas do mesmo tipo (`.modal`) também passaram a rolar quando não cabem.
+- **Aspas** (pedido do Roger): `clean` tirava toda aspa do fim do versículo, mesmo a que fechava uma fala começada no meio dele. Afetava 2.223 versículos na KJA e 120 na Bíblia Livre, na Pesquisa, nos cards, no versículo de vida, no versículo do dia e nas páginas em 3D; a leitura do capítulo não era afetada. Agora só sai a aspa que ficou sem par, porque a fala vem do versículo anterior ou segue no próximo, e o par que abraça o versículo inteiro (`aspas`). Nenhum arquivo das Bíblias mudou.
+- Testado: `cadastro.py` (novo, com toque de verdade e teclado simulado, em oito tamanhos; na versão anterior ele falha), motor do Safari, as 62 mil comparações de versículos, e os testes de conta, leitura, perfil e janelas. `p3a.py` e `dono.py` ganharam a data de nascimento, obrigatória desde 25/12. Novidade `n20261226o`.
+
 ## Atualização de 26/12/2026 (Raquel e Lia nos personagens, passo a passo revisado), sem mudança no Firestore
 
 - **Raquel e Lia** (pedido do Roger): duas personagens novas na galeria do perfil, que passa a ter 41. Cada uma com rosto, roupa, cenário, versículos e ação próprios, no padrão das outras.

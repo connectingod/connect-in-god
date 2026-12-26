@@ -2269,7 +2269,7 @@ function rVd(){rSem7();$('s-vd').innerHTML=vdHearts();$('s-vd').setAttribute('ar
 function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),3200)}
 /* avisos com cena redonda (as mesmas peças das conquistas, sem o aro dourado) */
 const AVI={inicio:'aurora',falta:'vida',nuvem:'nuvem',plano:'rota',batismo:'pomba',retro:'estrela'};
-function modal(ico,t,p,btn='Vamos lá',fn=null,cancel=false){if(!/cadastro|Bem-vindo ao Connect|nome de usuário\?$|Escolha seu nome de usuário|^Complete seu perfil$/.test(t))$('m-names').hidden=true;$('m-no').hidden=!cancel;$('m-no').textContent=typeof cancel==='string'?cancel:'Cancelar';$('m-no').onclick=()=>$('modal').classList.remove('on');$('m-ico').innerHTML=AVI[ico]?cqSVG(AVI[ico],'avi'):ICON[ico]||'';$('m-t').textContent=t;$('m-p').textContent=p;$('m-ok').textContent=btn;$('modal').classList.add('on');$('m-ok').onclick=()=>{$('modal').classList.remove('on');fn&&fn()}}
+function modal(ico,t,p,btn='Vamos lá',fn=null,cancel=false){if(!/cadastro|Bem-vindo ao Connect|nome de usuário\?$|Escolha seu nome de usuário|^Complete seu perfil$/.test(t))$('m-names').hidden=true;$('m-no').hidden=!cancel;$('m-no').textContent=typeof cancel==='string'?cancel:'Cancelar';$('m-no').onclick=()=>$('modal').classList.remove('on');$('m-ico').innerHTML=AVI[ico]?cqSVG(AVI[ico],'avi'):ICON[ico]||'';$('m-t').textContent=t;$('m-p').textContent=p;$('m-ok').textContent=btn;$('modal').classList.toggle('cad',!$('m-names').hidden);$('modal').classList.add('on');$('modal').scrollTop=0;$('modal').firstElementChild.scrollTop=0;$('m-ok').onclick=()=>{$('modal').classList.remove('on');fn&&fn()}}
 
 /* desmarcar uma leitura concluída hoje tira o dia de hoje da sequência, se não sobrar outra leitura feita hoje (21/12/2026).
    L: dias do plano desmarcados; null: a porção inteira de hoje do plano ajustado. */
@@ -2693,7 +2693,7 @@ const chapHTML=(b,c,bk)=>{const t=KT[b]&&trCur()==='kja'?KT[b]:null;let h='<p>';
 const trFoot=()=>trCur()==='kja'?`<p class="kcr">${KJA_CR}</p>`:'';
 /* versículo do dia e versículo de vida na tradução escolhida (19/12/2026) */
 const vrParse=r=>{const m=String(r).match(/^(.+) (\d+):(\d+)(?:-(\d+))?$/);if(!m)return null;const b=NAMES.indexOf(m[1]);return b<0?null:{b,c:+m[2],v1:+m[3],v2:+(m[4]||m[3])}};
-async function vrText(ref,tr){const p=vrParse(ref);if(!p)return null;const bk=await book(p.b,tr),ch=bk[p.c-1];if(!ch)return null;const out=[];for(let n=p.v1;n<=p.v2;n++){if(!ch[n-1])return null;out.push(clean(ch[n-1]))}return out.join(' ')}
+async function vrText(ref,tr){const p=vrParse(ref);if(!p)return null;const bk=await book(p.b,tr),ch=bk[p.c-1];if(!ch)return null;const out=[];for(let n=p.v1;n<=p.v2;n++){if(!ch[n-1])return null;out.push(ch[n-1])}return clean(out.join(' '))}
 const VV_TR={};let vvCur=null;
 function vvShow(){const v=VERSES[((TI%VERSES.length)+VERSES.length)%VERSES.length],tr=trCur();
   const put=(t,r,k)=>{$('vv').textContent=t;$('vr').textContent=`${r} · ${k==='kja'?'KJA':'Bíblia Livre'}`;$('vv-cr').hidden=k!=='kja';vvCur={t,r,tr:k}};
@@ -2709,7 +2709,11 @@ async function lifeTr(t){const L=S.prof.life;if(!L)return;const from=L.tr||'bliv
 let shDay=null;
 const vsHTML=(b,c,n,v)=>{const h=S.hl[`${b}-${c}-${n}`];return `<span class="vs${h?' hl-'+h.c:''}" tabindex="0" data-vb="${b}" data-vc="${c}" data-vn="${n}"><sup>${n}</sup>${fmtV(v)}</span> `};
 const fmtV=v=>esc(v).replace(/\[([^\]]*)\]/g,'<i>$1</i>').replace(/\{([^}]*)\}/g,'<span class="sc">$1</span>').replace(/\|\s*/g,'<br>');
-const clean=v=>String(v).replace(/[\[\]{}]/g,'').replace(/\s*\|\s*/g,' ').replace(/^[“”"]+|[“”"]+$/g,'').trim();
+const clean=v=>aspas(String(v).replace(/[\[\]{}]/g,'').replace(/\s*\|\s*/g,' ').trim());
+/* aspas de um versículo citado sozinho (26/12/2026): sai a que ficou sem par no começo ou no fim, porque a fala vem do versículo anterior ou segue no próximo,
+   e o par que abraça o texto inteiro. A que fecha uma fala começada no meio do versículo fica. */
+function aspas(t){for(;;){const n=t.length-1,ab=[],par={};for(let i=0;i<=n;i++){if(t[i]==='“')ab.push(i);else if(t[i]==='”'&&ab.length){const j=ab.pop();par[i]=j;par[j]=i}}
+  if(n>0&&t[0]==='“'&&par[0]===n)t=t.slice(1,n).trim();else if(/^[”"]/.test(t)||t[0]==='“'&&par[0]===undefined)t=t.slice(1).trim();else if(/["“]$/.test(t)||t[n]==='”'&&par[n]===undefined)t=t.slice(0,n).trim();else return t}}
 function introHTML(b,bk){const [a,t,r]=INTRO[b];const [c,v]=r.split(':').map(Number);const kv=bk[c-1]&&bk[c-1][v-1];return `<section class="intro" aria-label="Introdução ao livro de ${NAMES[b]}"><span class="nl">Começando um novo livro</span><h5>${NAMES[b]}</h5><dl><dt>Quem escreveu</dt><dd>${esc(a)}</dd><dt>Do que trata</dt><dd>${esc(t)}</dd>${kv?`<dt>Versículo-chave · ${NAMES[b]} ${r}</dt><dd class="kv">${fmtV(clean(kv))}</dd>`:''}</dl></section>`}
 async function openDay(i,ids,cs){
   shCs=cs&&cs.length?cs.map(kc):null;shIds=!shCs&&ids&&ids.length>1?ids:null;const L=shIds||[i];shDay=i;chB=null;$('sh-q').innerHTML='';$('sh-q').hidden=true;$('sh-note').placeholder='Sugestão para hoje: '+pergunta(i);$('sh-day').hidden=false;$('sh-chnav').hidden=true;$('sheet').querySelector('.hint').hidden=false;const d=dayDate(i);
@@ -5275,18 +5279,21 @@ function askName(next,completar){window.__askNext=next;$('m-rest').hidden=true;c
   const pn='A sua data de nascimento não aparece para ninguém: no painel do líder vai só a faixa de idade.',pu='O @ aparece ao lado do seu nome nos comentários, e ninguém mais no app pode usar o mesmo.';
   const p=M==='n'?'Agora o app pede também a sua data de nascimento. Ela não aparece para ninguém: no painel do líder vai só a faixa de idade, para acompanhar o grupo.':M==='g'?'Agora o app pede também o seu gênero. Escolha uma opção abaixo e toque em Salvar.':M==='u'?'Agora cada perfil tem um nome de usuário único, o @. '+pu:M?'Para continuar usando o app, preencha o que falta. '+[M.includes('u')?pu:'',M.includes('n')?pn:''].filter(Boolean).join(' '):completar?'Agora o app pede também o seu nome completo, a sua data de nascimento e um nome de usuário (@). Preencha os campos abaixo.':'Um encontro diário com Deus, de uns 15 minutos, para ler a Bíblia inteira em 2027. Um projeto de Roger Oliveira. Seu nome, e-mail, gênero, faixa de idade, nível e leituras concluídas podem ser vistos pelo criador do app; o seu apelido, o seu @ e a sua foto aparecem para todos nos comentários.';
   modal('inicio',t,p,completar?'Salvar':'Começar',async()=>{
-    const f=$('m-full').value.trim().replace(/\s+/g,' '),a=$('m-in').value.trim().replace(/\s+/g,' '),u=uhLimpa($('m-user').value),g=gnGet('m-gn'),ns=$('m-nasc').value,volta=m=>{toast(m);window.__askTmp={f,a,u,g,n:ns};setTimeout(()=>askName(next,completar),400)};
-    if(f.split(' ').length<2)return volta('Escreva seu nome completo, com sobrenome.');
-    if(!g&&!(M&&!M.includes('g')))return volta('Escolha seu gênero: masculino ou feminino.');
-    if(!M||M.includes('n')){const en=nsErro(ns);if(en)return volta(en)}
-    if(!a)return volta('Escreva como quer ser chamado.');
-    const e=uhErro(u);if(e)return volta(e);
-    toast('Salvando…');const r=u&&u===S.prof.user?{ok:true}:await uhClaim(u);if(!r.ok)return volta(r.msg);
+    const f=$('m-full').value.trim().replace(/\s+/g,' '),a=$('m-in').value.trim().replace(/\s+/g,' '),u=uhLimpa($('m-user').value),g=gnGet('m-gn'),ns=$('m-nasc').value,volta=(m,k)=>{toast(m);window.__askTmp={f,a,u,g,n:ns,k};setTimeout(()=>askName(next,completar),400)};
+    if(f.split(' ').length<2)return volta('Escreva seu nome completo, com sobrenome.','f');
+    if(!g&&!(M&&!M.includes('g')))return volta('Escolha seu gênero: masculino ou feminino.','g');
+    if(!M||M.includes('n')){const en=nsErro(ns);if(en)return volta(en,'n')}
+    if(!a)return volta('Escreva como quer ser chamado.','a');
+    const e=uhErro(u);if(e)return volta(e,'u');
+    toast('Salvando…');const r=u&&u===S.prof.user?{ok:true}:await uhClaim(u);if(!r.ok)return volta(r.msg,'u');
     $('m-names').hidden=true;S.prof={...S.prof,full:f,name:a,genero:g,nasc:ns||S.prof.nasc||'',user:r.pend?'':u};if(r.pend)try{localStorage.setItem('cig-uh-pend',u)}catch(e){}save('perfil',100);render();
     if(completar)return next&&next();boasVindas(()=>next&&next(true))});
   uhCampo($('m-user'),$('m-user-st'));
-  if(!M||M.includes('u'))setTimeout(()=>$(M?'m-user':S.prof.full?'m-in':'m-full').focus(),50);
+  /* 26/12/2026: no primeiro acesso a janela abre no alto, sem levar o cursor para um campo que ainda está fora da tela; quando falta algo, ela vai até o campo e o destaca */
+  const cp=T.k&&document.querySelector(`#m-names [data-cp=${T.k}]`);document.querySelectorAll('#m-names .cp-f').forEach(e=>e.classList.remove('cp-f'));if(cp)cp.classList.add('cp-f');
+  setTimeout(()=>{if(cp){cp.scrollIntoView({block:'center'});const i=cp.querySelector('input:not([type=date])');i&&i.focus({preventScroll:true})}else if(M.includes('u'))$('m-user').focus()},50);
 }
+for(const ev of ['input','change','click'])$('m-names').addEventListener(ev,e=>{const c=e.target.closest('.cp-f');if(c&&(ev!=='click'||e.target.closest('[data-gn]')))c.classList.remove('cp-f')});
 /* nome de usuário (@), 20/12/2026, pedido do Roger: único no app, obrigatório; letras minúsculas, números, ponto e _ (3 a 20, sem ponto no início, no fim ou repetido).
    A posse fica em usuarios/{handle} {uid, at}; as regras só deixam criar se ninguém tiver o nome. */
 /* selo de verificado (20/12/2026, pedido do Roger): só o @ do criador do app. O nome fica reservado em UH_RES para ninguém mais registrá-lo. */
@@ -5536,6 +5543,7 @@ $('nt-l').addEventListener('keydown',e=>{const b=e.target.closest('.ax-it');if(b
 /* ---------- novidades (sininho) ---------- */
 // Para avisar algo novo: acrescente no topo desta lista e publique. id único; tipo 'att' (atualização) ou 'aviso'.
 const NOVIDADES=[
+  {id:'n20261226o',d:'2026-12-26',tipo:'att',t:'Primeiro acesso corrigido',l:['A janela do cadastro não rolava para baixo, e o botão Começar ficava fora da tela. Agora ela rola em qualquer celular, e o botão fica sempre à vista.','Se faltar algum campo, a janela vai até ele e o destaca.','Nos versículos citados sozinhos, a aspa que fecha a fala voltou a aparecer.']},
   {id:'n20261226n',d:'2026-12-26',tipo:'att',t:'Raquel e Lia nos personagens',l:['A galeria do perfil ganhou Raquel e Lia. Com elas, são 41 personagens para escolher.','Raquel chama o rebanho até o poço e faz carinho na cordeirinha (Gênesis 29). Lia acende uma lâmpada para cada filho e, em Judá, ergue a sua e louva ao Senhor (Gênesis 29:35).','Para trocar, toque em Editar perfil › Personagem favorito. O livrinho da capa mostra os versículos e diz o que é imaginação.','O passo a passo do app também foi revisto e agora fala do Meu secreto.']},
   {id:'n20261226m',d:'2026-12-26',tipo:'att',t:'Revisão das duas Bíblias',l:['Mais erros de digitação, acento, hífen e pontuação foram corrigidos na Bíblia Livre e na King James Atualizada, inclusive nos títulos de seção.','Achou algum erro no texto? Avise em menu › Fale com o suporte, com o livro, o capítulo e o versículo.']},
   {id:'n20261226l',d:'2026-12-26',tipo:'att',t:'Palavra da semana em 1º de janeiro',l:['O vídeo de teste saiu da tela Hoje. O primeiro vídeo oficial da Palavra da semana chega em 1º de janeiro.']},
@@ -6591,7 +6599,7 @@ $('o-list').addEventListener('click',e=>{const b=e.target.closest('button');if(!
 /* ---------- modo de teste e cópia de segurança ---------- */
 {let tx=false;try{tx=localStorage.getItem('cig-testb-x')==='1'}catch(e){}$('h-test').hidden=TI>=0||tx;$('h-test-x').onclick=()=>{$('h-test').hidden=true;try{localStorage.setItem('cig-testb-x','1')}catch(e){}}}
 /* ---------- atualização automática ---------- */
-const APP_V='20261226140923';
+const APP_V='20261226143102';
 async function checkUpd(){
   if(APP_V==='dev'||!/^https?:/.test(location.protocol))return;
   try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const {v}=await r.json();
@@ -8011,9 +8019,17 @@ body::after{content:"";position:fixed;left:0;right:0;bottom:0;height:calc(84px +
 @media(max-width:350px){.fa-t button{padding:13px;min-height:132px}.af-bx{flex-wrap:wrap}.af-bx select{width:100%}.adp-tb button{font-size:13px}.adp-hd{padding:14px;gap:10px}.adp-hd>svg{width:50px;height:50px}.au-tg em{font-size:12.500px;padding:2px 8px}.agn-n small{white-space:normal}}
 @media(max-width:374px){.fa-m .am div{padding:14px 2px}.fa-m .am span{font-size:13.500px}}
 .fa-g:not(:has(>:not([hidden]))),.fa-m:has(.am:empty){display:none}
+/* janela mais alta que a tela sempre rola (26/12/2026): antes só rolava com o teclado aberto, e o cadastro escondia o botão Começar em todos os celulares */
+.modal:not(.tour){overflow:hidden auto;-webkit-overflow-scrolling:touch}
+#modal.cad{padding:max(10px,env(safe-area-inset-top)) 12px max(10px,env(safe-area-inset-bottom))}
+#modal.cad .mbox{max-height:calc(100vh - 20px);max-height:calc(100dvh - max(10px,env(safe-area-inset-top)) - max(10px,env(safe-area-inset-bottom)));padding-bottom:0;overflow:hidden auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+#modal.cad .row{position:sticky;bottom:0;z-index:2;margin:0 -22px;padding:14px 22px 20px;background:var(--card);box-shadow:0 -16px 16px -14px rgba(40,15,20,.26)}
+#modal.cad #m-ico svg.cqd.avi{width:88px;height:88px;margin-bottom:10px}
+#m-names .cp-f input,#m-names .cp-f .uh-w,#m-names .cp-f .gn button{box-shadow:0 0 0 2px var(--late)}#m-names .cp-f .uh-w input{box-shadow:none}
 /* teclado aberto (23/12/2026): a janela ocupa só a parte visível da tela (kbSync) */
 html.kb :is(.sheet,.modal).on{top:var(--vt);bottom:auto;height:var(--vh)}html.kb .modal.on:not(.fj-b){padding:10px 16px}
 html.kb .modal.on .mbox{max-height:calc(var(--vh) - 8px);overflow-y:auto;overscroll-behavior:contain}html.kb .modal.on .mbox.og-ed{overflow:hidden}
+html.kb #modal.cad{padding:4px 12px}html.kb #modal.cad .mbox{max-height:calc(var(--vh) - 8px)}html.kb #modal.cad .row{position:static;box-shadow:none}
 html.kb :is(.es-ft,.fc-f){position:static}html.kb :is(.fs-b,.fc-b,.es-ft~.read,.po-b){padding-bottom:16px}html.kb .toast{bottom:calc(var(--kb) + 14px)}
 .cd-f{display:flex;gap:4px;width:220px;margin:0 auto 14px;padding:4px;border-radius:999px;background:color-mix(in srgb,var(--ink) 7%,transparent)}.cd-f button{flex:1;min-height:44px;border:0;border-radius:999px;background:none;color:var(--mute);font:700 15.5px Outfit,sans-serif}.cd-f .on{background:var(--card);color:var(--ink);box-shadow:var(--sh)}
 #cm .fm-c{max-height:96dvh;overflow-y:auto;overscroll-behavior:contain}#cm .fm-c img#cm-img{height:min(43dvh,440px);max-height:none;margin-bottom:16px;border-radius:20px}
