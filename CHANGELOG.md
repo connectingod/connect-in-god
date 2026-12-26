@@ -2,6 +2,13 @@
 
 Registro das mudanças já publicadas, por data. O guia de trabalho fica em `CLAUDE.md`; aqui fica o que já foi feito, para consulta. Cada nova publicação com mudança visível acrescenta uma entrada aqui e um item em `NOVIDADES` no index.html.
 
+## Atualização de 26/12/2026 (estante e som da porta), sem mudança no Firestore
+
+- **Arrumar objetos não abria em Personalizar** (achado por um usuário e pelo Roger): a janela abria atrás de Meu escritório, porque vinha antes dela no HTML e as duas têm a mesma altura. O mesmo valia para tocar num objeto da lista. A ordem foi trocada.
+- O aviso curto (`.toast`) não bloqueia mais o toque no que está embaixo dele; na tela pequena ele cobria os objetos por 3 segundos.
+- **Som da porta no iPad:** não apareceu defeito no código (o som sai nos dois sentidos em iPad e iPhone simulados), mas ele ficou 1,7 vez mais forte e espera até 3 segundos o aparelho acordar o áudio (antes, 1,5). Testar os sons agora diz se o app tocou e, no iPad, onde fica o Modo Silencioso.
+- Testes novos: `estante_mv.py` (toque de verdade na posição da tela), `porta_som.py` e `janelas_cima.py`; o robô `crawl.py` acusa janela que abre escondida. Novidade `n20261226e`.
+
 ## Atualização de 26/12/2026 (ilustrações novas, grupo 4 de 5), sem mudança no Firestore
 
 - Cenáculo preparado (Lc 22), poço de Jacó (Jo 4) e tanque de Betesda (Jo 5): desenho comum, versículos nas duas traduções e 3D. Letreiro e horas da cruz (Jo 19): desenho comum, e o botão Ver em 3D abre direto o Gólgota de `jerusalem.html`. São 88 ilustrações, 35 delas com o botão 3D.
