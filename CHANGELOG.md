@@ -2,6 +2,15 @@
 
 Registro das mudanças já publicadas, por data. O guia de trabalho fica em `CLAUDE.md`; aqui fica o que já foi feito, para consulta. Cada nova publicação com mudança visível acrescenta uma entrada aqui e um item em `NOVIDADES` no index.html.
 
+## Atualização de 25/12/2026 (Meu secreto: canto de oração e caderno), sem mudança no Firestore
+
+- Pedido do Roger: começar o Meu secreto já com o canto de oração e um caderno em que a pessoa escreve a oração e deixa a data. O escritório completo continua para o meio de 2027.
+- **Entrada:** cartão Meu secreto no Meu perfil. O canto de oração usa a cor de parede de Minha estante, a janela segue a hora e, na parede, um relógio digital com o horário (pedido do Roger, no lugar da cruz da prévia).
+- **Caderno de oração:** data de hoje ou anterior, frases para começar, rascunho guardado, editar, excluir, lista por mês e filtro Todas, Orando e Respondidas. A resposta de Deus tem data e texto opcional, e cada uma vira uma pedra ao lado da mesa, até 12 (Josué 4).
+- **Fechar a porta:** tela escura, Mateus 6:6 na tradução da pessoa e música opcional. Sem relógio, meta, XP ou registro de tempo, de propósito.
+- As orações ficam no celular e no backup da conta (decisão do Roger, sabendo que o backup não é criptografado). Não vão ao painel nem somem na virada para 2027. Privacidade e dados cita o caderno.
+- Testado em 6 tamanhos de tela (320 a 700 px), temas claro e escuro, com teclado simulado, comparação e ida e volta do backup, virada para 2027, botão voltar do Android e Reduzir movimento. Novidade `n20261225h`.
+
 ## Atualização de 25/12/2026 (abertura com os círculos e a sigla; Connect Play depois da Bíblia), sem mudança no Firestore
 
 - **Abertura** (pedido do Roger): só na parte do versículo, parte de um círculo no canto superior direito e parte de outro no inferior esquerdo, em grafite, como no ícone, e a sigla CG com a cruz embaixo. Entram com o versículo e somem junto com ele. A parte da logo não mudou. Com o celular deitado, a sigla não aparece, por falta de altura.
