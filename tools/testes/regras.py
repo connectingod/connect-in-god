@@ -186,7 +186,7 @@ class Regras:
             if o=='timestamp':return TS(int(datetime.datetime(x[0],x[1],x[2],tzinfo=datetime.timezone.utc).timestamp()*1000))
             if o=='duration':return Dur(x[0]*{'h':36e5,'m':6e4,'s':1e3,'d':864e5}[x[1]])
             if m=='toMillis':return o.ms
-            if m=='size':return len(o.encode() if False else o)
+            if m=='size':return len(o.encode('utf-16-le'))//2 if isinstance(o,str) else len(o)  # como no simulador do Google e no JavaScript: emoji vale 2
             if m=='keys':return Conj(o)
             if m=='get':return o.get(x[0],x[1])
             if m=='matches':return re.fullmatch(x[0],o,re.S) is not None
@@ -203,7 +203,7 @@ def regra_de(arq=os.environ.get('REGRAS',os.path.join(os.path.dirname(os.path.ab
         auth=None if not u else {'uid':u['uid'],'token':{'email':u.get('email'),'email_verified':bool(u.get('email')),'firebase':{'sign_in_provider':'anonymous' if u.get('isAnonymous') else 'google.com'}}}
         if auth and not u.get('email'):del auth['token']['email']
         if op=='list':
-            w=(novo or {}).get('where') or [];pseudo={x['f']:x['v'] for x in w};ok=R.pode('list',p+'/x',auth,None,pseudo,banco.d.get,banco.agora())
+            w=(novo or {}).get('where') or [];pseudo={x['f']:x['v'] for x in w if x.get('op')=='=='};ok=R.pode('list',p+'/x',auth,None,pseudo,banco.d.get,banco.agora())
         else:ok=R.pode(op,p,auth,novo,velho,banco.d.get,banco.agora())
         if not ok:banco.negados.append((u and u['uid'],op,p,R.motivos[-1:],novo if op in('create','update') else None))
         return ok

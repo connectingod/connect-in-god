@@ -276,7 +276,7 @@ As letras do Google entram com `media="print" onload="this.media='all'"` no inde
 
 ## Pendências
 
-- Sete testes extras (26/12/2026, pedido do Roger): feitos e corrigidos seis; as regras no simulador oficial do Google não puderam ser testadas, porque o ambiente bloqueia `storage.googleapis.com`, de onde ele é baixado. Se o Roger liberar esse endereço em Configurações › Capacidades, no claude.ai pelo navegador: `npx firebase setup:emulators:firestore` e repetir `seg.py` e `p8.py` contra ele.
+- Sete testes extras (26/12/2026, pedido do Roger): os sete feitos. O das regras no simulador oficial do Google não pediu mudança nas regras nem no app. Ao mexer em `tools/firestore.rules`, rodar `regras_emul.py` e `real_fb.py` (ver `tools/testes/LEIA.md`) antes de mandar as regras ao Roger.
 - Ideias sugeridas nesses testes, sem pedido: escolher o tamanho da letra do app inteiro (no iPhone, o app da tela inicial não segue a letra grande do sistema); dividir o backup em partes antes de 2028 (exige regras novas; quem prega muito passa do limite no segundo ano); plano Blaze com alerta de orçamento, se o grupo passar de umas 200 pessoas ativas no mesmo dia.
 
 - Conferido pelo Roger no iPhone em 26/12/2026 (não cobrar de novo): cadastro do primeiro acesso, painel em três partes, personagem na capa e data de nascimento, Raquel e Lia, ações com Jesus, Moisés, Davi e Maria, ilustrações novas em 3D (os cinco grupos), livros da Bíblia e objetos na estante, e registrar pregação. A página da prévia do painel (artefato privado `a5cb1ffc-9e4b-4ece-9549-52d2db6430f8`) tem pessoas inventadas e uma versão anterior do código: não aplicar.
