@@ -2,6 +2,16 @@
 
 Registro das mudanças já publicadas, por data. O guia de trabalho fica em `CLAUDE.md`; aqui fica o que já foi feito, para consulta. Cada nova publicação com mudança visível acrescenta uma entrada aqui e um item em `NOVIDADES` no index.html.
 
+## Atualização de 26/12/2026 (segunda revisão das duas Bíblias), sem mudança no Firestore
+
+- **Pedido do Roger:** ler as duas traduções atrás de erros de digitação e ortografia e corrigir. Bíblia Livre: 341 versículos. KJA: 233 versículos e 24 títulos de seção (os títulos não tinham entrado na revisão de 23/12).
+- **Como foi feito:** todas as palavras (cerca de 1,47 milhão) passaram por dicionário, frequência, concordância, porquês, crase, hífen, pontuação e nomes próprios, e cada versículo foi comparado por programa com outras três traduções. Os trechos suspeitos, uns 12 mil, foram lidos um a um. Os 3.039 títulos da KJA foram lidos por inteiro. Não foi uma leitura corrida de cada versículo: ainda pode haver erro que forma palavra existente e frase possível.
+- **Bíblia Livre, os mais sérios:** "água" no lugar de "águia" (Dt 28:49; 32:11; Ap 12:14), "mão por meio" (agora "mão por mão", Êx 21:24; Dt 19:21), "saltam de alegram" (Jó 3:22), "outiva" (agora "oitava", 1Cr 24:15), "minhão mão" (At 7:50), "eles de desfarão" (Sl 37:20), "outro reino inferior ao;" (agora "ao teu;", Dn 2:39). Também "meio dia" (agora "meio-dia"), "Contudo isso" (agora "Com tudo isso"), ponto que faltava no fim do versículo e o mesmo nome escrito de dois jeitos.
+- **KJA, só defeito evidente:** acentos da ortografia antiga (veem, creem, leem, deem, voo, pelos, heroicos), hífen (Todo-Poderoso, bem-sucedido, recém-nascido, não judeus), aspas sem o ponto, travessão, porquês, crase e nomes trocados na digitação (Zelade por Zedade, Acrabrim por Acrabim). Vocabulário e estilo não foram mexidos.
+- As dúvidas da KJA que ficaram sem mexer e a lista completa das correções estão no documento `claude/kja-correcoes.md` do projeto.
+- Citações iguais ao livro corrigidas em Juízes 3:9 e Daniel 2:39 (Bíblia ilustrada) e nas páginas 3D da arca de Noé, da cama de Ogue e de Jerusalém. `BOOK_CACHE` subiu para `cig-livros-v11`.
+- Testado: os 132 arquivos abrem com o mesmo número de capítulos e versículos; `biblia.js` com as mesmas duas falhas de antes (não são do texto dos livros); leitura nas duas traduções. Novidade `n20261226m`.
+
 ## Atualização de 26/12/2026 (painel de usuários em três partes), sem mudança no Firestore
 
 - **Resumo, Pessoas e Números** (pedido do Roger, aprovado por prévia), porque a página ficaria longa com a entrada dos usuários: com 120 pessoas, cerca de 16 telas de celular; agora, a parte mais longa abre com pouco mais de duas. O título, as três partes e o botão Atualizar ficam fixos no alto.
