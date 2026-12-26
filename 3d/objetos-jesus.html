@@ -5,13 +5,13 @@
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Literata:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="base.css?v=20261226044512">
-<script src="base.js?v=20261226044512"></script>
+<link rel="stylesheet" href="base.css?v=20261226064501">
+<script src="base.js?v=20261226064501"></script>
 </head><body>
 <main id="cena"><div id="aviso">Arrumando o pátio...</div></main>
 <script src="three-0.188.0.js?v=2" onerror="falhou('rede')"></script>
-<script src="bichos.js?v=20261226044512" onerror="falhou('rede')"></script>
-<script src="gente.js?v=20261226044512" onerror="falhou('rede')"></script>
+<script src="bichos.js?v=20261226064501" onerror="falhou('rede')"></script>
+<script src="gente.js?v=20261226064501" onerror="falhou('rede')"></script>
 <script>
 if(window.THREE&&window.bichos&&window.gente){
 /* Em metros, tudo na mesma escala. +x é a direita, +z é a frente (de onde se olha), y é a altura. */
@@ -265,7 +265,7 @@ X.monta({titulo:'Objetos citados por Jesus',ref:'Mateus 5 a 24 e Lucas 15',livro
  intro:v=>v==='dentro'?{h:LUG[onde].t,l:[LUG[onde].l,'Arraste para olhar em volta e toque em Mudar de lugar para seguir.']}:{h:'Gire com o dedo',l:['Um pátio da Galileia com nove objetos que Jesus citou, todos na mesma escala. Toque num deles para ver o versículo e o que acontece com ele.','A casa, o pátio e as pessoas são do desenho: Jesus falou desses objetos em dias e lugares diferentes.']},
  tema(n){noite=n;if(atual==='hora'&&X.vista&&X.vista()!=='dentro'){const h=horaDia();vH=val.hora=alvo.hora=h;BAR.inicio=h;if(X.barra&&X.nBarra)poeBarra('hora',h)}pinta()},
  passo(dt,t){let r=0;relogio+=dt;{const b=$('b-ver'),h=atual==='hora';if(b&&b.hidden!==h)b.hidden=h}
-  if(X.barra&&$('b-ver')&&X.p1===undefined){X.p1=1;poeBarra('hora',alvo.hora);marcaAuto()}
+  if(X.barra&&$('b-ver')&&X.p1===undefined){X.p1=1;if(atual==='hora')poeBarra('hora',alvo.hora);marcaAuto()}
   /* hora */
   let d=alvo.hora-vH;if(Math.abs(d)>.002){vH+=Math.sign(d)*Math.min(Math.abs(d),dt*(1+Math.abs(d)*.9));val.hora=vH;pinta();r=1}
   /* passo do objeto */

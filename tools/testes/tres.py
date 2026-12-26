@@ -1,4 +1,4 @@
-"""Abre as 28 ilustrações em 3D uma depois da outra dentro do app, sem recarregar: contextos gráficos e memória que não voltam."""
+"""Abre as 31 ilustrações em 3D uma depois da outra dentro do app, sem recarregar: contextos gráficos e memória que não voltam."""
 from base import *;import dados,sys,time as T
 async def main(voltas='1'):
     C=Conta()

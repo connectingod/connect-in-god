@@ -2,6 +2,15 @@
 
 Registro das mudanças já publicadas, por data. O guia de trabalho fica em `CLAUDE.md`; aqui fica o que já foi feito, para consulta. Cada nova publicação com mudança visível acrescenta uma entrada aqui e um item em `NOVIDADES` no index.html.
 
+## Atualização de 26/12/2026 (ilustrações novas, grupo 3 de 5), sem mudança no Firestore
+
+- Casa na rocha e casa na areia (Mt 7:24-27): desenho comum, versículos nas duas traduções e 3D. Multiplicação dos pães (Mc 6): 3D para o desenho que já existia. Vinho novo e odres velhos (Lc 5:36-39): desenho comum, e o botão Ver em 3D abre direto a peça dos odres de `objetos-jesus.html`. São 84 ilustrações, 31 delas com o botão 3D.
+- **As duas casas:** da obra ao fim da tempestade, com chuva, enchente e vento nas duas. No modo Por baixo, o chão aparece cortado: o homem cava até a rocha, as pedras sobem e, do outro lado, a água leva a areia. Ninguém se machuca: o dono sai antes da queda, e o texto diz que isso é do desenho.
+- **Os pães:** cinco mil homens de verdade na cena (30 grupos de cem e 40 de cinquenta), mais as famílias. Jesus não é desenhado: a cena é vista do lado em que ele estava. Modos Quantos eram? e A conta (200 denários dariam 2.400 pães, pela Mishná, Peá 8:7).
+- `il3dAbre` passa `peca` (campo novo e opcional em `IL_3D`), para uma ilustração abrir o 3D de outra já numa peça.
+- Nota do oleiro: ficou escrito que o barro, no texto, é o povo de Israel, e que a aplicação à vida de cada um é aplicação.
+- Testado: 84 desenhos em 390 e 320 px, claro e escuro, nas duas traduções; as páginas dentro do app, com barra, peças e história até o fim; todas as páginas em 3D abertas em seguida. Falta conferir em celular de verdade. Novidade `n20261226c`.
+
 ## Atualização de 26/12/2026 (ilustrações novas, grupo 2 de 5), sem mudança no Firestore
 
 - Oleiro (Jr 18) e vale dos ossos secos (Ez 37): desenho comum, versículos nas duas traduções e 3D. Rio de Ezequiel (Ez 47): 3D para o desenho que já existia. São 82 ilustrações, 28 delas em 3D.
