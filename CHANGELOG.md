@@ -2,6 +2,11 @@
 
 Registro das mudanças já publicadas, por data. O guia de trabalho fica em `CLAUDE.md`; aqui fica o que já foi feito, para consulta. Cada nova publicação com mudança visível acrescenta uma entrada aqui e um item em `NOVIDADES` no index.html.
 
+## Atualização de 26/12/2026 (entrada com e-mail ligada), sem mudança no Firestore
+
+- O Roger colou as regras (18h51), ligou E-mail/senha no console e mandou publicar. O botão Continuar com e-mail passa a ser fixo (`EM_FIXO=true`) e o "Não tem Gmail?" saiu. Novidade `n20261226t`.
+- PDF da tela inicial e guia das funções corrigidos, com os passos conferidos pelo Roger: no iPhone, Compartilhar › Ver Mais › Adicionar à Tela de Início; no Android, três pontinhos › Instalar e criar atalho › Criar atalho. Os dois citam a conta com e-mail.
+
 ## Atualização de 26/12/2026 (conta com e-mail e senha), com regras novas no Firestore
 
 - **Pedido do Roger:** deixar pronta a entrada com e-mail, além do Google.

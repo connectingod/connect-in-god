@@ -71,7 +71,7 @@ async def cadastro(g,nome,ap,us):
 async def tudo(b,priv):
     limpa();privac(priv);na=len(codigos('ana@exemplo.com','VERIFY_EMAIL'));print('\n== consulta de e-mail protegida:',priv)
     print('1. pessoa nova')
-    a=await celular(b);T('tela de entrada',await vis(a,'#gt-a'));await a.click('#gt-new');T('botão do e-mail aparece',await espera(a,'#gt-em',8000));T('sem concordar, os dois travados',await a.locator('#gt-em').is_disabled() and await a.locator('#gt-go').is_disabled());T('"Não tem Gmail?" sai',not await vis(a,'#gt-gm'))
+    a=await celular(b);T('tela de entrada',await vis(a,'#gt-a'));await a.click('#gt-new');T('botão do e-mail aparece',await espera(a,'#gt-em',8000));T('sem concordar, os dois travados',await a.locator('#gt-em').is_disabled() and await a.locator('#gt-go').is_disabled());
     await form(a);T('formulário de criar',await txt(a,'#ge-h')=='Crie sua conta' and await vis(a,'#ge-n'))
     await manda(a,'ana@exemplo','segredo123');T('e-mail incompleto',"não parece certo" in await txt(a,'#ge-x'))
     await manda(a,'ana@exemplo.com','curta');T('senha curta','8 caracteres' in await txt(a,'#ge-x'));T('nenhuma conta criada ainda',not conta('ana@exemplo.com'))
@@ -120,7 +120,6 @@ async def tudo(b,priv):
     print('10. duas pessoas no mesmo celular');await x(a,'ctSai()');await a.wait_for_timeout(1500);T('saiu',await vis(a,'#gt-a'));await a.click('#gt-have');await a.wait_for_timeout(300);await a.click('#gt-em');T('Usar outra conta abre Criar',await txt(a,'#ge-h')=='Crie sua conta');await a.click('#ge-tr');await manda(a,'certo@exemplo.com','segredo123');T('pergunta de quem são os dados',await espera(a,'#dn.on',9000));await a.c.close()
     print('11. líder');n=await celular(b);await form(n);await manda(n,'lider@exemplo.com','segredo123');await espera(n,'#gt-v');await n.wait_for_timeout(500);abre('lider@exemplo.com');await espera(n,'#m-full',12000)
     r=await n.evaluate("async()=>{const F=window.FBX;try{await F.getDocs(F.collection(F.fs,'members'));return 'leu'}catch(e){return e.code}}");T('conta com senha não abre o painel, nem com o e-mail do líder',r=='permission-denied',r);await n.c.close()
-    print('12. e-mail desligado no console');EXTRA['desl']=True;o=await celular(b);await o.click('#gt-new');await o.wait_for_timeout(1500);T('sem botão do e-mail, com o "Não tem Gmail?"',not await vis(o,'#gt-em') and await vis(o,'#gt-gm'));await o.c.close();EXTRA['desl']=False
 async def main():
     sv=subprocess.Popen([sys.executable,AQ+'/../offline/srv.py',R,os.path.relpath('/tmp/fbx',AQ+'/../offline')],stderr=subprocess.DEVNULL)
     time.sleep(1)

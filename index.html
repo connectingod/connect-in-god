@@ -119,7 +119,6 @@ setTimeout(()=>{if(!window.__gateHold){fim();st.hide()}},15000);
     <button class="gt-g" id="gt-go" type="button" disabled><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg><span id="gt-gl">Continuar com o Google</span></button>
     <button class="gt-g gt-eb" id="gt-em" type="button" disabled hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M4 7.500l8 6 8-6"/></svg><span>Continuar com e-mail</span></button>
     <p class="gt-msg" id="gt-msg" hidden></p>
-    <details class="gt-gm" id="gt-gm"><summary>Não tem Gmail?</summary><div><p>Não precisa ter. Uma conta Google é grátis e funciona com o e-mail que você já usa, como Hotmail, Outlook ou iCloud.</p><ol><li>Toque em "Criar conta Google" e preencha seus dados.</li><li>Na hora de escolher o e-mail, marque a opção de usar o seu e-mail atual.</li><li>Digite o código que o Google mandar para esse e-mail.</li><li>Volte para cá e toque em "Continuar com o Google".</li></ol><a href="https://accounts.google.com/SignUpWithoutGmail?hl=pt-BR" target="_blank" rel="noopener noreferrer">Criar conta Google</a></div></details>
     <p class="gt-note">Usamos sua conta só para criar seu acesso e guardar seu progresso com segurança. Seu e-mail não aparece para outras pessoas do app.</p>
   </section>
   <section class="gt-s" id="gt-e" hidden>
@@ -181,8 +180,8 @@ setTimeout(()=>{if(!window.__gateHold){fim();st.hide()}},15000);
 .gt-g:disabled{opacity:.38}
 .gt-g.busy span::after{content:"…"}
 .gt-msg{margin:14px 0 0;color:#ffb4a6;font-size:14.5px;text-align:center}
-.gt-gm{margin:16px 0 0;color:#e8dde6;font-size:15px;line-height:1.5}.gt-gm summary{list-style:none;cursor:pointer;min-height:44px;display:flex;align-items:center;justify-content:center;font-weight:700;color:#fff;text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--g);text-decoration-thickness:2px}.gt-gm summary::-webkit-details-marker{display:none}.gt-gm summary:focus-visible{outline:3px solid #ffc83a;outline-offset:2px;border-radius:12px}
-.gt-gm div{margin-top:8px;padding:16px 18px 18px;border-radius:18px;background:#241c28}.gt-gm p{margin:0}.gt-gm ol{margin:12px 0 16px;padding-left:20px}.gt-gm li{margin:6px 0;padding-left:4px}.gt-gm li::marker{font-weight:800;color:#ffc83a}.gt-gm a{display:flex;align-items:center;justify-content:center;min-height:50px;border-radius:14px;background:#fff;color:#16111a;font-weight:700;text-decoration:none}
+
+
 .gt-note{margin:auto 0 0;padding-top:30px;color:#9d8f9c;font-size:13px;line-height:1.5;text-align:center}
 .gt-pv h2{font-size:30px!important}.gt-pv .card{background:#221b27;border:1px solid #352a3a;border-radius:20px;padding:16px;margin:0 0 10px}.gt-pv .card h3{font-size:17px;margin:0 0 6px}.gt-pv .card p{margin:0;color:#d8cbd7;font-size:15px;line-height:1.5}.gt-pv .lbl{color:#b9abba;font-size:14px}.gt-pv button.btn{display:none}
 </style>
@@ -5283,7 +5282,6 @@ function cvAbre(id){const L=cvLidas(),i=L.findIndex(c=>c.id===id);if(i<0)return;
   sh.classList.add('on');sh.scrollTop=0}
 document.addEventListener('click',e=>{const c=e.target.closest('[data-cv]');if(c)return cvAbre(c.dataset.cv);
   const h=e.target.closest('[data-cvh]');if(h){if(h.dataset.cvh==='2')return ctEscreve();show('hoje');rCarta();setTimeout(()=>{$('h-carta').scrollIntoView({block:'center',behavior:'smooth'})},120)}});
-$('gt-gm').ontoggle=e=>{if(e.target.open)setTimeout(()=>$('gt-gm').scrollIntoView({block:'nearest',behavior:'smooth'}),60)};
 $('cv-x').onclick=()=>$('cv-sh').classList.remove('on');
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
   if(b.id==='ct-new')ctEscreve();
@@ -5617,6 +5615,7 @@ $('nt-l').addEventListener('keydown',e=>{const b=e.target.closest('.ax-it');if(b
 /* ---------- novidades (sininho) ---------- */
 // Para avisar algo novo: acrescente no topo desta lista e publique. id único; tipo 'att' (atualização) ou 'aviso'.
 const NOVIDADES=[
+  {id:'n20261226t',d:'2026-12-26',tipo:'att',t:'Agora dá para entrar com e-mail e senha',l:['Quem não quer usar o Google pode criar a conta com qualquer e-mail: na tela de entrada, toque em Continuar com e-mail e confirme pelo link que chega na sua caixa.','Esqueceu a senha? O app manda um link para criar outra. Em Configurações também dá para trocar.','Se você já entra com o Google, nada muda.']},
   {id:'n20261226s',d:'2026-12-26',tipo:'att',t:'Avisos do grupo no sininho',l:['Recados sobre encontros, oração e outras datas do grupo agora chegam direto na aba Avisos do sininho, sem esperar uma atualização do app.','O número vermelho no sininho mostra quando há um aviso que você ainda não viu. Cada aviso fica ali por 10 dias.']},
   {id:'n20261226r',d:'2026-12-26',tipo:'att',t:'O app agora abre sem internet',l:['Toque no ícone mesmo sem sinal: o app abre, com a leitura do dia, o seu plano e as suas anotações.','A Bíblia na tradução que você usa é guardada no celular sozinha, aos poucos, enquanto o app está aberto com internet (cerca de 1,5 MB, uma vez só). Em Configurações › Tradução da Bíblia aparece quantos livros já estão guardados.','O que você fizer sem internet fica no celular e vai para a sua conta quando a conexão voltar, com o app aberto.','Ainda precisam de internet: vídeos, comentários, pedidos de oração, músicas, ilustrações em 3D e a entrada com a conta Google.']},
   {id:'n20261226q',d:'2026-12-26',tipo:'att',t:'App mais rápido e mais leve',l:['Com internet fraca, o app abre sem ficar com a tela em branco.','Nos vídeos, a janela de comentários mostra os 25 mais recentes. Para ver os outros, toque em Ver comentários anteriores, no alto.','Em celulares antigos, o backup feito em um celular novo agora abre normalmente.','Quem usa leitor de tela (VoiceOver ou TalkBack) consegue acompanhar as janelas que se abrem por cima.','Textos e etiquetas ficaram mais fáceis de ler na Bíblia ilustrada e no Púlpito.']},
@@ -6753,7 +6752,7 @@ $('o-list').addEventListener('click',e=>{const b=e.target.closest('button');if(!
 /* ---------- modo de teste e cópia de segurança ---------- */
 {let tx=false;try{tx=localStorage.getItem('cig-testb-x')==='1'}catch(e){}$('h-test').hidden=TI>=0||tx;$('h-test-x').onclick=()=>{$('h-test').hidden=true;try{localStorage.setItem('cig-testb-x','1')}catch(e){}}}
 /* ---------- atualização automática ---------- */
-const APP_V='20261226214547';
+const APP_V='20261226220533';
 async function checkUpd(){
   if(APP_V==='dev'||!/^https?:/.test(location.protocol))return;
   try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const {v}=await r.json();
@@ -7273,10 +7272,10 @@ $('gt-go').onclick=gLogin;
    gt-e é o formulário (emM: 'new' criar, 'have' entrar, 'esq' esqueci a senha) e gt-v a tela de espera (emTM: 'conf' confirmar o e-mail, 'esq' link da senha
    enviado). Quem envia os e-mails e guarda a senha é o Firebase; o app só repassa e nunca guarda a senha. A conta sem confirmação fica em emU (ver FB).
    O botão só aparece se E-mail/senha estiver ligado no console do Firebase: emVe tenta entrar com um endereço que não existe e olha o motivo da recusa.
-   Assim o Roger liga e desliga pelo console. EM_FIXO true ou false dispensa a pergunta. */
-const EM_FIXO=null,EM_ESP=60;
+   EM_FIXO true ou false dispensa a pergunta (true desde que o Roger ligou, em 26/12/2026). */
+const EM_FIXO=true,EM_ESP=60;
 let emOn=EM_FIXO,emM='new',emTM='conf',emPara='';
-function emBot(){$('gt-em').hidden=emOn!==true;$('gt-gm').hidden=emOn===true}
+function emBot(){$('gt-em').hidden=emOn!==true}
 async function emVe(){emBot();const F=FB();if(emOn!==null||emVe.on||!F||!F.signInWithEmailAndPassword||navigator.onLine===false)return;emVe.on=true;
   try{await F.signInWithEmailAndPassword(F.auth,'teste-'+Date.now().toString(36)+'@connectingod.github.io','nao-existe-1')}
   catch(e){const c=String(e&&e.code);if(c!=='auth/network-request-failed'&&c!=='auth/timeout')emOn=/(invalid-credential|invalid-login-credentials|user-not-found|wrong-password|too-many-requests)$/.test(c)}
@@ -8226,7 +8225,7 @@ body::after{content:"";position:fixed;left:0;right:0;bottom:0;height:calc(84px +
 .gt-main,.gt-txt,.gt-g{text-transform:none;letter-spacing:0;border-radius:999px;font-size:18px}.gt-main{min-height:60px;box-shadow:0 18px 34px -16px rgba(0,0,0,.7)}.gt-txt{min-height:54px;font-size:17px;background:rgba(255,255,255,.13);border-radius:999px}
 #gt-b{background:radial-gradient(90% 40% at 100% 0%,rgba(255,120,70,.34),transparent),radial-gradient(70% 34% at 0% 6%,rgba(125,50,110,.4),transparent)}#gt-b,#gt-c{max-width:none;padding-left:max(24px,calc(50% - 236px));padding-right:max(24px,calc(50% - 236px))}.gt-back{background:rgba(255,255,255,.12)}
 .gt-sub{margin-bottom:24px}.gt-ok{padding:18px;border-radius:26px;background:rgba(255,255,255,.08);font-size:15px;line-height:1.500;margin-bottom:18px}.gt-ok i{width:54px;height:32px;background:rgba(255,255,255,.22)}.gt-ok i::after{width:26px;height:26px}
-.gt-g{min-height:60px;border:0;background:#fff;color:#1d1724}.gt-g:disabled{opacity:1;background:rgba(255,255,255,.14);color:rgba(255,255,255,.62)}.gt-g:disabled svg{filter:grayscale(1) brightness(1.7);opacity:.6}.gt-gm{font-size:16px}.gt-gm div{border-radius:26px;background:rgba(255,255,255,.08)}.gt-gm a{border-radius:999px;min-height:54px}.gt-note{font-size:14px;color:#b7a9b6}
+.gt-g{min-height:60px;border:0;background:#fff;color:#1d1724}.gt-g:disabled{opacity:1;background:rgba(255,255,255,.14);color:rgba(255,255,255,.62)}.gt-g:disabled svg{filter:grayscale(1) brightness(1.7);opacity:.6}.gt-note{font-size:14px;color:#b7a9b6}
 @media(max-width:350px){#gt-a .gt-brand b{font-size:20px;white-space:nowrap}#gt-a .gt-brand svg{width:40px;height:40px}}
 #sheet .sh-top{flex-wrap:wrap;row-gap:0}.fj-aa{flex:none;width:44px;height:44px;border:0;border-radius:50%;background:var(--card);box-shadow:var(--sh);color:var(--ink);font:800 19px/1 Outfit,sans-serif;letter-spacing:-.02em}.fj-aa i{font-style:normal;font-size:14px}.fj-aa[aria-expanded=true]{background:var(--ink);color:var(--bg)}
 .fj-ap{flex:1 0 100%!important;display:flex;align-items:center;gap:10px;margin-top:12px;padding:6px;border-radius:999px;background:var(--card);box-shadow:var(--sh)}.fj-ap span{flex:1;text-align:center;font-weight:600;font-size:15px}.fj-ap button{width:56px;height:44px;border:0;border-radius:999px;background:color-mix(in srgb,var(--ink) 7%,transparent);font:800 16px Outfit,sans-serif}.fj-ap #sh-amm{font-size:23px}
@@ -8574,7 +8573,7 @@ html.kb #pvc-sh.vcm-s.on{top:calc(var(--vt) + var(--cvk) + env(safe-area-inset-t
 .mu-c{padding:14px;margin-bottom:12px;border-radius:28px;background:var(--card);box-shadow:var(--sh)}.mu-x{margin:12px 4px;font-size:14px;color:var(--mute)}
 /* entrada com e-mail e senha (26/12/2026) */
 #gt-e,#gt-v{max-width:none;padding-left:max(24px,calc(50% - 236px));padding-right:max(24px,calc(50% - 236px));background:radial-gradient(90% 40% at 100% 0%,rgba(255,120,70,.34),transparent),radial-gradient(70% 34% at 0% 6%,rgba(125,50,110,.4),transparent)}
-.gt-g[hidden],.gt-gm[hidden]{display:none}.gt-eb{margin-top:12px;background:rgba(255,255,255,.13);color:#fff}.gt-eb:disabled{background:rgba(255,255,255,.08)}.gt-eb:disabled svg{filter:none}
+.gt-g[hidden]{display:none}.gt-eb{margin-top:12px;background:rgba(255,255,255,.13);color:#fff}.gt-eb:disabled{background:rgba(255,255,255,.08)}.gt-eb:disabled svg{filter:none}
 #gate h2 span{white-space:nowrap}#ge-f{display:grid;gap:16px;margin:0}.ge-c{display:grid;gap:7px;min-width:0}.ge-c[hidden]{display:none}.ge-c>span:first-child,.ge-c>label{font:600 16px/1.2 Outfit,sans-serif;color:#fff}.ge-c small{color:#c9bcc8;font-size:14px}
 .ge-c input{width:100%;min-width:0;min-height:56px;padding:0 18px;border:2px solid transparent;border-radius:20px;background:rgba(255,255,255,.12);color:#fff;font:500 17px Outfit,system-ui,sans-serif;-webkit-appearance:none;appearance:none}.ge-c input::placeholder{color:rgba(255,255,255,.62)}
 .ge-c input:focus{outline:0;border-color:#ffc83a;background:rgba(255,255,255,.16)}.ge-c input[aria-invalid=true]{border-color:#ff8f78}
