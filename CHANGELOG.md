@@ -2,6 +2,13 @@
 
 Registro das mudanças já publicadas, por data. O guia de trabalho fica em `CLAUDE.md`; aqui fica o que já foi feito, para consulta. Cada nova publicação com mudança visível acrescenta uma entrada aqui e um item em `NOVIDADES` no index.html.
 
+## Atualização de 25/12/2026 (abertura com os círculos e a sigla; Connect Play depois da Bíblia), sem mudança no Firestore
+
+- **Abertura** (pedido do Roger): só na parte do versículo, parte de um círculo no canto superior direito e parte de outro no inferior esquerdo, em grafite, como no ícone, e a sigla CG com a cruz embaixo. Entram com o versículo e somem junto com ele. A parte da logo não mudou. Com o celular deitado, a sigla não aparece, por falta de altura.
+- **Menu:** o cartão do Connect Play saiu de "Minha vida com Deus" e foi para depois da Bíblia, com o título Jogos (sugestão do Claude, aprovada pelo Roger). Ler a Bíblia e Bíblia ilustrada voltam para a primeira tela.
+- Defeito antigo achado no teste: com Reduzir movimento ligado no celular, a abertura ficava preta, sem versículo. Agora o versículo, os círculos e a sigla aparecem parados.
+- Testado com os 32 versículos da abertura em 8 tamanhos de tela (nada se encosta), com toque para pular e reabertura depois de atualização. Novidade `n20261225g`.
+
 ## Atualização de 25/12/2026 (Connect Play no menu, fechado), sem mudança no Firestore
 
 - Pedido do Roger: cartão largo no menu, do tamanho de duas vagas, depois de Meus livros e Púlpito, para a futura área de jogos. Em preto e branco enquanto estiver inativo, com Em breve, Projeto em desenvolvimento e o cadeado fechado no canto direito superior.
