@@ -2,6 +2,13 @@
 
 Registro das mudanças já publicadas, por data. O guia de trabalho fica em `CLAUDE.md`; aqui fica o que já foi feito, para consulta. Cada nova publicação com mudança visível acrescenta uma entrada aqui e um item em `NOVIDADES` no index.html.
 
+## Atualização de 25/12/2026 (Connect Play no menu, fechado), sem mudança no Firestore
+
+- Pedido do Roger: cartão largo no menu, do tamanho de duas vagas, depois de Meus livros e Púlpito, para a futura área de jogos. Em preto e branco enquanto estiver inativo, com Em breve, Projeto em desenvolvimento e o cadeado fechado no canto direito superior.
+- O toque não abre nada: o cadeado balança e aparece a mensagem de que o projeto está em desenvolvimento.
+- Imagem do controle original, feita em código (`tools/jogos`), sem modelo de marca: a cruz do ícone no lugar do direcional e o CG no centro. O círculo claro do cadeado é o círculo do canto do ícone.
+- Testado em 5 telas (320 a 700 px), temas claro e escuro. Novidade `n20261225f`.
+
 ## Atualização de 25/12/2026 (botão do personagem no perfil), sem mudança no Firestore
 
 - Defeito visto pelo Roger no iPhone: o botão da capa do Meu perfil (Fazer o rosto brilhar, Soltar a pomba...) não respondia; só tocando no boneco ele abria. A faixa da foto (`.ph-r`) sobe 62 px por cima da capa e tampava o botão. O de repetir a ação, com a capa aberta, e o Escolher personagem tinham o mesmo problema.
