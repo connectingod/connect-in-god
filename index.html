@@ -1099,18 +1099,26 @@ html.blq-on,html.blq-on body{overflow:hidden}
 
   <section class="view" id="v-adm">
     <h2>Painel de usuários</h2>
+    <button class="ib" id="ad-up" type="button" aria-label="Atualizar lista"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.7"/><path d="M20 3.5V8h-4.5"/></svg></button>
+    <div class="seg" id="ad-ab" role="tablist" aria-label="Partes do painel"><button type="button" role="tab" data-adab="res">Resumo</button><button type="button" role="tab" data-adab="pes">Pessoas</button><button type="button" role="tab" data-adab="num">Números</button></div>
+    <div id="ad-msg"></div>
+    <div id="ad-p-res">
     <div class="fa-t"><button data-go="admsg" id="ad-mg" type="button" hidden style="--c:var(--hot)"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.500h16v11.500H9.500L5 20.500V17H4z"/></svg></i><b>Mensagens</b><span>Sugestões, problemas e elogios</span><em class="sgn" id="ad-mg-n" hidden></em></button><button data-go="adpo" id="ad-po" type="button" hidden style="--c:#7c4dff"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.500s-7.500-4.600-9-9.400A4.800 4.800 0 0 1 12 7.600a4.800 4.800 0 0 1 9 3.500c-1.500 4.800-9 9.400-9 9.400z"/><path d="M12 10.500v5.500M9.300 13.200h5.400"/></svg></i><b>Pedidos de oração</b><span>Com nome ou anônimos</span><em class="sgn" id="ad-po-n" hidden></em></button></div>
     <div class="ak" id="ad-k"></div>
     <div id="ad-att"></div>
-    <div class="card fa-m"><label for="ad-m"><b>Relatório do mês</b></label><select id="ad-m"></select><div class="am" id="ad-g"></div></div>
-    <div class="card fa-g"><div id="ad-gn" class="agn" hidden></div><div id="ad-fx" class="agn afx" hidden></div><div class="ab" id="ad-bars"></div></div>
-    <h3 class="ph-h">Pessoas</h3>
+    <div class="fs-x"><button id="ad-out" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h4M15 8l4 4-4 4M19 12H9"/></svg>Sair da conta Google</button></div>
+    </div>
+    <div id="ad-p-pes" hidden>
     <div class="af-bx"><input id="ad-q" type="search" placeholder="Nome, apelido ou @" autocomplete="off" aria-label="Buscar pessoa"><select id="ad-o" aria-label="Ordenar"><option value="ult">Último acesso</option><option value="xp">Nível e XP</option><option value="seq">Sequência</option><option value="nome">Nome</option></select></div>
     <div class="af" id="ad-f" role="tablist" aria-label="Filtros"></div>
     <p class="lbl" id="ad-cnt"></p>
-    <div id="ad-list" class="fa-l"></div>
+    <div id="ad-list"></div>
     <p class="lbl fa-n">Cada conta aparece uma vez. Quem nunca conectou o Google e troca de celular ou apaga os dados do navegador aparece de novo como uma nova pessoa.</p>
-    <div class="fs-x"><button id="ad-up" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.300-5.700"/><path d="M20 3.500V8h-4.500"/></svg>Atualizar lista</button><button id="ad-out" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h4M15 8l4 4-4 4M19 12H9"/></svg>Sair da conta Google</button></div>
+    </div>
+    <div id="ad-p-num" hidden>
+    <div class="card fa-m"><label for="ad-m"><b>Relatório do mês</b></label><select id="ad-m"></select><div class="am" id="ad-g"></div></div>
+    <div class="card fa-g"><div id="ad-gn" class="agn" hidden></div><div id="ad-fx" class="agn afx" hidden></div><div class="ab" id="ad-bars"></div></div>
+    </div>
   </section>
 
   <section class="view" id="v-conq">
@@ -1715,32 +1723,42 @@ async function clAutoAsk(){const u=clUser();if(!u||isAdm||clOn()||dnPend())retur
 async function admLogin(){const F=FB();if(!F)return toast('Sem conexão com o servidor. Tente de novo.');try{await F.signInWithPopup(F.auth,new F.GoogleAuthProvider())}catch(e){toast('Não foi possível entrar com o Google.')}}
 async function admSair(){const F=FB();if(!F)return;try{await F.signOut(F.auth)}catch(e){}isAdm=false;$('adm-btn').hidden=true;fbTried=false;loadAdm()}
 let admM=null;
-function admMes(){const sel=$('ad-m');if(!sel.options.length){MESES.forEach((n,i)=>{const o=document.createElement('option');o.value=i+1;o.textContent=n+' de 2027';sel.appendChild(o)});const d=now0();sel.value=d.getFullYear()===2027?d.getMonth()+1:1;sel.onchange=()=>{admM=+sel.value;loadAdm()}}admM=+sel.value;return admM}
+function admMes(){const sel=$('ad-m');if(!sel.options.length){MESES.forEach((n,i)=>{const o=document.createElement('option');o.value=i+1;o.textContent=n+' de 2027';sel.appendChild(o)});const d=now0();sel.value=d.getFullYear()===2027?d.getMonth()+1:1;sel.onchange=()=>{admM=+sel.value;rAdm()}}admM=+sel.value;return admM}
 const pct=(a,b)=>b?Math.round(a/b*100):0;
 const verTxt=v=>{const m=String(v).match(/^(\d{4})(\d\d)(\d\d)(\d\d)(\d\d)/);if(!m)return v;const d=new Date(Date.UTC(+m[1],+m[2]-1,+m[3],+m[4],+m[5]));return d.toLocaleDateString('pt-BR')+' às '+d.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})};
 const quando=t=>{if(!t)return '–';const d=new Date(t),h=d.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});const k=x=>new Date(x).toDateString();if(k(t)===k(Date.now()))return 'hoje às '+h;if(k(t)===k(Date.now()-864e5))return 'ontem às '+h;return d.toLocaleDateString('pt-BR')+' às '+h};
 const admOpen=new Set();
 /* painel de usuários (20/12/2026, pedido do Roger): quadros de resumo, barras, relatório do mês em quadros, "Precisam de atenção", busca, filtros, ordenação, lista com foto, nível e bolinha de atividade, e detalhes numa folha com abas */
-let ADM={rows:[],M:1},admQ='',admF='todos',admO='ult',admP=null,admTab='res';
+let ADM={rows:[],M:1,at:0},admQ='',admF='todos',admO='ult',admP=null,admTab='res';
 const admDias=t=>{if(!t)return 999;const a=new Date(t);a.setHours(0,0,0,0);return Math.round((now0()-a)/864e5)};
+/* na lista, o último acesso em poucas letras; a data completa fica nos detalhes da pessoa */
+const admHa=t=>{const d=admDias(t);return !t?'sem acesso':d<1?'hoje, '+new Date(t).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}):d<2?'ontem':`há ${d} dias`};
 const admNome=r=>r.nome||'Sem nome';
 const ADM_FL='<svg viewBox="0 0 24 24" style="width:11px;height:11px;display:inline;vertical-align:-1px;margin-right:2px" aria-label="sequência"><path d="M12 2c1 4 6 6 6 12a6 6 0 0 1-12 0c0-3 2-5 3-6 0 2 1 3 2 3 0-3-1-6 1-9z" fill="#ff7a2e"/></svg>';
 const admAv=r=>{const f=PVS.av[r.id],n=admNome(r);return avOk(f)?`<img src="${f}" alt="">`:`<span>${esc((n.trim()[0]||'?').toUpperCase())}</span>`};
 const admDot=r=>{const d=admDias(r.ultimo);return d<1?'g':d<7?'y':''};
 const admModOn=id=>['b','s'].includes(modEst(id));
-const ADM_F=[['todos','Todos',r=>true],['hoje','Ativos hoje',r=>admDias(r.ultimo)<1],['afast','Afastados',r=>admDias(r.ultimo)>=7],['semg','Sem conta Google',r=>r.conta!=='google'],['desat','App desatualizado',r=>r.versao!==APP_V],['mod','Com moderação',r=>admModOn(r.id)]];
-async function loadAdm(){
-  const L=$('ad-list'),F=FB();$('ad-out').hidden=!isAdm;
-  if(!F){L.innerHTML='<div class="card lbl">Conectando ao servidor… Se demorar, verifique a internet e toque em Atualizar lista.</div>';return}
-  $('ad-mg').hidden=!isAdm;$('ad-po').hidden=!isAdm;if(isAdm)msgBadge()
-  if(!isAdm){['ad-k','ad-bars','ad-att','ad-f'].forEach(i=>$(i).innerHTML='');$('ad-bars').hidden=true;L.innerHTML='<div class="card"><p class="lbl" style="margin:0 0 12px">Área restrita ao criador do app. Entre com a conta Google autorizada.</p><button class="btn hot" id="ad-in" style="width:100%">Entrar com Google</button></div>';$('ad-in').onclick=admLogin;return}
-  if(!ADM.rows.length)L.innerHTML='<div class="card lbl">Carregando…</div>';
+const admAten=r=>{const d=admDias(r.ultimo);return d>=3&&d<120};
+/* três partes (Resumo, Pessoas e Números); em Pessoas, a lista vem por último acesso, em grupos que abrem e fecham, de ADM_P em ADM_P pessoas */
+const ADM_P=20,ADM_G=[['Hoje','g',d=>d<1],['Nos últimos 7 dias','y',d=>d>=1&&d<7],['De 7 a 30 dias','',d=>d>=7&&d<30],['Mais de 30 dias','',d=>d>=30]];
+let admAb='res',admGA=null,admN={};
+function admVai(k){admAb=k;['res','pes','num'].forEach(x=>$('ad-p-'+x).hidden=x!==k);document.querySelectorAll('#ad-ab button').forEach(b=>{const o=b.dataset.adab===k;b.classList.toggle('on',o);b.setAttribute('aria-selected',o)})}
+/* só as fotos de quem está na tela são buscadas */
+function admFotos(){const v=[...document.querySelectorAll('#v-adm [data-adp]')].filter(b=>b.offsetParent).map(b=>b.dataset.adp).filter(u=>!(u in PVS.av));if(v.length)avLoad(v).then(()=>{if(curV==='adm')rAdm()})}
+const ADM_F=[['todos','Todos',r=>true],['afast','Precisam de atenção',admAten],['semg','Sem conta Google',r=>r.conta!=='google'],['desat','App desatualizado',r=>r.versao!==APP_V],['mod','Com moderação',r=>admModOn(r.id)]];
+/* conexão, login e erro aparecem em #ad-msg, acima das três partes; sem a lista carregada, só o aviso (classe so) */
+function admMsg(h){$('ad-msg').innerHTML=h;$('v-adm').classList.toggle('so',!!h&&!(isAdm&&ADM.rows.length))}
+async function loadAdm(forca){
+  const F=FB();admVai(admAb);$('ad-ab').hidden=!isAdm;$('ad-out').hidden=!isAdm;
+  if(!F)return admMsg('<div class="card lbl">Conectando ao servidor… Se demorar, verifique a internet e toque em Atualizar, no alto da tela.</div>');
+  $('ad-mg').hidden=!isAdm;$('ad-po').hidden=!isAdm;if(isAdm)msgBadge();
+  if(!isAdm){ADM.rows=[];admMsg('<div class="card"><p class="lbl" style="margin:0 0 12px">Área restrita ao criador do app. Entre com a conta Google autorizada.</p><button class="btn hot" id="ad-in" style="width:100%">Entrar com Google</button></div>');$('ad-in').onclick=admLogin;return}
+  if(!forca&&ADM.rows.length&&Date.now()-ADM.at<3e5){admMsg('');rAdm();return}
+  if(!ADM.rows.length)admMsg('<div class="card lbl">Carregando…</div>');
   try{
     const [ss]=await Promise.all([wt(F.getDocs(F.collection(F.fs,'members')),10000),modLoad()]);if(!ss)throw 0;
-    ADM.rows=ss.docs.map(d=>({id:d.id,...d.data()}));ADM.M=admMes();rAdm();
-    const falta=ADM.rows.map(r=>r.id).filter(u=>!(u in PVS.av));
-    if(falta.length&&F.getDoc){await Promise.all(falta.map(async u=>{try{const d=await wt(F.getDoc(F.doc(F.fs,'avatares',u)),8000);PVS.av[u]=d&&d.exists()?(d.data().foto||null):null}catch(e){PVS.av[u]=null}}));if(curV==='adm')rAdm()}
-  }catch(e){L.innerHTML='<div class="card lbl">Não foi possível carregar a lista agora. Tente de novo em instantes.</div>'}
+    ADM.rows=ss.docs.map(d=>({id:d.id,...d.data()}));ADM.at=Date.now();ADM.M=admMes();admMsg('');rAdm();
+  }catch(e){admMsg('<div class="card lbl">Não foi possível carregar a lista agora. Tente de novo em instantes.</div>')}
 }
 function rAdm(){
   const rows=ADM.rows,n=rows.length,M=ADM.M=admMes(),mk=String(M),L=$('ad-list');
@@ -1756,20 +1774,24 @@ function rAdm(){
   $('ad-bars').hidden=!n;$('ad-bars').innerHTML=[['Conta Google conectada',gg],['Na versão mais recente do app',vv]].map(([t,v])=>`<div class="r"><div class="t"><span>${t}</span><b>${v} de ${n}</b></div><div class="br"><i style="width:${pct(v,n)}%"></i></div></div>`).join('');
   $('ad-g').innerHTML=`<div><b>${at.length}</b><span>Leram no mês</span></div><div><b>${med}%</b><span>Média das leituras</span></div><div><b>${comp}</b><span>Completaram o mês</span></div>`;
   if(!n){$('ad-att').innerHTML='';$('ad-f').innerHTML='';$('ad-cnt').textContent='';L.innerHTML='<div class="card lbl">Ninguém registrado ainda. As pessoas aparecem aqui quando abrirem o app e informarem o nome completo.</div>';return}
-  const att=rows.filter(r=>{const d=admDias(r.ultimo);return d>=3&&d<120}).sort((a,b)=>(a.ultimo||0)-(b.ultimo||0));
-  $('ad-att').innerHTML=att.length?`<div class="card aat"><h4>Precisam de atenção · ${att.length}</h4><p>Não abrem o app há 3 dias ou mais. Que tal mandar uma mensagem?</p>${att.slice(0,5).map(admRow).join('')}${att.length>5?`<button class="btn fs-m" type="button" data-adf="afast">Ver os afastados</button>`:''}</div>`:'';
-  $('ad-f').innerHTML=ADM_F.map(([k,t,fn])=>`<button type="button" data-adf="${k}" class="${admF===k?'on':''}" role="tab" aria-selected="${admF===k}">${t}<i>${rows.filter(fn).length}</i></button>`).join('');
+  const att=rows.filter(admAten).sort((a,b)=>(a.ultimo||0)-(b.ultimo||0));
+  $('ad-att').innerHTML=att.length?`<div class="card aat"><h4>Precisam de atenção · ${att.length}</h4><p>Não abrem o app há 3 dias ou mais. Que tal mandar uma mensagem?</p>${att.slice(0,3).map(r=>admRow(r)).join('')}${att.length>3?`<button class="btn fs-m" type="button" data-adf="afast">Ver as ${att.length} pessoas</button>`:''}</div>`:'';
+  $('ad-f').innerHTML=ADM_F.map(([k,t,fn])=>{const c=rows.filter(fn).length;return c||k==='todos'||k===admF?`<button type="button" data-adf="${k}" class="${admF===k?'on':''}" role="tab" aria-selected="${admF===k}">${t}<i>${c}</i></button>`:''}).join('');
   const q=psNm(admQ).replace(/^@/,''),fn=(ADM_F.find(x=>x[0]===admF)||ADM_F[0])[2];
   let lst=rows.filter(fn).filter(r=>!q||[r.nome,r.apelido,r.user].some(v=>psNm(v).includes(q)));
   const O={ult:(a,b)=>(b.ultimo||0)-(a.ultimo||0),xp:(a,b)=>(b.xp||0)-(a.xp||0),seq:(a,b)=>(b.seq||0)-(a.seq||0),nome:(a,b)=>admNome(a).localeCompare(admNome(b),'pt-BR')};
   lst.sort(O[admO]||O.ult);
-  $('ad-cnt').textContent=`${lst.length} ${lst.length===1?'pessoa':'pessoas'}${q||admF!=='todos'?(lst.length===1?' encontrada':' encontradas'):''}`;
-  L.innerHTML=lst.length?lst.map(admRow).join(''):'<div class="card lbl">Ninguém com esse filtro.</div>';
+  const grp=admO==='ult'&&!q&&admF==='todos',bloco=(l,k)=>{const v=l.slice(0,admN[k]||ADM_P),r=l.length-v.length;return v.map(admRow).join('')+(r?`<button class="fa-ms" type="button" data-adn="${k}">Mostrar mais ${Math.min(ADM_P,r)}<small>${r===1?'falta 1':'faltam '+r}</small></button>`:'')};
+  $('ad-cnt').hidden=grp;$('ad-cnt').textContent=`${lst.length} ${lst.length===1?'pessoa':'pessoas'}${q||admF!=='todos'?(lst.length===1?' encontrada':' encontradas'):''}`;
+  if(grp){const G=ADM_G.map(([t,c,f],i)=>({t,c,i,l:lst.filter(r=>f(admDias(r.ultimo)))})).filter(g=>g.l.length);if(!admGA)admGA=new Set(G.length?[G[0].i]:[]);
+    L.innerHTML=G.map(g=>{const o=admGA.has(g.i);return `<section class="fa-l fa-gr${o?' on':''}"><button class="fa-gh" type="button" data-adg="${g.i}" aria-expanded="${o}"><i class="au-dot ${g.c}" aria-hidden="true"></i><b>${g.t}</b><span>${g.l.length}</span>${CHV}</button>${o?bloco(g.l,'g'+g.i):''}</section>`}).join('')}
+  else L.innerHTML=lst.length?`<div class="fa-l">${bloco(lst,'l')}</div>`:'<div class="card lbl">Ninguém com esse filtro.</div>';
+  admFotos();
   if(admP&&$('adp-sh').classList.contains('on'))rAdp();
 }
 function admRow(r){const k=Math.max(0,Math.min(11,(r.nivel||1)-1)),tg=[];
-  if(r.conta!=='google')tg.push('<em>Sem conta Google</em>');if(r.versao!==APP_V)tg.push('<em class="v">App desatualizado</em>');const m=modEst(r.id);if(m==='b')tg.push('<em>Bloqueado</em>');else if(m==='s')tg.push('<em>Silenciado</em>');
-  return `<button type="button" class="au" data-adp="${esc(r.id)}"><span class="au-av">${admAv(r)}<i class="au-dot ${admDot(r)}" aria-hidden="true"></i></span><span class="au-t"><b>${esc(admNome(r))}</b><small>${r.user?'@'+esc(r.user)+' · ':''}${esc(quando(r.ultimo))}</small>${tg.length?`<span class="au-tg">${tg.join('')}</span>`:''}</span><span class="au-r">${lvIcon(k,false)}${(r.seq||0)>0?`<small>${ADM_FL+esc(r.seq)}</small>`:''}</span></button>`}
+  if(r.conta!=='google'&&admF!=='semg')tg.push('<em>Sem conta Google</em>');const m=modEst(r.id);if(m==='b')tg.push('<em>Bloqueado</em>');else if(m==='s')tg.push('<em>Silenciado</em>');
+  return `<button type="button" class="au" data-adp="${esc(r.id)}"><span class="au-av">${admAv(r)}<i class="au-dot ${admDot(r)}" aria-hidden="true"></i></span><span class="au-t"><b>${esc(admNome(r))}</b><small>${r.user?'@'+esc(r.user)+' · ':''}${esc(admHa(r.ultimo))}</small>${tg.length?`<span class="au-tg">${tg.join('')}</span>`:''}</span><span class="au-r">${lvIcon(k,false)}${(r.seq||0)>0?`<small>${ADM_FL+esc(r.seq)}</small>`:''}</span></button>`}
 function rAdp(){const r=ADM.rows.find(x=>x.id===admP);if(!r){$('adp-sh').classList.remove('on');return}
   const k=Math.max(0,Math.min(11,(r.nivel||1)-1)),nome=admNome(r),M=ADM.M,mk=String(M),x=r.meses&&r.meses[mk];
   $('adp-t').textContent=nome;
@@ -1777,18 +1799,21 @@ function rAdp(){const r=ADM.rows.find(x=>x.id===admP);if(!r){$('adp-sh').classLi
   const L=(a)=>`<div class="adp-l">${a.map(([t,v])=>`<p><span>${t}</span><b>${v}</b></p>`).join('')}</div>`;
   let body='';
   if(admTab==='res')body=`<div class="adp-g"><div><b>${esc(r.leituras||0)}</b><span>Leituras concluídas</span></div><div><b>${esc(r.seq||0)}</b><span>Sequência atual</span></div><div><b>${esc((r.xp||0).toLocaleString('pt-BR'))}</b><span>XP</span></div><div><b>${esc(r.dias||0)}</b><span>Dias com leitura</span></div></div>`+L([['Nível',`${k+1} · ${esc(LEVELS[k][1])}`],['Gênero',GN_N[r.genero]||'Não informado'],['Faixa etária',(FXE.find(x=>x[0]===r.faixa)||[0,'Não informada'])[1]],['Último acesso',esc(quando(r.ultimo))],['Começou em',esc(r.inicio?new Date(r.inicio).toLocaleDateString('pt-BR'):'–')],...(r.personagem?[['Personagem favorito',esc(r.personagem)]]:[])]);
-  else if(admTab==='mes'){const nm=MESES[M-1];if(!x)body=`<div class="card lbl">${nm}: nenhuma leitura registrada.</div>`;else{const base=x.e||x.f;body=`<div class="adp-g"><div><b>${pct(x.l,base)}%</b><span>Leituras de ${nm.toLowerCase()}${x.e&&x.e<x.f?' até hoje':''}</span></div><div><b>${esc(x.l)} de ${esc(base)}</b><span>Leituras feitas</span></div><div><b>${esc(x.c)}</b><span>Capítulos</span></div><div><b>${esc(x.d)}</b><span>Dias em que leu</span></div></div>`+L([['Maior sequência no mês',`${esc(x.s)} dia(s)`]])}body+='<p class="lbl" style="margin:10px 2px 0">Para ver outro mês, troque o mês no relatório do painel.</p>'}
+  else if(admTab==='mes'){const nm=MESES[M-1];if(!x)body=`<div class="card lbl">${nm}: nenhuma leitura registrada.</div>`;else{const base=x.e||x.f;body=`<div class="adp-g"><div><b>${pct(x.l,base)}%</b><span>Leituras de ${nm.toLowerCase()}${x.e&&x.e<x.f?' até hoje':''}</span></div><div><b>${esc(x.l)} de ${esc(base)}</b><span>Leituras feitas</span></div><div><b>${esc(x.c)}</b><span>Capítulos</span></div><div><b>${esc(x.d)}</b><span>Dias em que leu</span></div></div>`+L([['Maior sequência no mês',`${esc(x.s)} dia(s)`]])}body+='<p class="lbl" style="margin:10px 2px 0">Para ver outro mês, troque o mês em Números, no painel.</p>'}
   else if(admTab==='conta')body=L([['Conta Google',r.conta==='google'?'conectada':r.conta==='anonima'?'<span style="color:#e0533f">ainda não conectou</span>':'sem informação'],...(r.email?[['E-mail',esc(r.email)]]:[]),['Versão do app',r.versao?esc(verTxt(r.versao))+(r.versao===APP_V?' (a mais recente)':' (desatualizada)'):'anterior a 19/12/2026'],['Aparelho',esc(r.aparelho||'–')]])+`<div class="adm-uid" style="margin-top:12px"><span>UID: <code>${esc(r.id)}</code></span><button type="button" data-aduid="${esc(r.id)}">Copiar</button></div><button class="btn fa-x" data-adrm="${esc(r.id)}" data-nm="${esc(nome)}" type="button">Remover registro</button>`;
   else body=admModHTML(r.id,nome).replace('class="adm-sep adm-mod"','class="adm-mod card"');
   $('adp-b').innerHTML=`<div class="adp-hd" style="--lc:${LVS[k][0]}"><span class="au-av">${admAv(r)}<i class="au-dot ${admDot(r)}" aria-hidden="true"></i></span><div><b>${esc(nome)}</b><small>${r.apelido?'Chamado de '+esc(r.apelido):''}${r.user?(r.apelido?' · ':'')+'@'+esc(r.user):''}</small></div>${lvIcon(k)}</div><div class="adp-tb" role="tablist">${tabs.map(([t,n])=>`<button type="button" data-adt="${t}" class="${admTab===t?'on':''}" role="tab" aria-selected="${admTab===t}">${n}</button>`).join('')}</div>${body}`}
 document.addEventListener('click',e=>{
   const p=e.target.closest('[data-adp]');if(p){admP=p.dataset.adp;admTab='res';rAdp();$('adp-sh').classList.add('on');$('adp-sh').scrollTop=0;return}
   const t=e.target.closest('[data-adt]');if(t){admTab=t.dataset.adt;rAdp();return}
-  const f=e.target.closest('[data-adf]');if(f){admF=f.dataset.adf;rAdm();if(f.closest('.aat'))$('ad-f').scrollIntoView({behavior:'smooth',block:'start'});return}
-  const rm=e.target.closest('[data-adrm]');if(rm){const F=FB();modal('cf_pessoa','Remover este registro?',`O registro de ${rm.dataset.nm} sai do painel. Os dados no celular da pessoa não são apagados. Se ela abrir o app de novo, volta a aparecer.`,'Remover',async()=>{try{await F.deleteDoc(F.doc(F.fs,'members',rm.dataset.adrm));toast('Registro removido');$('adp-sh').classList.remove('on');admP=null}catch(er){toast('Não foi possível remover.')}loadAdm()},true)}});
+  const ab=e.target.closest('[data-adab]');if(ab){admVai(ab.dataset.adab);window.scrollTo(0,0);admFotos();return}
+  const g=e.target.closest('[data-adg]');if(g){const k=+g.dataset.adg;admGA.has(k)?admGA.delete(k):admGA.add(k);rAdm();return}
+  const n=e.target.closest('[data-adn]');if(n){const k=n.dataset.adn;admN[k]=(admN[k]||ADM_P)+ADM_P;rAdm();return}
+  const f=e.target.closest('[data-adf]');if(f){admF=f.dataset.adf;admN.l=ADM_P;if(f.closest('.aat')){admQ=$('ad-q').value='';admVai('pes');window.scrollTo(0,0)}const x=$('ad-f').scrollLeft;rAdm();$('ad-f').scrollLeft=x;if(f.closest('.aat')){const o=$('ad-f').querySelector('.on');if(o)$('ad-f').scrollLeft=o.offsetLeft-16}return}
+  const rm=e.target.closest('[data-adrm]');if(rm){const F=FB();modal('cf_pessoa','Remover este registro?',`O registro de ${rm.dataset.nm} sai do painel. Os dados no celular da pessoa não são apagados. Se ela abrir o app de novo, volta a aparecer.`,'Remover',async()=>{try{await F.deleteDoc(F.doc(F.fs,'members',rm.dataset.adrm));toast('Registro removido');$('adp-sh').classList.remove('on');admP=null}catch(er){toast('Não foi possível remover.')}loadAdm(true)},true)}});
 $('adp-x').onclick=()=>{$('adp-sh').classList.remove('on');admP=null};
-$('ad-q').addEventListener('input',()=>{admQ=$('ad-q').value;rAdm()});
-$('ad-o').addEventListener('change',()=>{admO=$('ad-o').value;rAdm()});
+$('ad-q').addEventListener('input',()=>{admQ=$('ad-q').value;admN.l=ADM_P;rAdm()});
+$('ad-o').addEventListener('change',()=>{admO=$('ad-o').value;admN.l=ADM_P;rAdm()});
 /* ---------- sugestões e caixa de mensagens ---------- */
 const SG_T={sugestao:'Sugestão',problema:'Problema',elogio:'Elogio',denuncia:'Denúncia',revisao:'Pedido de revisão'};
 const SG_PH={sugestao:'Qual é a sua ideia para o app?',problema:'O que aconteceu? Em qual tela? O que você tocou antes?',elogio:'Do que você mais gostou no app?'};
@@ -1993,7 +2018,7 @@ document.addEventListener('click',async e=>{
     if(res!=='ok'){e.target.disabled=false;e.target.textContent=m.tipo==='bloqueio'?'Bloquear acesso':'Silenciar';return toast(res==='regra'?'Falta colar as regras novas do Firestore no console.':'Não foi possível salvar agora. Tente de novo.')}
     modRows[m.uid]=d;$('md-sh').classList.remove('on');MD=null;toast(m.tipo==='bloqueio'?'Acesso bloqueado':'Pessoa silenciada');mdRefaz()}});
 document.addEventListener('click',async e=>{const b=e.target.closest('[data-aduid]');if(!b)return;const v=b.dataset.aduid;let ok=false;try{await navigator.clipboard.writeText(v);ok=true}catch(er){try{const t=document.createElement('textarea');t.value=v;t.setAttribute('readonly','');t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();t.setSelectionRange(0,v.length);ok=document.execCommand('copy');t.remove()}catch(er2){}}toast(ok?'UID copiado. Cole na busca de Authentication, no Firebase.':'Não foi possível copiar. Toque e segure o código para copiar.')});
-function mdRefaz(){if(curV==='adm')loadAdm();else if(curV==='admsg')rMsg();else if(curV==='nov')rNov()}
+function mdRefaz(){if(curV==='adm')loadAdm(true);else if(curV==='admsg')rMsg();else if(curV==='nov')rNov()}
 /* extras das mensagens de denúncia e de pedido de revisão, no painel */
 function mgExtra(r){if(r.tipo==='denuncia'&&r.ref&&r.ref.autor)return `<div class="adm-sep" style="margin-top:10px"><b>Comentário denunciado</b><div class="adm-mdb"><button type="button" class="dg" data-mdc="${esc(r.ref.pid+'|'+r.ref.cid)}">Apagar comentário</button></div></div>`+admModHTML(r.ref.autor,r.ref.nome||'quem comentou');
   if(r.tipo==='revisao')return admModHTML(r.uid,r.nome);return ''}
@@ -2919,7 +2944,7 @@ const BK_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-
 const voltar=()=>{const k=curV,d=backFrom[k];if(k==='ler'&&!$('lr-chs').hidden){rLer();window.scrollTo(0,0);return}navBk=true;try{show(d&&d!==k?d:'mais')}finally{navBk=false}};
 {let stk=null;addEventListener('scroll',()=>{const o=scrollY>40;if(o!==stk){stk=o;document.body.classList.toggle('stk',o)}},{passive:true})}
 SUBV.forEach(k=>{const v=$('v-'+k);if(!v)return;const b=document.createElement('button');b.className='ib vbk';b.type='button';b.setAttribute('aria-label','Voltar');b.innerHTML=BK_SVG;b.onclick=voltar;
-  const h=v.querySelector(':scope>h2');if(h){const w=document.createElement('div');w.className='vbar';w.style.justifyContent='flex-start';h.before(w);w.append(b,h);if(k==='admsg')w.append($('mg-up'))}else{const lb=v.querySelector(':scope>.lb');b.classList.add(lb?'vbk-in':'vbk-f');(lb||v).prepend(b)}});
+  const h=v.querySelector(':scope>h2');if(h){const w=document.createElement('div');w.className='vbar';w.style.justifyContent='flex-start';h.before(w);w.append(b,h);if(k==='admsg')w.append($('mg-up'));if(k==='adm')w.append($('ad-up'),$('ad-ab'))}else{const lb=v.querySelector(':scope>.lb');b.classList.add(lb?'vbk-in':'vbk-f');(lb||v).prepend(b)}});
 
 document.addEventListener('click',e=>{
   const t=e.target.closest('button');if(!t)return;
@@ -6564,7 +6589,7 @@ $('o-list').addEventListener('click',e=>{const b=e.target.closest('button');if(!
 /* ---------- modo de teste e cópia de segurança ---------- */
 {let tx=false;try{tx=localStorage.getItem('cig-testb-x')==='1'}catch(e){}$('h-test').hidden=TI>=0||tx;$('h-test-x').onclick=()=>{$('h-test').hidden=true;try{localStorage.setItem('cig-testb-x','1')}catch(e){}}}
 /* ---------- atualização automática ---------- */
-const APP_V='20261226124720';
+const APP_V='20261226125909';
 async function checkUpd(){
   if(APP_V==='dev'||!/^https?:/.test(location.protocol))return;
   try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const {v}=await r.json();
@@ -6926,7 +6951,7 @@ function modeInfo(){
   if(cloud)return modal('nuvem','Salvo na sua conta','Seus dados ficam guardados na sua conta do Claude e aparecem em qualquer aparelho em que você entrar com ela. O criador do app vê apenas seu nome no app, seu nível, quantas leituras você concluiu e a data do último acesso, para acompanhar quem está participando. Suas anotações, grifos, jejuns e demais dados continuam privados.','Entendi');
   modal('cf_aparelho','Salvo neste aparelho','Seus dados ficam guardados só neste celular e neste navegador. Se você trocar de aparelho, usar outro navegador ou limpar os dados do navegador, eles se perdem. Para não perder nada, ative o backup automático com sua conta Google nas Configurações.','Ativar backup',bkGo,'Agora não');
 }
-$('ad-up').onclick=loadAdm;{let n=0,t=0;$('criador').onclick=()=>{clearTimeout(t);t=setTimeout(()=>n=0,1500);if(++n>=5){n=0;show('adm')}}}$('ad-out').onclick=admSair;
+$('ad-up').onclick=()=>loadAdm(true);{let n=0,t=0;$('criador').onclick=()=>{clearTimeout(t);t=setTimeout(()=>n=0,1500);if(++n>=5){n=0;show('adm')}}}$('ad-out').onclick=admSair;
 
 
 /* ---------- conta ---------- */
@@ -7984,7 +8009,6 @@ body::after{content:"";position:fixed;left:0;right:0;bottom:0;height:calc(84px +
 @media(max-width:350px){.fa-t button{padding:13px;min-height:132px}.af-bx{flex-wrap:wrap}.af-bx select{width:100%}.adp-tb button{font-size:13px}.adp-hd{padding:14px;gap:10px}.adp-hd>svg{width:50px;height:50px}.au-tg em{font-size:12.500px;padding:2px 8px}.agn-n small{white-space:normal}}
 @media(max-width:374px){.fa-m .am div{padding:14px 2px}.fa-m .am span{font-size:13.500px}}
 .fa-g:not(:has(>:not([hidden]))),.fa-m:has(.am:empty){display:none}
-#v-adm:has(#ad-in) :is(.ph-h,.af-bx,.fa-n,#ad-cnt,.fs-x,.af){display:none}
 /* teclado aberto (23/12/2026): a janela ocupa só a parte visível da tela (kbSync) */
 html.kb :is(.sheet,.modal).on{top:var(--vt);bottom:auto;height:var(--vh)}html.kb .modal.on:not(.fj-b){padding:10px 16px}
 html.kb .modal.on .mbox{max-height:calc(var(--vh) - 8px);overflow-y:auto;overscroll-behavior:contain}html.kb .modal.on .mbox.og-ed{overflow:hidden}
@@ -8180,6 +8204,16 @@ html.kb #pvc-sh.vcm-s.on{top:calc(var(--vt) + var(--cvk) + env(safe-area-inset-t
 @media(max-width:350px){.pfp .pfp-t{padding:0 11px 0 8px;font-size:12.500px}.pvv-a{padding:0 13px 0 10px;min-height:44px;font-size:14.500px}.pvv-b{right:10px;max-width:calc(100% - 134px)}.pvv-n{font-size:23px;max-width:calc(100% - 130px)}}
 @media(prefers-reduced-motion:reduce){.ph-cv{transition:none}.pvv{animation:none}}
 .afx{margin-top:24px;padding-top:20px;border-top:1px solid var(--line)}.afx[hidden]{display:none}.afx .r{display:grid;grid-template-columns:112px minmax(0,1fr) 28px;align-items:center;gap:10px;margin-bottom:10px;font:600 15px/1.2 Outfit,sans-serif}.afx .r i{height:10px;border-radius:9px;background:color-mix(in srgb,var(--ink) 9%,transparent);overflow:hidden}.afx .r u{display:block;height:100%;border-radius:9px;background:#7b4fc9}.afx .r b{text-align:right;font-size:16px}.afx .r.z{color:var(--mute)}
+/* painel de usuários em três partes (26/12/2026) */
+#v-adm .vbar{flex-wrap:wrap;row-gap:10px}#v-adm .vbar h2{flex:1;font-size:clamp(20px,6.2vw,26px);white-space:nowrap}#ad-up{flex:none}#ad-up svg{width:21px;height:21px}#ad-ab{flex:0 0 100%;margin:0;border:0;border-radius:999px;box-shadow:var(--sh)}#ad-ab button{border-radius:999px;font-size:15.500px}#ad-ab[hidden]{display:none}#v-adm.so>:is(#ad-p-res,#ad-p-pes,#ad-p-num){display:none}
+#ad-p-res .fa-t{gap:10px;margin-bottom:12px}#ad-p-res .fa-t button{display:flex;align-items:center;gap:12px;min-height:68px;padding:10px 12px;border-radius:22px}#ad-p-res .fa-t button[hidden]{display:none}#ad-p-res .fa-t i{flex:none;width:42px;height:42px;margin:0;border-radius:14px}#ad-p-res .fa-t b{font-size:15.500px;line-height:1.150}#ad-p-res .fa-t span{display:none}#ad-p-res .fa-t .sgn{right:-4px;top:-8px;min-width:27px;height:27px;font-size:14px;line-height:27px;box-shadow:0 0 0 3px var(--bg)}
+#v-adm #ad-p-res .ak{margin-bottom:12px;padding:18px 18px 16px}#ad-p-res .fa-3{margin-top:14px}#ad-p-res .aat{margin-bottom:12px}
+#ad-p-pes .af-bx{margin-top:2px}#ad-p-pes .fa-l{margin-bottom:12px;border-radius:26px;background:var(--card);box-shadow:var(--sh);overflow:hidden}
+#ad-p-pes .au{padding:9px 16px;gap:12px}#ad-p-pes .au+.au::before{left:70px}#ad-p-pes .au-av,#ad-p-pes .au-av>img,#ad-p-pes .au-av>span{width:42px;height:42px}#ad-p-pes .au-av>span{font-size:17px}#ad-p-pes .au-dot{width:14px;height:14px}#ad-p-pes .au-r>svg{width:36px;height:36px}#ad-p-pes .au-t b{font-size:16px}#ad-p-pes .au-tg{margin-top:4px}
+.fa-gh{display:flex;align-items:center;gap:12px;width:100%;min-height:60px;padding:0 16px;border:0;background:none;color:var(--ink);text-align:left;cursor:pointer}.fa-gh .au-dot{position:static;flex:none;border:0}.fa-gh b{flex:1;font:700 17px/1.2 Outfit,sans-serif}.fa-gh span{min-width:38px;padding:5px 11px;border-radius:999px;background:color-mix(in srgb,var(--ink) 7%,transparent);font:700 15px/1.2 Outfit,sans-serif;text-align:center}.fa-gh>svg{flex:none;width:20px;height:20px;fill:none;stroke:var(--mute);stroke-width:2.200;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s}.fa-gr.on .fa-gh>svg{transform:rotate(180deg)}.fa-gr.on .fa-gh{border-bottom:1px solid var(--line)}
+.fa-ms{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:54px;border:0;border-top:1px solid var(--line);background:none;color:light-dark(#d23f22,#ff9a80);font:700 16px Outfit,sans-serif;cursor:pointer}.fa-ms small{font-size:14px;font-weight:500;color:var(--mute)}
+#ad-p-res .fs-x:has(>#ad-out[hidden]){display:none}
+@media(max-width:350px){#v-adm .ak::before{width:72px;height:72px;right:-24px;top:-30px}.ak .fa-1 span{font-size:16px}#ad-p-res .fa-t button{padding:9px;gap:9px;min-height:64px}#ad-p-res .fa-t i{width:36px;height:36px}#ad-p-res .fa-t b{font-size:14.500px}#ad-ab button{font-size:14.500px}}
 </style>
 </body>
 </html>

@@ -2,6 +2,15 @@
 
 Registro das mudanças já publicadas, por data. O guia de trabalho fica em `CLAUDE.md`; aqui fica o que já foi feito, para consulta. Cada nova publicação com mudança visível acrescenta uma entrada aqui e um item em `NOVIDADES` no index.html.
 
+## Atualização de 26/12/2026 (painel de usuários em três partes), sem mudança no Firestore
+
+- **Resumo, Pessoas e Números** (pedido do Roger, aprovado por prévia), porque a página ficaria longa com a entrada dos usuários: com 120 pessoas, cerca de 16 telas de celular; agora, a parte mais longa abre com pouco mais de duas. O título, as três partes e o botão Atualizar ficam fixos no alto.
+- **Pessoas:** por último acesso, em grupos que abrem e fecham (Hoje, Nos últimos 7 dias, De 7 a 30 dias, Mais de 30 dias), de 20 em 20. Na busca, nos filtros e nas outras ordens, uma lista só, também de 20 em 20. O último acesso aparece curto (hoje, 09:12; ontem; há 5 dias), e a data completa fica nos detalhes.
+- **Filtros:** Precisam de atenção (3 dias ou mais, igual ao Resumo) no lugar de Afastados (7 dias); Ativos hoje saiu, porque virou grupo; filtro sem ninguém não aparece. A marca App desatualizado saiu da lista e continua no filtro e nos detalhes.
+- **Menos leituras no Firebase:** a lista só é baixada de novo depois de 5 minutos ou em Atualizar (antes, a cada abertura e a cada troca de mês), e só são buscadas as fotos de quem está na tela.
+- Conexão, login e erro aparecem acima das três partes (`#ad-msg`).
+- Só o administrador vê; sem novidade no sininho.
+
 ## Atualização de 26/12/2026 (sem o vídeo de teste na Hoje), sem mudança no Firestore
 
 - **Tela Hoje sem vídeo** (pedido do Roger): saiu o vídeo de teste de dezembro, e a tela fica sem vídeo até ele mandar o de 1º de janeiro. `PALAVRAS` ficou vazia; o vídeo e o pôster foram apagados do repositório.
