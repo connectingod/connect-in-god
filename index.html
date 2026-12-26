@@ -5005,7 +5005,7 @@ greet2=(f=>function(){greet2.t='';const r=f.apply(this,arguments);if($('modal').
 const nm=()=>{const n=(S.prof.name||'').trim();return S.prof.full?n:(n.split(/\s+/)[0]||'')};
 function avatar(el,big){el.innerHTML='';const p=S.prof.photo;if(p&&/^data:image\/(jpeg|png|webp);base64,/.test(p)){const im=document.createElement('img');im.src=p;im.alt=S.prof.name?`Foto de ${S.prof.name}`:'Foto de perfil';el.appendChild(im)}else{const sp=document.createElement('span');sp.textContent=(nm()[0]||'+').toUpperCase();el.appendChild(sp)}if(el.id==='av'||el.id==='pf'){const b=document.createElement('i');b.className='lvb';const k=lvOf(xpTot());b.innerHTML=lvIcon(k);b.title=LEVELS[k][1];el.appendChild(b)}}
 /* Personagens favoritos em 3D (23/12/2026): [chave, nome, sexo], na ordem da Bíblia. Imagens e modelos em personagens/ (tools/personagens/leva.py); PERS_V é carimbado por tools/publicar.sh quando algo muda na pasta */
-const PERS_V='4fee4067';
+const PERS_V='1f148eb1';
 const PERS=[
  ['noe','Noé','m'],['abraao','Abraão','m'],['jose','José','m'],['jo','Jó','m'],['moises','Moisés','m'],['josue','Josué','m'],['gideao','Gideão','m'],['samuel','Samuel','m'],['davi','Davi','m'],['salomao','Salomão','m'],['elias','Elias','m'],['eliseu','Eliseu','m'],['jonas','Jonas','m'],['daniel','Daniel','m'],['joaobatista','João Batista','m'],['pedro','Pedro','m'],['joao','João','m'],['mateus','Mateus','m'],['lazaro','Lázaro','m'],['estevao','Estêvão','m'],['paulo','Paulo','m'],['timoteo','Timóteo','m'],
  ['sara','Sara','f'],['rebeca','Rebeca','f'],['joquebede','Joquebede','f'],['miria','Miriã','f'],['raabe','Raabe','f'],['debora','Débora','f'],['rute','Rute','f'],['noemi','Noemi','f'],['ana','Ana','f'],['abigail','Abigail','f'],['ester','Ester','f'],['isabel','Isabel','f'],['maria','Maria','f'],['marta','Marta','f'],['madalena','Maria Madalena','f'],['lidia','Lídia','f'],['priscila','Priscila','f']];
@@ -5194,6 +5194,7 @@ $('nt-l').addEventListener('keydown',e=>{const b=e.target.closest('.ax-it');if(b
 /* ---------- novidades (sininho) ---------- */
 // Para avisar algo novo: acrescente no topo desta lista e publique. id único; tipo 'att' (atualização) ou 'aviso'.
 const NOVIDADES=[
+  {id:'n20261225e',d:'2026-12-25',tipo:'att',t:'Botão do personagem no Meu perfil',l:['O botão do personagem favorito não respondia ao toque. Agora, um toque nele já mostra o personagem de corpo inteiro, fazendo a ação.']},
   {id:'n20261225d',d:'2026-12-25',tipo:'att',t:'Comentar assistindo, personagem no perfil e data de nascimento',l:['Vídeos: ao abrir os comentários, o vídeo continua no alto da tela, e você comenta sem parar de assistir.','Meu perfil: toque no botão do seu personagem favorito para vê-lo de corpo inteiro, fazendo a ação dele ali mesmo.','O perfil agora pede a sua data de nascimento. Ela não aparece para ninguém: no painel do líder vai só a faixa de idade.','As cartas ganharam a logo atual no lacre.']},
   {id:'n20261225c',d:'2026-12-25',tipo:'att',t:'Ouvir a leitura e relógio do jejum',l:['Ouvir: mudar a velocidade continua de onde a voz está, sem voltar ao começo do versículo. Pausar também.','Nova velocidade: 1,1x, entre 1x e 1,2x.','Com o áudio tocando, você pode rolar o texto à vontade. O botão Voltar ao versículo leva para onde a voz está.','Jejum: depois de 24 horas, o círculo completo fica e outro começa por dentro. O mesmo acontece a cada 24 horas.','Obrigado a quem mandou a sugestão pelo Fale com o suporte.']},
   {id:'n20261225b',d:'2026-12-25',tipo:'att',t:'Duas pessoas no mesmo celular',l:['Quando outra conta entra em um celular que já tem dados, o app pergunta: Estes dados são seus?','Começar do zero abre o app só com o que é da conta que entrou. Os dados da outra pessoa ficam guardados e voltam quando ela entrar de novo.','Trazer para a minha conta serve para quem trocou de conta Google e quer continuar de onde parou.','Ao sair da conta, o app envia antes para o backup o que ainda faltava.']},
@@ -6229,7 +6230,7 @@ $('o-list').addEventListener('click',e=>{const b=e.target.closest('button');if(!
 /* ---------- modo de teste e cópia de segurança ---------- */
 {let tx=false;try{tx=localStorage.getItem('cig-testb-x')==='1'}catch(e){}$('h-test').hidden=TI>=0||tx;$('h-test-x').onclick=()=>{$('h-test').hidden=true;try{localStorage.setItem('cig-testb-x','1')}catch(e){}}}
 /* ---------- atualização automática ---------- */
-const APP_V='20261226010354';
+const APP_V='20261226012255';
 async function checkUpd(){
   if(APP_V==='dev'||!/^https?:/.test(location.protocol))return;
   try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const {v}=await r.json();
@@ -7786,6 +7787,8 @@ html.kb video.vcm-v{top:var(--vt)!important;height:calc(var(--cvk) + env(safe-ar
 html.kb #pvc-sh.vcm-s.on{top:calc(var(--vt) + var(--cvk) + env(safe-area-inset-top,0px));height:calc(var(--vh) - var(--cvk) - env(safe-area-inset-top,0px))}html.kb #pvc-sh.vcm-s .pvc-f{bottom:8px}
 @media(min-width:900px){video.vcm-v{left:50%!important;right:auto;width:min(100%,1200px)!important;transform:translateX(-50%)}}
 .ph-cv{transition:height .32s cubic-bezier(.3,.8,.3,1)}.ph-cv.pvv-on{height:min(118vw,500px)}.ph-cv.pvv-on .pfp{opacity:0;pointer-events:none}
+/* a faixa da foto sobe por cima da capa: só os botões dela recebem o toque, para não tampar os da capa */
+.ph-r{pointer-events:none}.ph-r>*{pointer-events:auto}.pfp .pfp-t::after{content:"";position:absolute;inset:-8px -10px -10px}
 .pfp .pfp-t{right:10px;padding:0 13px 0 10px;min-height:36px;background:#fff;color:#1d1724;box-shadow:0 6px 16px -6px rgba(20,8,20,.55)}.pfp .pfp-t svg{fill:var(--hot);stroke:none;width:16px;height:16px}.pfp.vz .pfp-t{background:rgba(24,12,24,.62);color:#fff;box-shadow:none}
 .pvv{position:absolute;inset:0;animation:pvvi .3s ease both}@keyframes pvvi{from{opacity:0}}
 .pvv-f{position:absolute;inset:0}.pvv-f iframe{display:block;width:100%;height:100%;border:0;background:transparent;color-scheme:light}.pvv-f img{position:absolute;left:50%;bottom:0;height:72%;width:auto;transform:translateX(-50%)}

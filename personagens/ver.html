@@ -58,7 +58,7 @@ async function monta(){
     const M=await PERS3D.baixa(`${ID}.bin?v=${V}#${p.tam}`,n=>$('carga').style.setProperty('--n',n));
     palco||=new PERS3D.Palco($('palco'));$('carga').hidden=true;palco.mostra(M,{...p,carta:kja&&KJA[ID]&&KJA[ID].carta});palco.r.domElement.setAttribute('aria-label',p.alt);
     const b=$('acao'),rot=t=>{b.textContent=t;if(PF)PF.rotulo(t)};b.textContent=p.acao;b.hidden=false;b.onclick=()=>{const m=MOV[p.at],a=ALT[p.at];if(m){if(!palco[m[0]]||p.at==='funda'||p.at==='vento')palco[m[0]]=m[1]}else if(a){palco[a[0]]=palco[a[0]]?0:a[1];rot(palco[a[0]]?a[2]:p.acao)}else palco.dar()};
-    if(PF){PF.pronto(()=>b.onclick());setTimeout(()=>b.onclick(),1500)}/* no perfil, a ação começa sozinha depois que a câmera chega */
+    if(PF){PF.pronto(()=>b.onclick());setTimeout(()=>b.onclick(),600)}/* no perfil, a ação começa sozinha com a câmera ainda chegando */
   }catch(e){console.warn(e);const rede=e.message==='rede'||e instanceof TypeError;foto(rede?'Não deu para carregar o 3D. Confira a internet.':'O 3D não abriu neste celular. Aqui está a imagem.',rede&&'Tentar de novo')}}
 function textos(vs){const K=kja&&KJA[ID];$('bib').innerHTML=p.b.map((b,i)=>vs&&p.b.findIndex(o=>o[2]===b[2])<i?'':`<div><b>${esc(b[0])}</b><q>${esc(vs?vs[i]:b[1])}</q><small>${esc(b[2])}, ${vs?'King James Atualizada':'Bíblia Livre'}</small></div>`).join('');$('im').textContent=K&&K.im?p.im.replace(K.im[0],K.im[1]):p.im;if(vs){$('cr').textContent=APP.credito;$('cr').hidden=false}}
 (async()=>{

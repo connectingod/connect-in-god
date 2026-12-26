@@ -2,6 +2,12 @@
 
 Registro das mudanças já publicadas, por data. O guia de trabalho fica em `CLAUDE.md`; aqui fica o que já foi feito, para consulta. Cada nova publicação com mudança visível acrescenta uma entrada aqui e um item em `NOVIDADES` no index.html.
 
+## Atualização de 25/12/2026 (botão do personagem no perfil), sem mudança no Firestore
+
+- Defeito visto pelo Roger no iPhone: o botão da capa do Meu perfil (Fazer o rosto brilhar, Soltar a pomba...) não respondia; só tocando no boneco ele abria. A faixa da foto (`.ph-r`) sobe 62 px por cima da capa e tampava o botão. O de repetir a ação, com a capa aberta, e o Escolher personagem tinham o mesmo problema.
+- Agora só os botões da faixa recebem o toque. Um toque no botão abre o personagem de corpo inteiro, e a ação começa 0,6 s depois de ele aparecer (antes, 1,5 s).
+- O teste anterior tocava no meio do boneco, por isso não pegou. Testado com toque no próprio botão: 39 personagens, 4 larguras, e procura de botões tampados em 25 telas (nenhum outro). Novidade `n20261225e`.
+
 ## Atualização de 25/12/2026 (comentar assistindo, personagem no perfil, data de nascimento), com regras novas no Firestore
 
 - Cinco pedidos do Roger. Regras novas (`tools/firestore.rules`): `members.faixa` e `feedback.resp` sem limite, publicadas pelo Roger em 25/12/2026, às 22h07.
