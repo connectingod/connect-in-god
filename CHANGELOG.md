@@ -2,6 +2,13 @@
 
 Registro das mudanças já publicadas, por data. O guia de trabalho fica em `CLAUDE.md`; aqui fica o que já foi feito, para consulta. Cada nova publicação com mudança visível acrescenta uma entrada aqui e um item em `NOVIDADES` no index.html.
 
+## Atualização de 27/12/2026 (foto nova na capa da Palavra), sem mudança no Firestore
+
+- **Pedido do Roger:** melhorar a foto dele na capa da Palavra da semana de 1º de janeiro. Viu duas prévias e escolheu a segunda. Sem item em `NOVIDADES`: até 1º/1/2027 só o administrador vê o vídeo.
+- **Foto:** outro momento do mesmo vídeo, com a cabeça reta e os olhos na câmera; luz e cor corrigidas (`tools/capas/luz.py`), sem retoque no rosto. O rosto ficou um pouco à esquerda, para o botão de assistir não cobrir a boca em tela pequena.
+- **Arquivos:** nomes novos (`pal-2027-01-01-v2`), para o celular não mostrar a antiga; as anteriores saíram do repositório. O vídeo e o que já foi curtido ou comentado não mudam.
+- **Testado:** `video_previa.py`.
+
 ## Atualização de 27/12/2026 (último ensaio da virada), sem mudança no Firestore
 
 - **Pedido do Roger:** ensaiar mais uma vez a noite de 31/12 e a primeira semana de janeiro, corrigindo o que aparecesse, sem avisar os usuários. Sem item em `NOVIDADES`.

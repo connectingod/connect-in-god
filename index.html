@@ -6909,7 +6909,7 @@ $('o-list').addEventListener('click',e=>{const b=e.target.closest('button');if(!
 /* ---------- modo de teste e cópia de segurança ---------- */
 {let tx=false;try{tx=localStorage.getItem('cig-testb-x')==='1'}catch(e){}$('h-test').hidden=TI>=0||tx;$('h-test-x').onclick=()=>{$('h-test').hidden=true;try{localStorage.setItem('cig-testb-x','1')}catch(e){}}}
 /* ---------- atualização automática ---------- */
-const APP_V='20261227173805';
+const APP_V='20261227174805';
 const appOcup=()=>$('modal').classList.contains('on')||!!document.querySelector('.modal.on,.sheet.on,#tour.on')||MF.on||/INPUT|TEXTAREA/.test((document.activeElement||{}).tagName||'')||[...document.querySelectorAll('textarea')].some(t=>t.offsetParent&&t.value.trim());
 async function checkUpd(){
   if(APP_V==='dev'||!/^https?:/.test(location.protocol))return;
@@ -7027,7 +7027,7 @@ setTimeout(anuncio,2500);
 /* ---------- palavra da semana (vídeo) ---------- */
 /* capa: true quando a imagem já traz o tema e o nome (tools/capas); mini é a imagem pequena das listas, sem texto */
 const PALAVRAS=[
-  {id:'pal-2027-01-01',src:'videos/pal-2027-01-01.mp4',poster:'videos/pal-2027-01-01.jpg',mini:'videos/pal-2027-01-01-m.jpg',capa:true,titulo:'Palavra da semana',sub:'Deus nos fez para dominar, e não para sermos dominados',de:'2027-01-01T00:00:00-03:00',ate:'2027-01-08T00:00:00-03:00',oficial:true}
+  {id:'pal-2027-01-01',src:'videos/pal-2027-01-01.mp4',poster:'videos/pal-2027-01-01-v2.jpg',mini:'videos/pal-2027-01-01-v2-m.jpg',capa:true,titulo:'Palavra da semana',sub:'Deus nos fez para dominar, e não para sermos dominados',de:'2027-01-01T00:00:00-03:00',ate:'2027-01-08T00:00:00-03:00',oficial:true}
 ];
 /* prévia (26/12/2026, pedido do Roger): vídeo que ainda não entrou aparece só na conta do administrador, com o aviso da data; ali não conta visualização, XP nem assistido */
 const vdPrev=p=>isAdm&&(p.mes?p.mes>rcMesK():Date.now()<Date.parse(p.de));
