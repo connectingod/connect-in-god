@@ -34,6 +34,7 @@ As fotos das telas vão para `/tmp/t` (`FORA` muda a pasta). O shell não alcan�
 - `aviso_backup.py` (27/12/2026): aviso do backup em Configurações, com conferência e envio que falham, sem internet, envio parado e backup grande demais.
 - `foto_perdida.py` (26/12/2026): foto do Púlpito que não está no celular nem na conta, do aviso à retirada.
 - `jogos.py` (27/12/2026): Connect Play na prévia do administrador e partidas inteiras do Quem sou eu?.
+- `linha.py` (27/12/2026): partidas inteiras da Linha do tempo, prêmios e soma dos dois jogos.
 - `video_previa.py` (26/12/2026): vídeos de janeiro na prévia do administrador, escondidos para os outros, e nas datas em que entram e saem.
 - `videos_teste.py` põe vídeos de mentira no lugar dos do app; `VIDEO=0` testa como está publicado e `TR=kja` roda `crawl.py` e `passeio.py` na King James.
 - `serve.py`, `wk.py` e `wk_all.py`: o motor do Safari (WebKitGTK, `apt-get install webkit2gtk-driver xvfb`), com `python3 serve.py 8140` rodando antes.

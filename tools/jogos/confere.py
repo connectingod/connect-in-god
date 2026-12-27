@@ -28,4 +28,20 @@ tx=''.join(open(f'books/{i}.json',encoding='utf-8').read() for i in range(1,67))
 for t,_,m,f in T:
     for x in re.findall(r"'([^']+)'",m+f):
         if not all(re.search(r'\b'+re.escape(y)+r'\b',tx) for y in x.replace(' de ',' ').split()):e+=1;print('NOME fora da Bíblia Livre',t,x)
-print(n,'personagens,',len(T),'temas,',e,'problemas');sys.exit(bool(e))
+print(n,'personagens,',len(T),'temas')
+# Linha do tempo: referências, imagens, ordem dentro do mesmo livro e a contagem de CP_L
+idx=open('index.html',encoding='utf-8').read();s=open('jogos/linha-do-tempo.html',encoding='utf-8').read();LV={k:int(b)+1 for k,b in re.findall(r"(\w+):\[(\d+),'[^']+','[^']+'\]",re.search(r'const LV=\{(.*?)\};',s).group(1))}
+CL=dict(re.findall(r"(\w+):(\d+)",re.search(r"CP_L=\{([^}]+)\}",idx).group(1)));COR=re.search(r"const COR=\{([^}]+)\}",s).group(1);tot=0
+for k,nm,_,ev in re.findall(r"^(\w+):\{t:'([^']+)',s:'([^']+)',E:\[(.*?)\]\]\}",s,re.M|re.S):
+    L=re.findall(r"\['([^']+)','([^']+)','([^']*)','([^']+)'",ev);tot+=len(L);ult={}
+    if str(len(L))!=CL.get(k):e+=1;print('CP_L diferente',nm,len(L),CL.get(k))
+    if len({x[0] for x in L})!=len(L):e+=1;print('id repetido',nm)
+    for i,t,pk,ref in L:
+        try:vs=vers(ref)
+        except Exception as x:e+=1;print('REFERÊNCIA',nm,ref,x);continue
+        if pk and (f'{pk}.webp' not in im or pk+':' not in COR):e+=1;print('SEM IMAGEM',pk)
+        b,q=ref.split(' ');c=[int(x) for x in re.match(r'(\d+):(\d+)',q).groups()]
+        if b in ult and c<=ult[b]:e+=1;print('FORA DE ORDEM',nm,t,ref)
+        ult[b]=c
+        if '-v' in sys.argv:print(f'\n{nm}: {t} ({ref})');[print('   ',a,b2) for a,b2 in vs[:6]]
+print(tot,'fatos na linha do tempo,',e,'problemas');sys.exit(bool(e))

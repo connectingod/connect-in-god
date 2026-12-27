@@ -15,7 +15,8 @@ Cada jogo é uma página de `jogos/`, sozinha (HTML, CSS e JS num arquivo), baix
 
 - O app passa `window.CIGJ` à página: `persV` (versão das imagens de `personagens/`), `som()` (interruptor Sons do app), `pronto()` (tira o Abrindo; sem ele, vem o aviso de falha), `fecha()`, `tres(chave)` (personagem em 3D por cima do jogo) `ler(livro 0 a 65, capítulo)`, que fecha o jogo e abre a leitura, `fim(tema, pontos)`, chamado uma vez no fim da partida e **antes** de o jogo guardar o recorde (devolve o que mudou no nível, no ranking e nos prêmios), e `abre('pre'|'rk')`, que fecha o jogo e mostra os Prêmios ou o Ranking. Fora do app, a página só mostra que o jogo não está aberto. Ela define `fim3d()`, chamada ao fechar, para soltar o som.
 - O X é do app (`#jg-x`): deixar livre o canto de cima, à direita, 56 px. As margens do iPhone também são do app: dentro da página, `safe-area` vale zero.
-- Progresso em `cig-jogos`, uma chave por jogo (`qse` é o Quem sou eu?) e `cp` para a área, só no aparelho. Quem grava relê antes e muda só a sua chave. Antes de abrir a todos: levar para `S` e o backup (`clCobre`), senão some ao reinstalar no iPhone.
+- Progresso em `cig-jogos`, uma chave por jogo (`qse`, Quem sou eu?; `lin`, Linha do tempo) e `cp` para a área, só no aparelho. Quem grava relê antes e muda só a sua chave. Antes de abrir a todos: levar para `S` e o backup (`clCobre`), senão some ao reinstalar no iPhone.
+- Jogo novo na área: uma linha em `CP_G` (chave, arquivo e nome), o progresso por tema em `cpQt`, o cartão em `cpJog`, e tirar o jogo de `CP_J`. Guardar sempre `des` (o que já foi feito), `best` e `bd` por tema, `m`, `n` e `r`. As duas páginas repetem o estilo comum e os sons: a partir do terceiro jogo, vale juntar num arquivo só, com `?v=` carimbado por `publicar.sh`.
 - Pontos separados do XP. Sem relógio e sem contato entre pessoas.
 - Texto da Bíblia: só Bíblia Livre, com trecho exato. A KJA depende de perguntar à Abba Press.
 
@@ -23,9 +24,9 @@ Cada jogo é uma página de `jogos/`, sozinha (HTML, CSS e JS num arquivo), baix
 
 Código no index.html, de `CP_T` até `cpRk`; estilo no último bloco (`cp-`, `ph-md`, `ph-cp`).
 
-- Total: soma do melhor resultado de cada tema, em qualquer modo: até 300 por partida no fácil, 400 no médio e 500 no difícil. Jogo novo deve usar os mesmos tetos. Repetir só soma a diferença, se melhorar. Fora do XP.
-- Nível (`cpNv`): 150 pontos para o 2, e cada um pede 50 a mais que o anterior (350, 600, 900, 1.250...). Só número, sem nome nem medalha. Os seis temas do Quem sou eu? chegam ao 9; oito jogos com seis temas, ao 29.
-- Prêmios: tema completo dá o emblema (`cpEmb`, seis lados) e a moldura da foto (`cpMold`), mostrados no perfil por `cpPerfil`. Na prévia, tema completo é descobrir todos os personagens dele, em qualquer modo. Desenhos em `CP_EM` e `CP_MO`: patriarcas, tenda; Egito a Canaã, mar aberto; reis, coroa; Provas de Fé, grande peixe; Perto de Jesus, barco; Igreja Primitiva, fogo. A moldura não vai para os comentários.
+- Total: soma do melhor resultado de cada tema em cada jogo, em qualquer modo: até 300 por partida no fácil, 400 no médio e 500 no difícil. Jogo novo deve usar os mesmos tetos. Repetir só soma a diferença, se melhorar. Fora do XP.
+- Nível (`cpNv`): 150 pontos para o 2, e cada um pede 50 a mais que o anterior (350, 600, 900, 1.250...). Só número, sem nome nem medalha. Os seis temas de um jogo chegam ao 9; os dois jogos, ao 14; oito jogos com seis temas, ao 29.
+- Prêmios: tema completo dá o emblema (`cpEmb`, seis lados) e a moldura da foto (`cpMold`), mostrados no perfil por `cpPerfil`. Basta completar o tema em um dos jogos (`cpTem`): todos os personagens no Quem sou eu? ou todos os fatos na Linha do tempo, em qualquer modo. Cada jogo completo acende uma estrela no cartão do tema; `vis` guarda `tema-jogo`, para o aviso sair uma vez. Desenhos em `CP_EM` e `CP_MO`: patriarcas, tenda; Egito a Canaã, mar aberto; reis, coroa; Provas de Fé, grande peixe; Perto de Jesus, barco; Igreja Primitiva, fogo. A moldura não vai para os comentários.
 - Ranking: melhor resultado de cada tema na semana, de domingo a sábado (`cpSem`, `cp.sem`). Aparece só quem participa (`cp.rk`), com @, nível e pontos; dez primeiros e a linha da pessoa. `CP_EX` são pessoas inventadas.
 - Ver tudo liberado (`cp.ex`): exemplo com os dois temas completos, só na tela; não muda o progresso.
 - Tema novo: entra em `CP_T` (iguais aos personagens de `T`, no jogo), `CP_EM` e `CP_MO`.
@@ -37,3 +38,12 @@ Código no index.html, de `CP_T` até `cpRk`; estilo no último bloco (`cp-`, `p
 - Modos (`MOD`, 27/12/2026, pedido do Roger): fácil, 3 pistas (da 4ª à 6ª), 4 nomes e 60, 40, 20; médio, 5 pistas (da 2ª à 6ª), 6 nomes e 80, 65, 50, 35, 20; difícil, 5 pistas (da 1ª à 5ª, sem a que entrega), 8 nomes, 100, 80, 60, 40, 20 e silhueta escondida nas duas primeiras. Estrelas com 20%, 50% e 80% do máximo. O modo escolhido fica em `m`, o do recorde em `bd`. Partida parada fica em `R` e volta em Continuar.
 - Personagem ou pista nova: rodar `python3 tools/jogos/confere.py -v`, que confere o trecho com `books/` e mostra os versículos de cada pista para ler. Da 4ª à 6ª, a pista só pode servir para aquele personagem, entre todos os nomes do tema (o fácil começa na 4ª). O verificador também confere os temas com `CP_T` e se os nomes das opções existem na Bíblia Livre.
 - Teste: `tools/testes/jogos.py`.
+
+## Linha do tempo (`jogos/linha-do-tempo.html`, 27/12/2026)
+
+- A linha começa com um fato no lugar; a pessoa toca no ponto em que o fato de baixo entra. O erro diz se foi antes ou depois e fecha os lugares daquele lado; na última tentativa, o fato vai para o lugar certo sem pontos.
+- `T`: temas, com os fatos em ordem (`E`: id, frase, personagem da imagem, referência). O id fica guardado em quem já acertou (`des`, `tema-id`): não mudar nem reaproveitar. Fato novo entra na posição certa e soma em `CP_L`, no index.html.
+- Só entram fatos cuja ordem o texto deixa clara. Jó ficou de fora (época desconhecida), e o jogo diz isso. Jonas vem antes de Daniel por causa de 2 Reis 14:25.
+- Modos: fácil, 5 fatos espalhados pela linha, 60 e 30; médio, 8 fatos, 50 e 25; difícil, 10 fatos vizinhos, uma tentativa, 50, sem referências na tela. O sorteio (`sorteia`) prefere os que a pessoa ainda não encaixou.
+- Ver a linha (`completa`): a linha inteira do tema, com os que faltam escondidos e o botão para ler o capítulo.
+- `confere.py` verifica referências, imagens, ordem dentro do mesmo livro e `CP_L`. Teste: `tools/testes/linha.py`.

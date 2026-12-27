@@ -2,6 +2,15 @@
 
 Registro das mudanças já publicadas, por data. O guia de trabalho fica em `CLAUDE.md`; aqui fica o que já foi feito, para consulta. Cada nova publicação com mudança visível acrescenta uma entrada aqui e um item em `NOVIDADES` no index.html.
 
+## Atualização de 27/12/2026 (Connect Play: segundo jogo, Linha do tempo, na prévia), sem mudança no Firestore
+
+- **Pedido do Roger:** mais um jogo na conta dele, à escolha do Claude. Sem item em `NOVIDADES`: só o administrador vê.
+- **Linha do tempo:** a pessoa encaixa cada acontecimento no lugar certo da história. 113 fatos nos seis temas do Quem sou eu?, com a referência e o boneco de quem participa. Três modos, com os mesmos tetos de 300, 400 e 500 pontos.
+- **Ver a linha:** cada tema mostra a própria linha, que se completa conforme a pessoa acerta, com botão para ler o capítulo.
+- **Pontos e prêmios:** nível, ranking e emblemas passaram a somar os dois jogos. Completar o tema em um deles dá o emblema e a moldura; cada jogo completo acende uma estrela.
+- **Corrigido:** o emblema ganho numa partida só aparecia no perfil depois de reabrir o app.
+- **Testado:** `tools/testes/linha.py` (novo, com uma partida inteira em cada modo de cada tema, em dois tamanhos de tela), `jogos.py`, `confere.py` e leitura de tela com axe-core. Os testes gerais não foram repetidos.
+
 ## Atualização de 27/12/2026 (Quem sou eu?: três modos, 41 personagens e seis temas, na prévia), sem mudança no Firestore
 
 - **Pedido do Roger:** modos fácil, médio e difícil, mais personagens e o tema A Igreja Primitiva. Sem item em `NOVIDADES`: só o administrador vê.
