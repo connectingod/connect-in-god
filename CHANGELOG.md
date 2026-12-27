@@ -2,6 +2,14 @@
 
 Registro das mudanças já publicadas, por data. O guia de trabalho fica em `CLAUDE.md`; aqui fica o que já foi feito, para consulta. Cada nova publicação com mudança visível acrescenta uma entrada aqui e um item em `NOVIDADES` no index.html.
 
+## Atualização de 27/12/2026 (aniversários no painel), com regras novas no Firestore
+
+- **Pedido do Roger:** ver no painel quem faz aniversário, com a data de nascimento completa. Sem pergunta, aviso nem item em `NOVIDADES`, a pedido dele; muda a página de privacidade.
+- **Painel › Resumo:** quadro Aniversários, com os de hoje, os próximos 7 dias e o mês (botão). A ficha da pessoa mostra a data e a idade.
+- **Quem entra:** todos, cada um quando abrir o app atualizado. O app tinha dito aos cadastros anteriores que a data "não aparece para ninguém"; a deles só entrou depois que o Roger confirmou que avisou os usuários, por fora do app (`NASC_ANT`).
+- **Textos:** cadastro, perfil e privacidade dizem que o líder vê a data.
+- **Testado:** `niver_painel.py` (51 conferências), `niver.py` (105) e as regras no simulador do Google (lista fixa com 100, 0 falhas, e pedidos sorteados).
+
 ## Atualização de 27/12/2026 (parabéns de aniversário), sem mudança no Firestore
 
 - **Pedido do Roger:** todos recebem os parabéns no dia do aniversário. Sem item em `NOVIDADES`, a pedido dele.

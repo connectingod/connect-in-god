@@ -24,7 +24,7 @@ def alvo():
     """(caminho, documento válido para quem) de cada coleção"""
     k=R.choice(['members','curtidas','vistas','ccurtidas','comentarios','comentarios','respostas','respostas','avatares','notif','notif','usuarios','backups','fotos','oracoes','oracoes','oracoesup','oracoesadm','feedback','feedback','feedbackadm','moderacao'])
     q=R.choice(list(U));u=U[q];uid=u['uid'] if u else 'uAna'
-    if k=='members':return q,'members/'+uid,{'nome':'Ana Souza','apelido':'Ana','ultimo':AG,'leituras':R.choice([0,10,41,365]),'dias':3,'seq':2,'xp':50,'nivel':1,'aparelho':'iPhone','inicio':1,'meses':{'1':{'l':1}},'personagem':'Davi','versao':'20261226184748','conta':'google','email':'x@y.com','user':HD.get(uid,'ana'),'genero':'F','faixa':'18a24'}
+    if k=='members':return q,'members/'+uid,{'nome':'Ana Souza','apelido':'Ana','ultimo':AG,'leituras':R.choice([0,10,41,365]),'dias':3,'seq':2,'xp':50,'nivel':1,'aparelho':'iPhone','inicio':1,'meses':{'1':{'l':1}},'personagem':'Davi','versao':'20261226184748','conta':'google','email':'x@y.com','user':HD.get(uid,'ana'),'genero':'F','faixa':'18a24',**R.choice([{},{'nasc':'2004-05-06'},{'nasc':R.choice(['06/05/2004','2004-13-01','2004-5-6',20040506,'','2004-05-06x'])}])}
     if k in('curtidas','vistas'):return q,P+k+'/'+uid,{'at':AG}
     if k=='ccurtidas':c=R.choice(['r1','r2','s1']);return q,P+f'ccurtidas/{c}_{uid}',{'cid':c,'at':AG}
     if k=='comentarios':return q,P+'comentarios/n%d'%R.randrange(40),{'uid':uid,'nome':'Ana','user':HD.get(uid,'ana'),'texto':'Amém, irmãos!','at':AG}

@@ -47,10 +47,12 @@ service cloud.firestore {
       allow create, update: if request.auth != null
         && request.auth.uid == uid
         && !bloqueado()
-        && request.resource.data.keys().hasOnly(['nome','apelido','ultimo','leituras','dias','seq','xp','nivel','aparelho','inicio','meses','personagem','versao','conta','email','user','genero','faixa'])
+        && request.resource.data.keys().hasOnly(['nome','apelido','ultimo','leituras','dias','seq','xp','nivel','aparelho','inicio','meses','personagem','versao','conta','email','user','genero','faixa','nasc'])
         && request.resource.data.get('genero', 'M') in ['M','F']
-        // 25/12/2026: só a faixa etária; a data de nascimento não vai para o servidor do painel
         && request.resource.data.get('faixa', '18a24') in ['ate11','12a15','16a17','18a24','25a34','35a49','50mais']
+        // 27/12/2026: data de nascimento (AAAA-MM-DD), para os aniversários do painel; só o administrador e a própria pessoa leem
+        && request.resource.data.get('nasc', '2000-01-01') is string
+        && request.resource.data.get('nasc', '2000-01-01').matches('^(19|20)[0-9][0-9]-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$')
         && request.resource.data.get('user', '') is string
         && request.resource.data.get('user', '').size() <= 20
         && request.resource.data.get('email', '') is string

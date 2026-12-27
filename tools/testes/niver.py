@@ -61,4 +61,4 @@ async def main():
         # batismo no mesmo dia: os dois, um por abertura
         c,p=await abre(b,'2027-05-05');await poe(p,'1995-05-05');await p.tap('#m-ok');await p.evaluate("__x(\"S.prof.bat='2015-05-05';greet2(true)\")");C('batismo no mesmo dia',await p.evaluate("/batismo/.test(document.getElementById('m-t').textContent)"));await c.close()
         await b.close();print(ok,'conferências,',fal,'falhas')
-asyncio.run(main())
+if __name__=="__main__":asyncio.run(main())
