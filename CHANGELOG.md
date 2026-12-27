@@ -2,6 +2,14 @@
 
 Registro das mudanças já publicadas, por data. O guia de trabalho fica em `CLAUDE.md`; aqui fica o que já foi feito, para consulta. Cada nova publicação com mudança visível acrescenta uma entrada aqui e um item em `NOVIDADES` no index.html.
 
+## Atualização de 27/12/2026 (parabéns de aniversário), sem mudança no Firestore
+
+- **Pedido do Roger:** todos recebem os parabéns no dia do aniversário. Sem item em `NOVIDADES`, a pedido dele.
+- Ao abrir o app no dia: janela com o nome, bolo e papel picado, uma vez por ano. Na Hoje, um cartão com Números 6:24-26 (na tradução da pessoa) fica o dia inteiro.
+- Quem não abriu no dia recebe a mensagem até 7 dias depois. Quem nasceu em 29/2 recebe em 28/2 nos anos comuns.
+- Tudo no celular, pela data do perfil. Não diz a idade, não avisa o líder nem o grupo, e não chega com o app fechado.
+- **Testado:** `niver.py` (105 conferências: datas, virada do ano, ano bissexto, recarga, KJA, 390 e 320 px, claro e escuro). Os testes gerais não foram repetidos.
+
 ## Atualização de 26/12/2026 (foto perdida do Púlpito), sem mudança no Firestore
 
 - **Pedido do Roger:** corrigir a foto que não está nem no celular nem na conta. Sem item em `NOVIDADES`, a pedido dele. A chave Fotos do Púlpito no backup continua em Configurações (decisão dele).
