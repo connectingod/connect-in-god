@@ -9,7 +9,7 @@ Registro das mudanças já publicadas, por data. O guia de trabalho fica em `CLA
 - O cartão Fotos do sermão e o de foto do culto dizem se a foto vai para o backup ou fica só no celular. Configurações ganhou a chave Fotos do Púlpito no backup.
 - Quem já tinha fotos escolhe: o app dizia que elas ficavam só no celular, então nenhuma vai sem a pessoa tocar em Incluir no backup da conta. Política de Privacidade atualizada.
 - Até 150 fotos por conta, para uma pessoa só não ocupar o espaço gratuito do app inteiro.
-- Enquanto as regras não forem coladas, as fotos continuam só no celular e nada mais muda.
+- Regras coladas pelo Roger em 26/12/2026, 22h08. Sem elas, as fotos continuariam só no celular.
 - **Corrigido no caminho:** Desativar o backup agora traz primeiro as fotos que só estavam na conta.
 - **Testado:** `fotos.py` (64 conferências: outro celular, internet que cai, exclusão, tirar e pôr de novo, regras não coladas, fotos antigas, duas pessoas no mesmo celular, 320 px e tema escuro), regras no simulador oficial do Google (100 fixas e 2.500 sorteadas), app com a biblioteca oficial (62) e os testes gerais. Gasto por abertura igual: 12 leituras (uma a mais por dia para quem tem fotos).
 
