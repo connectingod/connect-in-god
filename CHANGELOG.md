@@ -2,6 +2,15 @@
 
 Registro das mudanças já publicadas, por data. O guia de trabalho fica em `CLAUDE.md`; aqui fica o que já foi feito, para consulta. Cada nova publicação com mudança visível acrescenta uma entrada aqui e um item em `NOVIDADES` no index.html.
 
+## Atualização de 26/12/2026 (foto perdida do Púlpito), sem mudança no Firestore
+
+- **Pedido do Roger:** corrigir a foto que não está nem no celular nem na conta. Sem item em `NOVIDADES`, a pedido dele. A chave Fotos do Púlpito no backup continua em Configurações (decisão dele).
+- **Defeito:** a foto sumia da tela, continuava ocupando uma das vagas do sermão, não havia como tirá-la, e o aviso "1 foto não está neste celular nem no backup" nunca saía.
+- **Agora:** no sermão e na lista de pregações aparece o quadro Foto perdida, com Tirar (pergunta antes e lembra de abrir o app em outro aparelho, onde a foto pode estar). Só a foto sai: o sermão e a pregação ficam. O aviso em Configurações diz de qual sermão ou pregação ela é.
+- Só conta como perdida depois que a conta responde que não a tem: sem internet ou sem resposta, nada muda na tela.
+- **Corrigido junto:** o aviso do cartão Fotos do sermão ficava atrasado quando a foto chegava da conta com a tela aberta.
+- **Testado:** `foto_perdida.py` (40 conferências, 390 e 320 px, claro e escuro, conta sem resposta, sem backup, modo pregação). O `fotos.py` e os testes gerais não foram repetidos.
+
 ## Atualização de 26/12/2026 (vídeos de janeiro, com capas e prévia), sem mudança no Firestore
 
 - **Pedido do Roger:** pôr o primeiro vídeo oficial da Palavra da semana ("Deus nos fez para dominar, e não para sermos dominados") e o de Indicações de livros (Óleo Fresco, Fogo Santo, Vinho Novo; O Líder Acolhedor) para 1º/1/2027, com capa própria, e deixar os dois visíveis já hoje só na conta dele. Sem item em `NOVIDADES`, para não antecipar os vídeos a quem usa o app.
