@@ -2,6 +2,15 @@
 
 Registro das mudanças já publicadas, por data. O guia de trabalho fica em `CLAUDE.md`; aqui fica o que já foi feito, para consulta. Cada nova publicação com mudança visível acrescenta uma entrada aqui e um item em `NOVIDADES` no index.html.
 
+## Atualização de 27/12/2026 (vídeo dos livros sem espelhamento e capa nova), sem mudança no Firestore
+
+- **Pedido do Roger:** corrigir os nomes dos livros, que apareciam espelhados no vídeo de Indicações de janeiro, e deixar os livros da capa mais parecidos com os do vídeo. Aprovado por ele antes de publicar. Sem item em `NOVIDADES`: até 1º/1/2027 só o administrador vê o vídeo.
+- **Vídeo:** só a filmagem foi invertida. A abertura, a logo (alto, à esquerda) e o nome (embaixo, à esquerda) continuam no lugar; o fundo que ficava atrás deles, do outro lado, foi refeito. Som e duração iguais.
+- **Como veio na gravação:** o segundo livro aparece de cabeça para baixo de 36 a 38 s e do lado certo por volta de 40 s.
+- **Capa e miniatura:** livro creme com gota, chama e uvas, e livro azul-marinho com a porta laranja aberta. Desenhos próprios (`oleoclaro` e `portaazul` em `tools/capas`), sem copiar as capas.
+- **Arquivos:** nomes novos (`rec-2027-01-v2`), para o celular não mostrar o antigo; os anteriores saíram do repositório.
+- **Testado:** `video_previa.py`.
+
 ## Atualização de 27/12/2026 (aviso do backup), sem mudança no Firestore
 
 - **Pedido do Roger:** corrigir o "Backup pendente" que podia continuar amarelo com tudo salvo. Sem aviso nem item em `NOVIDADES`, a pedido dele.
