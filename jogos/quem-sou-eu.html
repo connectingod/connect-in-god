@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Quem sou eu? · Connect Play</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Literata:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<!-- Quem sou eu? (27/12/2026): primeiro jogo do Connect Play. Abre dentro do app, em #jg-sh, que passa window.CIGJ; sozinho, só mostra o aviso. Guia em tools/jogos/LEIA.md -->
+<style>
+:root{color-scheme:dark;--bg:#170d1c;--ink:#fff8f3;--mute:#d3c1cf;--sun:#ffc83a;--hot:#ff5a3c;--ok:#3fd49a;--cx:rgba(255,255,255,.08);--uva:#2a1024;--o:Outfit,system-ui,-apple-system,sans-serif}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0}
+body{background:radial-gradient(120% 60% at 50% 0,#4a1a38 0,#2a1230 46%,var(--bg) 100%) var(--bg);color:var(--ink);font:500 16px/1.4 var(--o);overflow:hidden;overflow-wrap:break-word;-webkit-text-size-adjust:100%;user-select:none;-webkit-user-select:none}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+h1,h2,h3,p{margin:0}
+.so{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.t{position:absolute;inset:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;display:none}
+.t.on{display:block}
+.m{max-width:520px;margin:0 auto;padding:0 18px 28px}
+/* botões */
+.b{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:56px;padding:10px 20px;border-radius:999px;font:700 18px/1.15 var(--o);text-align:center;transition:transform .12s,background .2s}
+.b:active{transform:scale(.97)}
+.b.h{background:var(--hot);color:#fff}.b.c{background:#fff;color:var(--uva)}.b.g{background:var(--cx)}
+.b svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+/* sol e silhueta: o mesmo círculo amarelo do ícone e das capas */
+.por{position:relative;width:var(--s);height:var(--s);margin:0 auto;flex:none}
+.por .an{position:absolute;inset:-9%;border-radius:50%;border:1.5px solid rgba(255,255,255,.2)}.por .an+.an{inset:-19%;border-color:rgba(255,255,255,.1)}
+.sol{isolation:isolate;position:absolute;inset:0;border-radius:50%;overflow:hidden;background:var(--sun);transition:background .7s}
+.sol::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 40% 30%,rgba(255,255,255,.5),rgba(255,255,255,0) 60%)}
+.sol i{position:absolute;inset:-30%;opacity:0;background:repeating-conic-gradient(rgba(255,255,255,.42) 0 9deg,rgba(255,255,255,0) 9deg 24deg);transition:opacity .6s}
+.fig{isolation:isolate;position:absolute;left:0;right:0;bottom:0;height:118%;overflow:hidden;border-radius:0 0 calc(var(--s)/2) calc(var(--s)/2)}
+.fig img{position:absolute;left:4%;bottom:-1px;width:92%;height:auto;display:block;opacity:.93;filter:brightness(0) blur(var(--n,0px));transform-origin:50% 100%;transition:filter .7s,opacity .4s}
+/* início */
+.ini{padding-top:14px}
+.ini .tt{text-align:center;padding:2px 52px 0}
+.ini .tt small{font:600 14px/1.3 var(--o);color:var(--sun)}
+.ini h1{margin-top:2px;font:800 34px/1.02 var(--o);letter-spacing:-.03em}
+.trio{position:relative;height:196px;margin:12px 0 4px;overflow:hidden}
+.trio .d{position:absolute;left:50%;bottom:-62px;width:236px;height:236px;margin-left:-118px;border-radius:50%;background:radial-gradient(circle at 40% 28%,#ffe59a,var(--sun) 58%)}
+.trio img{position:absolute;bottom:-4px;height:auto;filter:brightness(0);opacity:.93}
+.trio img:nth-of-type(1){width:142px;left:calc(50% - 158px)}.trio img:nth-of-type(2){width:142px;left:calc(50% + 16px)}.trio img:nth-of-type(3){width:168px;left:calc(50% - 84px);filter:none;opacity:1}
+.ini .sb{max-width:330px;margin:0 auto 18px;text-align:center;font-size:17px;line-height:1.4;color:var(--mute)}
+.tm{margin-top:14px;padding:18px;border-radius:26px;background:var(--cx)}
+.tm h2{font:800 22px/1.1 var(--o);letter-spacing:-.02em}.tm h2+p{margin-top:3px;font-size:15px;color:var(--mute)}
+.gr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:14px 0 16px}
+.gr>*{position:relative;aspect-ratio:1;border-radius:18px;overflow:hidden;background:rgba(255,200,58,.92);display:block;width:100%}
+.gr img{position:absolute;left:3%;bottom:-6%;width:94%;height:auto}
+.gr .nv{background:rgba(255,255,255,.09)}.gr .nv img{filter:brightness(0);opacity:.6}
+.gr .ct{display:grid;place-content:center;text-align:center;background:none;border:2px dashed rgba(255,255,255,.24);font:800 20px/1 var(--o)}.gr .ct small{display:block;margin-top:4px;font:500 13px/1.1 var(--o);color:var(--mute)}
+.cj{margin:24px 4px 0}.cj h2{font:800 19px/1.2 var(--o)}.cj ol{margin:10px 0 0;padding:0;list-style:none;counter-reset:a;display:grid;gap:10px}
+.cj li{position:relative;padding-left:40px;min-height:28px;color:var(--mute);counter-increment:a}.cj li::before{content:counter(a);position:absolute;left:0;top:-1px;width:28px;height:28px;border-radius:50%;background:var(--sun);color:var(--uva);font:800 15px/28px var(--o);text-align:center}.cj li b{color:var(--ink);font-weight:600}
+.fo{margin:22px 4px 0;font-size:13.5px;line-height:1.45;color:var(--mute)}
+/* partida */
+.jg.on{display:flex}.jg{flex-direction:column}
+.jg .m{width:100%;flex:1 0 auto;display:flex;flex-direction:column;padding-bottom:16px}
+.al{display:flex;align-items:center;min-height:60px;padding-right:56px;gap:14px}
+.al p{flex:none;font:700 16px/1 var(--o)}.pg{flex:1;display:flex;gap:5px}.pg i{flex:1;height:6px;border-radius:9px;background:rgba(255,255,255,.18)}.pg i.f{background:var(--ok)}.pg i.z{background:#ff9d85}.pg i.a{background:var(--sun)}
+.pa{flex:1 1 auto;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:calc(var(--s)*.13) 0 0;overflow:hidden;--s:min(60vw,28vh,280px)}
+.vl{position:relative;z-index:2;margin-top:-21px;padding:9px 18px;border-radius:999px;background:var(--uva);border:2px solid var(--sun);color:var(--sun);font:800 17px/1.1 var(--o)}
+.pi{margin-top:14px;padding:14px 18px 18px;border-radius:24px;background:#fff8f3;color:var(--uva)}
+.pn{display:flex;align-items:center;justify-content:space-between;gap:10px}.pn span{font:600 14px/1 var(--o);color:#7b5d70}
+.pn div{display:flex;margin-right:-8px}.pn button{width:34px;height:38px;display:grid;place-items:center}.pn button i{width:26px;height:26px;border-radius:50%;background:#efe0d6;color:#8a6f7e;font:700 14px/26px var(--o);font-style:normal;text-align:center}.pn button.v i{background:var(--sun);color:var(--uva)}.pn button.e i{background:var(--uva);color:#fff}
+.pi p{min-height:2.5em;margin-top:6px;font:700 21px/1.25 var(--o);letter-spacing:-.012em;text-wrap:balance}
+.pi.nv p{animation:pi .38s cubic-bezier(.2,.8,.3,1)}@keyframes pi{0%{opacity:0;transform:translateY(12px)}}
+.op{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:12px}
+.op button{position:relative;min-height:52px;padding:6px 10px;border-radius:17px;background:rgba(255,255,255,.13);font:700 17.5px/1.1 var(--o);transition:transform .12s,opacity .3s}.op button:active{transform:scale(.96)}
+.op button.x{opacity:.42;text-decoration:line-through;text-decoration-thickness:2px;pointer-events:none}.op button.tr{animation:tr .4s}@keyframes tr{20%{transform:translateX(-7px)}45%{transform:translateX(6px)}70%{transform:translateX(-4px)}}
+.px{margin-top:12px;min-height:50px;font-size:17px}.px small{font:500 15px/1 var(--o);color:var(--mute)}.px[disabled]{opacity:.6}
+/* resposta */
+.rs{display:none}.rv .rs{display:block}.rv .pi,.rv .op,.rv .px,.rv .vl{display:none}
+.rv .fig img{filter:none;opacity:1;animation:po .7s cubic-bezier(.2,1.5,.4,1)}@keyframes po{0%{transform:scale(.86)}55%{transform:scale(1.05)}}
+.rv .sol{background:var(--cr,var(--sun))}.rv.ce .sol i{opacity:1;animation:gi 26s linear infinite}@keyframes gi{to{transform:rotate(360deg)}}
+.rs{text-align:center;padding-top:16px}
+.rs .v{display:inline-flex;align-items:center;gap:8px;padding:8px 16px;border-radius:999px;background:var(--ok);color:#06281b;font:800 16px/1.1 var(--o)}.rs .v.n{background:rgba(255,255,255,.16);color:var(--ink)}
+.rs h2{margin-top:10px;font:800 40px/1 var(--o);letter-spacing:-.035em}.rs h2:focus{outline:0}
+.rs blockquote{margin:12px auto 0;max-width:400px;font:italic 400 18px/1.45 Literata,Georgia,serif;text-wrap:balance}.rs cite{display:block;margin-top:6px;font:600 14px/1.3 var(--o);color:var(--mute)}
+.rs details{margin:14px 0 0;border-radius:20px;background:var(--cx);text-align:left}.rs summary{display:flex;align-items:center;justify-content:space-between;min-height:48px;padding:8px 18px;font:600 16px/1.2 var(--o);cursor:pointer;list-style:none}.rs summary::-webkit-details-marker{display:none}.rs summary::after{content:"";width:9px;height:9px;margin-right:3px;border:solid currentColor;border-width:0 2.2px 2.2px 0;transform:translateY(-2px) rotate(45deg);transition:transform .2s}.rs details[open] summary::after{transform:translateY(2px) rotate(-135deg)}
+.rs ul{margin:0;padding:0 18px 14px;list-style:none;display:grid;gap:9px;font-size:15.5px;line-height:1.35}.rs li b{display:block;font-weight:600;font-size:14px;color:var(--sun)}
+.du{display:grid;gap:10px;margin-top:16px}
+.cf{position:absolute;left:50%;top:34%;width:0;height:0;pointer-events:none;z-index:3}.cf i{position:absolute;width:9px;height:15px;border-radius:2px;opacity:0;animation:cf 1.1s cubic-bezier(.15,.7,.4,1) forwards}@keyframes cf{0%{opacity:1;transform:none}70%{opacity:1}100%{opacity:0;transform:translate(var(--x),var(--y)) rotate(var(--r))}}
+/* fim */
+.fi .m{padding-top:20px}.fi .c{text-align:center}.fi h1{padding:0 50px;font:800 30px/1.05 var(--o);letter-spacing:-.03em;text-wrap:balance}.fi h1:focus{outline:0}
+.es{display:flex;justify-content:center;gap:8px;margin:18px 0 4px}.es svg{width:58px;height:58px}.es svg:nth-child(2){width:74px;height:74px;margin-top:-14px}.es .on{animation:es .5s cubic-bezier(.2,1.6,.4,1) backwards}.es svg:nth-child(2){animation-delay:.18s}.es svg:nth-child(3){animation-delay:.36s}@keyframes es{0%{opacity:0;transform:scale(.3) rotate(-30deg)}}
+.to{font:800 62px/1 var(--o);letter-spacing:-.045em;color:var(--sun);font-variant-numeric:tabular-nums}.to+p{margin-top:2px;font-size:17px;color:var(--mute)}
+.li{margin:20px 0 0;padding:4px 0;border-radius:26px;background:var(--cx)}
+.li>div{display:flex;align-items:center;gap:12px;padding:10px 14px}.li>div+div{border-top:1px solid rgba(255,255,255,.09)}
+.li .f{position:relative;flex:none;width:54px;height:54px;border-radius:16px;overflow:hidden;background:var(--c)}.li .f img{position:absolute;left:3%;bottom:-6%;width:94%;height:auto}
+.li .n{flex:1;min-width:0}.li b{display:block;font:700 18px/1.15 var(--o)}.li small{font-size:14px;color:var(--mute)}
+.li .l{flex:none;min-height:44px;padding:0 14px;border-radius:999px;background:rgba(255,255,255,.13);font:600 14.5px/1.1 var(--o)}
+/* sem o app em volta */
+#fo{position:absolute;inset:0;display:none;place-content:center;justify-items:center;text-align:center;gap:18px;padding:30px;font-size:18px}#fo a{color:var(--sun);font-weight:700}
+@media(min-height:810px){.pa{--s:min(72vw,33vh,380px)}}
+@media(max-height:700px){.pa{--s:min(50vw,26vh,220px)}.al{min-height:54px}.pi{padding:10px 16px 14px;margin-top:12px}.pi p{font-size:19px}.op{gap:8px;margin-top:10px}.op button{min-height:46px;font-size:16.5px}.px{margin-top:10px;min-height:46px}.rs h2{font-size:34px}}
+@media(max-width:340px){.m{padding-left:14px;padding-right:14px}.op button{font-size:16px}.ini h1{font-size:31px}.li>div{padding:10px;gap:10px}.li .l{padding:0 11px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.cf{display:none}}
+</style>
+</head>
+<body>
+<main>
+  <section class="t ini" id="t-i" aria-label="Início"></section>
+  <section class="t jg" id="t-j" aria-label="Partida"><div class="m">
+    <div class="al"><p id="j-n"></p><div class="pg" id="j-p" aria-hidden="true"></div></div>
+    <div class="pa"><div class="por"><span class="an"></span><span class="an"></span><div class="sol"><i></i></div><div class="fig"><img id="j-f" alt="" width="480" height="540" decoding="async"></div></div><div class="vl" id="j-v"></div></div>
+    <div class="pi" id="j-c"><div class="pn"><span id="j-q"></span><div id="j-d"></div></div><p id="j-t"></p></div>
+    <div class="op" id="j-o" role="group" aria-label="Quem sou eu?"></div>
+    <button type="button" class="b g px" id="j-x"></button>
+    <div class="rs" id="j-r"></div>
+    <div class="cf" id="j-k" aria-hidden="true"></div>
+  </div></section>
+  <section class="t fi" id="t-f" aria-label="Resultado"></section>
+</main>
+<div id="fo"><p>Este jogo ainda não está aberto.</p><a href="../">Voltar ao Connect in God</a></div>
+<div class="so" id="vz" role="status" aria-live="polite"></div>
+<script>
+'use strict';
+/* Cada pista é um resumo nosso, na primeira pessoa, com a referência; v é o trecho exato da Bíblia Livre (books/). Conferir com tools/jogos/confere.py */
+const LV={gn:[0,'Gênesis'],s1:[8,'1 Samuel'],s2:[9,'2 Samuel'],r1:[10,'1 Reis'],r2:[11,'2 Reis']};
+const P={
+noe:{n:'Noé',s:'m',c:'#b9dcd8',v:['eis que trazia uma folha de oliveira tomada em seu bico','gn 8:11'],p:[['Meu pai escolheu meu nome pensando em alívio para o trabalho.','gn 5:29'],['Trabalhei na terra e plantei uma vinha.','gn 9:20'],['Tive três filhos, e deles se povoou toda a terra.','gn 9:19'],['Soltei uma pomba e esperei que ela voltasse.','gn 8:8-12'],['Construí uma arca de madeira, como Deus mandou.','gn 6:14']]},
+abraao:{n:'Abraão',s:'m',c:'#f3d5a4',v:['E creu ao SENHOR, e contou-lhe por justiça.','gn 15:6'],p:[['Eu tinha 75 anos quando saí de Harã.','gn 12:4'],['Um rei que também era sacerdote me trouxe pão e vinho.','gn 14:18'],['Recebi três visitantes na hora mais quente do dia.','gn 18:1-2'],['Deus trocou meu nome quando eu tinha 99 anos.','gn 17:1-5'],['Deus me mandou contar as estrelas: assim seria a minha descendência.','gn 15:5']]},
+sara:{n:'Sara',s:'f',c:'#f5cdb8',v:['Deus me fez rir, e qualquer um que o ouvir, se rirá comigo.','gn 21:6'],p:[['Deus também mudou o meu nome.','gn 17:15'],['Em duas viagens, meu marido disse que eu era irmã dele.','gn 12:19; 20:2'],['Amassei pães depressa para três visitantes.','gn 18:6'],['Ouvi a promessa de um filho e ri comigo mesma.','gn 18:10-12'],['Já idosa, fui mãe de Isaque.','gn 21:2-3']]},
+rebeca:{n:'Rebeca',s:'f',c:'#f6c6d2',v:['Também para teus camelos tirarei água, até que acabem de beber.','gn 24:19'],p:[['Ganhei um pendente de ouro e dois braceletes de um viajante.','gn 24:22'],['Aceitei viajar para longe e me casar com quem eu não conhecia.','gn 24:58-67'],['Tive gêmeos, que já lutavam dentro de mim.','gn 25:22-24'],['Ajudei meu filho mais novo a receber a bênção do pai.','gn 27:6-17'],['Junto ao poço, dei água a um viajante e a todos os camelos dele.','gn 24:18-20']]},
+raquel:{n:'Raquel',s:'f',c:'#d5c4ee',v:['Raquel veio com o gado de seu pai, porque ela era a pastora.','gn 29:9'],p:[['Eu era pastora e cuidava do gado do meu pai.','gn 29:9'],['Levei escondidos os ídolos do meu pai na sela de um camelo.','gn 31:19-34'],['Fui sepultada no caminho de Belém.','gn 35:19'],['Um homem serviu sete anos por mim, e depois outros sete.','gn 29:20-30'],['Fui mãe de José e de Benjamim.','gn 30:24; 35:18']]},
+lia:{n:'Lia',s:'f',c:'#c2d4f5',v:['Esta vez louvarei ao SENHOR','gn 29:35'],p:[['Fui sepultada no mesmo lugar que Abraão e Sara.','gn 49:29-31'],['A Bíblia comenta como eram os meus olhos.','gn 29:17'],['Quando meu quarto filho nasceu, eu louvei ao Senhor.','gn 29:35'],['Na manhã depois do casamento, meu marido descobriu que era eu.','gn 29:23-25'],['Sou a irmã mais velha de Raquel.','gn 29:16']]},
+jose:{n:'José',s:'m',c:'#f7dc9a',v:['Vós pensastes mal sobre mim, mas Deus o encaminhou para o bem','gn 50:20'],p:[['Meus irmãos tinham inveja de mim.','gn 37:11'],['Fui vendido por vinte peças de prata.','gn 37:28'],['Na prisão, expliquei os sonhos de dois companheiros.','gn 40:5-22'],['Guardei trigo durante sete anos de fartura.','gn 41:47-49'],['Governei o Egito e cuidei dos irmãos que me venderam.','gn 41:41; 50:21']]},
+ana:{n:'Ana',s:'f',c:'#f3c9bd',v:['Por este menino orava, e o SENHOR me deu o que lhe pedi.','s1 1:27'],p:[['Todos os anos eu subia com meu marido à casa do Senhor.','s1 1:3-7'],['O sacerdote pensou que eu estivesse embriagada.','s1 1:13-14'],['Eu orava, meus lábios se moviam e ninguém ouvia a minha voz.','s1 1:13'],['A cada ano, eu levava uma túnica pequena para meu filho.','s1 2:19'],['Pedi um filho a Deus e o devolvi a ele. Era Samuel.','s1 1:20-28']]},
+samuel:{n:'Samuel',s:'m',c:'#cfe0b8',v:['Até aqui nos ajudou o SENHOR.','s1 7:12'],p:[['Quando eu era menino, minha mãe me trazia uma túnica por ano.','s1 2:19'],['Eu dormia no templo, onde estava a arca de Deus.','s1 3:3'],['Levantei uma pedra e lhe dei o nome de Ebenézer.','s1 7:12'],['Ouvi me chamarem à noite e pensei que fosse Eli.','s1 3:4-10'],['Ungi Saul e depois ungi Davi.','s1 10:1; 16:13']]},
+davi:{n:'Davi',s:'m',c:'#bfe0f2',v:['Assim venceu Davi ao filisteu com funda e pedra','s1 17:50'],p:[['Eu era o mais novo de oito irmãos.','s1 16:11; 17:12'],['Cortei a beira do manto de um rei e o deixei ir em paz.','s1 24:3-7'],['Eu tocava harpa, e o rei se sentia melhor.','s1 16:23'],['Dancei com toda a minha força diante do Senhor.','s2 6:14'],['Venci um gigante com uma funda e uma pedra.','s1 17:49-50']]},
+abigail:{n:'Abigail',s:'f',c:'#f8cfa6',v:['Bendito seja o SENHOR Deus de Israel, que te enviou para que hoje me encontrasses','s1 25:32'],p:[['A Bíblia diz que eu tinha bom entendimento.','s1 25:3'],['Meu marido era rico, tinha três mil ovelhas e era um homem duro.','s1 25:2-3'],['Separei duzentos pães e saí sem contar ao meu marido.','s1 25:18-19'],['Desci do jumento e pedi paz a quem vinha com quatrocentos homens.','s1 25:13-24'],['Fui esposa de Nabal e, depois, de Davi.','s1 25:3; 25:42']]},
+salomao:{n:'Salomão',s:'m',c:'#f6d98c',v:['Dá, pois, a teu servo um coração com entendimento para julgar ao teu povo','r1 3:9'],p:[['Descrevi árvores, animais, aves, répteis e peixes.','r1 4:33'],['Meu trono era de marfim, coberto de ouro.','r1 10:18'],['Uma rainha veio de longe me testar com perguntas.','r1 10:1'],['Descobri qual de duas mulheres era a mãe de um bebê.','r1 3:16-27'],['Pedi sabedoria a Deus e construí o templo.','r1 3:9; 6:1']]},
+elias:{n:'Elias',s:'m',c:'#f7bfa0',v:['E depois do fogo uma voz agradável e suave.','r1 19:12'],p:[['Bebi água de um ribeiro, e corvos me traziam pão e carne.','r1 17:6'],['Na casa de uma viúva, a farinha e o azeite não acabaram.','r1 17:10-16'],['Cobri o rosto com o manto quando ouvi uma voz suave.','r1 19:12-13'],['Enfrentei 450 profetas de Baal no monte Carmelo.','r1 18:19-39'],['Um carro de fogo apareceu, e subi ao céu num turbilhão.','r2 2:11']]},
+eliseu:{n:'Eliseu',s:'m',c:'#b7dfd0',v:['Rogo-te que a porção dobrada de teu espírito seja sobre mim.','r2 2:9'],p:[['Eu arava a terra com bois quando fui chamado.','r1 19:19-20'],['Um casal fez um quarto para mim, com cama, mesa e cadeira.','r2 4:8-10'],['Fiz o ferro de um machado flutuar.','r2 6:5-6'],['Mandei um homem se lavar sete vezes no Jordão, e ele ficou limpo.','r2 5:10-14'],['Peguei o manto que caiu de Elias.','r2 2:13']]}};
+const T={
+pat:{t:'Os Patriarcas',s:'Personagens de Gênesis',L:['noe','abraao','sara','rebeca','raquel','lia','jose'],m:['Adão','Caim','Abel','Enoque','Ló','Isaque','Ismael','Jacó','Esaú','Labão','Judá','Benjamim','Melquisedeque'],f:['Eva','Agar','Diná']},
+rei:{t:'Os Reis de Israel',s:'Personagens de 1 Samuel a 2 Reis',L:['ana','samuel','davi','abigail','salomao','elias','eliseu'],m:['Eli','Saul','Jônatas','Golias','Natã','Absalão','Joabe','Roboão','Acabe','Naamã','Jessé','Urias'],f:['Penina','Mical','Bate-Seba','Jezabel']}};
+const $=i=>document.getElementById(i),A=(()=>{try{return parent!==window&&parent.CIGJ||null}catch(e){return null}})();
+const CH='cig-jogos',NEV=[26,17,10,4,0],TOT=5;
+const seta='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',cubo='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l8 4.600v9.200l-8 4.600-8-4.600V7.400zM4 7.400l8 4.600 8-4.600M12 12v9.200"/></svg>';
+const vale=p=>120-20*p,mis=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const img=(k,m)=>`../personagens/${m?'m/':''}${k}.webp?v=${A?A.persV:''}`;
+/* gn 12:13; 20:2 -> Gênesis 12:13; 20:2 */
+const ref=r=>{const i=r.indexOf(' ');return LV[r.slice(0,i)][1]+' '+r.slice(i+1)};
+const cap=r=>{const i=r.indexOf(' ');return [LV[r.slice(0,i)][0],parseInt(r.slice(i+1),10)]};
+const diz=t=>{$('vz').textContent='';setTimeout(()=>{$('vz').textContent=t},60)};
+let G=(()=>{try{return JSON.parse(localStorage.getItem(CH))||{}}catch(e){return {}}})();
+G.qse=Object.assign({des:[],best:{},n:0,r:null},G.qse);const Q=G.qse;let R=Q.r;
+/* partida guardada por uma versão com outros personagens não abre */
+if(R&&!(T[R.t]&&Array.isArray(R.L)&&R.L.length===TOT&&R.L.every(k=>P[k])&&Array.isArray(R.op)))R=Q.r=null;
+const salva=()=>{Q.r=R;try{localStorage.setItem(CH,JSON.stringify(G))}catch(e){}};
+/* sons feitos em código; seguem o interruptor Sons do app */
+let ac=null;const nota=(f,t,d,v,tp)=>{const o=ac.createOscillator(),g=ac.createGain();o.type=tp||'sine';o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.012);g.gain.exponentialRampToValueAtTime(.0008,t+d);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d+.05)};
+function som(k){if(!A||!A.som())return;try{if(!ac||ac.state==='closed')ac=new (window.AudioContext||window.webkitAudioContext)();if(ac.state!=='running')ac.resume();const t=ac.currentTime+.02;
+  if(k==='pista'){nota(587,t,.22,.12,'triangle');nota(880,t+.07,.3,.09,'triangle')}
+  else if(k==='erro'){nota(233,t,.24,.14,'triangle');nota(185,t+.12,.36,.13,'triangle')}
+  else if(k==='certo')[523,659,784,1047].forEach((f,i)=>{nota(f,t+i*.085,.5,.13,'triangle');nota(f*2,t+i*.085,.3,.03)});
+  else if(k==='fim')[392,523,659,784].forEach((f,i)=>{nota(f,t+i*.12,.9,.11,'triangle');nota(f/2,t+i*.12,.9,.06)})}catch(e){}}
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&ac){try{ac.close()}catch(e){}ac=null}});
+window.fim3d=()=>{if(ac){try{ac.close()}catch(e){}ac=null}};
+
+const tela=k=>{for(const x of ['i','j','f'])$('t-'+x).classList.toggle('on',x===k);$('t-'+k).scrollTop=0};
+function inicio(){tela('i');
+  const cont=R?`<button type="button" class="b c" data-cont style="margin-top:4px">Continuar a partida ${seta}</button>`:'';
+  $('t-i').innerHTML=`<div class="m"><div class="tt"><small>Connect Play</small><h1>Quem sou eu?</h1></div><div class="trio" aria-hidden="true"><span class="d"></span><img src="${img('noe')}" alt=""><img src="${img('eliseu')}" alt=""><img src="${img('jose')}" alt=""></div><p class="sb">Descubra o personagem da Bíblia pelas pistas que ele mesmo dá.</p>${cont}
+  ${Object.keys(T).map(k=>{const t=T[k],d=t.L.filter(x=>Q.des.includes(x)).length,b=Q.best[k];
+    return `<section class="tm"><h2>${t.t}</h2><p>${t.s}${b!==undefined?` · recorde ${b}`:''}</p><div class="gr">${t.L.map(x=>Q.des.includes(x)?`<button type="button" data-3d="${x}" style="background:${P[x].c}" aria-label="${P[x].n}: ver em 3D"><img src="${img(x,1)}" alt="" loading="lazy"></button>`:`<div class="nv" role="img" aria-label="Personagem ainda não descoberto"><img src="${img(x,1)}" alt="" loading="lazy"></div>`).join('')}<div class="ct">${d}/${t.L.length}<small>achados</small></div></div><button type="button" class="b ${R?'g':'h'}" data-t="${k}" aria-label="Jogar ${t.t}">Jogar</button></section>`}).join('')}
+  <section class="cj"><h2>Como jogar</h2><ol><li><b>Leia a pista.</b> As primeiras são difíceis e podem servir para mais de uma pessoa.</li><li><b>Peça outra pista</b> ou escolha um nome. Cada pista a mais e cada erro tiram 20 pontos.</li><li><b>São cinco personagens por partida.</b> Quem acerta na primeira pista ganha 100 pontos.</li></ol></section>
+  <p class="fo">Os pontos dos jogos não entram no XP da leitura. Versículos: Bíblia Livre. O rosto e a roupa dos bonecos são imaginação.</p></div>`}
+
+/* nova partida: primeiro quem ainda não foi descoberto */
+function nova(k){const t=T[k],n=mis(t.L.filter(x=>!Q.des.includes(x))),v=mis(t.L.filter(x=>Q.des.includes(x)));
+  R={t:k,L:mis([...n,...v].slice(0,TOT)),i:0,p:1,er:[],op:[],res:[],fim:0};opcoes();partida()}
+/* seis nomes: o certo, três ou mais do mesmo sexo e o resto misturado */
+function opcoes(){const k=R.L[R.i],c=P[k],t=T[R.t],dn=s=>[...t[s],...t.L.filter(x=>x!==k&&P[x].s===s).map(x=>P[x].n)];
+  const ig=mis(dn(c.s)),ou=mis(dn(c.s==='m'?'f':'m')),q=ig.slice(0,3+(Math.random()<.5?1:0));R.op=mis([c.n,...q,...ou.slice(0,5-q.length)]);R.p=1;R.er=[];R.fim=0;R.ve=0;salva()}
+function partida(){tela('j');const k=R.L[R.i];const f=$('j-f');$('t-j').classList.remove('rv','ce');$('j-r').innerHTML='';f.style.setProperty('--n',NEV[0]+'px');f.src=img(k);R.L.slice(R.i+1).forEach(x=>{new Image().src=img(x)});desenha(true)}
+function desenha(nv){const k=R.L[R.i],c=P[k],j=$('t-j');
+  $('j-n').textContent=`${R.i+1} de ${TOT}`;$('j-p').innerHTML=R.L.map((x,i)=>`<i class="${i<R.res.length?(R.res[i].pt?'f':'z'):i===R.i?'a':''}"></i>`).join('');
+  if(R.fim)return resposta(false);
+  if(nv)R.ve=R.p-1;
+  $('j-f').alt='Silhueta do personagem';$('j-f').style.setProperty('--n',NEV[R.p-1]+'px');
+  $('j-v').textContent=`Vale ${vale(R.p)} pontos`;
+  $('j-q').textContent=`Pista ${R.ve+1} de ${TOT}`;
+  $('j-d').innerHTML=c.p.slice(0,R.p).map((x,i)=>`<button type="button" data-p="${i}" class="v${i===R.ve?' e':''}" aria-label="Pista ${i+1}"${i===R.ve?' aria-current="true"':''}><i>${i+1}</i></button>`).join('');
+  $('j-t').textContent=c.p[R.ve][0];const b=$('j-c');b.classList.remove('nv');if(nv){void b.offsetWidth;b.classList.add('nv')}
+  $('j-o').innerHTML=R.op.map(n=>{const x=R.er.includes(n);return `<button type="button" data-n="${n}"${x?' class="x" disabled aria-label="'+n+', resposta errada"':''}>${n}</button>`}).join('');
+  const q=$('j-x');q.disabled=R.p>=TOT;q.innerHTML=R.p>=TOT?'Esta é a última pista':`Ver outra pista <small>vale ${vale(R.p+1)}</small>`}
+function outra(){if(R.fim||R.p>=TOT)return;R.p++;salva();som('pista');desenha(true);diz(`Pista ${R.p}: ${P[R.L[R.i]].p[R.p-1][0]}`)}
+function escolhe(n,bt){if(R.fim||R.er.includes(n))return;const k=R.L[R.i],c=P[k];
+  if(n===c.n){R.fim=1;R.res[R.i]={k,pt:vale(R.p),p:R.p,e:R.er.length};if(!Q.des.includes(k))Q.des.push(k);salva();som('certo');return resposta(true)}
+  R.er.push(n);som('erro');
+  if(R.p>=TOT){R.fim=1;R.res[R.i]={k,pt:0,p:R.p,e:R.er.length};salva();return resposta(true)}
+  R.p++;salva();bt.classList.add('tr');const i=R.i;setTimeout(()=>{if(R&&R.i===i&&!R.fim){desenha(true);diz(`${n} não. Pista ${R.p}: ${c.p[R.p-1][0]}`)}},380)}
+function resposta(festa){const k=R.L[R.i],c=P[k],r=R.res[R.i],j=$('t-j'),ult=R.i===TOT-1;
+  j.style.setProperty('--cr',c.c);j.classList.add('rv');j.classList.toggle('ce',!!r.pt);$('j-f').alt=c.n;$('j-p').children[R.i].className=r.pt?'f':'z';
+  $('j-r').innerHTML=`<span class="v${r.pt?'':' n'}">${r.pt?`Acertou! +${r.pt} pontos`:'Não foi desta vez'}</span><h2 tabindex="-1" id="j-h">Eu sou ${c.n}</h2><blockquote>“${c.v[0]}”</blockquote><cite>${ref(c.v[1])} · Bíblia Livre</cite>
+  <details><summary>Onde a Bíblia conta isso</summary><ul>${c.p.map(p=>`<li>${p[0]}<b>${ref(p[1])}</b></li>`).join('')}</ul></details>
+  <div class="du"><button type="button" class="b h" data-pr>${ult?'Ver o resultado':'Próximo personagem'} ${seta}</button><button type="button" class="b g" data-3d="${k}">${cubo} Ver ${c.n} em 3D</button></div>`;
+  if(festa){j.scrollTop=0;if(r.pt)papel();$('j-h').focus({preventScroll:true});diz(`${r.pt?'Acertou, '+r.pt+' pontos.':'Não foi desta vez.'} ${c.n}.`)}}
+function papel(){const C=['#ffc83a','#ff5a3c','#3fd49a','#fff8f3','#8fb4ff'];let h='';for(let i=0;i<34;i++){const a=Math.random()*6.283,d=90+Math.random()*170;h+=`<i style="background:${C[i%5]};--x:${Math.round(Math.cos(a)*d)}px;--y:${Math.round(Math.sin(a)*d*.8+90)}px;--r:${Math.round(Math.random()*900-450)}deg;animation-delay:${(Math.random()*.12).toFixed(2)}s"></i>`}
+  $('j-k').innerHTML=h;setTimeout(()=>{$('j-k').innerHTML=''},1500)}
+function proximo(){if(R.i<TOT-1){R.i++;opcoes();partida();diz(`Personagem ${R.i+1} de ${TOT}. Pista 1: ${P[R.L[R.i]].p[0][0]}`);return}fim()}
+function fim(){const s=R.res.reduce((a,r)=>a+r.pt,0),t=R.t,an=Q.best[t],rec=an!==undefined&&s>an,e=s>=400?3:s>=250?2:s>=100?1:0,ac=R.res.filter(r=>r.pt).length,res=R.res;
+  Q.best[t]=Math.max(an||0,s);Q.n++;R=null;salva();som('fim');tela('f');
+  const st=i=>`<svg viewBox="0 0 24 24" class="${i<e?'on':''}" aria-hidden="true"><path d="M12 2.600l2.900 6 6.600.900-4.800 4.600 1.200 6.500L12 17.500l-5.900 3.100 1.200-6.500L2.500 9.500l6.600-.900z" fill="${i<e?'#ffc83a':'rgba(255,255,255,.14)'}" stroke="${i<e?'#ffc83a':'rgba(255,255,255,.14)'}" stroke-width="1.600" stroke-linejoin="round"/></svg>`;
+  $('t-f').innerHTML=`<div class="m"><div class="c"><h1 tabindex="-1" id="f-h">${ac===5?'Você descobriu os cinco':ac?`Você descobriu ${ac===1?'um':['','','dois','três','quatro'][ac]} de cinco`:'Os cinco ainda esperam por você'}</h1><div class="es" role="img" aria-label="${e} de 3 estrelas">${st(0)}${st(1)}${st(2)}</div><div class="to" id="f-n">${s}</div><p>de 500 pontos${rec?' · novo recorde':''}</p></div>
+  <div class="li">${res.map(r=>{const c=P[r.k],q=cap(c.v[1]);return `<div><span class="f" style="--c:${c.c}"><img src="${img(r.k,1)}" alt=""></span><span class="n"><b>${c.n}</b><small>${r.pt?`${r.pt} pontos · ${r.p===1?'1 pista':r.p+' pistas'}`:'não descoberto'}</small></span><button type="button" class="l" data-l="${q[0]},${q[1]}" aria-label="Ler ${ref(c.v[1]).split(':')[0]}, sobre ${c.n}">Ler ${ref(c.v[1]).split(':')[0].replace('Gênesis','Gn').replace(' Samuel','Sm').replace(' Reis','Rs')}</button></div>`}).join('')}</div>
+  <div class="du"><button type="button" class="b h" data-t="${t}">Jogar de novo</button><button type="button" class="b g" data-ini>Voltar ao início do jogo</button></div></div>`;
+  $('f-h').focus({preventScroll:true});diz(`Fim da partida: ${s} de 500 pontos.`)}
+
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const d=b.dataset;
+  if(d.t){som('pista');nova(d.t)}else if('cont' in d)partida();else if('ini' in d)inicio();else if('pr' in d)proximo();
+  else if(d['3d'])A.tres(d['3d']);else if(d.l){const [x,c]=d.l.split(',').map(Number);A.ler(x,c)}
+  else if(d.p!==undefined){R.ve=+d.p;desenha(false)}else if(d.n)escolhe(d.n,b);else if(b.id==='j-x')outra()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&A)A.fecha()});
+if(!A)$('fo').style.display='grid';else{inicio();A.pronto()}
+</script>
+</body>
+</html>

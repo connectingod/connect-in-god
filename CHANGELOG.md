@@ -2,6 +2,15 @@
 
 Registro das mudanças já publicadas, por data. O guia de trabalho fica em `CLAUDE.md`; aqui fica o que já foi feito, para consulta. Cada nova publicação com mudança visível acrescenta uma entrada aqui e um item em `NOVIDADES` no index.html.
 
+## Atualização de 27/12/2026 (Connect Play: prévia e primeiro jogo), sem mudança no Firestore
+
+- **Pedido do Roger:** ver um jogo pronto e a janela do Connect Play, só na conta dele. Sem item em `NOVIDADES`: os outros usuários continuam com o cartão em preto e branco e o cadeado.
+- **Janela:** cartão do menu em cores, tela Connect Play com a temporada, o jogo para jogar agora, os sete da abertura e os quatro de setembro, cada um com desenho próprio. Controle colorido refeito a partir do mesmo modelo.
+- **Quem sou eu?:** a silhueta de um personagem em 3D fica mais nítida a cada pista. Cinco por partida, seis nomes, de 100 a 20 pontos. Temas Os Patriarcas (Gênesis) e Os Reis de Israel (1 Samuel a 2 Reis), sete personagens em cada um. Na resposta, um trecho da Bíblia Livre e a referência das cinco pistas; no fim, estrelas e o botão para ler o capítulo. Partida interrompida continua de onde parou.
+- **Regras seguidas:** pontos fora do XP, sem relógio, sem contato entre usuários, só Bíblia Livre.
+- **Limites:** o progresso fica só no aparelho, e a página do jogo está no repositório, que é público: a trava esconde na tela.
+- **Testado:** `tools/testes/jogos.py` (partidas inteiras em cinco tamanhos de tela, claro e escuro, voltar do Android, sem rede, dado estragado, quem não é administrador) e `video_previa.py`. Pistas conferidas com `books/` por `tools/jogos/confere.py`. Os testes gerais não foram repetidos.
+
 ## Atualização de 27/12/2026 (foto nova na capa da Palavra), sem mudança no Firestore
 
 - **Pedido do Roger:** melhorar a foto dele na capa da Palavra da semana de 1º de janeiro. Viu duas prévias e escolheu a segunda. Sem item em `NOVIDADES`: até 1º/1/2027 só o administrador vê o vídeo.

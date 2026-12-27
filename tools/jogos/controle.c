@@ -18,7 +18,11 @@ F caixa(V p,float x,float y,float z,float r){V q=v(fabsf(p.x)-x+r,fabsf(p.y)-y+r
 F cone(V p,V a,V b,float r1,float r2){V pa=sub(p,a),ba=sub(b,a);float h=cl(dot(pa,ba)/dot(ba,ba),0,1);return len(sub(pa,mul(ba,h)))-(r1+(r2-r1)*h);}
 F cil(V p,float r,float h,float c){float d=sqrtf(p.x*p.x+p.y*p.y)-r+c,e=fabsf(p.z)-h+c;float a=mx(d,0),b=mx(e,0);return sqrtf(a*a+b*b)+mn(mx(d,e),0)-c;}
 F toro(V p,float R,float r){float q=sqrtf(p.x*p.x+p.y*p.y)-R;return sqrtf(q*q+p.z*p.z)-r;}
-enum{BR,PR,AN,BT,CZ,DI,PI_,CO};
+enum{BR,PR,AN,BT,CZ,DI,PI_,CO,B1,B2,B3,B4};
+/* versão colorida: um canal por vez (CANAL=0, 1 ou 2, com o icone.gray daquele canal). Sem CANAL, o preto e branco de sempre */
+static int CN=-1;
+static const float COR[12][3]={[BR]={.80f,.765f,.75f},[PR]={.075f,.020f,.045f},[PI_]={.050f,.016f,.034f},[BT]={.86f,.115f,.045f},[CZ]={.93f,.50f,.022f},[DI]={.03f,.03f,.03f},[CO]={.045f,.014f,.030f},
+  [B1]={.86f,.115f,.045f},[B2]={.09f,.26f,.86f},[B3]={.93f,.50f,.022f},[B4]={.03f,.50f,.27f}};
 /* corpo sem os furos */
 F corpo(V p){V q=v(fabsf(p.x),p.y,p.z);
   float d=caixa(v(q.x,q.y-.1f,q.z+.02f),1.0f,.47f,.25f,.23f);
@@ -51,7 +55,7 @@ static float mapa(V p,int*m){
    float r=sqrtf(h.x*h.x+h.y*h.y);e=cil(v(h.x,h.y,h.z-.445f),.182f,.045f,.032f);e=smax(e,-(len(v(h.x,h.y,h.z-.95f))-.482f),.02f);if(fabsf(e)<.03f&&r>.15f)e+=.004f*(.5f+.5f*cosf(atan2f(h.y,h.x)*44));if(e<d){d=e;k=PI_;}}
   if(c<0){/* a cruz do app no lugar do direcional */
    V t=v(p.x+.88f,p.y-.17f,p.z-.262f);float a=caixa(v(t.x,t.y+.045f,t.z),.066f,.262f,.085f,.034f),g=caixa(v(t.x,t.y-.058f,t.z),.184f,.066f,.085f,.034f);float e=smin(a,g,.02f);if(e<d){d=e;k=CZ;}
-  }else{float R=.178f;for(int i=0;i<4;i++){float ox=i==0?R:i==1?-R:0,oy=i==2?R:i==3?-R:0;V t=v(w.x-ox,w.y-oy,w.z-.272f);float e=cil(t,.093f,.062f,.03f);e=smax(e,len(v(t.x,t.y,t.z+.28f))-.352f,.02f);if(e<d){d=e;k=CZ;}e=toro(v(t.x,t.y,t.z+.02f),.104f,.011f);if(e<d){d=e;k=AN;}}}
+  }else{float R=.178f;for(int i=0;i<4;i++){float ox=i==0?R:i==1?-R:0,oy=i==2?R:i==3?-R:0;V t=v(w.x-ox,w.y-oy,w.z-.272f);float e=cil(t,.093f,.062f,.03f);e=smax(e,len(v(t.x,t.y,t.z+.28f))-.352f,.02f);if(e<d){d=e;k=B1+i;}e=toro(v(t.x,t.y,t.z+.02f),.104f,.011f);if(e<d){d=e;k=AN;}}}
   /* gatilhos de cima */
   {V t=v(q.x-.86f,p.y-.585f,p.z+.05f);float a=t.x*.95f-t.y*.3f,g=t.x*.3f+t.y*.95f;float e=caixa(v(a,g,t.z),.3f,.085f,.115f,.07f);if(e<d){d=e;k=BT;}
    e=caixa(v(a+.02f,g+.02f,t.z+.25f),.24f,.12f,.13f,.09f);if(e<d){d=e;k=PI_;}}
@@ -79,9 +83,11 @@ static V lobo(V n,R*r,float ru){V a=fabsf(n.x)>.7f?v(0,1,0):v(1,0,0),t=nor(cross
 static float traca(V o,V d,R*r,float*al){float L=0,k=1;*al=1;
   for(int b=0;b<5;b++){float t;int m;if(!marcha(o,d,b?4:9,&t,&m)){if(!b){*al=0;return 0;}return L+k*ceu(mundo(d));}
     V p=add(o,mul(d,t)),n=normal(p);if(dot(n,d)>0)n=mul(n,-1);
+    int mc=m;if(m>=B1)m=CZ;
     float cor=.60f,ru=.27f,f0=.05f,em=0;
     if(m==PR){cor=.035f;ru=.62f;f0=.04f;}else if(m==PI_){cor=.028f;ru=.5f;f0=.045f;}else if(m==AN){cor=.0f;ru=.16f;f0=.75f;}else if(m==BT){cor=.022f;ru=.14f;f0=.06f;}else if(m==CO){cor=.02f;ru=.2f;f0=.05f;}else if(m==CZ){cor=.84f;ru=.18f;f0=.06f;em=.06f;}
-    else if(m==DI){cor=.03f;ru=.22f;f0=.05f;if(n.z>.7f){float x=(p.x/.165f*.5f*1.02f+.5f)*255,y=(.5f-(p.y-.2f)/.165f*.5f*1.02f)*255;int X=(int)cl(x,0,254),Y=(int)cl(y,0,254);float fx=x-X,fy=y-Y;float g=((IC[Y*256+X]*(1-fx)+IC[Y*256+X+1]*fx)*(1-fy)+(IC[(Y+1)*256+X]*(1-fx)+IC[(Y+1)*256+X+1]*fx)*fy)/255.f;cor=.03f+.8f*g;em=.55f*g;}}
+    else if(m==DI){cor=.03f;ru=.22f;f0=.05f;if(n.z>.7f){float x=(p.x/.165f*.5f*1.02f+.5f)*255,y=(.5f-(p.y-.2f)/.165f*.5f*1.02f)*255;int X=(int)cl(x,0,254),Y=(int)cl(y,0,254);float fx=x-X,fy=y-Y;float g=((IC[Y*256+X]*(1-fx)+IC[Y*256+X+1]*fx)*(1-fy)+(IC[(Y+1)*256+X]*(1-fx)+IC[(Y+1)*256+X+1]*fx)*fy)/255.f;if(CN>=0){g=powf(g,2.2f);cor=.02f+.85f*g;em=.42f*g;}else{cor=.03f+.8f*g;em=.55f*g;}}}
+    if(CN>=0&&m!=AN&&m!=DI){cor=COR[mc][CN];if(m==CZ)em=.10f*cor;}
     L+=k*em;V hv=lobo(n,r,ru);float c=mx(0,-dot(d,hv)),fr=f0+(1-f0)*powf(1-c,5);
     float pp=cl(fr,.08f,.95f);if(m==AN)pp=1;
     if(rn(r)<pp){d=sub(d,mul(hv,2*dot(d,hv)));if(dot(d,n)<=0)return L;k*=fr/pp;}else{d=lobo(n,r,-1);k*=cor*(1-fr)/(1-pp);}
@@ -92,7 +98,7 @@ static void*trab(void*_){for(;;){pthread_mutex_lock(&MU);int y=LIN++;pthread_mut
   for(int x=0;x<W;x++){R r={(unsigned)(y*W+x)*2654435761u^0x9e3779b9u};if(!r.s)r.s=1;for(int i=0;i<4;i++)rn(&r);float s=0,s2=0,a=0;int n=0;
     for(;n<N;n++){if(n==16&&a==0)break;float u=(x+rn(&r)-.5f*W)/H*2,w=-(y+rn(&r)-.5f*H)/H*2,al;V d=nor(add(add(mul(CX,u*.222f),mul(CY,w*.222f)),CZ_));float l=traca(CA,d,&r,&al);l=mn(l,14);s+=l;a+=al;}
     OUT[2*(y*W+x)]=s/n;OUT[2*(y*W+x)+1]=a/n;}}}
-int main(int c,char**g){W=atoi(g[1]);H=atoi(g[2]);N=atoi(g[3]);FILE*f=fopen(g[4],"rb");if(!f||fread(IC,1,65536,f)!=65536)return 1;fclose(f);
+int main(int c,char**g){if(getenv("CANAL"))CN=atoi(getenv("CANAL"));W=atoi(g[1]);H=atoi(g[2]);N=atoi(g[3]);FILE*f=fopen(g[4],"rb");if(!f||fread(IC,1,65536,f)!=65536)return 1;fclose(f);
   float ax=(c>6?atof(g[6]):-27)*.0174533f,ay=(c>7?atof(g[7]):18)*.0174533f,az=(c>8?atof(g[8]):16)*.0174533f,cy=c>9?atof(g[9]):-.22f;
   /* objeto -> mundo = Rz * Rx * Ry */
   float A=cosf(ay),B=sinf(ay),C=cosf(ax),D=sinf(ax),E=cosf(az),G=sinf(az);
