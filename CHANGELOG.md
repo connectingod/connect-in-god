@@ -2,6 +2,12 @@
 
 Registro das mudanças já publicadas, por data. O guia de trabalho fica em `CLAUDE.md`; aqui fica o que já foi feito, para consulta. Cada nova publicação com mudança visível acrescenta uma entrada aqui e um item em `NOVIDADES` no index.html.
 
+## Atualização de 27/12/2026 (cartão das fotos mais compacto), sem mudança no Firestore
+
+- **Pedido do Roger:** o cartão Fotos do Púlpito no backup, em Configurações, tinha texto demais. Ajuste pequeno, sem item em `NOVIDADES`.
+- Todas as situações passaram a uma frase curta, por exemplo "Foto perdida em “Amor de Deus”". A explicação inteira continua no sermão.
+- **Testado:** `foto_perdida.py` e `fotos.py`, em 390 e 320 px, claro e escuro.
+
 ## Atualização de 27/12/2026 (aniversários no painel), com regras novas no Firestore
 
 - **Pedido do Roger:** ver no painel quem faz aniversário, com a data de nascimento completa. Sem pergunta, aviso nem item em `NOVIDADES`, a pedido dele; muda a página de privacidade.

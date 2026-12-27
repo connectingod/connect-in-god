@@ -5680,16 +5680,23 @@ async function ftApaga(F,u){try{const ok=x=>wt(F.deleteDoc(x).then(()=>1,ftNeg),
 function ftLiga(){S.prefs={...(S.prefs||{}),ftBk:'1'};save('perfil',300);ftUi();ftLater(300);toast('As fotos do Púlpito vão para o backup da sua conta')}
 async function ftDesliga(){if(!clUser()||navigator.onLine===false)return toast('Conecte-se à internet e tente de novo.');if(!await ftTodas())return toast('Nem todas as fotos chegaram a este celular. Tente de novo com uma internet melhor.');
   S.prefs={...(S.prefs||{}),ftBk:'0'};save('perfil',300);ftUi();toast('As fotos ficam só neste celular')}
-function ftOnde(id){const x=S.sermons.find(z=>(z.fo||[]).includes(id));if(x){const t=(x.t||'').trim();return t?`Ela é do sermão “${t.length>40?t.slice(0,38).trim()+'…':t}”, no Púlpito.`:'Ela é de um rascunho de sermão, no Púlpito.'}
-  const p=S.preg.find(z=>z.fo===id);return p&&p.data?`Ela é da pregação de ${+p.data.slice(8)}/${+p.data.slice(5,7)}, no Púlpito.`:'Veja em Púlpito.'}
+function ftOnde(id){const x=S.sermons.find(z=>(z.fo||[]).includes(id));if(x){const t=(x.t||'').trim();return t?` em “${t.length>40?t.slice(0,38).trim()+'…':t}”`:' em um rascunho'}
+  const p=S.preg.find(z=>z.fo===id);return p&&p.data?`: pregação de ${+p.data.slice(8)}/${+p.data.slice(5,7)}`:' no Púlpito'}
+/* em Configurações, uma linha curta (27/12/2026, pedido do Roger); no sermão, a frase inteira */
+function ftCurta(so,vem,sem,n,cheio,id){const f=(k,a,b)=>k===1?'1 foto '+a:k+' fotos '+b;
+  if(so)return cheio?`${FT_MAX} no backup · ${so} só aqui`:f(so,'aguardando envio','aguardando envio');
+  if(vem)return f(vem,'a caminho deste celular','a caminho deste celular');
+  if(sem)return sem===1?'Foto perdida'+ftOnde(id):sem+' fotos perdidas no Púlpito';
+  return f(n,'guardada na conta','guardadas na conta')}
 /* o que a pessoa lê, sempre conforme o que já está na conta */
 function ftFrase(ids,aqui,todas){const on=clOn(),u=clUser();if(!on||(!u&&(fbUser||emU||!accGet()))||ftNao)return ['Ficam só neste celular.',0];
-  if(!ftLig())return ['Ficam só neste celular.',1];if(!ids.length)return [todas?'As fotos que você anexar entram no backup da sua conta.':'Entram no backup da sua conta.',0];
+  if(!ftLig())return ['Ficam só neste celular.',1];if(!ids.length)return ['Entram no backup da sua conta.',0];
   const dono=u||{uid:clLs('cig-dono')||''},r=ftR(dono),so=ids.filter(i=>aqui.has(i)&&!r.ok[i]).length,vem=ids.filter(i=>!aqui.has(i)&&!r.no[i]).length,sem=ids.filter(i=>!aqui.has(i)&&r.no[i]).length;
-  if(so)return [ftIds().filter(i=>r.ok[i]).length>=FT_MAX?`O backup guarda até ${FT_MAX} fotos. ${so===1?'1 foto ficou':so+' fotos ficaram'} só neste celular.`:`${so===1?'1 foto ainda não foi':so+' fotos ainda não foram'} para o backup da sua conta.`,0];
+  const cheio=ftIds().filter(i=>r.ok[i]).length>=FT_MAX;if(todas)return [ftCurta(so,vem,sem,ids.length,cheio,ids.find(i=>!aqui.has(i)&&r.no[i])),0];
+  if(so)return [cheio?`O backup guarda até ${FT_MAX} fotos. ${so===1?'1 foto ficou':so+' fotos ficaram'} só neste celular.`:`${so===1?'1 foto ainda não foi':so+' fotos ainda não foram'} para o backup da sua conta.`,0];
   if(vem)return [`${vem===1?'1 foto está na sua conta e ainda não chegou':vem+' fotos estão na sua conta e ainda não chegaram'} a este celular.`,0];
-  if(sem)return [`${sem===1?'1 foto não está':sem+' fotos não estão'} neste celular nem no backup. ${!todas?`Toque ${sem===1?'nela':'nelas'} para tirar.`:sem===1?ftOnde(ids.find(i=>!aqui.has(i)&&r.no[i])):'Veja em Púlpito, nos sermões e nas pregações.'}`,0];
-  return [ids.length===1?'Guardada no backup da sua conta.':`${todas?ids.length+' fotos guardadas':'Guardadas'} no backup da sua conta.`,0]}
+  if(sem)return [`${sem===1?'1 foto não está':sem+' fotos não estão'} neste celular nem no backup. Toque ${sem===1?'nela':'nelas'} para tirar.`,0];
+  return [ids.length===1?'Guardada no backup da sua conta.':'Guardadas no backup da sua conta.',0]}
 async function ftUi(){const n=ftUi.n=(ftUi.n||0)+1;let k=[];try{k=await FDB.keys()}catch(e){}if(n!==ftUi.n)return;const aqui=new Set(k),x=S.sermons.find(z=>z.id===serId),c=$('ft-card');
   if(x){const [a,b]=ftFrase((x.fo||[]).filter(i=>FT_ID.test(i)),aqui),h=`<p class="lbl">${a}</p>${b?'<button type="button" class="btn fs-m" data-ftl>Incluir no backup da conta</button>':''}`;if($('se-fs')._h!==h){$('se-fs')._h=h;$('se-fs').innerHTML=h}}
   c.hidden=!clOn()||!clUser()||ftNao||!(ftIds().length||ftPr()||S.sermons.length||S.preg.length);if(!c.hidden){$('ft-txt').textContent=ftFrase(ftIds(),aqui,true)[0];$('ft-sw').checked=ftLig()}}
@@ -6892,7 +6899,7 @@ $('o-list').addEventListener('click',e=>{const b=e.target.closest('button');if(!
 /* ---------- modo de teste e cópia de segurança ---------- */
 {let tx=false;try{tx=localStorage.getItem('cig-testb-x')==='1'}catch(e){}$('h-test').hidden=TI>=0||tx;$('h-test-x').onclick=()=>{$('h-test').hidden=true;try{localStorage.setItem('cig-testb-x','1')}catch(e){}}}
 /* ---------- atualização automática ---------- */
-const APP_V='20261227120911';
+const APP_V='20261227123828';
 const appOcup=()=>$('modal').classList.contains('on')||!!document.querySelector('.modal.on,.sheet.on,#tour.on')||MF.on||/INPUT|TEXTAREA/.test((document.activeElement||{}).tagName||'')||[...document.querySelectorAll('textarea')].some(t=>t.offsetParent&&t.value.trim());
 async function checkUpd(){
   if(APP_V==='dev'||!/^https?:/.test(location.protocol))return;
@@ -8770,6 +8777,8 @@ html.kb #pvc-sh.vcm-s.on{top:calc(var(--vt) + var(--cvk) + env(safe-area-inset-t
 /* painel: aniversários (27/12/2026) */
 #ad-nv{padding:20px 0 14px;margin-bottom:12px}#ad-nv[hidden]{display:none}#ad-nv h4{margin:0 20px;font-size:20px;letter-spacing:-.01em}#ad-nv h5{margin:14px 20px 2px;font:700 14px/1.3 Outfit,sans-serif;color:var(--mute)}#ad-nv h5.nvh{color:light-dark(#b8351c,#ff9d85)}#ad-nv p{margin:8px 20px 4px;font-size:15px;line-height:1.4;color:var(--mute)}#ad-nv p.nt{margin-top:12px;font-size:14px}
 #ad-nv .au{padding:10px 16px 10px 20px}#ad-nv .au-t small{white-space:normal}#ad-nv .au-av,#ad-nv .au-av>img,#ad-nv .au-av>span{width:44px;height:44px}#ad-nv .au+.au::before{left:78px}#ad-nv .au>svg{flex:none;width:18px;height:18px;color:var(--mute);transform:rotate(-90deg)}#ad-nv .fs-m{width:calc(100% - 32px);margin:12px 16px 4px;background:var(--soft);color:var(--ink)}
+/* Fotos do Púlpito no backup: uma linha só (27/12/2026) */
+@media(min-width:360px){#ft-txt{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#ft-card>div{min-width:0}}
 </style>
 </body>
 </html>
