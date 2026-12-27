@@ -2,6 +2,17 @@
 
 Registro das mudanças já publicadas, por data. O guia de trabalho fica em `CLAUDE.md`; aqui fica o que já foi feito, para consulta. Cada nova publicação com mudança visível acrescenta uma entrada aqui e um item em `NOVIDADES` no index.html.
 
+## Atualização de 26/12/2026 (vídeos de janeiro, com capas e prévia), sem mudança no Firestore
+
+- **Pedido do Roger:** pôr o primeiro vídeo oficial da Palavra da semana ("Deus nos fez para dominar, e não para sermos dominados") e o de Indicações de livros (Óleo Fresco, Fogo Santo, Vinho Novo; O Líder Acolhedor) para 1º/1/2027, com capa própria, e deixar os dois visíveis já hoje só na conta dele. Sem item em `NOVIDADES`, para não antecipar os vídeos a quem usa o app.
+- **Datas:** a Palavra fica na Hoje de 1º a 7/1 e depois só na lista; as Indicações, o mês de janeiro inteiro.
+- **Capas:** Palavra com o tema, a pessoa e o nome no canto; livros com o título e os nomes. Modelo em `tools/capas`, para os próximos. Miniatura própria nas listas.
+- **Prévia:** vídeo que ainda não entrou aparece só para o administrador, com "Prévia · entra em 1º de janeiro". Ali não conta visualização, XP nem assistido. Vale para todos os próximos.
+- **Junto:** o botão de assistir passou para o canto de baixo, à direita, e a duração para o alto, para não cobrir a capa; nas telas de lista a capa aparece inteira (16:9); "1 de janeiro" virou "1º de janeiro".
+- Os vídeos vieram em HEVC, que muitos Androids não abrem no navegador, e foram convertidos para H.264 em 720p: 161 MB viraram 12, e 82 viraram 10.
+- **Visto e avisado ao Roger:** no vídeo dos livros, o nome dos livros aparece espelhado (câmera da frente). O vídeo foi publicado como veio.
+- **Testado:** `video_previa.py` (47 conferências: conta comum, prévia, saída da conta, virada, fim da semana e do mês, 320 px, tema escuro). Os testes gerais (`regressao.sh`) não foram repetidos nesta mudança.
+
 ## Atualização de 26/12/2026 (fotos do Púlpito no backup), com regras novas no Firestore
 
 - **Pedido do Roger:** guardar as fotos do Púlpito (sermões e pregações) no backup da conta. Sem item em `NOVIDADES` nem janela no app, a pedido dele.

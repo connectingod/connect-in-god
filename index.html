@@ -1742,9 +1742,9 @@ function fbStart(){const F=FB();if(!F||fbStart.ok)return;fbStart.ok=1;
   F.onAuthStateChanged(F.auth,async u=>{
     if(!u){if(fbUser&&!fbUser.isAnonymous&&!gBusy)fbTried=false;fbUser=null;emU=null;isAdm=false;if(!fbTried){fbTried=true;try{await F.signInAnonymously(F.auth)}catch(e){}}return}
     if(uhGarante.de!==u.uid){uhGarante.de=u.uid;uhGarante.ok=0;clOk=false}
-    if(emPend(u)){emU=u;fbUser=null;isAdm=false;$('adm-btn').hidden=true;rCloud();rConta();gateEval();return}
+    if(emPend(u)){emU=u;fbUser=null;isAdm=false;$('adm-btn').hidden=true;vdMuda();rCloud();rConta();gateEval();return}
     if(emSo(u)&&clLs('cig-em-ok')!==u.uid){await wt(emCracha(u),8000);if(F.auth.currentUser!==u)return}
-    emU=null;fbUser=u;isAdm=ehAdm(u);$('adm-btn').hidden=!isAdm;rCloud();rConta();if(!u.isAnonymous&&!gBusy){if(!clLs('cig-dono')&&!isPainel())clLs('cig-dono',u.uid);else if(dnPend()){clearTimeout(dnConf.t);dnConf.t=setTimeout(dnConf,900)}}gateEval();if(MOD&&MOD.uid&&MOD.uid!==u.uid&&!isAdm){MOD=null;try{localStorage.removeItem(MOD_C)}catch(e){}modUi()}if(isAdm){modUi();msgBadge()}else{mgRows=[];nvBadge();sgFetch(true);modFetch(true)}
+    emU=null;fbUser=u;isAdm=ehAdm(u);$('adm-btn').hidden=!isAdm;vdMuda();rCloud();rConta();if(!u.isAnonymous&&!gBusy){if(!clLs('cig-dono')&&!isPainel())clLs('cig-dono',u.uid);else if(dnPend()){clearTimeout(dnConf.t);dnConf.t=setTimeout(dnConf,900)}}gateEval();if(MOD&&MOD.uid&&MOD.uid!==u.uid&&!isAdm){MOD=null;try{localStorage.removeItem(MOD_C)}catch(e){}modUi()}if(isAdm){modUi();msgBadge()}else{mgRows=[];nvBadge();sgFetch(true);modFetch(true)}
     memIni=null;try{const ms=await wt(F.getDoc(F.doc(F.fs,'members',u.uid)),8000);if(ms)memIni=ms.exists()?(ms.data().inicio||Date.now()):Date.now()}catch(e){}
     pushMem();if($('v-adm').classList.contains('on'))loadAdm();if(!u.isAnonymous){avSync();ntFetch();muFetch()}pgDepois(2500);setTimeout(poSync,4000);
     if(!u.isAnonymous){clearTimeout(clAutoAsk.t);clAutoAsk.t=setTimeout(clAutoAsk,4000);if(clOn())setTimeout(clVai,1200)}
@@ -1781,7 +1781,7 @@ async function clAutoAsk(){const u=clUser();if(!u||isAdm||clOn()||dnPend())retur
   try{localStorage.setItem('cig-cloud-ask','1')}catch(e){}
   clConsent(async()=>{let rest='erro';try{rest=await clRestore(u,'auto')}catch(e){}clSet(true);if(rest==='erro'){clFail=true;rCloud();setTimeout(clConfere,30000);return toast('Não foi possível conferir o backup da sua conta agora. O app tenta de novo sozinho.')}const ok=await clPush();rCloud();if(ok&&rest!==true)toast('Tudo o que você já fez está salvo na sua conta')})}
 async function admLogin(){const F=FB();if(!F)return toast('Sem conexão com o servidor. Tente de novo.');try{await F.signInWithPopup(F.auth,new F.GoogleAuthProvider())}catch(e){toast('Não foi possível entrar com o Google.')}}
-async function admSair(){const F=FB();if(!F)return;try{await F.signOut(F.auth)}catch(e){}isAdm=false;$('adm-btn').hidden=true;fbTried=false;loadAdm()}
+async function admSair(){const F=FB();if(!F)return;try{await F.signOut(F.auth)}catch(e){}isAdm=false;$('adm-btn').hidden=true;vdMuda();fbTried=false;loadAdm()}
 let admM=null;
 function admMes(){const sel=$('ad-m');if(!sel.options.length){MESES.forEach((n,i)=>{const o=document.createElement('option');o.value=i+1;o.textContent=n+' de 2027';sel.appendChild(o)});const d=now0();sel.value=d.getFullYear()===2027?d.getMonth()+1:1;sel.onchange=()=>{admM=+sel.value;rAdm()}}admM=+sel.value;return admM}
 const pct=(a,b)=>b?Math.round(a/b*100):0;
@@ -2131,7 +2131,7 @@ async function dnConf(){clearTimeout(dnConf.t);if(dnSai||dnP||gBusy||!dnPend())r
 function dnSegue(u){clSet(true);clPendSet(true);rCloud();pushMem();avSync();pgDepois(4000);setTimeout(clConfere,1200)}
 /* sair da conta: manda antes o que falta para o backup (até 6 s) */
 async function ctSai(){const F=FB();try{if(clOn()&&!dnPend()&&clLs('cig-cloud-suj')!=='0'&&navigator.onLine!==false){clearTimeout(clT);toast('Saindo…');await wt(clPush(),6000)}if(await ftDeve()){toast('Saindo…');await wt(ftSinc(true),8000)}}catch(e){}
-  try{if(F)await F.signOut(F.auth)}catch(e){}isAdm=false;$('adm-btn').hidden=true;fbTried=false;try{localStorage.removeItem('cig-acc')}catch(e){}show('hoje');gateShow()}
+  try{if(F)await F.signOut(F.auth)}catch(e){}isAdm=false;$('adm-btn').hidden=true;vdMuda();fbTried=false;try{localStorage.removeItem('cig-acc')}catch(e){}show('hoje');gateShow()}
 /* ---------- backup automático (Google) ---------- */
 const clOn=()=>{try{return localStorage.getItem('cig-cloud')==='1'}catch(e){return false}};
 const clSet=v=>{try{if(v){localStorage.setItem('cig-cloud','1');localStorage.removeItem('cig-cloud-no')}else localStorage.removeItem('cig-cloud')}catch(e){}};
@@ -6849,7 +6849,7 @@ $('o-list').addEventListener('click',e=>{const b=e.target.closest('button');if(!
 /* ---------- modo de teste e cópia de segurança ---------- */
 {let tx=false;try{tx=localStorage.getItem('cig-testb-x')==='1'}catch(e){}$('h-test').hidden=TI>=0||tx;$('h-test-x').onclick=()=>{$('h-test').hidden=true;try{localStorage.setItem('cig-testb-x','1')}catch(e){}}}
 /* ---------- atualização automática ---------- */
-const APP_V='20261227003849';
+const APP_V='20261227022606';
 const appOcup=()=>$('modal').classList.contains('on')||!!document.querySelector('.modal.on,.sheet.on,#tour.on')||MF.on||/INPUT|TEXTAREA/.test((document.activeElement||{}).tagName||'')||[...document.querySelectorAll('textarea')].some(t=>t.offsetParent&&t.value.trim());
 async function checkUpd(){
   if(APP_V==='dev'||!/^https?:/.test(location.protocol))return;
@@ -6962,16 +6962,24 @@ const anClose=()=>$('an').classList.remove('on');
 $('an-x').onclick=anClose;$('an').addEventListener('click',e=>{if(e.target.id==='an')anClose()});
 setTimeout(anuncio,2500);
 /* ---------- palavra da semana (vídeo) ---------- */
-const PALAVRAS=[];
+/* capa: true quando a imagem já traz o tema e o nome (tools/capas); mini é a imagem pequena das listas, sem texto */
+const PALAVRAS=[
+  {id:'pal-2027-01-01',src:'videos/pal-2027-01-01.mp4',poster:'videos/pal-2027-01-01.jpg',mini:'videos/pal-2027-01-01-m.jpg',capa:true,titulo:'Palavra da semana',sub:'Deus nos fez para dominar, e não para sermos dominados',de:'2027-01-01T00:00:00-03:00',ate:'2027-01-08T00:00:00-03:00',oficial:true}
+];
+/* prévia (26/12/2026, pedido do Roger): vídeo que ainda não entrou aparece só na conta do administrador, com o aviso da data; ali não conta visualização, XP nem assistido */
+const vdPrev=p=>isAdm&&(p.mes?p.mes>rcMesK():Date.now()<Date.parse(p.de));
+const vdDia=d=>`${d.getDate()===1?'1º':d.getDate()} de ${MESES[d.getMonth()].toLowerCase()}`;
+const vdEntra=p=>'Prévia · entra em '+vdDia(new Date(p.mes?p.mes+'-01T00:00:00':Date.parse(p.de)));
+function vdMuda(){if(vdMuda.a===isAdm)return;vdMuda.a=isAdm;try{rPalavra();rRecH();rPfVs();if(curV==='pvl')rPvl();if(curV==='rec')rRec();if(curV==='vsal')rVsal()}catch(e){}}
 let pvAtual=null;
 function rPalavra(){
-  const t=Date.now(),p=PALAVRAS.find(x=>t>=Date.parse(x.de)&&t<Date.parse(x.ate)),el=$('h-pv');
+  const t=Date.now(),p=PALAVRAS.find(x=>t>=Date.parse(x.de)&&t<Date.parse(x.ate))||(isAdm?PALAVRAS.filter(vdPrev).sort((a,b)=>Date.parse(a.de)-Date.parse(b.de))[0]:null),el=$('h-pv');
   if(!p){if(pvAtual){el.innerHTML='';pvAtual=null}el.hidden=true;return}
   let vista=pvVisto(p.id);
-  const mini=vista&&!pvAberto,k=p.id+(mini?':m':':f');if(pvAtual===k)return;pvAtual=k;
+  const mini=vista&&!pvAberto,pr=vdPrev(p),k=p.id+(mini?':m':':f')+(pr?'p':'');if(pvAtual===k)return;pvAtual=k;
   el.classList.toggle('mini',mini);
   if(mini){el.innerHTML=`<button class="pv-mini" id="pv-rever"><span class="pv-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="var(--hot)"/><path d="M10 8l6 4-6 4z" fill="#fff"/></svg></span><span><small>${esc(p.titulo)}</small><b>Você já assistiu</b></span><span class="pv-rv">Rever</span></button><div class="pvso" id="pvso" hidden></div>${p.oficial?'<button class="pv-all" type="button" data-pvall="1">Todos os vídeos da Palavra da semana<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>':''}`;el.hidden=false;pvSoLoad(p.id);return}
-  el.innerHTML=`<div class="pv-hd"><span><b>${esc(p.titulo)}</b><small>${esc(p.sub)}</small></span>${p.oficial?pvSvBtn(p.id):''}</div><div class="pv-v"><video playsinline preload="metadata" poster="${esc(p.poster)}" src="${esc(p.src)}"></video><button class="pv-pl" type="button" id="pv-pl" aria-label="Assistir ${esc(p.sub)}"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.2v13.6a.8.8 0 0 0 1.2.7l11-6.8a.8.8 0 0 0 0-1.4l-11-6.8A.8.8 0 0 0 8 5.2z"/></svg></i><em id="pv-du"></em></button></div><div class="pvso" id="pvso" hidden></div>${p.oficial?'<button class="pv-all" type="button" data-pvall="1">Todos os vídeos da Palavra da semana<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>':''}`;
+  el.innerHTML=`<div class="pv-hd"><span><b>${esc(p.titulo)}</b><small>${esc(pr?vdEntra(p):p.capa?pvSemana(p):p.sub)}</small></span>${p.oficial?pvSvBtn(p.id):''}</div><div class="pv-v"><video playsinline preload="metadata" poster="${esc(p.poster)}" src="${esc(p.src)}"></video><button class="pv-pl" type="button" id="pv-pl" aria-label="Assistir ${esc(p.sub)}"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.2v13.6a.8.8 0 0 0 1.2.7l11-6.8a.8.8 0 0 0 0-1.4l-11-6.8A.8.8 0 0 0 8 5.2z"/></svg></i><em id="pv-du"></em></button></div><div class="pvso" id="pvso" hidden></div>${p.oficial?'<button class="pv-all" type="button" data-pvall="1">Todos os vídeos da Palavra da semana<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>':''}`;
   el.hidden=false;pvSoLoad(p.id);
   const v=el.querySelector('video');pvTrack(v,p);
   const pl=$('pv-pl'),du=()=>{const d=Math.round(v.duration||0);if(d&&$('pv-du'))$('pv-du').textContent=`${Math.floor(d/60)}:${pad(d%60)}`};v.addEventListener('loadedmetadata',du);if(v.duration)du();
@@ -6984,29 +6992,29 @@ let pvAberto=false;
    Salvar é só marcar (S.pvSalvos, no aparelho e no backup); nada vai ao Firestore. */
 let pvlF='todos';
 const SV_IC='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h12a1 1 0 0 1 1 1V21l-7-4.5L5 21V4.5a1 1 0 0 1 1-1z"/></svg>';
-const pvlTodos=()=>{const t=Date.now();return PALAVRAS.filter(p=>p.oficial&&t>=Date.parse(p.de)).sort((a,b)=>Date.parse(b.de)-Date.parse(a.de))};
+const pvlTodos=()=>{const t=Date.now();return PALAVRAS.filter(p=>p.oficial&&(isAdm||t>=Date.parse(p.de))).sort((a,b)=>Date.parse(b.de)-Date.parse(a.de))};
 const pvSalvos=()=>{const ok=new Set(pvlTodos().map(p=>p.id));return (S.pvSalvos||[]).filter(id=>ok.has(id))};
 const pvEhSalvo=id=>(S.pvSalvos||[]).includes(id);
 const pvAgora=p=>{const t=Date.now();return t>=Date.parse(p.de)&&t<Date.parse(p.ate)};
 /* assistido: no aparelho ou no backup (S.pv), para não voltar depois de reinstalar o app (20/12/2026) */
 const pvVisto=id=>{if((S.pv||[]).some(x=>x.id===id))return true;try{return localStorage.getItem('cig-pv-'+id)==='1'}catch(e){return false}};
-function pvSemana(p){const d=new Date(Date.parse(p.de));return `Semana de ${d.getDate()} de ${MESES[d.getMonth()].toLowerCase()}`}
+function pvSemana(p){const d=new Date(Date.parse(p.de));return `Semana de ${vdDia(d)}`}
 function pvSalvar(id){const s=pvEhSalvo(id);S.pvSalvos=s?(S.pvSalvos||[]).filter(x=>x!==id):[...(S.pvSalvos||[]),id];save('progress',100);
   toast(s?'Vídeo removido dos salvos':'Vídeo salvo. Ele fica em Perfil › Vídeos salvos.');document.querySelectorAll(`[data-pvsv="${CSS.escape(id)}"]`).forEach(b=>{b.classList.toggle('on',!s);b.setAttribute('aria-pressed',String(!s));const l=b.querySelector('em');if(l)l.textContent=s?'Salvar':'Salvo'});
   if(curV==='pvl')rPvl();if(curV==='vsal')rVsal();rPfVs()}
 const pvSvBtn=(id,txt)=>`<button class="pv-sv${pvEhSalvo(id)?' on':''}" type="button" data-pvsv="${esc(id)}" aria-pressed="${pvEhSalvo(id)}" aria-label="Salvar vídeo">${SV_IC}${txt?`<em>${pvEhSalvo(id)?'Salvo':'Salvar'}</em>`:''}</button>`;
 function rPvl(){const T=pvlTodos(),sv=pvSalvos(),L=pvlF==='salvos'?T.filter(p=>sv.includes(p.id)):T;
   document.querySelectorAll('#pvl-f button').forEach(b=>b.classList.toggle('on',b.dataset.pf===pvlF));$('pvl-n').textContent=sv.length?` · ${sv.length}`:'';
-  const H=T.find(pvAgora),nv=T.filter(p=>pvVisto(p.id)).length;$('pvl-f').hidden=!T.length;
-  $('tv-h').innerHTML=!T.length||pvlF!=='todos'?'':(H?`<article class="card tv-h"><button class="tv-c" type="button" data-pvp="${esc(H.id)}" aria-label="Assistir ${esc(H.sub)}"><img src="${esc(H.poster)}" alt=""><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.200v13.600a.8.8 0 0 0 1.200.7l11-6.800a.8.8 0 0 0 0-1.400l-11-6.800A.8.8 0 0 0 8 5.200z"/></svg></i></button><div class="tv-i"><span><small>${pvVisto(H.id)?'Assistido':'Esta semana'} · ${esc(pvSemana(H).replace('Semana de ',''))}</small><b>${esc(H.sub)}</b></span>${pvSvBtn(H.id)}</div></article>`:'')+`<div class="card tv-p">${anelSVG(Math.round(nv/T.length*100),nv)}<span><b>${nv} de ${T.length} ${T.length===1?'vídeo assistido':'vídeos assistidos'}</b><small>${nv===T.length?'Você está em dia.':'Cada vídeo assistido vale 5 XP.'}</small></span></div>`;
+  const H=T.find(pvAgora)||T.filter(vdPrev).pop(),nv=T.filter(p=>pvVisto(p.id)).length;$('pvl-f').hidden=!T.length;
+  $('tv-h').innerHTML=!T.length||pvlF!=='todos'?'':(H?`<article class="card tv-h"><button class="tv-c" type="button" data-pvp="${esc(H.id)}" aria-label="Assistir ${esc(H.sub)}"><img src="${esc(H.poster)}" alt=""><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.200v13.600a.8.8 0 0 0 1.200.7l11-6.800a.8.8 0 0 0 0-1.400l-11-6.800A.8.8 0 0 0 8 5.200z"/></svg></i></button><div class="tv-i"><span><small>${vdPrev(H)?esc(vdEntra(H)):`${pvVisto(H.id)?'Assistido':'Esta semana'} · ${esc(pvSemana(H).replace('Semana de ',''))}`}</small><b>${esc(H.sub)}</b></span>${pvSvBtn(H.id)}</div></article>`:'')+`<div class="card tv-p">${anelSVG(Math.round(nv/T.length*100),nv)}<span><b>${nv} de ${T.length} ${T.length===1?'vídeo assistido':'vídeos assistidos'}</b><small>${nv===T.length?'Você está em dia.':'Cada vídeo assistido vale 5 XP.'}</small></span></div>`;
   $('pvl-l').innerHTML=!T.length?`<div class="card pvl-vz"><svg class="pvl-vi" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="M10 9.2v5.6l4.8-2.8z" fill="#ff5a3c"/></svg><h3>${todayS<'2027-01-01'?'O primeiro vídeo chega em 1º de janeiro':'O primeiro vídeo chega em breve'}</h3><p>Toda semana um vídeo novo da Palavra da semana entra aqui. Você pode assistir de novo quando quiser e salvar os seus favoritos.</p></div>`
    :!L.length?`<div class="card pvl-vz"><h3>Nenhum vídeo salvo</h3><p>Toque no marcador de um vídeo para salvá-lo. Os vídeos salvos aparecem aqui e em Perfil › Vídeos salvos.</p></div>`
-   :(()=>{const hero=pvlF==='todos'?L.find(pvAgora):null,R=L.filter(p=>p!==hero);let h='',mes='';
+   :(()=>{const hero=pvlF==='todos'?H:null,R=L.filter(p=>p!==hero);let h='',mes='';
      R.forEach(p=>{const d=new Date(Date.parse(p.de)),m=MESES[d.getMonth()]+(d.getFullYear()===2027?'':' de '+d.getFullYear()),v=pvVisto(p.id);if(m!==mes){h+=(mes?'</div>':'')+`<h3 class="ph-h">${esc(m)}</h3><div class="card tv-b">`;mes=m}
-       h+=`<div class="tv-r"><button class="tv-t" type="button" data-pvp="${esc(p.id)}" aria-label="Assistir ${esc(p.sub)}"><img src="${esc(p.poster)}" alt="" loading="lazy">${v?'<i class="ok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i>':'<i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.200v13.600a.8.8 0 0 0 1.200.7l11-6.800a.8.8 0 0 0 0-1.400l-11-6.800A.8.8 0 0 0 8 5.200z"/></svg></i>'}</button><button class="tv-x" type="button" data-pvp="${esc(p.id)}"><b>${esc(p.sub)}</b><small>${esc(pvSemana(p).replace('Semana de ',''))}${v?' · Assistido':''}</small></button>${pvSvBtn(p.id)}</div>`});
+       h+=`<div class="tv-r"><button class="tv-t" type="button" data-pvp="${esc(p.id)}" aria-label="Assistir ${esc(p.sub)}"><img src="${esc(p.mini||p.poster)}" alt="" loading="lazy">${v?'<i class="ok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i>':'<i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.200v13.600a.8.8 0 0 0 1.200.7l11-6.800a.8.8 0 0 0 0-1.400l-11-6.800A.8.8 0 0 0 8 5.200z"/></svg></i>'}</button><button class="tv-x" type="button" data-pvp="${esc(p.id)}"><b>${esc(p.sub)}</b><small>${vdPrev(p)?esc(vdEntra(p)):esc(pvSemana(p).replace('Semana de ',''))+(v?' · Assistido':'')}</small></button>${pvSvBtn(p.id)}</div>`});
      return h+(mes?'</div>':'')})()}
 /* XP do vídeo: só conta o tempo realmente assistido (90%), uma vez por vídeo, na Hoje ou na lista */
-function pvTrack(v,p){let visto=0,ult=null,deu=false;
+function pvTrack(v,p){if(vdPrev(p))return;let visto=0,ult=null,deu=false;
   v.addEventListener('play',()=>pvVista(p.id),{once:true});
   const marca=()=>{try{localStorage.setItem('cig-pv-'+p.id,'1')}catch(e){}
     if(deu)return;deu=true;S.pv=S.pv||[];if(S.pv.some(x=>x.id===p.id))return;
@@ -7014,7 +7022,7 @@ function pvTrack(v,p){let visto=0,ult=null,deu=false;
   v.addEventListener('seeking',()=>{ult=null});
   v.addEventListener('timeupdate',()=>{const c=v.currentTime;if(ult!==null&&!v.seeking){const d=c-ult;if(d>0&&d<1.5)visto+=d}ult=c;if(v.duration&&visto>=v.duration*.9)marca()})}
 function pvPlay(id){const p=PALAVRAS.find(x=>x.id===id);if(!p)return;const b=$('pvp-b');
-  b.innerHTML=`<video controls playsinline preload="metadata" poster="${esc(p.poster)}" src="${esc(p.src)}"></video><small class="pvp-s">${esc(pvSemana(p))}</small><h3>${esc(p.sub)}</h3><div class="pvp-a">${pvSvBtn(p.id,true)}<button class="pv-sv" type="button" data-pvcm="${esc(p.id)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg><em>Comentários</em></button></div>`;
+  b.innerHTML=`<video controls playsinline preload="metadata" poster="${esc(p.poster)}" src="${esc(p.src)}"></video><small class="pvp-s">${esc(vdPrev(p)?vdEntra(p):pvSemana(p))}</small><h3>${esc(p.sub)}</h3><div class="pvp-a">${pvSvBtn(p.id,true)}<button class="pv-sv" type="button" data-pvcm="${esc(p.id)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg><em>Comentários</em></button></div>`;
   const v=b.querySelector('video');pvTrack(v,p);$('pvp-sh').classList.add('on');$('pvp-sh').scrollTop=0;setTimeout(()=>{const r=v.play();if(r&&r.catch)r.catch(()=>{})},80)}
 function pvPlayFecha(){const v=$('pvp-b').querySelector('video');if(v)v.pause();$('pvp-sh').classList.remove('on');$('pvp-b').innerHTML='';if(curV==='pvl')rPvl();if(curV==='vsal')rVsal()}
 function rPfVs(){const b=$('pf-vs');if(!b)return;const n=pvSalvos().length+(()=>{try{return rcSalvos().length}catch(e){return 0}})();$('pf-vs-n').textContent=n?`${n} ${n===1?'vídeo salvo':'vídeos salvos'}`:'Nenhum vídeo salvo ainda'}
@@ -7224,14 +7232,16 @@ rPalavra();setInterval(rPalavra,60000);
    todos ficam em Meus livros › Recomendações, um por mês, do mais novo para o mais antigo.
    Para incluir: {id, mes:'AAAA-MM', src:'videos/rec-AAAA-MM.mp4', poster:'videos/rec-AAAA-MM.jpg', sub (opcional)}.
    Só no aparelho (cig-rc-<id> = assistido); nada vai ao Firestore. */
-const RECS=[];
+const RECS=[
+  {id:'rec-2027-01',mes:'2027-01',src:'videos/rec-2027-01.mp4',poster:'videos/rec-2027-01.jpg',mini:'videos/rec-2027-01-m.jpg',sub:'Óleo Fresco, Fogo Santo, Vinho Novo · O Líder Acolhedor'}
+];
 const RC_PLAY='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>',RC_BK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg>';
 const rcMesK=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')};
 const rcNome=m=>{const [a,b]=m.split('-');return `${MESES[+b-1]} de ${a}`};
-const rcLista=()=>{const k=rcMesK();return RECS.filter(r=>r.mes<=k).sort((a,b)=>b.mes.localeCompare(a.mes))};
+const rcLista=()=>{const k=rcMesK();return RECS.filter(r=>isAdm||r.mes<=k).sort((a,b)=>b.mes.localeCompare(a.mes))};
 const rcVisto=id=>{if((S.rcVis||[]).includes(id))return true;try{return localStorage.getItem('cig-rc-'+id)==='1'}catch(e){return false}};
 const rcSub=r=>r.sub||`Indicações de leitura de ${MESES[+r.mes.split('-')[1]-1].toLowerCase()}`;
-const rcImg=r=>r.poster?`<img src="${esc(r.poster)}" alt="" loading="lazy">`:`<span class="rc-ph">${RC_BK}</span>`;
+const rcImg=(r,mini)=>r.poster?`<img src="${esc(mini&&r.mini||r.poster)}" alt="" loading="lazy">`:`<span class="rc-ph">${RC_BK}</span>`;
 let rcHk=null,rcCur=null;
 const vidAch=id=>PALAVRAS.find(x=>x.id===id)||RECS.find(x=>x.id===id);
 const vidEhRec=id=>RECS.some(x=>x.id===id);
@@ -7249,25 +7259,25 @@ let vsF=null;
 function rVsal(){const P=pvlTodos().filter(p=>pvSalvos().includes(p.id)),R=rcLista().filter(r=>rcSalvos().includes(r.id));
   if(!vsF)vsF=!P.length&&R.length?'rc':'pv';
   const nq=n=>n?`${n} ${n===1?'vídeo salvo':'vídeos salvos'}`:'Nenhum salvo';document.querySelectorAll('#vs-f button').forEach(b=>{const on=b.dataset.vs===vsF;b.classList.toggle('on',on);b.setAttribute('aria-selected',on)});$('vs-n1').textContent=nq(P.length);$('vs-n2').textContent=nq(R.length);
-  const pRow=p=>`<div class="tv-r"><button class="tv-t" type="button" data-pvp="${esc(p.id)}" aria-label="Assistir ${esc(p.sub)}"><img src="${esc(p.poster)}" alt="" loading="lazy"><i${pvVisto(p.id)?' class="ok"':''}>${pvVisto(p.id)?'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>':RC_PLAY}</i></button><button class="tv-x" type="button" data-pvp="${esc(p.id)}"><b>${esc(p.sub)}</b><small>${esc(pvSemana(p).replace('Semana de ',''))}${pvVisto(p.id)?' · Assistido':''}</small></button>${pvSvBtn(p.id)}</div>`;
+  const pRow=p=>`<div class="tv-r"><button class="tv-t" type="button" data-pvp="${esc(p.id)}" aria-label="Assistir ${esc(p.sub)}"><img src="${esc(p.mini||p.poster)}" alt="" loading="lazy"><i${pvVisto(p.id)?' class="ok"':''}>${pvVisto(p.id)?'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>':RC_PLAY}</i></button><button class="tv-x" type="button" data-pvp="${esc(p.id)}"><b>${esc(p.sub)}</b><small>${esc(pvSemana(p).replace('Semana de ',''))}${pvVisto(p.id)?' · Assistido':''}</small></button>${pvSvBtn(p.id)}</div>`;
   const ehR=vsF==='rc',L=ehR?R:P;
   $('vs-l').innerHTML=L.length?`<div class="card tv-b${ehR?' rc-it':''}">${ehR?R.map(rcLin).join(''):P.map(pRow).join('')}</div>`
    :`<div class="card pvl-vz"><svg class="pvl-vi" viewBox="0 0 24 24" aria-hidden="true"${ehR?' style="fill:var(--bkt);stroke:var(--bk)"':''}><path d="M6 3.5h12a1 1 0 0 1 1 1V21l-7-4.5L5 21V4.5a1 1 0 0 1 1-1z"/></svg><h3>${ehR?'Nenhuma recomendação salva':'Nenhum vídeo da Palavra salvo'}</h3><p>${ehR?'Em Meus livros › Recomendações, toque no marcador de um vídeo para salvá-lo aqui.':'Na Palavra da semana, toque no marcador de um vídeo para salvá-lo aqui.'}</p></div>`}
 document.addEventListener('click',e=>{const b=e.target.closest('#vs-f [data-vs]');if(b){vsF=b.dataset.vs;rVsal()}});
-function rRecH(){const el=$('h-rc');if(!el)return;const r=RECS.find(x=>x.mes===rcMesK());
-  const k=r?r.id+(rcVisto(r.id)?':v':''):'';if(k===rcHk)return;rcHk=k;
+function rRecH(){const el=$('h-rc');if(!el)return;const r=RECS.find(x=>x.mes===rcMesK())||(isAdm?RECS.filter(vdPrev).sort((a,b)=>a.mes.localeCompare(b.mes))[0]:null);
+  const k=r?r.id+(rcVisto(r.id)?':v':'')+(vdPrev(r)?':p':''):'';if(k===rcHk)return;rcHk=k;
   if(!r){el.hidden=true;el.innerHTML='';return}
-  el.innerHTML=`<svg class="rc-dec" viewBox="0 0 92 72" aria-hidden="true"><g fill="#fff"><rect x="4" y="14" width="14" height="58" rx="2"/><rect x="21" y="4" width="12" height="68" rx="2"/><rect x="36" y="20" width="16" height="52" rx="2"/><rect x="58" y="10" width="13" height="62" rx="2" transform="rotate(12 64 72)"/></g></svg><button class="rc-h" type="button" data-rcp="${esc(r.id)}" aria-label="Assistir às recomendações de livros de ${esc(rcNome(r.mes))}"><span class="rc-t">${rcImg(r)}<i>${RC_PLAY}</i></span><span class="rc-x"><small><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg> Livros do mês</small><b>Recomendações de livros para leitura</b><span>${esc(rcNome(r.mes))} · ${rcVisto(r.id)?'<em>Assistido</em>':'até 1 minuto'}</span></span><span class="rc-gt"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span></button>`;el.hidden=false}
-const rcLin=r=>`<div class="tv-r"><button class="tv-t" type="button" data-rcp="${esc(r.id)}" aria-label="Assistir ${esc(rcSub(r))}">${rcImg(r)}<i${rcVisto(r.id)?' class="ok"':''}>${rcVisto(r.id)?'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>':RC_PLAY}</i></button><button class="tv-x" type="button" data-rcp="${esc(r.id)}"><b>${esc(rcSub(r))}</b><small>${esc(MESES[+r.mes.split('-')[1]-1])}${rcVisto(r.id)?' · Assistido':''}</small></button>${rcSvBtn(r.id)}</div>`;
+  el.innerHTML=`<svg class="rc-dec" viewBox="0 0 92 72" aria-hidden="true"><g fill="#fff"><rect x="4" y="14" width="14" height="58" rx="2"/><rect x="21" y="4" width="12" height="68" rx="2"/><rect x="36" y="20" width="16" height="52" rx="2"/><rect x="58" y="10" width="13" height="62" rx="2" transform="rotate(12 64 72)"/></g></svg><button class="rc-h" type="button" data-rcp="${esc(r.id)}" aria-label="Assistir às recomendações de livros de ${esc(rcNome(r.mes))}"><span class="rc-t">${rcImg(r,1)}<i>${RC_PLAY}</i></span><span class="rc-x"><small><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg> Livros do mês</small><b>Recomendações de livros para leitura</b><span>${vdPrev(r)?esc(vdEntra(r)):`${esc(rcNome(r.mes))} · ${rcVisto(r.id)?'<em>Assistido</em>':'até 1 minuto'}`}</span></span><span class="rc-gt"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span></button>`;el.hidden=false}
+const rcLin=r=>`<div class="tv-r"><button class="tv-t" type="button" data-rcp="${esc(r.id)}" aria-label="Assistir ${esc(rcSub(r))}">${rcImg(r,1)}<i${rcVisto(r.id)?' class="ok"':''}>${rcVisto(r.id)?'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>':RC_PLAY}</i></button><button class="tv-x" type="button" data-rcp="${esc(r.id)}"><b>${esc(rcSub(r))}</b><small>${vdPrev(r)?esc(vdEntra(r)):esc(MESES[+r.mes.split('-')[1]-1])+(rcVisto(r.id)?' · Assistido':'')}</small></button>${rcSvBtn(r.id)}</div>`;
 function rRec(){const L=rcLista(),k=rcMesK();
   if(!L.length){$('rc-l').innerHTML=`<section class="rv-h"><small>Livros do mês</small><h3>${todayS<'2027-01-01'?'A primeira recomendação chega em 1º de janeiro':'A primeira recomendação chega em breve'}</h3><svg class="rv-d" viewBox="0 0 132 96" aria-hidden="true"><path d="M4 88h124v6H4z" fill="#8a5a35"/><path d="M4 88h124v2H4z" fill="#c99163"/><g><rect x="14" y="30" width="17" height="58" rx="2" fill="#ff5a3c"/><rect x="14" y="38" width="17" height="4" fill="#fff" opacity=".7"/><rect x="33" y="20" width="14" height="68" rx="2" fill="#ffe9b0"/><rect x="33" y="74" width="14" height="4" fill="#b9771c"/><rect x="49" y="36" width="19" height="52" rx="2" fill="#2f6bff"/><rect x="49" y="44" width="19" height="4" fill="#fff" opacity=".7"/><rect x="70" y="26" width="13" height="62" rx="2" fill="#8e4fd0"/><g transform="rotate(14 100 88)"><rect x="88" y="29" width="16" height="59" rx="2" fill="#f7f1e6"/><rect x="88" y="37" width="16" height="4" fill="#c23a2a"/><rect x="88" y="76" width="16" height="4" fill="#c23a2a"/></g></g></svg></section><div class="card rv-i"><p><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.500v5l4.500-2.500z"/></svg><span>Todo mês, um vídeo de até 1 minuto com livros indicados para a sua leitura.</span></p><p><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.500h12a1 1 0 0 1 1 1V21l-7-4.500L5 21V4.500a1 1 0 0 1 1-1z"/></svg><span>Dá para curtir, comentar e salvar. Os meses anteriores continuam aqui.</span></p></div>`;return}
-  const hero=L.find(r=>r.mes===k)||L[0],R=L.filter(r=>r!==hero),v=L.filter(r=>rcVisto(r.id)).length,at=hero.mes===k;
-  $('rc-l').innerHTML=`<article class="card tv-h"><button class="tv-c" type="button" data-rcp="${esc(hero.id)}" aria-label="Assistir ${esc(rcSub(hero))}">${rcImg(hero)}<i>${RC_PLAY}</i></button><div class="tv-i"><span><small>${at?'Este mês · ':''}${esc(rcNome(hero.mes))}${rcVisto(hero.id)?' · Assistido':''}</small><b>${esc(rcSub(hero))}</b></span>${rcSvBtn(hero.id)}</div></article>
-   <div class="card tv-p">${anelSVG(Math.round(v/L.length*100),v)}<span><b>${v} de ${L.length} ${L.length===1?'vídeo assistido':'vídeos assistidos'}</b><small>Todo mês, um vídeo de até 1 minuto.</small></span></div>${R.length?`<h3 class="ph-h">Meses anteriores</h3><div class="card tv-b">${R.map(rcLin).join('')}</div>`:''}`}
+  const hero=L.find(r=>r.mes===k)||L[0],R=L.filter(r=>r!==hero&&!vdPrev(r)),PV=L.filter(r=>r!==hero&&vdPrev(r)),v=L.filter(r=>rcVisto(r.id)).length,at=hero.mes===k;
+  $('rc-l').innerHTML=`<article class="card tv-h"><button class="tv-c" type="button" data-rcp="${esc(hero.id)}" aria-label="Assistir ${esc(rcSub(hero))}">${rcImg(hero)}<i>${RC_PLAY}</i></button><div class="tv-i"><span><small>${vdPrev(hero)?esc(vdEntra(hero)):`${at?'Este mês · ':''}${esc(rcNome(hero.mes))}${rcVisto(hero.id)?' · Assistido':''}`}</small><b>${esc(rcSub(hero))}</b></span>${rcSvBtn(hero.id)}</div></article>
+   <div class="card tv-p">${anelSVG(Math.round(v/L.length*100),v)}<span><b>${v} de ${L.length} ${L.length===1?'vídeo assistido':'vídeos assistidos'}</b><small>Todo mês, um vídeo de até 1 minuto.</small></span></div>${PV.length?`<h3 class="ph-h">Prévia</h3><div class="card tv-b">${PV.map(rcLin).join('')}</div>`:''}${R.length?`<h3 class="ph-h">Meses anteriores</h3><div class="card tv-b">${R.map(rcLin).join('')}</div>`:''}`}
 function rcPlay(id){const r=RECS.find(x=>x.id===id);if(!r)return;const b=$('rcp-b');
-  b.innerHTML=`<video controls playsinline preload="metadata"${r.poster?` poster="${esc(r.poster)}"`:''} src="${esc(r.src)}"></video><small class="pvp-s">${esc(rcNome(r.mes))}</small><h3>${esc(rcSub(r))}</h3><div class="pvp-a" id="rc-sv1">${rcSvBtn(r.id,true)}</div><div class="pvso" id="rcso" hidden></div>${curV==='rec'?'':'<button class="pv-all" type="button" data-rcall="1">Todas as recomendações<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>'}`;
+  b.innerHTML=`<video controls playsinline preload="metadata"${r.poster?` poster="${esc(r.poster)}"`:''} src="${esc(r.src)}"></video><small class="pvp-s">${esc(vdPrev(r)?vdEntra(r):rcNome(r.mes))}</small><h3>${esc(rcSub(r))}</h3><div class="pvp-a" id="rc-sv1">${rcSvBtn(r.id,true)}</div><div class="pvso" id="rcso" hidden></div>${curV==='rec'?'':'<button class="pv-all" type="button" data-rcall="1">Todas as recomendações<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>'}`;
   rcCur=r.id;pvSoLoad(r.id,true);setTimeout(()=>{if(rcCur===r.id&&PVS.id!==r.id)pvSoLoad(r.id,true)},2500);
-  const v=b.querySelector('video');v.addEventListener('play',()=>pvVista(r.id),{once:true});const marca=()=>{if(rcVisto(r.id))return;try{localStorage.setItem('cig-rc-'+r.id,'1')}catch(e){}S.rcVis=[...(S.rcVis||[]),r.id];save('progress',100)};
+  const v=b.querySelector('video'),pr=vdPrev(r);if(!pr)v.addEventListener('play',()=>pvVista(r.id),{once:true});const marca=()=>{if(pr||rcVisto(r.id))return;try{localStorage.setItem('cig-rc-'+r.id,'1')}catch(e){}S.rcVis=[...(S.rcVis||[]),r.id];save('progress',100)};
   v.addEventListener('timeupdate',()=>{if(v.duration&&v.currentTime>=v.duration*.9)marca()});v.addEventListener('ended',marca);
   $('rcp-sh').classList.add('on');$('rcp-sh').scrollTop=0;setTimeout(()=>{const p=v.play();if(p&&p.catch)p.catch(()=>{})},80)}
 function rcFecha(){const v=$('rcp-b').querySelector('video');if(v)v.pause();$('rcp-sh').classList.remove('on');$('rcp-b').innerHTML='';rcCur=null;rRecH();if(curV==='rec')rRec();if(curV==='vsal')rVsal();if(pvAtual)pvSoLoad(pvAtual.split(':')[0],true)}
@@ -7366,7 +7376,7 @@ async function gLogin(){
 }
 /* depois de entrar, pelo Google ou pelo e-mail */
 async function gEntra(u,novo){
-    fbUser=u;isAdm=ehAdm(u);$('adm-btn').hidden=!isAdm;accSet(u);
+    fbUser=u;isAdm=ehAdm(u);$('adm-btn').hidden=!isAdm;vdMuda();accSet(u);
     try{localStorage.setItem('cig-cons',String(Date.now()))}catch(e){}
     if(u.displayName){gName=String(u.displayName).trim().replace(/\s+/g,' ');if(!acName)acName=gName.split(' ')[0]}
     /* a mesma conta de volta no mesmo celular (saiu e entrou, ou trocou a senha): a conferência de sempre resolve sem perguntar à toa (26/12/2026) */
@@ -7893,9 +7903,9 @@ body::after{content:"";position:fixed;left:0;right:0;bottom:0;height:calc(84px +
 /* palavra da semana */
 #v-hoje .pv:not(.mini){padding:16px}#v-hoje .pv-hd b{display:block;font:800 19px/1.2 Outfit,sans-serif;letter-spacing:-.01em}#v-hoje .pv-hd small{margin-top:3px;font:400 14.5px/1.3 Outfit,sans-serif;letter-spacing:0;text-transform:none;color:var(--mute)}
 .pv-v{position:relative;margin-top:12px;border-radius:20px;overflow:hidden;isolation:isolate}.pv .pv-v video{border-radius:20px}.pv-v video::-webkit-media-controls-start-playback-button{display:none!important;-webkit-appearance:none}
-.pv-pl{position:absolute;inset:0;width:100%;display:flex;align-items:flex-end;justify-content:space-between;gap:12px;padding:14px;border:0;text-align:left;color:#fff;font:inherit;background:linear-gradient(180deg,rgba(20,8,16,0) 55%,rgba(20,8,16,.5))}
-.pv-pl i{flex:none;display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:#fff;color:var(--hot);box-shadow:0 8px 20px -6px rgba(0,0,0,.5)}.pv-pl i svg{width:26px;height:26px;fill:currentColor;margin-left:2px}
-.pv-pl em{padding:4px 11px;border-radius:999px;background:rgba(20,8,16,.62);font:700 14px Outfit,sans-serif;font-style:normal}.pv-pl em:empty{display:none}
+.pv-pl{position:absolute;inset:0;width:100%;display:flex;align-items:flex-end;justify-content:flex-end;padding:12px;border:0;text-align:left;color:#fff;font:inherit;background:none}
+.pv-pl i{flex:none;display:grid;place-items:center;width:50px;height:50px;border-radius:50%;background:#fff;color:var(--hot);box-shadow:0 8px 20px -6px rgba(0,0,0,.5)}.pv-pl i svg{width:26px;height:26px;fill:currentColor;margin-left:2px}
+.pv-pl em{position:absolute;right:12px;top:12px;padding:4px 11px;border-radius:999px;background:rgba(20,8,16,.62);font:700 14px Outfit,sans-serif;font-style:normal}.pv-pl em:empty{display:none}
 #v-hoje .pv-all{border-radius:999px;background:light-dark(color-mix(in srgb,var(--hot) 9%,#fff),color-mix(in srgb,var(--hot) 20%,#221b27));color:light-dark(#c4361c,#ffb09f)}
 /* versículo do dia: o amarelo do círculo do ícone, sem textura */
 #v-hoje .verse{position:relative;overflow:hidden;padding:22px 22px 20px;background:linear-gradient(155deg,#ffdc72,#ffbe38);color:#2b1c02}
@@ -8100,8 +8110,8 @@ body::after{content:"";position:fixed;left:0;right:0;bottom:0;height:calc(84px +
 /* Palavra da semana */
 #v-pvl .card{border:0;border-radius:26px;box-shadow:var(--sh)}#v-pvl .btn{border-radius:999px}
 .tv-h{padding:0!important;overflow:hidden;margin-bottom:14px!important}
-.tv-c{position:relative;display:block;width:100%;padding:0;border:0;background:#1d1724;cursor:pointer}.tv-c img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;object-position:50% 25%}
-.tv-c i{position:absolute;right:16px;bottom:16px;display:grid;place-items:center;width:62px;height:62px;border-radius:50%;background:var(--hot);box-shadow:0 10px 24px rgba(0,0,0,.35)}.tv-c i svg{width:28px;height:28px;fill:#fff}
+.tv-c{position:relative;display:block;width:100%;padding:0;border:0;background:#1d1724;cursor:pointer}.tv-c img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+.tv-c i{position:absolute;right:13px;bottom:13px;display:grid;place-items:center;width:54px;height:54px;border-radius:50%;background:var(--hot);box-shadow:0 10px 24px rgba(0,0,0,.35)}.tv-c i svg{width:28px;height:28px;fill:#fff}
 .tv-i{display:flex;align-items:center;gap:12px;padding:15px 18px 17px}.tv-i>span{flex:1;min-width:0}.tv-i small{display:block;font-size:14px;color:var(--mute)}.tv-i b{display:block;margin-top:2px;font:800 20px/1.25 Outfit,sans-serif;letter-spacing:-.01em;overflow-wrap:anywhere}
 .tv-p{display:flex;align-items:center;gap:15px;padding:15px 18px!important;margin-bottom:14px!important}.tv-p .anel{width:58px;height:58px}.tv-p .anel>b{font-size:18px}.tv-p>span:last-child b{display:block;font-size:16.5px}.tv-p>span:last-child small{display:block;margin-top:2px;font-size:14px;color:var(--mute)}
 #v-pvl .pvl-seg{margin:0 0 14px}#v-pvl .pvl-seg:has(+#tv-h:empty){margin-bottom:0}#v-pvl .seg{border-radius:999px;border:0;box-shadow:var(--sh)}#v-pvl .seg button{border-radius:999px}
@@ -8281,7 +8291,7 @@ body::after{content:"";position:fixed;left:0;right:0;bottom:0;height:calc(84px +
 @media(max-width:350px){#v-lembrete .lb{padding:12px 14px 18px}.tb-d button{font-size:14px}.tb-h input{font-size:58px}}
 @media(prefers-reduced-motion:reduce){.tb-s{transition:none}}
 /* Recomendações de livros: irmã da Palavra da semana, em verde-biblioteca */
-#v-rec .card{border:0;border-radius:26px;box-shadow:var(--sh)}#v-rec .tv-c i{background:var(--bk)}#v-rec .tv-c .rc-ph{aspect-ratio:16/10}#v-rec .tv-c img,#v-rec .tv-t img{object-position:50% 50%}#v-rec .tv-t i:not(.ok) svg{fill:var(--bk)}
+#v-rec .card{border:0;border-radius:26px;box-shadow:var(--sh)}#v-rec .tv-c i{background:var(--bk)}#v-rec .tv-c .rc-ph{aspect-ratio:16/9}#v-rec .tv-c img,#v-rec .tv-t img{object-position:50% 50%}#v-rec .tv-t i:not(.ok) svg{fill:var(--bk)}
 #v-rec .anel .b{stroke:light-dark(#167a68,#4fc9b0)}
 #v-rec .tv-r .pv-sv,#v-rec .tv-i .pv-sv{width:44px;height:44px;border:0;background:color-mix(in srgb,var(--ink) 6%,transparent)}#v-rec .tv-r .pv-sv.on,#v-rec .tv-i .pv-sv.on{background:var(--bkt)}
 .rv-h{position:relative;isolation:isolate;overflow:hidden;border-radius:28px;padding:20px 20px 108px;color:#fff;background:linear-gradient(165deg,#24917e,#0f5548);box-shadow:0 20px 34px -22px rgba(8,70,60,.95)}.rv-h::before{content:"";position:absolute;z-index:-1;right:-40px;top:-50px;width:132px;height:132px;border-radius:50%;background:#ffc83a}

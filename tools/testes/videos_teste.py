@@ -1,5 +1,5 @@
-"""Vídeos de mentira para os testes: o app só recebe os oficiais em janeiro de 2027. VIDEO=0 testa o app como está publicado."""
-import os,subprocess
+"""Vídeos de mentira para os testes: ficam no lugar dos oficiais. VIDEO=0 testa o app como está publicado."""
+import os,re,subprocess
 AQUI=os.path.dirname(os.path.abspath(__file__))
 VIDEO=os.environ.get('VIDEO','1')!='0'
 ARQ='videos/palavra-2026-12-14'
@@ -8,8 +8,11 @@ def _item(i,de,ate,oficial):
 PALAVRAS='const PALAVRAS=['+','.join([_item('palavra-2026-12-14','2026-12-14','2027-01-01',False),_item('pv-2027-07-05','2027-07-05','2027-07-12',True),_item('pv-2027-07-12','2027-07-12','2027-07-19',True)])+'];'
 RECS='const RECS=['+','.join("{id:'rec-%s',mes:'%s',src:'%s.mp4',poster:'%s.jpg'}"%(m,m,ARQ,ARQ) for m in('2027-06','2027-07'))+'];'
 def poe(t):
-    """põe os vídeos de mentira nas listas vazias do index.html"""
-    return t.replace('const PALAVRAS=[];',PALAVRAS,1).replace('const RECS=[];',RECS,1) if VIDEO else t
+    """troca os vídeos do index.html pelos de mentira"""
+    if not VIDEO:return t
+    for n,v in(('PALAVRAS',PALAVRAS),('RECS',RECS)):
+        t,k=re.subn(r'const '+n+r'=\[[\s\S]*?\];',lambda m:v,t,count=1);assert k==1,n
+    return t
 def arquivo(u):
     """caminho do vídeo ou do pôster pedido pelo app, ou None"""
     if not VIDEO or '/'+ARQ+'.' not in u:return None
