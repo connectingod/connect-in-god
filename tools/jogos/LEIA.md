@@ -13,11 +13,22 @@ Versão colorida, usada com a área aberta (`jogos/controle-cor.webp`, 27/12/202
 
 Cada jogo é uma página de `jogos/`, sozinha (HTML, CSS e JS num arquivo), baixada só no toque e aberta em `#jg-sh` por `jgAbre('<nome do arquivo sem .html>')`.
 
-- O app passa `window.CIGJ` à página: `persV` (versão das imagens de `personagens/`), `som()` (interruptor Sons do app), `pronto()` (tira o Abrindo; sem ele, vem o aviso de falha), `fecha()`, `tres(chave)` (personagem em 3D por cima do jogo) e `ler(livro 0 a 65, capítulo)`, que fecha o jogo e abre a leitura. Fora do app, a página só mostra que o jogo não está aberto. Ela define `fim3d()`, chamada ao fechar, para soltar o som.
+- O app passa `window.CIGJ` à página: `persV` (versão das imagens de `personagens/`), `som()` (interruptor Sons do app), `pronto()` (tira o Abrindo; sem ele, vem o aviso de falha), `fecha()`, `tres(chave)` (personagem em 3D por cima do jogo) `ler(livro 0 a 65, capítulo)`, que fecha o jogo e abre a leitura, `fim(tema, pontos)`, chamado uma vez no fim da partida e **antes** de o jogo guardar o recorde (devolve o que mudou no nível, no ranking e nos prêmios), e `abre('pre'|'rk')`, que fecha o jogo e mostra os Prêmios ou o Ranking. Fora do app, a página só mostra que o jogo não está aberto. Ela define `fim3d()`, chamada ao fechar, para soltar o som.
 - O X é do app (`#jg-x`): deixar livre o canto de cima, à direita, 56 px. As margens do iPhone também são do app: dentro da página, `safe-area` vale zero.
-- Progresso em `cig-jogos`, uma chave por jogo (`qse` é o Quem sou eu?), só no aparelho. Antes de abrir a todos: levar para `S` e o backup (`clCobre`), senão some ao reinstalar no iPhone.
+- Progresso em `cig-jogos`, uma chave por jogo (`qse` é o Quem sou eu?) e `cp` para a área, só no aparelho. Quem grava relê antes e muda só a sua chave. Antes de abrir a todos: levar para `S` e o backup (`clCobre`), senão some ao reinstalar no iPhone.
 - Pontos separados do XP. Sem relógio e sem contato entre pessoas.
 - Texto da Bíblia: só Bíblia Livre, com trecho exato. A KJA depende de perguntar à Abba Press.
+
+## Nível, prêmios e ranking (27/12/2026, na prévia)
+
+Código no index.html, de `CP_T` até `cpRk`; estilo no último bloco (`cp-`, `ph-md`, `ph-cp`).
+
+- Total: soma do melhor resultado de cada tema, até 500 por partida em qualquer jogo. Repetir só soma a diferença, se melhorar. Fora do XP.
+- Nível (`cpNv`): 150 pontos para o 2, e cada um pede 50 a mais que o anterior (350, 600, 900, 1.250...). Só número, sem nome nem medalha. Dois temas de um jogo chegam ao 5; oito jogos com dois temas, ao 16.
+- Prêmios: tema completo dá o emblema (`cpEmb`, seis lados) e a moldura da foto (`cpMold`), mostrados no perfil por `cpPerfil`. Na prévia, tema completo é descobrir os sete personagens. A moldura não vai para os comentários.
+- Ranking: melhor resultado de cada tema na semana, de domingo a sábado (`cpSem`, `cp.sem`). Aparece só quem participa (`cp.rk`), com @, nível e pontos; dez primeiros e a linha da pessoa. `CP_EX` são pessoas inventadas.
+- Ver tudo liberado (`cp.ex`): exemplo com os dois temas completos, só na tela; não muda o progresso.
+- Tema novo: entra em `CP_T` (iguais aos personagens de `T`, no jogo), `cpEmb` e `cpMold`.
 
 ## Quem sou eu? (`jogos/quem-sou-eu.html`)
 

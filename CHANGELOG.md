@@ -2,6 +2,18 @@
 
 Registro das mudanças já publicadas, por data. O guia de trabalho fica em `CLAUDE.md`; aqui fica o que já foi feito, para consulta. Cada nova publicação com mudança visível acrescenta uma entrada aqui e um item em `NOVIDADES` no index.html.
 
+## Atualização de 27/12/2026 (Connect Play: nível, prêmios e ranking na prévia), sem mudança no Firestore
+
+- **Pedido do Roger:** ter ranking e pôr já na conta dele o que foi sugerido para a abertura, para ver na prática. Sem item em `NOVIDADES`: só o administrador vê.
+- **Nível:** um só para o Connect Play inteiro, em número simples, com barra e quanto falta. Soma o melhor resultado de cada tema; repetir a partida não soma.
+- **Prêmios:** tema completo dá um emblema, que aparece no perfil, e uma moldura para a foto. Dois de cada, desenhados por nós: Os Patriarcas (tenda e estrelas) e Os Reis de Israel (coroa).
+- **Ranking da semana:** de domingo a sábado, dez primeiros e a linha da pessoa, só com @, nível e pontos. Só aparece quem escolhe participar, e dá para sair. Na prévia, as outras pessoas são inventadas, a tela avisa, e nada sai do celular.
+- **Fim da partida:** mostra o que mudou no nível e no ranking e o prêmio ganho.
+- **Ver tudo liberado:** chave no alto da janela, com um exemplo de tudo ganho, sem mexer no progresso.
+- **Corrigido:** a janela do Connect Play podia ficar vazia na tela se fosse chamada fora da conta do administrador (nenhum botão levava a isso).
+- **Limites:** o progresso continua só no aparelho. O ranking de verdade pede regras novas no Firestore, e pontos calculados no celular podem ser burlados.
+- **Testado:** `tools/testes/jogos.py`, ampliado (contas do nível, semana, prêmios, ranking, exemplo, perfil, dado estragado, quem não é administrador), em cinco tamanhos de tela, claro e escuro; leitura de tela com axe-core; `video_previa.py`. Os testes gerais não foram repetidos.
+
 ## Atualização de 27/12/2026 (Connect Play: prévia e primeiro jogo), sem mudança no Firestore
 
 - **Pedido do Roger:** ver um jogo pronto e a janela do Connect Play, só na conta dele. Sem item em `NOVIDADES`: os outros usuários continuam com o cartão em preto e branco e o cadeado.

@@ -85,7 +85,12 @@ h1,h2,h3,p{margin:0}
 .fi .m{padding-top:20px}.fi .c{text-align:center}.fi h1{padding:0 50px;font:800 30px/1.05 var(--o);letter-spacing:-.03em;text-wrap:balance}.fi h1:focus{outline:0}
 .es{display:flex;justify-content:center;gap:8px;margin:18px 0 4px}.es svg{width:58px;height:58px}.es svg:nth-child(2){width:74px;height:74px;margin-top:-14px}.es .on{animation:es .5s cubic-bezier(.2,1.6,.4,1) backwards}.es svg:nth-child(2){animation-delay:.18s}.es svg:nth-child(3){animation-delay:.36s}@keyframes es{0%{opacity:0;transform:scale(.3) rotate(-30deg)}}
 .to{font:800 62px/1 var(--o);letter-spacing:-.045em;color:var(--sun);font-variant-numeric:tabular-nums}.to+p{margin-top:2px;font-size:17px;color:var(--mute)}
-.li{margin:20px 0 0;padding:4px 0;border-radius:26px;background:var(--cx)}
+.nl{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-top:20px;padding:16px;border-radius:26px;background:var(--cx)}.nl>div{flex:1;min-width:0}.nl h2,.pr h2{font:800 20px/1.15 var(--o);letter-spacing:-.015em}.nl p{font-size:15px;line-height:1.35;color:var(--mute)}
+.nl .k{flex:none;display:grid;place-items:center;width:62px;height:62px;border-radius:50%;background:radial-gradient(circle at 36% 26%,#ffeeb0,var(--sun) 46%,#f59b1c);box-shadow:inset 0 -4px 0 rgba(165,72,0,.32),0 2px 6px rgba(0,0,0,.4);color:var(--uva);font:800 28px/1 var(--o)}.nl .sb{animation:es .7s .4s cubic-bezier(.2,1.6,.4,1) backwards}
+.br{display:block;height:10px;margin:8px 0 6px;border-radius:9px;background:rgba(255,255,255,.16);overflow:hidden}.br u{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,var(--sun),#ff7a2f);transition:width 1s cubic-bezier(.2,.8,.3,1)}
+.rk{display:flex;align-items:center;justify-content:space-between;gap:10px;flex:1 0 100%;min-height:48px;padding:6px 16px;border-radius:16px;background:rgba(255,255,255,.1);font:600 16px/1.2 var(--o);text-align:left}.rk svg{flex:none;width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.pr{display:grid;grid-template-columns:104px minmax(0,1fr);align-items:center;gap:6px 16px;margin-top:12px;padding:18px;border-radius:26px;background:linear-gradient(135deg,#6a274f,#43204a)}.pr>svg{width:104px;height:auto;animation:es .8s .5s cubic-bezier(.2,1.6,.4,1) backwards}.pr small{font:600 14.5px/1.2 var(--o);color:var(--sun)}.pr h2{font-size:23px}.pr p{margin-top:4px;font-size:15.5px;line-height:1.35}.pr .b{grid-column:1/-1;margin-top:10px;min-height:50px;font-size:17px}
+.li{margin:12px 0 0;padding:4px 0;border-radius:26px;background:var(--cx)}
 .li>div{display:flex;align-items:center;gap:12px;padding:10px 14px}.li>div+div{border-top:1px solid rgba(255,255,255,.09)}
 .li .f{position:relative;flex:none;width:54px;height:54px;border-radius:16px;overflow:hidden;background:var(--c)}.li .f img{position:absolute;left:3%;bottom:-6%;width:94%;height:auto}
 .li .n{flex:1;min-width:0}.li b{display:block;font:700 18px/1.15 var(--o)}.li small{font-size:14px;color:var(--mute)}
@@ -145,11 +150,12 @@ const img=(k,m)=>`../personagens/${m?'m/':''}${k}.webp?v=${A?A.persV:''}`;
 const ref=r=>{const i=r.indexOf(' ');return LV[r.slice(0,i)][1]+' '+r.slice(i+1)};
 const cap=r=>{const i=r.indexOf(' ');return [LV[r.slice(0,i)][0],parseInt(r.slice(i+1),10)]};
 const diz=t=>{$('vz').textContent='';setTimeout(()=>{$('vz').textContent=t},60)};
-let G=(()=>{try{return JSON.parse(localStorage.getItem(CH))||{}}catch(e){return {}}})();
+let G=(()=>{try{const g=JSON.parse(localStorage.getItem(CH));return g&&typeof g==='object'&&!Array.isArray(g)?g:{}}catch(e){return {}}})();
 G.qse=Object.assign({des:[],best:{},n:0,r:null},G.qse);const Q=G.qse;let R=Q.r;
 /* partida guardada por uma versão com outros personagens não abre */
 if(R&&!(T[R.t]&&Array.isArray(R.L)&&R.L.length===TOT&&R.L.every(k=>P[k])&&Array.isArray(R.op)))R=Q.r=null;
-const salva=()=>{Q.r=R;try{localStorage.setItem(CH,JSON.stringify(G))}catch(e){}};
+/* relê antes de gravar: a chave cp, do mesmo lugar, é da janela do Connect Play */
+const salva=()=>{Q.r=R;try{const g=JSON.parse(localStorage.getItem(CH));G=g&&typeof g==='object'&&!Array.isArray(g)?g:{}}catch(e){G={}}G.qse=Q;try{localStorage.setItem(CH,JSON.stringify(G))}catch(e){}};
 /* sons feitos em código; seguem o interruptor Sons do app */
 let ac=null;const nota=(f,t,d,v,tp)=>{const o=ac.createOscillator(),g=ac.createGain();o.type=tp||'sine';o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.012);g.gain.exponentialRampToValueAtTime(.0008,t+d);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d+.05)};
 function som(k){if(!A||!A.som())return;try{if(!ac||ac.state==='closed')ac=new (window.AudioContext||window.webkitAudioContext)();if(ac.state!=='running')ac.resume();const t=ac.currentTime+.02;
@@ -203,15 +209,21 @@ function papel(){const C=['#ffc83a','#ff5a3c','#3fd49a','#fff8f3','#8fb4ff'];let
   $('j-k').innerHTML=h;setTimeout(()=>{$('j-k').innerHTML=''},1500)}
 function proximo(){if(R.i<TOT-1){R.i++;opcoes();partida();diz(`Personagem ${R.i+1} de ${TOT}. Pista 1: ${P[R.L[R.i]].p[0][0]}`);return}fim()}
 function fim(){const s=R.res.reduce((a,r)=>a+r.pt,0),t=R.t,an=Q.best[t],rec=an!==undefined&&s>an,e=s>=400?3:s>=250?2:s>=100?1:0,ac=R.res.filter(r=>r.pt).length,res=R.res;
-  Q.best[t]=Math.max(an||0,s);Q.n++;R=null;salva();som('fim');tela('f');
+  const v=A&&A.fim?A.fim(t,s):null;Q.best[t]=Math.max(an||0,s);Q.n++;R=null;salva();som('fim');tela('f');
   const st=i=>`<svg viewBox="0 0 24 24" class="${i<e?'on':''}" aria-hidden="true"><path d="M12 2.600l2.900 6 6.600.900-4.800 4.600 1.200 6.500L12 17.500l-5.900 3.100 1.200-6.500L2.500 9.500l6.600-.900z" fill="${i<e?'#ffc83a':'rgba(255,255,255,.14)'}" stroke="${i<e?'#ffc83a':'rgba(255,255,255,.14)'}" stroke-width="1.600" stroke-linejoin="round"/></svg>`;
   $('t-f').innerHTML=`<div class="m"><div class="c"><h1 tabindex="-1" id="f-h">${ac===5?'Você descobriu os cinco':ac?`Você descobriu ${ac===1?'um':['','','dois','três','quatro'][ac]} de cinco`:'Os cinco ainda esperam por você'}</h1><div class="es" role="img" aria-label="${e} de 3 estrelas">${st(0)}${st(1)}${st(2)}</div><div class="to" id="f-n">${s}</div><p>de 500 pontos${rec?' · novo recorde':''}</p></div>
+  ${v?nivel(v):''}
   <div class="li">${res.map(r=>{const c=P[r.k],q=cap(c.v[1]);return `<div><span class="f" style="--c:${c.c}"><img src="${img(r.k,1)}" alt=""></span><span class="n"><b>${c.n}</b><small>${r.pt?`${r.pt} pontos · ${r.p===1?'1 pista':r.p+' pistas'}`:'não descoberto'}</small></span><button type="button" class="l" data-l="${q[0]},${q[1]}" aria-label="Ler ${ref(c.v[1]).split(':')[0]}, sobre ${c.n}">Ler ${ref(c.v[1]).split(':')[0].replace('Gênesis','Gn').replace(' Samuel','Sm').replace(' Reis','Rs')}</button></div>`}).join('')}</div>
   <div class="du"><button type="button" class="b h" data-t="${t}">Jogar de novo</button><button type="button" class="b g" data-ini>Voltar ao início do jogo</button></div></div>`;
-  $('f-h').focus({preventScroll:true});diz(`Fim da partida: ${s} de 500 pontos.`)}
+  if(v){const b=document.querySelector('.nl u');setTimeout(()=>{if(b)b.style.width=Math.max(3,v.pa.w)+'%'},450)}
+  $('f-h').focus({preventScroll:true});diz(`Fim da partida: ${s} de 500 pontos.${v?` Nível ${v.pa.n} no Connect Play.`:''}${v&&v.pre.length?` Você ganhou o emblema ${v.pre[0].n}.`:''}`)}
+/* o que a partida mudou no Connect Play; as contas são do app (cpFim) */
+function nivel(v){const sb=v.pa.n>v.de.n,P=v.pos;
+  return `<section class="nl"><span class="k${sb?' sb':''}">${v.pa.n}</span><div><h2>${sb?`Você subiu para o nível ${v.pa.n}`:`Nível ${v.pa.n}`}</h2><span class="br"><u style="width:${sb?3:Math.max(3,v.de.w)}%"></u></span><p>${v.mais?`+${v.mais} no total. Faltam ${v.pa.f} para o nível ${v.pa.n+1}`:`Seu melhor neste tema continua ${v.melhor}. Faltam ${v.pa.f} para o nível ${v.pa.n+1}`}</p></div>${P?`<button type="button" class="rk" data-ab="rk">${P[0]&&P[1]<P[0]||!P[0]?`Você foi para o ${P[1]}º lugar da semana`:`Você está em ${P[1]}º lugar na semana`}${seta}</button>`:''}</section>
+  ${v.pre.map(p=>`<section class="pr">${p.svg}<div><small>Tema completo</small><h2>${p.n}</h2><p>Você ganhou o emblema e a moldura para a sua foto.</p></div><button type="button" class="b c" data-ab="pre">Ver o prêmio</button></section>`).join('')}`}
 
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const d=b.dataset;
-  if(d.t){som('pista');nova(d.t)}else if('cont' in d)partida();else if('ini' in d)inicio();else if('pr' in d)proximo();
+  if(d.t){som('pista');nova(d.t)}else if('cont' in d)partida();else if('ini' in d)inicio();else if('pr' in d)proximo();else if(d.ab)A.abre(d.ab);
   else if(d['3d'])A.tres(d['3d']);else if(d.l){const [x,c]=d.l.split(',').map(Number);A.ler(x,c)}
   else if(d.p!==undefined){R.ve=+d.p;desenha(false)}else if(d.n)escolhe(d.n,b);else if(b.id==='j-x')outra()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&A)A.fecha()});
