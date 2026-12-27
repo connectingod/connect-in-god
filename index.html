@@ -2132,7 +2132,7 @@ function dnFecha(v){const o=dnP;dnP=null;$('dn').classList.remove('on');if(o)o.r
 function dnZera(u){const L=localStorage,velho={},d=clLs('cig-dono'),G=dnG(),volta=G[u.uid];
   try{for(let i=0;i<L.length;i++){const k=L.key(i);if(/^cig-/.test(k))velho[k]=L.getItem(k)}
     if(d&&d!==u.uid&&dnTem()){const g={v:{}};DN_VISTO.forEach(k=>{if(velho[k]!=null)g.v[k]=velho[k]});if(!dnCerto()){g.s=JSON.stringify(S);g.at=velho['cig-cloud-at']||'';g.env=velho['cig-cloud-env']||''}if(velho['cig-ct-r'])g.ct=velho['cig-ct-r'];G[d]=g}
-    delete G[u.uid];dnSai=true;[clT,memT,clVe.t,clConfere.t].forEach(clearTimeout);Object.keys(velho).forEach(k=>{if(!DN_FICA.includes(k))L.removeItem(k)});
+    delete G[u.uid];dnSai=true;[clT,memT,clVe.t,clConfere.t,clTenta.t].forEach(clearTimeout);Object.keys(velho).forEach(k=>{if(!DN_FICA.includes(k))L.removeItem(k)});
     if(Object.keys(G).length)L.setItem('cig-guarda',JSON.stringify(G));else L.removeItem('cig-guarda');
     if(volta){Object.entries(volta.v||{}).forEach(([k,x])=>L.setItem(k,x));if(volta.ct)L.setItem('cig-ct-r',volta.ct);
       if(volta.s){L.setItem(LK,volta.s);L.setItem('cig-cloud','1');L.setItem('cig-cloud-suj','1');if(volta.at)L.setItem('cig-cloud-at',volta.at);if(volta.env)L.setItem('cig-cloud-env',volta.env)}}
@@ -2157,7 +2157,7 @@ async function ctSai(){const F=FB();try{if(clOn()&&!dnPend()&&clLs('cig-cloud-su
 const clOn=()=>{try{return localStorage.getItem('cig-cloud')==='1'}catch(e){return false}};
 const clSet=v=>{try{if(v){localStorage.setItem('cig-cloud','1');localStorage.removeItem('cig-cloud-no')}else localStorage.removeItem('cig-cloud')}catch(e){}};
 let clT=0,clLast=0,clBusy=false,bkOpen=false,clFail=false;
-addEventListener('online',()=>{if(clOn()){clLater();ftLater(9000)}});
+addEventListener('online',()=>{if(clOn()){rCloud();clLater();ftLater(9000)}});addEventListener('offline',()=>{if(clOn())rCloud()});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&clPend())setTimeout(clConfere,1500)});setTimeout(()=>clConfere(),9000);
 const clUser=()=>fbUser&&!fbUser.isAnonymous?fbUser:null;
 /* conferência pendente (21/12/2026): se a nuvem não respondeu, ou se a pessoa ainda não escolheu entre os dados da conta e os do celular,
@@ -2190,9 +2190,11 @@ function clAplica(d,at){clPendSet(false);clRest=true;nvVelho();S=Object.assign({
 /* true: pode enviar */
 async function clVe(){if(clOk)return true;const F=FB(),u=clUser();if(!F||!u||!clOn()||clPend()||clVe.on||!booted||dnPend())return false;clVe.on=true;clearTimeout(clVe.t);
   try{let s=null;try{s=await wt(F.getDoc(F.doc(F.fs,'backups',u.uid)),10000)}catch(e){}
-    if(!s){clFail=true;rCloud();clVe.t=setTimeout(clVai,60000);return false}
+    if(!s){clFail=clFail||true;rCloud();clVe.t=setTimeout(clVai,60000);return false}
     if(!s.exists()){clOk=true;ftZera(u);return true}
-    const x=s.data(),at=+x.at||0;if(at===+clLs('cig-cloud-at')||at===+clLs('cig-cloud-env')){clLs('cig-cloud-at',at);clOk=true;return true}
+    const x=s.data(),at=+x.at||0;if(at===+clLs('cig-cloud-at')||at===+clLs('cig-cloud-env')){clLs('cig-cloud-at',at);clOk=true;
+      /* a conferência que tinha falhado agora deu certo e não há nada a enviar: o aviso amarelo sai (27/12/2026) */
+      if(clFail!==2&&clLs('cig-cloud-suj')==='0'){clFail=false;rCloud()}return true}
     let d=null;try{d=await bkRead(x.data)}catch(e){}
     if(d&&(clLs('cig-cloud-suj')==='0'||clCobre(d,S))){
       /* espera a leitura, o cadastro ou outra janela fechar; a saudação feita com os dados antigos é trocada */
@@ -2204,20 +2206,25 @@ async function clVe(){if(clOk)return true;const F=FB(),u=clUser();if(!F||!u||!cl
   finally{clVe.on=false}}
 async function clVai(){if(!clOn()||!clUser())return;if(!booted||!gatePassed){clearTimeout(clVe.t);clVe.t=setTimeout(clVai,2000);return}if(await clVe()){if(clLs('cig-cloud-suj')!=='0')clLater();else ftLater()}}
 document.addEventListener('visibilitychange',()=>{if(document.hidden)clSaiu=Date.now();else if(clSaiu&&Date.now()-clSaiu>3e5){clOk=false;setTimeout(clVai,1500)}});
-let clGrd=false;
-async function clPush(){const F=FB(),u=clUser();if(!F||!u||!clOn()||modBlq()||dnPend())return false;if(clPend()){clConfere();return false}if(!clOk&&!await clVe())return false;if(clBusy){clDnv=true;return false}clBusy=true;const mud=clMud;
+let clGrd=false,clDem=false;
+/* envio que falhou (clFail 2) tenta de novo sozinho: depois de 1 min, 2, 3, 4 e daí em diante a cada 5 (27/12/2026) */
+function clTenta(){clearTimeout(clTenta.t);clTenta.n=Math.min((clTenta.n||0)+1,5);const f=()=>{if(clFail!==2||clGrd||!clOn()||!clUser())return;if(document.hidden||navigator.onLine===false){clTenta.t=setTimeout(f,60000);return}clPush()};clTenta.t=setTimeout(f,clTenta.n*60000)}
+async function clPush(){const F=FB(),u=clUser();if(!F||!u||!clOn()||modBlq()||dnPend())return false;if(clPend()){clConfere();return false}if(!clOk&&!await clVe())return false;if(clBusy){clDnv=true;return false}clBusy=true;const mud=clMud,
+    /* com internet fraca o envio pode ficar parado sem dar erro: depois de 20 s o cartão deixa de dizer que está tudo salvo */
+    dem=setTimeout(()=>{clDem=true;rCloud()},20000);
   try{let code=await bkMake();if(code.length>900000)code=await bkMake({...S,prof:{...S.prof,photo:''}});
     /* a regra do banco recusa a partir de 1 milhão de letras: diz o motivo certo, em vez de pedir internet (26/12/2026) */
     clGrd=code.length>=1000000;if(clGrd)throw 0;
-    const at=Date.now();clLs('cig-cloud-env',slMal?1:at);await F.setDoc(F.doc(F.fs,'backups',u.uid),{data:code,at,v:1});clLast=at;clFail=false;clLs('cig-cloud-at',slMal?1:at);if(clMud===mud)clLs('cig-cloud-suj','0');rCloud();ftLater();return true}
-  catch(e){clFail=true;rCloud();return false}finally{clBusy=false;if(clDnv){clDnv=false;clLater()}}}
+    const at=Date.now();clLs('cig-cloud-env',slMal?1:at);await F.setDoc(F.doc(F.fs,'backups',u.uid),{data:code,at,v:1});clLast=at;clFail=clDem=false;clTenta.n=0;clearTimeout(clTenta.t);clLs('cig-cloud-at',slMal?1:at);if(clMud===mud)clLs('cig-cloud-suj','0');rCloud();ftLater();return true}
+  catch(e){clFail=2;clDem=false;if(!clGrd)clTenta();rCloud();return false}finally{clearTimeout(dem);clBusy=false;if(clDnv){clDnv=false;clLater()}}}
 const clLater=()=>{if(!clOn())return;clearTimeout(clT);clT=setTimeout(clPush,4000)};
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&clOn()){clearTimeout(clT);clPush()}});
 /* esp: o backup está ligado, mas o app ainda não falou com a conta (abriu sem internet) */
 function rCloud(){const on=clOn()&&clUser(),esp=!on&&clOn()&&!fbUser&&!emU&&!!accGet();bkOpen=false;$('bk-show').hidden=true;$('bk-card').hidden=true;$('cl-warn').hidden=!!(on||esp);$('cl-on').hidden=!!(on||esp);$('cl-now').hidden=true;$('cl-off').hidden=!on;
   let at=clLast;try{at=at||+localStorage.getItem('cig-cloud-at')||0}catch(e){}
-  const pend=on&&(clFail||(at&&Date.now()-at>864e5));$('cl-dot').className=on?(pend?'pend':'ok'):esp?'pend':'';
-  $('cl-txt').textContent=on?(clGrd?'Backup parado · seus dados passaram do tamanho aceito. Escreva para o suporte':pend?'Backup pendente · conecte-se à internet':at?`Backup ativo · último ${quando(at)}`:'Backup ativo · salvando agora'):esp?'Backup ligado · esperando a internet':'Desativado. Seus dados ficam só neste celular.';if(curV==='cfg')ftUi()}
+  /* amarelo só com algo por enviar ou sem conseguir conferir; um dia sem mudança nenhuma não é pendência (27/12/2026) */
+  const pend=on&&(clFail||clDem||(at&&Date.now()-at>864e5&&clLs('cig-cloud-suj')!=='0'));$('cl-dot').className=on?(pend?'pend':'ok'):esp?'pend':'';
+  $('cl-txt').textContent=on?(clGrd?'Backup parado · seus dados passaram do tamanho aceito. Escreva para o suporte':pend?'Backup pendente · '+(navigator.onLine===false?'conecte-se à internet':'tentando de novo'):at?`Backup ativo · último ${quando(at)}`:'Backup ativo · salvando agora'):esp?'Backup ligado · esperando a internet':'Desativado. Seus dados ficam só neste celular.';if(curV==='cfg')ftUi()}
 async function clLogin(){const F=FB();if(!F)throw 'off';const pv=new F.GoogleAuthProvider();
   const cur=F.auth.currentUser;
   if(cur&&!cur.isAnonymous&&!emPend(cur))return cur;
@@ -6899,7 +6906,7 @@ $('o-list').addEventListener('click',e=>{const b=e.target.closest('button');if(!
 /* ---------- modo de teste e cópia de segurança ---------- */
 {let tx=false;try{tx=localStorage.getItem('cig-testb-x')==='1'}catch(e){}$('h-test').hidden=TI>=0||tx;$('h-test-x').onclick=()=>{$('h-test').hidden=true;try{localStorage.setItem('cig-testb-x','1')}catch(e){}}}
 /* ---------- atualização automática ---------- */
-const APP_V='20261227123828';
+const APP_V='20261227130108';
 const appOcup=()=>$('modal').classList.contains('on')||!!document.querySelector('.modal.on,.sheet.on,#tour.on')||MF.on||/INPUT|TEXTAREA/.test((document.activeElement||{}).tagName||'')||[...document.querySelectorAll('textarea')].some(t=>t.offsetParent&&t.value.trim());
 async function checkUpd(){
   if(APP_V==='dev'||!/^https?:/.test(location.protocol))return;

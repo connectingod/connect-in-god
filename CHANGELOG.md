@@ -2,6 +2,14 @@
 
 Registro das mudanças já publicadas, por data. O guia de trabalho fica em `CLAUDE.md`; aqui fica o que já foi feito, para consulta. Cada nova publicação com mudança visível acrescenta uma entrada aqui e um item em `NOVIDADES` no index.html.
 
+## Atualização de 27/12/2026 (aviso do backup), sem mudança no Firestore
+
+- **Pedido do Roger:** corrigir o "Backup pendente" que podia continuar amarelo com tudo salvo. Sem aviso nem item em `NOVIDADES`, a pedido dele.
+- **Defeitos:** uma conferência que falhava deixava o aviso amarelo mesmo depois de dar certo; o envio que falhava não marcava nova tentativa; o texto pedia internet com o celular conectado; um dia sem mudanças já virava pendência; e um envio parado, sem dar erro, aparecia como salvo.
+- **Agora:** o aviso volta ao verde sozinho, o envio é repetido sozinho e o texto só pede internet quando o celular está sem conexão. Nos outros casos diz "tentando de novo".
+- O conteúdo do backup e as regras contra perda de dados não mudaram.
+- **Testado:** `aviso_backup.py` (19 conferências), `sim4.js` com um e dois aparelhos e com celular cheio (perda 0), `p2b.py`, `p2c.py`, `fraca.py`, `cheio.py`, `virada.py`, `restjan.py`, `offline/off.py`, `foto_perdida.py` e `fotos.py`. Leituras por abertura iguais (12, em `cota.py`).
+
 ## Atualização de 27/12/2026 (cartão das fotos mais compacto), sem mudança no Firestore
 
 - **Pedido do Roger:** o cartão Fotos do Púlpito no backup, em Configurações, tinha texto demais. Ajuste pequeno, sem item em `NOVIDADES`.

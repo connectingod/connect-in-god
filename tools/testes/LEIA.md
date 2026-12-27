@@ -31,6 +31,7 @@ As fotos das telas vão para `/tmp/t` (`FORA` muda a pasta). O shell não alcan�
 - `email/conta.py` (26/12/2026): conta com e-mail e senha, do cadastro à troca de senha, e a convivência com o Google, com a biblioteca oficial e os simuladores de contas e de banco. Roda duas vezes, com e sem a proteção que esconde se um e-mail tem conta. `email/regras_conta.mjs`: as regras com cada tipo de conta. Preparo e simuladores em `email/monta.sh`.
 - `niver_painel.py` (27/12/2026): quadro Aniversários do painel, quem envia a data completa e quem envia só a faixa, e as regras do campo `nasc`.
 - `niver.py` (27/12/2026): parabéns de aniversário, em cada data possível e nos tamanhos de tela.
+- `aviso_backup.py` (27/12/2026): aviso do backup em Configurações, com conferência e envio que falham, sem internet, envio parado e backup grande demais.
 - `foto_perdida.py` (26/12/2026): foto do Púlpito que não está no celular nem na conta, do aviso à retirada.
 - `video_previa.py` (26/12/2026): vídeos de janeiro na prévia do administrador, escondidos para os outros, e nas datas em que entram e saem.
 - `videos_teste.py` põe vídeos de mentira no lugar dos do app; `VIDEO=0` testa como está publicado e `TR=kja` roda `crawl.py` e `passeio.py` na King James.
