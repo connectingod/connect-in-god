@@ -2,6 +2,16 @@
 
 Registro das mudanças já publicadas, por data. O guia de trabalho fica em `CLAUDE.md`; aqui fica o que já foi feito, para consulta. Cada nova publicação com mudança visível acrescenta uma entrada aqui e um item em `NOVIDADES` no index.html.
 
+## Atualização de 27/12/2026 (Quem sou eu?: três modos, 41 personagens e seis temas, na prévia), sem mudança no Firestore
+
+- **Pedido do Roger:** modos fácil, médio e difícil, mais personagens e o tema A Igreja Primitiva. Sem item em `NOVIDADES`: só o administrador vê.
+- **Modos:** fácil, 3 pistas, 4 nomes e até 300 pontos; médio, 5 pistas, 6 nomes e até 400; difícil, 5 pistas mais difíceis, 8 nomes, silhueta escondida no começo e até 500. Quem ganha três estrelas recebe o convite para o modo seguinte.
+- **Personagens:** de 14 para 41, todos os que já têm boneco em 3D no app. Cada um com seis pistas (os 14 antigos ganharam uma, para o difícil).
+- **Temas:** entraram Do Egito a Canaã, Provas de Fé, Perto de Jesus e A Igreja Primitiva, cada um com emblema e moldura próprios.
+- **Início do jogo:** escolha do modo no alto, um cartão por tema e, embaixo, a coleção de quem já foi descoberto.
+- **Observações no texto:** a resposta avisa quando a ligação vem de outro livro ou da tradição (Joquebede em Êxodo 2, Levi e Mateus, João em Patmos).
+- **Testado:** `tools/testes/jogos.py`, com uma partida inteira em cada modo de cada tema, em dois tamanhos de tela; `tools/jogos/confere.py`, que passou a conferir temas e nomes. Pistas lidas uma a uma com os versículos de `books/`. Os testes gerais não foram repetidos.
+
 ## Atualização de 27/12/2026 (Connect Play: nível, prêmios e ranking na prévia), sem mudança no Firestore
 
 - **Pedido do Roger:** ter ranking e pôr já na conta dele o que foi sugerido para a abertura, para ver na prática. Sem item em `NOVIDADES`: só o administrador vê.
