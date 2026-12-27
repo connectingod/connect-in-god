@@ -2,6 +2,14 @@
 
 Registro das mudanças já publicadas, por data. O guia de trabalho fica em `CLAUDE.md`; aqui fica o que já foi feito, para consulta. Cada nova publicação com mudança visível acrescenta uma entrada aqui e um item em `NOVIDADES` no index.html.
 
+## Atualização de 27/12/2026 (aviso de imagem da primeira semana de janeiro), sem mudança no Firestore
+
+- **Pedido do Roger:** uma imagem nova no lugar da do período de teste, na primeira semana de janeiro. Ele escolheu a terceira de três propostas, começando no dia 1º. Sem item em `NOVIDADES`: só aparece em janeiro.
+- **Imagem:** "Janeiro já está no app", com leitura do dia (Gênesis 1 a 22), Palavra da semana, livros do mês e backup.
+- **Datas:** de 1º a 7/1/2027, uma vez por dia em cada celular. A do período de teste continua até 30/12, às 10h.
+- **Junto:** cada anúncio pode ter `alt`, o texto lido pelo leitor de tela.
+- **Testado:** 50 conferências num teste avulso, em 390 e 320 px: entrada e saída dos dois anúncios, ordem no dia 1º (virada, passo a passo e, por último, a imagem), uma vez por dia e botão de fechar. Os testes gerais não foram repetidos.
+
 ## Atualização de 27/12/2026 (vídeo dos livros sem espelhamento e capa nova), sem mudança no Firestore
 
 - **Pedido do Roger:** corrigir os nomes dos livros, que apareciam espelhados no vídeo de Indicações de janeiro, e deixar os livros da capa mais parecidos com os do vídeo. Aprovado por ele antes de publicar. Sem item em `NOVIDADES`: até 1º/1/2027 só o administrador vê o vídeo.

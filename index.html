@@ -6906,7 +6906,7 @@ $('o-list').addEventListener('click',e=>{const b=e.target.closest('button');if(!
 /* ---------- modo de teste e cópia de segurança ---------- */
 {let tx=false;try{tx=localStorage.getItem('cig-testb-x')==='1'}catch(e){}$('h-test').hidden=TI>=0||tx;$('h-test-x').onclick=()=>{$('h-test').hidden=true;try{localStorage.setItem('cig-testb-x','1')}catch(e){}}}
 /* ---------- atualização automática ---------- */
-const APP_V='20261227153949';
+const APP_V='20261227155443';
 const appOcup=()=>$('modal').classList.contains('on')||!!document.querySelector('.modal.on,.sheet.on,#tour.on')||MF.on||/INPUT|TEXTAREA/.test((document.activeElement||{}).tagName||'')||[...document.querySelectorAll('textarea')].some(t=>t.offsetParent&&t.value.trim());
 async function checkUpd(){
   if(APP_V==='dev'||!/^https?:/.test(location.protocol))return;
@@ -7007,13 +7007,14 @@ if(/Android/i.test(navigator.userAgent)&&window.history&&history.pushState)(()=>
     const f=document.activeElement,k=L.indexOf(f);if(e.shiftKey?k<=0:k===L.length-1||!at.contains(f)){e.preventDefault();foca(L[e.shiftKey?L.length-1:0])}})})();
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkUpd()});
 /* ---------- anúncios de cultos ---------- */
-const ANUNCIOS=[{id:'periodo-de-teste',img:'anuncios/periodo-de-teste.jpg?v=2',de:'2026-12-14T00:00:00-03:00',ate:'2026-12-30T10:00:00-03:00'}];
+const ANUNCIOS=[{id:'periodo-de-teste',img:'anuncios/periodo-de-teste.jpg?v=2',de:'2026-12-14T00:00:00-03:00',ate:'2026-12-30T10:00:00-03:00'},
+  {id:'janeiro-2027',img:'anuncios/janeiro-2027.jpg',alt:'Janeiro já está no app. Leitura do dia: de Gênesis 1 a 22 nesta semana. Palavra da semana: o primeiro vídeo já está na tela Hoje. Livros do mês: duas indicações para ler em janeiro. Backup da conta: guarde tudo, ative em Configurações.',de:'2027-01-01T00:00:00-03:00',ate:'2027-01-08T00:00:00-03:00'}];
 function anuncio(){
   if(isPainel())return;
   if(!gatePassed||!$('gate').hidden||!$('cal-skip').hidden||(booted&&S.prof.full&&pgModo())||document.querySelector('.modal.on,.sheet.on,#tour.on'))return setTimeout(anuncio,1500);
   const t=Date.now(),a=ANUNCIOS.find(x=>t>=Date.parse(x.de)&&t<Date.parse(x.ate));if(!a)return;
   const k='cig-an-'+a.id+'-'+todayS;try{if(localStorage.getItem(k))return;localStorage.setItem(k,'1')}catch(e){}
-  const im=$('an-img'),mostra=()=>document.querySelector('.modal.on,.sheet.on,#tour.on')||!$('cal-skip').hidden||!$('gate').hidden||!$('blq').hidden?setTimeout(mostra,1500):$('an').classList.add('on');im.onload=()=>{im.onload=null;mostra()};im.src=a.img;
+  const im=$('an-img'),mostra=()=>document.querySelector('.modal.on,.sheet.on,#tour.on')||!$('cal-skip').hidden||!$('gate').hidden||!$('blq').hidden?setTimeout(mostra,1500):$('an').classList.add('on');im.onload=()=>{im.onload=null;mostra()};im.alt=a.alt||'Anúncio';im.src=a.img;
 }
 const anClose=()=>$('an').classList.remove('on');
 $('an-x').onclick=anClose;$('an').addEventListener('click',e=>{if(e.target.id==='an')anClose()});
