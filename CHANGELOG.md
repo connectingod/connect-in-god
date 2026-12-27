@@ -2,6 +2,15 @@
 
 Registro das mudanças já publicadas, por data. O guia de trabalho fica em `CLAUDE.md`; aqui fica o que já foi feito, para consulta. Cada nova publicação com mudança visível acrescenta uma entrada aqui e um item em `NOVIDADES` no index.html.
 
+## Atualização de 27/12/2026 (último ensaio da virada), sem mudança no Firestore
+
+- **Pedido do Roger:** ensaiar mais uma vez a noite de 31/12 e a primeira semana de janeiro, corrigindo o que aparecesse, sem avisar os usuários. Sem item em `NOVIDADES`.
+- **Corrigido, primeira abertura de 2027:** depois do aviso da virada e do passo a passo, a abertura parava. Quem abrisse no dia 2 ou depois só via "Seu plano foi ajustado" na abertura seguinte, e os parabéns de aniversário e de batismo ficavam para mais tarde ou se perdiam. Agora vem tudo em seguida.
+- **Corrigido, aniversário atrasado:** quem fez aniversário nos últimos dias de dezembro perdia a mensagem, porque a virada zera os dias de leitura. Aniversário e batismo pendentes na mesma abertura agora aparecem um depois do outro.
+- **Corrigido, imagem de aviso:** no cadastro novo, ela podia abrir enquanto o cadastro era salvo, junto com o passo a passo. Agora espera o fim dele.
+- **Corrigido, painel do líder:** quem ainda não abriu o app em 2027 continuava com leituras, XP, nível e sequência do período de teste, na frente de quem já começou. Agora aparece zerado. Só na tela: o registro no servidor não muda.
+- **Testado:** 390 e 320 px, com e sem internet; app aberto na meia-noite, inclusive com carta sendo escrita; jejum em andamento; cadastro novo nos dias 1 e 3; todas as telas nos dias 1 e 8; vídeos verdadeiros de janeiro entrando e saindo na data. Teste novo: `tools/testes/virada_casos.py`. Repetidos `virada`, `avisos_ab`, `restjan`, `niver`, `niver_painel`, `cadastro`, `dono`, `semdados`, `p4`, `offline/off` e `offline/virada_off`, sem falha. Em `p9.py`, duas conferências antigas acusam o esperado (imagem de janeiro no ar e aniversário antes do batismo).
+
 ## Atualização de 27/12/2026 (aviso de imagem da primeira semana de janeiro), sem mudança no Firestore
 
 - **Pedido do Roger:** uma imagem nova no lugar da do período de teste, na primeira semana de janeiro. Ele escolheu a terceira de três propostas, começando no dia 1º. Sem item em `NOVIDADES`: só aparece em janeiro.

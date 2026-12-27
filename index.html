@@ -1816,6 +1816,9 @@ function admFotos(){const v=[...document.querySelectorAll('#v-adm [data-adp]')].
 const ADM_F=[['todos','Todos',r=>true],['afast','Precisam de atenção',admAten],['semg','Sem conta conectada',r=>!admCt(r)],['desat','App desatualizado',r=>r.versao!==APP_V],['mod','Com moderação',r=>admModOn(r.id)]];
 /* conexão, login e erro aparecem em #ad-msg, acima das três partes; sem a lista carregada, só o aviso (classe so) */
 function admMsg(h){$('ad-msg').innerHTML=h;$('v-adm').classList.toggle('so',!!h&&!(isAdm&&ADM.rows.length))}
+/* quem ainda não abriu o app em 2027 continua no servidor com os números do período de teste (27/12/2026): no painel, já aparece zerado */
+const ADM27=new Date(2027,0,1).getTime();
+const adm27=r=>TI>=0&&(r.ultimo||0)<ADM27?{...r,leituras:0,dias:0,seq:0,xp:0,nivel:1,meses:{}}:r;
 async function loadAdm(forca){
   const F=FB();admVai(admAb);$('ad-ab').hidden=!isAdm;$('ad-out').hidden=!isAdm;
   if(!F)return admMsg('<div class="card lbl">Conectando ao servidor… Se demorar, verifique a internet e toque em Atualizar, no alto da tela.</div>');
@@ -1825,7 +1828,7 @@ async function loadAdm(forca){
   if(!ADM.rows.length)admMsg('<div class="card lbl">Carregando…</div>');
   try{
     const [ss]=await Promise.all([wt(F.getDocs(F.collection(F.fs,'members')),10000),modLoad()]);if(!ss)throw 0;
-    ADM.rows=ss.docs.map(d=>({id:d.id,...d.data()}));ADM.at=Date.now();ADM.M=admMes();admMsg('');rAdm();
+    ADM.rows=ss.docs.map(d=>adm27({id:d.id,...d.data()}));ADM.at=Date.now();ADM.M=admMes();admMsg('');rAdm();
   }catch(e){admMsg('<div class="card lbl">Não foi possível carregar a lista agora. Tente de novo em instantes.</div>')}
 }
 /* aniversários (27/12/2026, pedido do Roger): hoje, próximos 7 dias e o mês inteiro (aberto pelo botão). nvB confere a data; nvAn diz quantos dias faltam e quantos anos a pessoa faz; 29/2 vira 28/2 em ano comum. */
@@ -5431,11 +5434,11 @@ async function uhGarante(){if(!S.prof.user||uhGarante.ok)return 'ok';
     if(!d.exists()){const r=await uhClaim(S.prof.user,true);if(r.off)return 'off';uhGarante.ok=1;if(r.ok)return 'ok'}else{uhGarante.ok=1;if(d.data().uid===fbUser.uid)return 'ok'}S.prof={...S.prof,user:''};save('perfil',100);return 'sem'}catch(e){return 'off'}}
 
 /* aniversário (27/12/2026, pedido do Roger): a janela uma vez por ano e o cartão no alto da Hoje o dia todo. Tudo no celular, pela data do perfil (S.prof.nasc), sem Firestore e sem dizer a idade.
-   Quem não abriu o app no dia recebe a mensagem até 7 dias depois. S.anv: data do último aniversário já comemorado, no backup, para não repetir ao trocar de celular. */
+   Quem não abriu o app no dia recebe a mensagem até 7 dias depois, se já leu alguma vez; a virada esvazia S.days, e avP('an') diz que a pessoa já lia em dezembro. S.anv: data do último aniversário já comemorado, no backup, para não repetir ao trocar de celular. */
 function anDia(){const b=S.prof.nasc;if(!/^\d{4}-\d{2}-\d{2}$/.test(b||''))return null;const [y,m,d]=b.split('-').map(Number),n=now0();
   for(const a of [n.getFullYear(),n.getFullYear()-1]){if(a<=y)return null;const bis=a%4===0&&(a%100!==0||a%400===0),x=new Date(a,m-1,m===2&&d===29&&!bis?28:d,12),k=Math.round((new Date(n.getFullYear(),n.getMonth(),n.getDate(),12)-x)/864e5);if(k>=0)return {k,d:ds(x)}}return null}
-function anGreet(){const a=anDia();if(!a||a.k>7||(S.anv||'')>=a.d||(a.k&&!S.days.length))return false;const N=nm();
-  modal('niver',a.k?`Feliz aniversário${N?', '+N:''}, com um pouquinho de atraso!`:`Feliz aniversário${N?', '+N:''}!`,a.k?'O seu dia passou, mas o nosso carinho continua. Damos graças a Deus pela sua vida. Que este novo ano seja cheio da presença dele!':'Hoje o dia é seu, e nós damos graças a Deus pela sua vida. Que este novo ano seja cheio da presença dele, e que você o conheça mais a cada página!','Amém!',()=>{S.anv=a.d;save('progress',100)});anFesta();return true}
+function anGreet(){const a=anDia();if(!a||a.k>7||(S.anv||'')>=a.d||(a.k&&!S.days.length&&!avP('an')))return false;const N=nm();
+  modal('niver',a.k?`Feliz aniversário${N?', '+N:''}, com um pouquinho de atraso!`:`Feliz aniversário${N?', '+N:''}!`,a.k?'O seu dia passou, mas o nosso carinho continua. Damos graças a Deus pela sua vida. Que este novo ano seja cheio da presença dele!':'Hoje o dia é seu, e nós damos graças a Deus pela sua vida. Que este novo ano seja cheio da presença dele, e que você o conheça mais a cada página!','Amém!',()=>{S.anv=a.d;save('progress',100);batGreet()});anFesta();return true}
 function anFesta(){try{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return}catch(e){}const o=document.createElement('div');o.className='an-f';o.setAttribute('aria-hidden','true');const C=['#ff5a3c','#ffc83a','#2f9fd8','#1b9a6c','#e0568f','#8e4fd0'];let h='';for(let k=0;k<44;k++)h+=`<i style="left:${Math.round(Math.random()*100)}%;background:${C[k%6]};--d:${(Math.random()*1.3).toFixed(2)}s;--t:${(2.4+Math.random()*1.8).toFixed(2)}s;--x:${Math.round(Math.random()*90-45)}px"></i>`;o.innerHTML=h;document.body.appendChild(o);setTimeout(()=>o.remove(),6000)}
 const ANV='O SENHOR te abençoe, e te guarde: Faça resplandecer o SENHOR seu rosto sobre ti, e tenha de ti misericórdia: O SENHOR levante a ti seu rosto, e ponha em ti paz.';let anK='';
 async function rNiver(){const el=$('h-an'),a=anDia();if(!a||a.k){el.hidden=true;return}const N=nm(),kj=S.prof.tr==='kja';if(kj&&!anK)try{anK=await vrText('Números 6:24-26','kja')||''}catch(e){}const k=kj&&anK;
@@ -6906,7 +6909,7 @@ $('o-list').addEventListener('click',e=>{const b=e.target.closest('button');if(!
 /* ---------- modo de teste e cópia de segurança ---------- */
 {let tx=false;try{tx=localStorage.getItem('cig-testb-x')==='1'}catch(e){}$('h-test').hidden=TI>=0||tx;$('h-test-x').onclick=()=>{$('h-test').hidden=true;try{localStorage.setItem('cig-testb-x','1')}catch(e){}}}
 /* ---------- atualização automática ---------- */
-const APP_V='20261227155443';
+const APP_V='20261227173805';
 const appOcup=()=>$('modal').classList.contains('on')||!!document.querySelector('.modal.on,.sheet.on,#tour.on')||MF.on||/INPUT|TEXTAREA/.test((document.activeElement||{}).tagName||'')||[...document.querySelectorAll('textarea')].some(t=>t.offsetParent&&t.value.trim());
 async function checkUpd(){
   if(APP_V==='dev'||!/^https?:/.test(location.protocol))return;
@@ -7009,12 +7012,14 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkUpd()
 /* ---------- anúncios de cultos ---------- */
 const ANUNCIOS=[{id:'periodo-de-teste',img:'anuncios/periodo-de-teste.jpg?v=2',de:'2026-12-14T00:00:00-03:00',ate:'2026-12-30T10:00:00-03:00'},
   {id:'janeiro-2027',img:'anuncios/janeiro-2027.jpg',alt:'Janeiro já está no app. Leitura do dia: de Gênesis 1 a 22 nesta semana. Palavra da semana: o primeiro vídeo já está na tela Hoje. Livros do mês: duas indicações para ler em janeiro. Backup da conta: guarde tudo, ative em Configurações.',de:'2027-01-01T00:00:00-03:00',ate:'2027-01-08T00:00:00-03:00'}];
+/* a imagem espera a entrada, o cadastro completo e o passo a passo (27/12/2026: abria por cima dele enquanto o cadastro era salvo) */
+const anEsp=()=>!gatePassed||!$('gate').hidden||!$('blq').hidden||!$('cal-skip').hidden||!booted||!S.prof.full||!!pgModo()||!tourVisto()||!!document.querySelector('.modal.on,.sheet.on,#tour.on');
 function anuncio(){
   if(isPainel())return;
-  if(!gatePassed||!$('gate').hidden||!$('cal-skip').hidden||(booted&&S.prof.full&&pgModo())||document.querySelector('.modal.on,.sheet.on,#tour.on'))return setTimeout(anuncio,1500);
+  if(anEsp())return setTimeout(anuncio,1500);
   const t=Date.now(),a=ANUNCIOS.find(x=>t>=Date.parse(x.de)&&t<Date.parse(x.ate));if(!a)return;
   const k='cig-an-'+a.id+'-'+todayS;try{if(localStorage.getItem(k))return;localStorage.setItem(k,'1')}catch(e){}
-  const im=$('an-img'),mostra=()=>document.querySelector('.modal.on,.sheet.on,#tour.on')||!$('cal-skip').hidden||!$('gate').hidden||!$('blq').hidden?setTimeout(mostra,1500):$('an').classList.add('on');im.onload=()=>{im.onload=null;mostra()};im.alt=a.alt||'Anúncio';im.src=a.img;
+  const im=$('an-img'),mostra=()=>anEsp()?setTimeout(mostra,1500):$('an').classList.add('on');im.onload=()=>{im.onload=null;mostra()};im.alt=a.alt||'Anúncio';im.src=a.img;
 }
 const anClose=()=>$('an').classList.remove('on');
 $('an-x').onclick=anClose;$('an').addEventListener('click',e=>{if(e.target.id==='an')anClose()});
@@ -7365,7 +7370,7 @@ function reset27(){
   const xa=xpTot();S.xp0=xpLista();Object.keys(S.xp0).forEach(k=>S.xp0[k]=S.xp0[k].map(String));try{localStorage.removeItem('cig-lv')}catch(e){}
   S.vd={n:VD_MAX,m:VD_M,uso:null,rec:null,hj:pre&&VD===todayS?{d:VD,dias:V,n:0}:null,usos:[]};S.retro={};S.ilv=[];S.ilDest=null;
   S.pv=(S.pv||[]).filter(x=>x.at>='2027-01-01');const nc=(S.cartas||[]).length;S.cartas=(S.cartas||[]).filter(c=>c.escrita>='2027-01-01');if(S.cartas.length!==nc)save('cartas',100);
-  save('progress',100);const z=pre||xa>0;if(z)avP('z',1);return z;
+  save('progress',100);const z=pre||xa>0;if(z){avP('vd',null);avP('an',1);avP('z',1)}return z;
 }
 const temDados=()=>S.read.length+S.books.length+S.sermons.length+S.preg.length+S.jej.length+S.goals.length+ORL().length+Object.keys(S.notes).length>0;
 const mesK=()=>'cig-bk-'+todayS.slice(0,7);
@@ -7566,10 +7571,11 @@ async function boot(){
   const u0=clUser();if(u0&&dnPend()){dnVe(u0).then(r=>{if(r===true){dnSegue(u0);segue()}});return}
   if(u0&&!gtDados()&&!clLs('cig-cloud-no')){clSet(true);/* também com o backup já ligado (26/12/2026): celular cheio, que guarda as marcas pequenas e não os dados */toast('Buscando os dados da sua conta…');clRestore(u0,'auto').catch(()=>'erro').then(r=>{if(r==='erro'){clFail=true;setTimeout(clConfere,30000)}else if(r!==true){if(r===false&&!S.prof.name){window.__onbLemb=true;const g=String(u0.displayName||'').trim().replace(/\s+/g,' ');if(g){gName=g;if(!acName)acName=g.split(' ')[0]}}clPush()}segue()});return}
   segue()};
+  /* depois do aviso da virada, a abertura segue igual à dos outros dias (27/12/2026): plano ajustado, passo a passo, aniversário e batismo */
+  const segue2=()=>(ajNovo||avP('aj'))&&ajOn()&&!clRest?ajAviso(()=>{avP('aj',null);greet()}):greet();
   const segue=()=>{
-  if(zerou||avP('z')){try{localStorage.setItem('cig-msg-'+todayS,'1')}catch(e){}const N=nm();modal('inicio',`O plano de 2027 começou${N?', '+N:''}!`,'As leituras e o XP do período de teste foram zerados, e todos começam juntos. Suas anotações, seus livros e o resto continuam guardados. Agora é para valer: um encontro diário com Deus, de uns 15 minutos. Toque em "Ler agora" para começar.','Começar minha jornada',()=>{avP('z',null);if(!tourVisto())boasVindas()})}
-  else if((ajNovo||avP('aj'))&&ajOn()&&!clRest)ajAviso(()=>{avP('aj',null);greet()});
-  else greet();
+  if(zerou||avP('z')){try{localStorage.setItem('cig-msg-'+todayS,'1')}catch(e){}const N=nm();modal('inicio',`O plano de 2027 começou${N?', '+N:''}!`,'As leituras e o XP do período de teste foram zerados, e todos começam juntos. Suas anotações, seus livros e o resto continuam guardados. Agora é para valer: um encontro diário com Deus, de uns 15 minutos. Toque em "Ler agora" para começar.','Começar minha jornada',()=>{avP('z',null);segue2()})}
+  else segue2();
   /* aviso da retrospectiva agora é o card na tela Hoje (dias 1 a 3) */
   if(!$('modal').classList.contains('on'))bkPrompt();
   };gateArm();
