@@ -2,6 +2,17 @@
 
 Registro das mudanças já publicadas, por data. O guia de trabalho fica em `CLAUDE.md`; aqui fica o que já foi feito, para consulta. Cada nova publicação com mudança visível acrescenta uma entrada aqui e um item em `NOVIDADES` no index.html.
 
+## Atualização de 26/12/2026 (fotos do Púlpito no backup), com regras novas no Firestore
+
+- **Pedido do Roger:** guardar as fotos do Púlpito (sermões e pregações) no backup da conta. Sem item em `NOVIDADES` nem janela no app, a pedido dele.
+- Cada foto vai em um documento próprio, em `backups/{uid}/fotos`, numa cópia de até 300 KB, porque o backup inteiro não pode passar de 1 MB. Ao entrar na conta em outro celular, elas chegam sozinhas. Apagar a foto, o sermão ou a pregação apaga também a da conta, e Desativar o backup apaga todas.
+- O cartão Fotos do sermão e o de foto do culto dizem se a foto vai para o backup ou fica só no celular. Configurações ganhou a chave Fotos do Púlpito no backup.
+- Quem já tinha fotos escolhe: o app dizia que elas ficavam só no celular, então nenhuma vai sem a pessoa tocar em Incluir no backup da conta. Política de Privacidade atualizada.
+- Até 150 fotos por conta, para uma pessoa só não ocupar o espaço gratuito do app inteiro.
+- Enquanto as regras não forem coladas, as fotos continuam só no celular e nada mais muda.
+- **Corrigido no caminho:** Desativar o backup agora traz primeiro as fotos que só estavam na conta.
+- **Testado:** `fotos.py` (64 conferências: outro celular, internet que cai, exclusão, tirar e pôr de novo, regras não coladas, fotos antigas, duas pessoas no mesmo celular, 320 px e tema escuro), regras no simulador oficial do Google (100 fixas e 2.500 sorteadas), app com a biblioteca oficial (62) e os testes gerais. Gasto por abertura igual: 12 leituras (uma a mais por dia para quem tem fotos).
+
 ## Atualização de 26/12/2026 (conferência do que entrou depois dos testes extras), sem mudança no Firestore
 
 - **Pedido do Roger:** testar o que foi publicado depois da última bateria (abrir sem internet, avisos pelo painel e conta com e-mail), corrigir o que aparecesse e não avisar os usuários. Sem item em `NOVIDADES`.

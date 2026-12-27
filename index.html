@@ -988,6 +988,7 @@ html.blq-on,html.blq-on body{overflow:hidden}
         <button class="btn hot" id="cl-on" style="width:100%;margin-top:12px">Ativar backup automático</button>
         <button class="btn line" id="cl-now" hidden>Fazer backup agora</button>
       </div>
+      <label class="cfg-r cfg-h cfg-sw" id="ft-card" hidden><i class="ci" style="--ic:#e0508f"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9a2 2 0 0 1 2-2h2.500l1.500-2h6l1.500 2H19a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><circle cx="12" cy="13.500" r="3.500"/></svg></i><div><b>Fotos do Púlpito no backup</b><small id="ft-txt"></small></div><input type="checkbox" id="ft-sw" role="switch"></label>
     </div>
     <button type="button" id="bk-show" hidden style="background:none;border:0;color:var(--mute);font:inherit;font-weight:600;text-decoration:underline;padding:4px 4px 14px;cursor:pointer;display:block;margin:0 auto">Cópia manual (sem Google)</button>
     <div class="card fm" id="bk-card" hidden><h3>Cópia de segurança</h3>
@@ -1079,10 +1080,10 @@ html.blq-on,html.blq-on body{overflow:hidden}
     <div class="card pr-l">
       <details class="pr-i"><summary><i style="--ic:#ff5a3c"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></i><h3>Quem é o responsável</h3><svg class="chv" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5"/></svg></summary><p>O app foi criado e é mantido por Roger Oliveira, líder de jovens, para o grupo de leitura bíblica de 2027. Não tem fins lucrativos e não mostra propaganda.</p></details>
       <details class="pr-i"><summary><i style="--ic:#4f8dff"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="10" r="3"/><path d="M6.500 18.500a6.500 6.500 0 0 1 11 0"/></svg></i><h3>Sua conta</h3><svg class="chv" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5"/></svg></summary><p>Para usar o app é preciso entrar com uma conta Google ou com e-mail e senha. O acesso é feito pelo Firebase, serviço do Google, que guarda o e-mail da conta (e o nome, quando é conta Google) para identificar você. A senha vai direto para o Firebase, que a guarda codificada: ninguém do app consegue vê-la. Esse e-mail recebe mensagens do app só para confirmar a conta ou trocar a senha. O e-mail é visto só pelo administrador do app e não aparece para outros usuários. Você pode sair da conta em Configurações. Se outra conta entrar no mesmo celular, o app pergunta de quem são os dados antes de juntar qualquer coisa. Ao começar do zero, o que ainda não estava no backup da primeira conta fica guardado neste celular até ela entrar de novo.</p></details>
-      <details class="pr-i"><summary><i style="--ic:#0f9f68"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9.500" rx="2.500"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></i><h3>O que é só seu</h3><svg class="chv" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5"/></svg></summary><p>Data de nascimento, anotações, caderno de oração, grifos, cartas, jejuns, sermões do Púlpito, objetivos, livros, versículo de vida e o motivo do personagem favorito. Esses dados ficam no seu celular e na cópia de segurança da sua conta. Não aparecem no painel nem para outras pessoas. As fotos anexadas no Púlpito ficam só neste celular.</p></details>
+      <details class="pr-i"><summary><i style="--ic:#0f9f68"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9.500" rx="2.500"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></i><h3>O que é só seu</h3><svg class="chv" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5"/></svg></summary><p>Data de nascimento, anotações, caderno de oração, grifos, cartas, jejuns, sermões do Púlpito, objetivos, livros, versículo de vida e o motivo do personagem favorito. Esses dados ficam no seu celular e na cópia de segurança da sua conta. Não aparecem no painel nem para outras pessoas. Isso vale também para as fotos anexadas no Púlpito.</p></details>
       <details class="pr-i"><summary><i style="--ic:#e8701c"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.500 12S6 5.500 12 5.500 21.500 12 21.500 12 18 18.500 12 18.500 2.500 12 2.500 12z"/><circle cx="12" cy="12" r="3"/></svg></i><h3>O que aparece para outras pessoas</h3><svg class="chv" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5"/></svg></summary><p>Seu apelido, seu nome de usuário (@) e sua foto de perfil aparecem nos comentários dos vídeos, se você comentar. A foto é enviada ao servidor do app em tamanho pequeno. Se não quiser que ela apareça, toque em Remover foto, em Meu perfil.</p></details>
       <details class="pr-i"><summary><i style="--ic:#e39a12"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V11M10 20V4M16 20v-7M21 20H3"/></svg></i><h3>O que o líder vê no painel</h3><svg class="chv" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5"/></svg></summary><p>Nome completo, apelido, nome de usuário (@), foto, e-mail da conta, gênero, faixa de idade (por exemplo, 18 a 24 anos, sem a data de nascimento), nível, XP, leituras concluídas, dias lidos por mês, sequência, personagem favorito, tipo de aparelho, versão do app, data de início e último acesso. Serve para acompanhar o grupo, dar suporte e incentivar a leitura.</p></details>
-      <details class="pr-i"><summary><i style="--ic:#22a5c0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18h10a4 4 0 0 0 .5-8 6 6 0 0 0-11.400 1.600A3.300 3.300 0 0 0 7 18z"/></svg></i><h3>Backup na sua conta</h3><svg class="chv" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5"/></svg></summary><p>Ao entrar na sua conta, o backup automático é ligado (você concorda com isso na tela de entrada): uma cópia dos seus dados fica guardada no servidor do app, ligada à sua conta, para recuperar ao trocar de celular. Ela não aparece no painel do líder. Você pode desativar e apagar a cópia quando quiser em Configurações, na engrenagem do menu ou do perfil. As fotos anexadas no Púlpito não entram no backup e ficam só neste celular.</p></details>
+      <details class="pr-i"><summary><i style="--ic:#22a5c0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18h10a4 4 0 0 0 .5-8 6 6 0 0 0-11.400 1.600A3.300 3.300 0 0 0 7 18z"/></svg></i><h3>Backup na sua conta</h3><svg class="chv" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5"/></svg></summary><p>Ao entrar na sua conta, o backup automático é ligado (você concorda com isso na tela de entrada): uma cópia dos seus dados fica guardada no servidor do app, ligada à sua conta, para recuperar ao trocar de celular. Ela não aparece no painel do líder. Você pode desativar e apagar a cópia quando quiser em Configurações, na engrenagem do menu ou do perfil. As fotos anexadas no Púlpito também podem entrar nessa cópia. Antes de anexar, o app mostra se a foto vai para o backup ou fica só no celular, e você pode tirar todas do backup em Configurações.</p></details>
       <details class="pr-i"><summary><i style="--ic:#7b4fc9"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></i><h3>Mensagens ao suporte</h3><svg class="chv" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5"/></svg></summary><p>Quando você fala com o suporte, o suporte do Connect in God recebe a mensagem com o seu nome. A resposta aparece só para você, em Fale com o suporte, junto com a sua mensagem.</p></details>
       <details class="pr-i"><summary><i style="--ic:#c2338f"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7.500-4.600-7.500-10A4.300 4.300 0 0 1 12 7.400 4.300 4.300 0 0 1 19.500 10c0 5.400-7.500 10-7.500 10z"/></svg></i><h3>Pedidos de oração</h3><svg class="chv" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5"/></svg></summary><p>Só o administrador do app lê os pedidos. Com nome, o pedido vai com seu nome completo, apelido e @. Anônimo, nada que identifique você é guardado junto. A lista que o app prepara para a oração do grupo sai sem nomes. Se você excluir um pedido em Meus pedidos, ele sai da sua conta, mas continua com a liderança; para apagar também de lá, peça ao suporte. Pedidos arquivados são apagados depois de 90 dias.</p></details>
       <details class="pr-i"><summary><i style="--ic:#ff5a3c"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.500" y="5" width="19" height="14" rx="3"/><path d="M10 9.200v5.600l4.800-2.800z"/></svg></i><h3>Vídeos e comentários</h3><svg class="chv" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5"/></svg></summary><p>Quando você assiste a um vídeo, o app conta uma visualização ligada à sua conta, sem mostrar quem foi. As curtidas do vídeo também aparecem só como número. Os comentários aparecem para todos que usam o app. Se você curtir um comentário ou responder a ele, quem escreveu recebe um aviso com o seu apelido. Você pode apagar os seus comentários quando quiser, e qualquer pessoa pode denunciar um comentário. Não escreva dados pessoais, como telefone ou endereço.</p></details>
@@ -1403,7 +1404,7 @@ body:has(.sheet.ou.on) .toast{bottom:calc(158px + env(safe-area-inset-bottom))}
     <label>Texto base<input id="se-b" placeholder="Ex.: 1 João 5:4-5"></label>
     <div class="card"><h3>Tópicos</h3><p class="lbl">Os pontos principais da mensagem, na ordem em que você vai pregar.</p><div id="se-tps"></div><button class="btn fs-m" id="se-addtp">Adicionar tópico</button></div>
     <label>Anotações<span>Introdução, ilustrações, aplicações, apelo e o que mais quiser.</span><textarea id="se-n"></textarea></label>
-    <div class="card"><h3>Fotos</h3><p class="lbl">Anexe imagens que ajudem na mensagem, como uma ilustração, um esboço no papel ou um slide. Até 10 por sermão. Ficam só neste celular.</p><div class="fgal" id="se-fo"></div><label class="fadd" for="se-ff"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8a2 2 0 0 1 2-2h2.5l1.5-2h6l1.5 2H19a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><circle cx="12" cy="13" r="3.5"/></svg>Anexar foto</label><input type="file" id="se-ff" accept="image/*" multiple hidden></div>
+    <div class="card"><h3>Fotos</h3><p class="lbl">Anexe imagens que ajudem na mensagem, como uma ilustração, um esboço no papel ou um slide. Até 10 por sermão.</p><div class="ft-s" id="se-fs" role="status"></div><div class="fgal" id="se-fo"></div><label class="fadd" for="se-ff"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8a2 2 0 0 1 2-2h2.5l1.5-2h6l1.5 2H19a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><circle cx="12" cy="13" r="3.5"/></svg>Anexar foto</label><input type="file" id="se-ff" accept="image/*" multiple hidden></div>
     <div class="card"><h3>Vezes que preguei</h3><p class="lbl">As mesmas pregações da aba Pregações. Ao encerrar o cronômetro no modo pregação, ela já entra aqui.</p><div id="se-reg"></div><button class="btn fs-m" id="se-radd" type="button">Registrar pregação</button></div>
     <div class="fs-x"><button id="se-copy" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8.500" y="8.500" width="12" height="12" rx="3"/><path d="M15.500 8.500V6.500a3 3 0 0 0-3-3h-6a3 3 0 0 0-3 3v6a3 3 0 0 0 3 3h2"/></svg>Copiar sermão</button><button id="se-del" type="button" class="d"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4.500h6V7M6.500 7l1 13h9l1-13M10 11v5.500M14 11v5.500"/></svg>Excluir sermão</button></div>
   </div>
@@ -2088,7 +2089,7 @@ modUi();
    resposta (dnPend), nada vai para a conta nova: nem backup, nem registro no painel, nem foto. "Começar do zero" tira tudo o que é da pessoa e recarrega o app;
    o que ainda não estava no backup dela fica em cig-guarda[uid], só neste celular, e volta sozinho quando ela entrar de novo (dnZera). As fotos do Púlpito
    continuam no banco local, ligadas ao registro dela. Marca nova por pessoa no localStorage já sai junto; só DN_FICA é do aparelho. */
-const DN_FICA=['cig-ou-vz','cig-cons','cig-guarda'],DN_VISTO=['cig-tour','cig-tour27','cig-nov'];
+const DN_FICA=['cig-ou-vz','cig-cons','cig-guarda','cig-ft'],DN_VISTO=['cig-tour','cig-tour27','cig-nov'];
 let dnSai=false,dnP=null;
 const dnTem=()=>gtDados()||temDados()||!!((S.cartas||[]).length||(S.orc||[]).length||Object.keys(S.hl||{}).length||(S.po||[]).length);
 const dnG=()=>{try{return JSON.parse(localStorage.getItem('cig-guarda')||'{}')||{}}catch(e){return {}}};
@@ -2129,13 +2130,13 @@ async function dnConf(){clearTimeout(dnConf.t);if(dnSai||dnP||gBusy||!dnPend())r
   const u=clUser();if(await dnVe(u)===true)dnSegue(u)}
 function dnSegue(u){clSet(true);clPendSet(true);rCloud();pushMem();avSync();pgDepois(4000);setTimeout(clConfere,1200)}
 /* sair da conta: manda antes o que falta para o backup (até 6 s) */
-async function ctSai(){const F=FB();try{if(clOn()&&!dnPend()&&clLs('cig-cloud-suj')!=='0'&&navigator.onLine!==false){clearTimeout(clT);toast('Saindo…');await wt(clPush(),6000)}}catch(e){}
+async function ctSai(){const F=FB();try{if(clOn()&&!dnPend()&&clLs('cig-cloud-suj')!=='0'&&navigator.onLine!==false){clearTimeout(clT);toast('Saindo…');await wt(clPush(),6000)}if(await ftDeve()){toast('Saindo…');await wt(ftSinc(true),8000)}}catch(e){}
   try{if(F)await F.signOut(F.auth)}catch(e){}isAdm=false;$('adm-btn').hidden=true;fbTried=false;try{localStorage.removeItem('cig-acc')}catch(e){}show('hoje');gateShow()}
 /* ---------- backup automático (Google) ---------- */
 const clOn=()=>{try{return localStorage.getItem('cig-cloud')==='1'}catch(e){return false}};
 const clSet=v=>{try{if(v){localStorage.setItem('cig-cloud','1');localStorage.removeItem('cig-cloud-no')}else localStorage.removeItem('cig-cloud')}catch(e){}};
 let clT=0,clLast=0,clBusy=false,bkOpen=false,clFail=false;
-addEventListener('online',()=>{if(clOn())clLater()});
+addEventListener('online',()=>{if(clOn()){clLater();ftLater(9000)}});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&clPend())setTimeout(clConfere,1500)});setTimeout(()=>clConfere(),9000);
 const clUser=()=>fbUser&&!fbUser.isAnonymous?fbUser:null;
 /* conferência pendente (21/12/2026): se a nuvem não respondeu, ou se a pessoa ainda não escolheu entre os dados da conta e os do celular,
@@ -2164,12 +2165,12 @@ function clCobre(a,b){const L=x=>Array.isArray(x)?x:[],tem=(x,y)=>{const s=new S
   const p=a.prof||{},q=b.prof||{};return ['full','name','user','genero','nasc','photo','pers','persW','bat'].every(k=>!q[k]||q[k]===p[k])&&(!q.life||!!p.life)}
 function clAplica(d,at){clPendSet(false);clRest=true;nvVelho();S=Object.assign({read:[],days:[],best:0,notes:{},books:[],sermons:[],preg:[],jej:[],live:null,goals:[],prof:{name:'',photo:''},hl:{}},d);viraAno();avP('aj',null);avP('vd',null);saveLocal();clLast=at;clLs('cig-cloud-at',slMal?1:at);clLs('cig-cloud-suj','0');clOk=true;clOutro=false;
   /* nível e conquistas que já eram da pessoa não são comemorados de novo ao trazer os dados */
-  try{localStorage.removeItem('cig-lv');localStorage.removeItem('cig-cq-seen');cqSeen=null}catch(e){}render();rCloud()}
+  try{localStorage.removeItem('cig-lv');localStorage.removeItem('cig-cq-seen');cqSeen=null}catch(e){}render();rCloud();ftLater()}
 /* true: pode enviar */
 async function clVe(){if(clOk)return true;const F=FB(),u=clUser();if(!F||!u||!clOn()||clPend()||clVe.on||!booted||dnPend())return false;clVe.on=true;clearTimeout(clVe.t);
   try{let s=null;try{s=await wt(F.getDoc(F.doc(F.fs,'backups',u.uid)),10000)}catch(e){}
     if(!s){clFail=true;rCloud();clVe.t=setTimeout(clVai,60000);return false}
-    if(!s.exists()){clOk=true;return true}
+    if(!s.exists()){clOk=true;ftZera(u);return true}
     const x=s.data(),at=+x.at||0;if(at===+clLs('cig-cloud-at')||at===+clLs('cig-cloud-env')){clLs('cig-cloud-at',at);clOk=true;return true}
     let d=null;try{d=await bkRead(x.data)}catch(e){}
     if(d&&(clLs('cig-cloud-suj')==='0'||clCobre(d,S))){
@@ -2180,14 +2181,14 @@ async function clVe(){if(clOk)return true;const F=FB(),u=clUser();if(!F||!u||!cl
     if(d&&clCobre(S,d)){clLs('cig-cloud-at',at);clOk=true;return true}
     clOutro=true;clPendSet(true);setTimeout(clConfere,300);return false}
   finally{clVe.on=false}}
-async function clVai(){if(!clOn()||!clUser())return;if(!booted||!gatePassed){clearTimeout(clVe.t);clVe.t=setTimeout(clVai,2000);return}if(await clVe()&&clLs('cig-cloud-suj')!=='0')clLater()}
+async function clVai(){if(!clOn()||!clUser())return;if(!booted||!gatePassed){clearTimeout(clVe.t);clVe.t=setTimeout(clVai,2000);return}if(await clVe()){if(clLs('cig-cloud-suj')!=='0')clLater();else ftLater()}}
 document.addEventListener('visibilitychange',()=>{if(document.hidden)clSaiu=Date.now();else if(clSaiu&&Date.now()-clSaiu>3e5){clOk=false;setTimeout(clVai,1500)}});
 let clGrd=false;
 async function clPush(){const F=FB(),u=clUser();if(!F||!u||!clOn()||modBlq()||dnPend())return false;if(clPend()){clConfere();return false}if(!clOk&&!await clVe())return false;if(clBusy){clDnv=true;return false}clBusy=true;const mud=clMud;
   try{let code=await bkMake();if(code.length>900000)code=await bkMake({...S,prof:{...S.prof,photo:''}});
     /* a regra do banco recusa a partir de 1 milhão de letras: diz o motivo certo, em vez de pedir internet (26/12/2026) */
     clGrd=code.length>=1000000;if(clGrd)throw 0;
-    const at=Date.now();clLs('cig-cloud-env',slMal?1:at);await F.setDoc(F.doc(F.fs,'backups',u.uid),{data:code,at,v:1});clLast=at;clFail=false;clLs('cig-cloud-at',slMal?1:at);if(clMud===mud)clLs('cig-cloud-suj','0');rCloud();return true}
+    const at=Date.now();clLs('cig-cloud-env',slMal?1:at);await F.setDoc(F.doc(F.fs,'backups',u.uid),{data:code,at,v:1});clLast=at;clFail=false;clLs('cig-cloud-at',slMal?1:at);if(clMud===mud)clLs('cig-cloud-suj','0');rCloud();ftLater();return true}
   catch(e){clFail=true;rCloud();return false}finally{clBusy=false;if(clDnv){clDnv=false;clLater()}}}
 const clLater=()=>{if(!clOn())return;clearTimeout(clT);clT=setTimeout(clPush,4000)};
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&clOn()){clearTimeout(clT);clPush()}});
@@ -2195,7 +2196,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden&&clOn()){cl
 function rCloud(){const on=clOn()&&clUser(),esp=!on&&clOn()&&!fbUser&&!emU&&!!accGet();bkOpen=false;$('bk-show').hidden=true;$('bk-card').hidden=true;$('cl-warn').hidden=!!(on||esp);$('cl-on').hidden=!!(on||esp);$('cl-now').hidden=true;$('cl-off').hidden=!on;
   let at=clLast;try{at=at||+localStorage.getItem('cig-cloud-at')||0}catch(e){}
   const pend=on&&(clFail||(at&&Date.now()-at>864e5));$('cl-dot').className=on?(pend?'pend':'ok'):esp?'pend':'';
-  $('cl-txt').textContent=on?(clGrd?'Backup parado · seus dados passaram do tamanho aceito. Escreva para o suporte':pend?'Backup pendente · conecte-se à internet':at?`Backup ativo · último ${quando(at)}`:'Backup ativo · salvando agora'):esp?'Backup ligado · esperando a internet':'Desativado. Seus dados ficam só neste celular.'}
+  $('cl-txt').textContent=on?(clGrd?'Backup parado · seus dados passaram do tamanho aceito. Escreva para o suporte':pend?'Backup pendente · conecte-se à internet':at?`Backup ativo · último ${quando(at)}`:'Backup ativo · salvando agora'):esp?'Backup ligado · esperando a internet':'Desativado. Seus dados ficam só neste celular.';if(curV==='cfg')ftUi()}
 async function clLogin(){const F=FB();if(!F)throw 'off';const pv=new F.GoogleAuthProvider();
   const cur=F.auth.currentUser;
   if(cur&&!cur.isAnonymous&&!emPend(cur))return cur;
@@ -2208,14 +2209,14 @@ async function clLogin(){const F=FB();if(!F)throw 'off';const pv=new F.GoogleAut
 /* devolve true (restaurou), 'nao' (ficou com os dados do celular), false (a conta não tem backup) ou 'erro' (não deu para conferir) */
 async function clRestore(u,quiet){const F=FB();clPendSet(true);let snap=null;
   for(let k=0;k<2&&!snap;k++){if(k)await new Promise(r=>setTimeout(r,1500));try{snap=await wt(F.getDoc(F.doc(F.fs,'backups',u.uid)),10000)}catch(e){snap=null}}
-  if(!snap)return 'erro';if(!snap.exists()){clPendSet(false);clOk=true;return false}const x=snap.data(),fica=()=>{clPendSet(false);clLs('cig-cloud-at',x.at);clOk=true;clOutro=false};let d=null;
+  if(!snap)return 'erro';if(!snap.exists()){clPendSet(false);clOk=true;ftZera(u);return false}const x=snap.data(),fica=()=>{clPendSet(false);clLs('cig-cloud-at',x.at);clOk=true;clOutro=false};let d=null;
   try{d=await bkRead(x.data);if(!d||typeof d!=='object')throw 0}catch(e){d=null}
   if(!d)return new Promise(res=>{modal('nuvem','Não foi possível abrir o seu backup',`Existe um backup desta conta, salvo ${quando(x.at)}, mas este celular não conseguiu abrir. Ele continua guardado. Você pode tentar de novo depois ou começar um backup novo com os dados deste celular, que substitui o antigo.`,'Tentar depois',()=>res('erro'),'Substituir pelo deste celular');$('m-no').onclick=()=>{$('modal').classList.remove('on');fica();res('nao')}});
   const apply=()=>clAplica(d,x.at),nl=n=>n===1?'1 leitura concluída':n+' leituras concluídas';
   if(quiet==='auto'&&!gtDados()){apply();toast('Dados recuperados da sua conta');return true}
   return new Promise(res=>{const T=clOutro?['Sua conta tem dados de outro aparelho',`Outro celular ou computador com a sua conta salvou dados ${quando(x.at)}, com ${nl((d.read||[]).length)}. Neste aparelho há ${nl(S.read.length)}. Se usar os da conta, eles substituem os deste aparelho. Se usar os daqui, eles substituem os da conta.`,'Usar os da conta','Usar os daqui']:['Encontramos seu backup',`Backup salvo ${quando(x.at)}. Se restaurar, os dados deste celular são substituídos por ele. Se mantiver os dados deste celular, eles passam a ser o seu backup.`,'Restaurar','Manter os dados deste celular'];
-    modal('nuvem',T[0],T[1],T[2],()=>{apply();toast('Dados recuperados');res(true)},T[3]);$('m-no').onclick=()=>{$('modal').classList.remove('on');fica();res('nao')}})}
-function clConsent(go,no){setTimeout(()=>{$('m-no').onclick=()=>{$('modal').classList.remove('on');no&&no()}},0);modal('nuvem','Ativar backup automático?','Seus dados do app (leituras, anotações, jejuns, livros e perfil) serão guardados no servidor do Connect in God, no Google Firebase. Só o criador do app tem acesso a esse servidor, e ele se compromete a não abrir seus dados. Você pode desativar e apagar o backup quando quiser.','Concordo e quero ativar',go,true)}
+    modal('nuvem',T[0],T[1],T[2],()=>{apply();toast('Dados recuperados');res(true)},T[3]);$('m-no').onclick=()=>{$('modal').classList.remove('on');fica();ftSobra(d);res('nao')}})}
+function clConsent(go,no){setTimeout(()=>{$('m-no').onclick=()=>{$('modal').classList.remove('on');no&&no()}},0);modal('nuvem','Ativar backup automático?','Seus dados do app (leituras, anotações, jejuns, livros, sermões e perfil) serão guardados no servidor do Connect in God, no Google Firebase. Só o criador do app tem acesso a esse servidor, e ele se compromete a não abrir seus dados. Você pode desativar e apagar o backup quando quiser.','Concordo e quero ativar',go,true)}
 async function clAtivar(fromWelcome){
   try{const u=await clLogin();fbUser=u;if(await dnVe(u)!==true)return false;clSet(true);
     const ok=await clRestore(u);
@@ -3010,7 +3011,7 @@ let tbK=null;function tbPos(k){const i=TABS.findIndex(t=>t[0]===k),p=$('tb-p');i
 let curV='hoje',menuFrom='hoje',cfgFrom='mais';
 document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.v==='hoje'));tbPos('hoje');
 const SUBV=['notas','livros','est','rec','vsal','rtano','pulpito','obj','busca','grifos','ilus','pvl','lembrete','cartas','sec','sug','admsg','adpo','adav','adm','ler','priv'],backFrom={};let navBk=false;
-const show=k=>{if(k!=='perfil')pvvFecha();if(k==='cfg'){cfTopo();rCloud()}if(SUBV.includes(k)&&curV!==k&&!navBk)backFrom[k]=curV;if(k!=='lembrete'){const sk=document.getElementById('cal-skip');if(sk)sk.hidden=true}if(!navBk&&k==='mais'&&curV!=='mais'&&curV!=='cfg')menuFrom=curV;if(!navBk&&k==='cfg'&&curV!=='cfg')cfgFrom=curV;if(k==='nov'&&curV!=='nov')nvFrom=curV;curV=k;if(k==='ler')rLer();if(k==='ilus')rIlus();if(k==='pvl')rPvl();if(k==='rec')rRec();if(k==='est')rEst();if(k==='vsal')rVsal();if(k==='rtano')rRtAno();if(k==='cartas')rCartas();if(k==='sec'){rSec();setTimeout(SOM.prepara,400)}if(k==='lembrete')lbNoite();if(k==='notas')rNotas();if(k==='nov')rNov();if(k==='sug'){rSug();sgFetch(true)}if(k==='admsg')loadMsg();if(k==='adpo')loadPo();if(k==='adav')loadMu();if(k==='adm')loadAdm();else if(/painel/i.test(location.hash)){try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}const tk=['notas','nov','livros','est','rec','vsal','rtano','pulpito','obj','busca','grifos','ilus','pvl','lembrete','adm','cartas','sec','sug','admsg','adpo','adav','ler','priv','cfg'].includes(k)?((k==='cfg'&&cfgFrom==='perfil')||k==='vsal'||k==='rtano'||k==='sec'?'perfil':'mais'):k;$('mn').classList.toggle('on',k==='mais');$('nv').classList.toggle('on',k==='nov');document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+k));document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.v===tk));tbPos(tk);if(k==='conq')try{rConq()}catch(e){}if(k==='plano')rPlano();window.scrollTo(0,0)};
+const show=k=>{if(k!=='perfil')pvvFecha();if(k==='cfg'){cfTopo();rCloud();ftUi()}if(SUBV.includes(k)&&curV!==k&&!navBk)backFrom[k]=curV;if(k!=='lembrete'){const sk=document.getElementById('cal-skip');if(sk)sk.hidden=true}if(!navBk&&k==='mais'&&curV!=='mais'&&curV!=='cfg')menuFrom=curV;if(!navBk&&k==='cfg'&&curV!=='cfg')cfgFrom=curV;if(k==='nov'&&curV!=='nov')nvFrom=curV;curV=k;if(k==='ler')rLer();if(k==='ilus')rIlus();if(k==='pvl')rPvl();if(k==='rec')rRec();if(k==='est')rEst();if(k==='vsal')rVsal();if(k==='rtano')rRtAno();if(k==='cartas')rCartas();if(k==='sec'){rSec();setTimeout(SOM.prepara,400)}if(k==='lembrete')lbNoite();if(k==='notas')rNotas();if(k==='nov')rNov();if(k==='sug'){rSug();sgFetch(true)}if(k==='admsg')loadMsg();if(k==='adpo')loadPo();if(k==='adav')loadMu();if(k==='adm')loadAdm();else if(/painel/i.test(location.hash)){try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}const tk=['notas','nov','livros','est','rec','vsal','rtano','pulpito','obj','busca','grifos','ilus','pvl','lembrete','adm','cartas','sec','sug','admsg','adpo','adav','ler','priv','cfg'].includes(k)?((k==='cfg'&&cfgFrom==='perfil')||k==='vsal'||k==='rtano'||k==='sec'?'perfil':'mais'):k;$('mn').classList.toggle('on',k==='mais');$('nv').classList.toggle('on',k==='nov');document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+k));document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.v===tk));tbPos(tk);if(k==='conq')try{rConq()}catch(e){}if(k==='plano')rPlano();window.scrollTo(0,0)};
 const MAIS_IC={pvl:'<rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="M10 9.2v5.6l4.8-2.8z"/>',notas:'<path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/>',perfil:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',obj:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',cartas:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',livros:'<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/>',pulpito:'<rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4M8 22h8"/>',ler:'<path d="M2 5h6a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2z"/><path d="M22 5h-6a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h7z"/>',ilus:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 16l5-5 4 4 3-3 6 6"/><circle cx="15.5" cy="8.5" r="1.5"/>',busca:'<circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/>',grifos:'<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>',lembrete:'<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/>',tour:'<circle cx="12" cy="12" r="9"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01"/>',priv:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><rect x="9.5" y="11" width="5" height="4" rx="1"/><path d="M10.5 11V9.5a1.5 1.5 0 0 1 3 0V11"/>',sug:'<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',adm:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6.5 6.5 0 0 1 3.5 6"/>'};
 /* Connect Play: enquanto a área de jogos estiver fechada, o toque balança o cadeado e explica */
 function cplAviso(){const b=$('cpl-b');b.classList.remove('nao');void b.offsetWidth;b.classList.add('nao');modalSvg('<span class="cpl-m"><img src="jogos/controle.webp" alt="" width="680" height="427"></span>','Projeto em desenvolvimento','O Connect Play, a área de jogos bíblicos do Connect in God, ainda está sendo preparado. Quando estiver pronto, o aviso chega aqui no app.','Entendi')}
@@ -3100,7 +3101,7 @@ $('se-tps').addEventListener('click',e=>{const x=S.sermons.find(z=>z.id===serId)
   const b=e.target.closest('button[data-rt]');if(!b)return;const r=+b.dataset.rt;x.tp=(x.tp||[]).filter((_,k)=>k!==r);if(x.tc)x.tc=x.tc.filter((_,k)=>k!==r);tcOpen=null;drawTps();touch()});
 $('se-addtp').onclick=()=>{const x=S.sermons.find(z=>z.id===serId);x.tp=[...(x.tp||[]),''];drawTps();touch();const all=$('se-tps').querySelectorAll('textarea');all[all.length-1].focus()};
 $('ser-x').onclick=closeSer;
-$('se-del').onclick=()=>{const id=serId;modal('cf_sermao','Excluir este sermão?','Ele será apagado e não poderá ser recuperado.','Excluir',()=>{((S.sermons.find(z=>z.id===id)||{}).fo||[]).forEach(fotoDel);S.sermons=S.sermons.filter(z=>z.id!==id);saveLocal();pushSer(id);closeSer();toast('Sermão excluído')},true)};
+$('se-del').onclick=()=>{const id=serId;modal('cf_sermao','Excluir este sermão?','Ele será apagado e não poderá ser recuperado.','Excluir',()=>{((S.sermons.find(z=>z.id===id)||{}).fo||[]).forEach(f=>fotoDel(f));S.sermons=S.sermons.filter(z=>z.id!==id);saveLocal();pushSer(id);closeSer();toast('Sermão excluído')},true)};
 $('se-copy').onclick=async()=>{const x=S.sermons.find(z=>z.id===serId);const txt=`${x.t||'Sermão'}\nTexto base: ${x.b||'-'}\n\nTópicos:\n${(x.tp||[]).filter(Boolean).map((t,k)=>`${k+1}. ${t}`).join('\n')}\n\nAnotações:\n${x.n||''}`;try{await navigator.clipboard.writeText(txt);toast('Sermão copiado')}catch(e){toast('Não foi possível copiar neste aparelho')}};
 
 /* ---------- púlpito: modo pregação ---------- */
@@ -3230,9 +3231,9 @@ function pnOp(q){const [k,t,nv,ou,ph,ini]=PN_OP[q],L=pnUsa(k,ini),v=PN[k],n=pnNo
 function pnQ(q){const [k,,,,,ini]=PN_OP[q],s=pnParece(PN[k],pnUsa(k,ini)),e=$('pn-q'+q);if(e)e.innerHTML=s?`<div class="pn-q"><p>Já existe <b>${esc(s)}</b>. É ${q==='ig'?'a mesma igreja':'o mesmo culto'}?</p><button type="button" data-po="${q}" data-v="${esc(s)}">É ${q==='ig'?'a mesma':'o mesmo'}</button></div>`:'';if(s&&e){const r=$('pn-s'),d=e.getBoundingClientRect().bottom+12-r.getBoundingClientRect().bottom;if(d>0)r.scrollTop+=d}}
 const pnRes=()=>[PN.pub&&`${PN.pub} ${+PN.pub===1?'pessoa':'pessoas'}`,+PN.ac?`${PN.ac} ${+PN.ac===1?'decisão':'decisões'}`:'',PN.s&&durTxt(PN.s),PN.link&&'gravação',PN.fo&&'foto'].filter(Boolean).join(', ');
 function pnDe(){const nb=(k,t,ps,cls,v)=>`<div class="pn-nb ${cls}"><label for="pn-n${k}">${t}</label><div><button type="button" data-pm="${k}:-${ps}" aria-label="Diminuir ${t.toLowerCase()}">−</button><input id="pn-n${k}" data-pi="${k}" type="number" min="0" inputmode="numeric" placeholder="0" value="${esc(v)}"><button type="button" data-pm="${k}:${ps}" aria-label="Aumentar ${t.toLowerCase()}">+</button></div></div>`;
-  $('pn-de').innerHTML=`<div class="pn-d"><button type="button" data-pn="mais" aria-expanded="${PN.mais}"><i>${PN_I.det}</i><span><b>Mais detalhes</b><small id="pn-re">${pnRes()||'Público, decisões, duração, gravação e foto'}</small></span>${PN_I.abre}</button>${PN.mais?`<div class="pn-dx"><div class="pn-n">${nb('pub','Público',10,'',PN.pub)}${nb('ac','Aceitaram Jesus',1,'ok',PN.ac)}</div>${PN.outra?'':`<label class="pn-i"><span>Texto bíblico</span><input data-pi="txt" id="pn-it2" placeholder="Ex.: João 3:16" value="${esc(PN.txt)}" autocomplete="off" maxlength="160"></label>`}<label class="pn-i"><span>Duração em minutos</span><input data-pi="min" id="pn-mi" type="number" min="1" max="300" inputmode="numeric" placeholder="Ex.: 35" value="${PN.s?Math.max(1,Math.round(PN.s/60)):''}"></label><label class="pn-i"><span>Link da gravação</span><input data-pi="link" id="pn-li" type="url" inputmode="url" placeholder="https://" value="${esc(PN.link)}" autocomplete="off" maxlength="600"></label>${PN.fo?`<div class="pn-ft" id="pn-ft"><img alt="Foto do culto"><button type="button" data-pn="fx">Tirar foto</button></div>`:`<label class="pn-f2">${PN_I.foto}<span><b>Anexar foto do culto</b><small>Fica só neste celular.</small></span><input type="file" accept="image/*" id="pn-ff"></label>`}</div>`:''}</div>${PN.id?`<button type="button" class="pn-ap" style="margin-top:14px" data-pn="ap">${PN_I.lixo}Excluir pregação</button>`:''}`;if(PN.mais&&PN.fo)fotoURL(PN.fo).then(u=>{const e=$('pn-ft');if(!e)return;if(u)e.firstChild.src=u;else e.firstChild.outerHTML='<p>A foto deste culto não está neste celular.</p>'})}
+  $('pn-de').innerHTML=`<div class="pn-d"><button type="button" data-pn="mais" aria-expanded="${PN.mais}"><i>${PN_I.det}</i><span><b>Mais detalhes</b><small id="pn-re">${pnRes()||'Público, decisões, duração, gravação e foto'}</small></span>${PN_I.abre}</button>${PN.mais?`<div class="pn-dx"><div class="pn-n">${nb('pub','Público',10,'',PN.pub)}${nb('ac','Aceitaram Jesus',1,'ok',PN.ac)}</div>${PN.outra?'':`<label class="pn-i"><span>Texto bíblico</span><input data-pi="txt" id="pn-it2" placeholder="Ex.: João 3:16" value="${esc(PN.txt)}" autocomplete="off" maxlength="160"></label>`}<label class="pn-i"><span>Duração em minutos</span><input data-pi="min" id="pn-mi" type="number" min="1" max="300" inputmode="numeric" placeholder="Ex.: 35" value="${PN.s?Math.max(1,Math.round(PN.s/60)):''}"></label><label class="pn-i"><span>Link da gravação</span><input data-pi="link" id="pn-li" type="url" inputmode="url" placeholder="https://" value="${esc(PN.link)}" autocomplete="off" maxlength="600"></label>${PN.fo?`<div class="pn-ft" id="pn-ft"><img alt="Foto do culto"><button type="button" data-pn="fx">Tirar foto</button></div>`:`<label class="pn-f2">${PN_I.foto}<span><b>Anexar foto do culto</b><small>${ftBoa()?'Entra no backup da sua conta.':'Fica só neste celular.'}</small></span><input type="file" accept="image/*" id="pn-ff"></label>`}</div>`:''}</div>${PN.id?`<button type="button" class="pn-ap" style="margin-top:14px" data-pn="ap">${PN_I.lixo}Excluir pregação</button>`:''}`;if(PN.mais&&PN.fo)fotoURL(PN.fo).then(u=>{const e=$('pn-ft');if(!e)return;if(u)e.firstChild.src=u;else e.firstChild.outerHTML='<p>A foto deste culto não está neste celular.</p>'})}
 /* fotos: a anexada e não usada sai do celular; a antiga só sai depois de salvar */
-function pnFotos(fica){PN.fN.concat(PN.fO||[]).forEach(f=>{if(f&&f!==fica)fotoDel(f)})}
+function pnFotos(fica){PN.fN.forEach(f=>{if(f&&f!==fica)fotoDel(f,true)});if(PN.fO&&PN.fO!==fica)fotoDel(PN.fO)}
 function pnSalva(inc){const d=pnDados(),id=PN.id||'p'+Date.now().toString(36),novo={...(S.preg.find(p=>p.id===id)||{}),id,...d};if(!novo.fo)delete novo.fo;if(!/^https:\/\//.test(novo.link))novo.link='';
   S.preg=S.preg.some(p=>p.id===id)?S.preg.map(p=>p.id===id?novo:p):[...S.preg,novo];pnFotos(novo.fo);PN.fN=[];PN.fO='';save('pulpito');const ed=PN.modo==='edita',fa=pnFalta(novo),eu=PN;
   const fim=()=>{if(PN===eu)pnFecha();render();if(serId!==null)drawReg();toast(fa?'Guardada para completar':ed?'Alterações salvas':'Pregação registrada. Glória a Deus!');
@@ -3260,7 +3261,7 @@ function pnLiga(m){
       if(PN.link&&!/^https:\/\/\S+\.\S+/.test(PN.link.trim())){PN.mais=true;pnDe();$('pn-li').scrollIntoView({block:'center'});$('pn-li').focus();return toast('O link precisa começar com https://')}
       return pnSalva()}});
   m.addEventListener('input',e=>{const k=e.target.dataset.pi;if(!k)return;if(k==='min')PN.s=Math.min(300,Math.max(0,Math.round(+e.target.value||0)))*60;else PN[k]=e.target.value;if(k==='igreja')pnQ('ig');if(k==='culto')pnQ('cu');if(k==='msg'||k==='txt'||k==='igreja'||k==='culto')pnTopo();if($('pn-re'))$('pn-re').textContent=pnRes()||'Público, decisões, duração, gravação e foto'});
-  m.addEventListener('change',async e=>{if(e.target.id==='pn-id'&&e.target.value){const h=pnIso(new Date());PN.data=e.target.value>h?h:e.target.value;pnDaM()}if(e.target.id==='pn-ff'&&e.target.files[0]){const de=PN;try{const id=await fotoNova(e.target.files[0]);if(PN!==de)return fotoDel(id);PN.fN.push(id);PN.fo=id;pnDe()}catch(er){fotoErr(er)}}});
+  m.addEventListener('change',async e=>{if(e.target.id==='pn-id'&&e.target.value){const h=pnIso(new Date());PN.data=e.target.value>h?h:e.target.value;pnDaM()}if(e.target.id==='pn-ff'&&e.target.files[0]){const de=PN;ftMarca();try{const id=await fotoNova(e.target.files[0]);if(PN!==de)return fotoDel(id,true);PN.fN.push(id);PN.fo=id;pnDe()}catch(er){fotoErr(er)}}});
   m.addEventListener('click',e=>{if(e.target.id==='pn-id'&&matchMedia('(pointer:fine)').matches)try{e.target.showPicker()}catch(x){}});
 }
 /* lista: as que faltam completar primeiro (a partir de 4, só 2 e o botão que mostra o resto), depois as completas, por ano */
@@ -5546,13 +5547,14 @@ function trSet(t){if(t===trCur())return;flushNote();S.prof={...S.prof,tr:t};save
   buTr()}
 document.addEventListener('click',e=>{const b=e.target.closest('#trsel [data-tr],#trsel-cfg [data-tr],#trsel-bu [data-tr]');if(b)trSet(b.dataset.tr)});
 trSel();setTimeout(()=>lifeTr(trCur()),2500);
-/* ---------- fotos (IndexedDB, só no aparelho) ---------- */
+/* ---------- fotos (IndexedDB do aparelho; a cópia na conta está em "fotos do Púlpito no backup", logo abaixo) ---------- */
 const FDB={p:null,open(){if(!this.p)this.p=new Promise((res,rej)=>{if(!window.indexedDB)return rej(new Error('sem idb'));const r=indexedDB.open('cig-fotos',1);r.onupgradeneeded=()=>r.result.createObjectStore('f');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)});return this.p},
   async run(m,fn){const d=await this.open();return new Promise((res,rej)=>{const t=d.transaction('f',m),st=t.objectStore('f');let out;const rq=fn(st);if(rq)rq.onsuccess=()=>{out=rq.result};t.oncomplete=()=>res(out);t.onerror=()=>rej(t.error);t.onabort=()=>rej(t.error)})},
-  put(id,b){return this.run('readwrite',st=>st.put(b,id))},get(id){return this.run('readonly',st=>st.get(id))},del(id){return this.run('readwrite',st=>st.delete(id))}};
+  put(id,b){return this.run('readwrite',st=>st.put(b,id))},get(id){return this.run('readonly',st=>st.get(id))},del(id){return this.run('readwrite',st=>st.delete(id))},keys(){return this.run('readonly',st=>st.getAllKeys())}};
 const fUrl={};
-async function fotoURL(id){if(fUrl[id])return fUrl[id];try{const b=await FDB.get(id);if(!b)return null;return fUrl[id]=URL.createObjectURL(b)}catch(e){return null}}
-function fotoDel(id){if(!id)return;try{if(fUrl[id]){URL.revokeObjectURL(fUrl[id]);delete fUrl[id]}}catch(e){}FDB.del(id).catch(()=>{})}
+async function fotoURL(id){if(fUrl[id])return fUrl[id];let b=null;try{b=await FDB.get(id)}catch(e){}try{if(!b)b=await ftTraz(id);if(!b)return null;return fUrl[id]=fUrl[id]||URL.createObjectURL(b)}catch(e){return null}}
+/* nova: foto que nunca chegou a ser salva em um sermão ou pregação, então não está na conta */
+function fotoDel(id,nova){if(!id)return;if(!nova)ftTira(id);try{if(fUrl[id]){URL.revokeObjectURL(fUrl[id]);delete fUrl[id]}}catch(e){}FDB.del(id).catch(()=>{})}
 function fotoHyd(root){if(!root)return;root.querySelectorAll('img[data-fid]').forEach(async im=>{const u=await fotoURL(im.dataset.fid);const b=im.closest('.fth');if(u)im.src=u;else if(b)b.hidden=true})}
 function fotoLer(file){return new Promise((res,rej)=>{const u=URL.createObjectURL(file),im=new Image();im.onload=()=>{URL.revokeObjectURL(u);res(im)};im.onerror=()=>{URL.revokeObjectURL(u);rej(new Error('img'))};im.src=u})}
 async function fotoNova(file){
@@ -5564,14 +5566,105 @@ async function fotoNova(file){
   const id='f'+Date.now().toString(36)+Math.random().toString(36).slice(2,7);await FDB.put(id,blob);return id}
 const fotoErr=e=>toast(e&&e.message==='tipo'?'Escolha um arquivo de imagem.':e&&e.name==='QuotaExceededError'?'Sem espaço no celular para guardar a foto.':'Não foi possível anexar a foto. Tente outra imagem.');
 const FMAX=10;
-function drawFo(){const x=S.sermons.find(z=>z.id===serId);if(!x)return;const fo=x.fo||[];$('se-fo').innerHTML=fo.map(f=>`<button class="fth" data-fv="${esc(f)}" data-fk="ser" aria-label="Ver foto"><img data-fid="${esc(f)}" alt="Foto do sermão"></button>`).join('');$('se-fo').hidden=!fo.length;fotoHyd($('se-fo'));document.querySelector('label[for="se-ff"]').hidden=fo.length>=FMAX}
-$('se-ff').addEventListener('change',async e=>{const fs=[...e.target.files];e.target.value='';const x=S.sermons.find(z=>z.id===serId);if(!x||!fs.length)return;const livre=FMAX-(x.fo||[]).length;if(fs.length>livre)toast(`Cada sermão aceita até ${FMAX} fotos.`);$('ser-st').textContent='Anexando foto…';
+/* ---------- fotos do Púlpito no backup (26/12/2026, pedido do Roger) ----------
+   Uma foto por documento, em backups/{uid}/fotos/{id}, com {d: JPEG em base64, at}: juntas no backup elas passariam do limite de 1 MB. O que vai é uma cópia de
+   até FT_B bytes; a do celular não muda. ftSinc roda depois de cada backup e envia só o que falta, apaga da conta o que saiu do Púlpito e traz o que falta aqui.
+   S.prefs.ftBk: '1' vai para a conta, '0' a pessoa tirou, vazio sem escolha. Quem já tinha fotos leu no app que elas ficavam só no celular; por isso, sem
+   escolha, elas continuam só aqui até a pessoa tocar em Incluir no backup (ftLig). S.fx: fotos a apagar da conta. cig-ft: por conta, as que se sabe que estão
+   lá (ok), as que não estavam (no), as que saíram do Púlpito (v) e o dia da última conferência (c). Sem as regras novas do Firestore, ftNao fica ligado e tudo segue só no celular. */
+const FT_B=300000,FT_MAX=150,FT_ID=/^f[a-z0-9]{8,20}$/;
+let ftT=0,ftJ=null,ftNao=false,ftCheio=false;const ftVoo=new Set(),ftPula=new Set(),ftPed={};
+const ftIds=()=>[...new Set([...S.sermons.flatMap(x=>x.fo||[]),...S.preg.map(p=>p.fo)])].filter(i=>i&&FT_ID.test(i));
+const ftPr=()=>(S.prefs||{}).ftBk,ftLig=()=>ftPr()==='1'||(!ftPr()&&!ftIds().length);
+const ftBoa=()=>clOn()&&!!clUser()&&!ftNao&&ftLig();
+const ftTd=()=>{try{return JSON.parse(localStorage.getItem('cig-ft')||'{}')||{}}catch(e){return {}}};
+const ftR=u=>({ok:{},no:{},v:{},c:'',...(ftTd()[u.uid]||{})});
+const ftG=(u,f)=>{const T=ftTd(),r=ftR(u);f(r);T[u.uid]=r;clLs('cig-ft',JSON.stringify(T))};
+const ftZera=u=>{const T=ftTd();if(T[u.uid]){delete T[u.uid];clLs('cig-ft',JSON.stringify(T))}};
+const ftDoc=(F,u,id)=>F.doc(F.fs,'backups',u.uid,'fotos',id);
+const ftNeg=e=>{if(e&&e.code==='permission-denied')ftNao=true;return 0};
+const ftVale=u=>{const x=clUser();return !!x&&x.uid===u.uid&&clOn()&&clOk&&!clPend()&&!dnPend()&&!modBlq()&&!ftNao&&navigator.onLine!==false};
+/* ao anexar a primeira foto, a pessoa leu ao lado do botão que ela entra no backup */
+function ftMarca(){if(!ftPr()&&ftBoa()){S.prefs={...(S.prefs||{}),ftBk:'1'};save('perfil',300)}}
+function ftTira(id){if(!clOn()||!FT_ID.test(id))return;S.fx=[...new Set([...(S.fx||[]),id])].slice(-300);saveLocal();clLater()}
+/* a pessoa ficou com os dados do celular: as fotos que só existiam nos dados da conta saem de lá */
+function ftSobra(d){try{const m=ftIds();[...(d.sermons||[]).flatMap(x=>x.fo||[]),...(d.preg||[]).map(p=>p.fo)].forEach(i=>{if(i&&!m.includes(i))ftTira(i)})}catch(e){}}
+async function ftCopia(b){if(b.size<=FT_B)return b;const im=await fotoLer(b),L=Math.max(im.naturalWidth,im.naturalHeight),cv=document.createElement('canvas');let c=null;
+  for(const [M,q] of [[1600,.7],[1600,.55],[1280,.6],[1024,.55],[800,.5],[640,.4]]){const k=Math.min(1,M/L);cv.width=Math.max(1,Math.round(im.naturalWidth*k));cv.height=Math.max(1,Math.round(im.naturalHeight*k));const g=cv.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,cv.width,cv.height);g.drawImage(im,0,0,cv.width,cv.height);
+    c=await new Promise(r=>cv.toBlob(r,'image/jpeg',q));if(c&&c.size<=FT_B)return c}
+  return null}
+const ftB64=b=>new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(String(r.result).split(',')[1]||'');r.onerror=()=>rej(r.error);r.readAsDataURL(b)});
+const ftBlob=d=>{const s=atob(d),u=new Uint8Array(s.length);for(let k=0;k<s.length;k++)u[k]=s.charCodeAt(k);return new Blob([u],{type:'image/jpeg'})};
+/* traz uma foto da conta: devolve a imagem, null se ela não está lá ou undefined se não deu para saber */
+function ftTraz(id,auto){if(ftPed[id])return ftPed[id];const p=ftTr1(id,auto).catch(()=>undefined);ftPed[id]=p;p.then(()=>{delete ftPed[id]});return p}
+async function ftTr1(id,auto){const F=FB(),u=clUser();if(!F||!u||!ftBoa()||dnPend()||!FT_ID.test(id)||navigator.onLine===false)return undefined;
+  const n=ftR(u).no[id];if(n&&Date.now()-n<(auto?36e5:15e3))return null;
+  const s=await wt(F.getDoc(ftDoc(F,u,id)).catch(ftNeg),25000);if(!s)return undefined;
+  if(!s.exists()){ftG(u,r=>{r.no[id]=Date.now();delete r.ok[id]});return null}
+  const b=ftBlob(s.data().d);try{await FDB.put(id,b)}catch(e){ftCheio=true}
+  ftG(u,r=>{r.ok[id]=1;delete r.no[id]});return b}
+const ftLater=(ms=1500)=>{clearTimeout(ftT);ftT=setTimeout(ftSinc,ms)};
+function ftSinc(so){clearTimeout(ftT);if(ftJ)return ftJ;ftJ=ftFaz(so===true).catch(()=>{}).then(()=>{ftJ=null;ftUi()});return ftJ}
+/* há foto para enviar? */
+async function ftDeve(){try{const u=clUser();if(!u||!ftVale(u)||!ftLig()||!ftIds().length)return false;const r=ftR(u),k=new Set(await FDB.keys());return ftIds().some(i=>k.has(i)&&!r.ok[i])}catch(e){return false}}
+async function ftFaz(so){const F=FB(),u=clUser(),depois=()=>ftLater(120000);if(!F||!u||!booted||!ftVale(u))return;
+  /* 1. apaga da conta o que não está mais no Púlpito, só depois que o backup já foi sem ela */
+  if(clLs('cig-cloud-suj')==='0'){const tudo=ftPr()==='0';let mud=false;
+    for(const id of new Set([...(S.fx||[]),...Object.keys(ftR(u).ok)])){const usa=ftIds().includes(id),ped=(S.fx||[]).includes(id);
+      /* sumiu do Púlpito sem ninguém ter apagado neste celular: espera 3 dias, para um defeito nos dados não levar a foto junto */
+      if(!usa&&!ped&&!tudo){const v=ftR(u).v[id];if(!v)ftG(u,r=>{r.v[id]=Date.now()});if(!v||Date.now()-v<2592e5)continue}
+      else if(usa&&ftR(u).v[id])ftG(u,r=>{delete r.v[id]});
+      if(!usa||tudo){if(!ftVale(u))return;const x=await wt(F.deleteDoc(ftDoc(F,u,id)).then(()=>1,ftNeg),20000);if(ftNao)return;if(!x)return depois();ftG(u,r=>{delete r.ok[id];delete r.v[id]})}
+      if(ped){S.fx=S.fx.filter(i=>i!==id);mud=true}}
+    if(mud){if(!S.fx.length)delete S.fx;saveLocal();clLater()}}
+  if(!ftLig())return;
+  /* 2. uma vez por dia, confere se a conta tem mesmo o que se espera (uma leitura) */
+  if(ftIds().some(i=>ftR(u).ok[i])&&ftR(u).c!==todayS){const n=await wt(F.count(F.collection(F.fs,'backups',u.uid,'fotos')).then(q=>q.data().count,e=>{ftNeg(e);return -1}),10000);
+    if(ftNao)return;if(n!==null&&n>=0)ftG(u,r=>{r.c=todayS;if(n<ftIds().filter(i=>r.ok[i]).length)r.ok={}})}
+  /* 3. envia, uma por vez */
+  const aqui=new Set(await FDB.keys());
+  for(const id of ftIds()){if(!aqui.has(id)||ftR(u).ok[id]||ftVoo.has(id)||ftPula.has(id))continue;if(!ftVale(u)||!ftLig())return;if(!ftIds().includes(id))continue;
+    if(ftIds().filter(i=>ftR(u).ok[i]).length>=FT_MAX)break;
+    let d='';try{const c=await ftCopia(await FDB.get(id));if(c)d=await ftB64(c)}catch(e){}if(!d){ftPula.add(id);continue}
+    if(!ftVale(u)||!ftIds().includes(id))return depois();
+    ftVoo.add(id);const x=await wt(F.setDoc(ftDoc(F,u,id),{d,at:Date.now()}).then(()=>{ftVoo.delete(id);ftG(u,r=>{r.ok[id]=1;delete r.no[id]});ftUi();return 1},e=>{ftVoo.delete(id);return ftNeg(e)}),45000);
+    if(ftNao)return;if(!x)return depois()}
+  if(so)return;
+  /* 4. traz as que faltam neste celular */
+  let veio=false;for(const id of ftIds()){if(aqui.has(id)||ftCheio)continue;if(!ftVale(u)||!ftLig())return;const b=await ftTraz(id,true);if(b===undefined){depois();break}if(b)veio=true}
+  if(veio){if(serId!==null&&$('ser').classList.contains('on'))drawFo();rPreg()}}
+/* todas as fotos do Púlpito estão neste celular (ou não existem na conta)? traz o que falta */
+async function ftTodas(){let k;try{k=new Set(await FDB.keys())}catch(e){return true}const f=ftIds().filter(i=>!k.has(i));if(!f.length||!ftBoa())return true;toast('Trazendo as fotos da sua conta…');
+  for(const id of f)if(await ftTraz(id)===undefined&&!ftNao)return false;return !ftCheio}
+/* apaga todas da conta: as conhecidas e, se ainda sobrar alguma, o que a conta listar */
+async function ftApaga(F,u){try{const ok=x=>wt(F.deleteDoc(x).then(()=>1,ftNeg),15000);for(const id of new Set([...ftIds(),...(S.fx||[]),...Object.keys(ftR(u).ok)])){const x=await ok(ftDoc(F,u,id));if(ftNao||!x)break}
+    const C=F.collection(F.fs,'backups',u.uid,'fotos');for(let k=0;k<60&&!ftNao;k++){const q=await wt(F.count(C).then(z=>z.data().count,ftNeg),10000);if(!q)break;const L=await wt(F.getDocs(F.query(C,F.limit(3))),30000);if(!L||!L.docs.length)break;for(const x of L.docs)await ok(ftDoc(F,u,x.id))}}catch(e){}
+  ftZera(u);if(S.fx){delete S.fx;saveLocal()}}
+function ftLiga(){S.prefs={...(S.prefs||{}),ftBk:'1'};save('perfil',300);ftUi();ftLater(300);toast('As fotos do Púlpito vão para o backup da sua conta')}
+async function ftDesliga(){if(!clUser()||navigator.onLine===false)return toast('Conecte-se à internet e tente de novo.');if(!await ftTodas())return toast('Nem todas as fotos chegaram a este celular. Tente de novo com uma internet melhor.');
+  S.prefs={...(S.prefs||{}),ftBk:'0'};save('perfil',300);ftUi();toast('As fotos ficam só neste celular')}
+/* o que a pessoa lê, sempre conforme o que já está na conta */
+function ftFrase(ids,aqui,todas){const on=clOn(),u=clUser();if(!on||(!u&&(fbUser||emU||!accGet()))||ftNao)return ['Ficam só neste celular.',0];
+  if(!ftLig())return ['Ficam só neste celular.',1];if(!ids.length)return [todas?'As fotos que você anexar entram no backup da sua conta.':'Entram no backup da sua conta.',0];
+  const dono=u||{uid:clLs('cig-dono')||''},r=ftR(dono),so=ids.filter(i=>aqui.has(i)&&!r.ok[i]).length,vem=ids.filter(i=>!aqui.has(i)&&!r.no[i]).length,sem=ids.filter(i=>!aqui.has(i)&&r.no[i]).length;
+  if(so)return [ftIds().filter(i=>r.ok[i]).length>=FT_MAX?`O backup guarda até ${FT_MAX} fotos. ${so===1?'1 foto ficou':so+' fotos ficaram'} só neste celular.`:`${so===1?'1 foto ainda não foi':so+' fotos ainda não foram'} para o backup da sua conta.`,0];
+  if(vem)return [`${vem===1?'1 foto está na sua conta e ainda não chegou':vem+' fotos estão na sua conta e ainda não chegaram'} a este celular.`,0];
+  if(sem)return [`${sem===1?'1 foto não está':sem+' fotos não estão'} neste celular nem no backup.`,0];
+  return [ids.length===1?'Guardada no backup da sua conta.':`${todas?ids.length+' fotos guardadas':'Guardadas'} no backup da sua conta.`,0]}
+async function ftUi(){const n=ftUi.n=(ftUi.n||0)+1;let k=[];try{k=await FDB.keys()}catch(e){}if(n!==ftUi.n)return;const aqui=new Set(k),x=S.sermons.find(z=>z.id===serId),c=$('ft-card');
+  if(x){const [a,b]=ftFrase((x.fo||[]).filter(i=>FT_ID.test(i)),aqui),h=`<p class="lbl">${a}</p>${b?'<button type="button" class="btn fs-m" data-ftl>Incluir no backup da conta</button>':''}`;if($('se-fs')._h!==h){$('se-fs')._h=h;$('se-fs').innerHTML=h}}
+  c.hidden=!clOn()||!clUser()||ftNao||!(ftIds().length||ftPr()||S.sermons.length||S.preg.length);if(!c.hidden){$('ft-txt').textContent=ftFrase(ftIds(),aqui,true)[0];$('ft-sw').checked=ftLig()}}
+$('ft-sw').addEventListener('change',()=>{const v=$('ft-sw').checked;$('ft-sw').checked=ftLig();if(v)return ftLiga();if(!ftIds().length)return ftDesliga();
+  modal('cf_nuvemoff','Tirar as fotos do backup?','As fotos do Púlpito guardadas na sua conta serão apagadas. Elas continuam neste celular, mas se perdem se você trocar de aparelho ou apagar o ícone do app.','Tirar do backup',ftDesliga,true)});
+document.addEventListener('click',e=>{if(e.target.closest('[data-ftl]'))ftLiga()});
+function drawFo(){const x=S.sermons.find(z=>z.id===serId);if(!x)return;const fo=x.fo||[];$('se-fo').innerHTML=fo.map(f=>`<button class="fth" data-fv="${esc(f)}" data-fk="ser" aria-label="Ver foto"><img data-fid="${esc(f)}" alt="Foto do sermão"></button>`).join('');$('se-fo').hidden=!fo.length;fotoHyd($('se-fo'));ftUi();document.querySelector('label[for="se-ff"]').hidden=fo.length>=FMAX}
+$('se-ff').addEventListener('change',async e=>{const fs=[...e.target.files];e.target.value='';const x=S.sermons.find(z=>z.id===serId);if(!x||!fs.length)return;const livre=FMAX-(x.fo||[]).length;if(fs.length>livre)toast(`Cada sermão aceita até ${FMAX} fotos.`);$('ser-st').textContent='Anexando foto…';ftMarca();
   for(const f of fs.slice(0,Math.max(0,livre))){try{const id=await fotoNova(f);x.fo=[...(x.fo||[]),id]}catch(er){fotoErr(er);break}}drawFo();touch()});
 let fvC=null;
 document.addEventListener('click',async e=>{const b=e.target.closest('[data-fv]');if(!b)return;e.preventDefault();e.stopPropagation();const u=await fotoURL(b.dataset.fv);if(!u)return toast('Esta foto não está neste celular.');fvC={f:b.dataset.fv,k:b.dataset.fk,o:b.dataset.fo};$('fv-i').src=u;$('fv-rm').hidden=b.dataset.fk==='prg';$('fv').classList.add('on')},true);
 const fvClose=()=>{$('fv').classList.remove('on');$('fv-i').removeAttribute('src');fvC=null};
 $('fv-x').onclick=fvClose;$('fv').addEventListener('click',e=>{if(e.target.id==='fv')fvClose()});
-$('fv-rm').onclick=()=>{const c=fvC;if(!c)return;fvClose();modal('cf_foto','Remover esta foto?','Ela será apagada deste celular.','Remover',()=>{
+$('fv-rm').onclick=()=>{const c=fvC;if(!c)return;fvClose();modal('cf_foto','Remover esta foto?',ftBoa()?'Ela será apagada deste celular e do backup.':'Ela será apagada deste celular.','Remover',()=>{
   if(c.k==='ser'){const x=S.sermons.find(z=>z.id===serId);if(x){x.fo=(x.fo||[]).filter(f=>f!==c.f);drawFo();touch()}}
   else if(c.k==='preg'){const p=S.preg.find(z=>z.id===c.o);if(p){delete p.fo;save('pulpito');rPreg()}}
   fotoDel(c.f);toast('Foto removida')},true)};
@@ -5987,7 +6080,10 @@ $('bk-fin').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f
 $('bk-show').onclick=()=>{bkOpen=true;rCloud();$('bk-card').scrollIntoView({block:'start',behavior:'smooth'})};
 $('cl-on').onclick=()=>clConsent(()=>clAtivar(false));
 $('cl-now').onclick=async()=>{toast((await clPush())?'Backup feito':'Não foi possível fazer o backup agora')};
-$('cl-off').onclick=()=>modal('cf_nuvemoff','Desativar o backup?','A cópia guardada na nuvem será apagada. Seus dados continuam neste celular.','Desativar e apagar',async()=>{const F=FB(),u=clUser();clSet(false);try{localStorage.setItem('cig-cloud-no','1')}catch(e){}try{if(F&&u)await F.deleteDoc(F.doc(F.fs,'backups',u.uid))}catch(e){}rCloud();toast('Backup desativado')},true);
+$('cl-off').onclick=()=>modal('cf_nuvemoff','Desativar o backup?','A cópia guardada na nuvem será apagada. Seus dados continuam neste celular.','Desativar e apagar',async()=>{const F=FB(),u=clUser();
+  /* foto que só está na conta vem para o celular antes de a cópia ser apagada */
+  if(F&&u&&!await ftTodas())return toast('Há fotos do Púlpito que só estão na sua conta. Conecte-se a uma internet melhor e tente de novo.');
+  clSet(false);try{localStorage.setItem('cig-cloud-no','1')}catch(e){}if(F&&u)await ftApaga(F,u);try{if(F&&u)await F.deleteDoc(F.doc(F.fs,'backups',u.uid))}catch(e){}rCloud();toast('Backup desativado')},true);
 $('m-rest').onclick=()=>{const nx=window.__askNext;$('m-names').hidden=true;$('modal').classList.remove('on');clConsent(async()=>{const ok=await clAtivar(true);if(ok&&S.prof.full){render();nx&&nx(true)}else askName(nx)},()=>askName(nx))};
 $('bk-copy').onclick=async()=>{const code=await bkMake();try{localStorage.setItem(mesK(),'1')}catch(e){}try{await navigator.clipboard.writeText(code);toast('Código copiado. Guarde-o em um lugar seguro.')}catch(e){$('bk-in').value=code;$('bk-in').select();toast('Selecione e copie o código no campo abaixo')}};
 $('bk-rest').onclick=async()=>{const raw=$('bk-in').value;if(!raw.trim())return toast('Cole o código no campo acima.');let d=null;try{d=await bkRead(raw)}catch(e){toast(e==='pref'?'Código inválido: ele deve começar com CIG.':'O código está incompleto. Copie de novo o código inteiro.');return}bkApply(d)};
@@ -6753,7 +6849,7 @@ $('o-list').addEventListener('click',e=>{const b=e.target.closest('button');if(!
 /* ---------- modo de teste e cópia de segurança ---------- */
 {let tx=false;try{tx=localStorage.getItem('cig-testb-x')==='1'}catch(e){}$('h-test').hidden=TI>=0||tx;$('h-test-x').onclick=()=>{$('h-test').hidden=true;try{localStorage.setItem('cig-testb-x','1')}catch(e){}}}
 /* ---------- atualização automática ---------- */
-const APP_V='20261226233235';
+const APP_V='20261227003849';
 const appOcup=()=>$('modal').classList.contains('on')||!!document.querySelector('.modal.on,.sheet.on,#tour.on')||MF.on||/INPUT|TEXTAREA/.test((document.activeElement||{}).tagName||'')||[...document.querySelectorAll('textarea')].some(t=>t.offsetParent&&t.value.trim());
 async function checkUpd(){
   if(APP_V==='dev'||!/^https?:/.test(location.protocol))return;
@@ -8611,6 +8707,8 @@ html.kb #pvc-sh.vcm-s.on{top:calc(var(--vt) + var(--cvk) + env(safe-area-inset-t
 .gv-l{list-style:none;counter-reset:n;display:grid;gap:12px;margin:0 0 26px;padding:0;font-size:17px;line-height:1.35}.gv-l li{counter-increment:n;display:flex;align-items:center;gap:13px}.gv-l li::before{content:counter(n);flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#ffc83a;color:#1d1724;font-weight:800;font-size:16px}
 #gt-v .gt-txt{margin-top:12px}#gt-v .gt-txt:disabled{color:rgba(255,255,255,.66);font-variant-numeric:tabular-nums}#gt-v .gt-note{overflow-wrap:anywhere}
 @media(max-height:640px){.gt-back{margin-bottom:12px}#gt-e .gt-sub{margin-bottom:16px}.gv-i{width:112px;margin:4px 0 14px}}
+/* fotos do Púlpito no backup (26/12/2026) */
+.ft-s .lbl{margin-top:6px;font-weight:600}.ft-s .btn{margin:10px 0 0}
 </style>
 </body>
 </html>

@@ -226,6 +226,19 @@ service cloud.firestore {
         && request.resource.data.keys().hasOnly(['data','at','v'])
         && request.resource.data.data is string
         && request.resource.data.data.size() < 1000000;
+      // fotos do Púlpito (26/12/2026): uma por documento, até 300 KB; só a própria pessoa grava, lê e apaga
+      match /fotos/{fid} {
+        allow read, delete: if temConta()
+          && request.auth.uid == uid;
+        allow create, update: if temConta()
+          && request.auth.uid == uid
+          && !bloqueado()
+          && fid.matches('^f[a-z0-9]{8,20}$')
+          && request.resource.data.keys().hasOnly(['d','at'])
+          && request.resource.data.d is string
+          && request.resource.data.d.size() <= 410000
+          && request.resource.data.at is int;
+      }
     }
     // pedidos de oração (20/12/2026): anônimo não guarda nada de quem enviou; só o admin lista, muda e apaga.
     // 21/12/2026: status 'lido'.
