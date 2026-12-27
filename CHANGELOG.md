@@ -2,6 +2,12 @@
 
 Registro das mudanças já publicadas, por data. O guia de trabalho fica em `CLAUDE.md`; aqui fica o que já foi feito, para consulta. Cada nova publicação com mudança visível acrescenta uma entrada aqui e um item em `NOVIDADES` no index.html.
 
+## Atualização de 27/12/2026 (Connect Play: níveis mais difíceis, na prévia), sem mudança no Firestore
+
+- **Pedido do Roger:** passar de nível estava muito fácil. O nível 2 passou de 150 para 300 pontos, e cada nível seguinte pede 150 a mais que o anterior (antes, 50). Com os dois jogos de hoje, o máximo passou do nível 14 para o 8. Sem item em `NOVIDADES`: só o administrador vê.
+- **Números:** pontos a partir de mil aparecem com ponto (1.150), no cartão, no ranking e no fim das partidas.
+- **Testado:** `jogos.py` e `linha.py`, com os valores novos, sem falhas. Os testes gerais não foram repetidos.
+
 ## Atualização de 27/12/2026 (Connect Play: segundo jogo, Linha do tempo, na prévia), sem mudança no Firestore
 
 - **Pedido do Roger:** mais um jogo na conta dele, à escolha do Claude. Sem item em `NOVIDADES`: só o administrador vê.
