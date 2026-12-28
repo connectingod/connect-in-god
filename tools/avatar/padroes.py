@@ -10,8 +10,8 @@ async def m():
         await p.goto('http://localhost:8140/web/mini.html');await p.wait_for_function('window.ok')
         for sx in (0,1):
             l={**L[sx],'sx':sx,'pele':'#c98f62','iris':'#4a2a18'}
-            r=await p.evaluate("""async l=>{await b.vestir(l);b.fecha(0);b.olhar=[0,0];b.pose(A.parada(b));P.luz(0);const c=P.foto(220,316,[.20,.13,5.46,[0,.94,0],24],2),r=P.foto(62,62,[.30,.03,1.98,[0,1.475,0],24],3);return [c.toDataURL(),r.toDataURL()]}""",l)
-            for u,n,t in((r[0],'padrao',(220,316)),(r[1],'rosto',None)):
+            r=await p.evaluate("""async l=>{await b.vestir(l);b.fecha(0);b.olhar=[0,0];b.pose(A.parada(b));P.luz(0);const c=P.foto(220,316,[.20,.13,5.46,[0,.94,0],24],3),r=P.foto(62,62,[.30,.03,1.98,[0,1.475,0],24],3);return [c.toDataURL(),r.toDataURL()]}""",l)
+            for u,n,t in((r[0],'padrao',(440,632)),(r[1],'rosto',None)):
                 i=Image.open(io.BytesIO(base64.b64decode(u.split(',')[1]))).convert('RGBA');i=i.resize(t,Image.LANCZOS) if t else i;i.save(f'{SAI}/{n}-{sx}.webp',quality=88,method=6);print(n,sx,i.size)
         await b.close()
 asyncio.run(m())

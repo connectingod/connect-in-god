@@ -22,6 +22,6 @@ for n,o in(('moedas','moedas'),('gemas','gemas'),('bau','bau'),('bauab','bauab')
 h=hashlib.sha1()
 for f in sorted(os.listdir(D)):h.update(f.encode()+open(f'{D}/{f}','rb').read())
 v=h.hexdigest()[:8]
-for f,e in((R+'/jogos/jornada.html',r"(/\*AVV\*/')\w+('/\*FIM\*/)"),(R+'/index.html',r"(jogos/avatar/padrao-\$\{[^}]*\}\.webp\?v=)\w+()")):
+for f,e in((R+'/jogos/jornada.html',r"(/\*AVV\*/')\w+('/\*FIM\*/)"),(R+'/index.html',r"(CP_AVV=')\w+(')")):
     s=open(f,encoding='utf-8').read();s,n=re.subn(e,lambda m:m[1]+v+m[2],s);print(os.path.basename(f),n,'carimbo');open(f,'w',encoding='utf-8').write(s)
 print('versão',v,len(novo),'arquivos',sum(os.path.getsize(f'{D}/{f}') for f in novo)//1024,'KB')

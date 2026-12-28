@@ -2,6 +2,15 @@
 
 Registro das mudanças já publicadas, por data. O guia de trabalho fica em `CLAUDE.md`; aqui fica o que já foi feito, para consulta. Cada nova publicação com mudança visível acrescenta uma entrada aqui e um item em `NOVIDADES` no index.html.
 
+## Atualização de 28/12/2026 (Connect Play: trajetória em destaque e avatar fora da Jornada, na prévia), sem mudança no Firestore
+
+- **Pedidos do Roger, depois de conferir a prévia no iPhone.** Sem item em `NOVIDADES`: só o administrador vê.
+- **Controle compacto:** o cartão grande virou uma faixa baixa, com temporada, nível e pontos, acima dos botões Jogos, Prêmios e Ranking. Aparece nas três partes. Tocar nela explica os pontos.
+- **Trajetória em destaque:** no lugar do cartão grande entrou um pedaço do mapa de verdade, com o avatar na pedra em que a pessoa está, a pedra seguinte, as recompensas e o botão Ver a trajetória.
+- **Avatar fora da Jornada:** cartão Meu avatar, com moedas e gemas, que abre o criador direto. Salvar volta ao Connect Play com a figura nova. O botão redondo do mapa continua, com um lápis; o balão "Toque aqui para criar o seu avatar", que cobria o mapa, saiu.
+- **Defeito corrigido:** o nome da arena 1 ficava atrás do botão Jogar e a tela não rolava mais. Agora há uma sobra embaixo, e o nome aparece inteiro. Escolher uma arena na lista também deixava o nome escondido, nas oito. O alto da tela passou a dizer o número da arena.
+- **Testado:** `tools/testes/jornada.py` (ampliado: nome das oito arenas em quatro telas, avatar fora da Jornada, sem internet, sem WebGL, voltar do Android, destaque em oito níveis), `jogos.py`, `linha.py` e o motor do Safari em computador.
+
 ## Atualização de 28/12/2026 (dois erros na Bíblia Livre), sem mudança no Firestore
 
 - **Gênesis 49:21:** "Naftali, serva solta" passou a "Naftali, cerva solta".
