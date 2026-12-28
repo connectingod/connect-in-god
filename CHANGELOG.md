@@ -2,6 +2,13 @@
 
 Registro das mudanças já publicadas, por data. O guia de trabalho fica em `CLAUDE.md`; aqui fica o que já foi feito, para consulta. Cada nova publicação com mudança visível acrescenta uma entrada aqui e um item em `NOVIDADES` no index.html.
 
+## Atualização de 28/12/2026 (10 pontos por fato encaixado na Linha do tempo, na prévia), sem mudança no Firestore
+
+- **Aprovado pelo Roger**, para as pessoas irem mais longe nos níveis: cada fato encaixado vale 10 pontos, uma vez só, também para os já encaixados. Fato fora do lugar e fato repetido não somam. Sem item em `NOVIDADES`: só o administrador vê.
+- **Máximo:** com os dois jogos de hoje, do nível 11 para o 13; com os 201 personagens, do 15 para o 17; com os oito jogos da abertura, do 21 para o 23.
+- O fim da partida mostra quais fatos são novos e quanto eles somaram. A regra está em Como jogar e na faixa do controle.
+- **Testado:** `linha.py`, `jogos.py` e `jornada.py`.
+
 ## Atualização de 28/12/2026 (Linha do tempo com 14 temas e pontos por personagem descoberto, na prévia), sem mudança no Firestore
 
 - **Pedido do Roger:** a Linha do tempo também deve crescer, para o jogo não acabar rápido. Ele aprovou no mesmo dia a divisão em 14 temas, os 25 pontos por personagem descoberto e as arenas de cinco em cinco níveis. Sem item em `NOVIDADES`: só o administrador vê.
