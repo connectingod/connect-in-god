@@ -1,4 +1,4 @@
-# sorteia.py <foto> <quantos> <semente> [vista] : visuais sorteados, com as regras do criador
+# sorteia.py <foto> <quantos> <semente> [vista] [pose] : visuais sorteados, com as regras do criador. pose, por exemplo: "b.pose(A.pulo(b,.52,0))"
 import sys,json,random,asyncio,subprocess,re
 sys.path.insert(0,'/tmp/av')
 from visual import m
@@ -19,4 +19,4 @@ def um(sx):
     return l
 L=[um(k%2) for k in range(N)]
 for k,l in enumerate(L):print(k,' '.join(f'{a}={b}' for a,b in l.items() if a not in('sx','pele','iris','cabc') and b))
-asyncio.run(m(sys.argv[1],vis,300,420,10//len(vis),[json.dumps(l) for l in L]))
+asyncio.run(m(sys.argv[1],vis,300,420,10//len(vis),[json.dumps(l) for l in L],sys.argv[5] if len(sys.argv)>5 else None))

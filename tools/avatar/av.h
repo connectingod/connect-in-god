@@ -22,6 +22,7 @@ float tronco(V p);                   // tronco com ombros e pescoço
 float bracoN(V p,float g=0);         // braço inteiro sem a mão (espelhado)
 float pernaN(V p,float g=0);         // perna sem o pé (espelhada)
 float peA(V u);
+float peN(V p);                      // pé inteiro, espelhado
 float corpoN(V p);                   // tudo, sem cabeça
 float cabN(V p,bool orelha=true);    // cabeça no mundo
 // ---------- parâmetros ao longo do braço e da perna
@@ -36,6 +37,7 @@ struct Pt{string nome;string mat;V lo,hi;float h;F f;
  function<UV(V,int)> uv;              // coordenada do tecido, em unidades do corpo
  function<float(V,V)> tom;            // claro e escuro próprios (0 a 1; .5 neutro)
  float erro=1;                        // quanto a forma pode simplificar
+ function<float(V)> lado;               // de que lado da costura do ombro: positivo na manga (o motor usa para o tronco não seguir o braço)
  bool ocl=true;                       // faz sombra nas outras partes da peça
  float volta=0,voltaM=0;};                     // comprimento da volta da coordenada u, para a emenda
 typedef vector<Pt> Peca;

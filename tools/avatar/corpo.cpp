@@ -26,7 +26,7 @@ float pernaN(V p,float g){V q=esp(p);float a=cap(q,B.Q,B.J,(FE?.0800f:.0790f)+g,
 // pé esquerdo: calcanhar na origem, dedos para +z, dedão para dentro (-x)
 float peA(V p){float d=ell(p,V(0,.031,-.003),V(.0300,.0330,.0350));d=smin(d,cap(p,V(.001,.027,.004),V(.005,.023,.085),.0265f,.0285f),.025f);d=smin(d,ell(p,V(.001,.020,.104),V(.0400,.0215,.0330)),.020f);d=smin(d,cap(p,V(0,.074,.006),V(-.004,.034,.084),.0270f,.0190f),.030f);d=smin(d,cap(p,V(0,.078,-.004),V(0,.125,-.007),.0275f,.0265f),.024f);
  const float X[5]={-.0225f,-.0040f,.0105f,.0235f,.0345f},Z[5]={.1420f,.1470f,.1420f,.1335f,.1220f},R[5]={.0142f,.0108f,.0102f,.0096f,.0088f};for(int i=0;i<5;i++){V a(X[i]*.92f,R[i]+.0035f,Z[i]-.028f),b(X[i],R[i]+.0010f,Z[i]);d=smin(d,cap(p,a,b,R[i]*.98f,R[i]),i?.0065f:.0080f);}return smax(d,-p.y,.004f);}
-static float peN(V p){V u=PEM.in(esp(p));float s=FE?.98f:1.10f;return peA(u*(1/s))*s;}
+float peN(V p){V u=PEM.in(esp(p));float s=FE?.98f:1.10f;return peA(u*(1/s))*s;}
 float corpoN(V p){float d=smin(tronco(p),bracoN(p),.030f);d=smin(d,smax(pernaN(p),p.y-.80f,.02f),.040f);return d;}
 // ---------- cabeça: origem no centro do crânio
 struct Cara{float f,pal;float sor;};Cara RS{0,.30,1.0};

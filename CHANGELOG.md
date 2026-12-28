@@ -2,6 +2,15 @@
 
 Registro das mudanças já publicadas, por data. O guia de trabalho fica em `CLAUDE.md`; aqui fica o que já foi feito, para consulta. Cada nova publicação com mudança visível acrescenta uma entrada aqui e um item em `NOVIDADES` no index.html.
 
+## Atualização de 28/12/2026 (avatar em 3D: roupa em movimento, na prévia), sem mudança no Firestore
+
+- **Defeito achado na revisão do avatar:** com os braços erguidos (na comemoração, no pulo e ao segurar a prancha), o lado do casaco, do colete e do manto acompanhava o braço e rasgava. Nas camisas largas, uma ponta do tecido saltava na lateral.
+- **Também corrigido:** calça e bermuda com as duas pernas grudadas no meio; calça justa que deixava o calcanhar de fora; túnica e armadura atravessando o manto, que agora abre para baixo; saia do vestido e jardineira aparecendo por cima da jaqueta; coxa furando o casaco comprido e a saia jeans no pulo; luz errada na axila; e a beirada escura do corte degradê na nuca.
+- **Braços na comemoração e no pulo:** mais abertos, sem passar por dentro do cabelo.
+- **Peças:** 70 arquivos refeitos (roupas e corpo), com mais pontos onde o corpo dobra. A pasta passou de 17,7 para 18,4 MB. Miniaturas refeitas.
+- **Teste novo:** `tools/avatar/atravessa.py` veste 924 combinações em quatro poses e mede quanto a peça de baixo aparece por cima da de cima.
+- **Testado:** `atravessa.py`, `tools/testes/jornada.py`, `tools/jornada/testa.py`, 60 visuais sorteados, parados e no ar, e o motor do Safari em computador. Sem item em `NOVIDADES`: só o administrador vê.
+
 ## Atualização de 28/12/2026 (Connect Play: avatar em 3D e recompensas menores, na prévia), sem mudança no Firestore
 
 - **Pedido do Roger:** avatar em 3D, com mais roupas, acessórios, óculos e cabelos; roupas já com as cores prontas, sem escolher a cor; camisas de botão, polo e roupa de praia com estampa, sem sunga, biquíni nem maiô; bonecos com acabamento muito bom; e as recompensas pequenas no caminho, grandes só na hora de receber. Sem item em `NOVIDADES`: só o administrador vê.

@@ -16,8 +16,8 @@ O pedido dele: avatar em 3D; mais roupas, acessórios, óculos escuros e colorid
 
 ## Fontes (`web/`)
 
-- `motor.js`: leitura das peças, esqueleto de 23 ossos, peso de cada ponto pela posição (roupa e corpo no mesmo lugar dobram igual) e cinemática.
-- `tecido.js`: materiais, relevo de cada tecido e o sombreador. `uCo` esconde o que está por baixo de outra peça; `uAp` e `uTk` encostam a peça de baixo no corpo, na direção de fora para dentro (encolher pela normal vira o pano fino do avesso); `uCh` e `uCm` apertam o cabelo sob o chapéu.
+- `motor.js`: leitura das peças, esqueleto de 23 ossos, cinemática e `pesos`: cada ponto da roupa dobra como a pele que está debaixo dele. Tronco e manga são medidos em separado, porque pano largo na cintura fica mais perto do braço do que do corpo; de que lado da costura do ombro o ponto está vem no arquivo da peça (`l` no cabeçalho, `p.L`). Jeitos de dobrar: `pele`, `corpo` (calças), `blusa`, `saia` e `casaco` (casaco comprido e saia justa, que vão com a coxa).
+- `tecido.js`: materiais, relevo de cada tecido e o sombreador. `uCo` esconde o que está por baixo de outra peça; `uAp` e `uTk` encostam a peça de baixo no corpo, na direção de fora para dentro (encolher pela normal vira o pano fino do avesso); `uCh` e `uCm` apertam o cabelo sob o chapéu; `uLd` esconde o lado da camisa sob jaqueta de manga comprida. `aG` (feito em `geo`) acerta a luz no pano esticado da axila com o braço erguido.
 - `estampa.js`: tecidos que se repetem (`TEC`), desenhos da frente e das costas (`ART`) e jeans, pintados em canvas. Nada baixado, nada de marca. Texto da Bíblia exato, na Bíblia Livre.
 - `itens.js`: catálogo. `cima, sobre, baixo, int, pe, chap, ocu, pes, bri, rel, pul, cos, mao`; preço em `m()` moedas, `g()` gemas ou `nv()` prêmio de nível; sem preço, já é da pessoa. Cabelo, barba, pele e olhos são sempre grátis.
 - `boneco.js`: `FORMA` diz o que cada forma cobre e quanto afasta as peças de cima; `APERTA`, o chapéu; `MAO`, o que a mão segura; `vestir(visual)` monta tudo.
@@ -28,8 +28,11 @@ O pedido dele: avatar em 3D; mais roupas, acessórios, óculos escuros e colorid
 `bash tools/avatar/prepara.sh` monta `/tmp/av` (os caminhos são esses) e compila. Servir a pasta: `cd /tmp/av && python3 -m http.server 8140`.
 
 - `corpo.cpp` e `p_*.cpp`: uma função por forma; `lista.h` diz quais existem. `./esc fim 0 camiseta` faz uma peça; `tudo.sh`, todas (uns 5 minutos). Peça comum aos dois corpos: `./esc bin 1 o_redondo` e copiar para `fim/x-o_redondo.bin`.
-- Costura funda em pano fino abre fresta: até 0,0016 no sulco. Peça menor que 3 mm pede grade menor e `erro` baixo.
-- `visual.py` (visual inteiro, várias vistas), `sorteia.py` (visuais sorteados com as regras do criador) e `grande.py` (peça sozinha, ampliada). **Olhar as três antes de publicar:** os defeitos aparecem na combinação, não na peça.
+- Costura funda em pano fino abre fresta: até 0,0016 no sulco. Peça menor que 3 mm pede grade menor e `erro` baixo. Dobra em casca (barra oca) entra pela folga (`extra` em `blusa`), nunca subtraída por fora: some a espessura e a barra fica furada.
+- Onde o corpo dobra, a malha tem pontos de sobra (`parab`, em `main.cpp`): triângulo grande no quadril vira corda no pulo e a calça aparece por cima da camisa. Roupa nova que dobra entra em `roupa()` e, se passar de uma perna à outra, em `saiao()`.
+- Calça tem vão entre as pernas (`entreP`) e barra que cobre o calcanhar.
+- `visual.py` (visual inteiro, várias vistas), `sorteia.py` (visuais sorteados com as regras do criador) e `grande.py` (peça sozinha, ampliada). **Olhar as três antes de publicar:** os defeitos aparecem na combinação, não na peça. E olhar também com os braços erguidos e no ar (`sorteia.py foto 30 7 c3 "b.pose(A.pulo(b,.52,0))"`; `A.festa(b,1,.5)` é a comemoração): parado, quase tudo parece certo.
+- `atravessa.py`: veste 924 combinações, parado, agachado, no ar e comemorando, e mede quanto a peça de baixo aparece por cima da de cima (uns 5 minutos). Aponta também o que é normal (mão na frente da calça, calça dentro da bota): abaixo de uns 3%, em geral, é isso; acima, olhar.
 - `miniaturas.py mini`, `padroes.py mini` e `icones.py` (moedas, gemas e baús grandes): fotos. Depois, `python3 tools/avatar/leva.py /tmp/av`.
 
 ## Peça nova

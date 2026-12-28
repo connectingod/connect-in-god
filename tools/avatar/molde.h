@@ -57,7 +57,7 @@ inline float blusa(V p,const Blu&b,const Man*m,float esp_=.009f,float extra=0,in
  d=smax(d,-decote(p,b),.005f);if((b.abre>0||b.fr)&&p.z>0){float v=vao(b,p.y);d=smax(d,-max(den,fabsf(p.x)-v-.060f),.005f);d=smax(d,(v-fabsf(p.x))*.9f,.007f);}if(qual)d=smax(d,corte_,.0025f);return d;}
 inline int cartaB(V p,const Blu&b,const Man*m){if(!m)return 0;return ladoM(p,b,*m)>0?(p.x<0?1:2):0;}
 inline UV uvB(V p,int k,const Blu&b,const Man*m){if(k==0){float a=RB.ang(p);return {a*VT/(2*PI),p.y-b.barra+.055f*ss(1.09f,1.19f,p.y)};}V q=esp(p);float t=parB(q);float a=(t<1||m->fim<=1)?angM(q,false):angM(q,true);float L1=len(B.E-B.S),L2=len(B.W-B.E);float x=t<1?t*L1:L1+(t-1)*L2,f=m->fim<1?m->fim*L1:L1+(m->fim-1)*L2;return {a*VM/(2*PI)*(k==1?-1:1),f-x};}
-inline Pt pano(string n,string mat,V lo,V hi,float h,F f,const Blu*b,const Man*m){Pt p=parte(n,mat,lo,hi,h,f);p.carta=[=](V x){return cartaB(x,*b,m);};p.uv=[=](V x,int k){return uvB(x,k,*b,m);};p.volta=VT;p.voltaM=VM;return p;}
+inline Pt pano(string n,string mat,V lo,V hi,float h,F f,const Blu*b,const Man*m){Pt p=parte(n,mat,lo,hi,h,f);p.carta=[=](V x){return cartaB(x,*b,m);};p.uv=[=](V x,int k){return uvB(x,k,*b,m);};p.volta=VT;p.voltaM=VM;if(m)p.lado=[=](V x){return ladoM(x,*b,*m);};return p;}
 // coordenada simples: volta em torno do tronco (escala e) e altura
 inline void uvT(Pt&p,float volta=VT){p.uv=[=](V x,int){return UV{RB.ang(x)*volta/(2*PI),x.y-.7f};};p.volta=volta;}
 inline void uvM(Pt&p,float fim){p.carta=[](V x){return x.x<0?1:2;};p.uv=[=](V x,int k){V q=esp(x);float t=parB(q);float a=angM(q,t>=1);return UV{a*VM/(2*PI)*(k==1?-1:1),(fim-t)*.2f};};p.volta=VM;}
