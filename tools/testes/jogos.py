@@ -10,7 +10,7 @@ def C(n,v,e=''):
     global ok,fal
     if v:ok+=1
     else:fal+=1;print('FALHOU',n,str(e)[:500])
-async def abre(b,adm,w=390,h=844,tema='light',guarda=None,ua=None,mov='no-preference'):
+async def abre(b,adm,w=390,h=844,tema='light',guarda=None,ua=None,mov='no-preference',script=None):
     c=await b.new_context(viewport={'width':w,'height':h},device_scale_factor=2,color_scheme=tema,timezone_id='America/Sao_Paulo',locale='pt-BR',has_touch=True,is_mobile=True,service_workers='block',reduced_motion=mov,**({'user_agent':ua} if ua else {}))
     p=await c.new_page();p.erros=[];p.on('pageerror',lambda e:p.erros.append(str(e)));p.ped=[];p.on('request',lambda r:p.ped.append(r.url))
     async def rota(r):
@@ -24,6 +24,7 @@ async def abre(b,adm,w=390,h=844,tema='light',guarda=None,ua=None,mov='no-prefer
             return await r.fulfill(body=t.replace('</head>','<style>'+CSS+'</style></head>',1),content_type='text/html; charset=utf-8')
         await r.continue_()
     await p.route('**/*',rota)
+    if script:await p.add_init_script(script)
     if guarda:await p.add_init_script("try{if(!localStorage.getItem('cig-jogos'))localStorage.setItem('cig-jogos',%s)}catch(e){}"%json.dumps(json.dumps(guarda)))
     await p.goto('http://localhost:8131/index.html',wait_until='domcontentloaded');await p.wait_for_timeout(900);assert await p.evaluate('typeof window.__x')=='function',p.erros
     await p.evaluate("""a=>{__x("try{$('gate').hidden=true;gatePassed=true}catch(e){}");document.querySelectorAll('#intro').forEach(e=>e.remove());__x("S.prof.full='Pessoa de Teste';S.prof.name='Pessoa';");if(a)__x("isAdm=true;vdMuda()")}""",adm)

@@ -2,6 +2,18 @@
 
 Registro das mudanças já publicadas, por data. O guia de trabalho fica em `CLAUDE.md`; aqui fica o que já foi feito, para consulta. Cada nova publicação com mudança visível acrescenta uma entrada aqui e um item em `NOVIDADES` no index.html.
 
+## Atualização de 28/12/2026 (Connect Play: avatar em 3D e recompensas menores, na prévia), sem mudança no Firestore
+
+- **Pedido do Roger:** avatar em 3D, com mais roupas, acessórios, óculos e cabelos; roupas já com as cores prontas, sem escolher a cor; camisas de botão, polo e roupa de praia com estampa, sem sunga, biquíni nem maiô; bonecos com acabamento muito bom; e as recompensas pequenas no caminho, grandes só na hora de receber. Sem item em `NOVIDADES`: só o administrador vê.
+- **Avatar:** corpo e rosto esculpidos de novo, com pálpebras que piscam, mãos com dedos, tecidos com relevo e estampas próprias. Gira com o dedo, chega perto da peça escolhida, acena, comemora e pula de pedra em pedra.
+- **Guarda-roupa:** 303 peças, 101 de graça. Camisetas, praia, polo, social, regatas, casacos, jaquetas, moletons, blazers, mantos, jeans, bermudas, shorts, saias, vestidos, jardineiras, túnicas, a armadura de Efésios 6, calçados, chapéus, óculos, colares, relógios, mochilas, violão, Bíblia, bola, prancha e cajado. 25 cortes de cabelo em 14 cores, 5 barbas, 8 tons de pele e 6 cores de olhos, sempre grátis.
+- **Recompensas:** no caminho, ocupam cerca de um terço da área de antes e, depois de recebidas, ficam menores, com um visto. Ao tocar, moedas, gemas, peça ou baú aparecem grandes no meio da tela.
+- **Quem já tinha avatar:** cada peça antiga vira a mais parecida, e as compradas ou ganhas continuam da pessoa.
+- **Biblioteca 3D:** `3d/three-0.188.0.js` ganhou os ossos do avatar. As 36 páginas em 3D foram abertas com ela, sem erro.
+- **Saiu do repositório:** folhas do avatar em 2D e as ferramentas dele.
+- **Lista de personagens novos do Quem sou eu?:** 160 em 32 grupos, no documento `claude/quem-sou-eu-personagens.md` do projeto. Nada mudou no jogo ainda.
+- **Testado:** `tools/testes/jornada.py` (com avatar antigo, sem internet e sem WebGL), `tools/jornada/testa.py` (todas as peças e 700 toques), `jogos.py`, `linha.py`, cerca de 150 visuais sorteados olhados um a um e o motor do Safari em computador. Os testes gerais não foram repetidos.
+
 ## Atualização de 27/12/2026 (Connect Play: Jornada, com arenas, avatar, loja e recompensas, na prévia), sem mudança no Firestore
 
 - **Pedido do Roger:** pôr no app, só na conta dele, as arenas, o criador de avatar, a loja e as recompensas que ele viu na prévia. Sem item em `NOVIDADES`: só o administrador vê.

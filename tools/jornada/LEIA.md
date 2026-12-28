@@ -5,11 +5,12 @@ Ideia do Roger (27/12/2026): uma arena a cada 5 níveis, com cinco pedras até a
 ## No app
 
 - Cartão em `cpJorn` (aba Jogos), que chama `jgAbre('jornada')`. O nível é o de `cpNv`, passado por `CIGJ.nivel()` (`n`, `f` pontos que faltam, `w`, `tot`, `ex`).
-- Progresso em `cig-jogos`: `jor` (de verdade) ou `jorx` (com Ver tudo liberado): `vn` último nível alcançado na tela, `moedas`, `gemas`, `tem` (peças compradas ou ganhas), `rec` (níveis já recebidos), `av` (o avatar), `salvo` e `oito` (mostrar as oito arenas). `valida` arruma dado estragado. Figura do cartão em `cig-jog-av` (e `cig-jog-avx`). Só no aparelho: antes de abrir a todos, levar para `S` e o backup (`clCobre`), junto com os outros jogos.
+- Progresso em `cig-jogos`: `jor` (de verdade) ou `jorx` (com Ver tudo liberado): `vn` último nível alcançado na tela, `moedas`, `gemas`, `tem` (peças compradas ou ganhas), `rec` (níveis já recebidos), `av` (o avatar), `salvo` e `oito` (mostrar as oito arenas). `valida` arruma dado estragado e traz o avatar antigo, em 2D; `limpa` confere as peças com o guarda-roupa. Figura do cartão em `cig-jog-fig` (e `cig-jog-figx`). Só no aparelho: antes de abrir a todos, levar para `S` e o backup (`clCobre`), junto com os outros jogos.
 - Se o nível subiu desde a última vez, `alcanca` faz o avatar pular até a pedra nova e mostra a arena. Moedas e gemas vêm só das recompensas.
 - `volta()` devolve true se fechou alguma coisa por cima do mapa: o X do app (`#jg-x`) chama antes de fechar. O canto de cima, à direita, fica livre para ele.
 - Subir, descer e moedas de teste só aparecem no exemplo (`EX`). A chave das oito arenas aparece nos dois: tirar ao abrir a todos.
-- Imagem trocada: subir o `?v=` dela na página e, se for `mini-` ou `padrao`, também em `cpJorn`. Nada disso passa pelo `sw.js`.
+- Recompensas no caminho (28/12/2026, pedido do Roger): pequenas ao lado da pedra (`.rw`, de 11% a 13,5% da largura; recebida, 8,5% com o visto verde), com a área do toque maior que o desenho. Grandes só em `recebe` (`jornada/g-*.webp` e `avatar/p-*.webp`); ao fechar, moedas e gemas voam para o contador.
+- Imagem trocada: subir o `?v=` dela na página e, se for `mini-`, também em `cpJorn`. A pasta `avatar/` tem carimbo próprio. Nada disso passa pelo `sw.js`.
 - Testes: `tools/testes/jornada.py` (dentro do app) e `tools/jornada/testa.py` (peças, preços e toques sorteados).
 
 ## Arenas
@@ -17,17 +18,16 @@ Ideia do Roger (27/12/2026): uma arena a cada 5 níveis, com cinco pedras até a
 - `kit.py`: peças comuns (câmera, luz, materiais, casas, muros, árvores, água, bichos, `degraus`). `a1.py` a `a8.py`: uma arena por arquivo. `nuv.py`: nuvens que cobrem as emendas. Desenho em Blender por código (`bpy` 5.0.1, Python 3.11), câmera reta a 36 graus, imagem de 900 x 2000.
 - `lugares(i)` dá as cinco pedras de cada arena; cada `aN.py` grava as posições em JSON, e `monta.py` as põe na página. Nada da arena pode subir além de 985 pixels, a partir de baixo, no lado da primeira pedra: esconderia a pedra.
 - `bichos3.cpp`: camelo, ovelha, boi e nuvens. Personagens das cenas: `./esc <id> <id>.bin 1.3 "" <id>.json`.
-- Na página: `AR` (arenas), `PE` (posição das pedras) e `PC` (posição das peças do avatar). Os trechos citados são da Bíblia Livre: conferir com `books/` se ela mudar.
+- Na página: `AR` (arenas) e `PE` (posição das pedras). Os trechos citados são da Bíblia Livre: conferir com `books/` se ela mudar.
 - Os caminhos apontam para `/tmp/ar`. Rascunho: `ESC=.5 AM=14 v/bin/python a3.py`; final: `AM=36 v/bin/python a3.py -f` (3 a 6 minutos). Um desenho por vez: dois juntos estouram a memória.
 - Jesus não aparece nas cenas.
 
-## Avatar, loja e recompensas (27/12/2026)
+## Avatar, loja e recompensas
 
-- Avatar em camadas 2D: cada peça é esculpida em 3D, fotografada sozinha, em cinza, e colorida na página (`tabela`, `camada`). `t_` recebe a cor escolhida, `f_` tem cor própria, `e_` é estampa, `m_` apaga o cabelo que ficaria em cima do boné ou do chapéu e a camisa que ficaria fora do macacão. A ordem das peças está em `ordem`.
-- `guarda.cpp` (usa os `.h` de `tools/personagens`): `SX` 0 homem e 1 mulher, `PO` 0 parado e 1 no pulo. `SX=1 PO=0 ./guarda g10.bin g10.json`, um para cada combinação.
-- `camada.py SX PO escala amostras [peças]`: fotografa (`SAI` é a pasta). Final: `.85 16` parado e `.42 10` no pulo; uns 25 minutos ao todo. Estampas em `estampas/`, brancas em fundo transparente, 768 pixels; copiar para `/tmp/ar/gr`.
-- `junta_folha.py`: junta tudo em quatro folhas (`pecas-<SX><PO>.webp`) e grava `pecas.json`, que vai em `PC`, em `jogos/jornada.html` (as folhas, em `jogos/jornada/`). `icones.py` e `ico_corta.py`: moedas, gemas e baús.
-- Peça nova: esculpir em `guarda.cpp`, fotografar nas quatro combinações, refazer as folhas, acrescentar em `IT` (nome e preço), em `COR_` e na aba dela em `painel`.
-- Preços em `IT`: `m` moedas, `g` gemas, `nv` prêmio de um nível (não se vende). Recompensas em `premio(n)`. Conta atual: 1.710 moedas e 15 gemas até o nível 17; a loja inteira custa 1.740 e 36.
+- **Avatar em 3D desde 28/12/2026: guia em `tools/avatar/LEIA.md`.** O de 27/12, em camadas 2D, saiu; as ferramentas dele estão no git.
+- Criador: abas em `ABAS`, seções de cada aba em `SEC`, vista da câmera em `VT`. `veste` tira o que não combina: vestido, túnica e armadura ficam no lugar da camisa e da calça, e `PORCIMA` diz que casaco cabe por cima. Tocar de novo tira o acessório.
+- Dá para experimentar tudo. Salvar só com o que é da pessoa (`faltam`): Comprar soma o que falta, e Tirar volta para a roupa salva.
+- Preços no catálogo: `m` moedas, `g` gemas, `nv` prêmio de um nível (não se vende). Recompensas em `premio(n)`; a roupa de cada terceiro nível em `PV`. Conta atual: 1.710 moedas e 15 gemas até o nível 17; na loja, 12.120 moedas e 68 gemas, de propósito: a pessoa escolhe, e não compra tudo.
+- `icones.py` e `ico_corta.py`: moedas, gemas e baús pequenos (`i-*.webp`). Os grandes são de `tools/avatar/icones.py`.
 - **Regra (Lei 15.211/2025, art. 20):** baú com conteúdo fixo, mostrado antes de abrir, sem sorteio, e nada vendido por dinheiro. Avatar só com opções prontas, sem foto nem texto livre (menores no grupo).
-- Cabelo e tom de pele são sempre grátis.
+- Cabelo, barba, pele e olhos são sempre grátis.

@@ -15,6 +15,12 @@ import glob,hashlib
 h=hashlib.sha1()
 for p in sorted(glob.glob('personagens/**/*.*',recursive=True)):h.update(p.encode()+open(p,'rb').read())
 s=open('index.html',encoding='utf-8').read();s3,n=re.subn(r"const PERS_V='[^']*';",f"const PERS_V='{h.hexdigest()[:8]}';",s);assert n==1,'PERS_V não encontrado';open('index.html','w',encoding='utf-8').write(s3)
+# avatar da Jornada: o mesmo carimbo de tools/avatar/leva.py
+import os
+h=hashlib.sha1()
+for p in sorted(os.listdir('jogos/avatar')):h.update(p.encode()+open('jogos/avatar/'+p,'rb').read())
+for f,e in(('jogos/jornada.html',r"(/\*AVV\*/')\w+('/\*FIM\*/)"),('index.html',r"(jogos/avatar/padrao-\$\{[^}]*\}\.webp\?v=)\w+()")):
+    t=open(f,encoding='utf-8').read();t,n=re.subn(e,lambda m:m[1]+h.hexdigest()[:8]+m[2],t);assert n==1,'carimbo do avatar não encontrado em '+f;open(f,'w',encoding='utf-8').write(t)
 # arquivos comuns das páginas em 3D: a versão muda junto, para ninguém ficar com o antigo
 import glob
 for p in glob.glob('3d/*.html'):

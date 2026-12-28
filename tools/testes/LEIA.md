@@ -34,7 +34,7 @@ As fotos das telas vão para `/tmp/t` (`FORA` muda a pasta). O shell não alcan�
 - `aviso_backup.py` (27/12/2026): aviso do backup em Configurações, com conferência e envio que falham, sem internet, envio parado e backup grande demais.
 - `foto_perdida.py` (26/12/2026): foto do Púlpito que não está no celular nem na conta, do aviso à retirada.
 - `jogos.py` (27/12/2026): Connect Play na prévia do administrador e partidas inteiras do Quem sou eu?.
-- `jornada.py` (27/12/2026): Jornada do Connect Play: nível, recompensas, criador, loja, X que volta um passo, exemplo à parte e o convite no fim da partida.
+- `jornada.py` (27/12/2026; avatar em 3D desde 28/12): Jornada do Connect Play: nível, recompensas, criador, loja, X que volta um passo, exemplo à parte, avatar antigo que vira o novo, sem internet, sem WebGL e o convite no fim da partida. Uns 4 minutos. O guarda-roupa inteiro é conferido por `tools/jornada/testa.py`.
 - `linha.py` (27/12/2026): partidas inteiras da Linha do tempo, prêmios e soma dos dois jogos.
 - `video_previa.py` (26/12/2026): vídeos de janeiro na prévia do administrador, escondidos para os outros, e nas datas em que entram e saem.
 - `videos_teste.py` põe vídeos de mentira no lugar dos do app; `VIDEO=0` testa como está publicado e `TR=kja` roda `crawl.py` e `passeio.py` na King James.

@@ -1,0 +1,8 @@
+<!DOCTYPE html><meta charset=utf-8><meta name=viewport content="width=device-width"><style>html,body{margin:0;height:100%;background:radial-gradient(70% 62% at 50% 46%,#fff3cf,#ffd37a 52%,#ff9a62 100%)}canvas{display:block}
+@font-face{font-family:Outfit;src:url(/outfit-latin-700-normal.woff2);font-weight:700}@font-face{font-family:Outfit;src:url(/outfit-latin-800-normal.woff2);font-weight:800 900}</style>
+<script src="/node/three-0.188.0.js"></script><script src="motor.js"></script><script src="tecido.js"></script><script src="estampa.js"></script><script src="itens.js"></script><script src="boneco.js"></script><script src="vida.js"></script>
+<script>const A=AVATAR;A.base('/fim/',Date.now());let P,b;
+(async()=>{await document.fonts.load('700 40px Outfit','AÃ');await document.fonts.load('800 40px Outfit','AÃ');P=new A.Palco({guarda:true});b=new A.Boneco();P.g.add(b.g);document.body.append(P.tela);window.ok=1})();
+const BASE_={sx:0,pele:'#c98f62',iris:'#4a2a18',cab:'c_degrade',cabc:'#2c1b14',bar:'',cima:'cm_branca',baixo:'jn_azul',pe:'tn_branco'};
+async function veste(l){const x={...BASE_,...l};if(l.sx===1&&l.cab==null)x.cab='c_ondulado';await b.vestir(x);b.pose(A.parada?A.parada(b):{});return 1}
+function vista(w,h,az,el,d,al,fov){P.tam(w,h,1);P.olha(az,el,d,al,fov);P.luz(az*.6);P.desenha()}</script>
