@@ -27,6 +27,7 @@ Ideia do Roger (27/12/2026): uma arena a cada 5 níveis, com cinco pedras até a
 ## Avatar, loja e recompensas
 
 - **Avatar em 3D desde 28/12/2026: guia em `tools/avatar/LEIA.md`.** O de 27/12, em camadas 2D, saiu; as ferramentas dele estão no git.
+- Lista de peças (28/12/2026, pedido do Roger): quatro por fileira, só figura e preço. O nome sai em `#nm`, embaixo do boneco, ao tocar na peça (`nomeia`) ou ao abrir a aba (`nomeAba`, a peça vestida); o `aria-label` do cartão diz nome e preço (`falaP`). Só as minhas é uma chave na linha da primeira seção.
 - Criador: abas em `ABAS`, seções de cada aba em `SEC`, vista da câmera em `VT`. `veste` tira o que não combina: vestido, túnica e armadura ficam no lugar da camisa e da calça, e `PORCIMA` diz que casaco cabe por cima. Tocar de novo tira o acessório.
 - Dá para experimentar tudo. Salvar só com o que é da pessoa (`faltam`): Comprar soma o que falta, e Tirar volta para a roupa salva.
 - Preços no catálogo: `m` moedas, `g` gemas, `nv` prêmio de um nível (não se vende). Recompensas em `premio(n)`; a roupa de cada terceiro nível em `PV`. Conta atual: 1.710 moedas e 15 gemas até o nível 17; na loja, 12.120 moedas e 68 gemas, de propósito: a pessoa escolhe, e não compra tudo.

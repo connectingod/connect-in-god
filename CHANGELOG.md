@@ -2,6 +2,15 @@
 
 Registro das mudanças já publicadas, por data. O guia de trabalho fica em `CLAUDE.md`; aqui fica o que já foi feito, para consulta. Cada nova publicação com mudança visível acrescenta uma entrada aqui e um item em `NOVIDADES` no index.html.
 
+## Atualização de 28/12/2026 (Connect Play: página mais compacta e mais peças à vista no avatar, na prévia), sem mudança no Firestore
+
+- **Pedido do Roger, depois de perguntar a opinião do Claude.** Sem item em `NOVIDADES`: só o administrador vê.
+- **Montar o avatar:** quatro peças por fileira, só com a figura e o preço. O nome aparece embaixo do boneco ao tocar. No iPhone, passou de três para oito peças inteiras à vista, e a lista de camisas ficou quase com a metade do tamanho. O boneco continua do mesmo tamanho.
+- **Só as minhas:** virou uma chave na linha da primeira seção, no lugar de dois botões numa linha própria. Seção sem nenhuma peça da pessoa agora tem uma frase explicando.
+- **Meu avatar:** faixa de 92 pontos de altura, com o rosto do boneco (era um cartão de 193).
+- **Trajetória:** cartão de 348 pontos (era 428). O primeiro jogo subiu 183 pontos na página.
+- **Testado:** `tools/testes/jornada.py` (com a lista de peças em três telas), `jogos.py`, `tools/jornada/testa.py` e o motor do Safari em computador.
+
 ## Atualização de 28/12/2026 (Connect Play: trajetória em destaque e avatar fora da Jornada, na prévia), sem mudança no Firestore
 
 - **Pedidos do Roger, depois de conferir a prévia no iPhone.** Sem item em `NOVIDADES`: só o administrador vê.
