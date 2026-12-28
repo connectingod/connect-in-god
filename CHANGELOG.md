@@ -2,6 +2,17 @@
 
 Registro das mudanças já publicadas, por data. O guia de trabalho fica em `CLAUDE.md`; aqui fica o que já foi feito, para consulta. Cada nova publicação com mudança visível acrescenta uma entrada aqui e um item em `NOVIDADES` no index.html.
 
+## Atualização de 27/12/2026 (Connect Play: Jornada, com arenas, avatar, loja e recompensas, na prévia), sem mudança no Firestore
+
+- **Pedido do Roger:** pôr no app, só na conta dele, as arenas, o criador de avatar, a loja e as recompensas que ele viu na prévia. Sem item em `NOVIDADES`: só o administrador vê.
+- **Jornada:** cartão novo na aba Jogos, que abre o caminho das arenas com o nível de verdade da pessoa. O avatar pula as pedras quando o nível sobe, e o fim da partida leva até lá.
+- **Avatar:** homem ou mulher, tom de pele, cabelo, roupas, calçados e acessórios. Parte é grátis, parte custa moedas ou gemas, e oito peças são prêmio de um nível.
+- **Recompensas:** uma ao lado de cada pedra, para tocar e receber: moedas, gemas, uma peça ou um baú de conteúdo fixo, que aparece antes. Nada é vendido por dinheiro.
+- **Ver tudo liberado:** abre um exemplo à parte, com os botões de subir e descer de nível e moedas de teste, sem mexer no progresso.
+- **Folha do jogo:** o X agora fecha primeiro o que estiver aberto dentro da página (criador, arenas, prêmio) e só depois a página.
+- **Não mudou:** os pontos de cada nível. A decisão sobre oito jogos e quatro arenas ficou para depois, a pedido dele.
+- **Testado:** `tools/testes/jornada.py` (novo), `jogos.py`, `linha.py`, `tools/jornada/testa.py` e o motor do Safari em computador. Os testes gerais não foram repetidos.
+
 ## Atualização de 27/12/2026 (Connect Play: níveis mais difíceis, na prévia), sem mudança no Firestore
 
 - **Pedido do Roger:** passar de nível estava muito fácil. O nível 2 passou de 150 para 300 pontos, e cada nível seguinte pede 150 a mais que o anterior (antes, 50). Com os dois jogos de hoje, o máximo passou do nível 14 para o 8. Sem item em `NOVIDADES`: só o administrador vê.
