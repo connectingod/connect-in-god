@@ -2,7 +2,7 @@
 Servidor na porta 8131 e fontes em /tmp/ft, como em jogos.py. Fotos em /tmp/tj."""
 import os
 _=os.path.join(os.path.dirname(os.path.abspath(__file__)),'jogos.py');exec(open(_,encoding='utf-8').read().split('async def main')[0])
-TM=('pat','egi','rei','fe','jes','igr');QT={'f':6,'m':9,'d':11};VL={'f':[60,30],'m':[50,25],'d':[50]}
+TM=('com','pat','jac','egi','jui','rei','div','ter','pro','fe','jes','doz','igr','via');QT={'f':6,'m':9,'d':11};VL={'f':[60,30],'m':[50,25],'d':[50]}
 SL=lambda f:f.evaluate("JSON.parse(localStorage.getItem('cig-jogos')).lin");X=lambda p,e:p.evaluate("e=>__x(e)",e)
 CERTO="R.pos.filter(x=>ord(R.t,x)<ord(R.t,R.L[R.i])).length";ORD="(()=>{const o=R.pos.map(x=>ord(R.t,x));return o.every((x,i)=>!i||x>o[i-1])})()"
 CORTL="""()=>{const o=[];document.querySelectorAll('.t.on button,.t.on p,.t.on h1,.t.on h2,.t.on b,.t.on small,.t.on .ev').forEach(e=>{const r=e.getBoundingClientRect();if(r.width&&(r.left<-1||r.right>innerWidth+1||e.scrollWidth>e.clientWidth+1&&getComputedStyle(e).display!=='inline'))o.push(e.className+' '+e.innerText.slice(0,30)+' '+Math.round(r.left)+'-'+Math.round(r.right))});return o.slice(0,4)}"""
@@ -41,8 +41,8 @@ async def main():
                     if tm=='igr' and w==390:await foto(p,'linha-'+md)
                     await f.tap('[data-fim]');await p.wait_for_timeout(60);mx=VL[md][0]*(n-1);C(s+' total',(await V(f,'#f-n'))==str(mx) and f'de {mx} pontos' in await V(f,'#t-f') and len(await f.query_selector_all('#t-f .lf li'))==n);C(s+' fim cabe',not await f.evaluate(CORTL),await f.evaluate(CORTL))
             q=await SL(f);C(f'{w} recordes',all(q['best'][k]==500 and q['bd'][k]=='d' for k in TM),q['best']);g=await p.evaluate("JSON.parse(localStorage.getItem('cig-jogos'))");C(f'{w} não mexe no outro jogo',g['qse']['best']=={'pat':300} and g['qse']['des']==['noe'] and g['cp']['rk']==1);C(f'{w} semana',g['cp']['sem']['p'].get('lin-pat')==500)
-            await f.evaluate("inicio()");await f.tap('[data-l=pat]');C(f'{w} linha do tema',len(await f.query_selector_all('#t-l .lf li'))==18 and not await f.evaluate(CORTL),await f.evaluate(CORTL));vi=await f.evaluate("T.pat.E.filter(e=>!tem('pat',e[0])).map(e=>e[1])");tx=await V(f,'#t-l');C(f'{w} esconde os que faltam',all(x not in tx for x in vi) and tx.count('Ainda não encaixado')==len(vi));await foto(p,f'linha-tema-{w}')
-            await f.tap('.lf [data-r]');await p.wait_for_timeout(900);C(f'{w} abre a leitura',await p.evaluate("document.getElementById('sheet').classList.contains('on')&&!document.getElementById('jg-sh').classList.contains('on')"));await p.evaluate("document.getElementById('sheet').classList.remove('on')");await X(p,"show('play')");C(f'{w} total soma os dois jogos','3.300 pontos' in await p.inner_text('.cp-l'),await p.inner_text('.cp-l'));C(f'{w} sem XP',await X(p,'xpTot()')==0);C(f'{w} sem erro',not p.erros,p.erros);await c.close()
+            await f.evaluate("inicio()");await f.tap('[data-l=pat]');C(f'{w} linha do tema',len(await f.query_selector_all('#t-l .lf li'))==30 and not await f.evaluate(CORTL),await f.evaluate(CORTL));vi=await f.evaluate("T.pat.E.filter(e=>!tem('pat',e[0])).map(e=>e[1])");tx=await V(f,'#t-l');C(f'{w} esconde os que faltam',all(x not in tx for x in vi) and tx.count('Ainda não encaixado')==len(vi));await foto(p,f'linha-tema-{w}')
+            await f.tap('.lf [data-r]');await p.wait_for_timeout(900);C(f'{w} abre a leitura',await p.evaluate("document.getElementById('sheet').classList.contains('on')&&!document.getElementById('jg-sh').classList.contains('on')"));await p.evaluate("document.getElementById('sheet').classList.remove('on')");await X(p,"show('play')");C(f'{w} total soma os dois jogos','7.325 pontos' in await p.inner_text('.cp-l'),await p.inner_text('.cp-l'));C(f'{w} sem XP',await X(p,'xpTot()')==0);C(f'{w} sem erro',not p.erros,p.erros);await c.close()
         # erros: a dica aponta o lado certo, a segunda tentativa vale metade, a última põe no lugar sem pontos
         for md in 'fmd':
             c,p=await abre(b,True);f=await abrejogo(p);await f.tap(f'#t-i [data-m={md}]');await f.tap('#t-i [data-t="rei"]');await poe(f,await f.evaluate(CERTO));await p.wait_for_timeout(40);s=await f.evaluate(CERTO);e=(s+1)%3;await poe(f,e);await p.wait_for_timeout(60);m=await V(f,'#j-m')
@@ -56,7 +56,7 @@ async def main():
         c,p=await abre(b,True,guarda={'qse':{'des':['noe','sara','lia','jose','raquel'],'best':{},'n':0,'r':None}});f=await abrejogo(p);await f.evaluate("Q.des=T.pat.E.slice(2).map(e=>'pat-'+e[0]);salva()")
         for _ in range(6):
             await joga(p,f,'pat','d');await f.tap('[data-fim]');await p.wait_for_timeout(150)
-            if len((await SL(f))['des'])==18:break
+            if len((await SL(f))['des'])==30:break
         x=await V(f,'#t-f');C('completou a linha: emblema','Tema completo' in x and 'Os Patriarcas' in x,x[:300]);await f.tap('[data-ab=pre]');await p.wait_for_timeout(300);C('uma estrela',len(await p.query_selector_all('[data-cpt=pat] li.c'))==1 and bool(await p.query_selector('[data-cpt=pat].ok')));C('sem ponto repetido na aba',not await p.is_visible('#cp-nv'))
         await p.tap('[data-cpab=jog]');await p.tap('[data-jogo="quem-sou-eu"]');f=await jogo(p);await f.tap('#t-i [data-t="pat"]')
         for i in range(5):

@@ -29,23 +29,34 @@ for t,_,m,f in T:
     for x in re.findall(r"'([^']+)'",m+f):
         if not all(re.search(r'\b'+re.escape(y)+r'\b',tx) for y in x.replace(' de ',' ').split()):e+=1;print('NOME fora da Bíblia Livre',t,x)
 print(n,'personagens,',len(T),'temas')
-# Linha do tempo: referências, imagens, ordem dentro do mesmo livro e a contagem de CP_L
+# Linha do tempo: referências, imagens, ordem dentro do mesmo livro (menos Jeremias, que não está em ordem de tempo), a contagem de CP_L e os temas na ordem de CP_T
 idx=open('index.html',encoding='utf-8').read();s=open('jogos/linha-do-tempo.html',encoding='utf-8').read();LV={k:int(b)+1 for k,b in re.findall(r"(\w+):\[(\d+),'[^']+','[^']+'\]",re.search(r'const LV=\{(.*?)\};',s).group(1))}
-CL=dict(re.findall(r"(\w+):(\d+)",re.search(r"CP_L=\{([^}]+)\}",idx).group(1)));COR=re.search(r"const COR=\{([^}]+)\}",s).group(1);tot=0
+CL=dict(re.findall(r"(\w+):(\d+)",re.search(r"CP_L=\{([^}]+)\}",idx).group(1)));COR=re.search(r"const COR=\{([^}]+)\}",s).group(1);tot=0;SB=set(re.findall(r"^(?:const SB=\{)?(\w+):\['#\w+','<",s,re.M));us=set();tds=[]
 for k,nm,_,ev in re.findall(r"^(\w+):\{t:'([^']+)',s:'([^']+)',E:\[(.*?)\]\]\}",s,re.M|re.S):
-    L=re.findall(r"\['([^']+)','([^']+)','([^']*)','([^']+)'",ev);tot+=len(L);ult={}
+    L=re.findall(r"\['([^']+)','([^']+)','([^']*)','([^']+)'",ev);tot+=len(L);ult={};tds.append([k,nm])
+    if len(L)!=ev.count("['")+(not ev.startswith("['")):e+=1;print('FATO mal escrito',nm,len(L),ev.count("['"))
     if str(len(L))!=CL.get(k):e+=1;print('CP_L diferente',nm,len(L),CL.get(k))
     if len({x[0] for x in L})!=len(L):e+=1;print('id repetido',nm)
     for i,t,pk,ref in L:
         try:vs=vers(ref)
         except Exception as x:e+=1;print('REFERÊNCIA',nm,ref,x);continue
-        if pk and (f'{pk}.webp' not in im or pk+':' not in COR):e+=1;print('SEM IMAGEM',pk)
+        if pk[:1]=='*':
+            us.add(pk[1:])
+            if pk[1:] not in SB:e+=1;print('SEM FIGURA',nm,i,pk)
+        elif not pk or f'{pk}.webp' not in im or pk+':' not in COR:e+=1;print('SEM IMAGEM',nm,i,pk)
+        if len(t)>55:e+=1;print('FRASE comprida',len(t),t)
         b,q=ref.split(' ');c=[int(x) for x in re.match(r'(\d+):(\d+)',q).groups()]
-        if b in ult and c<=ult[b]:e+=1;print('FORA DE ORDEM',nm,t,ref)
+        if b!='jr' and b in ult and c<=ult[b]:e+=1;print('FORA DE ORDEM',nm,t,ref)
         ult[b]=c
         if '-v' in sys.argv:print(f'\n{nm}: {t} ({ref})');[print('   ',a,b2) for a,b2 in vs[:6]]
 # toda classe cp- e ph- usada no index.html precisa ter estilo (em 28/12/2026 uma edição apagou sem querer as do ranking e das molduras)
 et=''.join(re.findall(r'<style>(.*?)</style>',idx,re.S));co=re.sub(r'<style>.*?</style>','',idx,flags=re.S)
 f=sorted({c for m in re.findall(r'class=\\?"([^"]*)"',co) for c in re.findall(r'(?<![\w-])(?:cp|ph)-\w+',m) if not re.search(r'\.'+c+r'(?![\w-])',et)})
 if f:e+=1;print('CLASSE sem estilo',f)
-print(tot,'fatos na linha do tempo,',e,'problemas');sys.exit(bool(e))
+cp=[list(x) for x in re.findall(r"(\w+):\{n:'([^']+)',L:",re.search(r"const CP_T=\{.*?CP_N=",idx,re.S).group(0))]
+if tds!=cp:e+=1;print('temas ou ordem diferentes de CP_T',tds,cp)
+if SB-us:e+=1;print('FIGURA sem uso',SB-us)
+for x in ('CP_EM','CP_MO'):
+    f=[k for k,_ in cp if not re.search(r'(?:'+x+r'=\{\s*|^ )'+k+(r':`' if x=='CP_EM' else r":\["),idx,re.M)]
+    if f:e+=1;print(x,'sem',f)
+print(tot,'fatos na linha do tempo,',len(tds),'temas,',len(SB),'figuras,',e,'problemas');sys.exit(bool(e))

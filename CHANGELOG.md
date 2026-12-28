@@ -2,6 +2,15 @@
 
 Registro das mudanças já publicadas, por data. O guia de trabalho fica em `CLAUDE.md`; aqui fica o que já foi feito, para consulta. Cada nova publicação com mudança visível acrescenta uma entrada aqui e um item em `NOVIDADES` no index.html.
 
+## Atualização de 28/12/2026 (Linha do tempo com 14 temas e pontos por personagem descoberto, na prévia), sem mudança no Firestore
+
+- **Pedido do Roger:** a Linha do tempo também deve crescer, para o jogo não acabar rápido. Ele aprovou no mesmo dia a divisão em 14 temas, os 25 pontos por personagem descoberto e as arenas de cinco em cinco níveis. Sem item em `NOVIDADES`: só o administrador vê.
+- **Linha do tempo:** de 113 para 451 fatos e de 6 para 14 temas. Novos: O começo, Os filhos de Jacó, Os juízes, O reino dividido, Reis de outras terras, Os profetas, Os doze e Viagens e cartas; os seis antigos também cresceram. Encaixar tudo no médio passou de 22 para cerca de 67 partidas. Cada fato novo foi conferido com a Bíblia Livre, na referência indicada.
+- **Figuras:** 85 desenhos nossos para os fatos em que ainda não há personagem em 3D.
+- **Prêmios:** oito emblemas e oito molduras novos. O que já foi ganho fica, mesmo que o tema cresça. Cartão mais baixo para tema ainda não ganho; no perfil, os emblemas ocupam duas fileiras.
+- **Pontos:** cada personagem descoberto no Quem sou eu? vale 25, uma vez só, também para os já descobertos. O máximo de hoje passou do nível 8 para o 11.
+- **Testado:** `tools/testes/linha.py` (os 14 temas nos três modos e em duas telas), `jogos.py`, `jornada.py` e `tools/jogos/confere.py`.
+
 ## Correção de 28/12/2026 (Connect Play: ranking, molduras e emblemas desarrumados, na prévia), sem mudança no Firestore
 
 - **Erro da publicação anterior, do mesmo dia:** ao encurtar o cartão do avatar, a edição apagou sem querer 13 linhas de estilo. Ficaram desarrumados o ranking, as molduras dos prêmios, os emblemas no perfil e o cartão da Linha do tempo. Só na conta do administrador.
