@@ -33,6 +33,8 @@ node --check /tmp/_cig.js
 # celular antigo: (?<= e (?<! derrubam o app inteiro no iPhone com iOS anterior ao 16.4; light-dark() nas páginas em 3D deixa os painéis sem cor antes do 17.5
 if grep -nE '\(\?<[=!]' /tmp/_cig.js | cut -c1-120 | grep .; then echo 'NÃO PUBLICADO: expressão que não abre em iPhone antigo (ver "Celulares antigos" no CLAUDE.md)'; exit 1; fi
 if grep -l 'light-dark(' 3d/*.css 3d/*.html personagens/*.html; then echo 'NÃO PUBLICADO: light-dark() nas páginas em 3D (ver "Celulares antigos" no CLAUDE.md)'; exit 1; fi
+# jogos: versículos, ordem dos fatos, temas iguais nos arquivos e classes cp-/ph- com estilo
+python3 tools/jogos/confere.py || { echo 'NÃO PUBLICADO: corrigir o que tools/jogos/confere.py mostrou'; exit 1; }
 printf '{"v":"%s"}\n' "$V" > version.json
 git add -A
 git -c user.name="Connect in God" -c user.email="connectingod@users.noreply.github.com" commit -qm "$MSG"

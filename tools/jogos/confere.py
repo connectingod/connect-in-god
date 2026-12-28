@@ -44,4 +44,8 @@ for k,nm,_,ev in re.findall(r"^(\w+):\{t:'([^']+)',s:'([^']+)',E:\[(.*?)\]\]\}",
         if b in ult and c<=ult[b]:e+=1;print('FORA DE ORDEM',nm,t,ref)
         ult[b]=c
         if '-v' in sys.argv:print(f'\n{nm}: {t} ({ref})');[print('   ',a,b2) for a,b2 in vs[:6]]
+# toda classe cp- e ph- usada no index.html precisa ter estilo (em 28/12/2026 uma edição apagou sem querer as do ranking e das molduras)
+et=''.join(re.findall(r'<style>(.*?)</style>',idx,re.S));co=re.sub(r'<style>.*?</style>','',idx,flags=re.S)
+f=sorted({c for m in re.findall(r'class=\\?"([^"]*)"',co) for c in re.findall(r'(?<![\w-])(?:cp|ph)-\w+',m) if not re.search(r'\.'+c+r'(?![\w-])',et)})
+if f:e+=1;print('CLASSE sem estilo',f)
 print(tot,'fatos na linha do tempo,',e,'problemas');sys.exit(bool(e))

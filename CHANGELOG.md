@@ -2,6 +2,12 @@
 
 Registro das mudanças já publicadas, por data. O guia de trabalho fica em `CLAUDE.md`; aqui fica o que já foi feito, para consulta. Cada nova publicação com mudança visível acrescenta uma entrada aqui e um item em `NOVIDADES` no index.html.
 
+## Correção de 28/12/2026 (Connect Play: ranking, molduras e emblemas desarrumados, na prévia), sem mudança no Firestore
+
+- **Erro da publicação anterior, do mesmo dia:** ao encurtar o cartão do avatar, a edição apagou sem querer 13 linhas de estilo. Ficaram desarrumados o ranking, as molduras dos prêmios, os emblemas no perfil e o cartão da Linha do tempo. Só na conta do administrador.
+- **Consertado** com as linhas da versão `8bee153`, sem outra mudança. Os testes não viam esse tipo de erro: agora `tools/jogos/confere.py` reclama de classe `cp-` ou `ph-` sem estilo, e `tools/publicar.sh` não publica enquanto ele reclamar.
+- Sem item em `NOVIDADES`: só o administrador vê.
+
 ## Atualização de 28/12/2026 (Connect Play: página mais compacta e mais peças à vista no avatar, na prévia), sem mudança no Firestore
 
 - **Pedido do Roger, depois de perguntar a opinião do Claude.** Sem item em `NOVIDADES`: só o administrador vê.
