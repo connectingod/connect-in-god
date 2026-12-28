@@ -2786,7 +2786,7 @@ function render(){calCard();prefSync();rGrifos();rProf();rObj();rHoje();rPlano()
 
 /* ---------- leitura ---------- */
 const cache={};
-const BOOK_CACHE='cig-livros-v11';/* mude o nome se os arquivos books/ mudarem */
+const BOOK_CACHE='cig-livros-v12';/* mude o nome se os arquivos books/ mudarem */
 try{if(typeof caches!=='undefined')caches.keys().then(L=>L.forEach(k=>{if(/^cig-livros-/.test(k)&&k!==BOOK_CACHE)caches.delete(k)})).catch(()=>{})}catch(e){}
 const TRS={blivre:['Bíblia Livre','BLIVRE'],kja:['King James Atualizada','KJA']};
 const trCur=()=>S.prof&&S.prof.tr==='kja'?'kja':'blivre',trNome=t=>TRS[t||trCur()][0];
@@ -7045,7 +7045,7 @@ $('o-list').addEventListener('click',e=>{const b=e.target.closest('button');if(!
 /* ---------- modo de teste e cópia de segurança ---------- */
 {let tx=false;try{tx=localStorage.getItem('cig-testb-x')==='1'}catch(e){}$('h-test').hidden=TI>=0||tx;$('h-test-x').onclick=()=>{$('h-test').hidden=true;try{localStorage.setItem('cig-testb-x','1')}catch(e){}}}
 /* ---------- atualização automática ---------- */
-const APP_V='20261228043905';
+const APP_V='20261228044806';
 const appOcup=()=>$('modal').classList.contains('on')||!!document.querySelector('.modal.on,.sheet.on,#tour.on')||MF.on||/INPUT|TEXTAREA/.test((document.activeElement||{}).tagName||'')||[...document.querySelectorAll('textarea')].some(t=>t.offsetParent&&t.value.trim());
 async function checkUpd(){
   if(APP_V==='dev'||!/^https?:/.test(location.protocol))return;

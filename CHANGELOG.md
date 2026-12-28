@@ -2,6 +2,12 @@
 
 Registro das mudanças já publicadas, por data. O guia de trabalho fica em `CLAUDE.md`; aqui fica o que já foi feito, para consulta. Cada nova publicação com mudança visível acrescenta uma entrada aqui e um item em `NOVIDADES` no index.html.
 
+## Atualização de 28/12/2026 (dois erros na Bíblia Livre), sem mudança no Firestore
+
+- **Gênesis 49:21:** "Naftali, serva solta" passou a "Naftali, cerva solta".
+- **Ester 4:1:** o segundo nome, "Mordecai", passou a "Mardoqueu", como no resto do livro.
+- Aprovado pelo Roger, só esses dois. `BOOK_CACHE` subiu para `cig-livros-v12`, para o celular buscar o texto novo. Sem item em `NOVIDADES`, a pedido dele.
+
 ## Atualização de 28/12/2026 (avatar em 3D: roupa em movimento, na prévia), sem mudança no Firestore
 
 - **Defeito achado na revisão do avatar:** com os braços erguidos (na comemoração, no pulo e ao segurar a prancha), o lado do casaco, do colete e do manto acompanhava o braço e rasgava. Nas camisas largas, uma ponta do tecido saltava na lateral.
