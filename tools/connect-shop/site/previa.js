@@ -43,7 +43,7 @@ function rCq(){const T=CONQ.reduce((a,c)=>a+grau(c),0),gs=[...new Set(CONQ.map(c
  <div class="l" style="grid-template-columns:1fr"><button type="button" data-med="trofeu"><img class="tf${S.tro?'':' no0'}" src="img/trofeu.webp" alt="Troféu do ano de 2027"></button></div><img class="ta" src="img/prateleira.webp" alt="" style="margin-top:-6px"><div class="le" style="grid-template-columns:1fr"><span>Troféu de 2027<small>${S.tro?'Conquistado':'Para o 1º do ano. Um por ano, com a data gravada'}</small></span></div></section>
  <div class="rs"><div><b>${n}</b>${n===1?'medalha':'medalhas'} de ranking</div><div><b>${T}/${CONQ.length*3}</b>insígnias</div><div><b>${TEMAS_OK.length}/14</b>emblemas de tema</div></div>
  ${gs.map(g=>`<div class="sec"><h2>${g}</h2></div><div class="gi n${CONQ.filter(c=>c[5]===g).length}">${CONQ.filter(c=>c[5]===g).map(c=>{const q=grau(c),v=valor(c),a=c[4][Math.min(q,2)],r=q>(S.rec[c[0]]||0);return `<button type="button" class="${q?'':'z'}${r?' rc':''}" data-cq="${c[0]}">${I(`ins-${c[0]}-${METAIS[Math.max(0,q-1)]}`)}<b>${c[1]}</b><span class="br"><i style="width:${Math.min(100,Math.max(4,v/a*100))}%"></i></span><small>${q===3?'Completa':`${M(v)} de ${M(a)}`}</small></button>`}).join('')}</div>`).join('')}
- <div class="sec"><h2>Emblemas dos temas</h2><p class="sub">Os que já existem na aba Prêmios. Passam para cá, com a moldura da foto.</p></div>
+ <div class="sec"><h2>Emblemas dos temas</h2><p class="sub">Os que já existem na aba Prêmios. Passam para cá; a moldura vai para o perfil do Connect Play.</p></div>
  <div class="em">${Object.keys(CP_EM).sort((a,b)=>ORD.indexOf(a)-ORD.indexOf(b)).map(k=>`<div class="${TEMAS_OK.includes(k)?'':'z'}">${cpEmb(k)}${NT[k]}</div>`).join('')}</div>`}
 const NT={com:'O começo',pat:'Os Patriarcas',jac:'Os filhos de Jacó',egi:'Do Egito a Canaã',jui:'Os juízes',rei:'Os Reis de Israel',div:'O reino dividido',ter:'Reis de outras terras',pro:'Os profetas',fe:'Provas de Fé',jes:'Perto de Jesus',doz:'Os doze',igr:'A Igreja Primitiva',via:'Viagens e cartas'},ORD=Object.keys(NT);
 function fCq(k){const c=CONQ.find(x=>x[0]===k),q=grau(c),r=S.rec[k]||0,pend=q>r;let m=0,g=0;for(let i=r;i<q;i++){m+=PRC[i][0];g+=PRC[i][1]}
@@ -108,6 +108,16 @@ function fIt(id){const i=IT[id],t=tem(i),us=emUso(i),fm=i.m-S.mo,fg=i.ge-S.ge,ok
  abre(`<div class="h"><h2>${i.n}</h2><p class="sub">${i.t}</p></div>${v}${i.v?`<p class="vs">${i.v}<small>${i.r}, Bíblia Livre</small></p>`:''}<div class="ac">${t?us?(i.g==='comp'||i.g==='obj'?`<button type="button" class="bt c l" data-tira="${id}">Tirar da tenda</button>`:'<p class="fa">Em uso agora.</p>'):`<button type="button" class="bt v l" data-usa="${id}">Usar</button>`:ok?`<button type="button" class="bt v l" data-comp="${id}">Comprar ${grana(i.m,i.ge)}</button><p class="fa">Você fica com ${i.ge?`${M(S.ge-i.ge)} gemas`:`${M(S.mo-i.m)} moedas`}.</p>`:`<button type="button" class="bt c l" data-fo="como">Faltam ${grana(Math.max(0,fm),Math.max(0,fg))}</button><p class="fa">Toque para ver como ganhar.</p>`}</div>`,i.n);vida($('fc'));if(i.g==='som')toca(id)}
 function usa(id,tira){const i=IT[id],u=S.uso;if(i.g==='obj'){if(id==='tapete')u.tap=tira?'':'tapete';else{u.obj=u.obj.filter(x=>x!==id);if(!tira)u.obj=[...u.obj,id].slice(-3)}}else u[i.g]=tira?'':id;guarda()}
 
+/* ---------- perfil do Connect Play: só o que é dos jogos (Roger, 1º/1/2027) ---------- */
+function rPf(){const u=S.uso,me=GENTE.find(g=>g.eu),q=CONQ.filter(c=>grau(c)).sort((a,b)=>grau(b)-grau(a)),f=FXC(u.fx),V=k=>CONQ.find(c=>c[0]===k)[3],mm=(h,t)=>`<span class="k">${h}<span>${t}</span></span>`;
+ $('v-pf').innerHTML=`<section class="ho">${I('cena-'+u.cena,'','ce')}<span class="sh"></span>${sp(u.fes,1,TP[u.fes])}${u.comp?`<img class="bi" src="img/it-${u.comp}.webp" alt="">`:''}<div class="id"><span class="fx fx-${f}" style="position:absolute"></span><div>${at(me.u)}<small>Joga desde ${EU.desde}</small></div><b aria-label="Nível ${me.n}">${me.n}</b></div></section>
+ <div class="nm"><div><b>12.310</b>pontos</div><div><b>${EU.part}</b>partidas</div><div><b>Arena ${EU.arena}</b>Muros de Jericó</div><div><b>${V('pergunta')}</b>personagens</div><div><b>${V('ampulheta')}</b>fatos no lugar</div><div><b>${V('estrelas')}</b>com três estrelas</div></div>
+ <div class="sec"><h2>Medalhas e troféus</h2></div><div class="pn mm">${mm(med('ouro',S.med.ouro,74),'1º do mês')}${mm(med('prata',S.med.prata,66),'2º')}${mm(med('bronze',S.med.bronze,66),'3º')}${mm(`<img class="tf${S.tro?'':' no0'}" src="img/trofeu.webp" alt="">`,'Ano')}</div>
+ <div class="sec"><h2>Insígnias</h2><p class="sub">${q.length} de ${CONQ.length} conquistas começadas</p></div><div class="pn ig">${q.map(c=>I(`ins-${c[0]}-${METAIS[grau(c)-1]}`,`${c[1]}, ${METAIS[grau(c)-1]}`)).join('')}</div>
+ <div class="sec"><h2>Emblemas e moldura</h2></div><div class="pn ml"><span class="q">${I('ro-eu')}${cpMold(EU.mold)}</span><div><h3>${NT[EU.mold]}</h3><p class="sub">Moldura em uso</p><span class="e">${TEMAS_OK.map(cpEmb).join('')}</span></div></div>
+ <button type="button" class="bt o l go" data-aba="cq">Ver todas as conquistas</button>
+ <p class="sub" style="margin:20px 4px 0">Aqui só entra o que é dos jogos. Leitura, XP e sequência continuam no perfil do app.</p>`}
+
 /* ---------- jogos e alto da página ---------- */
 const nivel=k=>`${I('ctl-'+k)}<div><small>Temporada 1</small><p>Nível 12 <span>12.310 pontos</span></p><span class="br"><i style="width:39%"></i></span><small>Faltam 1.190 para o nível 13</small></div>`;
 function rJog(){const j=(b,a,n,t,p)=>`<button type="button" class="jg${b}" data-jogo><span class="a" aria-hidden="true">${a}</span><span class="d"><b>${n}</b><small>${t}</small><span class="bt">${p}</span></span></button>`;
@@ -118,9 +128,9 @@ function rJog(){const j=(b,a,n,t,p)=>`<button type="button" class="jg${b}" data-
 const AB=[['jog','Jogos','<path d="M8 8h16a8 8 0 0 1 7.800 9.700l-1.300 6A4.600 4.600 0 0 1 22.700 25.600L20.500 22h-9l-2.200 3.600A4.600 4.600 0 0 1 1.500 23.700l-1.300-6A8 8 0 0 1 8 8z" fill="currentColor"/><path d="M7 15h6M10 12v6" stroke="#28112f" stroke-width="2.600" stroke-linecap="round"/><circle cx="21" cy="17" r="1.900" fill="#28112f"/><circle cx="25" cy="13" r="1.900" fill="#28112f"/>'],['rk','Ranking','<path d="M1 18h9v11H1z" fill="currentColor" opacity=".72"/><path d="M22 21h9v8h-9z" fill="currentColor" opacity=".72"/><path d="M11 11h10v18H11z" fill="currentColor"/><path d="M16 1l1.500 3 3.400.500-2.500 2.400.600 3.300-3-1.600-3 1.600.600-3.300L11.100 4.500l3.400-.500z" fill="#ffc83a"/>'],['cq','Conquistas','<path d="M7 2h7l3 9h-6zM25 2h-7l-3 9h6z" fill="currentColor" opacity=".72"/><circle cx="16" cy="20" r="10" fill="currentColor"/><path d="M16 13.500l2 4.200 4.500.600-3.300 3.200.800 4.500-4-2.200-4 2.200.800-4.500-3.300-3.200 4.500-.600z" fill="#ffc83a"/>'],['lj','Loja','<path d="M4 3h24l3 9H1z" fill="currentColor"/><path d="M1 12a5 5 0 0 0 10 0 5 5 0 0 0 10 0 5 5 0 0 0 10 0z" fill="currentColor" opacity=".72"/><path d="M4 18v11h24V18a7 7 0 0 1-7-1 7.500 7.500 0 0 1-10 0 7 7 0 0 1-7 1z" fill="currentColor"/><path d="M13 21h6v8h-6z" fill="#ffc83a"/>']];
 function topo(pu){$('ca').innerHTML=`<span class="gr${pu?' pu':''}">${I('moeda','Moedas')}${M(S.mo)}</span><span class="gr${pu?' pu':''}">${I('gema','Gemas')}${M(S.ge)}</span>`;const c=S.uso.ctl||'original',n=$('nv');n.style.setProperty('--c1',CORC[c][0]);n.style.setProperty('--c2',CORC[c][1]);n.innerHTML=nivel(FXC(c));
  const r=aRec();$('ab').innerHTML=AB.map(([k,t,s])=>`<button type="button" role="tab" data-aba="${k}" aria-selected="${k===aba}"><svg viewBox="0 0 32 32" aria-hidden="true">${s}</svg>${t}${k==='cq'&&r?`<u aria-label="${r} para receber">${r}</u>`:''}</button>`).join('')}
-const DR={jog:rJog,rk:rRk,cq:rCq,lj:rLj};
+const DR={jog:rJog,rk:rRk,cq:rCq,lj:rLj,pf:rPf};
 function mostra(){for(const k in DR){$('v-'+k).hidden=k!==aba;if(k!==aba)$('v-'+k).innerHTML=''}DR[aba]()}
-function vai(k){aba=k;topo();mostra();const y=$('ab').offsetTop;const t=$('nv').getBoundingClientRect().bottom+scrollY-50;if(scrollY>t)scrollTo(0,t)}
+function vai(k){const pf=k==='pf';document.body.classList.toggle('pf',pf);aba=k;topo();mostra();if(pf)return scrollTo(0,0);const t=$('nv').getBoundingClientRect().bottom+scrollY-50;if(scrollY>t)scrollTo(0,t)}
 
 /* ---------- folha que sobe ---------- */
 let foA;
@@ -129,20 +139,21 @@ function fecha(){if(!$('fo').classList.contains('on'))return;$('fo').classList.r
 $('fx').onclick=fecha;$('vu').onclick=fecha;
 const TOT={m:LOJA.reduce((a,i)=>a+i.m,0),g:LOJA.reduce((a,i)=>a+i.ge,0),cm:CONQ.length*PRC.reduce((a,p)=>a+p[0],0),cg:CONQ.length*PRC.reduce((a,p)=>a+p[1],0)};
 const FO={como:['Como ganhar',()=>`<div class="h"><h2>Como ganhar moedas e gemas</h2></div><ul class="nq"><li>${I('g-bau')}<span>Trajetória<small>Uma recompensa a cada nível, já como é hoje</small></span></li><li>${I('ins-estrelas-ouro')}<span>Conquistas<small>40, 80 e 150 moedas; gemas na prata e no ouro</small></span></li><li>${med('ouro',1,44)}<span>Ranking do mês<small>Para os dez primeiros</small></span></li><li>${I('trofeu')}<span>Ranking do ano<small>Para os dez primeiros</small></span></li></ul>`],
-nota:['O que decidir',()=>`<div class="nt"><div class="h"><h2>O que decidir antes de montar no app</h2></div>
-<h3>Sugestões minhas que entraram na prévia</h3><ul>
-<li><b>Mês em quatro partes.</b> Hoje cada tema vale só o melhor resultado. Num mês inteiro, quem joga muito chegaria ao máximo cedo e o primeiro lugar viraria empate. Com quatro partes, sempre há ponto novo para fazer.</li>
-<li><b>Medalha só depois do seu sim.</b> Os pontos são calculados no celular e podem ser burlados. No fim do mês, você confere e confirma o resultado no painel; aí as medalhas saem.</li>
+nota:['O que falta decidir',()=>`<div class="nt"><div class="h"><h2>O que falta decidir antes de montar no app</h2></div>
+<h3>Decidido por você em 1º de janeiro</h3><ul>
+<li><b>Nome:</b> Connect Shop.</li>
+<li><b>Preços e prêmios:</b> ficam como estão aqui. A loja soma ${M(TOT.m)} moedas e ${TOT.g} gemas, fora as roupas.</li>
+<li><b>Tenda do avatar:</b> separada do Meu secreto.</li>
+<li><b>Medalhas:</b> só no Connect Play, no perfil próprio. Toque no rosto do avatar, no alto, para ver.</li></ul>
+<h3>Perguntas para você</h3><ul>
+<li><b>Quem abre o perfil?</b> Só a própria pessoa, como está aqui, ou também os outros, ao tocar em alguém no ranking? Se for aberto, sugiro mostrar só o que já está nesta tela, e só de quem escolheu participar do ranking.</li>
+<li><b>Mês em quatro partes:</b> em cada uma vale o melhor resultado de cada tema. Sem isso, quem joga muito chegaria ao máximo cedo e o primeiro lugar viraria empate. Pode ser assim?</li>
+<li><b>Medalha só depois do seu sim:</b> os pontos são calculados no celular e podem ser burlados. No fim do mês, você confere e confirma no painel. Pode ser assim?</li></ul>
+<h3>Outras sugestões que entraram</h3><ul>
 <li><b>Superação.</b> Uma conquista para quem fez mais que no mês anterior, porque a maioria nunca vai subir ao pódio.</li>
 <li><b>Primeiro a Palavra.</b> Conta os dias em que a leitura veio antes do jogo. Não mexe no XP.</li>
-<li><b>Minha tenda.</b> Dá motivo para comprar: tudo aparece num lugar só, com o avatar.</li>
-<li><b>Nada sagrado à venda.</b> Arca, tábuas e sarça ficam de fora. Leitura, oração, vidas e XP também.</li></ul>
-<h3>Perguntas para você</h3><ul>
-<li><b>Nome:</b> Connect Shop ou Connect Store? Sugiro Shop: combina com Play, e Store lembra App Store, onde o app deve entrar em julho.</li>
-<li><b>Preços:</b> a loja nova soma ${M(TOT.m)} moedas e ${TOT.g} gemas, fora as roupas (12.120 e 68). As conquistas todas dão ${M(TOT.cm)} e ${TOT.cg}; a trajetória, até o nível 17, dá 1.710 e 15. Ninguém compra tudo: é para escolher. Está bom assim?</li>
-<li><b>Tenda e Meu secreto:</b> os dois são lugares para arrumar. Sugiro manter separados: a tenda é do jogo; o Meu secreto é de oração.</li>
-<li><b>Medalhas no perfil:</b> só no Connect Play ou também no perfil do app?</li>
-<li><b>Ajudas nos jogos,</b> como pista extra: não coloquei, porque quem compra ajuda leva vantagem no ranking.</li></ul>
+<li><b>Nada sagrado à venda.</b> Arca, tábuas e sarça ficam de fora. Leitura, oração, vidas e XP também.</li>
+<li><b>Sem ajudas à venda,</b> como pista extra: quem compra leva vantagem no ranking.</li></ul>
 <h3>Riscos</h3><ul>
 <li><b>Banco de dados.</b> O ranking de verdade pede regras novas no Firestore. Mando o texto completo na hora de montar.</li>
 <li><b>Menores.</b> Sem chat, sem nome completo, sem idade. Só entra quem escolhe participar. O avatar de cada um passa a ser visto pelos outros no ranking.</li>
@@ -170,7 +181,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  else if('jogo' in d)aviso('Já funciona no app. Aqui é só a prévia das telas novas')
  else if('zera' in d){S=copia(INI);guarda();fecha();mes=3;per='mes';topo();mostra();aviso('Exemplo recomeçado')}
  else if('cheia' in d){S.mo=20000;S.ge=150;guarda();fecha();topo(true);mostra();aviso('Carteira cheia, só para testar')}});
-addEventListener('hashchange',()=>{const h=location.hash.slice(1);const k={jogos:'jog',ranking:'rk',conquistas:'cq',loja:'lj'}[h];if(k)vai(k)});
-{const k={jogos:'jog',ranking:'rk',conquistas:'cq',loja:'lj'}[location.hash.slice(1)];if(k)aba=k}
+addEventListener('hashchange',()=>{const h=location.hash.slice(1);const k={jogos:'jog',ranking:'rk',conquistas:'cq',loja:'lj',perfil:'pf'}[h];if(k)vai(k)});
+{const k={jogos:'jog',ranking:'rk',conquistas:'cq',loja:'lj',perfil:'pf'}[location.hash.slice(1)];if(k){aba=k;document.body.classList.toggle('pf',k==='pf')}}
 topo();mostra();
 }

@@ -31,6 +31,8 @@ const CONQ=[
  ['tenda','Casa arrumada','objetos na coleção',0,[3,8,12],'Trajetória e loja'],
  ['livro','Primeiro a Palavra','dias em que a leitura veio antes do jogo',47,[7,40,120],'A Palavra primeiro']];
 const PRC=[[40,0],[80,1],[150,2]],METAIS=['bronze','prata','ouro'];
+/* perfil do jogador: começo, partidas e moldura em uso (exemplo) */
+const EU={desde:'5 de junho de 2027',part:96,arena:3,mold:'rei'};
 const TEMAS_OK=['com','pat','egi','rei'];
 /* loja: id, grupo, nome, moedas, gemas, frase, trecho, referência, largura na tenda (%) */
 const CATS=[['comp','Companheiros','Um bicho que anda com o avatar na trajetória e fica na tenda dele.'],['obj','Para a tenda','Até três objetos e um tapete de cada vez. O resto fica guardado.'],['cena','Vistas','O que se vê pela porta da tenda.'],['fes','Comemorações','O que o avatar faz quando você vence.'],['ras','Rastros','O que fica no ar quando ele pula de uma pedra para outra.'],['fx','Faixas','O fundo do seu nome no ranking. Todos veem.'],['ctl','Controles','A capa do Connect Play.'],['som','Sons','Tocam no fim da partida que você ganha.'],['roupa','Roupas','As peças que já estão prontas no criador do avatar.']];

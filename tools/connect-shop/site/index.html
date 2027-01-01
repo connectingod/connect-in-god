@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Prévia do Connect Play</title>
-<meta name="claude:search" content="Prévia navegável da área de jogos Connect Play, do app Connect in God: ranking do mês e do ano com pódio, medalhas com contagem, conquistas em bronze, prata e ouro e a loja Connect Shop, com companheiros, tenda do avatar, vistas, comemorações, rastros, faixas, controles e sons. Dados de exemplo. Visual de jogo, em 3D, fundo roxo-escuro.">
+<meta name="claude:search" content="Prévia navegável da área de jogos Connect Play, do app Connect in God: ranking do mês e do ano com pódio, medalhas com contagem, conquistas em bronze, prata e ouro e a loja Connect Shop, com companheiros, tenda do avatar, vistas, comemorações, rastros, faixas, controles e sons. Também o perfil do jogador. Dados de exemplo. Visual de jogo, em 3D, fundo roxo-escuro.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&display=swap" media="print" onload="this.media='all'">
 <style>
 /* Um só visual, claro ou escuro: ao entrar no Connect Play, o app vira jogo */
 :root{color-scheme:dark;--n0:#190c21;--n1:#28112f;--n2:#371843;--n3:#4a2358;--li:#ffffff1c;--tx:#fff6ef;--mu:#d3bfd9;--ou:#ffc83a;--la:#ff5a3c;--ve:#27b868;--ge:#a274ff}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:150px;-webkit-text-size-adjust:100%}
+html{scroll-padding-top:158px;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--n0);color:var(--tx);font:500 16px/1.45 Outfit,system-ui,sans-serif;overflow-x:clip;overflow-wrap:break-word;-webkit-tap-highlight-color:transparent}
 button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer;text-align:left}
 button:focus-visible,summary:focus-visible{outline:3px solid #fff;outline-offset:3px}
@@ -37,20 +37,22 @@ h2{font:800 25px/1.08 Outfit,sans-serif;letter-spacing:-.02em;text-wrap:balance}
 <div id="app">
 <style>
 #al{position:sticky;top:0;z-index:20;margin:0 -14px;padding:10px 14px 9px;display:flex;align-items:center;gap:10px;background:#2a1132}#al::after{content:"";position:absolute;left:0;right:0;top:100%;height:30px;background:linear-gradient(#2a1132,#2a113200);pointer-events:none}
-#al h1{flex:1;font:900 23px/1 Outfit,sans-serif;letter-spacing:-.03em;white-space:nowrap}
+#pb{flex:none;width:44px;height:44px;border-radius:50%;overflow:hidden;background:radial-gradient(#ffe9b4,#ff9f5a);box-shadow:0 0 0 2.5px #fff}#pb img{width:100%}.pf #pb{box-shadow:0 0 0 3px var(--ou)}.pf #pv,.pf #nv{display:none}
+#al h1{flex:1;overflow:hidden;font:900 21px/1.3 Outfit,sans-serif;letter-spacing:-.03em;white-space:nowrap}
 #ca{display:flex;gap:6px}#ca .gr{height:36px;padding:0 11px 0 6px;border-radius:99px;background:#0d0512b8;box-shadow:inset 0 0 0 1.5px #ffffff24;font-size:16px}#ca .gr.pu{animation:pu .5s}@keyframes pu{40%{scale:1.16}}
 #pv{display:flex;align-items:center;gap:12px;width:100%;margin:6px 0 12px;padding:9px 10px 9px 15px;border-radius:18px;background:#ffc83a1f;box-shadow:inset 0 0 0 1.5px #ffc83a57;font-size:15px;line-height:1.25}#pv span{flex:1}#pv b{color:var(--ou)}#pv i{flex:none;padding:10px 13px;border-radius:12px;background:var(--ou);color:#3a1d00;font:800 14.5px/1 Outfit,sans-serif}
 .nv{position:relative;overflow:hidden;display:flex;align-items:center;min-height:104px;padding:12px 16px 12px 136px;border-radius:26px;background:linear-gradient(100deg,var(--c1,#ef4a2c),var(--c2,#a31f24) 62%);box-shadow:inset 0 1.5px 0 #ffffff4d,0 6px 0 #160a1d;transition:background .3s}
 .nv::before{content:"";position:absolute;left:8px;top:50%;width:112px;height:112px;margin-top:-56px;border-radius:50%;background:radial-gradient(circle at 42% 32%,#ffe49a,#ffc83a 62%);box-shadow:0 0 0 11px #ffffff1c}.nv img{position:absolute;left:5px;top:50%;width:120px;translate:0 -50%;filter:drop-shadow(0 6px 6px #0007)}
 .nv div{flex:1}.nv small{display:block;font-size:14px;line-height:1.25;color:#ffe9e2}.nv p{display:flex;align-items:baseline;justify-content:space-between;gap:8px;font:800 21px/1.2 Outfit,sans-serif}.nv p span{font:600 15px/1 Outfit,sans-serif}
 .br{display:block;height:11px;border-radius:99px;background:#0d051273;overflow:hidden;box-shadow:inset 0 1px 2px #0006}.br i{display:block;height:100%;border-radius:99px;background:linear-gradient(#ffe58a,#ffb51c);box-shadow:inset 0 2px 0 #ffffff80;transition:width .6s}.nv .br{margin:6px 0}
-#ab{position:sticky;top:56px;z-index:21;display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:16px -4px 16px;padding:7px;border-radius:24px;background:#160a1d;box-shadow:inset 0 0 0 1.5px #ffffff1f,0 10px 22px #0007}
+#ab{position:sticky;top:64px;z-index:21;display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:16px -4px 16px;padding:7px;border-radius:24px;background:#160a1d;box-shadow:inset 0 0 0 1.5px #ffffff1f,0 10px 22px #0007}
 #ab button{position:relative;display:grid;justify-items:center;gap:3px;padding:7px 0 8px;border-radius:17px;color:var(--mu);font:700 13.5px/1 Outfit,sans-serif;transition:background .15s}#ab svg{width:30px;height:30px}#ab [aria-selected=true]{color:#fff;background:linear-gradient(#ff7a5c,#ec3f1a);box-shadow:inset 0 2px 0 #ffffff59,0 4px 0 #9a2308}
 #ab u{position:absolute;right:13%;top:3px;min-width:19px;height:19px;padding:0 5px;border-radius:99px;background:var(--ou);color:#3a1d00;font:900 12px/19px Outfit,sans-serif;text-align:center;text-decoration:none}
-@media(max-width:350px){#al h1{font-size:19px}#ca .gr{padding:0 8px 0 4px;font-size:14.5px}.nv{padding-left:112px}.nv::before{width:92px;height:92px;margin-top:-46px}.nv img{width:98px}.nv p span{font-size:13px}#ab button{font-size:12px}#app .no div{font-size:12.6px}#app .lh{flex-wrap:wrap}#app .lh div{flex:1 1 190px}}
+@media(max-width:380px){#al h1{font-size:18px}}@media(max-width:350px){#al h1{opacity:0}.nm{gap:6px}.nm div{padding:12px 3px;font-size:13px}.nm b{font-size:19px}.ho .id small{font-size:13px}.ho .id{padding:9px 12px}}
+@media(max-width:350px){#ca .gr{padding:0 8px 0 4px;font-size:14.5px}.nv{padding-left:112px}.nv::before{width:92px;height:92px;margin-top:-46px}.nv img{width:98px}.nv p span{font-size:13px}#ab button{font-size:12px}#app .no div{font-size:12.6px}#app .lh{flex-wrap:wrap}#app .lh div{flex:1 1 190px}}
 </style>
-<header id="al"><h1>Connect Play</h1><div id="ca" aria-live="polite"></div></header>
-<button id="pv" type="button" data-fo="nota"><span><b>Prévia, fora do app.</b> Pessoas, pontos e datas são de exemplo.</span><i>O que decidir</i></button>
+<header id="al"><button id="pb" type="button" data-aba="pf" aria-label="Abrir o meu perfil no Connect Play"><img src="img/ro-eu.webp" alt=""></button><h1>Connect Play</h1><div id="ca" aria-live="polite"></div></header>
+<button id="pv" type="button" data-fo="nota"><span><b>Prévia, fora do app.</b> Pessoas, pontos e datas são de exemplo.</span><i>O que falta</i></button>
 <section id="nv" class="nv" aria-label="Seu nível"></section>
 <nav id="ab" role="tablist" aria-label="Partes do Connect Play"></nav>
 <style>
@@ -120,6 +122,15 @@ details.pn{padding:0}details.pn summary{display:flex;align-items:center;gap:10px
 .mt{position:relative;margin-top:14px;padding:8px 8px 14px;border-radius:32px;background:linear-gradient(#52285f,#321540);box-shadow:inset 0 1.5px 0 #ffffff33,0 6px 0 #160a1d}.mt .x{display:flex;align-items:center;gap:10px;padding:13px 8px 2px}.mt .x div{flex:1}.mt .bt{flex:none}
 </style>
 <main id="v-lj" hidden></main>
+<style>
+.ho{position:relative;border-radius:30px;overflow:hidden;background:#2a1030;box-shadow:0 6px 0 #160a1d;isolation:isolate}.ho .ce{width:100%;height:352px;object-fit:cover;object-position:50% 40%}.ho::after{content:"";position:absolute;inset:0;z-index:0;background:linear-gradient(#1a0a2400 46%,#1a0a24 88%)}.ho>.sp,.ho>.bi,.ho>.sh,.ho .id{position:absolute;z-index:1}.ho .sp{width:212px;left:50%;top:262px;translate:-50% -86.5%}.ho .bi{width:92px;height:92px;object-fit:contain;object-position:50% 100%;left:calc(50% + 46px);top:182px;filter:drop-shadow(0 6px 4px #0007)}.ho .sh{left:50%;top:255px;width:96px;height:15px;translate:-50% 0;border-radius:50%;background:#0006;filter:blur(3px)}
+.ho .id{left:12px;right:12px;bottom:12px;display:flex;align-items:center;gap:10px;min-height:60px;padding:9px 15px;border-radius:19px;overflow:hidden;text-shadow:0 1px 3px #0009}.ho .id>*{position:relative}.ho .id div{flex:1;font:900 21px/1.1 Outfit,sans-serif;letter-spacing:-.02em;overflow-wrap:anywhere}.ho .id small{display:block;margin-top:4px;font:600 14.5px/1.2 Outfit,sans-serif;letter-spacing:0}.ho .id b{flex:none;display:grid;place-items:center;min-width:48px;height:48px;padding:0 6px;border-radius:15px;font:900 23px/1 Outfit,sans-serif;color:#4a2500;background:linear-gradient(#ffe07a,#ffb91f);box-shadow:inset 0 2px 0 #ffffffa6,0 3px 0 #b86a05;text-shadow:none}
+.nm{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}.nm div{padding:12px 6px;border-radius:18px;text-align:center;background:linear-gradient(#41204d,#321540);box-shadow:inset 0 1.5px 0 #ffffff2b,0 4px 0 #160a1d;font-size:14px;line-height:1.2;color:var(--mu)}.nm b{display:block;margin-bottom:3px;font:900 21px/1 Outfit,sans-serif;color:#fff;font-variant-numeric:tabular-nums}
+.mm{display:flex;justify-content:space-around;align-items:flex-end;padding:16px 8px 14px;text-align:center;font:700 14.5px/1.2 Outfit,sans-serif}.mm span.k{display:grid;justify-items:center;gap:7px}.mm img.tf{width:58px}.mm .no0{filter:grayscale(1) brightness(.6)}
+.ig{display:grid;grid-template-columns:repeat(5,1fr);gap:9px 6px;padding:16px 12px}.ig img{width:100%;filter:drop-shadow(0 4px 3px #0005)}
+.ml{display:grid;grid-template-columns:104px 1fr;gap:16px;align-items:center}.ml .q{position:relative;width:104px;height:104px}.ml .q img{position:absolute;inset:13.2%;width:73.6%;border-radius:50%;background:radial-gradient(#ffe9b4,#ff9f5a)}.ml .q svg{position:absolute;inset:0;width:100%;height:100%}.ml .e{display:flex;margin-top:9px}.ml .e svg{width:46px;margin-right:-5px}
+</style>
+<main id="v-pf" hidden></main>
 </div>
 <style>
 #vu{position:fixed;inset:0;z-index:40;background:#0b0410c7;opacity:0;pointer-events:none;transition:opacity .2s}#vu.on{opacity:1;pointer-events:auto}
