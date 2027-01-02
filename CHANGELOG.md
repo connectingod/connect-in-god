@@ -2,6 +2,15 @@
 
 Registro das mudanças já publicadas, por data. O guia de trabalho fica em `CLAUDE.md`; aqui fica o que já foi feito, para consulta. Cada nova publicação com mudança visível acrescenta uma entrada aqui e um item em `NOVIDADES` no index.html.
 
+## Atualização de 1º/1/2027 (troféu da Bíblia completa, ranking mensal no painel e quem viu os vídeos), sem mudança no Firestore
+
+- **Pedidos do Roger**, sem aviso aos usuários e sem item em `NOVIDADES`, a pedido dele.
+- **Troféu da Bíblia completa:** a conquista mais importante do app, em Conquistas, logo abaixo do nível. Taça de ouro em 3D com a logo do app, uma Bíblia ao lado, o número da vez na placa e a data numa etiqueta da estante. Cada leitura completa dá um troféu. Antes disso, ele aparece apagado e se enche de ouro conforme os capítulos lidos. Ao tocar, abre a janela com os 66 livros e o dia em que cada um foi concluído.
+- **Ler a Bíblia de novo:** os selos começam apagados na leitura seguinte, e o troféu guarda os 66 da anterior. O registro já está pronto; o recomeço entra com o app de 2028.
+- **Ranking mensal no painel:** aba Ranking, por leitura, XP e sequência, mês a mês, com todos os usuários. Cada celular passa a enviar o XP e os capítulos do mês dentro de `members.meses`.
+- **Quem viu os vídeos:** botão no Resumo do painel e toque no contador do vídeo (só na conta do administrador). Mostra nome, data e hora. As visualizações feitas até esta publicação ficam só no total: a privacidade dizia que o app não mostrava quem assistiu. O texto foi atualizado.
+- **Testado:** `trofeu.py` e `ranking.py` (novos), `regressao.sh`, simuladores de meses de uso, leitor de tela e motor do Safari. As três falhas de `p9.py` já existiam na versão anterior (o teste ainda espera o anúncio de dezembro, que saiu, e não conta com o parabéns de aniversário). Falta conferir no iPhone.
+
 ## Atualização de 1º/1/2027 (Connect Play novo: ranking do mês e do ano, conquistas, Connect Shop e quarto do jogador, na prévia), sem mudança no Firestore
 
 - **Pedido do Roger:** levar para a conta dele a página que estava só na prévia, depois de corrigir o que estava torto. Sem item em `NOVIDADES`: só o administrador vê.

@@ -9,6 +9,7 @@ Leia este arquivo inteiro antes de mexer no app. O resto do guia foi dividido po
 | Desenho de telas, janelas, menu, perfil, painel, cards | `tools/guia/telas.md` |
 | Leitura do dia, plano, vidas, XP, níveis, virada, Ouvir, sons | `tools/guia/leitura.md` |
 | Cartas, Meu secreto, Púlpito, anotações, objetivos, grifos, estante | `tools/guia/meu-espaco.md` |
+| Troféu da Bíblia completa, recomeço da leitura | `tools/guia/trofeu.md` |
 | Bíblia ilustrada, em 2D ou 3D | `tools/guia/ilustracoes.md` |
 | Vídeos, capas, anúncios, passo a passo | `tools/guia/videos.md` |
 | Login, backup, comentários, painel, avisos, oração, Firestore | `tools/guia/banco.md` |
@@ -47,6 +48,7 @@ Ao mudar uma função, atualizar o arquivo do assunto dela. Este aqui só muda q
 - `personagens/`: personagens favoritos em 3D (41, com Raquel e Lia desde 26/12/2026), desde 23/12/2026. Só `ver.html` é escrito à mão; o resto é gerado por `tools/personagens/leva.py`. `PERS_V` no index.html é carimbado por `tools/publicar.sh`. Ver "Como está no app" em `tools/personagens/LEIA.md` antes de mexer.
 - `3d/`: páginas das ilustrações em 3D e a biblioteca delas (ver `tools/guia/ilustracoes.md`).
 - `jogos/`: Connect Play, só na prévia do administrador. `connect-play.html` é a área (jogos, ranking, conquistas, Connect Shop e perfil com o quarto; imagens em `jogos/play/`), `quem-sou-eu.html` e `linha-do-tempo.html` são os jogos, e `jornada.html`, a trajetória com o avatar (imagens em `jogos/jornada/` e `jogos/avatar/`, esta gerada por `tools/avatar/leva.py`). `controle.webp` e `controle-cor.webp` são do cartão do menu.
+- `trofeu/`: imagens do troféu da Bíblia completa (ver `tools/guia/trofeu.md`).
 - `videos/` e `anuncios/`: ver `tools/guia/videos.md`. Mídia que sai do app é apagada do repositório.
 - `tools/firestore.rules`: as regras atuais do Firestore, as mesmas do console (ver `tools/guia/banco.md`).
 - Logo (desde 20/12/2026, Modelo 2 escolhido pelo Roger): `icon.png` 512 e `icon-192.png` quadrados cheios (sem transparência), `thumb.png` 1200x630, e quatro cópias em SVG no index.html (abertura, tela de entrada, cabeçalho, `MARK_SVG`), mais a sigla sozinha na parte do versículo da abertura (`.in-d svg`, mesmos traços). Para mudar o logo, editar `tools/logo/gen.py` (função `svg(prefixo)`, que gera cada cópia com ids próprios), trocar as quatro cópias no index.html e regerar os PNG; ao trocar, subir o `?v=` nos links do ícone.

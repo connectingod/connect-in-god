@@ -59,6 +59,6 @@ self.addEventListener('fetch',ev=>{const q=ev.request;if(q.method!=='GET')return
     if(q.mode==='navigate'){if(u.pathname===CAM||u.pathname===CAM+'index.html')ev.respondWith(pagina(ev,u.searchParams.has('v')));return}
     if(!u.pathname.startsWith(CAM))return;
     const p=u.pathname.slice(CAM.length);
-    if(/^icon(-192)?\.png$|^jogos\/[\w-]+\.webp$|^personagens\/(m\/)?[\w-]+\.webp$/.test(p))ev.respondWith(guardado(ev,q.url));
+    if(/^icon(-192)?\.png$|^jogos\/[\w-]+\.webp$|^(personagens\/(m\/)?|trofeu\/)[\w-]+\.webp$/.test(p))ev.respondWith(guardado(ev,q.url));
     return}
   if(u.origin==='https://fonts.googleapis.com'||u.origin==='https://fonts.gstatic.com'||(u.origin==='https://www.gstatic.com'&&u.pathname.startsWith('/firebasejs/')))ev.respondWith(guardado(ev,q.url).catch(()=>fetch(q)))});
