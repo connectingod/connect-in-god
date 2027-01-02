@@ -1,7 +1,7 @@
 """Quem sou eu? dentro do Connect Play (27/12/2026): cartão do menu, partidas inteiras em todos os temas e modos, continuar depois de fechar, 3D por cima, leitura, nível e o que as outras pessoas veem. A área em si é com play.py.
 Servidor na porta 8131 e fontes em /tmp/ft (npm i @fontsource/outfit). Fotos em /tmp/tj."""
 import asyncio,os,json,sys
-sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)));from cplay import area,aberta,parte,entra,espia,Y
+sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)));from cplay import area,aberta,parte,entra,espia,tema,Y
 os.makedirs("/tmp/tj",exist_ok=True)
 from playwright.async_api import async_playwright
 FT='/tmp/ft/node_modules/@fontsource/%s/files/%s-latin-%s-normal.woff2';RZ=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','..')
@@ -74,7 +74,7 @@ async def main():
                     await f.tap('#j-r [data-3d]');await p.wait_for_timeout(600);C('3D abre por cima',await p.evaluate("document.elementFromPoint(195,500).closest('#il-3d')!==null"));await p.evaluate("__x('il3dFecha()')");C('volta para o jogo',await p.evaluate("document.elementFromPoint(195,500).closest('#jg-sh')!==null"))
                 await f.tap('[data-pr]');await p.wait_for_timeout(250)
             C(s+' total',(await V(f,'#f-n'))==str(soma),(await V(f,'#f-n'),soma));q=await ST(f);C(s+' guardou',q['r'] is None and len(q['des'])==5 and q['best']=={'pat':soma} and q['n']==1,q);C(s+' fim cabe',not await f.evaluate(CORTE),await f.evaluate(CORTE));await p.wait_for_timeout(700);await foto(p,'fim-'+s)
-            C(s+' três estrelas sugerem o difícil','Tentar no difícil' in await V(f,'#t-f'));await f.tap('#t-f [data-t]:not([data-mp])');await p.wait_for_timeout(300);R=(await ST(f))['r'];C(s+' segunda partida traz os que faltam',set(R['L'])>=set(['noe','abraao','sara','rebeca','raquel','lia','jose'])-set(q['des']),R['L'])
+            C(s+' três estrelas sugerem o difícil','Tentar no difícil' in await V(f,'#t-f'));await f.tap('#t-f [data-t]:not([data-mp])');await p.wait_for_timeout(300);R=(await ST(f))['r'];fa=set(tema('pat'))-set(q['des']);C(s+' segunda partida traz os que faltam',set(R['L'])>=fa if len(fa)<5 else set(R['L'])<=fa,R['L'])
             # errar tudo num personagem
             nome=await f.evaluate("k=>P[k].n",R['L'][0])
             for e in [n for n in R['op'] if n!=nome]:await f.locator(f'#j-o button[data-n="{e}"]').tap();await p.wait_for_timeout(560)
@@ -94,9 +94,9 @@ async def main():
         a=await area(p);p.sem=True;await entra(p,a,'quem-sou-eu');await p.wait_for_timeout(3000);C('sem rede: aviso','Tentar de novo' in await p.inner_text('#jg-w'));p.sem=False;await p.tap('[data-jgre]');f=await jogo(p);C('tentar de novo abre, e o dado estragado não derruba',bool(f) and not p.erros,p.erros)
         await p.go_back();await p.wait_for_timeout(400);C('voltar fecha o jogo',await aberta(p) and not await p.evaluate("document.getElementById('jg-sh').classList.contains('on')"));await p.go_back();await p.wait_for_timeout(300);C('voltar sai da janela',not await aberta(p) and await p.evaluate("__x('curV')")=='mais');C('sem erro no Android',not p.erros,p.erros);await c.close()
         # nível e fim da partida (27/12/2026; o ranking é do mês desde 1º/1/2027)
-        X=lambda p,e:p.evaluate("e=>__x(e)",e);TODOS=['noe','abraao','sara','rebeca','raquel','lia','jose','ana','samuel','davi','abigail','salomao','elias','eliseu']
+        X=lambda p,e:p.evaluate("e=>__x(e)",e);PAT=tema('pat')# 290 pontos, um personagem por descobrir: com mais de 12 no tema, refazer a conta
         for w,h,t in((390,844,'light'),(320,568,'dark'),(768,1024,'dark')):
-            s=f'{w} nível';c,p=await abre(b,True,w,h,t,guarda={'qse':{'des':TODOS[:6],'best':{'pat':140,'rei':0},'n':1,'r':None},'cp':{'rk':1,'sem':{'i':'2026-12-06','p':{'qse-pat':140}}}});a=await area(p)
+            s=f'{w} nível';c,p=await abre(b,True,w,h,t,guarda={'qse':{'des':PAT[:-1],'best':{'pat':290-25*len(PAT[:-1]),'rei':0},'n':1,'r':None},'cp':{'rk':1,'sem':{'i':'2026-12-06','p':{'qse-pat':140}}}});a=await area(p)
             if w==390:C('contas do nível',await X(p,"[0,299,300,749,750,1350,2100,3000,5249,5250,6000,24000].map(x=>cpNv(x).n).join()")=='1,1,2,2,3,4,5,6,7,8,8,17')
             C(s+' no alto','Nível 1' in await a.inner_text('#nv') and 'Faltam 10 pontos' in await a.inner_text('#nv'),await a.inner_text('#nv'))
             async def joga(f,tema,pist):
@@ -108,7 +108,7 @@ async def main():
                     await f.locator(f'#j-o button[data-n="{nome}"]').tap();await p.wait_for_timeout(120);await f.tap('[data-pr]');await p.wait_for_timeout(120)
                 await p.wait_for_timeout(300)
             await entra(p,a,'quem-sou-eu');f=await jogo(p);C(s+' temas iguais nos dois arquivos',await f.evaluate("JSON.stringify(Object.keys(T).map(k=>[k,T[k].t,T[k].L]))")==await X(p,"JSON.stringify(Object.keys(CP_T).filter(k=>CP_T[k].L.length).map(k=>[k,CP_T[k].n,CP_T[k].L]))"))
-            await joga(f,'pat',3);x=await V(f,'#t-f');C(s+' subiu de nível','Você subiu para o nível 2' in x and '+135 no total, 25 deles por um personagem novo. Faltam 325 para o nível 3' in x and x.count('Personagem novo: +25')==1,x);C(s+' lugar do mês','lugar do mês' in x,x);C(s+' prêmio no fim','Tema completo' in x and 'Os Patriarcas' in x);C(s+' fim cabe',not await f.evaluate(CORTE),await f.evaluate(CORTE));await p.wait_for_timeout(900);await foto(p,'nivel-'+str(w))
+            await joga(f,'pat',3);x=await V(f,'#t-f');C(s+' subiu de nível','Você subiu para o nível 2' in x and f'+{25*len(PAT)-40} no total, 25 deles por um personagem novo. Faltam {500-25*len(PAT)} para o nível 3' in x and x.count('Personagem novo: +25')==1,x);C(s+' lugar do mês','lugar do mês' in x,x);C(s+' prêmio no fim','Tema completo' in x and 'Os Patriarcas' in x);C(s+' fim cabe',not await f.evaluate(CORTE),await f.evaluate(CORTE));await p.wait_for_timeout(900);await foto(p,'nivel-'+str(w))
             await joga(f,'pat',5);x=await V(f,'#t-f');C(s+' pior não tira nem soma','continua 250' in x and 'Nível 2' in x and 'Tema completo' not in x and 'Você está em' in x,x)
             await f.tap('[data-ab=rk]');await p.wait_for_timeout(400);C(s+' do jogo para o ranking',await a.get_attribute('#ab [data-aba=rk]','aria-selected')=='true' and '250' in await a.inner_text('#v-rk'));C(s+' sem XP',await X(p,'xpTot()')==0);C(s+' sem erro',not p.erros,p.erros);await c.close()
         # modos e temas (27/12/2026): partida inteira em cada um, conferindo pistas, nomes, pontos e silhueta

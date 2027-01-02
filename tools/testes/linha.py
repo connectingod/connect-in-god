@@ -53,7 +53,7 @@ async def main():
                 nd=len((await SL(f))['des']);so=await joga(p,f,'rei',md,(1,0,2,2,2,2,2,2));r=await f.evaluate("R.res");de=(await SL(f))['des'];C(md+' erro duplo vale zero e entra no lugar',any(x['pt']==0 for x in r) and await f.evaluate(ORD),r);C(md+' errado não conta como encaixado',all('rei-'+x['id'] in de or not x['pt'] for x in r));await foto(p,'linha-erros-'+md);await f.tap('[data-fim]');await p.wait_for_timeout(100);C(md+' soma',(await V(f,'#f-n'))==str(sum(x['pt'] for x in r)));C(md+' marca o que ficou fora','Fora do lugar' in await V(f,'#t-f'))
             C(md+' sem erro',not p.erros,p.erros);await c.close()
         # prêmio: completar aqui dá o emblema; completar também no outro jogo acende mais uma estrela
-        c,p=await abre(b,True,guarda={'qse':{'des':['noe','sara','lia','jose','raquel'],'best':{},'n':0,'r':None}});f=await abrejogo(p);await f.evaluate("Q.des=T.pat.E.slice(2).map(e=>'pat-'+e[0]);salva()")
+        c,p=await abre(b,True,guarda={'qse':{'des':tema('pat')[2:],'best':{},'n':0,'r':None}});f=await abrejogo(p);await f.evaluate("Q.des=T.pat.E.slice(2).map(e=>'pat-'+e[0]);salva()")
         for _ in range(6):
             await joga(p,f,'pat','d');await f.tap('[data-fim]');await p.wait_for_timeout(150)
             if len((await SL(f))['des'])==30:break

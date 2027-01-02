@@ -1,5 +1,7 @@
 # Personagens em 3D: plano aprovado e como continuar
 
+**Vai esculpir um grupo novo do Quem sou eu?** Leia primeiro "Personagens do Quem sou eu? (desde 2/1/2027)", no fim deste arquivo: é o caminho mais curto. O meio do arquivo (41 favoritos, prontos) serve de consulta quando faltar uma peça.
+
 Aprovado pelo Roger em 22/12/2026: ele gostou dos bonecos de Davi, Moisés e Ester e quer que a troca siga as sugestões abaixo.
 
 ## Combinado com o Roger
@@ -100,3 +102,51 @@ Peças: `nuc.h` (formas por distância, mechas, malha), `gente.h` (rosto com ida
 - Celular sem WebGL 2 ou sem `DecompressionStream` (iOS anterior ao 16.4) e falta de internet: a página mostra a imagem e os textos; sem internet, com "Tentar de novo".
 - Personagem novo: esculpir, pôr os textos no bloco `dados` e a cor (`data-p`) em `site/index.html`, conferir as citações com `books/`, rodar `leva.py`, acrescentar em `PERS` e em `MOV` (se o botão for novo).
 - iPhone: o Roger abriu a página de teste e confirmou em 22/12/2026 que funcionou bem. Manter o mesmo peso por personagem (até uns 125 mil triângulos e 0,9 MB). Falta conferir em Android e, no app, em aparelho de verdade.
+
+## Personagens do Quem sou eu? (desde 2/1/2027)
+
+Lista, marcas e situação dos 32 grupos: `claude/quem-sou-eu-personagens.md`, no projeto. **Grupo 1 pronto e no jogo em 2/1/2027: Isaque, Ismael, Jacó e Esaú.** O Roger dispensou a prévia nesse grupo. Próximo: grupo 2 (Arão, Saul, Barnabé e Filipe, o evangelista), quando ele pedir.
+
+Estes personagens **não entram na galeria de favoritos**, que todos veem: o nome vai em `PERS_J`, no index.html (e não em `PERS` nem em `PERS_A`), e o 3D abre só pelo jogo, que continua na conta do administrador. Pôr na galeria é decisão do Roger.
+
+### Passo a passo (o grupo 1 levou uma conversa)
+
+1. `tools/personagens/prepara.sh /tmp/p3` e, logo depois, `cp personagens/*.bin /tmp/p3/site/`, senão `leva.py` não acha os modelos antigos. Não gerar de novo os que já existem: o arquivo muda e todos baixam outra vez (se acontecer, `git checkout` no `.bin`, copiar para `/tmp/p3/site/` e repetir `leva.py`).
+2. Ler o texto de cada um em `books/` e decidir a marca (o que se vê na silhueta do retrato), a roupa, a cena e a ação, com o que fica de fora.
+3. Escrever `<id>.cpp` com `#include "homem.h"` (homens; para mulheres, partir de Raquel ou Lia), pôr `X(<id>)` em `lista.h`, `./gera.sh <id>` (30 segundos; `LOG=50` mostra os triângulos por peça) e `python3 olha.py <id> corpo,rosto,lado,costas` com `python3 -m http.server 8790` ligado na pasta. A primeira compilação de todos leva uns 5 minutos.
+4. Movimento em `site/cena.js` e `python3 mov.py <id> <propriedade> valores`. **O valor é o tempo que falta**, não o segundo da cena.
+5. Textos em `#dados`, cor em `data-p` e botão em `#acao`, no `site/index.html`; `testa.py <id> 1` fotografa na página, com a noite de verdade (em `mov.py` o fundo é sempre claro).
+6. Retrato: enquadramento em `E['busto']` de `ver.py`, `./esc <id> <id>.bin .85 "" <id>.json`, `v/bin/python ver.py <id> busto 72` (35 segundos) e reduzir para 480 x 540, `.webp`, qualidade 86. Com objeto largo, distância de 4,0 a 4,4.
+7. Copiar as fontes de `/tmp/p3` para `tools/personagens/` e rodar `leva.py` na raiz.
+8. No app: `MOV` em `personagens/ver.html`; `PERS_J` e `CP_T` no index.html; `P` e `T` no jogo (tirar o nome de `m` ou `f`); `COR` e as imagens dos fatos na Linha do tempo. Figura de `SB` que fica sem uso sai. Depois, `tools/jogos/confere.py -v` e ler os versículos das pistas.
+9. Testes: `acoes.py` (acrescentar o id em `P`), `jogos.py`, `linha.py`, `play.py` e `jornada.py`. Refazer a conta do nível máximo em `tools/jogos/LEIA.md`: o exemplo cheio usa esse nível, e `play.py` e `jornada.py` o esperam escrito (hoje, 14).
+
+### Nomes que já têm tratamento (servem para qualquer personagem novo)
+
+- `ch_...`: fica parado no chão. Não precisa mais acrescentar na lista do visor.
+- `so_...`: peça solta, feita na origem; vai para `this.so` sem o começo do nome, e o movimento a põe no lugar. Não faz sombra nem esconde as outras. Para o retrato, o lugar vai em `poe`, no JSON: `[x, y, z, direção do eixo y]` e, se precisar, a direção do eixo x.
+- `rt_...`: só para o retrato (a corda do arco, que na página é feita em código).
+- `jadab` e `jaeab`: a mesma mão, aberta, para quem segura alguma coisa no descanso; `maoAb('d', true)` troca.
+- `ov*`, com `ovch` (chifres): ovelha ou carneiro, na origem. `rebanho`, `pescoco` e `patas` no JSON.
+- Os de fim `g` (`tunicag`, `debrug`, `cabelog`, `barbag`, `cintog`, `alcag`) já têm valor em `erro-novos.json`: usar os mesmos nomes.
+
+### Peças de `homem.h`
+
+`craP` (ponto do crânio), `franjaH`, `topoH` e `nucaH` (mechas da franja, do topo para trás, dos lados e da nuca), `cabH` (o cabelo), `barbaH` e `barH` (barba rala com `lg` -0,24, cheia com -0,39), `pernaH` (perna com juntas), `bordaH` e `chaoH` (base em disco), `Cap` (capim). Em `ismael.cpp` e `esau.cpp`: arco, flecha e aljava. Em `jaco.cpp`: manto aberto na frente (`W`, `bei`, `man`), bolsa, botija e trouxa. Em `esau.cpp`: pele de animal nos ombros, pelos rentes à pele, panela no fogo, tigela, pão e toco. Em `isaque.cpp`: feixe de lenha, cordas, arbusto (um galho repetido) e carneiro.
+
+No visor: `poses('d')` com `.por(pose, força)` e `.fim()` mistura as poses de um braço; `ptBraco('e', ponto)` diz onde está um ponto do antebraço depois dos giros (o que a mão segura); `this.semT = true` esconde o nome da página quando algo passa por cima dele.
+
+### O que há em cada um
+
+- **Isaque** (`subida`, `sobe`, 13,4 s): sobe a encosta com a lenha, pergunta pelo cordeiro, e o carneiro se levanta no arbusto. `alto()` é a mesma conta no `.cpp` e no visor. Abraão, o altar e a amarração ficam de fora, e a página diz isso.
+- **Ismael** (`flechada`, `atira`, 12,4 s): atira duas flechas num alvo que só aparece na ação. As pontas do arco dobram no código. Pele mais escura, porque a mãe era egípcia; a página diz que a aparência é imaginação.
+- **Jacó** (`escada`, `unge`, 14,6 s): anoitece, ele dorme com a cabeça na pedra, a escada de luz aparece, amanhece, ele põe a pedra em pé e derrama o azeite. Os anjos são só luzes; Deus não é desenhado. Sem barba e de azul-acinzentado, para não parecer o irmão.
+- **Esaú** (`guisado`, `come`, 13,2 s): a palavra PRIMOGENITURA, em luz, perde o brilho enquanto ele come. Símbolo nosso, e a página diz isso. Começou de verde e ficou com cara de duende irlandês: ruivo não combina com verde.
+
+### Aprendido no grupo 1
+
+- Listra, faixa pintada ou mancha de cor some ou vira camuflagem na versão leve: fazer como peça separada, um pouco acima.
+- Peça fina sobre outra (azeite na pedra) precisa de pelo menos 0,008 de espessura, ponta arredondada e a parte de dentro funda (0,03).
+- Roxo com dourado parece rei. Mão no rosto de quem dorme parece dedo na boca: pôr debaixo da orelha.
+- Cores de roupa usadas até aqui nos homens novos: azul-esverdeado (Isaque), ocre e anil (Ismael), creme e azul-acinzentado (Jacó), vinho e pele (Esaú). Fundos no jogo: `#d6e4a6`, `#a9d6ea`, `#f2c3c9`, `#bfe0b4`.
+- Tamanho dos quatro: de 0,77 a 0,94 MB, entre 98 e 118 mil triângulos.

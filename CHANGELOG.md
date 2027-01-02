@@ -2,6 +2,16 @@
 
 Registro das mudanças já publicadas, por data. O guia de trabalho fica em `CLAUDE.md`; aqui fica o que já foi feito, para consulta. Cada nova publicação com mudança visível acrescenta uma entrada aqui e um item em `NOVIDADES` no index.html.
 
+## Atualização de 2/1/2027 (Quem sou eu?: Isaque, Ismael, Jacó e Esaú em 3D, na prévia), sem mudança no Firestore
+
+- **Pedido do Roger:** esculpir o grupo 1 dos personagens novos e pôr no jogo sem mostrar antes. Sem item em `NOVIDADES`: só o administrador vê. Não entraram na galeria de personagens favoritos.
+- **Isaque** sobe o monte com a lenha, pergunta pelo cordeiro, e o carneiro aparece no arbusto. **Ismael** atira duas flechas e acerta o alvo. **Jacó** sonha com a escada, levanta a pedra e derrama o azeite. **Esaú** troca a primogenitura pelo guisado. Cada página mostra os versículos e diz o que é imaginação.
+- **Jogo:** Os Patriarcas passa de 7 para 11 personagens, com seis pistas cada um, e o jogo, de 41 para 45. Os quatro saíram dos nomes de enfeite; entrou Matusalém. Quem já tinha completado o tema fica com o emblema.
+- **Linha do tempo:** sete fatos ganharam o boneco no lugar da figura. Saiu a figura da panela, que ficou sem uso.
+- Os dois jogos chegam agora a 15.635 pontos, nível 14.
+- **Para os próximos grupos:** `homem.h`, com cabelo, barba, pernas e chão prontos, e o passo a passo no fim de `tools/personagens/LEIA.md`.
+- **Testado:** `jogos.py`, `linha.py`, `play.py`, `jornada.py` (sem falhas), `acoes.py` com as quatro ações do começo ao fim, duas vezes e com Reduzir movimento, `p7c.py` (os 41 antigos com o visor novo) e a abertura dos quatro pelo jogo, na Bíblia Livre e na KJA. Falta conferir no iPhone.
+
 ## Atualização de 2/1/2027 (atalhos de Conquistas em cor, troféu no Meu 2027 e cartão do troféu mais baixo), sem mudança no Firestore
 
 - **Pedido do Roger**, com fotos do iPhone: os atalhos do alto de Conquistas (Nível, Troféu, Sequência, Livros e Selos) se confundiam com os cartões ao rolar; ver o troféu também no Meu 2027; e decidir se o cartão do troféu estava grande demais (deixou a escolha com o Claude). Sem item em `NOVIDADES`: o troféu foi publicado sem aviso, a pedido dele, e um item agora o anunciaria.

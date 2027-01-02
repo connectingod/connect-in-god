@@ -17,3 +17,7 @@ def espia(k,t):
     return t.replace('/* ---------- conversa com o app ---------- */','window.__y=c=>eval(c);',1) if 'connect-play' in k else t
 LARG="""()=>{const o=[];document.querySelectorAll('#app *,#ab *,#fo.on *,#ce:not([hidden]) *').forEach(e=>{const r=e.getBoundingClientRect();if(r.width&&r.height&&(r.right>innerWidth+1||r.left<-1)&&!e.closest('.ch,.de,.em,.es8,.bj,.qt,.ar,.a,.mv,.ad,.nv img,canvas,.bc')&&!(e.className+'').match(/^(ch|de|em|es8|bj|ar|pz)\\b/))o.push(e.tagName+'.'+(e.className.baseVal??e.className)+' '+Math.round(r.left)+' '+Math.round(r.right))});return o.slice(0,6)}"""
 CORTE="""()=>{const o=[];document.querySelectorAll('#app button,#ab button,#ab .tx,#app p,#app h1,#app h2,#app h3,#app small,#app b,#fo.on button,#fo.on p,#fo.on h2').forEach(e=>{const r=e.getBoundingClientRect();if(r.width&&r.height&&getComputedStyle(e).display!=='inline'&&e.scrollWidth>e.clientWidth+1&&e.clientWidth&&!e.closest('.ch,.de,.qt,.ad,.tr')&&!e.matches('.tr,.jg,.it,.q,.pt,.ln'))o.push((e.className||e.tagName)+' '+e.innerText.slice(0,30)+' '+e.scrollWidth+'>'+e.clientWidth)});return o.slice(0,6)}"""
+def tema(k):
+    """personagens de um tema, como estão em CP_T no index.html: os testes acompanham os personagens novos"""
+    import re,os
+    t=open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','..','index.html'),encoding='utf-8').read();return re.findall(r"'(\w+)'",re.search(r"^(?:const CP_T=\{| )"+k+r":\{n:'[^']+',L:\[([^\]]*)\]",t,re.M).group(1))
