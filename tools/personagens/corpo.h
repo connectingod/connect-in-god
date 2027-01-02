@@ -9,7 +9,7 @@ struct Homem{
  Mechas cb,bb;float nuca=-.14f,cheia=.6f;uint32_t c0=0x3a1f10,c1=0x9a623a,b0=0,b1=0; // cabelo e barba (b0 = 0: da cor do cabelo)
  bool longa=true,comp=false;              // túnica até o pé; manga comprida
  float hem=.095f,ho=.010f,mt=.60f,mr=.092f,mb=.095f,gola=.098f,vg=0; // barra e onda dela, fim da manga, grossura da manga no ombro e na boca, decote, fenda do decote
- uint32_t t0=0x147f86,t1=0x38b3b4,de=0xf4e7c8;int np=9;float fp=0; // cor da túnica, do debrum, pregas
+ uint32_t t0=0x147f86,t1=0x38b3b4,de=0xf4e7c8;int np=9;float fp=0,dg=.0052f; // cor da túnica, do debrum, pregas, grossura do debrum
  Saia T;F tun;
  string cn="\"jcpele\",\"pisca\",\"piscac\",\"cilios\",\"sobr\",\"risoc\""; // peças que giram com a cabeça
 };
@@ -40,7 +40,7 @@ inline void tunicaP(vector<Parte>&P,Homem*h){float w=h->w,z=.5f+.5f*w;auto K_=[]
  h->tun=[h](V p){float d=h->T.d(p),o=h->longa?p.y-.020f:orlaP(*h,p);if(!h->longa)d=smax(d,-o,.012f);d=smax(d,-max(h->T.d(p,-.026f),p.y-(h->longa?.20f:h->hem+.18f)),.01f);d=smax(d,-max(golaP(*h,p),-(h->T.d(p)+.060f)),.010f);for(int s=-1;s<=1;s+=2)d=smin(d,sph(p,V(s*(h->E.o.x-.012f),h->E.o.y-.008f,.0f),h->mr*.90f),.04f);return d;};
  V A(-.40f*w,h->longa?.03f:h->hem-.05f,-.38f*z),B(.40f*w,1.47f,.38f*z);C ct=corH(h->t0,h->t1),cr=[h](V,V){return hex(h->de);};
  P.push_back({"tunicag","pano",A,B,.0054,h->tun,ct});
- P.push_back({"debrug","pano",A,B,.0042,[h](V p){float f=1e9,e=h->longa?p.y-.098f:orlaP(*h,p)-.034f;if(p.y<h->hem+.25f)f=min(fabsf(e)-.0135f,fabsf(e-.032f)-.0045f);if(p.y>1.10f&&fabsf(p.x)<.20f&&p.z>-.08f)f=min(f,fabsf(golaP(*h,p)-.012f)-.0095f);return max(fabsf(h->tun(p))-.0052f,f);},cr});
+ P.push_back({"debrug","pano",A,B,.0042,[h](V p){float f=1e9,e=h->longa?p.y-.098f:orlaP(*h,p)-.034f;if(p.y<h->hem+.25f)f=min(fabsf(e)-.0135f,fabsf(e-.032f)-.0045f);if(p.y>1.10f&&fabsf(p.x)<.20f&&p.z>-.08f)f=min(f,fabsf(golaP(*h,p)-.012f)-.0095f);return max(fabsf(h->tun(p))-h->dg,f);},cr});
  for(int k=0;k<2;k++){const Br*b=k?&h->E:&h->D;string l=k?"e":"d";V lo,hi;caixaB(*b,lo,hi,.16f);float fa=k*2+1.f;
   if(!h->comp){P.push_back({"js"+l+"m","pano",lo,hi,.0050,[h,b,fa](V p){return mangaO(p,*b,h->mt,h->mr,h->mb,.007f,fa);},ct});P.push_back({"js"+l+"b","pano",lo,hi,.0040,[h,b,fa](V p){return max(fabsf(mangaO(p,*b,h->mt,h->mr,h->mb,.007f,fa))-.0050f,fabsf(cortO(p,*b,h->mt)+.020f)-.0105f);},cr});}
   else{P.push_back({"js"+l+"m","pano",lo,hi,.0050,[h,b,fa](V p){return mangaC(p,*b,h->mr,h->mr*.88f,.006f,fa);},ct});P.push_back({"ja"+l+"m","pano",lo,hi,.0050,[h,b,fa](V p){return mangaA(p,*b,h->mt,h->mr*.87f,h->mb,.014f,.005f,fa+1);},ct});
@@ -87,3 +87,17 @@ inline void lencoP(vector<Parte>&P,Homem*h,int n,float no,uint32_t a,uint32_t b,
  P.push_back({"lencog","pano",h->H.o+V(-.36,-.12,-.40),h->H.o+V(.36,.36,.32),.0042,[h,n,no](V p){return lencoD(h->H.in(p),n,no);},c});h->cn+=",\"lencog\"";
  array<Chain,2>*po=new array<Chain,2>;V k(no*.150f,.085f,-.205f);for(int i=0;i<2;i++)(*po)[i]=curva({k,k+V(no*(.040f+.016f*i),-.055f,-.030f),k+V(no*(.058f-.020f*i),-.055f-cx*.40f,-.030f-.016f*i),k+V(no*(.040f-.030f*i),-.07f-cx*(.85f+.2f*i),-.010f-.024f*i)},.016f,.030f,.024f,12);
  P.push_back({"jcponta","pano",h->H.o+V(-.34,-.20-cx,-.46),h->H.o+V(.34,.18,.02),.0040,[h,po](V p){V q=h->H.in(p);float d=1e9;for(auto&c:*po){if(c.bb(q)>.05f){d=min(d,max(c.bb(q)*.5f,.02f));continue;}float m=1e9;for(size_t j=0;j+1<c.p.size();j++){V a=c.p[j],b=c.p[j+1];float u=cl(dot(q-a,b-a)/dot(b-a,b-a));V w=q-a-(b-a)*u;m=min(m,len(V(w.x,w.y,w.z*2.4f))-mix(c.r[j],c.r[j+1],u));}d=smin(d,m*.55f+.0020f*sinf(q.x*150+q.y*12),.006f);}return d*.8f;},c});h->cn+=",\"jcponta\"";}
+// ,"nome":[números] para o JSON (desde o grupo 4); poeJ junta os lugares das peças soltas para o retrato: {peça, {x, y, z, direção do eixo y, direção do eixo x, tamanho}}; a mesma peça pode aparecer mais de uma vez
+inline string nJ(const char*k,initializer_list<float>v){string s=string(",\"")+k+"\":[";char b[32];int i=0;for(float x:v){snprintf(b,32,"%s%.4f",i++?",":"",x);s+=b;}return s+"]";}
+inline string poeJ(const vector<pair<string,vector<float>>>&L){string s=",\"poe\":{";vector<string>ja;for(size_t i=0;i<L.size();i++){if(find(ja.begin(),ja.end(),L[i].first)!=ja.end())continue;s+=(ja.size()?",\"":"\"")+L[i].first+"\":[";ja.push_back(L[i].first);int n=0;for(auto&q:L)if(q.first==L[i].first){s+=n++?",[":"[";for(size_t j=0;j<q.second.size();j++){char b[32];snprintf(b,32,"%s%.4f",j?",":"",q.second[j]);s+=b;}s+="]";}s+="]";}return s+"}";}
+// corpo roliço que segue uma linha (serpente, cauda): p os pontos, n para onde fica o dorso, r a grossura; ev devolve a distância, o comprimento s até ali e o ângulo ph em volta, a partir do dorso
+struct Rolo{vector<V>p,n;vector<float>r,s;V lo,hi;void fim(){s.assign(p.size(),0);lo=V(1e9,1e9,1e9);hi=V(-1e9,-1e9,-1e9);for(size_t i=0;i<p.size();i++){if(i)s[i]=s[i-1]+len(p[i]-p[i-1]);float q=r[i];lo=V(min(lo.x,p[i].x-q),min(lo.y,p[i].y-q),min(lo.z,p[i].z-q));hi=V(max(hi.x,p[i].x+q),max(hi.y,p[i].y+q),max(hi.z,p[i].z+q));}}
+ float ev(V q,float&S,float&ph)const{float m=1e9;int j=0;float u=0;for(size_t i=0;i+1<p.size();i++){float h;float d=capt(q,p[i],p[i+1],h)-mix(r[i],r[i+1],h);if(d<m){m=d;j=i;u=h;}}V t=nor(p[j+1]-p[j]),b=p[j]+(p[j+1]-p[j])*u,w=q-b,N=mix(n[j],n[j+1],u);N=nor(N-t*dot(N,t));S=mix(s[j],s[j+1],u);ph=atan2f(dot(w,cross(t,N)),dot(w,N));return m;}};
+// turbante enrolado (desde o grupo 4): seis voltas cruzadas; a volta "cor" sai com as cores a2/b2. Corta o cabelo por baixo (usar com rostoP(P, h, false))
+inline float turbV(V q,int i){V f=lencoF(q);static const float R[6]={.240f,.262f,.268f,.250f,.212f,.150f},Y[6]={-.004f,.030f,.070f,.112f,.148f,.176f},T[6]={.012f,-.030f,.034f,-.028f,.022f,-.010f},G[6]={.5f,1.9f,.2f,2.6f,1.0f,.4f};float a=atan2f(f.x,f.z),r=len(V(f.x,0,f.z*.955f)),y=f.y-Y[i]-T[i]*sinf(a+G[i]),z=r-R[i]+.030f;return len(V(y*.86f,z*.92f,0))-.0345f+.0022f*sinf(a*3+i*2+y*150)+.0012f*sinf(y*260+i);}
+inline float turbF(V q,int&k){V f=lencoF(q);float d=ell(q,V(0,.098f,-.030f),V(.222f,.205f,.232f));d=smax(d,-f.y-.014f,.012f);float m=1e9;k=0;
+ for(int i=0;i<6;i++){float e=turbV(q,i);if(e<m){m=e;k=i;}d=smin(d,e,.006f);}return d*.82f;}
+inline void turbanteP(vector<Parte>&P,Homem*h,uint32_t a,uint32_t b,int cor,uint32_t a2,uint32_t b2){
+ if(h->cb.c.size()){P.push_back({"cabelog","cabelo",h->H.o+V(-.42,-.46,-.44),h->H.o+V(.42,.30,.32),.0044,[h](V p){V q=h->H.in(p);return smax(cabH(q,h->cb,h->nuca),lencoF(q).y+.004f,.012f);},[h](V p,V n){return mix(hex(h->c0),hex(h->c1),cl(.06f+.50f*h->cb.tom(h->H.in(p))+.36f*n.y));}});h->cn+=",\"cabelog\"";}
+ P.push_back({"lencog","pano",h->H.o+V(-.38,-.02,-.40),h->H.o+V(.38,.38,.36),.0042,[h](V p){int k;return turbF(h->H.in(p),k);},corH(a,b,16)});h->cn+=",\"lencog\"";
+ P.push_back({"jcvolta","pano",h->H.o+V(-.38,-.02,-.40),h->H.o+V(.38,.38,.36),.0042,[h,cor](V p){return turbV(h->H.in(p),cor)*.82f-.0022f;},corH(a2,b2,16)});h->cn+=",\"jcvolta\"";}

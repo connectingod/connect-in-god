@@ -105,9 +105,9 @@ Peças: `nuc.h` (formas por distância, mechas, malha), `gente.h` (rosto com ida
 
 ## Personagens do Quem sou eu? (desde 2/1/2027)
 
-Lista, marcas e situação dos 32 grupos: `claude/quem-sou-eu-personagens.md`, no projeto. **Grupos 1, 2 e 3 prontos e no jogo em 2/1/2027: Isaque, Ismael, Jacó e Esaú; Arão, Saul, Barnabé e Filipe, o evangelista; Rúben, Simeão, Levi, Judá, Issacar e Zebulom.** O Roger dispensou a prévia nos três. Próximo: grupo 4 (Dã, Naftali, Gade, Aser e Benjamim), quando ele pedir. Eles completam o tema Os filhos de Jacó, aberto no grupo 3.
+Lista, marcas e situação dos 32 grupos: `claude/quem-sou-eu-personagens.md`, no projeto. **Grupos 1, 2 e 3 prontos e no jogo em 2/1/2027: Isaque, Ismael, Jacó e Esaú; Arão, Saul, Barnabé e Filipe, o evangelista; Rúben, Simeão, Levi, Judá, Issacar e Zebulom.** O Roger dispensou a prévia nos três. **Grupo 4 (Dã, Naftali, Gade, Aser e Benjamim): esculpido em 2/1/2027, com cena, retrato e textos prontos, e mostrado a ele; ainda NÃO está no jogo.** Falta ele aprovar ou pedir ajustes: ver "Grupo 4: o que falta". Depois dele, o grupo 5 (Adão, Eva, Caim e Abel), quando ele pedir.
 
-**Começar por `corpo.h`** (grupo 3): o homem inteiro sai de medidas, e sobra esculpir só o que é próprio de cada um. Os seis do grupo 3 são os melhores modelos para copiar.
+**Começar por `corpo.h`** (grupo 3): o homem inteiro sai de medidas, e sobra esculpir só o que é próprio de cada um. Os seis do grupo 3 e os cinco do grupo 4 são os melhores modelos para copiar.
 
 Estes personagens **não entram na galeria de favoritos**, que todos veem: o nome vai em `PERS_J`, no index.html (e não em `PERS` nem em `PERS_A`), e o 3D abre só pelo jogo, que continua na conta do administrador. Pôr na galeria é decisão do Roger.
 
@@ -119,7 +119,7 @@ Estes personagens **não entram na galeria de favoritos**, que todos veem: o nom
 4. Movimento em `site/cena.js` (desde o grupo 3, basta a função da cena e, no JSON, `"cena":["propriedade","função",duração]`: o visor liga, conta o tempo e chama sozinho; não mexer mais em `mostra` nem em `passo`) e `python3 mov.py <id> <propriedade> valores`. **O valor é o tempo que falta**, não o segundo da cena.
 5. Textos em `#dados`, cor em `data-p` e botão em `#acao`, no `site/index.html`; `testa.py <id> 1` fotografa na página, com a noite de verdade (em `mov.py` o fundo é sempre claro).
 6. Retrato: enquadramento em `E['busto']` de `ver.py` e `./retratos.sh <ids>` (uns 75 segundos cada; deixar no fundo enquanto se escrevem os textos). Ele faz o modelo fino, a foto e o `.webp` de 480 x 540. Com objeto largo, distância de 4,0 a 4,4.
-7. Copiar as fontes de `/tmp/p3` para `tools/personagens/` e rodar `leva.py` na raiz.
+7. Copiar as fontes de `/tmp/p3` para `tools/personagens/`. Para mostrar o grupo ao Roger antes do jogo: `python3 previa_grupo.py "Grupo N do Quem sou eu?" id1,id2,...` monta a página em `grupo/`; copiar para `/home/claude` e publicar os arquivos como artefato novo, privado (arquivo em `/tmp` é recusado). A página antiga `06f56609...` só tem os 39 primeiros. Com a aprovação dele, rodar `leva.py` na raiz.
 8. No app: `MOV` em `personagens/ver.html`; `PERS_J` e `CP_T` no index.html; `P` e `T` no jogo (tirar o nome de `m` ou `f`); `COR` e as imagens dos fatos na Linha do tempo. Figura de `SB` que fica sem uso sai. Depois, `tools/jogos/confere.py -v` e ler os versículos das pistas.
 9. Testes: antes, `tools/testes/prepara.sh` (desde 2/1/2027 instala também as letras dos testes dos jogos). Rodar um de cada vez: dois juntos passam do tempo e dão falha falsa. `acoes.py` (acrescentar o id em `P`), `jogos.py`, `linha.py`, `play.py` e `jornada.py`; `p7c.py` confere os antigos com o visor novo. Refazer a conta do nível máximo em `tools/jogos/LEIA.md`: o exemplo cheio usa esse nível, e `play.py` e `jornada.py` o esperam escrito (hoje, 14).
 
@@ -174,12 +174,52 @@ No visor, também: `dobra_(ajoelha, agacha, inclina)`, `luzes(n)` (pontos de luz
 
 Em `ver.py`, `poe` aceita um 10º número, o tamanho (a cabeça do filhote de Judá).
 
-### Para o grupo 4 (Dã, Naftali, Gade, Aser e Benjamim)
+### Grupo 4: o que falta
 
-- Completa o tema Os filhos de Jacó (11; José fica em Os Patriarcas). Em `jogos/quem-sou-eu.html`, tirar os cinco de `m` no tema `jac` e pôr em `L`, igual a `CP_T` no index.html. Podem ficar em `m` José, Manassés e Efraim. `f` continua vazio: mulher na lista seria descartada na hora.
-- Linha do tempo: o fato `copo` (Gn 44:12), hoje com a figura da taça, pode ganhar o boneco de Benjamim. `benjamim` (o nascimento) fica com Raquel. A figura da taça continua: Belsazar e Neemias também usam.
-- Todos começam por `corpo.h`. São irmãos dos seis: conferir com as cores do grupo 3, abaixo, e buscar cabelo, pose e objeto que mudem a silhueta. Benjamim é o mais novo: sem barba ou com pouca.
-- Serpente (Dã) e cerva (Naftali) são bichos novos. O filhote de leão de Judá (`juda.cpp`) e o jumento de Issacar (`issacar.cpp`) mostram como fazer com poucos triângulos e mexer a cabeça.
+Esculpido em 2/1/2027. Prévia privada: artefato `68707400-cbe0-4693-b9cf-fd22fcdaa555` ("Grupo 4 do Quem sou eu?"). Se ele pedir ajuste no boneco, mudar o `.cpp` ou a cena, refazer a prévia e publicar no mesmo artefato. **Nada do grupo está em `personagens/`, no index.html nem em `jogos/`.** Quando ele aprovar:
+
+1. `prepara.sh /tmp/p3`, `cp personagens/*.bin /tmp/p3/site/` e `./gera.sh da naftali gade aser benjamim`: os cinco `.bin` não estão no git, e `leva.py` precisa deles, porque os textos já estão em `#dados`. Os retratos já estão em `site/`. Depois, `leva.py` na raiz.
+2. `personagens/ver.html`: em `MOV`, a propriedade e a duração de cada um (lista abaixo). Em `KJA`, as frases, já testadas na cena:
+   - `da:{carta:['Dã defenderá o direito','de sua própria gente']}`
+   - `naftali:{carta:['Naftali é como uma gazela','livre e veloz que profere','lindos discursos!'],im:['A cerva é uma comparação','A gazela é uma comparação']}`
+   - `gade:{carta:['Gade será atacado por','um bando de ladrões;','mas na verdade, ele é','que perseguirá os calcanhares','de seus salteadores!'],im:['O exército aparece só','O bando aparece só']}` (as duas primeiras linhas são a primeira frase da cena)
+   - `aser:{carta:['suas terras produzirão','alimentos dignos de reis!'],im:['O rei não tem nome, e a coroa','Os reis não têm nome, e a coroa']}`
+   - `benjamim:{carta:['e a taça foi encontrada','na saca de Benjamim!'],im:['o desenho do copo e o susto','o desenho da taça e o susto']}`
+3. index.html: os cinco em `PERS_J` e em `CP_T`, no tema `jac`. `jogos/quem-sou-eu.html`: os cinco em `P`, com seis pistas, e em `L` do tema `jac`; tirá-los de `m` (podem ficar José, Manassés e Efraim). `f` continua vazio: mulher na lista seria descartada na hora.
+4. `jogos/linha-do-tempo.html`: o fato `copo` (Gn 44:12), hoje com a figura da taça, pode ganhar o boneco de Benjamim, com a cor dele em `COR`. `benjamim` (o nascimento) fica com Raquel. A figura da taça continua: Belsazar e Neemias também usam.
+5. Os passos 8 e 9 do passo a passo: `confere.py`, testes, conta do nível (60 personagens no jogo) e, no fim, publicar, só na conta dele.
+
+Fundos sugeridos no jogo, iguais aos da prévia: `#c9e0dc` (Dã), `#fbd9c6` (Naftali), `#cbd9ea` (Gade), `#f8e3a6` (Aser), `#d4d9f5` (Benjamim). Cuidado nas pistas: Dã, Naftali, Gade e Aser têm a mesma bênção em Gênesis 49 e Deuteronômio 33, e Dã e Naftali são os dois filhos de Bila (Gade e Aser, de Zilpa): a 4ª, a 5ª e a 6ª pista só podem servir para um.
+
+### O que há no grupo 4
+
+- **Dã** (`julga`, `juizo`, 14,4 s): ergue a balança, que pende e fica reta, com Gênesis 49:16; vêm pegadas de cavalo pela estrada, a serpente se levanta do marco de pedra, avisa de boca aberta, e as pegadas voltam. A balança é símbolo nosso. Cavalo, mordida e queda ficam de fora.
+- **Naftali** (`campeia`, `cervaS`, 14,4 s): solta a cerva, ela dá duas voltas em torno dele aos saltos, nascem flores onde pisa, e ele fala: flores, estrelas e corações são as "belas coisas" (símbolo nosso).
+- **Gade** (`resiste`, `investida`, 14,2 s): seis flechas batem no escudo e duas caem no chão, ele se abaixa, aguenta, avança, as flechas caem, e ele ergue a lança. O exército é só poeira e flechas; ninguém se fere.
+- **Aser** (`unta`, `fartura`, 14,6 s): derrama azeite no pão; ele transborda da mesa e chega ao pé (Dt 33:24); aparece a coroa de luz (Gn 49:20). O rei não aparece.
+- **Benjamim** (`acha`, `achado`, 14,8 s): o copo volta ao saco sem ele ver, ele o acha e se assusta; vem uma luz, e chegam as cinco mudas de roupas e a prata (Gn 45:22). O mordomo, os irmãos e José não aparecem. A página diz que quem procurou foi o mordomo.
+
+Peças novas em `corpo.h`: `turbanteP` (turbante de seis voltas, uma de outra cor), `Rolo` (corpo que segue uma linha: serpente, cauda), `nJ` e `poeJ` (números e lugares para o JSON; a mesma peça pode ir a vários lugares do retrato) e `h->dg` (grossura do debrum; 0,008 não deixa a túnica furar a barra). Nos `.cpp`: balança, serpente e marco (`da.cpp`); cerva com pernas de dois trechos e lenço no pescoço (`naftali.cpp`); elmo, couraça de faixas, tiras, escudo no antebraço, flecha e cerca (`gade.cpp`); avental com alças, cabelo e barba em cachos com o alto calvo, cesto, pães com cortes, botija, mesa, azeite e oliveira (`aser.cpp`); copo, saco aberto com grãos, sacos fechados e roupa dobrada (`benjamim.cpp`). Em `ver.py`, `FORA` diz as peças que não entram no retrato.
+
+No visor: `peca_(nome, material, grupo)` copia uma peça solta, `olha_(direção)` vira o eixo z de uma peça para um lado, `fofo_()` é a bolinha branca para poeira e vapor.
+
+### Aprendido no grupo 4
+
+- Homem de cabelo comprido, barba e manto claro lembra as figuras de Jesus: Dã ganhou turbante.
+- O que vai na mão ou no braço e é rígido (cesto, escudo) deve ter nome começado por `jae` ou `jad`: no corpo, o sombreador que inclina o tronco entorta a peça.
+- Lista `static` preenchida dentro da função de distância quebra com várias linhas de execução: usar `static const x = []{ ... }();`.
+- O desenho da luz (`halo`) é alaranjado: poeira e vapor com ele ficam cor de laranja. Usar `luzes(n, this.fofo_(), false)`.
+- Faixa pintada no turbante e na botija manchou: virou peça separada. Corte no pão também (`paoc`).
+- As pernas de `pisa_` sumiam ao trocar de um personagem para outro na mesma página (`this.pn` não era zerado). Corrigido em `mostra`.
+- O retrato não traz as pernas de `pernasP`: se a barra da túnica aparece na foto, pôr `so_coxa` e `so_canela` em `poeJ`.
+- Ferramentas novas: `troca.py` (troca de personagem na página e fotografa segundos escolhidos; `TEMA=dark` para o escuro), `volta.py` (confere se a cena termina como começou e roda com Reduzir movimento), `previa_grupo.py`. As fotos no tema escuro demoram: uns 4 minutos para sete.
+- Cores de roupa do grupo 4: marrom, creme e cobre (Dã), azul-claro e amarelo (Naftali), vermelho-tijolo, couro e bronze (Gade), azul-petróleo, branco e mostarda (Aser), laranja, branco e azul (Benjamim).
+- Tamanho dos cinco: de 0,73 a 0,93 MB, entre 92 e 121 mil triângulos.
+
+### Para o grupo 5 (Adão, Eva, Caim e Abel)
+
+- O tema O começo só aparece no Quem sou eu? com cinco personagens, e o grupo 5 tem quatro: até o grupo 17 (Sete, Enoque, Matusalém e Ninrode), eles ficariam sem tema. Perguntar ao Roger se ele quer o grupo 17 logo depois do 5 ou outra saída.
+- Adão e Eva de túnica de peles (Gn 3:21); Caim e Abel sem violência. `corpo.h` só monta homem: Eva parte de Raquel ou de Lia. A pele de animal está em `esau.cpp`, a ovelha em `raquel.cpp` (`ov*`), e pão, cesto e frutos podem sair de `aser.cpp` e `ruben.cpp`. O texto não diz que o fruto era maçã.
 
 ### Aprendido no grupo 3
 
