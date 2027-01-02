@@ -26,7 +26,10 @@ for f in('jogos/jornada.html','jogos/connect-play.html'):carimba(f,r"(/\*AVV\*/'
 h=hashlib.sha1()
 for p in sorted(os.listdir('jogos/play')):h.update(p.encode()+open('jogos/play/'+p,'rb').read())
 for f in('jogos/jornada.html','jogos/connect-play.html'):carimba(f,r"(/\*PLV\*/')\w+('/\*FIM\*/)",h.hexdigest()[:8])
-for f in('jogos/jornada.html','jogos/connect-play.html','jogos/quem-sou-eu.html','jogos/linha-do-tempo.html'):carimba(f,r'(efeitos\.js\?v=)\w+(")',h.hexdigest()[:8])
+for f in('jogos/jornada.html','jogos/connect-play.html','jogos/quem-sou-eu.html','jogos/linha-do-tempo.html','jogos/versiculo-embaralhado.html'):carimba(f,r'(efeitos\.js\?v=)\w+(")',h.hexdigest()[:8])
+# arquivos comuns dos jogos: cada um com o carimbo do seu conteúdo
+for c,F in(('figuras.js',('linha-do-tempo','versiculo-embaralhado')),('comum.js',('versiculo-embaralhado',)),('comum.css',('versiculo-embaralhado',))):
+    for f in F:carimba(f'jogos/{f}.html',r'('+c.replace('.',r'\.')+r'\?v=)\w+(")',hashlib.sha1(open('jogos/'+c,'rb').read()).hexdigest()[:8])
 # arquivos comuns das páginas em 3D: a versão muda junto, para ninguém ficar com o antigo
 import glob
 for p in glob.glob('3d/*.html'):
@@ -39,6 +42,7 @@ node --check /tmp/_cig.js
 # celular antigo: (?<= e (?<! derrubam o app inteiro no iPhone com iOS anterior ao 16.4; light-dark() nas páginas em 3D deixa os painéis sem cor antes do 17.5
 if grep -nE '\(\?<[=!]' /tmp/_cig.js | cut -c1-120 | grep .; then echo 'NÃO PUBLICADO: expressão que não abre em iPhone antigo (ver "Celulares antigos" no CLAUDE.md)'; exit 1; fi
 if grep -l 'light-dark(' 3d/*.css 3d/*.html personagens/*.html; then echo 'NÃO PUBLICADO: light-dark() nas páginas em 3D (ver "Celulares antigos" no CLAUDE.md)'; exit 1; fi
+for j in jogos/comum.js jogos/figuras.js; do node --check $j; done
 # jogos: versículos, ordem dos fatos, temas iguais nos arquivos e classes cp-/ph- com estilo
 python3 tools/jogos/confere.py || { echo 'NÃO PUBLICADO: corrigir o que tools/jogos/confere.py mostrou'; exit 1; }
 python3 tools/connect-shop/confere.py || { echo 'NÃO PUBLICADO: corrigir o que tools/connect-shop/confere.py mostrou'; exit 1; }

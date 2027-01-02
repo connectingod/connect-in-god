@@ -2,6 +2,15 @@
 
 Registro das mudanças já publicadas, por data. O guia de trabalho fica em `CLAUDE.md`; aqui fica o que já foi feito, para consulta. Cada nova publicação com mudança visível acrescenta uma entrada aqui e um item em `NOVIDADES` no index.html.
 
+## Atualização de 2/1/2027 (Versículo embaralhado, terceiro jogo do Connect Play, na prévia), sem mudança no Firestore
+
+- **Pedido do Roger:** deixar mais dois jogos prontos antes dos personagens que faltam, para abrir o Connect Play em fevereiro com quatro. Ele aprovou começar por este. Sem item em `NOVIDADES`: só o administrador vê.
+- **O jogo:** o versículo aparece em peças fora da ordem; a pessoa toca nelas na ordem da Bíblia, e o texto se forma no papel. 336 versículos da Bíblia Livre nos 14 temas, cada um com uma frase de quem fala ou quando. Fácil (lê antes, poucas partes), médio (peças menores) e difícil (palavra por palavra, três que não são do versículo, sem a referência). Cada erro tira 10 pontos. Os montados ficam na lista do tema, com o botão para abrir o capítulo.
+- **Pontos:** até 300, 400 e 500 por partida, como nos outros, e 10 por versículo montado, uma vez só. Tema completo aqui também dá o emblema e a moldura. Os três jogos chegam a 27.495 pontos, nível 18, na quarta arena.
+- **Aba Jogos:** cartão do jogo; Caça-palavras em Chega na abertura; Quiz, Memória, Forca e Mapa em Depois da abertura, um por mês. **Perfil do Connect Play:** quantos versículos a pessoa montou; a arena passou para uma faixa própria.
+- **Código:** `jogos/comum.css` e `jogos/comum.js` para os próximos jogos, e `jogos/figuras.js`, com as figuras que estavam na Linha do tempo.
+- **Testado:** `versiculo.py` (3.389 conferências: todos os versículos nos três modos, 42 partidas inteiras em 390 e 320 pontos, erros, continuar, lista, prêmios, dado estragado e teclado), `jogos.py` (2.978), `linha.py` (3.063), `play.py` (355) e `jornada.py` (273) sem falhas; `confere.py` (os 336 textos iguais à Bíblia Livre). Falta conferir no iPhone: o motor do Safari não estava disponível aqui.
+
 ## Atualização de 2/1/2027 (Quem sou eu?: Adão, Eva, Caim, Abel e Sete em 3D, e o tema O começo, na prévia), sem mudança no Firestore
 
 - **Pedido do Roger:** esculpir o grupo 5 e pôr no jogo sem mostrar antes. O tema O começo precisa de cinco personagens, e o grupo tinha quatro: ele escolheu trazer Sete, do grupo 17. Sem item em `NOVIDADES`: só o administrador vê. Não entraram na galeria de personagens favoritos.

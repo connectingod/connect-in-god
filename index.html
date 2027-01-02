@@ -3155,12 +3155,12 @@ const cplPode=()=>isAdm;
 function cplMuda(){const b=$('cpl-b'),v=cplPode();b.classList.toggle('cor',v);b.querySelector('.cpl-i').src=v?'jogos/controle-cor.webp':'jogos/controle.webp';
   b.querySelector('.cpl-t i').textContent=v?'Prévia':'Em breve';b.querySelector('.cpl-t small').textContent=v?'Só na sua conta, por enquanto':'Projeto em desenvolvimento';b.setAttribute('aria-label',v?'Connect Play, jogos bíblicos. Prévia, só na sua conta.':'Connect Play, jogos bíblicos. Em breve. Projeto em desenvolvimento.');
   if(!v){jgFecha();plFecha()}}
-/* pontos, nível, prêmios e ranking (27/12/2026, pedido do Roger; ainda na prévia). Tudo em cig-jogos: uma chave por jogo (CP_G: qse, Quem sou eu?; lin, Linha do tempo) e cp, da área:
+/* pontos, nível, prêmios e ranking (27/12/2026, pedido do Roger; ainda na prévia). Tudo em cig-jogos: uma chave por jogo (CP_G: qse, Quem sou eu?; lin, Linha do tempo; ver, Versículo embaralhado) e cp, da área:
    rk (1 participa do ranking, 0 saiu), mold (moldura em uso), vis (temas completos já avisados, tema-jogo), ex (mostrar o exemplo cheio), ini (dia em que a pessoa começou),
    mes (pontos de cada parte de cada mês), par (melhor resultado de cada tema na parte de agora), cx (o que as conquistas contam) e liv (dias em que a leitura veio antes do jogo).
    O que é da loja e do quarto (tem, uso, med, tro, rec) também fica ali, mas quem cuida é a página.
-   O total soma o melhor resultado de cada tema em cada jogo (repetir a partida não soma) e, uma vez só, os pontos de CP_DS por personagem descoberto no Quem sou eu? e por fato encaixado na Linha do tempo (28/12/2026, aprovados pelo Roger).
-   CP_T tem os 14 temas, na ordem da Bíblia, com os personagens de T, do Quem sou eu? (vazio: o tema ainda não chegou àquele jogo), e CP_L, quantos fatos cada tema tem na Linha do tempo (confere.py verifica).
+   O total soma o melhor resultado de cada tema em cada jogo (repetir a partida não soma) e, uma vez só, os pontos de CP_DS por personagem descoberto no Quem sou eu? e por fato encaixado na Linha do tempo (28/12/2026, aprovados pelo Roger) e por versículo montado (2/1/2027).
+   CP_T tem os 14 temas, na ordem da Bíblia, com os personagens de T, do Quem sou eu? (vazio: o tema ainda não chegou àquele jogo), CP_L, quantos fatos cada tema tem na Linha do tempo, e CP_V, quantos versículos, no Versículo embaralhado (confere.py verifica). Jogo novo com lista própria: mais uma conta em CP_Q.
    Tema completo em qualquer jogo dá o emblema e a moldura; cada jogo completo acende uma estrela. O que já foi ganho (vis) fica, mesmo que o tema cresça depois. */
 const CP_T={com:{n:'O começo',L:['adao','eva','caim','abel','sete']},
  pat:{n:'Os Patriarcas',L:['noe','abraao','sara','isaque','ismael','rebeca','jaco','esau','raquel','lia','jose']},
@@ -3176,7 +3176,8 @@ const CP_T={com:{n:'O começo',L:['adao','eva','caim','abel','sete']},
  doz:{n:'Os doze',L:[]},
  igr:{n:'A Igreja Primitiva',L:['pedro','joao','barnabe','estevao','filipe','paulo','lidia','priscila','timoteo']},
  via:{n:'Viagens e cartas',L:[]}},CP_N=Object.values(CP_T).reduce((a,t)=>a+t.L.length,0);
-const CP_G=[{k:'qse',a:'quem-sou-eu',n:'Quem sou eu?'},{k:'lin',a:'linha-do-tempo',n:'Linha do tempo'}],CP_L={com:29,pat:30,jac:30,egi:36,jui:27,rei:37,div:30,ter:36,pro:34,fe:36,jes:34,doz:29,igr:31,via:32},CP_LN=Object.values(CP_L).reduce((a,b)=>a+b,0);
+const CP_G=[{k:'qse',a:'quem-sou-eu',n:'Quem sou eu?'},{k:'lin',a:'linha-do-tempo',n:'Linha do tempo'},{k:'ver',a:'versiculo-embaralhado',n:'Versículo embaralhado'}],CP_L={com:29,pat:30,jac:30,egi:36,jui:27,rei:37,div:30,ter:36,pro:34,fe:36,jes:34,doz:29,igr:31,via:32},CP_LN=Object.values(CP_L).reduce((a,b)=>a+b,0),
+  CP_V={com:20,pat:20,jac:20,egi:20,jui:20,rei:24,div:24,ter:24,pro:28,fe:24,jes:28,doz:28,igr:28,via:28},CP_VN=Object.values(CP_V).reduce((a,b)=>a+b,0),CP_Q={lin:CP_L,ver:CP_V};
 /* pessoas inventadas, só para ver o ranking na prévia: chave, @, nível e pontos em quatro meses. O de verdade depende de regras novas no Firestore */
 const CP_EX=[['pedro','pedro.exemplo',9,[10940,9120,5210,4480]],['maria','mariaeduarda.exemplo',14,[9760,11630,13240,10720]],['lucas','lucas.exemplo',11,[6900,8450,11180,8140]],['bia','bia_exemplo',11,[5480,7900,9920,7960]],['ana','ana.exemplo',10,[7210,6300,8640,6120]],['joao','joaovitor.exemplo',9,[6050,5870,6480,5340]],['rute','rute_exemplo',8,[4300,6980,7020,4760]],['davi','davi.exemplo',8,[3980,4150,4900,5020]],['sarah','sarah.exemplo',7,[5120,3600,3480,2940]]];
 const cpObj=o=>o&&typeof o==='object'&&!Array.isArray(o)?o:{},cpLe=()=>{try{return cpObj(JSON.parse(localStorage.getItem('cig-jogos')))}catch(e){return {}}};
@@ -3195,13 +3196,13 @@ const cpPos=(p,m)=>p>0?1+Object.values(cpEx(m)).filter(x=>x>=p).length:0;
 /* o que as conquistas contam. Quem já jogava antes de 1º/1/2027 começa com o que os recordes garantem */
 const cpCx=d=>{const c=cpObj(d.cx);if(d.cx)return {est:+c.est||0,alvo:+c.alvo||0,lin:+c.lin||0,lu:Array.isArray(c.lu)?c.lu:[]};const o={est:0,alvo:0,lin:0,lu:[]};CP_G.forEach(g=>{const q=jgDados(g.k);for(const t in q.best){const mx={f:300,m:400,d:500}[q.bd[t]]||400;if(q.best[t]>=mx*.8)o.est++;if(q.best[t]>=500)o.alvo++}});return o};
 /* quanto cada jogo já tem de um tema: [feitos, total]; total 0, o jogo ainda não tem o tema */
-const cpQt=(g,k,des)=>g==='qse'?[CP_T[k].L.filter(x=>des.includes(x)).length,CP_T[k].L.length]:[Math.min(CP_L[k],new Set(des.filter(x=>typeof x==='string'&&x.startsWith(k+'-'))).size),CP_L[k]];
-const CP_DS={qse:25,lin:10},cpTot=()=>CP_G.reduce((a,g)=>{const q=jgDados(g.k);return a+cpSoma(q.best)+(CP_DS[g.k]||0)*Object.keys(CP_T).reduce((n,k)=>n+cpQt(g.k,k,q.des)[0],0)},0);
+const cpQt=(g,k,des)=>g==='qse'?[CP_T[k].L.filter(x=>des.includes(x)).length,CP_T[k].L.length]:[Math.min(CP_Q[g][k],new Set(des.filter(x=>typeof x==='string'&&x.startsWith(k+'-'))).size),CP_Q[g][k]];
+const CP_DS={qse:25,lin:10,ver:10},cpTot=()=>CP_G.reduce((a,g)=>{const q=jgDados(g.k);return a+cpSoma(q.best)+(CP_DS[g.k]||0)*Object.keys(CP_T).reduce((n,k)=>n+cpQt(g.k,k,q.des)[0],0)},0);
 /* o que a tela mostra: o progresso da pessoa ou o exemplo com tudo liberado */
 function cpVe(){const d=cpD(),qt={};if(d.ex){for(const k in CP_T)qt[k]=CP_G.map(g=>{const n=cpQt(g.k,k,[])[1];return [n,n]});return {ex:1,qt,tot:CP_G.reduce((a,g,i)=>a+Object.keys(CP_T).reduce((n,k)=>n+(qt[k][i][1]?500+(CP_DS[g.k]||0)*qt[k][i][1]:0),0),0),rk:d.rk,mold:d.mold,vis:null}}
   const Q=CP_G.map(g=>jgDados(g.k));for(const k in CP_T)qt[k]=CP_G.map((g,i)=>cpQt(g.k,k,Q[i].des));return {ex:0,qt,tot:cpTot(),rk:d.rk,mold:d.mold,vis:d.vis}}
 const cpCo=([a,b])=>b>0&&a>=b,cpTem=(k,v)=>v.qt[k].some(cpCo)||!!v.vis&&v.vis.some(x=>x.startsWith(k+'-')),cpNovo=v=>v.vis?Object.keys(CP_T).flatMap(k=>CP_G.filter((g,i)=>cpCo(v.qt[k][i])&&!v.vis.includes(k+'-'+g.k)).map(g=>k+'-'+g.k)):[];
-/* fim de partida, chamado pelo jogo antes de guardar o recorde: devolve o que mudou no nível, no ranking e nos prêmios. ds: quantos personagens ou fatos novos a partida trouxe (já estão em des);
+/* fim de partida, chamado pelo jogo antes de guardar o recorde: devolve o que mudou no nível, no ranking e nos prêmios. ds: quantos personagens, fatos ou versículos novos a partida trouxe (já estão em des);
    x: {e: estrelas, pri: personagens descobertos na primeira pista, lim: linha do tempo montada sem erro} */
 function cpFim(g,t,pts,ds,x){x=cpObj(x);const d=cpD(),q=jgDados(g),a=+q.best[t]||0,v=cpVe(),nd=ds>0?(CP_DS[g]||0)*ds:0,ag=cpTot(),de=Math.max(0,ag-nd),pa=ag+Math.max(0,pts-a),M=cpMs(),i=M.m+'-'+M.q,pr=cpObj(d.par),W=pr.i===i?{...cpObj(pr.p)}:{},c=g+'-'+t,m0=cpMt(d,M.m),L=cpPm(d,M.m);W[c]=Math.max(+W[c]||0,pts);L[M.q]=cpSoma(W);
   const cx=cpCx(d);if(x.e===3)cx.est++;if(pts>=500)cx.alvo++;if(x.lim)cx.lin++;if(Array.isArray(x.pri))cx.lu=[...new Set([...cx.lu,...x.pri])];
@@ -3244,14 +3245,14 @@ const cpPt=(x,y,q,c)=>`<circle cx="${x}" cy="${y}" r="${q}" fill="${c}"/>`,CP_MO
 const cpMold=k=>{const [c,f,t]=CP_MO[k],em=(g,q)=>[(72+Math.cos((g-90)*Math.PI/180)*q).toFixed(1),(72+Math.sin((g-90)*Math.PI/180)*q).toFixed(1)];
   return `<svg viewBox="0 0 144 144" aria-hidden="true"><circle cx="72" cy="72" r="58" fill="none" stroke="${c}" stroke-width="12"/><circle cx="72" cy="72" r="52.500" fill="none" stroke="#ffc83a" stroke-width="2"/><circle cx="72" cy="72" r="64" fill="none" stroke="#ffc83a" stroke-width="2.400"/>${[36,60,84,108,180,204,228,252,276,300,324].map((g,i)=>f(...em(g,58.2),i,g)).join('')}${t}</svg>`};
 /* o que a página do Connect Play precisa saber (1º/1/2027). O nível é o de cpNv; no exemplo, o da pedra em que a pessoa deixou o avatar na Jornada */
-function cpDados(){const v=cpVe(),d=cpD(),q=jgDados('qse'),l=jgDados('lin'),h=cpMs(),g=cpObj(cpLe()[v.ex?'jorx':'jor']),mx=g.oito===true?40:20,ja=q.n+l.n>0,mb=j=>Math.max(-1,...Object.values(j.best)),fl=Object.keys(CP_T).reduce((a,k)=>a+cpQt('lin',k,l.des)[0],0),mL=Object.keys(d.mes).filter(m=>cpMt(d,m)>0&&m<h.m),N=cpNv(v.tot),cx=cpCx(d);
+function cpDados(){const v=cpVe(),d=cpD(),q=jgDados('qse'),l=jgDados('lin'),vs=jgDados('ver'),pn=q.n+l.n+vs.n,h=cpMs(),g=cpObj(cpLe()[v.ex?'jorx':'jor']),mx=g.oito===true?40:20,ja=pn>0,mb=j=>Math.max(-1,...Object.values(j.best)),soQ=(j,d)=>Object.keys(CP_T).reduce((a,k)=>a+cpQt(j,k,d)[0],0),fl=soQ('lin',l.des),fv=soQ('ver',vs.des),mL=Object.keys(d.mes).filter(m=>cpMt(d,m)>0&&m<h.m),N=cpNv(v.tot),cx=cpCx(d);
   let nv={n:N.n,f:N.f,w:N.w,tot:v.tot};if(v.ex&&g.nv>0&&g.nv<41&&g.nv!==N.n){const n=g.nv,p=150+150*n;nv={n,f:Math.round(p*.6/5)*5,w:40,tot:300*(n-1)+75*(n-1)*(n-2)+Math.round(p*.4/5)*5}}
   const pe=Math.min(mx,nv.n),rec=Array.isArray(g.rec)?g.rec:[],ano=+h.m.slice(0,4),ms=Array.from({length:+h.m.slice(5)},(_,i)=>`${ano}-${String(i+1).padStart(2,'0')}`).map(m=>({m,t:cpMt(d,m),v:cpEx(m)}));
   if(!d.ini){d.ini=ja?'2026-12-27':todayS;cpPoe({ini:d.ini})}const [a,m,dd]=d.ini.split('-').map(Number),ini=new Date(a,m-1,dd).toLocaleDateString('pt-BR',{day:'numeric',month:'long',year:'numeric'}).replace(/^1 /,'1º ');
   const so=mL.length?[...mL].sort():[],sb=[...so,h.m].filter((m,i,L)=>i&&m<h.m&&cpMt(d,m)>cpMt(d,L[i-1])).length,cheio=Object.keys(d.mes).filter(m=>cpPm(d,m).every(x=>x>0)).length;
-  return {ex:!!v.ex,u:S.prof.user||'',rk:d.rk,nv,qt:v.qt,emb:Object.keys(CP_T).filter(k=>cpTem(k,v)),novos:[...new Set(cpNovo(v).map(x=>x.split('-')[0]))].filter(k=>!d.vis.some(x=>x.startsWith(k+'-'))),vis:d.vis,mold:d.mold,meses:ms,faltam:h.t-h.d,desde:v.ex?'5 de junho de 2027':ini,part:v.ex?140:q.n+l.n,pers:v.ex?CP_N:q.des.length,fatos:v.ex?CP_LN:fl,estr:v.ex?34:cx.est,
-    jg:{qse:{n:q.des.length,t:CP_N,b:mb(q),r:!!q.r},lin:{n:fl,t:CP_LN,b:mb(l),r:!!l.r}},jor:{n:pe,pe:Array.from({length:pe},(_,i)=>i+1).filter(i=>!rec.includes(i)).length},
-    cx:{dez:0,sobe:sb,mes:cheio,estrelas:cx.est,alvo:cx.alvo,lupa:cx.lu.length,linha:cx.lin,pergunta:q.des.length,ampulheta:fl,bussola:(q.n>0)+(l.n>0),bandeira:Math.floor((pe-1)/5)+1,livro:+cpObj(d.liv).n||0}}}
+  return {ex:!!v.ex,u:S.prof.user||'',rk:d.rk,nv,qt:v.qt,emb:Object.keys(CP_T).filter(k=>cpTem(k,v)),novos:[...new Set(cpNovo(v).map(x=>x.split('-')[0]))].filter(k=>!d.vis.some(x=>x.startsWith(k+'-'))),vis:d.vis,mold:d.mold,meses:ms,faltam:h.t-h.d,desde:v.ex?'5 de junho de 2027':ini,part:v.ex?140:pn,pers:v.ex?CP_N:q.des.length,fatos:v.ex?CP_LN:fl,versos:v.ex?CP_VN:fv,estr:v.ex?34:cx.est,
+    jg:{qse:{n:q.des.length,t:CP_N,b:mb(q),r:!!q.r},lin:{n:fl,t:CP_LN,b:mb(l),r:!!l.r},ver:{n:fv,t:CP_VN,b:mb(vs),r:!!vs.r}},jor:{n:pe,pe:Array.from({length:pe},(_,i)=>i+1).filter(i=>!rec.includes(i)).length},
+    cx:{dez:0,sobe:sb,mes:cheio,estrelas:cx.est,alvo:cx.alvo,lupa:cx.lu.length,linha:cx.lin,pergunta:q.des.length,ampulheta:fl,bussola:(q.n>0)+(l.n>0)+(vs.n>0),bandeira:Math.floor((pe-1)/5)+1,livro:+cpObj(d.liv).n||0}}}
 /* #pl-sh: a área de jogos. Os jogos, a Jornada e o criador do avatar abrem por cima, em #jg-sh, e ao fechar a página se atualiza (atualiza) */
 let plN=0,plT=0;const plJ=()=>{const f=$('pl-f').querySelector('iframe');try{return f&&f.contentWindow.atualiza?f.contentWindow:null}catch(e){return null}};
 function plAbre(k){if(!cplPode())return;if($('pl-sh').classList.contains('on')&&plJ()){plJ().atualiza(k);return}const n=++plN;$('pl-f').innerHTML='';$('pl-sh').classList.remove('ok');$('pl-w').innerHTML='<i></i><span>Abrindo o Connect Play</span>';$('pl-sh').classList.add('on');
@@ -7142,7 +7143,7 @@ $('o-list').addEventListener('click',e=>{const b=e.target.closest('button');if(!
 /* ---------- modo de teste e cópia de segurança ---------- */
 {let tx=false;try{tx=localStorage.getItem('cig-testb-x')==='1'}catch(e){}$('h-test').hidden=TI>=0||tx;$('h-test-x').onclick=()=>{$('h-test').hidden=true;try{localStorage.setItem('cig-testb-x','1')}catch(e){}}}
 /* ---------- atualização automática ---------- */
-const APP_V='20270102191701';
+const APP_V='20270102202912';
 const appOcup=()=>$('modal').classList.contains('on')||!!document.querySelector('.modal.on,.sheet.on,#tour.on')||MF.on||/INPUT|TEXTAREA/.test((document.activeElement||{}).tagName||'')||[...document.querySelectorAll('textarea')].some(t=>t.offsetParent&&t.value.trim());
 async function checkUpd(){
   if(APP_V==='dev'||!/^https?:/.test(location.protocol))return;

@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Versículo embaralhado · Connect Play</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Literata:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<!-- Versículo embaralhado (2/1/2027): terceiro jogo do Connect Play. Abre dentro do app, em #jg-sh, que passa window.CIGJ; sozinho, só mostra o aviso. Guia em tools/jogos/LEIA.md -->
+<link rel="stylesheet" href="comum.css?v=dc7e0cce">
+<style>
+:root{--b1:#1f8791;--b2:#0d4a5b;--bg:#06242f;--uva:#0a3644;--mute:#c3e0e3}
+/* peça: a mesma na arte do início e na partida */
+.pc{position:relative;max-width:100%;min-height:46px;padding:9px 14px 10px;border-radius:14px;background:linear-gradient(#fff,#f7efe2);color:var(--uva);box-shadow:0 4px 0 #b9a98b,0 7px 12px rgba(0,0,0,.28);font:700 18px/1.2 var(--o);text-align:center;transition:transform .1s,box-shadow .1s,opacity .2s,background .2s}
+.arte{position:relative;height:176px;max-width:344px;margin:16px auto 14px}.arte .pc{position:absolute;display:block;min-height:0;padding:8px 14px 9px}.arte .fl{position:absolute;left:0;right:0;top:0;height:82px;padding:17px 20px;border-radius:20px;background:linear-gradient(#fffaf1,#f6ecd9);color:var(--uva);box-shadow:0 10px 24px rgba(0,0,0,.3);font:600 23px/1.25 var(--l)}.arte .fl u{display:inline-block;width:84px;height:30px;margin-left:5px;border:2.500px dashed #e08a2c;border-radius:10px;vertical-align:-7px}
+/* partida: quem e quando em cima, o versículo no papel, as peças embaixo */
+.jg{overflow-y:auto}.cx{flex:none;display:flex;align-items:center;gap:12px;width:100%;max-width:520px;margin:2px auto 12px;padding:0 18px}.cx .r{width:56px;height:56px;border-radius:17px}.cx p{flex:1;min-width:0;font:600 17px/1.25 var(--o);text-wrap:balance}.cx>b{flex:none;min-width:56px;padding:9px 12px;border-radius:999px;background:rgba(0,0,0,.28);color:var(--sun);font:800 17px/1 var(--o);text-align:center;font-variant-numeric:tabular-nums}.cx>b.me{animation:me .35s}@keyframes me{30%{transform:scale(1.18);background:#a5321d;color:#fff}}
+.pa{position:relative;flex:1 1 0;min-height:132px;max-height:346px;width:calc(100% - 32px);max-width:488px;margin:0 auto;border-radius:24px;background:linear-gradient(#fffaf1,#f5ead6);color:var(--uva);box-shadow:0 12px 28px rgba(0,0,0,.3)}.pa::after{content:"";position:absolute;right:24px;top:-4px;width:17px;height:36px;background:var(--hot);clip-path:polygon(0 0,100% 0,100% 100%,50% 76%,0 100%)}
+.pa>div{position:absolute;inset:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;display:flex;flex-direction:column;border-radius:24px}.pa>div>div{margin:auto 0;padding:24px 26px 20px 24px}
+.vs{font:600 26px/1.4 var(--l);letter-spacing:-.004em}.vs:empty::before{content:"\200b"}.rf{margin-top:10px;font:600 15px/1.25 var(--o);color:#8a5a1c}.rf:empty{display:none}
+.w{display:inline;border-radius:6px}.w.nv{animation:w .7s}@keyframes w{0%,35%{color:#d9472b;background:rgba(255,200,58,.5)}}
+.vs u{display:inline-block;width:48px;height:30px;border:2.500px dashed #e08a2c;border-radius:9px;vertical-align:-6px;animation:u 1.3s infinite alternate}@keyframes u{to{background:rgba(255,200,58,.45)}}
+.ok .vs{color:#075a3c}.pa.ok{box-shadow:0 0 0 4px var(--ok),0 12px 28px rgba(0,0,0,.3)}
+.ms{flex:none;min-height:22px;margin:13px 18px 11px;text-align:center;font:600 16px/1.3 var(--o);color:var(--mute);text-wrap:balance}.ms.c{color:#7ff0c2}.ms.e{color:#ffc2b1}.ms span{display:inline-block;animation:pi .3s}@keyframes pi{0%{opacity:0;transform:translateY(6px)}}
+.bc{flex:none;display:flex;flex-wrap:wrap;align-content:flex-start;justify-content:center;gap:10px 9px;width:100%;max-width:520px;margin:0 auto;padding:0 14px 20px}.bc .b{margin-top:2px}.bc .b+.b{margin-top:0}.bc:focus{outline:0}
+.bc .pc:active{transform:translateY(3px);box-shadow:0 1px 0 #b9a98b,0 2px 5px rgba(0,0,0,.3)}.bc .pc.us{visibility:hidden}.bc .pc[disabled]:not(.us){background:#8fb0b4;box-shadow:0 4px 0 #4f767c;opacity:.6}.bc .pc.ex[disabled]{background:#e7a695;box-shadow:0 4px 0 #a55a49;text-decoration:line-through;opacity:.7}.bc .pc.tr{animation:tr .38s}@keyframes tr{20%{transform:translateX(-7px)}45%{transform:translateX(6px)}70%{transform:translateX(-4px)}}
+.bc .pc.di{background:#ffdb70;box-shadow:0 4px 0 #c98a1a,0 0 0 4px rgba(255,200,58,.4);animation:di .8s infinite alternate}@keyframes di{to{box-shadow:0 4px 0 #c98a1a,0 0 0 8px rgba(255,200,58,.25)}}
+.vo_{position:fixed;z-index:5;margin:0;pointer-events:none}
+/* versículos do tema e do fim */
+.lf{display:grid;gap:10px;margin:0;padding:0;list-style:none}.fi .lf{margin-top:22px}.ev{display:grid;grid-template-columns:50px minmax(0,1fr) auto;align-items:center;gap:8px 12px;padding:12px;border-radius:22px;background:rgba(255,255,255,.12)}.ev .n{min-width:0}.ev .n b{display:block;font:700 16.5px/1.2 var(--o)}.ev .n small{display:block;margin-top:2px;font-size:14.5px;line-height:1.3;color:var(--mute)}.ev .n em{font-style:normal;font-weight:600;color:var(--sun)}.ev .n em.z{color:#ffb9a6}.ev .n i{font-style:normal;white-space:nowrap}
+.ev q{grid-column:1/-1;display:block;padding:12px 14px;border-radius:14px;background:linear-gradient(#fffaf1,#f5ead6);color:var(--uva);font:600 17.5px/1.45 var(--l);quotes:none}.ev .l{min-height:44px;padding:0 13px;border-radius:999px;background:rgba(255,255,255,.16);font:600 14.5px/1.1 var(--o)}.ev.no{background:rgba(0,0,0,.2);color:var(--mute)}.ev.no .r{display:grid;place-items:center;background:rgba(255,255,255,.1);font:800 22px/1 var(--o)}
+@media(max-height:780px){.vs{font-size:23.5px}}
+@media(max-height:700px){.cx{margin-bottom:8px}.cx .r{width:46px;height:46px;border-radius:14px}.cx p{font-size:16px}.pa{min-height:116px}.pa>div>div{padding:16px 20px 14px 18px}.vs{font-size:20.5px}.ms{margin:9px 14px 8px;font-size:15px}.pc{min-height:42px;padding:7px 12px 8px;font-size:16.500px}.bc{gap:8px 7px;padding:0 10px 14px}}
+@media(max-height:600px){.pa{min-height:100px}.pc{min-height:40px;padding:6px 11px 7px}.bc{gap:8px 6px;padding-bottom:12px}.ms{margin:7px 12px 6px}}
+@media(max-width:340px){.arte{transform:scale(.86);margin:4px -12px 0}.arte .fl{font-size:20px;padding:20px 18px}.arte .fl u{width:72px}.cx{padding:0 14px}.ev .l{padding:0 10px}}
+</style>
+</head>
+<body>
+<main>
+  <section class="t ini" id="t-i" aria-label="Início"></section>
+  <section class="t jg" id="t-j" aria-label="Partida">
+    <div class="al"><p id="j-n"></p><div class="pg" id="j-p" aria-hidden="true"></div></div>
+    <div class="cx"><span id="j-i"></span><p id="j-c"></p><b id="j-v"></b></div>
+    <div class="pa" id="j-a"><div id="j-s"><div><p class="vs" id="j-q"></p><p class="rf" id="j-r"></p></div></div></div>
+    <p class="ms" id="j-m"></p>
+    <div class="bc" id="j-b" tabindex="-1"></div>
+    <div class="cf" id="j-k" aria-hidden="true"></div>
+  </section>
+  <section class="t lc" id="t-l" aria-label="Versículos do tema"></section>
+  <section class="t fi" id="t-f" aria-label="Resultado"></section>
+</main>
+<div id="fo"><p>Este jogo ainda não está aberto.</p><a href="../">Voltar ao Connect in God</a></div>
+<div class="so" id="vz" role="status" aria-live="polite"></div>
+<script src="play/efeitos.js?v=bf8cdf3f"></script>
+<script src="figuras.js?v=8ef84912"></script>
+<script src="comum.js?v=63275ffa"></script>
+<script>
+'use strict';
+/* Cada versículo: [id, referência, texto igual ao de books/, quem fala ou quando (frase nossa), imagem (personagem ou *figura)] e 1 quando é só um trecho do versículo.
+   O id fica guardado em quem já montou: não mudar nem reaproveitar. Conferir com tools/jogos/confere.py. Os 14 temas são os de CP_T, do index.html; as quantidades, as de CP_V */
+const T={
+com:{t:'O começo',s:'Gênesis 1 a 11',E:[['principio','gn 1:1','No princípio criou Deus os céus e a terra.','As primeiras palavras da Bíblia','*sol'],
+ ['luz','gn 1:3','E disse Deus: Haja luz; e houve luz.','O primeiro dia da criação','*luz'],
+ ['separou','gn 1:4','E viu Deus que a luz era boa: e separou Deus a luz das trevas.','Deus olha para a luz que criou','*lua'],
+ ['imagem','gn 1:27','E criou Deus o ser humano à sua imagem, à imagem de Deus o criou; macho e fêmea os criou.','O sexto dia: Deus cria o ser humano','*casal'],
+ ['bom','gn 1:31','E viu Deus tudo o que havia feito, e eis que era bom em grande maneira.','Deus olha para tudo o que criou','*broto',1],
+ ['sopro','gn 2:7','Formou, pois, o SENHOR Deus ao homem do pó da terra, e assoprou em seu nariz sopro de vida','Como Deus formou o homem','adao',1],
+ ['so','gn 2:18','Não é bom que o homem esteja só; farei para ele ajuda idônea para ele.','O que Deus diz ao ver o homem sozinho','adao',1],
+ ['ossos','gn 2:23','Esta é agora osso de meus ossos, e carne de minha carne','O que Adão diz ao ver a mulher','eva',1],
+ ['umacarne','gn 2:24','Portanto, deixará o homem a seu pai e a sua mãe, e se achegará à sua mulher, e serão uma só carne.','O que a Bíblia diz do casamento','*casal'],
+ ['escondi','gn 3:10','Ouvi tua voz no jardim, e tive medo, porque estava nu; e me escondi','A resposta de Adão, depois de comer o fruto','adao',1],
+ ['eva','gn 3:20','E chamou o homem o nome de sua mulher, Eva; porquanto ela era mãe de todos os viventes.','O nome que Adão deu à mulher','eva'],
+ ['tunicas','gn 3:21','E o SENHOR Deus fez ao homem e à sua mulher túnicas de peles, e os vestiu.','O que Deus fez antes de eles saírem do jardim','*tunica'],
+ ['guarda','gn 4:9','Não sei; sou eu guarda do meu irmão?','A resposta de Caim, quando Deus pergunta por Abel','caim',1],
+ ['invocar','gn 4:26','Então os homens começaram a invocar o nome do SENHOR.','No tempo em que nasceu Enos, filho de Sete','sete',1],
+ ['enoque','gn 5:24','Caminhou, pois, Enoque com Deus, e desapareceu, porque Deus o levou.','O homem que Deus levou','*nuvem'],
+ ['favor','gn 6:8','Porém Noé achou favor aos olhos do SENHOR.','Antes do dilúvio, no meio da maldade','noe'],
+ ['obedeceu','gn 6:22','E o fez assim Noé; fez conforme tudo o que Deus lhe mandou.','A resposta de Noé à ordem de fazer a arca','noe'],
+ ['enquanto','gn 8:22','Enquanto a terra durar, a sementeira e a colheita, o frio e calor, verão e inverno, dia e noite, não cessarão.','A promessa de Deus depois do dilúvio','*trigo'],
+ ['arco','gn 9:13','Meu arco porei nas nuvens, o qual será por sinal de aliança entre mim e a terra.','O sinal que Deus deu depois do dilúvio','*arcoiris'],
+ ['lingua','gn 11:1','Era, então, toda a terra de uma língua e umas mesmas palavras.','Antes da torre de Babel','*torre']]},
+pat:{t:'Os Patriarcas',s:'Gênesis 12 a 33',E:[['sai','gn 12:1','Sai da tua terra, e da tua parentela, e da casa de teu pai, para terra que eu te mostrarei.','O chamado de Deus a Abrão','abraao',1],
+ ['nacao','gn 12:2','E farei de ti uma grande nação, e te abençoarei, e engrandecerei o teu nome, e tu serás uma bênção.','A promessa de Deus a Abrão','*estrela'],
+ ['irmaos','gn 13:8','Não haja agora briga entre mim e ti, entre meus pastores e os teus, porque somos irmãos.','Abrão fala com Ló','*ovelha',1],
+ ['escudo','gn 15:1','Não temas, Abrão; eu sou o teu escudo; a tua recompensa será muito grande.','Deus fala com Abrão numa visão','*escudo',1],
+ ['estrelas','gn 15:5','Olha agora aos céus, e conta as estrelas, se as podes contar.','Deus leva Abrão para fora e faz uma promessa','*lua',1],
+ ['creu','gn 15:6','E creu ao SENHOR, e contou-lhe por justiça.','O que Abrão fez diante da promessa','abraao'],
+ ['integro','gn 17:1','Eu sou o Deus Todo-Poderoso; anda diante de mim, e sê íntegro.','Abrão tem noventa e nove anos','abraao',1],
+ ['dificil','gn 18:14','Há para Deus alguma coisa difícil? Ao tempo assinalado voltarei a ti, segundo o tempo da vida, e Sara terá um filho.','Sara riu ao ouvir que teria um filho','sara'],
+ ['visitou','gn 21:1','E o SENHOR visitou Sara, como disse, e o SENHOR fez com Sara como havia falado.','A promessa se cumpre','*bebe'],
+ ['rir','gn 21:6','Deus me fez rir, e qualquer um que o ouvir, se rirá comigo.','Sara, quando Isaque nasce','sara',1],
+ ['cordeiro','gn 22:8','Deus se proverá de cordeiro para o holocausto, filho meu.','A resposta de Abraão a Isaque, no caminho do monte','isaque',1],
+ ['rebeca','gn 24:58','E chamaram a Rebeca, e disseram-lhe: Irás tu com este homem? E ela respondeu: Sim, irei.','O convite para casar com Isaque','rebeca'],
+ ['semeou','gn 26:12','E semeou Isaque naquela terra, e achou aquele ano cem por um: e o SENHOR o abençoou.','Isaque planta na terra dos filisteus','*trigo'],
+ ['maos','gn 27:22','A voz é a voz de Jacó, mas as mãos, as mãos de Esaú.','Isaque, já sem enxergar, apalpa o filho','*mao',1],
+ ['contigo','gn 28:15','E eis que eu estou contigo, e te guardarei por onde quer que fores','Deus fala com Jacó no sonho da escada','*escada',1],
+ ['lugar','gn 28:16','Certamente o SENHOR está neste lugar, e eu não sabia.','Jacó acorda em Betel','jaco',1],
+ ['raquel','gn 29:20','Assim serviu Jacó por Raquel sete anos: e pareceram-lhe como poucos dias, porque a amava.','O amor de Jacó','raquel'],
+ ['abencoares','gn 32:26','Não te deixarei, se não me abençoares.','Jacó luta até o amanhecer','jaco',1],
+ ['israel','gn 32:28','Não se dirá mais teu nome Jacó, mas sim Israel','O nome novo de Jacó','jaco',1],
+ ['reencontro','gn 33:4','E Esaú correu a seu encontro, e abraçou-lhe, e lançou-se sobre seu pescoço, e o beijou; e choraram.','O reencontro dos dois irmãos','esau']]},
+jac:{t:'Os filhos de Jacó',s:'Gênesis 29 a 50',E:[['juda','gn 29:35','Esta vez louvarei ao SENHOR; por isto chamou seu nome Judá','Lia dá à luz o quarto filho','lia',1],
+ ['lembrou','gn 30:22','E lembrou-se Deus de Raquel, e Deus a ouviu, e abriu sua madre.','Raquel, que não podia ter filhos','raquel'],
+ ['amava','gn 37:3','E amava Israel a José mais que a todos os seus filhos','Jacó, que também se chama Israel, e os filhos','*tunica',1],
+ ['sonhou','gn 37:5','E sonhou José um sonho e contou-o a seus irmãos; e eles vieram a odiar-lhe mais ainda.','José conta o que sonhou','*lua'],
+ ['inveja','gn 37:11','E seus irmãos lhe tinham inveja, mas seu pai guardava isso em mente.','Depois do segundo sonho de José','*estrela'],
+ ['prospero','gn 39:2','Mas o SENHOR foi com José, e foi homem próspero','José é escravo no Egito','jose',1],
+ ['pecaria','gn 39:9','como, pois, faria eu este grande mal e pecaria contra Deus?','José responde à mulher de Potifar','jose',1],
+ ['carcere','gn 39:21','Mas o SENHOR foi com José, e estendeu a ele sua misericórdia','José está preso','*grade',1],
+ ['espirito','gn 41:38','Acharemos outro homem como este, em quem haja espírito de Deus?','Faraó fala de José','*coroa',1],
+ ['frutifero','gn 41:52','Deus me fez frutífero na terra de minha aflição','O motivo do nome Efraim','*broto',1],
+ ['reconheceu','gn 42:8','José, pois, reconheceu a seus irmãos; mas eles não o reconheceram.','Os irmãos chegam ao Egito para comprar trigo','*saco'],
+ ['fiador','gn 43:9','Eu sou fiador dele; a mim me pedirás conta dele','Judá promete cuidar de Benjamim','juda',1],
+ ['vive','gn 45:3','Eu sou José: vive ainda meu pai?','José se revela aos irmãos','jose',1],
+ ['preservacao','gn 45:5','para preservação de vida me enviou Deus diante de vós','José consola os irmãos','jose',1],
+ ['basta','gn 45:28','Basta; José meu filho vive ainda: irei, e lhe verei antes que eu morra.','Jacó recebe a notícia','jaco',1],
+ ['descerei','gn 46:4','Eu descerei contigo ao Egito, e eu também te farei voltar','A promessa de Deus a Jacó','*carro',1],
+ ['rosto','gn 48:11','Não pensava eu ver teu rosto, e eis que Deus me fez ver também tua descendência.','Jacó conhece os filhos de José','jaco',1],
+ ['ramo','gn 49:22','Ramo frutífero é José, ramo frutífero é junto à fonte, cujos ramos se estendem sobre o muro','A bênção de Jacó para José','*uva'],
+ ['cetro','gn 49:10','Não será tirado o cetro de Judá','A bênção de Jacó para Judá','*cetro',1],
+ ['bem','gn 50:20','Vós pensastes mal sobre mim, mas Deus o encaminhou para o bem','José perdoa os irmãos','jose',1]]},
+egi:{t:'Do Egito a Canaã',s:'Êxodo a Josué',E:[['gemido','ex 2:24','E ouviu Deus o gemido deles, e lembrou-se de seu pacto com Abraão, Isaque e Jacó.','O povo sofre como escravo no Egito','*tijolo'],
+ ['santa','ex 3:5','tira teus calçados de teus pés, porque o lugar em que estás é terra santa.','Deus fala a Moisés, da sarça que não se queima','*fogo',1],
+ ['eusou','ex 3:14','Assim dirás aos filhos de Israel: EU SOU me enviou a vós.','Moisés pergunta o nome de Deus','moises',1],
+ ['boca','ex 4:12','Agora pois, vai, que eu serei em tua boca, e te ensinarei o que tenhas de falar.','Moisés diz que não sabe falar bem','moises'],
+ ['lutara','ex 14:14','O SENHOR lutará por vós, e vós ficai quietos.','Entre o mar e o exército do Faraó','*carro'],
+ ['cancao','ex 15:2','O SENHOR é minha força, e minha canção, E foi-me por salvação','O cântico depois da travessia do mar','miria',1],
+ ['aguias','ex 19:4','Vós vistes o que fiz aos egípcios, e como vos tomei sobre asas de águias, e vos trouxe a mim.','Deus fala ao povo, no monte Sinai','*asas'],
+ ['deuses','ex 20:3','Não terás deuses alheios diante de mim.','O primeiro mandamento','*altar'],
+ ['honra','ex 20:12','Honra a teu pai e a tua mãe, para que teus dias se alarguem na terra','Um dos dez mandamentos','*casa',1],
+ ['descansar','ex 33:14','Meu rosto irá contigo, e te farei descansar.','Deus responde a Moisés, no deserto','moises',1],
+ ['abencoe','nm 6:24','O SENHOR te abençoe, e te guarde','A bênção dos sacerdotes','arao'],
+ ['paz','nm 6:26','O SENHOR levante a ti seu rosto, e ponha em ti paz.','O fim da bênção dos sacerdotes','arao'],
+ ['manso','nm 12:3','Aquele homem Moisés era muito manso, mais que todos os homens que havia sobre a terra','O que a Bíblia diz de Moisés','moises'],
+ ['minta','nm 23:19','Deus não é homem, para que minta; nem filho de homem para que se arrependa','Balaão fala ao rei de Moabe','*jumento',1],
+ ['amaras','dt 6:5','E amarás ao SENHOR teu Deus de todo teu coração, e de toda tua alma, e com todo teu poder.','Moisés ensina o povo, antes da terra prometida','*rolo'],
+ ['fores','js 1:9','não temas nem desmaies, porque o SENHOR teu Deus será contigo onde quer que fores.','Deus fala com Josué, depois da morte de Moisés','josue',1],
+ ['maravilhas','js 3:5','Santificai-vos, porque o SENHOR fará amanhã entre vós maravilhas.','Na véspera de atravessar o Jordão','*rio',1],
+ ['raabe','js 2:11','o SENHOR vosso Deus é Deus acima nos céus e abaixo na terra.','Raabe fala aos espias','raabe',1],
+ ['cumpriu','js 21:45','Não faltou palavra de todas as boas coisas que o SENHOR falou à casa de Israel; tudo se cumpriu.','Depois da divisão da terra','*uva'],
+ ['casa','js 24:15','eu e minha casa serviremos ao SENHOR.','A decisão de Josué','josue',1]]},
+jui:{t:'Os juízes',s:'Juízes e 1 Samuel',E:[['suscitou','jz 2:16','Mas o SENHOR suscitou juízes que os livrassem da mão dos que os despojavam.','Por que apareceram os juízes','*escudo'],
+ ['debora','jz 4:4','E governava naquele tempo a Israel uma mulher, Débora, profetisa, mulher de Lapidote','A mulher que julgou Israel','debora'],
+ ['irei','jz 4:8','Se tu fores comigo, eu irei: mas se não fores comigo, não irei.','A resposta de Baraque a Débora','*espada',1],
+ ['levanta','jz 4:14','Levanta-te; porque este é o dia em que o SENHOR entregou a Sísera em tuas mãos','Débora encoraja Baraque','debora',1],
+ ['mae','jz 5:7','Até que eu Débora me levantei, Me levantei mãe em Israel.','Débora fala de si mesma, no cântico','debora',1],
+ ['sol','jz 5:31','os que lhe amam, sejam como o sol quando nasce em sua força.','O fim do cântico de Débora','*sol',1],
+ ['esforcado','jz 6:12','E o anjo do SENHOR se lhe apareceu, e disse-lhe: O SENHOR é contigo, homem esforçado.','O chamado de Gideão','gideao'],
+ ['forca','jz 6:14','Vai com esta tua força, e salvarás a Israel da mão dos midianitas.','Deus envia Gideão','gideao',1],
+ ['umso','jz 6:16','eu serei contigo, e ferirás aos midianitas como a um só homem.','Gideão diz que é o menor da casa','gideao',1],
+ ['medo','jz 6:23','Paz seja contigo; não tenhas medo, não morrerás.','Gideão percebe que viu o anjo do SENHOR','*altar',1],
+ ['trezentos','jz 7:7','Com estes trezentos homens que lamberam a água vos salvarei','Deus escolhe o exército de Gideão','*rio',1],
+ ['senhor','jz 8:23','Não serei senhor sobre vós, nem meu filho vos dominará: o SENHOR será vosso Senhor.','O povo quer que Gideão governe','*coroa',1],
+ ['pecamos','jz 10:15','Pecamos; faze tu conosco como bem te parecer','O povo se arrepende','*rachadura',1],
+ ['ensine','jz 13:8','nos ensine o que havemos de fazer com o menino que há de nascer.','A oração de Manoá, pai de Sansão','*bebe',1],
+ ['enigma','jz 14:14','Do comedor saiu comida, E do forte saiu doçura.','O enigma de Sansão','*leao',1],
+ ['lembra','jz 16:28','lembra-te agora de mim, e esforça-me, te rogo, somente esta vez, ó Deus','A última oração de Sansão','*coluna',1],
+ ['semrei','jz 21:25','Nestes dias não havia rei em Israel; cada um fazia o que era correto diante de seus olhos.','O último versículo de Juízes','*rachadura'],
+ ['preparai','s1 7:3','preparai vosso coração ao SENHOR, e a somente ele servi','Samuel chama o povo de volta','samuel',1],
+ ['ebenezer','s1 7:12','e pôs-lhe por nome Ebenézer, dizendo: Até aqui nos ajudou o SENHOR.','A pedra que Samuel levantou','*pedra',1],
+ ['rogar','s1 12:23','longe seja de mim que peque eu contra o SENHOR cessando de rogar por vós','Samuel fala ao povo, já velho','samuel',1]]},
+rei:{t:'Os Reis de Israel',s:'1 Samuel a 2 Reis, Salmos e Provérbios',E:[['menino','s1 1:27','Por este menino orava, e o SENHOR me deu o que lhe pedi.','Ana apresenta o filho ao sacerdote Eli','ana'],
+ ['santo','s1 2:2','Não há santo como o SENHOR: Porque não há ninguém além de ti','A oração de Ana','ana',1],
+ ['fala','s1 3:10','Fala, que o teu servo está ouvindo.','A resposta do jovem Samuel','samuel',1],
+ ['obedecer','s1 15:22','Certamente o obedecer é melhor que os sacrifícios','Samuel repreende o rei Saul','saul',1],
+ ['coracao','s1 16:7','o homem olha o que está diante de seus olhos, mas o SENHOR olha o coração.','Samuel procura o novo rei','*azeite',1],
+ ['guerra','s1 17:47','do SENHOR é a guerra, e ele vos entregará em nossas mãos.','Davi diante de Golias','davi',1],
+ ['jonatas','s1 18:1','a alma de Jônatas se apegou à de Davi, e Jônatas o amou como à sua alma.','O começo de uma grande amizade','*flecha',1],
+ ['saltava','s2 6:14','E Davi saltava com toda sua força diante do SENHOR','A arca chega à cidade de Davi','*arcaal',1],
+ ['rocha','s2 22:2','O SENHOR é minha rocha, e minha fortaleza, e meu libertador','O cântico de Davi, livre dos inimigos','davi',1],
+ ['entendimento','r1 3:9','Dá, pois, a teu servo um coração com entendimento para julgar ao teu povo','O pedido de Salomão a Deus','salomao',1],
+ ['pensamentos','r1 18:21','Até quando hesitareis vós entre dois pensamentos?','Elias fala ao povo, no monte Carmelo','elias',1],
+ ['suave','r1 19:12','E depois do fogo uma voz agradável e suave.','Elias no monte Horebe','elias',1],
+ ['conosco','r2 6:16','Não tenhas medo: porque mais são os que estão conosco do que os que estão com eles.','Eliseu acalma o seu ajudante','eliseu',1],
+ ['pastor','sl 23:1','O SENHOR é meu pastor, nada me faltará.','O começo do salmo mais conhecido','*ovelha',1],
+ ['vale','sl 23:4','Ainda que eu venha a andar pelo vale da sombra da morte, não temerei mal algum','Davi fala do caminho mais escuro','*vara',1],
+ ['temerei','sl 27:1','O SENHOR é minha luz e minha salvação; a quem temerei?','Um salmo de Davi sobre o medo','*luz',1],
+ ['entrega','sl 37:5','Entrega o teu caminho ao SENHOR; confia nele, e ele agirá','Um conselho de Davi','*caminho'],
+ ['puro','sl 51:10','Cria em mim um coração puro, ó Deus; e renova um espírito firme em meu interior.','A oração de Davi arrependido','davi'],
+ ['beneficios','sl 103:2','Louva ao SENHOR, ó minha alma; e não te esqueças de nenhum dos benefícios dele','Davi fala à própria alma','*harpa'],
+ ['confia','pv 3:5','Confia no SENHOR com todo o teu coração','Um conselho de pai para filho','*mao',1],
+ ['resposta','pv 15:1','A resposta suave desvia o furor, mas a palavra pesada faz a ira aumentar.','Um provérbio sobre as palavras','*fala'],
+ ['passos','pv 16:9','O coração do homem planeja seu caminho, mas é o SENHOR que dirige seus passos.','Um provérbio sobre os nossos planos','*caminho'],
+ ['torre','pv 18:10','O nome do SENHOR é uma torre forte; o justo correrá até ele, e ficará seguro.','Um provérbio sobre segurança','*muro'],
+ ['instrui','pv 22:6','Instrui ao menino em seu caminho, e até quando envelhecer, não se desviará dele.','Um provérbio para quem cria filhos','*broto']]},
+div:{t:'O reino dividido',s:'1 e 2 Reis, 2 Crônicas',E:[['achado','c2 15:2','o SENHOR é convosco, se vós fordes com ele','O profeta Azarias fala ao rei Asa','*rolo',1],
+ ['tribulacao','c2 15:4','Mas quando em sua tribulação se converteram ao SENHOR Deus de Israel, e lhe buscaram, ele foi achado deles.','Azarias lembra o passado do povo','*tempestade'],
+ ['esforcai','c2 15:7','Esforçai-vos, porém, vós, e não desfaleçam vossas mãos; que recompensa há para vossa obra.','Uma palavra de ânimo ao rei Asa','*tijolo'],
+ ['apoiamos','c2 14:11','Ajuda-nos, ó SENHOR Deus nosso, porque em ti nos apoiamos','A oração do rei Asa antes da batalha','*escudo',1],
+ ['asa','r1 15:14','o coração de Asa foi completo com o SENHOR durante toda a sua vida.','O que a Bíblia diz do rei Asa','*coroa',1],
+ ['olhos','c2 16:9','os olhos do SENHOR contemplam toda a terra, para corroborar aos que têm coração íntegro com ele.','Hanani fala ao rei Asa','*sol',1],
+ ['direi','r1 22:14','Vive o SENHOR, que o que o SENHOR me falar, isso direi.','O profeta Micaías não aceita mentir ao rei','*fala',1],
+ ['nabote','r1 21:3','Guarde-me o SENHOR de que eu te dê a ti a propriedade de meus pais.','Nabote não vende a vinha ao rei Acabe','*uva',1],
+ ['temor','c2 20:3','Então ele teve temor; e pôs Josafá seu rosto para consultar ao SENHOR','Um grande exército vem contra Judá','*espada',1],
+ ['voltamos','c2 20:12','não sabemos o que devemos fazer, mas a ti voltamos nossos olhos.','A oração do rei Josafá','*mao',1],
+ ['guerra','c2 20:15','não é vossa a guerra, mas sim de Deus.','Jaaziel anima o rei e o povo','*escudo',1],
+ ['crede','c2 20:20','Crede no SENHOR vosso Deus, e sereis seguros; crede em seus profetas, e sereis prosperados.','Josafá fala ao povo, na manhã da batalha','*muro',1],
+ ['glorificai','c2 20:21','Glorificai ao SENHOR, porque sua misericórdia é para sempre.','Os cantores saem com o exército','*nota',1],
+ ['viva','r2 11:12','e batendo as mãos disseram: Viva o rei!','Joás é coroado ainda menino','*coroa',1],
+ ['livrara','r2 17:39','Mas temei ao SENHOR vosso Deus, e ele vos livrará da mão de todos vossos inimigos.','O aviso que o reino do norte não ouviu','*rachadura'],
+ ['esperanca','r2 18:5','No SENHOR Deus de Israel pôs sua esperança','O que a Bíblia diz do rei Ezequias','*coroa',1],
+ ['soeu','r2 19:19','para que saibam todos os reinos da terra que só tu, SENHOR, és Deus.','Ezequias ora com a carta do inimigo','*carta',1],
+ ['lagrimas','r2 20:5','Eu ouvi tua oração, e vi tuas lágrimas: eis que eu te saro','Deus responde a Ezequias, que está doente','*cama',1],
+ ['batalhas','c2 32:8','conosco está o SENHOR nosso Deus para ajudar-nos, e lutar nossas batalhas.','Ezequias encoraja o povo contra a Assíria','*muro',1],
+ ['clemente','c2 30:9','o SENHOR vosso Deus é clemente e misericordioso, e não desviará de vós seu rosto','O convite de Ezequias para a Páscoa','*carta',1],
+ ['manasses','c2 33:13','E havendo a ele orado, foi atendido; pois que ouviu sua oração','O rei Manassés, preso, se humilha','*corrente',1],
+ ['livro','r2 22:8','Achei o livro da lei na casa do SENHOR.','O que o sumo sacerdote conta, no reinado de Josias','*rolo',1],
+ ['rasgou','r2 22:11','E quando o rei ouviu as palavras do livro da lei, rasgou suas roupas.','Josias ouve a leitura do livro achado','*rolo'],
+ ['josias','r2 22:2','andou em todo o caminho de Davi seu pai, sem desviar-se à direita nem à esquerda.','O que a Bíblia diz do rei Josias','*caminho',1]]},
+ter:{t:'Reis de outras terras',s:'De Êxodo a Mateus',E:[['novorei','ex 1:8','Levantou-se, entretanto, um novo rei sobre o Egito, que não conhecia José.','O que mudou para os israelitas no Egito','*tijolo'],
+ ['quem','ex 5:2','Quem é o SENHOR, para que eu ouça sua voz e deixe ir a Israel?','A resposta de Faraó a Moisés','*coroa',1],
+ ['pequei','ex 9:27','Pequei esta vez: o SENHOR é justo, e eu e meu povo ímpios.','Faraó, na praga do granizo','*tempestade',1],
+ ['amaldicoarei','nm 23:8','Por que amaldiçoarei eu ao que Deus não amaldiçoou?','Balaão responde a Balaque, rei de Moabe','*jumento',1],
+ ['tendas','nm 24:5','Quão belas são tuas tendas, ó Jacó, Tuas habitações, ó Israel!','Balaão olha para o acampamento de Israel','*tenda'],
+ ['hirao','r1 5:7','Bendito seja hoje o SENHOR, que deu filho sábio a Davi','Hirão, rei de Tiro, fala de Salomão','*tronco',1],
+ ['saba','r1 10:1','E ouvindo a rainha de Sabá a fama de Salomão no nome do SENHOR, veio a provar-lhe com perguntas.','Uma rainha visita Jerusalém','*camelo'],
+ ['metade','r1 10:7','nem ainda a metade foi o que se me disse','O espanto da rainha de Sabá','*moeda',1],
+ ['conheco','r2 5:15','agora conheço que não há Deus em toda a terra, a não ser em Israel.','Naamã, general da Síria, depois de curado','*rio',1],
+ ['ciro','ed 1:2','O SENHOR, Deus dos céus, me deu todos os reinos da terra','O decreto de Ciro, rei da Pérsia','*rolo',1],
+ ['pedes','ne 2:4','E o rei me disse: O que pedes? Então orei ao Deus dos céus','Neemias diante do rei Artaxerxes','*taca'],
+ ['ester','et 5:3','O que tens, rainha Ester? E qual é a tua petição?','O rei Assuero recebe Ester','*cetro',1],
+ ['sono','et 6:1','Naquela noite o rei perdeu o sono.','O rei Assuero manda trazer o livro das crônicas','*lua',1],
+ ['honrar','et 6:11','Assim se fará ao homem a quem o rei deseja honrar!','Hamã leva Mardoqueu pelas ruas','*cavalo',1],
+ ['deuses','dn 2:47','Certamente vosso Deus é o Deus dos deuses, o Senhor dos reis','Nabucodonosor, quando Daniel explica o sonho','*estatua',1],
+ ['quatro','dn 3:25','Eis que vejo quatro homens soltos andando no meio do fogo','Nabucodonosor olha para a fornalha','*fogo',1],
+ ['eterno','dn 4:3','O reino dele é um reino eterno, e seu domínio de geração em geração.','Nabucodonosor fala de Deus','*coroa',1],
+ ['arrogancia','dn 4:37','ele pode humilhar aos que andam com arrogância.','O que Nabucodonosor aprendeu','*arvore',1],
+ ['balanca','dn 5:27','Pesado foste na balança, e foste achado em falta.','A escrita na parede do rei Belsazar','*mao',1],
+ ['livre','dn 6:16','O teu Deus, a quem tu serves continuamente, ele te livre.','Dario fala a Daniel, na cova dos leões','daniel',1],
+ ['vivente','dn 6:26','ele é o Deus vivente, que permanece para sempre','O decreto do rei Dario','*leao',1],
+ ['ninive','jn 3:9','Quem sabe Deus mude de ideia e se arrependa, e se afaste do ardor de sua ira, para não perecermos?','O rei de Nínive pede que todos clamem a Deus','*saco'],
+ ['conduz','pv 21:1','o coração do rei na mão do SENHOR, ele o conduz para onde quer.','Um provérbio sobre os reis','*rio',1],
+ ['estrela','mt 2:2','vimos sua estrela no oriente, e viemos adorá-lo.','Os magos chegam a Jerusalém','*estrela',1]]},
+pro:{t:'Os profetas',s:'De Isaías a Malaquias',E:[['neve','is 1:18','ainda que vossos pecados sejam como a escarlate, eles ficarão brancos como a neve','Deus chama o povo para conversar','*nuvem',1],
+ ['envia','is 6:8','E quem irá por nós? Então eu disse: Eis-me aqui! Envia-me!','O chamado de Isaías','*fogo',1],
+ ['filho','is 9:6','Porque um menino nos nasceu, um filho nos foi dado','Isaías anuncia um rei','*bebe',1],
+ ['flores','is 40:8','A erva se seca, as flores caem; porém a palavra do nosso Deus continua firme para sempre.','O que nunca passa','*broto'],
+ ['aguias','is 40:31','Mas os que confiam no SENHOR renovarão as forças, subirão com asas como águias','Para quem está cansado','*asas',1],
+ ['naotemas','is 41:10','Não temas, porque eu estou contigo; não te assombres, porque eu sou teu Deus.','Deus fala a Israel','*mao',1],
+ ['nome','is 43:1','Não temas, porque eu te resgatei; chamei a ti por teu nome; tu és meu.','Deus fala a Jacó, o povo de Israel','*fala',1],
+ ['curados','is 53:5','o castigo que nos traz a paz estava sobre ele, e por suas feridas fomos curados.','Isaías fala do servo que sofre','*cruz',1],
+ ['ovelhas','is 53:6','Todos nós andávamos sem rumo como ovelhas; cada um se desviava por seu caminho','Isaías fala de todos nós','*ovelha',1],
+ ['pensamentos','is 55:8','Pois meus pensamentos não são vossos pensamentos, nem vossos caminhos são meus caminhos, diz o SENHOR.','A diferença entre Deus e nós','*nuvem'],
+ ['barro','is 64:8','nós somos barro, e tu és nosso oleiro; e todos nós somos obra de tuas mãos.','Uma oração do povo','*vaso',1],
+ ['ventre','jr 1:5','Antes que te formasse no ventre eu te conheci','O chamado de Jeremias','*bebe',1],
+ ['futuro','jr 29:11','pensamentos de paz, e não de mal, para vos dar um futuro com esperança.','A carta aos que foram levados para a Babilônia','*carta',1],
+ ['amor','jr 31:3','Com amor eterno eu tenho te amado; por isso com bondade te sustento.','Deus fala ao seu povo, em Jeremias','*pena',1],
+ ['clama','jr 33:3','Clama a mim, e eu te responderei; e te direi coisas grandes e difíceis que tu não conheces.','Jeremias está preso no pátio da guarda','*grade'],
+ ['manha','lm 3:23','Elas são novas a cada manhã; grande é a tua fidelidade.','Depois da destruição de Jerusalém','*sol'],
+ ['novo','ez 36:26','E vos darei um novo coração, e porei um novo espírito dentro de vós','Uma promessa em Ezequiel','*pedra',1],
+ ['ossos','ez 37:4','Ossos secos, ouvi a palavra do SENHOR.','Ezequiel no vale','*osso',1],
+ ['rasgai','jl 2:13','Rasgai vosso coração, e não vossas vestes.','Joel chama o povo ao arrependimento','*saco',1],
+ ['visoes','jl 2:28','vossos velhos terão sonhos, e vossos jovens terão visões.','Uma promessa em Joel','*asas',1],
+ ['ribeiro','am 5:24','corra o juízo como as águas, e a justiça como um ribeiro impetuoso.','O que Deus quer, em Amós','*rio',1],
+ ['justo','mq 6:8','fazer o que é justo, amar a bondade, e andar humildemente com teu Deus?','O que Deus pede, em Miqueias','*caminho',1],
+ ['fortaleza','na 1:7','O SENHOR é bom, é fortaleza no dia da angústia; ele conhece os que nele confiam.','Uma palavra de Naum','*muro'],
+ ['fe','hc 2:4','Eis que o soberbo não tem a alma correta em si; mas o justo viverá por sua fé.','Deus responde a Habacuque','*rolo'],
+ ['alegrarei','hc 3:18','Mesmo assim eu me alegrarei no SENHOR, terei prazer no Deus de minha salvação.','Habacuque, mesmo sem colheita','*uva'],
+ ['violencia','zc 4:6','nem por violência, mas sim por meu espírito, diz o SENHOR dos exércitos.','Uma palavra a Zorobabel','*candelabro',1],
+ ['humilde','zc 9:9','eis que teu rei virá a ti, justo e salvador, humilde, e montado sobre um asno','Zacarias anuncia um rei','*jumento',1],
+ ['voltai','ml 3:7','Voltai-vos a mim, e eu me voltarei a vós, diz o SENHOR dos exércitos.','Um convite em Malaquias','*caminho',1]]},
+fe:{t:'Provas de Fé',s:'De Rute a Jonas',E:[['povo','rt 1:16','Teu povo será meu povo, e teu Deus meu Deus.','Rute decide ficar com Noemi','rute',1],
+ ['fores','rt 1:16','aonde quer que tu fores, irei eu; e onde quer que viveres, viverei.','Rute responde a Noemi','rute',1],
+ ['parente','rt 4:14','Louvado seja o SENHOR, que fez que não te faltasse hoje parente','As mulheres falam a Noemi','noemi',1],
+ ['deu','jb 1:21','O SENHOR deu, e o SENHOR tomou; bendito seja o nome do SENHOR.','Jó, depois de perder tudo','jo',1],
+ ['redentor','jb 19:25','Pois eu sei que meu Redentor vive, e ao fim se levantará sobre a terra','Jó, doente, responde aos amigos','jo'],
+ ['ouro','jb 23:10','Porém ele conhece meu caminho: Provar-me-á, e sairei como ouro.','Jó fala da provação','*fogo'],
+ ['sopro','jb 33:4','O Espírito de Deus me fez, e o sopro do Todo-Poderoso me deu vida.','Eliú fala com Jó','*nuvem'],
+ ['podes','jb 42:2','Eu sei que tudo podes, e nenhum de teus pensamentos pode ser impedido.','Jó responde a Deus','jo'],
+ ['veem','jb 42:5','Com os ouvidos eu ouvira falar de ti; mas agora meus olhos te veem.','O que mudou para Jó','jo'],
+ ['esdras','ed 7:10','Esdras tinha decidido em seu coração buscar a lei do SENHOR, e a praticar','O que a Bíblia diz de Esdras','*rolo',1],
+ ['jejuamos','ed 8:23','Assim jejuamos, e pedimos isto a nosso Deus; e ele atendeu a nossas orações.','Esdras, antes da viagem a Jerusalém','*caminho'],
+ ['edificaremos','ne 2:20','nós, servos dele, nos levantaremos e edificaremos','Neemias responde a quem zomba da obra','*tijolo',1],
+ ['descer','ne 6:3','Eu faço uma grande obra, por isso não posso descer','Os inimigos chamam Neemias para um encontro','*muro',1],
+ ['alegria','ne 8:10','não vos entristeçais, porque a alegria do SENHOR é vossa força.','O povo chora ao ouvir a Lei','*rolo',1],
+ ['tempo','et 4:14','quem sabe se foi para tempo como este que chegaste a ser rainha?','Mardoqueu manda dizer a Ester','ester',1],
+ ['perecer','et 4:16','virei ao rei, ainda que não seja segundo a lei; e se eu perecer, perecerei.','Ester decide falar com o rei','ester',1],
+ ['contaminar','dn 1:8','E Daniel propôs em seu coração de não se contaminar','Daniel na corte da Babilônia','daniel',1],
+ ['fornalha','dn 3:17','nosso Deus a quem servimos pode nos livrar da fornalha de fogo ardente','Três amigos de Daniel respondem ao rei','*fogo',1],
+ ['senao','dn 3:18','E se não, sabe tu, ó rei, que não serviremos a teus deuses, nem adoraremos a estátua que ergueste.','A coragem de Sadraque, Mesaque e Abednego','*estatua'],
+ ['leoes','dn 6:22','Meu Deus enviou seu anjo, que fechou a boca dos leões','Daniel responde ao rei, na cova','daniel',1],
+ ['hebreu','jn 1:9','Sou hebreu, e temo ao SENHOR, o Deus dos céus, que fez o mar e a terra.','Jonas responde aos marinheiros','*navio',1],
+ ['ventre','jn 1:17','Jonas esteve três dias e três noites no ventre do peixe.','Depois que lançaram Jonas ao mar','*peixe',1],
+ ['angustia','jn 2:2','Clamei da minha angústia ao SENHOR, e ele me respondeu','Jonas ora dentro do peixe','jonas',1],
+ ['lembrei','jn 2:7','Quando minha alma desfalecia em mim, eu me lembrei do SENHOR','A oração de Jonas continua','jonas',1]]},
+jes:{t:'Perto de Jesus',s:'Evangelhos',E:[['palavra','jo 1:1','No princípio era a Palavra, e a Palavra estava junto de Deus, e a Palavra era Deus.','O começo do Evangelho de João','*luz'],
+ ['emanuel','mt 1:23','chamarão seu nome Emanuel, que traduzido é: Deus conosco.','Mateus lembra uma profecia','*bebe',1],
+ ['impossivel','lc 1:37','Pois para Deus nada será impossível.','O anjo fala com Maria','maria'],
+ ['serva','lc 1:38','Eis aqui a serva do Senhor; cumpra-se em mim conforme a tua palavra.','A resposta de Maria ao anjo','maria',1],
+ ['engrandece','lc 1:46-47','A minha alma engrandece ao Senhor, e o meu espírito se alegra em Deus meu Salvador.','O cântico de Maria','maria',1],
+ ['salvador','lc 2:11','na cidade de Davi vos nasceu o Salvador, que é Cristo, o Senhor.','O anjo fala aos pastores','*ovelha',1],
+ ['cordeiro','jo 1:29','Eis o Cordeiro de Deus, que tira o pecado do mundo.','João Batista vê Jesus chegar','joaobatista',1],
+ ['crescer','jo 3:30','A ele convém crescer, porém a mim diminuir.','João Batista fala de Jesus','joaobatista'],
+ ['agrado','mt 3:17','Este é o meu Filho amado, em quem me agrado.','A voz no batismo de Jesus','*nuvem',1],
+ ['pao','mt 4:4','Não só de pão viverá o ser humano, mas de toda palavra que sai da boca de Deus.','Jesus responde ao tentador','*pao',1],
+ ['limpos','mt 5:8','Benditos são os limpos de coração, porque eles verão a Deus.','Uma das bem-aventuranças','*monte'],
+ ['cidade','mt 5:14','Vós sois a luz do mundo; não se pode esconder uma cidade fundada sobre o monte','Jesus fala aos discípulos, no monte','*candelabro'],
+ ['reino','mt 6:33','Mas buscai primeiramente o Reino de Deus e a sua justiça, e todas estas coisas vos serão acrescentadas.','Jesus fala das preocupações','*coroa'],
+ ['pedi','mt 7:7','Pedi, e vos será dado; buscai, e achareis; batei, e vos será aberto','Jesus ensina sobre a oração','*porta'],
+ ['vinde','mt 11:28','Vinde a mim todos vós que estais cansados e sobrecarregados, e eu vos farei descansar.','Um convite de Jesus','*jugo'],
+ ['criancas','mt 19:14','Deixai as crianças, e não as impeçais de vir a mim','Os discípulos repreendem quem traz crianças','*mao',1],
+ ['segue','mt 9:9','Segue-me. Então este se levantou e o seguiu.','O chamado de Mateus','mateus',1],
+ ['servir','mc 10:45','não veio o Filho do homem para ser servido, mas para servir','Jesus explica por que veio','*bacia',1],
+ ['mundo','jo 3:16','Deus amou ao mundo de tal maneira, que deu o seu Filho unigênito','Jesus fala com Nicodemos','*cruz',1],
+ ['crer','jo 3:16','para que todo aquele que nele crê não pereça, mas tenha a vida eterna.','A conversa com Nicodemos, à noite','*lua',1],
+ ['verdade','jo 8:32','E conhecereis a verdade, e a verdade vos libertará.','Jesus fala aos que creram nele','*corrente'],
+ ['pastor','jo 10:11','Eu sou o bom Pastor; o bom Pastor dá sua vida pelas ovelhas.','Jesus fala de si mesmo','*ovelha'],
+ ['viver','jo 11:25','Eu sou a ressurreição, e a vida; quem crê em mim, ainda que esteja morto, viverá.','Jesus fala com Marta','marta',1],
+ ['parte','lc 10:42','Maria escolheu a parte boa, a qual não lhe será tirada.','Jesus responde a Marta','marta',1],
+ ['buscar','lc 19:10','Porque o Filho do homem veio para buscar, e para salvar o que tinha se perdido.','Jesus na casa de Zaqueu','*arvore'],
+ ['perdoa','lc 23:34','Pai, perdoa-lhes, porque não sabem o que fazem.','Jesus na cruz','*cruz',1],
+ ['paraiso','lc 23:43','Em verdade te digo, hoje estarás comigo no paraíso.','Jesus fala ao homem crucificado ao lado','*sol',1],
+ ['ressuscitou','lc 24:6','Ele não está aqui, mas já ressuscitou.','O anúncio às mulheres, no túmulo','*tumulo',1]]},
+doz:{t:'Os doze',s:'Evangelhos, cartas e Apocalipse',E:[['pescadores','mt 4:19','Vinde após mim, e eu vos farei pescadores de gente.','Jesus chama Pedro e André','*rede',1],
+ ['rede','lc 5:5','trabalhamos toda a noite, mas nada pegamos; mas pela tua palavra lançarei a rede.','Simão Pedro responde a Jesus','pedro',1],
+ ['graca','mt 10:8','recebestes de graça, dai de graça.','Jesus envia os doze','*moeda',1],
+ ['pardais','mt 10:31','Assim, não tenhais medo; mais valeis vós que muitos pardais.','Jesus anima os doze','*asas'],
+ ['coragem','mt 14:27','Tende coragem! Sou eu, não tenhais medo.','Jesus anda sobre o mar','*tempestade',1],
+ ['cristo','mt 16:16','Tu és o Cristo, o Filho do Deus vivo!','A resposta de Pedro a Jesus','pedro',1],
+ ['cruz','mt 16:24','Se alguém quiser vir após mim, negue-se a si mesmo, tome sobre si a sua cruz, e siga-me.','Jesus explica o que é segui-lo','*cruz',1],
+ ['reunidos','mt 18:20','Pois onde dois ou três estiverem reunidos em meu nome, ali eu estou no meio deles.','Jesus fala de quem ora junto','*casa'],
+ ['ultimo','mc 9:35','Se alguém quiser ser o primeiro, seja o último de todos, e servo de todos.','Os discípulos discutiam quem era o maior','*bacia',1],
+ ['acrescenta','lc 17:5','E os apóstolos disseram ao Senhor: Acrescenta-nos fé.','Um pedido dos apóstolos','*broto'],
+ ['iremos','jo 6:68','Senhor, a quem iremos? Tu tens as palavras da vida eterna','Pedro, quando muitos vão embora','pedro',1],
+ ['ameis','jo 13:34','que vos ameis uns aos outros; tal como eu vos amei','O novo mandamento','*mesa',1],
+ ['perturbe','jo 14:1','Não se perturbe vosso coração; credes em Deus, crede também em mim.','Jesus consola os discípulos','joao'],
+ ['caminho','jo 14:6','Eu sou o caminho, e a verdade, e a vida.','Jesus responde a Tomé','*caminho',1],
+ ['deixo','jo 14:27','A paz vos deixo, minha paz vos dou','Jesus se despede dos discípulos','*taca',1],
+ ['videira','jo 15:5','quem está em mim, e eu nele, esse dá muito fruto; porque sem mim nada podeis fazer.','Jesus se compara a uma videira','*uva',1],
+ ['amigos','jo 15:13','Ninguém tem maior amor que este: que alguém ponha sua vida por seus amigos.','Jesus fala do maior amor','*mao'],
+ ['venci','jo 16:33','no mundo tereis aflição; mas tende bom ânimo; eu venci o mundo.','Jesus prepara os discípulos','*escudo',1],
+ ['vigiai','mt 26:41','Vigiai e orai, para que não entreis em tentação.','Jesus fala a Pedro, no Getsêmani','*arvore',1],
+ ['tome','jo 20:28','E respondeu Tomé e disse-lhe: Senhor meu, e Deus meu!','Tomé diante de Jesus ressuscitado','*mao'],
+ ['ide','mc 16:15','Ide por todo o mundo, pregai o Evangelho a toda criatura.','A missão dada aos discípulos','*navio',1],
+ ['dias','mt 28:20','E eis que eu estou convosco todos os dias, até o fim dos tempos.','A promessa no fim de Mateus','*monte',1],
+ ['ansiedade','p1 5:7','lançando sobre ele toda a vossa ansiedade; porque ele tem cuidado de vós.','Uma carta de Pedro','pedro'],
+ ['confessar','j1 1:9','Se confessarmos nossos pecados, ele é fiel e justo para nos perdoar os pecados e nos purificar de toda injustiça.','João escreve sobre o perdão','*carta'],
+ ['deusamor','j1 4:8','Aquele que não ama não conhece a Deus, porque Deus é amor.','João escreve sobre o amor','joao'],
+ ['primeiro','j1 4:19','Nós o amamos, porque ele nos amou primeiro.','Por que amamos, na carta de João','joao'],
+ ['bato','ap 3:20','Eis que eu estou à porta, e bato','Jesus fala à igreja de Laodiceia','*porta',1],
+ ['novas','ap 21:5','Eis que eu faço novas todas as coisas.','A voz que vem do trono, no Apocalipse','*estrela',1]]},
+igr:{t:'A Igreja Primitiva',s:'Atos, Hebreus e Tiago',E:[['poder','at 1:8','vós recebereis poder do Espírito Santo, que virá sobre vós','Jesus, antes de subir ao céu','*nuvem',1],
+ ['linguas','at 2:4','E eles foram todos cheios do Espírito Santo, e começaram a falar em outras línguas','O dia de Pentecostes','*fogo',1],
+ ['salvo','at 2:21','todo aquele que chamar ao nome do Senhor será salvo.','Pedro prega em Jerusalém','pedro',1],
+ ['comunhao','at 2:42','E eles perseveravam na doutrina dos apóstolos, na comunhão, no partir do pão, e nas orações.','Como vivia a primeira igreja','*pao'],
+ ['comum','at 2:44','E todos os que criam estavam juntos, e tinham todas as coisas em comum.','O que os primeiros cristãos faziam com os bens','*cesto'],
+ ['prata','at 3:6','Prata e ouro eu não tenho; mas o que eu tenho, isso eu te dou','Pedro fala ao homem que não andava','pedro',1],
+ ['saltando','at 3:8','entrou com eles no Templo, andando, e saltando, e louvando a Deus.','O homem curado na porta Formosa','*porta',1],
+ ['nenhum','at 4:12','E em nenhum outro há salvação; porque nenhum outro nome há abaixo do céu','Pedro responde às autoridades','pedro',1],
+ ['falar','at 4:20','Porque nós não podemos deixar de falar daquilo que temos visto e ouvido.','Pedro e João são proibidos de ensinar sobre Jesus','joao'],
+ ['obedecer','at 5:29','Maior obrigação é obedecer a Deus do que às pessoas.','Os apóstolos diante do conselho','*cetro',1],
+ ['culpes','at 7:60','Senhor, não os culpes por este pecado.','O perdão de Estêvão','estevao',1],
+ ['entendes','at 8:30','ouviu que ele estava lendo ao profeta Isaías, e disse: Tu entendes o que estás lendo?','Filipe alcança a carruagem','filipe',1],
+ ['saulo','at 9:4','ouviu uma voz lhe dizendo: Saulo, Saulo, por que me persegues?','No caminho de Damasco','paulo',1],
+ ['escamas','at 9:18','E logo lhe caíram como que escamas dos olhos, e imediatamente voltou a ver','Ananias visita Saulo','paulo',1],
+ ['acepcao','at 10:34','Reconheço que é verdade que Deus não faz acepção de pessoas.','Pedro na casa de Cornélio','pedro',1],
+ ['barnabe','at 11:24','Porque ele era um bom homem, e cheio do Espírito Santo, e de fé','O que a Bíblia diz de Barnabé','barnabe',1],
+ ['cristaos','at 11:26','em Antioquia os discípulos foram chamados pela primeira vez de cristãos.','Um nome novo','*casa',1],
+ ['prisao','at 12:5','Então Pedro era mantido na prisão; mas a igreja fazia fervorosa oração a Deus por ele.','A igreja ora por Pedro','*corrente'],
+ ['cre','at 16:31','Crê no Senhor Jesus Cristo, e serás salvo, tu e a tua casa.','A resposta ao carcereiro','*grade',1],
+ ['vivemos','at 17:28','Porque nele vivemos, e nos movemos, e somos','Paulo fala em Atenas','paulo',1],
+ ['trono','hb 4:16','acheguemo-nos com confiança ao trono da graça','Um convite em Hebreus','*coroa',1],
+ ['certeza','hb 11:1','Ora, a fé é a certeza das coisas que se esperam, e a prova das coisas que não se veem.','O que é a fé','*broto'],
+ ['ontem','hb 13:8','Jesus Cristo é o mesmo ontem, hoje, e eternamente.','O que não muda, em Hebreus','*luz'],
+ ['sabedoria','tg 1:5','Se algum de vós tem falta de sabedoria, peça a Deus','Um conselho de Tiago','*candelabro',1],
+ ['praticantes','tg 1:22','sede praticantes da palavra, e não somente ouvintes','Tiago fala de ouvir e fazer','*rolo',1],
+ ['resisti','tg 4:7','Sujeitai-vos, pois, a Deus; resisti ao diabo, e ele fugirá de vós.','Tiago fala da tentação','*escudo'],
+ ['aproximai','tg 4:8','Aproximai-vos de Deus, e ele se aproximará de vós.','Uma promessa em Tiago','*caminho',1],
+ ['justo','tg 5:16','A oração de um justo muito pode efetuar.','Tiago fala da oração','*mao',1]]},
+via:{t:'Viagens e cartas',s:'Atos e cartas de Paulo',E:[['separai','at 13:2','Separai-me a Barnabé e a Saulo, para a obra para a qual eu os tenho chamado.','A igreja de Antioquia ora e jejua','barnabe',1],
+ ['lidia','at 16:14','o coração da qual o Senhor abriu, para que prestasse atenção ao que Paulo dizia.','Lídia ouve a pregação','lidia',1],
+ ['cales','at 18:9','Não temas, mas fala, e não te cales.','O Senhor fala a Paulo, em Corinto','paulo',1],
+ ['dar','at 20:35','Mais bem-aventurado é dar do que receber.','Paulo lembra palavras de Jesus','*moeda',1],
+ ['animo','at 27:25','tende bom ânimo; porque eu creio em Deus que assim será','Paulo no navio, durante a tempestade','*navio',1],
+ ['envergonho','rm 1:16','Porque não me envergonho do Evangelho de Cristo, pois é o poder de Deus para a salvação','Paulo escreve aos romanos','*carta',1],
+ ['pecadores','rm 5:8','Mas Deus prova o seu amor por nós através de Cristo haver morrido por nós, quando ainda éramos pecadores.','A prova do amor de Deus','*cruz'],
+ ['contribuem','rm 8:28','todas as coisas juntamente contribuem para o bem daqueles que amam a Deus','Uma certeza no meio das lutas','*caminho',1],
+ ['contranos','rm 8:31','Se Deus é por nós, quem será contra nós?','Uma pergunta de Paulo','*escudo',1],
+ ['vencedores','rm 8:37','Mas em todas estas coisas somos mais que vencedores, por meio daquele que nos amou.','Paulo fala das dificuldades','*coroa'],
+ ['renovacao','rm 12:2','não vos conformeis com a presente era; mas transformai-vos pela renovação da vossa mentalidade','Como viver diferente','*asas',1],
+ ['perseverai','rm 12:12','Alegrai-vos na esperança. Sede pacientes na aflição. Perseverai na oração.','Três conselhos de Paulo','*nota'],
+ ['mal','rm 12:21','Não sejas vencido pelo mal, mas vence o mal com o bem.','Como responder ao mal','*espada'],
+ ['regou','co1 3:6','Eu plantei; Apolo regou; mas foi Deus quem deu o crescimento.','Paulo fala do trabalho na igreja','*broto'],
+ ['paciente','co1 13:4','O amor é paciente, é bondoso; o amor não é invejoso','O capítulo do amor','*vaso',1],
+ ['maior','co1 13:13','porém o maior destes é o amor.','O fim do capítulo do amor','*estrela',1],
+ ['novo','co2 5:17','as coisas velhas já passaram, eis que tudo se fez novo.','Para quem está em Cristo','*sol',1],
+ ['basta','co2 12:9','Minha graça te basta, porque meu poder se aperfeiçoa na fraqueza','A resposta do Senhor a Paulo','paulo',1],
+ ['vivendo','gl 2:20','Estou vivendo não mais eu, mas Cristo vive em mim','Paulo fala da vida nova','*cruz',1],
+ ['fruto','gl 5:22','Mas o fruto do Espírito é: amor, alegria, paz, paciência, benignidade, bondade, fidelidade','O que o Espírito produz','*uva'],
+ ['armadura','ef 6:11','Revesti-vos de toda a armadura de Deus, para que possais estar firmes contra as ciladas do diabo.','Paulo usa a figura de um soldado','*escudo'],
+ ['lucro','fp 1:21','Pois, para mim, o viver é Cristo, e o morrer é lucro.','Paulo escreve da prisão','*corrente'],
+ ['alvo','fp 3:14','prossigo para o alvo, ao prêmio do chamado de cima','Paulo fala como quem corre','*coroa',1],
+ ['ansiosos','fp 4:6','Não estejais ansiosos por coisa alguma; mas em tudo, por meio de orações e súplicas','O que fazer com a ansiedade','*mao',1],
+ ['posso','fp 4:13','Posso todas as coisas em Cristo que me fortalece.','Paulo fala de fartura e de necessidade','paulo'],
+ ['juventude','tm1 4:12','Ninguém despreze a tua juventude, mas sê exemplo aos crentes','Paulo escreve a um jovem','timoteo',1],
+ ['medo','tm2 1:7','Pois Deus não nos deu espírito de medo; mas sim de força, de amor, e de moderação.','Paulo encoraja Timóteo','timoteo'],
+ ['carreira','tm2 4:7','Lutei a boa luta, terminei a carreira, guardei a fé.','Paulo, perto do fim da vida','paulo']]}
+};
+/* v: pontos de cada versículo; cada erro tira 10. Fácil: lê o versículo antes e monta com 3 a 5 partes. Médio: até 11 peças. Difícil: até 16 peças, três delas a mais que não são do versículo, e sem a referência */
+const QT=5,MOD={f:{n:'Fácil',no:'no fácil',v:60,d:'Leia o versículo antes e monte com poucas partes.'},m:{n:'Médio',no:'no médio',v:80,d:'Peças menores e sem ler antes.'},d:{n:'Difícil',no:'no difícil',v:100,d:'Palavra por palavra, com três que não são do versículo.'}},ERRO=10,MAIS=3;
+const ver=(t,id)=>T[t].E.find(e=>e[0]===id),maxi=m=>m.v*QT;
+/* ---------- peças ---------- */
+/* palavras curtas que vão junto com a seguinte */
+const JU=new Set('a o as os um uma e é à ao às aos de do da dos das em no na nos nas num numa por pelo pela pelos pelas para com sem que se não nem me te lhe lhes vos seu sua seus suas meu minha meus minhas teu tua teus tuas vosso vossa vossos vossas nosso nossa nossos nossas este esta eu tu ele ela ó'.split(' '));
+const limpa=s=>s.replace(/^[“"(]+|[.,;:!?”")]+$/g,''),para=s=>/[.,;:!?”]$/.test(s),chave=s=>limpa(s).toLowerCase();
+const junta=W=>{const o=[];let c=[];W.forEach((w,i)=>{c.push(w);if(!JU.has(chave(w))||para(w)||c.length>2||i===W.length-1){o.push(c.join(' '));c=[]}});return o};
+/* junta as vizinhas menores até caber em n; nunca por cima de uma vírgula ou ponto, se houver outro jeito */
+const cabe=(p,n)=>{p=[...p];while(p.length>n){let m=-1,v=1e9;for(let i=0;i<p.length-1;i++){const x=p[i].length+p[i+1].length+(para(p[i])?40:0);if(x<v){v=x;m=i}}p.splice(m,2,p[m]+' '+p[m+1])}return p};
+/* fácil: de 3 a 5 partes de tamanho parecido, cortadas de preferência na vírgula e no ponto */
+function partes(W){const p=junta(W),n=Math.min(p.length,Math.max(3,Math.min(5,Math.round(W.length/3.6)))),me=W.join(' ').length/n,G=new Map();
+  const q=(i,k)=>{if(k===0)return i===p.length?[0,[]]:[1e9,[]];if(i>=p.length)return [1e9,[]];const c=i*9+k;if(G.has(c))return G.get(c);let b=[1e9,[]];for(let j=i+1;j<=p.length-k+1;j++){const s=p.slice(i,j).join(' '),r=q(j,k-1),x=Math.pow((s.length-me)/me,2)+(j<p.length&&!para(p[j-1])?.35:0)+r[0];if(x<b[0])b=[x,[s,...r[1]]]}G.set(c,b);return b};return q(0,n)[1]}
+function pecas(t,id,m){const W=ver(t,id)[2].split(' ');if(m==='f')return partes(W);if(m==='d')return cabe(W,16);const p=junta(W);return cabe(p.length<6?W:p,11)}
+/* palavras de outros versículos do tema, para o difícil */
+function falsas(t,id){const tem_=new Set(ver(t,id)[2].split(' ').map(chave)),o=new Set();for(const e of mis(T[t].E)){for(const w of mis(e[2].split(' '))){const l=limpa(w);if(l.length>2&&(l===l.toLowerCase()||l==='Deus'||l==='SENHOR')&&!JU.has(l)&&!tem_.has(l.toLowerCase())){o.add(l);break}}if(o.size===MAIS)break}return [...o]}
+/* ---------- progresso ---------- */
+/* R, a partida: t tema, m modo, L versículos, i o da vez, b peças na mesa (número, ou a palavra a mais), u peças já usadas, x fechadas até o próximo acerto, f quantas no lugar, er erros, li já leu, ok montado, res resultados */
+const Q=abreJogo('ver',MOD);let R=Q.r;const salva=()=>{Q.r=R;gravaJogo('ver',Q)};
+const num=a=>Array.isArray(a)&&a.every(x=>Number.isInteger(x));
+if(R&&!(T[R.t]&&MOD[R.m]&&Array.isArray(R.L)&&R.L.length===QT&&R.L.every(x=>ver(R.t,x))&&R.i>=0&&R.i<QT&&Array.isArray(R.b)&&num(R.u)&&num(R.x)&&Array.isArray(R.res)&&R.b.filter(x=>typeof x==='number').length===pecas(R.t,R.L[R.i],R.m).length&&R.u.length===R.f))R=Q.r=null;
+const tem=(t,id)=>Q.des.includes(t+'-'+id),quant=t=>T[t].E.filter(e=>tem(t,e[0])).length,vale=()=>Math.max(0,MOD[R.m].v-ERRO*R.er);
+/* ---------- início ---------- */
+function inicio(){tela('i');const c=(t,s)=>`<span class="pc" style="${s}">${t}</span>`;
+  $('t-i').innerHTML=`<div class="m"><div class="tt"><small>Connect Play</small><h1>Versículo embaralhado</h1></div><div class="arte" aria-hidden="true"><div class="fl">O SENHOR é meu<u></u></div>${c('nada me','left:6px;top:107px;transform:rotate(-5deg)')}${c('pastor,','left:124px;top:96px;transform:rotate(3deg)')}${c('faltará.','right:4px;top:112px;transform:rotate(-2deg)')}</div><p class="sb">As palavras saíram do lugar. Toque nelas na ordem da Bíblia.</p>${R?`<button type="button" class="b h" data-cont>Continuar a partida ${seta}</button>`:''}
+  ${modosH(MOD)}${temasH(T,Q,MOD,k=>[quant(k),T[k].E.length],'Ver os versículos de','montados')}
+  <section class="cj"><h2>Como jogar</h2><ol><li><b>Escolha a dificuldade e o tema.</b> São cinco versículos por partida.</li><li><b>Toque nas peças, na ordem.</b> A certa vai para o papel. Cada erro tira ${ERRO} pontos.</li><li><b>Guarde o versículo.</b> Os que você montar ficam na lista do tema, para reler e abrir o capítulo.</li><li><b>Monte versículos novos.</b> Cada um soma 10 pontos ao seu nível, uma vez só.</li></ol></section>
+  <p class="fo">Os pontos dos jogos não entram no XP da leitura. Os textos são da Bíblia Livre, às vezes só um trecho do versículo. Em outra tradução, a ordem das palavras pode mudar.</p></div>`;modoV(MOD,Q.m,maxi(MOD[Q.m]))}
+/* ---------- partida ---------- */
+function nova(t){const E=T[t].E;R={t,m:Q.m,L:mis(E).sort((a,b)=>tem(t,a[0])-tem(t,b[0])).slice(0,QT).map(e=>e[0]),i:0,res:[]};R.L=mis(R.L);mesa();partida()}
+/* peças do versículo da vez, fora da ordem */
+function mesa(){const p=pecas(R.t,R.L[R.i],R.m),I=p.map((_,i)=>i);let b;do b=mis(R.m==='d'?[...I,...falsas(R.t,R.L[R.i])]:I);while(p.length>1&&chave(p[b.find(x=>typeof x==='number')])===chave(p[0])&&typeof b[0]==='number');Object.assign(R,{b,u:[],x:[],f:0,er:0,li:R.m==='f'?0:1,ok:0});salva()}
+function partida(){tela('j');const e=ver(R.t,R.L[R.i]);$('j-i').innerHTML=ret(e[4],R.t);$('j-c').textContent=e[3];topoH(R.i,QT,MOD[R.m].n,R.res);papelV();pecasV();
+  avisa(R.ok?'':!R.li?'Leia com calma. Depois, embaralhe.':R.er*ERRO>=MOD[R.m].v?ACABOU:R.f?'Continue de onde parou.':R.m==='d'?'Três peças não são deste versículo.':'Qual parte vem primeiro?');$('t-j').scrollTop=0}
+const ACABOU='Os pontos deste acabaram. Siga a peça que brilha.';
+function avisa(t,c){const m=$('j-m');m.className='ms'+(c?' '+c:'');m.innerHTML=t?`<span>${t}</span>`:''}
+/* o papel: inteiro antes de embaralhar e no fim; no meio, o que já está no lugar e a marca da próxima */
+function papelV(novo){const e=ver(R.t,R.L[R.i]),p=pecas(R.t,R.L[R.i],R.m),ch=!R.li||R.ok;$('j-a').classList.toggle('ok',!!R.ok);$('j-q').innerHTML=ch?e[2]:p.slice(0,R.f).map((x,i)=>`<span class="w${novo&&i===R.f-1?' nv':''}">${x}</span>`).join(' ')+(R.f?' ':'')+'<u></u>';
+  $('j-r').textContent=R.m==='d'&&!R.ok?'':rf(e[1]).t+(e[5]?', trecho':'');$('j-v').textContent=(R.ok?R.res[R.res.length-1].pt:vale())+' pts';const s=$('j-s');s.scrollTop=R.ok||!R.li?0:s.scrollHeight}
+const nome=x=>{const s=pecas(R.t,R.L[R.i],R.m)[x];return R.m==='f'?s:limpa(s)};
+function pecasV(){const b=$('j-b');if(!R.li){b.innerHTML=`<button type="button" class="b h" data-emb>Embaralhar</button>`;return}
+  if(R.ok){const e=ver(R.t,R.L[R.i]),r=rf(e[1]);b.innerHTML=`<button type="button" class="b h" data-prox>${R.i<QT-1?'Próximo versículo':'Ver o resultado'} ${seta}</button><button type="button" class="b g" data-r="${r.b},${r.c}">Ler ${r.a}</button>`;return}
+  const p=pecas(R.t,R.L[R.i],R.m),z=vale()===0;b.innerHTML=R.b.map((x,i)=>{const us=R.u.includes(i),fe=R.x.includes(i),n=typeof x==='number';return `<button type="button" class="pc${us?' us':''}${fe&&!n?' ex':''}${z&&n&&!us&&!fe&&chave(p[x])===chave(p[R.f])?' di':''}" data-p="${i}"${us||fe?' disabled':''}>${n?nome(x):x}</button>`}).join('')}
+function toca(i,tecla){if(R.ok||!R.li||R.u.includes(i)||R.x.includes(i))return;const p=pecas(R.t,R.L[R.i],R.m),x=R.b[i],n=typeof x==='number',b=document.querySelector(`[data-p="${i}"]`);
+  if(!n||chave(p[x])!==chave(p[R.f])){const z0=vale()===0;R.er++;R.x.push(i);salva();som('erro');const z=vale()===0;pecasV();document.querySelector(`[data-p="${i}"]`).classList.add('tr');const v=$('j-v');v.textContent=vale()+' pts';v.classList.remove('me');void v.offsetWidth;v.classList.add('me');
+    const t=(n?'Ainda não é essa.':`“${x}” não está neste versículo.`)+(z&&!z0?' '+ACABOU:'');avisa(t,'e');diz(t+(z?'':` Agora vale ${vale()} pontos.`));if(tecla)foca();return}
+  const de=b&&b.getBoundingClientRect(),tx=b?b.textContent:'';R.u.push(i);/* as palavras a mais já achadas continuam fechadas */R.x=R.x.filter(j=>typeof R.b[j]!=='number');R.f++;
+  if(R.f===p.length){const pt=vale(),k=R.t+'-'+R.L[R.i],r={id:R.L[R.i],pt};if(pt&&!Q.des.includes(k)){Q.des.push(k);r.n=1}R.res.push(r);R.ok=1;salva();som('certo');papelV();pecasV();topoH(R.i,QT,MOD[R.m].n,R.res);const e=ver(R.t,R.L[R.i]);avisa(pt?`Versículo montado: +${pt} pontos.`:'Versículo montado, sem pontos. Ele volta em outra partida.',pt?'c':'');diz(`Versículo montado. ${e[2]} ${rf(e[1]).t}. ${pt} pontos.`);if(pt)papel();if(tecla)$('j-b').querySelector('button').focus({preventScroll:true});return}
+  salva();som('toque',R.f-1);papelV(1);pecasV();avisa(vale()?'':ACABOU);diz(`Certo: ${tx}`);voa(tx,de);if(tecla)foca()}
+const foca=()=>{const b=document.querySelector('#j-b .pc:not([disabled])');if(b)b.focus({preventScroll:true})};
+/* a peça vai da mesa até o papel */
+function voa(tx,de){const w=document.querySelector('.w.nv');if(!w||!de||calmo()||!w.animate)return;const r=w.getClientRects()[0]||w.getBoundingClientRect(),c=document.createElement('span');c.className='pc vo_';c.textContent=tx;c.setAttribute('aria-hidden','true');c.style.cssText=`left:${de.left}px;top:${de.top}px;width:${de.width}px`;document.body.append(c);
+  w.animate([{opacity:0},{opacity:0,offset:.8},{opacity:1}],{duration:240});const a=c.animate([{transform:'none',opacity:1},{transform:`translate(${r.left+Math.min(r.width,de.width)/2-de.left-de.width/2}px,${r.top+r.height/2-de.top-de.height/2}px) scale(.72)`,opacity:.25}],{duration:240,easing:'cubic-bezier(.3,.7,.3,1)'});a.onfinish=a.oncancel=()=>c.remove()}
+function proximo(){if(R.i<QT-1){R.i++;mesa();partida();$('j-b').focus({preventScroll:true});diz(`Versículo ${R.i+1} de ${QT}: ${ver(R.t,R.L[R.i])[3]}`)}else fim()}
+/* ---------- lista do tema e fim ---------- */
+const item=(t,e,s)=>`<li class="ev">${ret(e[4],t)}<div class="n"><b>${rf(e[1]).t}</b><small>${s}</small></div>${verMais(e[1],'')}<q>${e[2]}</q></li>`;
+function lista(k){tela('l');const t=T[k],d=quant(k),n=t.E.length;$('t-l').innerHTML=`<div class="m"><div class="to2"><button type="button" class="vo" data-ini aria-label="Voltar">${volta_}</button><h1 tabindex="-1" id="l-h">${t.t}</h1></div><p>${d===n?'Você montou todos os versículos deste tema.':d?`${d} de ${n} versículos montados. Os outros aparecem quando você acertar.`:'Cada versículo que você montar fica guardado aqui.'}</p>
+  <ul class="lf">${t.E.map(e=>tem(k,e[0])?item(k,e,e[3]):`<li class="ev no"><span class="r" aria-hidden="true">?</span><div class="n"><b>Ainda não montado</b><small>${e[3]}</small></div></li>`).join('')}</ul></div>`;$('l-h').focus({preventScroll:true})}
+function fim(){const s=R.res.reduce((a,r)=>a+r.pt,0),t=R.t,m=R.m,M=MOD[m],mx=maxi(M),res=R.res,ac=res.filter(r=>r.pt===M.v).length,f=fecha_(Q,{t,s,mx,novos:res.filter(r=>r.n).length,x:{}},m,()=>{R=null;salva()});tela('f');
+  $('t-f').innerHTML=`<div class="m">${fimH(ac===QT?'Todos sem nenhum erro':ac>1?`${ac} versículos sem nenhum erro`:ac?'Um versículo sem nenhum erro':'Cinco versículos montados',s,mx,M.no,f)}${nivelH(f.v,10,'um versículo novo','versículos novos')}
+  <ul class="lf">${res.map(r=>item(t,ver(t,r.id),r.pt?`<em>+${r.pt} pontos</em>${r.n?' <i>Novo: +10</i>':''}`:'<em class="z">Sem pontos</em>')).join('')}</ul>${deNovoH(t,MOD,m,f.e)}</div>`;fimV(s,mx,f.v)}
+document.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b||b.disabled)return;const d=b.dataset;
+  if(d.p!==undefined)toca(+d.p,ev.detail===0);else if(d.t){if(d.mp)Q.m=d.mp;som('pista');nova(d.t)}else if(d.m){Q.m=d.m;salva();som('pista');modoV(MOD,Q.m,maxi(MOD[Q.m]))}
+  else if('emb' in d){R.li=1;salva();som('pista');partida();if(ev.detail===0)foca()}else if('prox' in d)proximo();else if('cont' in d)partida();else if('ini' in d)inicio();
+  else if(d.l)lista(d.l);else if(d.ab)A.abre(d.ab);else if(d.r){const [x,c]=d.r.split(',').map(Number);A.ler(x,c)}});
+comeca(inicio);
+</script>
+</body>
+</html>

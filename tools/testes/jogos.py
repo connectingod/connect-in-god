@@ -5,7 +5,7 @@ sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)));from cplay import 
 os.makedirs("/tmp/tj",exist_ok=True)
 from playwright.async_api import async_playwright
 FT='/tmp/ft/node_modules/@fontsource/%s/files/%s-latin-%s-normal.woff2';RZ=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','..')
-CSS=''.join("@font-face{font-family:Outfit;font-weight:%s;src:url(/_f/%s)}"%(k,k) for k in('400','500','600','700','800'))
+CSS=''.join("@font-face{font-family:Outfit;font-weight:%s;src:url(/_f/%s)}"%(k,k) for k in('400','500','600','700','800'))+"@font-face{font-family:Literata;font-weight:600;src:url(/_f/lit-600)}"
 ok=fal=0
 def C(n,v,e=''):
     global ok,fal
@@ -18,7 +18,7 @@ async def abre(b,adm,w=390,h=844,tema='light',guarda=None,ua=None,mov='no-prefer
         u=r.request.url
         if 'localhost:8131' not in u:return await r.abort()
         k=u.split('?')[0].split('8131')[1]
-        if '/_f/' in u:return await r.fulfill(path=FT%('outfit','outfit',k.split('/')[-1]),content_type='font/woff2')
+        if '/_f/' in u:z=k.split('/')[-1];return await r.fulfill(path=FT%(('literata','literata',z[4:]) if z[:4]=='lit-' else ('outfit','outfit',z)),content_type='font/woff2')
         if k in('/','/index.html') or k.startswith('/jogos/') and k.endswith('.html'):
             if getattr(p,'sem',False) and k.startswith('/jogos/'):return await r.abort()
             t=open(RZ+('/index.html' if k in('/','/index.html') else k),encoding='utf-8').read().replace('function vdMuda(){','window.__x=c=>eval(c);function vdMuda(){',1)

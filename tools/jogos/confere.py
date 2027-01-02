@@ -30,8 +30,8 @@ for t,_,m,f in T:
         if not all(re.search(r'\b'+re.escape(y)+r'\b',tx) for y in x.replace(' de ',' ').split()):e+=1;print('NOME fora da Bíblia Livre',t,x)
 print(n,'personagens,',len(T),'temas')
 # Linha do tempo: referências, imagens, ordem dentro do mesmo livro (menos Jeremias, que não está em ordem de tempo), a contagem de CP_L e os temas na ordem de CP_T
-idx=open('index.html',encoding='utf-8').read();s=open('jogos/linha-do-tempo.html',encoding='utf-8').read();LV={k:int(b)+1 for k,b in re.findall(r"(\w+):\[(\d+),'[^']+','[^']+'\]",re.search(r'const LV=\{(.*?)\};',s).group(1))}
-CL=dict(re.findall(r"(\w+):(\d+)",re.search(r"CP_L=\{([^}]+)\}",idx).group(1)));COR=re.search(r"const COR=\{([^}]+)\}",s).group(1);tot=0;SB=set(re.findall(r"^(?:const SB=\{)?(\w+):\['#\w+','<",s,re.M));us=set();tds=[]
+idx=open('index.html',encoding='utf-8').read();fg=open('jogos/figuras.js',encoding='utf-8').read();s=open('jogos/linha-do-tempo.html',encoding='utf-8').read();LV={k:int(b)+1 for k,b in re.findall(r"(\w+):\[(\d+),'[^']+','[^']+'\]",re.search(r'const LV=\{(.*?)\};',s).group(1))}
+CL=dict(re.findall(r"(\w+):(\d+)",re.search(r"CP_L=\{([^}]+)\}",idx).group(1)));COR=re.search(r"const COR=\{([^}]+)\}",fg).group(1);tot=0;SB=set(re.findall(r"^(?:const SB=\{)?(\w+):\['#\w+','<",fg,re.M));us=set();tds=[]
 for k,nm,_,ev in re.findall(r"^(\w+):\{t:'([^']+)',s:'([^']+)',E:\[(.*?)\]\]\}",s,re.M|re.S):
     L=re.findall(r"\['([^']+)','([^']+)','([^']*)','([^']+)'",ev);tot+=len(L);ult={};tds.append([k,nm])
     if len(L)!=ev.count("['")+(not ev.startswith("['")):e+=1;print('FATO mal escrito',nm,len(L),ev.count("['"))
@@ -55,6 +55,27 @@ f=sorted({c for m in re.findall(r'class=\\?"([^"]*)"',co) for c in re.findall(r'
 if f:e+=1;print('CLASSE sem estilo',f)
 cp=[list(x) for x in re.findall(r"(\w+):\{n:'([^']+)',L:",re.search(r"const CP_T=\{.*?CP_N=",idx,re.S).group(0))]
 if tds!=cp:e+=1;print('temas ou ordem diferentes de CP_T',tds,cp)
+# Versículo embaralhado: o trecho igual a books/, a marca de trecho, imagens, a contagem de CP_V e os temas de CP_T
+v=open('jogos/versiculo-embaralhado.html',encoding='utf-8').read();LV={k:int(b)+1 for k,b in re.findall(r"(\w+):\[(\d+),'[^']+','[^']+'\]",re.search(r'const LV=\{(.*?)\};',open('jogos/comum.js',encoding='utf-8').read()).group(1))}
+CV=dict(re.findall(r"(\w+):(\d+)",re.search(r"CP_V=\{([^}]+)\}",idx).group(1)));tv=0;tdv=[];so=lambda x:re.sub(r'[\s.,;:]+$','',x)
+for k,nm,ev in re.findall(r"^(\w+):\{t:'([^']+)',s:'[^']+',E:\[(.*?)\]\}",v,re.M|re.S):
+    L=re.findall(r"^ ?\['([^']+)','([^']+)','([^']+)','([^']+)','([^']+)'(,1)?\]",ev+']',re.M);tv+=len(L);tdv.append([k,nm])
+    if len(L)!=ev.count("['"):e+=1;print('VERSÍCULO mal escrito',nm,len(L),ev.count("['"))
+    if str(len(L))!=CV.get(k):e+=1;print('CP_V diferente',nm,len(L),CV.get(k))
+    if len({x[0] for x in L})!=len(L):e+=1;print('id repetido',nm)
+    for i,ref,tx,cx,pk,tr in L:
+        try:in_=' '.join(b for _,b in vers(ref))
+        except Exception as x:e+=1;print('REFERÊNCIA',nm,ref,x);continue
+        if tx not in in_:e+=1;print('TROCADO',nm,ref,tx,'|',in_)
+        elif bool(tr)!=(so(tx)!=so(in_)):e+=1;print('MARCA DE TRECHO',nm,ref,tx)
+        if re.search(r'[\[\]()“”]',tx) or not 6<=len(tx.split())<=23 or len(cx)>52:e+=1;print('TAMANHO OU SINAL',nm,i,len(tx.split()),len(cx))
+        if pk[0]=='*':
+            us.add(pk[1:])
+            if pk[1:] not in SB:e+=1;print('SEM FIGURA',nm,i,pk)
+        elif f'{pk}.webp' not in im or pk+':' not in COR:e+=1;print('SEM IMAGEM',nm,i,pk)
+        if '-v' in sys.argv:print(f'\n{nm}: {cx} ({ref})\n    {tx}\n    {in_}')
+if tdv!=[list(x) for x in re.findall(r"(\w+):\{n:'([^']+)',L:",re.search(r"const CP_T=\{.*?CP_N=",idx,re.S).group(0))]:e+=1;print('temas do Versículo embaralhado diferentes de CP_T',tdv)
+print(tv,'versículos,',len(tdv),'temas')
 if SB-us:e+=1;print('FIGURA sem uso',SB-us)
 for x in ('CP_EM','CP_MO'):
     f=[k for k,_ in cp if not re.search(r'(?:'+x+r'=\{\s*|^ )'+k+(r':`' if x=='CP_EM' else r":\["),idx,re.M)]
