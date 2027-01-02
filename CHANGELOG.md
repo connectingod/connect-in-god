@@ -2,6 +2,11 @@
 
 Registro das mudanças já publicadas, por data. O guia de trabalho fica em `CLAUDE.md`; aqui fica o que já foi feito, para consulta. Cada nova publicação com mudança visível acrescenta uma entrada aqui e um item em `NOVIDADES` no index.html.
 
+## Atualização de 2/1/2027 (logo nas costas do Moletom Connect), sem mudança no Firestore
+
+- **Aprovado pelo Roger:** a logo das costas estava pequena, fora do centro e meio escondida pelo capuz. Agora é maior e fica no centro das costas, logo abaixo dele, nos dois corpos. A miniatura mostra a frente e não mudou. Sem item em `NOVIDADES`: só o administrador vê.
+- **Testado:** `tools/jornada/testa.py` sem falhas e fotos de costas e de frente. Falta conferir no iPhone.
+
 ## Atualização de 2/1/2027 (logo centralizada no Boné Connect), sem mudança no Firestore
 
 - **Aprovado pelo Roger:** a logo do Boné Connect ficava para o lado, porque vinha com o desvio da camisa, onde ela fica sobre o peito. Agora a figura de boné vai sempre no centro (`pede`, em `boneco.js`; `dx` desloca, se um dia precisar). Miniatura refeita. Sem item em `NOVIDADES`: só o administrador vê.

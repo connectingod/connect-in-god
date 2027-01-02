@@ -343,7 +343,7 @@ const QR={"tap-simples":[15.556,78.547,73.556,18.718],"cad-trono":[0.444,35.812,
 
 /* ===== página ===== */
 const $=i=>document.getElementById(i),SC=$('sc'),APP=(()=>{try{return parent!==window&&parent.CIGP||null}catch(e){return null}})();
-const M=n=>n.toLocaleString('pt-BR'),PLV=/*PLV*/'55ccca9c'/*FIM*/,AVV=/*AVV*/'e5a50feb'/*FIM*/,TRV=6,calmo=matchMedia('(prefers-reduced-motion:reduce)').matches,copia=o=>JSON.parse(JSON.stringify(o)),obj=o=>o&&typeof o==='object'&&!Array.isArray(o)?o:{},nota0=(v,p=0)=>Number.isInteger(v)&&v>=0?v:p;
+const M=n=>n.toLocaleString('pt-BR'),PLV=/*PLV*/'55ccca9c'/*FIM*/,AVV=/*AVV*/'d84ec18e'/*FIM*/,TRV=6,calmo=matchMedia('(prefers-reduced-motion:reduce)').matches,copia=o=>JSON.parse(JSON.stringify(o)),obj=o=>o&&typeof o==='object'&&!Array.isArray(o)?o:{},nota0=(v,p=0)=>Number.isInteger(v)&&v>=0?v:p;
 /* imagens: moedas, gemas e baús são os da Jornada */
 const JO={moeda:'i-moeda',gema:'i-gema','g-moedas':'g-moedas','g-bau':'g-bau'},I=(n,a='',c='')=>`<img src="${JO[n]?`jornada/${JO[n]}.webp?v=1`:`play/${n}.webp?v=${PLV}`}" alt="${a}"${c?` class="${c}"`:''}>`,at=u=>u?'@'+u.replace(/([._])/g,'$1<wbr>'):'Você',cpEmb=k=>APP.emb(k),cpMold=k=>APP.mold(k);
 const IT=Object.fromEntries(LOJA.map(i=>[i.id,i])),GQ=CATS.filter(c=>c[3]==='quarto').map(c=>c[0]),tem=i=>!i.m&&!i.ge||S.tem.includes(i.id),grana=(m,g)=>(m?`<span class="gr">${I('moeda','moedas')}${M(m)}</span>`:'')+(g?`<span class="gr">${I('gema','gemas')}${M(g)}</span>`:'');
