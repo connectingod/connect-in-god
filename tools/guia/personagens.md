@@ -10,4 +10,4 @@ Raquel e Lia (26/12/2026, pedido do Roger): peças e escolhas em `tools/personag
 
 Sugestão de personagem (22/12/2026, ideia do Roger): no fim da galeria, "Sugerir outro personagem" (`#pg-sg`) abre `#ps-sg` e manda `feedback` tipo `sugestao` com o texto começando por `PS_TX`; o painel separa pelo começo do texto (`psDe`, filtro `pe`, `mgPers`). Não mudar `PS_TX`, senão as antigas deixam de ser reconhecidas.
 
-Personagens só do Quem sou eu? (2/1/2027): Isaque, Ismael, Jacó e Esaú estão em `personagens/`, com página e ação, mas fora da galeria. O nome fica em `PERS_J`, ao lado de `PERS`, e `pers3d` abre pelos dois. Para levar um deles à galeria (só se o Roger pedir): linha em `PERS`, texto do botão em `PERS_A` e tirar de `PERS_J`.
+Personagens só do Quem sou eu? (2/1/2027): Isaque, Ismael, Jacó, Esaú, Arão, Saul, Barnabé e Filipe, o evangelista, estão em `personagens/`, com página e ação, mas fora da galeria. O nome fica em `PERS_J`, ao lado de `PERS`, e `pers3d` abre pelos dois. Para levar um deles à galeria (só se o Roger pedir): linha em `PERS`, texto do botão em `PERS_A` e tirar de `PERS_J`.

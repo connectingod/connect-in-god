@@ -2,6 +2,16 @@
 
 Registro das mudanças já publicadas, por data. O guia de trabalho fica em `CLAUDE.md`; aqui fica o que já foi feito, para consulta. Cada nova publicação com mudança visível acrescenta uma entrada aqui e um item em `NOVIDADES` no index.html.
 
+## Atualização de 2/1/2027 (Quem sou eu?: Arão, Saul, Barnabé e Filipe em 3D, na prévia), sem mudança no Firestore
+
+- **Pedido do Roger:** esculpir o grupo 2 dos personagens novos e pôr no jogo sem mostrar antes. Sem item em `NOVIDADES`: só o administrador vê. Não entraram na galeria de personagens favoritos.
+- **Arão**, com as vestes de sumo sacerdote, deixa a vara com as outras onze, e de noite só a dele floresce e dá amêndoas. **Saul**, atormentado, melhora quando a harpa toca. **Barnabé** se ajoelha, deixa a bolsa no chão, e as moedas viram pão, mantas e azeite para quem precisava. **Filipe, o evangelista**, corre até a carruagem e pergunta: Tu entendes o que estás lendo? Cada página mostra os versículos e diz o que é imaginação.
+- **Jogo:** de 45 para 49 personagens, com seis pistas cada um: Do Egito a Canaã passa a 8, Os Reis de Israel a 8 e A Igreja Primitiva a 9. Os quatro saíram dos nomes de enfeite. Filipe aparece com o complemento, para não ser confundido com o apóstolo.
+- **Linha do tempo:** oito fatos ganharam o boneco. A vara que vira cobra continua com a figura, porque Arão ainda não era sacerdote.
+- Os dois jogos chegam agora a 15.735 pontos, ainda no nível 14.
+- **Para os próximos grupos:** peças e ajudas novas em `homem.h` e no visor, anotadas no fim de `tools/personagens/LEIA.md`.
+- **Testado:** `acoes.py` com as quatro ações do começo ao fim, duas vezes e com Reduzir movimento, `jogos.py`, `linha.py`, `play.py` e `jornada.py` (sem falhas), `p7c.py` (os 41 antigos com o visor novo) e a abertura dos quatro pelo jogo, em 390 e 320 pontos, na Bíblia Livre e na KJA. Falta conferir no iPhone.
+
 ## Atualização de 2/1/2027 (Quem sou eu?: Isaque, Ismael, Jacó e Esaú em 3D, na prévia), sem mudança no Firestore
 
 - **Pedido do Roger:** esculpir o grupo 1 dos personagens novos e pôr no jogo sem mostrar antes. Sem item em `NOVIDADES`: só o administrador vê. Não entraram na galeria de personagens favoritos.

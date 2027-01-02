@@ -27,3 +27,11 @@ inline float pernaH(V p,const M&m,float s,float g=1,float hx=.126f,float hy=.60f
 inline float bordaH(V p,float R1,float f){float a=atan2f(p.z,p.x);return sqrtf(p.x*p.x+p.z*p.z)-(R1+.010f*sinf(5*a+f)+.007f*sinf(9*a+f*2.3f));}
 inline float chaoH(V p,float R1,float f,float fundo,float topo){float r=bordaH(p,R1,f);float d=smax(max(r,-p.y-fundo),p.y-topo,.030f);if(p.y<topo-.045f)d+=.015f*fabsf(fbm(p*V(8,13,8),3));return d;}
 struct Cap{vector<Chain>c;float d(V p)const{float d=1e9;for(auto&k:c){float b=k.bb(p);if(b<d)d=min(d,max(b,0.f)>.03f?b:k.d(p));}return d;}};
+// punho fechado em volta de uma haste (lança, vara, arco): o punho, dir para onde vão os dedos, eixo a haste, l lado (1 direita, -1 esquerda). O centro da haste é m.out(V(0,.086,.0345)) com Mao {1.2,1.36,.98,.92,.03,1.10}
+inline M punhoH(V o,V dir,V eixo,float l){M m;m.o=o;m.y=nor(dir-eixo*dot(dir,eixo));m.x=eixo*l;m.z=cross(m.x,m.y);return m;}
+// distância de o até a superfície de f na direção d, vindo de fora (t1): para assentar pedras, botões e placas na roupa
+inline float raioH(const F&f,V o,V d,float t1=.6f){float t=t1;for(int i=0;i<4000&&t>0;i++){float q=f(o+d*t);if(q<.0005f)return t;t-=max(q*.5f,.0006f);}return 0;}
+// olhos fechados de quem sorri ("risoc"): aparecem quando o visor põe feliz = true. Entra na lista "cn"
+inline void risoP(vector<Parte>&P,const Rosto&R,const M&H,uint32_t cor){const M*h=&H;P.push_back({"risoc","escuro",H.o+V(-.40,-.34,-.15),H.o+V(.40,.34,.40),.0026,[=](V p){V q=h->in(p);float d=1e9;for(int s=-1;s<=1;s+=2){V e=q-OE(s);e.x*=s;float r=RO+.0075f;auto L=[&](float t){float x=t*r*.90f,y=.006f-7.5f*x*x;return V(x,y,sqrtf(max(r*r-x*x-y*y,0.f)));};V a=L(-.92);for(int i=1;i<=8;i++){V b=L(-.92+1.84*i/8);d=min(d,cap(e,a,b,.0046f,.0046f));a=b;}}return d;},[=](V,V){return hex(cor);}});}
+// coroa: aro em volta da cabeça; a é o ângulo e r a distância até ele
+inline void anelH(V q,float&a,float&r){a=atan2f(q.x/.252f,q.z/.262f);r=(sqrtf(q.x*q.x/(.252f*.252f)+q.z*q.z/(.262f*.262f))-1)*.257f;}

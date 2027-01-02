@@ -3164,16 +3164,16 @@ function cplMuda(){const b=$('cpl-b'),v=cplPode();b.classList.toggle('cor',v);b.
 const CP_T={com:{n:'O começo',L:[]},
  pat:{n:'Os Patriarcas',L:['noe','abraao','sara','isaque','ismael','rebeca','jaco','esau','raquel','lia','jose']},
  jac:{n:'Os filhos de Jacó',L:[]},
- egi:{n:'Do Egito a Canaã',L:['joquebede','miria','moises','josue','raabe','debora','gideao']},
+ egi:{n:'Do Egito a Canaã',L:['joquebede','arao','miria','moises','josue','raabe','debora','gideao']},
  jui:{n:'Os juízes',L:[]},
- rei:{n:'Os Reis de Israel',L:['ana','samuel','davi','abigail','salomao','elias','eliseu']},
+ rei:{n:'Os Reis de Israel',L:['ana','samuel','saul','davi','abigail','salomao','elias','eliseu']},
  div:{n:'O reino dividido',L:[]},
  ter:{n:'Reis de outras terras',L:[]},
  pro:{n:'Os profetas',L:[]},
  fe:{n:'Provas de Fé',L:['rute','noemi','ester','jo','daniel','jonas']},
  jes:{n:'Perto de Jesus',L:['isabel','maria','joaobatista','mateus','marta','lazaro','madalena']},
  doz:{n:'Os doze',L:[]},
- igr:{n:'A Igreja Primitiva',L:['pedro','joao','estevao','paulo','lidia','priscila','timoteo']},
+ igr:{n:'A Igreja Primitiva',L:['pedro','joao','barnabe','estevao','filipe','paulo','lidia','priscila','timoteo']},
  via:{n:'Viagens e cartas',L:[]}},CP_N=Object.values(CP_T).reduce((a,t)=>a+t.L.length,0);
 const CP_G=[{k:'qse',a:'quem-sou-eu',n:'Quem sou eu?'},{k:'lin',a:'linha-do-tempo',n:'Linha do tempo'}],CP_L={com:29,pat:30,jac:30,egi:36,jui:27,rei:37,div:30,ter:36,pro:34,fe:36,jes:34,doz:29,igr:31,via:32},CP_LN=Object.values(CP_L).reduce((a,b)=>a+b,0);
 /* pessoas inventadas, só para ver o ranking na prévia: chave, @, nível e pontos em quatro meses. O de verdade depende de regras novas no Firestore */
@@ -5701,7 +5701,7 @@ greet2=(f=>function(){greet2.t='';const r=f.apply(this,arguments);if($('modal').
 const nm=()=>{const n=(S.prof.name||'').trim();return S.prof.full?n:(n.split(/\s+/)[0]||'')};
 function avatar(el,big){el.innerHTML='';const p=S.prof.photo;if(p&&/^data:image\/(jpeg|png|webp);base64,/.test(p)){const im=document.createElement('img');im.src=p;im.alt=S.prof.name?`Foto de ${S.prof.name}`:'Foto de perfil';el.appendChild(im)}else{const sp=document.createElement('span');sp.textContent=(nm()[0]||'+').toUpperCase();el.appendChild(sp)}if(el.id==='av'||el.id==='pf'){const b=document.createElement('i');b.className='lvb';const k=lvOf(xpTot());b.innerHTML=lvIcon(k);b.title=LEVELS[k][1];el.appendChild(b)}}
 /* Personagens favoritos em 3D (23/12/2026): [chave, nome, sexo], na ordem da Bíblia. Imagens e modelos em personagens/ (tools/personagens/leva.py); PERS_V é carimbado por tools/publicar.sh quando algo muda na pasta */
-const PERS_V='c5286570';
+const PERS_V='539dfe84';
 const PERS=[
  ['noe','Noé','m'],['abraao','Abraão','m'],['jose','José','m'],['jo','Jó','m'],['moises','Moisés','m'],['josue','Josué','m'],['gideao','Gideão','m'],['samuel','Samuel','m'],['davi','Davi','m'],['salomao','Salomão','m'],['elias','Elias','m'],['eliseu','Eliseu','m'],['jonas','Jonas','m'],['daniel','Daniel','m'],['joaobatista','João Batista','m'],['pedro','Pedro','m'],['joao','João','m'],['mateus','Mateus','m'],['lazaro','Lázaro','m'],['estevao','Estêvão','m'],['paulo','Paulo','m'],['timoteo','Timóteo','m'],
  ['sara','Sara','f'],['rebeca','Rebeca','f'],['raquel','Raquel','f'],['lia','Lia','f'],['joquebede','Joquebede','f'],['miria','Miriã','f'],['raabe','Raabe','f'],['debora','Débora','f'],['rute','Rute','f'],['noemi','Noemi','f'],['ana','Ana','f'],['abigail','Abigail','f'],['ester','Ester','f'],['isabel','Isabel','f'],['maria','Maria','f'],['marta','Marta','f'],['madalena','Maria Madalena','f'],['lidia','Lídia','f'],['priscila','Priscila','f']];
@@ -5709,7 +5709,7 @@ const PERS=[
 const persImg=(k,g)=>persNome(k)?`<img src="personagens/${g?'':'m/'}${k}.webp?v=${PERS_V}" alt="" width="264" height="297" loading="lazy" decoding="async">`:'';
 function persNome(k){const c=PERS.find(x=>x[0]===k);return c?c[1]:''}
 /* só do Quem sou eu? (desde 2/1/2027): esculpidos para o jogo, ainda na prévia. Não entram na galeria de favoritos nem em PERS_A; pers3d abre pelo jogo */
-const PERS_J={isaque:'Isaque',ismael:'Ismael',jaco:'Jacó',esau:'Esaú'};
+const PERS_J={isaque:'Isaque',ismael:'Ismael',jaco:'Jacó',esau:'Esaú',arao:'Arão',saul:'Saul',barnabe:'Barnabé',filipe:'Filipe, o evangelista'};
 /* ação de cada personagem, escrita no botão do perfil: igual a `acao` em personagens/dados.js (personagem novo entra aqui também) */
 const PERS_A={noe:'Soltar a pomba',abraao:'Ver as estrelas',sara:'Rir',rebeca:'Dar água',raquel:'Chamar o rebanho',lia:'Louvar ao Senhor',jose:'Mostrar o anel',jo:'Ver o redemoinho',joquebede:'Pôr no rio',moises:'Abrir o mar',miria:'Dançar',josue:'Derrubar o muro',raabe:'Soltar o cordão',debora:'Chamar Baraque',gideao:'Quebrar o cântaro',rute:'Colher espigas',noemi:'De Mara a Noemi',ana:'Ver a resposta',samuel:'Ouvir o chamado',abigail:'Pedir paz',davi:'Derrubar Golias',salomao:'Falar das aves',elias:'Pedir o fogo',eliseu:'Abrir as águas',jonas:'Chamar o peixe',daniel:'Ver o livramento',ester:'Dar uma volta',joaobatista:'Batizar',isabel:'Sentir o bebê',maria:'Noite em Belém',pedro:'Sobre as águas',joao:'Escrever',mateus:'Seguir Jesus',marta:'Parar e ouvir',lazaro:'Tirar as faixas',madalena:'Dar a notícia',estevao:'Orar por eles',paulo:'Cantar',lidia:'Abrir o tecido',priscila:'Armar a tenda',timoteo:'Reacender'};
 const PLAY_IC='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.2v13.6a.8.8 0 0 0 1.2.7l11-6.8a.8.8 0 0 0 0-1.4l-11-6.8A.8.8 0 0 0 8 5.2z"/></svg>';
@@ -7141,7 +7141,7 @@ $('o-list').addEventListener('click',e=>{const b=e.target.closest('button');if(!
 /* ---------- modo de teste e cópia de segurança ---------- */
 {let tx=false;try{tx=localStorage.getItem('cig-testb-x')==='1'}catch(e){}$('h-test').hidden=TI>=0||tx;$('h-test-x').onclick=()=>{$('h-test').hidden=true;try{localStorage.setItem('cig-testb-x','1')}catch(e){}}}
 /* ---------- atualização automática ---------- */
-const APP_V='20270102071651';
+const APP_V='20270102111326';
 const appOcup=()=>$('modal').classList.contains('on')||!!document.querySelector('.modal.on,.sheet.on,#tour.on')||MF.on||/INPUT|TEXTAREA/.test((document.activeElement||{}).tagName||'')||[...document.querySelectorAll('textarea')].some(t=>t.offsetParent&&t.value.trim());
 async function checkUpd(){
   if(APP_V==='dev'||!/^https?:/.test(location.protocol))return;
