@@ -2,6 +2,17 @@
 
 Registro das mudanças já publicadas, por data. O guia de trabalho fica em `CLAUDE.md`; aqui fica o que já foi feito, para consulta. Cada nova publicação com mudança visível acrescenta uma entrada aqui e um item em `NOVIDADES` no index.html.
 
+## Atualização de 2/1/2027 (Quem sou eu?: Dã, Naftali, Gade, Aser e Benjamim em 3D, na prévia), sem mudança no Firestore
+
+- **Pedido do Roger:** esculpir o grupo 4, mostrar antes e, com a aprovação dele, pôr no jogo. Sem item em `NOVIDADES`: só o administrador vê. Não entraram na galeria de personagens favoritos.
+- **Dã** ergue a balança até ela ficar reta; pegadas de cavalo vêm pela estrada, a serpente se levanta, e elas voltam. **Naftali** solta a cerva, que corre aos saltos em volta dele, e fala belas coisas. **Gade** aguenta as flechas no escudo, avança e ergue a lança. **Aser** derrama azeite no pão, e ele transborda até o pé dele. **Benjamim** acha o copo de prata no saco, se assusta, e chegam as cinco mudas de roupas e a prata. Cada página mostra os versículos e diz o que é imaginação ou símbolo.
+- **Jogo:** de 55 para 60 personagens, com seis pistas cada um. O tema Os filhos de Jacó fica completo, com onze. Nos nomes de enfeite dele sobram José, Manassés e Efraim.
+- **Pistas trocadas em Rúben e Zebulom:** com os onze no mesmo tema, a 2ª pista de Rúben (a terra de Gileade) servia também para Gade, e a 2ª e a 3ª de Zebulom (Débora e Cafarnaum), também para Naftali. Entraram os currais da canção de Débora (Jz 5:15-16), o juiz Elom (Jz 12:11) e Cafarnaum com o nome de Naftali na pista.
+- **Linha do tempo:** o fato do copo de prata ganhou o boneco de Benjamim.
+- Os dois jogos chegam agora a 16.510 pontos, ainda no nível 14.
+- **Visor dos personagens:** as pernas de quem usa túnica curta são refeitas a cada personagem (sumiam ao trocar de um para outro na mesma página; no app não acontecia, porque cada página tem um só).
+- **Testado:** partidas inteiras com os cinco, em 390 e 320 pontos, na Bíblia Livre e na KJA, abrindo cada um em 3D pelo jogo; `jogos.py` (de novo depois da troca das pistas), `linha.py`, `play.py` e `jornada.py` sem falhas; as cinco ações, duas vezes cada e com Reduzir movimento; os 41 favoritos abertos com o visor novo e as ações dos grupos 1 a 3. Judá passou uma vez do limite de `acoes.py` (0,402 para 0,40): é o balanço dele parado, igual no visor antigo. Falta conferir no iPhone.
+
 ## Atualização de 2/1/2027 (logo nas costas do Moletom Connect), sem mudança no Firestore
 
 - **Aprovado pelo Roger:** a logo das costas estava pequena, fora do centro e meio escondida pelo capuz. Agora é maior e fica no centro das costas, logo abaixo dele, nos dois corpos. A miniatura mostra a frente e não mudou. Sem item em `NOVIDADES`: só o administrador vê.

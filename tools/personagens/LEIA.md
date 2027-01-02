@@ -105,7 +105,7 @@ Peças: `nuc.h` (formas por distância, mechas, malha), `gente.h` (rosto com ida
 
 ## Personagens do Quem sou eu? (desde 2/1/2027)
 
-Lista, marcas e situação dos 32 grupos: `claude/quem-sou-eu-personagens.md`, no projeto. **Grupos 1, 2 e 3 prontos e no jogo em 2/1/2027: Isaque, Ismael, Jacó e Esaú; Arão, Saul, Barnabé e Filipe, o evangelista; Rúben, Simeão, Levi, Judá, Issacar e Zebulom.** O Roger dispensou a prévia nos três. **Grupo 4 (Dã, Naftali, Gade, Aser e Benjamim): esculpido em 2/1/2027, com cena, retrato e textos prontos, e mostrado a ele; ainda NÃO está no jogo.** Falta ele aprovar ou pedir ajustes: ver "Grupo 4: o que falta". Depois dele, o grupo 5 (Adão, Eva, Caim e Abel), quando ele pedir.
+Lista, marcas e situação dos 32 grupos: `claude/quem-sou-eu-personagens.md`, no projeto. **Grupos 1 a 4 prontos e no jogo em 2/1/2027: Isaque, Ismael, Jacó e Esaú; Arão, Saul, Barnabé e Filipe, o evangelista; Rúben, Simeão, Levi, Judá, Issacar e Zebulom; Dã, Naftali, Gade, Aser e Benjamim.** O Roger dispensou a prévia nos três primeiros; no grupo 4, pediu para ver antes e aprovou sem ajustes. O tema Os filhos de Jacó está completo. Próximo: grupo 5 (Adão, Eva, Caim e Abel), quando ele pedir.
 
 **Começar por `corpo.h`** (grupo 3): o homem inteiro sai de medidas, e sobra esculpir só o que é próprio de cada um. Os seis do grupo 3 e os cinco do grupo 4 são os melhores modelos para copiar.
 
@@ -174,22 +174,11 @@ No visor, também: `dobra_(ajoelha, agacha, inclina)`, `luzes(n)` (pontos de luz
 
 Em `ver.py`, `poe` aceita um 10º número, o tamanho (a cabeça do filhote de Judá).
 
-### Grupo 4: o que falta
+### Como o grupo 4 foi para o jogo (roteiro curto para os próximos)
 
-Esculpido em 2/1/2027. Prévia privada: artefato `68707400-cbe0-4693-b9cf-fd22fcdaa555` ("Grupo 4 do Quem sou eu?"). Se ele pedir ajuste no boneco, mudar o `.cpp` ou a cena, refazer a prévia e publicar no mesmo artefato. **Nada do grupo está em `personagens/`, no index.html nem em `jogos/`.** Quando ele aprovar:
+Com o grupo aprovado, foi uma conversa rápida: `leva.py` com a pasta de trabalho (os `.bin` não ficam no git das fontes: se `/tmp/p3` não existir mais, `prepara.sh`, `cp personagens/*.bin` e `./gera.sh <ids>` antes); `MOV` e `KJA` em `personagens/ver.html`; `PERS_J` e `CP_T` no index.html; `P` e `T` em `jogos/quem-sou-eu.html`; o fato e a cor em `COR` na Linha do tempo; `confere.py -v`, ler os versículos das pistas; os ids em `P` de `acoes.py`; testes um de cada vez; CHANGELOG e guias; `publicar.sh`. Prévia do grupo: artefato privado `68707400-cbe0-4693-b9cf-fd22fcdaa555`.
 
-1. `prepara.sh /tmp/p3`, `cp personagens/*.bin /tmp/p3/site/` e `./gera.sh da naftali gade aser benjamim`: os cinco `.bin` não estão no git, e `leva.py` precisa deles, porque os textos já estão em `#dados`. Os retratos já estão em `site/`. Depois, `leva.py` na raiz.
-2. `personagens/ver.html`: em `MOV`, a propriedade e a duração de cada um (lista abaixo). Em `KJA`, as frases, já testadas na cena:
-   - `da:{carta:['Dã defenderá o direito','de sua própria gente']}`
-   - `naftali:{carta:['Naftali é como uma gazela','livre e veloz que profere','lindos discursos!'],im:['A cerva é uma comparação','A gazela é uma comparação']}`
-   - `gade:{carta:['Gade será atacado por','um bando de ladrões;','mas na verdade, ele é','que perseguirá os calcanhares','de seus salteadores!'],im:['O exército aparece só','O bando aparece só']}` (as duas primeiras linhas são a primeira frase da cena)
-   - `aser:{carta:['suas terras produzirão','alimentos dignos de reis!'],im:['O rei não tem nome, e a coroa','Os reis não têm nome, e a coroa']}`
-   - `benjamim:{carta:['e a taça foi encontrada','na saca de Benjamim!'],im:['o desenho do copo e o susto','o desenho da taça e o susto']}`
-3. index.html: os cinco em `PERS_J` e em `CP_T`, no tema `jac`. `jogos/quem-sou-eu.html`: os cinco em `P`, com seis pistas, e em `L` do tema `jac`; tirá-los de `m` (podem ficar José, Manassés e Efraim). `f` continua vazio: mulher na lista seria descartada na hora.
-4. `jogos/linha-do-tempo.html`: o fato `copo` (Gn 44:12), hoje com a figura da taça, pode ganhar o boneco de Benjamim, com a cor dele em `COR`. `benjamim` (o nascimento) fica com Raquel. A figura da taça continua: Belsazar e Neemias também usam.
-5. Os passos 8 e 9 do passo a passo: `confere.py`, testes, conta do nível (60 personagens no jogo) e, no fim, publicar, só na conta dele.
-
-Fundos sugeridos no jogo, iguais aos da prévia: `#c9e0dc` (Dã), `#fbd9c6` (Naftali), `#cbd9ea` (Gade), `#f8e3a6` (Aser), `#d4d9f5` (Benjamim). Cuidado nas pistas: Dã, Naftali, Gade e Aser têm a mesma bênção em Gênesis 49 e Deuteronômio 33, e Dã e Naftali são os dois filhos de Bila (Gade e Aser, de Zilpa): a 4ª, a 5ª e a 6ª pista só podem servir para um.
+Em `KJA`, `carta` é a frase da cena para quem lê na KJA (em Gade, as duas primeiras linhas são a primeira frase, e as outras, a segunda), e `im` troca um trecho do que é imaginação.
 
 ### O que há no grupo 4
 
@@ -213,7 +202,7 @@ No visor: `peca_(nome, material, grupo)` copia uma peça solta, `olha_(direção
 - As pernas de `pisa_` sumiam ao trocar de um personagem para outro na mesma página (`this.pn` não era zerado). Corrigido em `mostra`.
 - O retrato não traz as pernas de `pernasP`: se a barra da túnica aparece na foto, pôr `so_coxa` e `so_canela` em `poeJ`.
 - Ferramentas novas: `troca.py` (troca de personagem na página e fotografa segundos escolhidos; `TEMA=dark` para o escuro), `volta.py` (confere se a cena termina como começou e roda com Reduzir movimento), `previa_grupo.py`. As fotos no tema escuro demoram: uns 4 minutos para sete.
-- Cores de roupa do grupo 4: marrom, creme e cobre (Dã), azul-claro e amarelo (Naftali), vermelho-tijolo, couro e bronze (Gade), azul-petróleo, branco e mostarda (Aser), laranja, branco e azul (Benjamim).
+- Fundos no jogo: `#c9e0dc` (Dã), `#fbd9c6` (Naftali), `#cbd9ea` (Gade), `#f8e3a6` (Aser), `#d4d9f5` (Benjamim). Cores de roupa do grupo 4: marrom, creme e cobre (Dã), azul-claro e amarelo (Naftali), vermelho-tijolo, couro e bronze (Gade), azul-petróleo, branco e mostarda (Aser), laranja, branco e azul (Benjamim).
 - Tamanho dos cinco: de 0,73 a 0,93 MB, entre 92 e 121 mil triângulos.
 
 ### Para o grupo 5 (Adão, Eva, Caim e Abel)
