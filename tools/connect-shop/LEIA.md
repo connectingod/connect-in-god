@@ -8,6 +8,9 @@ Página `jogos/connect-play.html`, no app desde 1º/1/2027, só na conta do admi
 - Guardado em `cig-jogos`, só no aparelho: `cp` (de verdade) ou `cpx` (Ver exemplo) tem `tem` (itens), `uso`, `med`, `tro` e `rec`; moedas e gemas são as da Jornada (`jor` ou `jorx`). `valida` arruma dado estragado e só deixa em uso o que é da pessoa.
 - **Barra das partes (`#ab`), desde 2/1/2027:** fixa embaixo, fora da rolagem (`#sc` termina em `--ba`, a altura dela). O app pinta a faixa de baixo do iPhone da mesma cor (`#pl-sh`, no index.html): mudar uma cor pede mudar a outra. As colunas da esquerda e da direita precisam somar o mesmo, senão o rosto sai do meio. `marca()` põe `body.ini` em Jogos, a única parte com a prévia e o cartão do nível. Com uma folha aberta, `FUN` esconde do leitor de tela a página e a barra.
 - **Escudos:** `esc` desenha com o número; `escL`, com a logo (`escl-1` a `escl-8`), só na lista das Conquistas.
+- **Conquistas, desde 2/1/2027:** `receber()` monta o bloco Para receber (três itens à vista; `data-rec="*"` recebe tudo) e `cqp` guarda a divisão aberta (`ins`, `med` ou `emb`); `vai('cq','med')` abre direto numa delas. `D.novos` só zera quando Emblemas aparece.
+- **Ranking:** `foraT(L)` mostra a própria pessoa abaixo do 10º lugar.
+- **Loja:** `agora()` escolhe o melhor de cada parte que o saldo paga; `perto()`, os três mais próximos. Uma gema vale 50 moedas só para pôr em ordem (`vale`).
 - Partes em `DR`: `rJog`, `rRk`, `rPf`, `rCq` e `rLj`. Folha que sobe: `abre(html, nome)`. Entrega da medalha: `entrega`; no progresso de verdade é só demonstração.
 - **Avatar:** as comemorações são 14 quadros tirados do boneco em 3D da própria pessoa (`pede`, `quadros`), guardados no Cache Storage (`cig-play`) até o visual mudar. Enquanto não ficam prontos, aparece a figura parada (`.st`). `sp(gesto, 1)` desenha.
 - Medidas do quarto em `--q` (1% da largura, posto por `mede`): `cqw` não existe antes do iOS 16.
@@ -27,7 +30,7 @@ Página `jogos/connect-play.html`, no app desde 1º/1/2027, só na conta do admi
 `pip install bpy` (usado o 5.3.1 com Python 3.13; poucos segundos por peça). Os caminhos apontam para `/home/claude/previa`: copiar esta pasta para lá. As imagens finais saem em `site/img/` e vão para `jogos/play/`.
 
 - `pecas.py` lê as partes dos bonecos prontos (`personagens/*.bin`) e as desenha sozinhas: os bichos e quase todos os objetos já estavam esculpidos. `itens.py` faz as da loja; `loja.py`, a barraca.
-- `trof.py`: medalhas, troféu, pódio, prateleira e insígnias (`GL`, um desenho por conquista, em cinco faixas). `trof.py escl` faz os oito escudos com a logo (`marca` lê os traços de `tools/logo/gen.py`; pede `shapely` e `svgpathtools`): se a logo mudar, refazer. Saída em 300 px, webp 86. `cenas.py`: as seis vistas (pede `kit.py`, de `tools/jornada`, e `ver.py`, de `tools/personagens`, em `/tmp/ar/esc`). `ctl.py`: cores do controle.
+- `trof.py`: medalhas, troféu, pódio, prateleira e insígnias (`GL`, um desenho por conquista, em cinco faixas). `trof.py medl` faz as três medalhas ainda não ganhas, com a logo (336 x 416, webp 86); a barraca (`loja.py 1100 72`) tem a logo no selo. `trof.py escl` faz os oito escudos com a logo (`marca` lê os traços de `tools/logo/gen.py`; pede `shapely` e `svgpathtools`): se a logo mudar, refazer. Saída em 300 px, webp 86. `cenas.py`: as seis vistas (pede `kit.py`, de `tools/jornada`, e `ver.py`, de `tools/personagens`, em `/tmp/ar/esc`). `ctl.py`: cores do controle.
 - `grupo.py`: avatares das pessoas inventadas (`av-*`, `ro-*`), com `tools/avatar/prepara.sh` e a porta 8140. Rosto com a câmera `[.30,.035,2.02,[0,1.468,0],24]`, para não cortar o cabelo.
 - `tenda.py`: a moldura da tenda, que o quarto substituiu. `imagens.py` converte tudo.
 

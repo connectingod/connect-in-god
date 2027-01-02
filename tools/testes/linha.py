@@ -57,7 +57,7 @@ async def main():
         for _ in range(6):
             await joga(p,f,'pat','d');await f.tap('[data-fim]');await p.wait_for_timeout(150)
             if len((await SL(f))['des'])==30:break
-        x=await V(f,'#t-f');C('completou a linha: emblema','Tema completo' in x and 'Os Patriarcas' in x,x[:300]);await f.tap('[data-ab=pre]');await p.wait_for_timeout(300);await Y(p.a,"fTema('pat')");C('uma estrela',await p.a.evaluate("document.querySelectorAll('#fc .nq li:not(.z_)').length")==1 and await p.a.evaluate("!document.querySelector('[data-tema=pat]').classList.contains('z')"));C('sem aviso repetido na aba',await Y(p.a,'D.novos.length')==0);await Y(p.a,'fecha()')
+        x=await V(f,'#t-f');C('completou a linha: emblema','Tema completo' in x and 'Os Patriarcas' in x,x[:300]);await f.tap('[data-ab=pre]');await p.wait_for_timeout(300);C('Ver o prêmio abre nos Emblemas',await p.a.get_attribute('[data-cqp=emb]','aria-pressed')=='true');await Y(p.a,"fTema('pat')");C('uma estrela',await p.a.evaluate("document.querySelectorAll('#fc .nq li:not(.z_)').length")==1 and await p.a.evaluate("!document.querySelector('[data-tema=pat]').classList.contains('z')"));C('sem aviso repetido na aba',await Y(p.a,'D.novos.length')==0);await Y(p.a,'fecha()')
         await parte(p,p.a,'jog');await entra(p,p.a,'quem-sou-eu');f=await jogo(p);await f.tap('#t-i [data-t="pat"]')
         for i in range(5):
             R=(await ST(f))['r'];nome=await f.evaluate("k=>P[k].n",R['L'][i]);await f.locator(f'#j-o button[data-n="{nome}"]').tap();await p.wait_for_timeout(100);await f.tap('[data-pr]');await p.wait_for_timeout(100)

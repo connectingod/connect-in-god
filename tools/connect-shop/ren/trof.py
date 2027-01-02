@@ -78,7 +78,8 @@ def laco(c1,c2,dupla=True):
             P=[(base[0][0]+n[0]*u0,base[0][1]+n[1]*u0),(base[0][0]+n[0]*u1,base[0][1]+n[1]*u1),(base[1][0]+n[0]*u1,base[1][1]+n[1]*u1),(base[1][0]+n[0]*u0,base[1][1]+n[1]*u0)];prisma(P,.10-(.03 if sx>0 else 0),.05-(.03 if sx>0 else 0),m,.008,2)
 def folha(cx_,cz,ang,t,m,y):
     P=[(0,-1),(.34,-.45),(.36,.1),(.18,.62),(0,1),(-.18,.62),(-.36,.1),(-.34,-.45)];c,s=math.cos(ang),math.sin(ang);prisma([(cx_+(x*c-z*s)*t,cz+(x*s+z*c)*t) for x,z in P],y+.04,y-.04,m,.009,2)
-def medalha(q,cores=('#ff5a3c','#fff1dc')):
+def medalha(q,cores=('#ff5a3c','#fff1dc'),logo=False):
+    """logo: a medalha ainda não ganha (medl-*), com a logo no lugar do número"""
     s=limpa();a,b=metal(q,MET[q]);laco(*cores)
     torno([(0,.02),(.60,.02),(.63,.05),(.86,.05),(.89,.115),(.95,.14),(1.0,.115),(1.02,.05),(1.02,-.06),(.97,-.10),(0,-.10)],a,160)
     torno([(0,.028),(.598,.028)],b,120);torno([(.585,.02),(.60,.075),(.635,.085),(.655,.05)],a,120)
@@ -86,7 +87,8 @@ def medalha(q,cores=('#ff5a3c','#fff1dc')):
         for i in range(7):
             g=math.radians(-66+i*20.5);r=.755;x=sx*math.cos(g)*r;z=math.sin(g)*r;folha(x,z,(g if sx>0 else math.pi-g)+(.28 if sx>0 else -.28)+(0 if sx>0 else math.pi)*0-(0 if sx>0 else math.pi)+0,.125,a,-.085)
     prisma(estr(.115,.052,5,0,-.76),-.05,-.12,a,.014,2)
-    quadro(s,'med-'+q,420,520,2.16,(0,0,.27),am=64)
+    if logo:marca(.90,(0,.01),-.02,-.10,M('cgb','#fffaf2',.28,0,.6),M('cgz','#ff5a3c',.25,.1,.5))
+    quadro(s,('medl-' if logo else 'med-')+q,420,520,2.16,(0,0,.27),am=64)
 def trofeu(q='ouro'):
     s=limpa();a,b=metal(q,MET[q]);e=M('esm','#3a1746',.25,0,1);v=M('ver','#ff5a3c',.25,0,1)
     cup=[(0,.98),(.10,.98),(.12,1.02),(.30,1.10),(.50,1.28),(.63,1.55),(.69,1.90),(.70,2.18),(.755,2.21),(.755,2.27),(.69,2.29),(.655,2.26),(.63,1.9),(.55,1.55),(.40,1.32),(0,1.22)]
@@ -186,6 +188,8 @@ if __name__=='__main__':
     q=sys.argv[1]
     if q in('med','tudo'):
         medalha('ouro');medalha('prata',('#5a35a8','#e9e2ff'));medalha('bronze',('#1c63b8','#dff0ff'))
+    if q in('medl','tudo'):
+        medalha('ouro',logo=True);medalha('prata',('#5a35a8','#e9e2ff'),True);medalha('bronze',('#1c63b8','#dff0ff'),True)
     if q in('trof','tudo'):trofeu()
     if q in('ins','tudo'):
         for g in GL:

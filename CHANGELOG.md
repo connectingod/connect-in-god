@@ -2,6 +2,16 @@
 
 Registro das mudanças já publicadas, por data. O guia de trabalho fica em `CLAUDE.md`; aqui fica o que já foi feito, para consulta. Cada nova publicação com mudança visível acrescenta uma entrada aqui e um item em `NOVIDADES` no index.html.
 
+## Atualização de 2/1/2027 (Connect Play: Conquistas em três divisões, Loja mais curta e logo na barraca e nas medalhas, na prévia), sem mudança no Firestore
+
+- **Aprovado pelo Roger**, das sugestões que ele pediu. Sem item em `NOVIDADES`: só o administrador vê.
+- **Conquistas:** bloco Para receber no alto, com até três itens, um botão em cada e Receber tudo. Abaixo, três divisões: Conquistas, Medalhas (sala de troféus e escudos) e Emblemas (os 14 em grade, no lugar da fileira que rolava para o lado). A página passou de cerca de 2.840 para 1.400 pontos. Emblema novo também aparece no bloco, e o aviso da barra só some depois que a pessoa vê o emblema. No fim da partida, Ver o prêmio abre direto em Emblemas.
+- **Ranking:** quem está abaixo do 10º lugar se vê logo depois da lista, com a posição e quantos pontos faltam para entrar entre os dez. Na prévia há só nove pessoas inventadas, então a linha ainda não aparece para o Roger.
+- **Loja:** a barraca ficou com pouco mais da metade do tamanho, com a frase ao lado. Novo bloco Dá para comprar agora: o melhor de cada parte que as moedas e as gemas já pagam, até seis; sem nada ao alcance, Falta pouco, com os três mais próximos. As listas repetidas viraram quadradinhos, com quantos a pessoa já tem. A página passou de cerca de 5.400 para 2.100 pontos.
+- **Logo:** no selo da barraca, que também cresceu, e no centro da medalha ainda não ganha. Na primeira vitória, a logo dá lugar ao número.
+- **Corrigido:** em celular de 320 pontos com 10 mil moedas ou mais, o título Connect Play saía cortado.
+- **Testado:** `play.py` (ampliado: as três divisões, receber tudo, 23º lugar, loja com cinco saldos), `centro.py`, `jogos.py`, `linha.py`, `jornada.py` e `voltar_and.py`. Falta conferir no iPhone.
+
 ## Atualização de 2/1/2027 (Connect Play: mais quatro jogos em setembro, na prévia), sem mudança no Firestore
 
 - **Pedido do Roger:** pôr em setembro quatro jogos dos PDFs dele, com os quadradinhos iguais aos outros. Entraram Quem falou isso?, Batalha de memorização, Qual livro sou eu? e Decifre o versículo (no PDF, Código Secreto, nome de um jogo de tabuleiro vendido no Brasil). Só os quadradinhos: nenhum jogo foi começado. Sem item em `NOVIDADES`: só o administrador vê.

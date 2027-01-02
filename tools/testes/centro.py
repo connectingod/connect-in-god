@@ -5,7 +5,7 @@ _=os.path.join(os.path.dirname(os.path.abspath(__file__)),'play.py');exec(open(_
 from PIL import Image,ImageChops
 ALVOS={ # seletor: (o que esconder dentro dele ('' = o texto dele), onde é o centro: fração x, y)
  '#ab button:not(.me1)':('.tx',.5,None),'#ab u':('',.5,.5),'.nv>.es':('b',.5,.49),'.nv>.es.k':('b',.5,.555),'.tr .bo>u':('',.5,.5),'.tr .bt u':('',.5,.5),'.bt':('',.5,.5),'.sg button':('',.5,.5),'.ch button':('',.5,.5),'.md:not(.no0)':('b',.5,.601),'.va .le span':('',.5,None),
- '.es8 .es':('b',.5,.49),'.pl .es':('b',.5,.49),'.vt':('svg',.5,.5),'.me button:not([disabled])':('svg',.5,.5),'#fx':('svg',.5,.5),'.it .c':('',.5,.5),'.it em':('',.5,.5),'.it s':('svg',.5,.5),'.tj i':('svg',.5,.5),'.jg .bt':('',.5,.5),'.gi .rc':None,'.nm div':('',.5,None),'.rs div':('',.5,None),'.gr':None,'.po .n':('',.5,None),'.no button':('',.5,None),'#pv .s':('span',.5,None),'.a3':('',.5,.5)}
+ '.es8 .es':('b',.5,.49),'.pl .es':('b',.5,.49),'.vt':('svg',.5,.5),'.me button:not([disabled])':('svg',.5,.5),'#fx':('svg',.5,.5),'.it .c':('',.5,.5),'.it em':('',.5,.5),'.it s':('svg',.5,.5),'.tj i':('svg',.5,.5),'.jg .bt':('',.5,.5),'.gi .rc':None,'.nm div':('',.5,None),'.cg i':('img',.5,.5),'.gr':None,'.po .n':('',.5,None),'.no button':('',.5,None),'#pv .s':('span',.5,None),'.a3':('',.5,.5)}
 async def mede(p,f,quem,dsf=3,lim=.9):
     o=[];off=await p.evaluate("(()=>{const r=document.querySelector('#pl-f iframe').getBoundingClientRect();return [r.left,r.top]})()")
     for s,c in ALVOS.items():
@@ -34,6 +34,10 @@ async def m():
             for k in('jog','rk','cq','lj','pf'):
                 await parte(p,f,k);await p.wait_for_timeout(500)
                 for x in await mede(p,f,f'{w} {k}'):print(x)
+                if k=='cq':
+                    for q in('med','emb'):
+                        await f.tap(f'.sg [data-cqp={q}]');await p.wait_for_timeout(500)
+                        for x in await mede(p,f,f'{w} {k} {q}'):print(x)
             await c.close()
         await b.close()
 asyncio.run(m())

@@ -136,7 +136,7 @@ html.so #sc,html.so .top,html.so .bx,html.so #fx{display:none}.pa p button{displ
 <div id="so_"><p>A Jornada abre dentro do app, no Connect Play.</p></div>
 
 <div id="no" role="dialog" aria-modal="true" aria-labelledby="noh"><div class="ra"></div><section><div class="im"><img alt="" id="noi"></div><p id="nop"></p><h2 id="noh"></h2><q id="noq"></q><small id="nor"></small><button type="button" id="nob">Continuar</button></section></div>
-<script src="play/efeitos.js?v=c1949320"></script>
+<script src="play/efeitos.js?v=55ccca9c"></script>
 <script>
 const $=i=>document.getElementById(i),SC=$('sc'),APP=(()=>{try{return parent!==window&&parent.CIGJ||null}catch(e){return null}})(),NIV=APP&&APP.nivel?APP.nivel():{n:1,f:300,w:0,tot:0,ex:0},EX=!!NIV.ex,SO=!!APP&&APP.quer==='avatar',CH='cig-jogos',CK=EX?'jorx':'jor',RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
 /* ===== avatar em 3D: o motor, o guarda-roupa e as peças ficam em avatar/ e só são baixados depois que o mapa aparece. Guia: tools/avatar/LEIA.md ===== */
@@ -200,7 +200,7 @@ AR.forEach((a,i)=>{const d=document.createElement('div');d.className='pl';d.id='
 const n9=document.createElement('div');n9.className='n';n9.innerHTML='<img src="jornada/nuvem-1.webp?v=1" alt="" loading="lazy"><img src="jornada/nuvem-2.webp?v=1" alt="" loading="lazy">';m.appendChild(n9);
 /* chão: sobra embaixo da arena 1, para o nome dela parar acima da barra de baixo quando a pessoa rola até o fim */
 const ch0=document.createElement('div');ch0.id='ch0';m.appendChild(ch0);const n0=n9.cloneNode(true);n0.style.filter='brightness(.62) saturate(1.7) hue-rotate(8deg)';m.insertBefore(n0,$('pl0'));
-m.appendChild(A);A.style.setProperty('--pe',-PEH+'%');if(BX){const c=$('cb');c.src=`play/it-${LJ.comp}.webp?v=${/*PLV*/'c1949320'/*FIM*/}`;c.style.setProperty('--cw',BX);c.hidden=false}
+m.appendChild(A);A.style.setProperty('--pe',-PEH+'%');if(BX){const c=$('cb');c.src=`play/it-${LJ.comp}.webp?v=${/*PLV*/'55ccca9c'/*FIM*/}`;c.style.setProperty('--cw',BX);c.hidden=false}
 const po=n=>{const i=Math.floor((n-1)/5),k=(n-1)%5,s=$('a'+i),w=m.clientWidth;return [PE[i][k][0]/100*w,s.offsetTop+PE[i][k][1]/100*s.offsetHeight]};
 const nuv=()=>{AR.forEach((a,i)=>{if(i<7)$('n'+i).style.top=$('a'+i).offsetTop+'px'});AR.forEach((a,i)=>{const s=$('a'+i);$('pl'+i).style.top=s.offsetTop+s.offsetHeight*a.t/100+'px'});n9.style.top=$('a'+(NA()-1)).offsetTop+'px';n0.style.top=ch0.offsetTop+m.clientWidth*.05+'px'};
 const bota=(x,y)=>A.style.transform=`translate(${x-A.offsetWidth/2}px,${y}px)`;
