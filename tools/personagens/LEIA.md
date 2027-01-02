@@ -105,7 +105,9 @@ Peças: `nuc.h` (formas por distância, mechas, malha), `gente.h` (rosto com ida
 
 ## Personagens do Quem sou eu? (desde 2/1/2027)
 
-Lista, marcas e situação dos 32 grupos: `claude/quem-sou-eu-personagens.md`, no projeto. **Grupos 1 e 2 prontos e no jogo em 2/1/2027: Isaque, Ismael, Jacó e Esaú; Arão, Saul, Barnabé e Filipe, o evangelista.** O Roger dispensou a prévia nos dois. Próximo: grupo 3 (os filhos de Lia: Rúben, Simeão, Levi, Judá, Issacar e Zebulom), quando ele pedir. Eles abrem o tema Os filhos de Jacó, que no Quem sou eu? só aparece com pelo menos cinco personagens.
+Lista, marcas e situação dos 32 grupos: `claude/quem-sou-eu-personagens.md`, no projeto. **Grupos 1, 2 e 3 prontos e no jogo em 2/1/2027: Isaque, Ismael, Jacó e Esaú; Arão, Saul, Barnabé e Filipe, o evangelista; Rúben, Simeão, Levi, Judá, Issacar e Zebulom.** O Roger dispensou a prévia nos três. Próximo: grupo 4 (Dã, Naftali, Gade, Aser e Benjamim), quando ele pedir. Eles completam o tema Os filhos de Jacó, aberto no grupo 3.
+
+**Começar por `corpo.h`** (grupo 3): o homem inteiro sai de medidas, e sobra esculpir só o que é próprio de cada um. Os seis do grupo 3 são os melhores modelos para copiar.
 
 Estes personagens **não entram na galeria de favoritos**, que todos veem: o nome vai em `PERS_J`, no index.html (e não em `PERS` nem em `PERS_A`), e o 3D abre só pelo jogo, que continua na conta do administrador. Pôr na galeria é decisão do Roger.
 
@@ -113,10 +115,10 @@ Estes personagens **não entram na galeria de favoritos**, que todos veem: o nom
 
 1. `tools/personagens/prepara.sh /tmp/p3` e, logo depois, `cp personagens/*.bin /tmp/p3/site/`, senão `leva.py` não acha os modelos antigos. Não gerar de novo os que já existem: o arquivo muda e todos baixam outra vez (se acontecer, `git checkout` no `.bin`, copiar para `/tmp/p3/site/` e repetir `leva.py`).
 2. Ler o texto de cada um em `books/` e decidir a marca (o que se vê na silhueta do retrato), a roupa, a cena e a ação, com o que fica de fora.
-3. Escrever `<id>.cpp` com `#include "homem.h"` (homens; para mulheres, partir de Raquel ou Lia), pôr `X(<id>)` em `lista.h`, `./gera.sh <id>` (30 segundos; `LOG=50` mostra os triângulos por peça) e `python3 olha.py <id> corpo,rosto,lado,costas` com `python3 -m http.server 8790` ligado na pasta. A primeira compilação de todos leva uns 3 minutos: deixar rodando no fundo enquanto se leem os textos. Para ver a cena inteira, `python3 cena_t.py <id> <propriedade> <duração> <segundos...>` (aqui o valor é o segundo da cena); é melhor que `mov.py`.
-4. Movimento em `site/cena.js` e `python3 mov.py <id> <propriedade> valores`. **O valor é o tempo que falta**, não o segundo da cena.
+3. Escrever `<id>.cpp` com `#include "corpo.h"` (homens; para mulheres, partir de Raquel ou Lia), pôr `X(<id>)` em `lista.h`, `./gera.sh <id>` (30 segundos; `LOG=50` mostra os triângulos por peça) e `python3 olha.py <id> corpo,rosto,lado,costas` com `python3 -m http.server 8790` ligado na pasta. A primeira compilação de todos leva uns 3 minutos: deixar rodando no fundo enquanto se leem os textos. Para ver a cena inteira, `python3 cena_t.py <id> <propriedade> <duração> <segundos...>` (aqui o valor é o segundo da cena); é melhor que `mov.py`.
+4. Movimento em `site/cena.js` (desde o grupo 3, basta a função da cena e, no JSON, `"cena":["propriedade","função",duração]`: o visor liga, conta o tempo e chama sozinho; não mexer mais em `mostra` nem em `passo`) e `python3 mov.py <id> <propriedade> valores`. **O valor é o tempo que falta**, não o segundo da cena.
 5. Textos em `#dados`, cor em `data-p` e botão em `#acao`, no `site/index.html`; `testa.py <id> 1` fotografa na página, com a noite de verdade (em `mov.py` o fundo é sempre claro).
-6. Retrato: enquadramento em `E['busto']` de `ver.py`, `./esc <id> <id>.bin .85 "" <id>.json`, `v/bin/python ver.py <id> busto 72` (35 segundos) e reduzir para 480 x 540, `.webp`, qualidade 86. Com objeto largo, distância de 4,0 a 4,4.
+6. Retrato: enquadramento em `E['busto']` de `ver.py` e `./retratos.sh <ids>` (uns 75 segundos cada; deixar no fundo enquanto se escrevem os textos). Ele faz o modelo fino, a foto e o `.webp` de 480 x 540. Com objeto largo, distância de 4,0 a 4,4.
 7. Copiar as fontes de `/tmp/p3` para `tools/personagens/` e rodar `leva.py` na raiz.
 8. No app: `MOV` em `personagens/ver.html`; `PERS_J` e `CP_T` no index.html; `P` e `T` no jogo (tirar o nome de `m` ou `f`); `COR` e as imagens dos fatos na Linha do tempo. Figura de `SB` que fica sem uso sai. Depois, `tools/jogos/confere.py -v` e ler os versículos das pistas.
 9. Testes: antes, `tools/testes/prepara.sh` (desde 2/1/2027 instala também as letras dos testes dos jogos). Rodar um de cada vez: dois juntos passam do tempo e dão falha falsa. `acoes.py` (acrescentar o id em `P`), `jogos.py`, `linha.py`, `play.py` e `jornada.py`; `p7c.py` confere os antigos com o visor novo. Refazer a conta do nível máximo em `tools/jogos/LEIA.md`: o exemplo cheio usa esse nível, e `play.py` e `jornada.py` o esperam escrito (hoje, 14).
@@ -148,10 +150,48 @@ No visor, desde o grupo 2: `pegaEm(braço, lugar, ponto da mão, cotovelo, palma
 - **Jacó** (`escada`, `unge`, 14,6 s): anoitece, ele dorme com a cabeça na pedra, a escada de luz aparece, amanhece, ele põe a pedra em pé e derrama o azeite. Os anjos são só luzes; Deus não é desenhado. Sem barba e de azul-acinzentado, para não parecer o irmão.
 - **Esaú** (`guisado`, `come`, 13,2 s): a palavra PRIMOGENITURA, em luz, perde o brilho enquanto ele come. Símbolo nosso, e a página diz isso. Começou de verde e ficou com cara de duende irlandês: ruivo não combina com verde.
 
+- **Rúben** (`mandragoras`, `arranca`, 13,6 s): guarda no cesto a mandrágora que tem na mão, ajoelha-se, puxa outra da terra em duas tentativas e a ergue. Duas plantas se revezam: a do cesto vira a da terra no fim. Lia e Raquel ficam de fora.
+- **Simeão** (`cativo`, `liberta`, 13,8 s): amarrado na prisão do Egito, faz força, os dias passam pela janela, vem uma luz do lado da porta e a corda cai. A espada na parede e a bainha vazia lembram Siquém, que não é mostrada. José e os irmãos ficam de fora. Na KJA o texto diz acorrentado, e a página avisa.
+- **Levi** (`servico`, `entrega`, 14,4 s): finca a espada nas pedras, toca a roupa de linho, e sobem os nomes Gérson, Coate e Merari. Símbolo nosso, e a página diz que a roupa é dos levitas, muito depois.
+- **Judá** (`fiador`, `responde`, 14,2 s): ajoelha-se com a mão no peito, aparece Gênesis 43:9 (na KJA, a frase dela, por `KJA.juda.carta`), ergue o cetro e o filhote ruge. Não é rei, e a página diz isso.
+- **Issacar** (`descanso`, `descansa`, 14 s): põe o saco no chão, enxuga a testa, se espreguiça, as flores abrem, e baixa o ombro para levar a carga de novo. O jumento segue a borboleta.
+- **Zebulom** (`porto`, `puxaB`, 14,2 s): puxa o barco até o cais, amarra a corda no poste, um peixe salta, e o barco volta ao lugar.
+
 - **Arão** (`florir`, `brota`, 14,4 s): a vara seca vai para o suporte com as outras onze, anoitece, ele ora, e só ela brota, floresce e dá amêndoas; de manhã ele a pega de volta. Moisés e o tabernáculo ficam de fora, e a página diz que quem pôs e tirou as varas foi Moisés.
 - **Saul** (`alivio`, `acalma`, 13,8 s): atormentado, com sombras em volta da cabeça (símbolo nosso), ele melhora quando a harpa toca. Davi fica de fora: a harpa toca sozinha. A lança nunca sai do chão.
 - **Barnabé** (`repartir`, `reparte`, 14,6 s): a luz do campo enche a bolsa, ele se ajoelha e a deixa no chão, e as moedas viram pão, mantas e um jarro de azeite (ideia nossa). Os apóstolos ficam de fora. Ajoelhar usa `joelho`, `agacha` e `curva`, como em Raquel.
 - **Filipe, o evangelista** (`correr`, `alcancaC`, 14 s): corre até a carruagem, aparecem as falas de Atos 8:32 e 8:30, ele para e explica. O etíope (grupo 29) e os animais ficam de fora. Quem lê na KJA vê as falas dela (`KJA.filipe.carta`, em `ver.html`). O chão anda um número inteiro de voltas, para tudo terminar onde começou. Na página o nome é Filipe; no jogo e em `PERS_J`, Filipe, o evangelista.
+
+### `corpo.h`, desde o grupo 3
+
+`Homem` guarda as medidas: `w` largura do tronco, `gb` e `gp` grossura de braços e pernas, `hem` barra, `longa` túnica até o pé, `comp` manga comprida, `mt` onde a manga acaba, `vg` fenda do decote, `t0`/`t1`/`de` cores da túnica e da barra, `cb`/`bb` cabelo e barba. Criar com `new`, guardado em `static`, e preencher uma vez só. Depois chamar, na ordem:
+
+- `peleP` (pele; mãos abertas ou fechadas de troca; `pernas = false` para usar `pernasP`), `rostoP` (olhos, sorriso, cabelo, barba), `tunicaP`, `cintoP` (0 couro com fivela, 1 faixa com nó), `pesP` (pontas dos pés na túnica comprida), `mantoP` (manto aberto na frente), `lencoP` (lenço com nó e pontas; usar `rostoP(P, h, false)`), `cachosP` (cabelo em cachos), `capimP`, `correiaH` (correia atravessada), `laminaE` e `caboE` (espada com a ponta na origem), `lajeH` (piso de pedra).
+- `pernasP`: coxa, canela e pé com junta. No visor, `pisa_([[x, y, z, giro], [...]])` prende os pés no chão e dobra os joelhos sozinho: serve para quem usa túnica curta e se abaixa ou faz força (Issacar e Zebulom).
+- `rigP(h)` e `pernasJ(h)` escrevem as juntas no JSON.
+
+No visor, também: `dobra_(ajoelha, agacha, inclina)`, `luzes(n)` (pontos de luz), `letreiro(linhas, fonte)` (palavra ou frase no ar, com as cores do tema), `torroes` e `salta_` (terra ou gotas que saltam), `cordaV_` e `poeCorda_` (corda que muda de forma a cada quadro). O estado da cena fica em `this.cn`, criado na primeira chamada.
+
+Em `ver.py`, `poe` aceita um 10º número, o tamanho (a cabeça do filhote de Judá).
+
+### Para o grupo 4 (Dã, Naftali, Gade, Aser e Benjamim)
+
+- Completa o tema Os filhos de Jacó (11; José fica em Os Patriarcas). Em `jogos/quem-sou-eu.html`, tirar os cinco de `m` no tema `jac` e pôr em `L`, igual a `CP_T` no index.html. Podem ficar em `m` José, Manassés e Efraim. `f` continua vazio: mulher na lista seria descartada na hora.
+- Linha do tempo: o fato `copo` (Gn 44:12), hoje com a figura da taça, pode ganhar o boneco de Benjamim. `benjamim` (o nascimento) fica com Raquel. A figura da taça continua: Belsazar e Neemias também usam.
+- Todos começam por `corpo.h`. São irmãos dos seis: conferir com as cores do grupo 3, abaixo, e buscar cabelo, pose e objeto que mudem a silhueta. Benjamim é o mais novo: sem barba ou com pouca.
+- Serpente (Dã) e cerva (Naftali) são bichos novos. O filhote de leão de Judá (`juda.cpp`) e o jumento de Issacar (`issacar.cpp`) mostram como fazer com poucos triângulos e mexer a cabeça.
+
+### Aprendido no grupo 3
+
+- O que fica enterrado ou atrás da base aparece por baixo dela: encurtar a peça enquanto está na terra (a raiz da mandrágora).
+- Luz aditiva com cor fraca escurece o fundo claro da página: usar cor cheia e mexer só na transparência (o feixe da janela de Simeão).
+- Vela branca com duas faixas azuis lembra a bandeira de Israel: ficou com uma faixa coral.
+- Frase na cena: conferir se não bate no que o personagem segura (o cetro de Judá).
+- Saco visto de ponta vira bola: inclinar para mostrar o comprimento.
+- Avental ou ombreira por cima da túnica precisa de uns 0,02 de folga, senão a túnica atravessa quando ele se inclina.
+- Mapas: em Josué 19:11 a Bíblia Livre diz que a terra de Zebulom vai até o mar. Não afirmar que ela não tinha praia.
+- Cores de roupa do grupo 3: verde (Rúben), cinza-grafite e laranja (Simeão), azul e branco (Levi), roxo, ouro e mostarda (Judá), amarelo, couro e verde (Issacar), creme, azul e coral (Zebulom). Fundos no jogo: `#fbd8b4`, `#cfe6f2`, `#fbe3b6`, `#dfe9b4`, `#c9dcf6`, `#a9dce4`.
+- Tamanho dos seis: de 0,69 a 0,92 MB, entre 85 e 115 mil triângulos.
 
 ### Aprendido no grupo 2
 

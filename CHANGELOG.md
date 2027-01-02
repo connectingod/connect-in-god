@@ -2,6 +2,16 @@
 
 Registro das mudanças já publicadas, por data. O guia de trabalho fica em `CLAUDE.md`; aqui fica o que já foi feito, para consulta. Cada nova publicação com mudança visível acrescenta uma entrada aqui e um item em `NOVIDADES` no index.html.
 
+## Atualização de 2/1/2027 (Quem sou eu?: Rúben, Simeão, Levi, Judá, Issacar e Zebulom em 3D, na prévia), sem mudança no Firestore
+
+- **Pedido do Roger:** esculpir o grupo 3 dos personagens novos e pôr no jogo sem mostrar antes. Sem item em `NOVIDADES`: só o administrador vê. Não entraram na galeria de personagens favoritos.
+- **Rúben** se ajoelha, tira uma mandrágora da terra e a ergue. **Simeão** espera amarrado na prisão do Egito, os dias passam pela janela, a luz entra e a corda cai. **Levi** deixa a espada, toca na roupa de linho, e sobem os nomes Gérson, Coate e Merari. **Judá** se ajoelha, diz que é fiador do irmão, ergue o cetro, e o filhote de leão ruge. **Issacar** descansa, se espreguiça e baixa o ombro para levar a carga de novo. **Zebulom** puxa o barco até o cais, amarra e acena. Cada página mostra os versículos e diz o que é imaginação ou símbolo. A matança de Siquém só é lembrada pela espada.
+- **Jogo:** de 49 para 55 personagens, com seis pistas cada um. Aparece o sétimo tema, Os filhos de Jacó, com emblema e moldura que já existiam. Nesse tema só há nomes de homem nas opções: uma mulher seria descartada na hora.
+- **Linha do tempo:** quatro fatos ganharam o boneco: as mandrágoras (Rúben), Simeão preso no Egito, Judá fiador e Judá no lugar de Benjamim. Siquém continua com a figura da espada, e os nascimentos, com Lia.
+- Os dois jogos chegam agora a 16.385 pontos, ainda no nível 14.
+- **Para os próximos grupos:** `corpo.h` monta o homem inteiro a partir de medidas, `retratos.sh` faz as imagens de uma vez, e a cena de cada um é declarada no JSON (`cena`). Tudo anotado no fim de `tools/personagens/LEIA.md`.
+- **Testado:** `acoes.py` com as seis ações do começo ao fim, duas vezes e com Reduzir movimento, `jogos.py`, `linha.py`, `play.py` e `jornada.py` (sem falhas), `p7c.py` (os 41 antigos com o visor novo), partidas inteiras do tema novo nos três modos e a abertura dos seis pelo jogo, em 390 e 320 pontos, na Bíblia Livre e na KJA. Falta conferir no iPhone.
+
 ## Atualização de 2/1/2027 (Quem sou eu?: Arão, Saul, Barnabé e Filipe em 3D, na prévia), sem mudança no Firestore
 
 - **Pedido do Roger:** esculpir o grupo 2 dos personagens novos e pôr no jogo sem mostrar antes. Sem item em `NOVIDADES`: só o administrador vê. Não entraram na galeria de personagens favoritos.

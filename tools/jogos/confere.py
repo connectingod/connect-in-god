@@ -20,7 +20,7 @@ for m in re.finditer(r"^(\w+):\{n:'([^']+)'.*?v:\['([^']+)','([^']+)'\],p:\[(.*?
         try:vs=vers(q)
         except Exception as x:e+=1;print('REFERÊNCIA',nome,q,x);continue
         if '-v' in sys.argv:print(f'\n{nome}: {t} ({q})');[print('   ',a,b) for a,b in vs]
-T=re.findall(r"^\w+:\{t:'([^']+)',s:'[^']+',L:\[([^\]]+)\],m:\[([^\]]+)\],f:\[([^\]]+)\]",s,re.M);tds=[x for _,L,_,_ in T for x in re.findall(r"\w+",L)]
+T=re.findall(r"^\w+:\{t:'([^']+)',s:'[^']+',L:\[([^\]]+)\],m:\[([^\]]+)\],f:\[([^\]]*)\]",s,re.M);tds=[x for _,L,_,_ in T for x in re.findall(r"\w+",L)]
 cp=json.loads(json.dumps(re.findall(r"n:'([^']+)',L:\[([^\]]+)\]",re.search(r"const CP_T=\{.*?CP_N=",open('index.html',encoding='utf-8').read(),re.S).group(0))))
 if [[a,b] for a,b,_,_ in T]!=cp:e+=1;print('CP_T do index.html diferente dos temas do jogo')
 if len(tds)!=n or len(set(tds))!=n:e+=1;print('personagem fora de tema ou repetido',len(tds),n)

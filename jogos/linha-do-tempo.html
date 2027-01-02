@@ -164,7 +164,7 @@ pat:{t:'Os Patriarcas',s:'Gênesis 6 a 45',E:[['arca','Noé constrói a arca','n
  ['irmaos','José diz aos irmãos quem ele é','jose','gn 45:3-4']]},
 jac:{t:'Os filhos de Jacó',s:'Gênesis 29 a 50',E:[['ruben','Nasce Rúben, filho de Lia','lia','gn 29:32'],
  ['juda','Nasce Judá, filho de Lia','lia','gn 29:35'],
- ['mandra','Rúben acha mandrágoras no campo','*broto','gn 30:14'],
+ ['mandra','Rúben acha mandrágoras no campo','ruben','gn 30:14'],
  ['siquem','Simeão e Levi pegam a espada contra Siquém','*espada','gn 34:25'],
  ['tunica','Jacó dá a José uma roupa de várias cores','*tunica','gn 37:3'],
  ['feixes','José sonha com os feixes no campo','*trigo','gn 37:5-7'],
@@ -178,11 +178,11 @@ jac:{t:'Os filhos de Jacó',s:'Gênesis 29 a 50',E:[['ruben','Nasce Rúben, filh
  ['manasses','Nascem Manassés e Efraim, filhos de José','*bebe','gn 41:50-52'],
  ['fome','Começam os sete anos de fome','*trigo','gn 41:54'],
  ['trigo','Dez irmãos vão ao Egito comprar trigo','*saco','gn 42:3'],
- ['simeao','Simeão fica preso no Egito','*corrente','gn 42:24'],
- ['fiador','Judá promete cuidar de Benjamim','*mao','gn 43:8-9'],
+ ['simeao','Simeão fica preso no Egito','simeao','gn 42:24'],
+ ['fiador','Judá promete cuidar de Benjamim','juda','gn 43:8-9'],
  ['mesa','José come com os irmãos sem dizer quem é','*mesa','gn 43:31-34'],
  ['copo','O copo de prata aparece no saco de Benjamim','*taca','gn 44:12'],
- ['lugar','Judá pede para ficar no lugar de Benjamim','*corrente','gn 44:33'],
+ ['lugar','Judá pede para ficar no lugar de Benjamim','juda','gn 44:33'],
  ['carros','Jacó vê os carros do Egito e se anima','*carro','gn 45:27'],
  ['descem','Jacó vai com toda a família para o Egito','*camelo','gn 46:5-7'],
  ['abraco','José abraça o pai em Gósen','jose','gn 46:29'],
@@ -554,7 +554,7 @@ via:{t:'Viagens e cartas',s:'Atos 13 a 28',E:[['chipre','Barnabé e Saulo navega
  ['anjomar','Um anjo fala com Paulo na tempestade','*tempestade','at 27:23-24'],
  ['vibora','Uma víbora morde a mão de Paulo','*serpente','at 28:3-5'],
  ['alugada','Paulo recebe visitas numa casa alugada em Roma','*casa','at 28:30']]}};
-const COR={noe:'#b9dcd8',abraao:'#f3d5a4',sara:'#f5cdb8',isaque:'#d6e4a6',ismael:'#a9d6ea',rebeca:'#f6c6d2',jaco:'#f2c3c9',esau:'#bfe0b4',raquel:'#d5c4ee',lia:'#c2d4f5',jose:'#f7dc9a',ana:'#f3c9bd',samuel:'#cfe0b8',saul:'#d3d0ee',davi:'#bfe0f2',abigail:'#f8cfa6',salomao:'#f6d98c',elias:'#f7bfa0',eliseu:'#b7dfd0',joquebede:'#c9e3d6',arao:'#c6e5ea',miria:'#f7c9d4',moises:'#f3cfae',josue:'#f1d79c',raabe:'#f2b9a8',debora:'#cfe3b4',gideao:'#bcd3ee',rute:'#f6dca0',noemi:'#d3c8ea',ester:'#ecc0e0',daniel:'#b9d9e8',jonas:'#a9dbe2',maria:'#bcd6f3',isabel:'#e3d0b0',joaobatista:'#dcc59b',mateus:'#cbd8a6',marta:'#f4cfa0',madalena:'#eab8b8',lazaro:'#c5d6da',pedro:'#a8cdeb',joao:'#bfe0c4',barnabe:'#f4c6c0',estevao:'#f5d58e',filipe:'#f9d3a4',paulo:'#e6c3a3',lidia:'#d9b8ec',priscila:'#b8e0da',timoteo:'#c8d0f2'};
+const COR={noe:'#b9dcd8',abraao:'#f3d5a4',sara:'#f5cdb8',isaque:'#d6e4a6',ismael:'#a9d6ea',rebeca:'#f6c6d2',jaco:'#f2c3c9',esau:'#bfe0b4',raquel:'#d5c4ee',lia:'#c2d4f5',ruben:'#fbd8b4',simeao:'#cfe6f2',juda:'#dfe9b4',jose:'#f7dc9a',ana:'#f3c9bd',samuel:'#cfe0b8',saul:'#d3d0ee',davi:'#bfe0f2',abigail:'#f8cfa6',salomao:'#f6d98c',elias:'#f7bfa0',eliseu:'#b7dfd0',joquebede:'#c9e3d6',arao:'#c6e5ea',miria:'#f7c9d4',moises:'#f3cfae',josue:'#f1d79c',raabe:'#f2b9a8',debora:'#cfe3b4',gideao:'#bcd3ee',rute:'#f6dca0',noemi:'#d3c8ea',ester:'#ecc0e0',daniel:'#b9d9e8',jonas:'#a9dbe2',maria:'#bcd6f3',isabel:'#e3d0b0',joaobatista:'#dcc59b',mateus:'#cbd8a6',marta:'#f4cfa0',madalena:'#eab8b8',lazaro:'#c5d6da',pedro:'#a8cdeb',joao:'#bfe0c4',barnabe:'#f4c6c0',estevao:'#f5d58e',filipe:'#f9d3a4',paulo:'#e6c3a3',lidia:'#d9b8ec',priscila:'#b8e0da',timoteo:'#c8d0f2'};
 /* figura do fato que não tem personagem (viewBox 48): [fundo, desenho nosso]. Em T, o nome vem com asterisco */
 const SB={sol:['#ffe3a3','<path d="M24 5v6M24 37v6M5 24h6M37 24h6M10.600 10.600l4.200 4.200M33.200 33.200l4.200 4.200M37.400 10.600l-4.200 4.200M14.800 33.200l-4.200 4.200" stroke="#f08a24" stroke-width="3.400" stroke-linecap="round"/><circle cx="24" cy="24" r="9.500" fill="#ffb020"/><path d="M24 14.500a9.500 9.500 0 0 1 0 19z" fill="#f59312"/>'],
 luz:['#26377f','<path d="M24 3l3.500 14.500L42 12 30.500 22 46 24l-15.500 2L42 36l-14.500-5.500L24 45l-3.500-14.500L6 36l11.500-10L2 24l15.500-2L6 12l14.500 5.500z" fill="#ffd45e"/><circle cx="24" cy="24" r="7" fill="#fffbe8"/>'],
