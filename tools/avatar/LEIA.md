@@ -38,9 +38,10 @@ O pedido dele: avatar em 3D; mais roupas, acessórios, óculos escuros e colorid
 ## Objetos na mão (2/1/2027, pedido do Roger)
 
 - `MAO`, em `boneco.js`: `f` e `n` dizem onde o objeto fica na mão; `at`, lugar fixo no chão; `E` ou `D`, a pose do braço, com `d: [base, meio]`, quanto os quatro dedos fecham. O polegar não mexe.
-- Pedidos dele: a Bíblia vai na mão, com o braço esticado para baixo, nunca na frente do corpo; a bola aparece inteira, ao lado do corpo; o braço da prancha não pode parecer torto (passa por trás, e os dedos seguram a borda de fora).
+- **Bíblia, refeita no mesmo dia à tarde** (ele achou errada a primeira, em que a mão só encostava por cima da capa): a palma fica atrás do livro, os quatro dedos dobram por baixo e fecham na borda, e a cruz aparece inteira. `ff` corrige a mão mais curta do corpo feminino. `gp`: o livro fica de pé e a capa se vira para onde a palma olha, para não atravessar o braço nas palmas, no pulo e na dança. `lz` leva o antebraço para a frente quando a manga é grossa (`grossa`: casacos e túnica), e com o braço erguido o livro se afasta do pano.
+- Pedidos dele: a Bíblia vai na mão, com o braço para baixo, ao lado do corpo, nunca na frente dele; a bola aparece inteira, ao lado do corpo; o braço da prancha não pode parecer torto (passa por trás, e os dedos seguram a borda de fora).
 - Roupa larga e saia rodada afastam o braço sozinhas (`lg`, `sa`), e a manga grossa empurra a prancha para a frente (`lz`). Pose nova: olhar com casaco longo, saia rodada, túnica com manto e nos dois corpos.
-- `testa_mao.py` experimenta uma pose sem mudar o arquivo: `python3 testa_mao.py foto q,q3,ql bb_vinho "{l:'E',...}"`, ou `-` para a que está valendo; `'px_sol|{"sobre":"ca_longo"}'` troca a roupa. Olhar também os gestos (`A.festa`, `A.pulo`, `A.gesto`).
+- `testa_mao.py` experimenta uma pose sem mudar o arquivo: `python3 testa_mao.py foto q,q3,ql bb_vinho "{l:'E',...}"`, ou `-` para a que está valendo; `'px_sol|{"sobre":"ca_longo"}'` troca a roupa. `mao_roupas.py` mostra a mão com muitas roupas de uma vez, parado ou num gesto (`A.festa`, `A.pulo`, `A.gesto`): olhar casaco longo, camisa social, moletom, túnica, camiseta larga e os dois corpos. As vistas `mf`, `mo` e `ml` chegam perto da mão.
 - Boné: a aba nasce na borda da copa (`BocaB`, em `p_chapeu.cpp`), calculada para cada ângulo em volta da cabeça. Altura própria para a aba abria uma brecha com a testa aparecendo. Cabelo debaixo de chapéu não faz sombra: a sombra saía do cabelo solto e marcava o pano.
 
 ## Peça nova

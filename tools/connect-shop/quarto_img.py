@@ -5,12 +5,23 @@ import numpy as np
 Q='/home/claude/previa/ren/q/';S='/home/claude/previa/site/img/';J='/home/claude/connect-in-god/';M=json.load(open(Q+'medidas.json'));R={};W,H=900,1170
 sv=lambda i,n,q=84:i.save(S+n+'.webp',quality=q,method=6)
 def abre(n):return Image.open(Q+n+'.png').convert('RGBA')
+def camada(n):
+    """recorta a peça e guarda o lugar dela em R"""
+    i=abre(n);a=np.array(i.getchannel('A')).astype(float);ys,xs=np.where(a>0);l,t,r,d=xs.min(),ys.min(),xs.max(),ys.max() # a sombra fraca some antes da beirada do recorte
+    Y,X=np.mgrid[0:a.shape[0],0:a.shape[1]];k=i.width*.05;g=np.minimum.reduce([(X-l)/k,(r-X)/k,(Y-t)/k,np.where(d>=i.height-2,1,(d-Y)/k)]).clip(0,1);f=np.clip((a-110)/60,0,1);a=a*(f+(1-f)*g)-np.where(a<40,2,0);a=a.clip(0,255).astype(np.uint8);i.putalpha(Image.fromarray(a));ys,xs=np.where(a>9);b=(max(0,xs.min()-2),max(0,ys.min()-2),min(i.width,xs.max()+3),min(i.height,ys.max()+3));R[n]=[round(b[0]/i.width*100,3),round(b[1]/i.height*100,3),round((b[2]-b[0])/i.width*100,3),round((b[3]-b[1])/i.height*100,3)];sv(i.crop(b),'q-'+n,84)
+def cartao(n):i=abre(n);i=i.crop(i.getchannel('A').point(lambda x:255 if x>8 else 0).getbbox());i.thumbnail((330,330),Image.LANCZOS);sv(i,n)
+# quarto_img.py mus-violao,mus-piano : só as peças novas, direto em jogos/play e na página (QR e QM), sem refazer o resto
+if len(sys.argv)>1:
+    import re
+    S=J+'jogos/play/';N=sys.argv[1].split(',');F=J+'jogos/connect-play.html';h=open(F,encoding='utf-8').read();m=re.search(r'const QR=(\{.*?\}),QM=(\{.*?\});\n',h);A,B=json.loads(m[1]),json.loads(m[2])
+    for n in N:camada(n);cartao('mi-'+n)
+    dif=[k for k in B if k in M and B[k]!=M[k]];assert not dif,('medidas.json não bate com a página',dif)
+    A.update(R);B.update(M);o=lambda d:json.dumps(d,separators=(',',':'));h=h[:m.start()]+'const QR='+o(A)+',QM='+o(B)+';\n'+h[m.end():];open(F,'w',encoding='utf-8').write(h);print(len(N),'peças',sum(os.path.getsize(S+p+n+'.webp') for n in N for p in('q-','mi-'))//1024,'KB');sys.exit()
 for f in glob.glob(Q+'*.png'):
     n=os.path.basename(f)[:-4]
     if n.startswith(('mi-','par-','pis-')):continue
     if n.startswith('bri-'):sv(Image.open(f).convert('RGB').resize((500,650),Image.LANCZOS),'q-'+n,72);continue
-    i=abre(n);a=np.array(i.getchannel('A')).astype(float);ys,xs=np.where(a>0);l,t,r,d=xs.min(),ys.min(),xs.max(),ys.max() # a sombra fraca some antes da beirada do recorte
-    Y,X=np.mgrid[0:a.shape[0],0:a.shape[1]];k=i.width*.05;g=np.minimum.reduce([(X-l)/k,(r-X)/k,(Y-t)/k,np.where(d>=i.height-2,1,(d-Y)/k)]).clip(0,1);f=np.clip((a-110)/60,0,1);a=a*(f+(1-f)*g)-np.where(a<40,2,0);a=a.clip(0,255).astype(np.uint8);i.putalpha(Image.fromarray(a));ys,xs=np.where(a>9);b=(max(0,xs.min()-2),max(0,ys.min()-2),min(i.width,xs.max()+3),min(i.height,ys.max()+3));R[n]=[round(b[0]/i.width*100,3),round(b[1]/i.height*100,3),round((b[2]-b[0])/i.width*100,3),round((b[3]-b[1])/i.height*100,3)];sv(i.crop(b),'q-'+n,84)
+    camada(n)
 for n in('caiada','azul','tijolo','ripas','gamer'):sv(abre('par-'+n).convert('RGB'),'q-par-'+n,80)
 a,d=M['chao']
 for n in('tabuas','xadrez','luz'):

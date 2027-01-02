@@ -11,6 +11,7 @@ Página `jogos/connect-play.html`, no app desde 1º/1/2027, só na conta do admi
 - **Conquistas, desde 2/1/2027:** `receber()` monta o bloco Para receber (três itens à vista; `data-rec="*"` recebe tudo) e `cqp` guarda a divisão aberta (`ins`, `med` ou `emb`); `vai('cq','med')` abre direto numa delas. `D.novos` só zera quando Emblemas aparece.
 - **Ranking:** `foraT(L)` mostra a própria pessoa abaixo do 10º lugar.
 - **Loja:** `agora()` escolhe o melhor de cada parte que o saldo paga; `perto()`, os três mais próximos. Uma gema vale 50 moedas só para pôr em ordem (`vale`).
+- Aba Jogos: `J_A` (abertura), `J_S` (setembro) e `J_D` (sem data, título Mais para a frente).
 - Partes em `DR`: `rJog`, `rRk`, `rPf`, `rCq` e `rLj`. Folha que sobe: `abre(html, nome)`. Entrega da medalha: `entrega`; no progresso de verdade é só demonstração.
 - **Avatar:** as comemorações são 14 quadros tirados do boneco em 3D da própria pessoa (`pede`, `quadros`), guardados no Cache Storage (`cig-play`) até o visual mudar. Enquanto não ficam prontos, aparece a figura parada (`.st`). `sp(gesto, 1)` desenha.
 - Medidas do quarto em `--q` (1% da largura, posto por `mede`): `cqw` não existe antes do iOS 16.
@@ -23,7 +24,8 @@ Página `jogos/connect-play.html`, no app desde 1º/1/2027, só na conta do admi
 - `ren/quarto.py`: uma câmera só (900 x 1170) para tudo. Cada peça sai sozinha, no lugar dela, com a própria sombra, e por isso qualquer combinação encaixa. `par-*` e `pis-*` são a sala; `bri-*` é só a luz da peça, somada por cima do fundo (`mix-blend-mode:screen`); `mi-*` é a peça para o cartão da loja. `med` grava `q/medidas.json`, com o lugar da imagem da televisão, dos lugares da parede e da estante, do pôster, da janela, do avatar e do bicho. `ren/monta.py` junta as camadas para conferir antes. `ren/tudo.sh` refaz tudo (uns 40 minutos).
 - `ren/poster.py`: os nove pôsteres, com a arte do app. `quarto_img.py`: corta as camadas e escreve `quarto.js` (`QR` lugar de cada camada, `QM` medidas), que entra na página.
 - Na página: `quarto(P, o)` desenha; `gente(k)` junta os dados de uma pessoa; `painel(P)` os números; `fJog(k)` o painel de outra pessoa; `fPonto(k, i)` o que trocar num ponto. `S.uso.pa` (3 lugares) e `S.uso.es` (até 6) guardam o que vai na parede e na estante: `m:` medalha, `c:` conquista, `e:` emblema, `o:` enfeite, `t:` troféu.
-- Peça nova: função em `quarto.py`, linha em `PECAS`, linha em `LOJA`, `quarto_img.py`.
+- **Instrumentos (`mus`), desde 2/1/2027, pedido do Roger:** onze, um de cada vez, todos pagos (o quarto começa sem nenhum, `COMECO.mus` vazio). Modelados em `ren/instr.py`; `MUS` traz o giro, a escala e o deslocamento de cada um, e `LUG`, o lugar no chão. Até uns 88 cm de altura e 1,1 m de largura: mais do que isso cobre a última prateleira ou sai do quarto. O instrumento ocupa o lugar do bicho, que passa para `QM.bicho2`, à esquerda, espelhado. `prova_instr.py tudo 560 12` tira uma foto de prova em segundos.
+- Peça nova: função em `quarto.py`, linha em `PECAS`, linha em `LOJA`, `python3 quarto.py <peça> 32 900`, `python3 quarto.py mi-<peça>` e `quarto_img.py <peça>,<outra>`, que põe só elas em `jogos/play/` e na página (`QR` e `QM`), sem refazer o resto. Sem nomes, `quarto_img.py` refaz tudo e precisa de todas as imagens de `ren/q/`. `marca` (logo) procura `tools/logo/gen.py` duas pastas acima: copiar também para `/home/claude/logo/`. `outfit800.ttf` sai da fonte Outfit (fonttools e brotli).
 
 ## Imagens (`ren/`, em Blender por código)
 

@@ -1,6 +1,7 @@
 # quarto.py: o quarto do jogador. Uma câmera só; cada móvel sai recortado no lugar dele, com a própria sombra
 # uso: python3 quarto.py <nome|tudo> [amostras] [largura]
 from loja import *
+from instr import MUS,LUG,emalha
 import json
 from bpy_extras.object_utils import world_to_camera_view as w2c
 OQ='/home/claude/previa/ren/q/';AM=int(sys.argv[2]) if len(sys.argv)>2 else 40;W=int(sys.argv[3]) if len(sys.argv)>3 else 900;H=int(W*1.3)
@@ -273,6 +274,7 @@ def luzq(q):
             for i,q_ in enumerate(P):s.points[i].co=(TX+(q_.real-24)*e,y,cz-(q_.imag-25)*e,1)
             o=bpy.data.objects.new('n',c);bpy.context.collection.objects.link(o);c.materials.append(m);c.use_fill_caps=True
         for x,z in((31,23),(35.5,19)):torno([(.030,0),(.0425,.0125),(.055,0),(.0425,-.0125),(.030,0)],b,40,'y',(TX+(x-24)*e,y,cz-(z-25)*e))
+def mus(q):f,g,e,(dx,dy)=MUS[q];gira(f,(LUG[0]+dx,LUG[1]+dy,0),g,e)
 def janela():
     x0,x1,z0,z1=.84,1.74,1.74,2.52;m=BR()
     for a,b,c,d in((x0,x1,z1-.05,z1),(x0,x1,z0,z0+.05),(x0,x0+.05,z0,z1),(x1-.05,x1,z0,z1)):cx(a,b,Y1-.06,Y1,c,d,m,.012)
@@ -306,7 +308,9 @@ def borda(s,n):
     m=.07;s.render.use_border=True;s.render.use_crop_to_border=False;s.render.border_min_x=max(0,min(x)-m);s.render.border_max_x=min(1,max(x)+m);s.render.border_min_y=max(0,min(y)-m);s.render.border_max_y=min(1,max(y)+.03)
 def mini(n):
     """a peça sozinha, para o cartão da loja"""
-    s=limpa();PECAS[n][0]();q=n.split('-')[0];az,el={'tv':(0,5),'vg':(18,20),'est':(20,10),'rack':(22,14),'cad':(6,13),'tap':(0,34),'luz':(0,4)}[q];foto(s,'mi',(420,420),az=az,el=el,am=40);import shutil;shutil.move(OUT+'mi.png',OQ+'mi-'+n+'.png')
+    s=limpa();PECAS[n][0]();q=n.split('-')[0]
+    if q=='mus':emalha()
+    az,el={'mus':(-MUS[n[4:]][1] if q=='mus' else 0,13),'tv':(0,5),'vg':(18,20),'est':(20,10),'rack':(22,14),'cad':(6,13),'tap':(0,34),'luz':(0,4)}[q];foto(s,'mi',(420,420),az=az,el=el,am=40);import shutil;shutil.move(OUT+'mi.png',OQ+'mi-'+n+'.png')
     if q=='tv':a,b,c,d,y=TVS[n[3:]];bpy.context.view_layer.update();MI[n]=[[round(v.x,4),round(1-v.y,4)] for v in(w2c(s,s.camera,Vector((x,y,z))) for x,z in((a,d),(b,d),(b,c),(a,c)))];json.dump(MI,open(OQ+'telas.json','w'))
 MI={}
 def brilho(n,f):
@@ -318,14 +322,14 @@ PECAS={**{'rack-'+k:(lambda k=k:rack(k),None) for k in('caixote','madeira','bran
  **{'est-'+k:(lambda k=k:est(k),None) for k in('tabua','madeira','ferro','vitrine')},
  **{'cad-'+k:(lambda k=k:cad(k),None) for k in('banquinho','pufe','escritorio','gamer','trono')},
  **{'tap-'+k:(lambda k=k:tap(k),None) for k in('simples','tecido','redondo','controle')},
- **{'luz-'+k:(lambda k=k:luzq(k),None) for k in('lampada','fita','hex','neon')},'janela':(janela,None)}
+ **{'luz-'+k:(lambda k=k:luzq(k),None) for k in('lampada','fita','hex','neon')},**{'mus-'+k:(lambda k=k:mus(k),None) for k in MUS},'janela':(janela,None)}
 BRI={'bri-fita':lambda:luzq('fita'),'bri-hex':lambda:luzq('hex'),'bri-neon':lambda:luzq('neon'),'bri-rack':lambda:rack('led'),'bri-telao':lambda:tv('telao')}
 SALAS={**{'par-'+k:(k,'cimento') for k in('caiada','azul','tijolo','ripas','gamer')},**{'pis-'+k:('caiada',k) for k in('cimento','tabuas','xadrez','luz')}}
 def medidas():
     s=limpa();camera(s);R={}
     for k in('tubo','fina','grande','telao','curva'):tv(k);a,b,c,d,y=TVS[k];R['tv-'+k]=px(s,a,y,d)+px(s,b,y,c)
     for k in('tabua','madeira','ferro','vitrine'):est(k);R['est-'+k]=[px(s,x,1.16,z) for x,z in ES[k]]
-    a,b,c,d,y=janela();R['janela']=px(s,a,y,d)+px(s,b,y,c);R['parede']=[px(s,x,Y1-.05,WZ) for x in WX];R['poster']=px(s,-1.66,Y1,2.50)+px(s,-.98,Y1,1.50);R['avatar']=px(s,-.18,-1.54,0);R['bicho']=px(s,.72,-1.25,0);R['chao']=[px(s,X0,Y1,0),px(s,X1,Y1,0)]
+    a,b,c,d,y=janela();R['janela']=px(s,a,y,d)+px(s,b,y,c);R['parede']=[px(s,x,Y1-.05,WZ) for x in WX];R['poster']=px(s,-1.66,Y1,2.50)+px(s,-.98,Y1,1.50);R['avatar']=px(s,-.18,-1.54,0);R['bicho']=px(s,.72,-1.25,0);R['bicho2']=px(s,-.93,-1.66,0);R['mus']=px(s,LUG[0],LUG[1]-.05,0);R['chao']=[px(s,X0,Y1,0),px(s,X1,Y1,0)]
     for p_ in((X0,Y1),(X1,Y1)):pass
     json.dump(R,open(OQ+'medidas.json','w'),indent=0);print(R)
 if __name__=='__main__':

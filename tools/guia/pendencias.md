@@ -34,7 +34,8 @@ Ler antes de sugerir ideia nova, cobrar conferência do Roger ou retomar algo pa
 
 ## Esperando o Roger (1º/1/2027)
 
-- Conferir no iPhone (2/1/2027): troféu inteiro no Meu 2027 e, no avatar, Bíblia, bola, prancha e bonés (correções que ele pediu com fotos), a logo no centro do Boné Connect e a das costas do Moletom Connect.
+- Conferir no iPhone (2/1/2027, à tarde): a Bíblia do avatar, refeita porque ele achou errada a da manhã; os instrumentos na Connect Shop e no quarto; e o quadrado Notas de louvor, na aba Jogos.
+- Conferir no iPhone (2/1/2027): troféu inteiro no Meu 2027 e, no avatar, bola, prancha e bonés (correções que ele pediu com fotos), a logo no centro do Boné Connect e a das costas do Moletom Connect.
 - Conferir no iPhone (2/1/2027): atalhos de Conquistas em cor, troféu no Meu 2027 e cartão do troféu mais baixo. Publicados sem aviso aos usuários. Se ele quiser avisar, falta o item em `NOVIDADES`.
 - Conferir no iPhone: troféu da Bíblia completa (com o exemplo), ranking do painel e quem viu os vídeos. Publicados em 1º/1/2027, sem aviso aos usuários, a pedido dele.
 

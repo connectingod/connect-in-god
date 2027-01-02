@@ -34,7 +34,7 @@ As fotos das telas vão para `/tmp/t` (`FORA` muda a pasta). O shell não alcan�
 - `niver.py` (27/12/2026): parabéns de aniversário, em cada data possível e nos tamanhos de tela.
 - `aviso_backup.py` (27/12/2026): aviso do backup em Configurações, com conferência e envio que falham, sem internet, envio parado e backup grande demais.
 - `foto_perdida.py` (26/12/2026): foto do Púlpito que não está no celular nem na conta, do aviso à retirada.
-- `play.py` (1º/1/2027): a área do Connect Play dentro do app: cinco partes em quatro tamanhos, ranking do mês e do ano, loja, quarto, conquistas, exemplo à parte, o que os jogos mudam, Android, sem internet e dado estragado. `cplay.py` tem as ajudas que os quatro testes dos jogos usam. `centro.py`: mede, em pixels, o que está fora do centro em cada selo, botão e ícone da área.
+- `play.py` (1º/1/2027): a área do Connect Play dentro do app: cinco partes em quatro tamanhos, ranking do mês e do ano, loja, quarto com instrumento e bicho, conquistas, exemplo à parte, o que os jogos mudam, Android, sem internet e dado estragado. `cplay.py` tem as ajudas que os quatro testes dos jogos usam. `centro.py`: mede, em pixels, o que está fora do centro em cada selo, botão e ícone da área.
 - `jogos.py` (27/12/2026): partidas inteiras do Quem sou eu?, em todos os temas e modos.
 - `jornada.py` (27/12/2026; avatar em 3D desde 28/12): Jornada do Connect Play: nível, recompensas, criador, loja, X que volta um passo, exemplo à parte, avatar antigo que vira o novo, sem internet, sem WebGL e o convite no fim da partida. Uns 4 minutos. O guarda-roupa inteiro é conferido por `tools/jornada/testa.py`.
 - `linha.py` (27/12/2026): partidas inteiras da Linha do tempo, prêmios e soma dos dois jogos.
