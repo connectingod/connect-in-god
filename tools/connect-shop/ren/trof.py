@@ -56,8 +56,11 @@ def glifo(ds,m,esc,cen=(0,0),y=0,h=.05,bev=.012,vb=48):
 def texto(t,tam,m,loc,h=.03,bev=.008,rot=(math.pi/2,0,0),fonte='outfit800'):
     c=bpy.data.curves.new('x','FONT');c.body=t;c.size=tam;c.extrude=h;c.bevel_depth=bev;c.bevel_resolution=3;c.align_x='CENTER';c.align_y='CENTER';c.font=bpy.data.fonts.load(f'/home/claude/previa/ren/{fonte}.ttf');o=bpy.data.objects.new('x',c);bpy.context.collection.objects.link(o);c.materials.append(m);o.location=loc;o.rotation_euler=rot;return o
 estr=lambda R,r,n=5,cx=0,cz=0:[(cx+(R if i%2==0 else r)*math.sin(math.pi*i/n),cz+(R if i%2==0 else r)*math.cos(math.pi*i/n)) for i in range(2*n)]
-def metal(n,p):return M(n+'1',p[0],.20,.72,.5),M(n+'2',p[1],.34,.6,.2)
+def metal(n,p):
+    if n in PEDRA:return M(n+'1',p[0],.08,.12,1,.10,1),M(n+'2',p[1],.10,.1,1,.05,1)
+    return M(n+'1',p[0],.20,.72,.5),M(n+'2',p[1],.34,.6,.2)
 MET={'ouro':OURO,'prata':PRATA,'bronze':BRONZE}
+PEDRA={'esmeralda':('#14c878','#06804a'),'diamante':('#b4eeff','#3fa8f0')} # conquistas acima do ouro: moldura de pedra
 def quadro(s,nome,w,h,larg,cen=(0,0,0),el=0,az=0,am=48,orto=True,luzk=1,exp=.05):
     """câmera fixa: larg = largura vista, em unidades"""
     s.view_settings.exposure=exp;A,E=math.radians(az),math.radians(el);d=Vector((math.sin(A)*math.cos(E),-math.cos(A)*math.cos(E),math.sin(E)));c=bpy.data.cameras.new('c');o=bpy.data.objects.new('c',c);s.collection.objects.link(o);C=Vector(cen)
@@ -117,14 +120,44 @@ GL={
 'bandeira':['M9 4H14V44H9Z','M16.500 6C22 3.500 27 8.500 32 7.500C35 7 37 6 41 5V24C36 26.500 32 27 28 25.500C24 24 21 23.500 16.500 25Z'],
 'pata':['M24 22C31 22 37 30 37 36C37 41 33 42.500 30 41.500C27 40.600 21 40.600 18 41.500C15 42.500 11 41 11 36C11 30 17 22 24 22Z','M17.500 5.500C21 5.500 22.500 9.500 22.300 13C22 16.500 20 19 17.500 19S13 16.500 12.700 13C12.500 9.500 14 5.500 17.500 5.500Z','M30.500 5.500C34 5.500 35.500 9.500 35.300 13C35 16.500 33 19 30.500 19S26 16.500 25.700 13C25.500 9.500 27 5.500 30.500 5.500Z','M7.500 16C10.500 15.500 12.500 18.500 12.800 21.500C13 24.500 11.500 27 9 27S4 24.500 3.800 21.500C3.600 18.500 5 16.400 7.500 16Z','M40.500 16C43 16.400 44.400 18.500 44.200 21.500C44 24.500 41.500 27 39 27S35 24.500 35.200 21.500C35.500 18.500 37.500 15.500 40.500 16Z'],
 'tenda':['M24 5L45 41H31L24 26L17 41H3Z','M22.500 2H25.500V9H22.500Z'],
+'quarto':['M7 7H41Q45 7 45 11V31Q45 35 41 35H7Q3 35 3 31V11Q3 7 7 7ZM9 12V30H39V12Z','M20 15L30 21L20 27Z','M21.500 35H26.500V39H34V43H14V39H21.500Z'],
 'livro':['M4 18C11 16 18 17 22.500 21V43C18 39.500 11 38.500 4 40Z','M44 18C37 16 30 17 25.500 21V43C30 39.500 37 38.500 44 40Z','M24 3L26.200 9.500H21.800Z','M12.500 6L17.500 11L13.700 13Z','M35.500 6L34.300 13L30.500 11Z']}
-CORG={'dez':'#8f1d4c','sobe':'#8f1d4c','mes':'#8f1d4c','estrelas':'#0d6e80','alvo':'#0d6e80','lupa':'#0d6e80','linha':'#0d6e80','pergunta':'#0d6e80','ampulheta':'#0d6e80','bussola':'#0d6e80','bandeira':'#2339a6','pata':'#177a56','tenda':'#177a56','livro':'#5a35a8'}
+CORG={'dez':'#8f1d4c','sobe':'#8f1d4c','mes':'#8f1d4c','estrelas':'#0d6e80','alvo':'#0d6e80','lupa':'#0d6e80','linha':'#0d6e80','pergunta':'#0d6e80','ampulheta':'#0d6e80','bussola':'#0d6e80','bandeira':'#2339a6','pata':'#177a56','tenda':'#177a56','quarto':'#177a56','livro':'#5a35a8'}
 def insignia(g,q):
-    s=limpa();a,b=metal(q,MET[q]);e=M('es',CORG[g],.22,0,1);f=M('fu',CORG[g],.30,0,1)
+    s=limpa();a,b=metal(q,{**MET,**PEDRA}[q]);e=M('es',CORG[g],.22,0,1);f=M('fu',CORG[g],.30,0,1)
     prisma(arred(HEX(1.0),.17),.12,-.06,a,.05,4);prisma(arred(HEX(.86),.13),0,-.075,b,.0);prisma(arred(HEX(.80),.12),0,-.082,e,.0)
     # aro em relevo
+    if q in PEDRA: # lapidação: doze faces em volta
+        R=HEX(1.0);r=HEX(.84)
+        for i in range(6):
+            for k in(0,1):
+                u,w=(0,.5) if k==0 else (.5,1);L_=lambda Q,t,i=i:tuple(Q[i][j]*(1-t)+Q[(i+1)%6][j]*t for j in(0,1));V=[L_(R,u),L_(R,w),L_(r,w),L_(r,u)];me=bpy.data.meshes.new('fc');me.from_pydata([(V[0][0]*.97,-.045,V[0][1]*.97),(V[1][0]*.97,-.045,V[1][1]*.97),(V[2][0],-.115 if k else -.085,V[2][1]),(V[3][0],-.085 if k else -.115,V[3][1])],[],[(0,1,2,3)]);ob(acerta(me),a if (i+k)%2 else b,liso=False)
+    if q in PEDRA: # brilhos
+        for x,z,k in((.74,.62,.20),(-.80,-.46,.13)):prisma([(x+k*(1 if i%2==0 else .22)*math.sin(math.pi*i/4),z+k*(1 if i%2==0 else .22)*math.cos(math.pi*i/4)) for i in range(8)],-.16,-.18,M('bri','#ffffff',.3,0,0,3),0)
     P=arred(HEX(.835),.13);tubo([(x,-.075,z,.030) for x,z in P]+[(P[0][0],-.075,P[0][1],.030)],1,a)
     glifo(GL[g],a,.0215,(0,-.0),-.10,.045,.013);quadro(s,f'ins-{g}-{q}',300,300,2.12,(0,0,0),am=40)
+# escudo do nível: um por arena. Metal, pedra e enfeites que crescem
+ESCN=['bronze','prata','ouro','platina','esmeralda','safira','ametista','diamante']
+def escudo(i):
+    s=limpa();me_=[BRONZE,PRATA,OURO,('#e9fbff','#7fb9c9')]+[OURO]*3+[('#eefcff','#8fd4f2')];a=M('e1',me_[i][0],.18,.75,.5);b=M('e2',me_[i][1],.32,.6,.2)
+    mi=['#8a3f1c','#55648c','#b3261c','#1d5b78','#0fae63','#2358e0','#8a35e0','#3fb6f2'][i];g=M('ge',mi,.10 if i>3 else .25,0,1,.08 if i>3 else 0)
+    S=lambda k:[(x*k,z*k) for x,z in [(-.78,.74),(-.40,.80),(0,.96),(.40,.80),(.78,.74),(.80,.10),(.66,-.36),(.36,-.74),(0,-1.0),(-.36,-.74),(-.66,-.36),(-.80,.10)]]
+    if i>=1: # asas
+        for sx in(-1,1):
+            for k in range(2+min(3,i//2+1)):
+                an=math.radians(28-k*17);r=.62+.10*min(3,i//2+1)-k*.06;c=(sx*.62,.30-k*.20);P=[(0,-.09),(r*.6,-.12),(r,.02),(r*.62,.10),(0,.09)];prisma([(c[0]+sx*(x*math.cos(an)-z*math.sin(an)),c[1]+x*math.sin(an)+z*math.cos(an)) for x,z in P],.14+k*.012,.05+k*.012,a if k%2==0 else b,.014,2)
+    prisma(arred(S(1.0),.05),.10,-.08,a,.045,4);prisma(arred(S(.86),.05),0,-.095,b,0);prisma(arred(S(.80),.05),0,-.10,g,0)
+    if i>3: # faces da pedra
+        O=S(.80);I_=[(x*.60,z*.60) for x,z in O];n=len(O);cl=M('gc',mi,.06,0,1,.5,.9)
+        for j in range(n):
+            q,w=O[j],O[(j+1)%n];c,d=I_[(j+1)%n],I_[j];m=bpy.data.meshes.new('f');m.from_pydata([(q[0],-.10,q[1]),(w[0],-.10,w[1]),(c[0],-.20,c[1]),(d[0],-.20,d[1])],[],[(0,1,2,3)]);ob(acerta(m),cl if j%2 else g,liso=False)
+        prisma(I_,-.15,-.20,g,0)
+    if 2<=i<6: # estrela no alto
+        prisma(estr(.26,.12,5,0,.98),-.06,-.20,a,.03)
+    if i>=6: # coroa
+        prisma([(-.44,.86),(0,1.00),(.44,.86),(.60,1.36),(.30,1.16),(0,1.50),(-.30,1.16),(-.60,1.36)],.06,-.06,a,.025,3)
+        for x,z in((-.60,1.38),(0,1.53),(.60,1.38)):o=torno([(0,-.07)]+[(.07*math.cos(t),.07*math.sin(t)) for t in np.linspace(-1.4,1.4,10)]+[(0,.07)],g,32,'z');o.location=(x,0,z)
+    quadro(s,f'esc-{i+1}',360,360,3.1,(0,0,.20 if i>=6 else .02),am=40)
 def podio():
     s=limpa();T=[M('tp1','#ffcf45',.25,.5,.5),M('tp2','#dfe6f2',.25,.5,.5),M('tp3','#eb9a5c',.28,.5,.5)];F_=[M('fr1','#f04a22',.45,0,.5),M('fr2','#6d2c8e',.45,0,.5),M('fr3','#2a4fc0',.45,0,.5)]
     for i,(x,h) in enumerate(((0,1.55),(-1.92,1.12),(1.92,.86))):
@@ -144,4 +177,11 @@ if __name__=='__main__':
     if q in('ins','tudo'):
         for g in GL:
             for m in MET:insignia(g,m)
+    if q in('ins2','tudo'):
+        for g in GL:
+            for m in PEDRA:insignia(g,m)
+    if q=='ins1':
+        for m in {**MET,**PEDRA}:insignia(sys.argv[2],m)
+    if q in('esc','tudo'):
+        for i in([int(x) for x in sys.argv[2:]] or range(8)):escudo(i)
     if q in('pod','tudo'):podio();prateleira()

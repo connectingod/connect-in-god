@@ -10,4 +10,4 @@ async def abre(b,w=390,h=844,hash='',mov='no-preference'):
         if u.split('#')[0].endswith(':8150/'):return await r.fulfill(body=open('/home/claude/previa/site/index.html').read().replace('</head>','<style>'+CSS+'</style></head>'),content_type='text/html; charset=utf-8')
         await r.continue_()
     await p.route('**/*',rota);await p.goto('http://localhost:8150/'+hash);await p.wait_for_timeout(900);return p
-LARGO="[...document.querySelectorAll('#app *,#fo *,#ce *')].filter(e=>{const r=e.getBoundingClientRect();if(!r.width||e.closest('.em,.ch,.de,.st,.ar,.tr,.bc,.f,canvas,svg,#ce'))return 0;const m=(innerWidth-Math.min(innerWidth,480))/2;return r.right>innerWidth-m+1||r.left<m-1}).slice(0,5).map(e=>e.tagName+'.'+e.className+' '+e.textContent.slice(0,30))"
+LARGO="[...document.querySelectorAll('#app *,#fo *,#ce *')].filter(e=>{const r=e.getBoundingClientRect();if(!r.width||e.closest('.em,.es8,.bj,.qt,.ch,.de,.st,.ar,.tr,.bc,.f,canvas,svg,#ce'))return 0;const m=(innerWidth-Math.min(innerWidth,480))/2;return r.right>innerWidth-m+1||r.left<m-1}).slice(0,5).map(e=>e.tagName+'.'+e.className+' '+e.textContent.slice(0,30))"
