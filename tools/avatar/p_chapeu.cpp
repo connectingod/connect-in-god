@@ -9,11 +9,16 @@ static float gomo(float az,int n){float k=az/(2*PI)*n+.5f;return fabsf(k-floorf(
 // ---------- boné: v é o ponto com a aba para +z
 static float yBo(float z){return .100f+.150f*z;}
 static float copaB(V v,float g){float d=ell(v,V(0,.056f,0),V(.226f+g,.236f+g,.242f+g));return smin(d,ell(v,V(0,.120f,.066f),V(.176f+g,.168f+g,.176f+g)),.050f);}
-static Peca bone_(bool tras){static bool T;T=tras;static auto Z=[](V u){return V(T?-u.x:u.x,u.y,(T?-1.f:1.f)*(u.z+.022f));};static auto Y0=[](V u){return yBo(u.z);};
- static auto AB=[](V u){V v=Z(u);float x=v.x/.186f,z=(v.z-.130f)/.300f;float e=(sqrtf(x*x+z*z)-1)*.19f;return e;};static auto AY=[](V u){V v=Z(u);float zz=v.z-.235f;float y=T?.062f-1.15f*v.x*v.x-.36f*zz:.136f-1.25f*v.x*v.x-.16f*zz;return u.y-y;};Peca P;
+// a aba nasce na borda da copa: para cada ângulo em volta da cabeça, o raio e a altura da boca. Antes a aba tinha altura própria e descolava da copa (02/01/2027)
+struct BocaB{static const int N=720;float r[N+1],y[N+1];void faz(float s){for(int i=0;i<=N;i++){float a=(i/(float)N-.5f)*2*PI,lo=.10f,hi=.40f;for(int k=0;k<40;k++){float m=(lo+hi)*.5f,z=cosf(a)*m;if(copaB(V(sinf(a)*m,yBo(s*z-.022f),z),.022f)<0)lo=m;else hi=m;}r[i]=lo;y[i]=yBo(s*cosf(a)*lo-.022f);}}
+ void em(V v,float&R,float&Y)const{float t=(atan2f(v.x,v.z)/(2*PI)+.5f)*N;int i=min((int)t,N-1);t-=i;R=mix(r[i],r[i+1],t);Y=mix(y[i],y[i+1],t);}};
+static Peca bone_(bool tras){static bool T;T=tras;static auto Z=[](V u){return V(T?-u.x:u.x,u.y,(T?-1.f:1.f)*(u.z+.022f));};static auto Y0=[](V u){return yBo(u.z);};static BocaB BB;BB.faz(T?-1.f:1.f);
+ static auto AB=[](V u){V v=Z(u);float x=v.x/.204f,z=(v.z-.126f)/.304f;float e=(sqrtf(x*x+z*z)-1)*.20f;return e;};
+ // altura da aba: na copa, a da boca; para fora, desce um pouco e arqueia dos lados
+ static auto AY=[](V u){V v=Z(u);float R,Y;BB.em(v,R,Y);float s=max(0.f,len(V(v.x,0,v.z))-R);float y=Y+.0030f-(T?.30f:.10f)*s-1.15f*v.x*v.x*ss(0,.110f,s);return u.y-y;};Peca P;
  Pt a=ch("copa","sarja",.0046f,[](V u){V v=Z(u);float f=copaB(v,.022f),c=Y0(u)-u.y;float az=atan2f(v.x,v.z);float d=boca(f,copaB(v,.012f),c,.050f,.004f);float s=gomo(az,6)*max(.03f,len(V(v.x,0,v.z)));d+=.0022f*gau(s,.0030f)*ss(-.0f,.02f,u.y-Y0(u))*ss(.030f,.055f,len(V(v.x,0,v.z)));
    float ab=ell(V(v.x,u.y-yBo(-.262f)-.004f,0),V(),V(.062f,.050f,1));if(v.z<-.05f)d=smax(d,-ab,.004f);return d;});uvC_(a);P.push_back(a);
- Pt b=ch("aba","sarja",.0046f,[](V u){V v=Z(u);float e=AB(u);float d=smax(fabsf(AY(u))-.0062f,e,.005f);d=smax(d,-(copaB(v,.014f)),.002f);d=smax(d,.06f-v.z,.004f);return (d+.0011f*cris((e+.004f)*820.f,2.f)*ss(-.058f,-.050f,e)*ss(-.002f,-.008f,e))*.85f;});uvAba(b);P.push_back(b);
+ Pt b=ch("aba","sarja",.0038f,[](V u){V v=Z(u);float e=AB(u);float d=smax(fabsf(AY(u))-.0066f,e,.005f);d=smax(d,-(copaB(v,.008f)),.002f);d=smax(d,.06f-v.z,.004f);float c=0;for(int i=0;i<3;i++)c+=gau(e+.012f+.011f*i,.0016f);return (d+.0012f*c)*.82f;});uvAba(b);P.push_back(b);
  P.push_back(ch("botao","sarja",.0036f,[](V u){V v=Z(u);return ell(v,V(0,.3180f,.010f),V(.0165f,.0085f,.0165f));},V(-.05,.28,-.10),V(.05,.35,.06)));
  Pt t=ch("tira","sarja",.0036f,[](V u){V v=Z(u);float d=fabsf(copaB(v,.0185f))-.0042f;return smax(smax(d,fabsf(u.y-Y0(u)-.011f)-.0110f,.003f),max(v.z+.12f,fabsf(v.x)-.105f),.004f);},V(-.13,.0,-.30),V(.13,.20,.30));P.push_back(t);return P;}
 Peca h_bone(string&){return bone_(false);}

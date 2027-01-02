@@ -34,6 +34,7 @@ Ler antes de sugerir ideia nova, cobrar conferência do Roger ou retomar algo pa
 
 ## Esperando o Roger (1º/1/2027)
 
+- Conferir no iPhone (2/1/2027): troféu inteiro no Meu 2027 e, no avatar, Bíblia, bola, prancha e bonés (correções que ele pediu com fotos).
 - Conferir no iPhone (2/1/2027): atalhos de Conquistas em cor, troféu no Meu 2027 e cartão do troféu mais baixo. Publicados sem aviso aos usuários. Se ele quiser avisar, falta o item em `NOVIDADES`.
 - Conferir no iPhone: troféu da Bíblia completa (com o exemplo), ranking do painel e quem viu os vídeos. Publicados em 1º/1/2027, sem aviso aos usuários, a pedido dele.
 

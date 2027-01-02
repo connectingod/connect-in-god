@@ -16,11 +16,11 @@ O pedido dele: avatar em 3D; mais roupas, acessórios, óculos escuros e colorid
 
 ## Fontes (`web/`)
 
-- `motor.js`: leitura das peças, esqueleto de 23 ossos, cinemática e `pesos`: cada ponto da roupa dobra como a pele que está debaixo dele. Tronco e manga são medidos em separado, porque pano largo na cintura fica mais perto do braço do que do corpo; de que lado da costura do ombro o ponto está vem no arquivo da peça (`l` no cabeçalho, `p.L`). Jeitos de dobrar: `pele`, `corpo` (calças), `blusa`, `saia` e `casaco` (casaco comprido e saia justa, que vão com a coxa).
+- `motor.js`: leitura das peças, esqueleto de 23 ossos (mais um para o objeto e dois por mão para os dedos, desde 2/1/2027), cinemática e `pesos`: cada ponto da roupa dobra como a pele que está debaixo dele. Tronco e manga são medidos em separado, porque pano largo na cintura fica mais perto do braço do que do corpo; de que lado da costura do ombro o ponto está vem no arquivo da peça (`l` no cabeçalho, `p.L`). Jeitos de dobrar: `pele`, `corpo` (calças), `blusa`, `saia` e `casaco` (casaco comprido e saia justa, que vão com a coxa).
 - `tecido.js`: materiais, relevo de cada tecido e o sombreador. `uCo` esconde o que está por baixo de outra peça; `uAp` e `uTk` encostam a peça de baixo no corpo, na direção de fora para dentro (encolher pela normal vira o pano fino do avesso); `uCh` e `uCm` apertam o cabelo sob o chapéu; `uLd` esconde o lado da camisa sob jaqueta de manga comprida. `aG` (feito em `geo`) acerta a luz no pano esticado da axila com o braço erguido.
 - `estampa.js`: tecidos que se repetem (`TEC`), desenhos da frente e das costas (`ART`) e jeans, pintados em canvas. Nada baixado, nada de marca. Texto da Bíblia exato, na Bíblia Livre.
 - `itens.js`: catálogo. `cima, sobre, baixo, int, pe, chap, ocu, pes, bri, rel, pul, cos, mao`; preço em `m()` moedas, `g()` gemas ou `nv()` prêmio de nível; sem preço, já é da pessoa. Cabelo, barba, pele e olhos são sempre grátis.
-- `boneco.js`: `FORMA` diz o que cada forma cobre e quanto afasta as peças de cima; `APERTA`, o chapéu; `MAO`, o que a mão segura; `vestir(visual)` monta tudo.
+- `boneco.js`: `FORMA` diz o que cada forma cobre e quanto afasta as peças de cima; `APERTA`, o chapéu; `MAO`, o que a mão segura (ver Objetos na mão); `vestir(visual)` monta tudo.
 - `vida.js`: parado, pulo, aceno, comemoração e os gestos da Connect Shop (`GESTOS`, `gesto(b, nome, u)`: cada um é uma volta que emenda na seguinte). `connect-play.html` tira 14 quadros de cada um; a Jornada os usa ao vivo.
 
 ## Esculpir
@@ -33,7 +33,15 @@ O pedido dele: avatar em 3D; mais roupas, acessórios, óculos escuros e colorid
 - Calça tem vão entre as pernas (`entreP`) e barra que cobre o calcanhar.
 - `visual.py` (visual inteiro, várias vistas), `sorteia.py` (visuais sorteados com as regras do criador) e `grande.py` (peça sozinha, ampliada). **Olhar as três antes de publicar:** os defeitos aparecem na combinação, não na peça. E olhar também com os braços erguidos e no ar (`sorteia.py foto 30 7 c3 "b.pose(A.pulo(b,.52,0))"`; `A.festa(b,1,.5)` é a comemoração): parado, quase tudo parece certo.
 - `atravessa.py`: veste 924 combinações, parado, agachado, no ar e comemorando, e mede quanto a peça de baixo aparece por cima da de cima (uns 5 minutos). Aponta também o que é normal (mão na frente da calça, calça dentro da bota): abaixo de uns 3%, em geral, é isso; acima, olhar.
-- `miniaturas.py mini`, `padroes.py mini` e `icones.py` (moedas, gemas e baús grandes): fotos. Depois, `python3 tools/avatar/leva.py /tmp/av`.
+- `miniaturas.py mini` (antes, para refazer só um lugar, copiar os `.webp` do app para `mini/`, porque `leva.py` apaga o que não estiver lá; prêmio de nível: `premio.py mini <peça>`), `padroes.py mini` e `icones.py` (moedas, gemas e baús grandes): fotos. Depois, `python3 tools/avatar/leva.py /tmp/av`.
+
+## Objetos na mão (2/1/2027, pedido do Roger)
+
+- `MAO`, em `boneco.js`: `f` e `n` dizem onde o objeto fica na mão; `at`, lugar fixo no chão; `E` ou `D`, a pose do braço, com `d: [base, meio]`, quanto os quatro dedos fecham. O polegar não mexe.
+- Pedidos dele: a Bíblia vai na mão, com o braço esticado para baixo, nunca na frente do corpo; a bola aparece inteira, ao lado do corpo; o braço da prancha não pode parecer torto (passa por trás, e os dedos seguram a borda de fora).
+- Roupa larga e saia rodada afastam o braço sozinhas (`lg`, `sa`), e a manga grossa empurra a prancha para a frente (`lz`). Pose nova: olhar com casaco longo, saia rodada, túnica com manto e nos dois corpos.
+- `testa_mao.py` experimenta uma pose sem mudar o arquivo: `python3 testa_mao.py foto q,q3,ql bb_vinho "{l:'E',...}"`, ou `-` para a que está valendo; `'px_sol|{"sobre":"ca_longo"}'` troca a roupa. Olhar também os gestos (`A.festa`, `A.pulo`, `A.gesto`).
+- Boné: a aba nasce na borda da copa (`BocaB`, em `p_chapeu.cpp`), calculada para cada ângulo em volta da cabeça. Altura própria para a aba abria uma brecha com a testa aparecendo. Cabelo debaixo de chapéu não faz sombra: a sombra saía do cabelo solto e marcava o pano.
 
 ## Peça nova
 

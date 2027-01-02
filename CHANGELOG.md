@@ -2,6 +2,18 @@
 
 Registro das mudanças já publicadas, por data. O guia de trabalho fica em `CLAUDE.md`; aqui fica o que já foi feito, para consulta. Cada nova publicação com mudança visível acrescenta uma entrada aqui e um item em `NOVIDADES` no index.html.
 
+## Atualização de 2/1/2027 (troféu inteiro na tela Hoje e correções no avatar), sem mudança no Firestore
+
+- **Pedido do Roger, com fotos do iPhone dele:** troféu cortado no Meu 2027, Bíblia na frente do corpo do avatar, bola cortada, braço torto na prancha e brecha entre a copa e a aba dos bonés. Sem item em `NOVIDADES`: o troféu entrou sem aviso, a pedido dele, e o avatar só o administrador vê.
+- **Meu 2027:** o troféu aparece inteiro, da taça à base, de 320 pontos até o tablet.
+- **Bíblia:** vai na mão, com o braço esticado para baixo e a cruz da capa à vista. Vale para as duas Bíblias.
+- **Bola:** fica inteira ao lado do corpo, presa pela mão, também com casaco, saia e manto. As manchas brancas nos gomos pretos saíram.
+- **Prancha:** um pouco mais estreita, na frente do braço, que passa por trás e segura a borda de fora com os dedos. A mão não solta nem no pulo nem nas comemorações.
+- **Bonés:** a aba agora nasce na borda da copa, nos quatro bonés e nos dois para trás. Saíram também uns furinhos de sombra na copa.
+- **Dedos:** o avatar ganhou juntas nos dedos, e a mão fecha em volta do que segura, inclusive do cajado.
+- As miniaturas dos bonés e dos objetos e a imagem do prêmio do nível 8 foram refeitas.
+- **Testado:** `trofeu.py` (52 conferências, com a nova, do troféu inteiro), `jornada.py` (273), `play.py` (350) e `tools/jornada/testa.py`, sem falhas; no olho, as peças com roupas largas, nos dois corpos, com vários cabelos e nas comemorações, e o criador do avatar dentro do app. Não deu para testar no motor do Safari nesta conversa. Falta conferir no iPhone.
+
 ## Atualização de 2/1/2027 (Quem sou eu?: Rúben, Simeão, Levi, Judá, Issacar e Zebulom em 3D, na prévia), sem mudança no Firestore
 
 - **Pedido do Roger:** esculpir o grupo 3 dos personagens novos e pôr no jogo sem mostrar antes. Sem item em `NOVIDADES`: só o administrador vê. Não entraram na galeria de personagens favoritos.

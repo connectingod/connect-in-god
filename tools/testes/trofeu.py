@@ -11,7 +11,10 @@ async def main():
     async with async_playwright() as pw:
         nav=await navegador(pw);b=Banco(regra_de())
         for w,h,tema in((390,844,'light'),(320,568,'dark')):
-            s=str(w)+' ';a=await celular(nav,'2027-01-10T16:00:00-03:00',pessoa(10,'2027-01-10'),b,GOOGLE,w=w,h=h,tema=tema);await a.limpa();await a.vai('conq');await a.passa(1200,2)
+            s=str(w)+' ';a=await celular(nav,'2027-01-10T16:00:00-03:00',pessoa(10,'2027-01-10'),b,GOOGLE,w=w,h=h,tema=tema);await a.limpa();await a.passa(600)
+            # Meu 2027, na Hoje (2/1/2027): o troféu inteiro dentro do cartão, da taça à base
+            q=await a.js("(()=>{const q=e=>{const r=e.getBoundingClientRect();return [r.left,r.top,r.right,r.bottom]};const c=q(document.querySelector('#k-bib')),t=q(document.querySelector('#k-bib .bb-mi'));return [t[0]-c[0],t[1]-c[1],c[2]-t[2],c[3]-t[3]].map(x=>+x.toFixed(1))})()");C.ok(s+'troféu inteiro no Meu 2027',min(q)>=2,q)
+            await a.vai('conq');await a.passa(1200,2)
             t=await a.js(TX,'#c-bib');C.ok(s+'cartão antes da conclusão','Bíblia completa' in t and '0 de 66 livros' in t and 'Exemplo' not in t and 'Só você vê' not in t,t);C.ok(s+'imagens carregadas',await a.js("[...document.querySelectorAll('#c-bib image')].length>=3&&!performance.getEntriesByType('resource').some(r=>/trofeu/.test(r.name)&&r.responseStatus>=400)"));C.ok(s+'cabe',await a.js(CABE))
             await a.js("document.querySelector('#c-bib').scrollIntoView({block:'start'});scrollBy(0,-70)");await a.foto('bb-cartao-'+str(w));await a.p.tap('#c-bib .btn');await a.passa(700);t=await a.js(TX,'#bb-b');C.ok(s+'janela: 66 livros e progresso','Faltam 66 livros' in t and t.count(' de 5')>=3 and await a.js("document.querySelectorAll('#bb-b .bb-s>div').length")==66,t[:200])
             p=await a.js("[...document.querySelectorAll('#bb-b .bb-s small')].map(e=>e.innerText)");C.ok(s+'livro em andamento com a porcentagem',any('%' in x for x in p),p);C.ok(s+'nada sai do lugar',not await a.js(FORA_TELA,'#bib-sh'),await a.js(FORA_TELA,'#bib-sh'));await a.foto('bb-janela0-'+str(w));await a.p.tap('#bb-fx');await a.passa(300);C.ok(s+'fecha',not await a.js("document.getElementById('bib-sh').classList.contains('on')"));C.ok(s+'sem erro',not a.erros,a.erros);await a.c.close()

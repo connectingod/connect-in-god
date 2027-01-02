@@ -2816,7 +2816,8 @@ function bbLinha(L,so,q=L.length){const k=q===1?.82:q===2?.5:.335,w=900*k,ce=900
   return `<svg class="bb-svg" viewBox="0 ${top} 900 ${864-top}" ${so?'aria-hidden="true"':'role="group" aria-label="Estante de troféus"'}><defs><radialGradient id="${u}g"><stop offset="0" stop-color="#ffd87a" stop-opacity=".62"/><stop offset=".55" stop-color="#ff9a3c" stop-opacity=".2"/><stop offset="1" stop-color="#ff9a3c" stop-opacity="0"/></radialGradient><linearGradient id="${u}o" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff0b8"/><stop offset=".5" stop-color="#f2c04c"/><stop offset="1" stop-color="#cf8f1c"/></linearGradient><linearGradient id="${u}p" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6b4a3c"/><stop offset="1" stop-color="#452c23"/></linearGradient></defs><image href="trofeu/nicho.webp?v=${BIB_V}" width="900" height="864"/>${g}</svg>`}
 /* o troféu sozinho, sem a estante: enche de ouro até t.p. f: sufixo da imagem ('-p' é a pequena) */
 const bbOuro=(t,c,f='')=>{const im=n=>`<image href="trofeu/${n}${f}.webp?v=${BIB_V}" width="900" height="882"/>`,q=Math.max(.015,t.p||0)*770;return t.ok?im('trofeu'):im('trofeu-apagado')+(t.p>0?`<clipPath id="${c}"><rect y="${(842-q).toFixed(1)}" width="900" height="${(q+40).toFixed(1)}"/></clipPath><g clip-path="url(#${c})">${im('trofeu')}</g>`:'')};
-const bbMini=t=>`<svg viewBox="0 120 900 724" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><image href="trofeu/nicho-p.webp?v=${BIB_V}" width="900" height="864"/><g transform="translate(167 174) scale(.65)">${bbOuro(t,'bbmn','-p')}</g></svg>`;
+/* cartão Meu 2027: a madeira estica só na largura, e o troféu fica inteiro em qualquer tamanho de cartão (2/1/2027: o alto dele saía cortado) */
+const bbMini=t=>`<svg aria-hidden="true"><svg viewBox="0 264 900 560" preserveAspectRatio="none"><image href="trofeu/nicho-p.webp?v=${BIB_V}" width="900" height="864"/></svg><svg viewBox="200 264 500 560" preserveAspectRatio="xMidYMax meet"><g class="bb-mi" transform="translate(216 283) scale(.52)">${bbOuro(t,'bbmn','-p')}</g></svg></svg>`;
 const bbBar=(t,s=' · ')=>`<div class="bb-b"><i style="width:${Math.max(t.c?1.5:0,t.p*100).toFixed(1)}%"></i></div><small>${t.l} de 66 livros${s}${t.c.toLocaleString('pt-BR')} de ${TOT.toLocaleString('pt-BR')} capítulos</small>`;
 const bbAdm=()=>isAdm?`<div class="bb-ad"><span>Só você vê:</span>${[[0,'Meu progresso'],[1,'1 troféu'],[3,'3 troféus']].map(([k,t])=>`<button type="button" data-bbex="${k}" class="${bbEx===k?'on':''}" aria-pressed="${bbEx===k}">${t}</button>`).join('')}</div>`:'';
 /* cartão em Conquistas; só é desenhado com a tela aberta, para as imagens não serem baixadas à toa */
@@ -7141,7 +7142,7 @@ $('o-list').addEventListener('click',e=>{const b=e.target.closest('button');if(!
 /* ---------- modo de teste e cópia de segurança ---------- */
 {let tx=false;try{tx=localStorage.getItem('cig-testb-x')==='1'}catch(e){}$('h-test').hidden=TI>=0||tx;$('h-test-x').onclick=()=>{$('h-test').hidden=true;try{localStorage.setItem('cig-testb-x','1')}catch(e){}}}
 /* ---------- atualização automática ---------- */
-const APP_V='20270102132212';
+const APP_V='20270102141350';
 const appOcup=()=>$('modal').classList.contains('on')||!!document.querySelector('.modal.on,.sheet.on,#tour.on')||MF.on||/INPUT|TEXTAREA/.test((document.activeElement||{}).tagName||'')||[...document.querySelectorAll('textarea')].some(t=>t.offsetParent&&t.value.trim());
 async function checkUpd(){
   if(APP_V==='dev'||!/^https?:/.test(location.protocol))return;
