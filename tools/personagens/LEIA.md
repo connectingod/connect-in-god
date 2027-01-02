@@ -105,9 +105,9 @@ Peças: `nuc.h` (formas por distância, mechas, malha), `gente.h` (rosto com ida
 
 ## Personagens do Quem sou eu? (desde 2/1/2027)
 
-Lista, marcas e situação dos 32 grupos: `claude/quem-sou-eu-personagens.md`, no projeto. **Grupos 1 a 4 prontos e no jogo em 2/1/2027: Isaque, Ismael, Jacó e Esaú; Arão, Saul, Barnabé e Filipe, o evangelista; Rúben, Simeão, Levi, Judá, Issacar e Zebulom; Dã, Naftali, Gade, Aser e Benjamim.** O Roger dispensou a prévia nos três primeiros; no grupo 4, pediu para ver antes e aprovou sem ajustes. O tema Os filhos de Jacó está completo. Próximo: grupo 5 (Adão, Eva, Caim e Abel), quando ele pedir.
+Lista, marcas e situação dos 32 grupos: `claude/quem-sou-eu-personagens.md`, no projeto. **Grupos 1 a 5 prontos e no jogo em 2/1/2027: Isaque, Ismael, Jacó e Esaú; Arão, Saul, Barnabé e Filipe, o evangelista; Rúben, Simeão, Levi, Judá, Issacar e Zebulom; Dã, Naftali, Gade, Aser e Benjamim; Adão, Eva, Caim e Abel, com Sete, que veio do grupo 17.** O Roger dispensou a prévia em todos, menos no grupo 4. O tema Os filhos de Jacó está completo, e O começo abriu com cinco dos oito. Próximo: grupo 6 (Faraó, Jetro, Jessé, Naamã e Nicodemos), quando ele pedir.
 
-**Começar por `corpo.h`** (grupo 3): o homem inteiro sai de medidas, e sobra esculpir só o que é próprio de cada um. Os seis do grupo 3 e os cinco do grupo 4 são os melhores modelos para copiar.
+**Começar por `corpo.h`** (grupo 3): o homem inteiro sai de medidas, e sobra esculpir só o que é próprio de cada um. Os seis do grupo 3, os cinco do grupo 4 e os homens do grupo 5 são os melhores modelos para copiar. Mulher: `eva.cpp`. Jardim, pele de animal, folhagem, flor e costura: `eden.h` (grupo 5).
 
 Estes personagens **não entram na galeria de favoritos**, que todos veem: o nome vai em `PERS_J`, no index.html (e não em `PERS` nem em `PERS_A`), e o 3D abre só pelo jogo, que continua na conta do administrador. Pôr na galeria é decisão do Roger.
 
@@ -205,10 +205,36 @@ No visor: `peca_(nome, material, grupo)` copia uma peça solta, `olha_(direção
 - Fundos no jogo: `#c9e0dc` (Dã), `#fbd9c6` (Naftali), `#cbd9ea` (Gade), `#f8e3a6` (Aser), `#d4d9f5` (Benjamim). Cores de roupa do grupo 4: marrom, creme e cobre (Dã), azul-claro e amarelo (Naftali), vermelho-tijolo, couro e bronze (Gade), azul-petróleo, branco e mostarda (Aser), laranja, branco e azul (Benjamim).
 - Tamanho dos cinco: de 0,73 a 0,93 MB, entre 92 e 121 mil triângulos.
 
-### Para o grupo 5 (Adão, Eva, Caim e Abel)
+### O que há no grupo 5
 
-- O tema O começo só aparece no Quem sou eu? com cinco personagens, e o grupo 5 tem quatro: até o grupo 17 (Sete, Enoque, Matusalém e Ninrode), eles ficariam sem tema. Perguntar ao Roger se ele quer o grupo 17 logo depois do 5 ou outra saída.
-- Adão e Eva de túnica de peles (Gn 3:21); Caim e Abel sem violência. `corpo.h` só monta homem: Eva parte de Raquel ou de Lia. A pele de animal está em `esau.cpp`, a ovelha em `raquel.cpp` (`ov*`), e pão, cesto e frutos podem sair de `aser.cpp` e `ruben.cpp`. O texto não diz que o fruto era maçã.
+- **Adão** (`nomeia`, `nomes`, 15 s): dá nome ao elefante (levanta a tromba e abana as orelhas), à arara (voa em volta dele e volta para a mão) e à tartaruga (tira a cabeça do casco). Os nomes são letreiros em português, e a página diz que a Bíblia não conta quais foram. Ele já está de túnica de peles, que no texto vem depois (Gn 3:21).
+- **Eva** (`prova5`, `fruto5`, 14,8 s): a serpente fala, ela olha o fruto, come, o jardim escurece, as folhas caem, e ela esconde o rosto; vem a luz, com Gênesis 3:20, e nascem flores. Adão não aparece. O fruto é inventado.
+- **Caim** (`oferta5`, `semblante`, 14,6 s): põe o cesto nas pedras e espera; vêm nuvens, e o semblante dele cai; depois, a luz e a pergunta de Gênesis 4:7. Para aí. A enxada é de madeira e pedra (o bronze e o ferro só aparecem em 4:22).
+- **Abel** (`oferece5`, `agrado`, 14,8 s): põe o cordeiro no chão, ele corre aos saltos até a mãe, Abel levanta as mãos, e vem a luz com Gênesis 4:4; o cordeiro volta para o colo. O sacrifício não é mostrado.
+- **Sete** (`planta5`, `recomeco`, 15 s): ajoelha-se, planta o broto junto a um tronco cortado, e ele vira árvore (símbolo nosso); frases de 4:25 e 4:26, com luzes em roda. Mesmo cabelo, olhos e barba de Adão, por causa de 5:3.
+
+Peças novas em `eden.h`: `peleT` (túnica de peles de homem: camurça, pelo na barra e nos ombros, costuras; chamar depois de `tunicaP`, com túnica curta), `pelo5` e `corPelo` (pelo em relevo), `costura5` e `pontos5` (costura em X sobre qualquer roupa), `folhagemP` (folha larga, em `repete`), `florP` e `jardimP` (flor, relva e capim), `listaJ` (lista de listas no JSON) e `tira5` (tira peças pelo nome, como as sandálias de quem está descalço). Nos `.cpp`: elefante, arara e tartaruga (`adao.cpp`); túnica de peles de mulher, árvore com copa, fruto inteiro e mordido, folha que cai (`eva.cpp`); cesto com uvas, romãs, figos, melão e espigas, altar de pedras, enxada, faixa na testa, terra arada (`caim.cpp`); ovelha de cara clara (`abel.cpp`); broto, torrão com raízes, árvore nova e tronco cortado (`sete.cpp`).
+
+No visor: `flores5_` e `venta5_` (flores que balançam e nascem), `brilho5_` (ponto de luz no olho de bicho), `folhasCai5_` (folhas ao vento). A tromba do elefante é uma peça reta, dobrada ponto a ponto na página: o mesmo jeito serve para rabo, pescoço ou corda grossa. O cordeiro no colo é um quarto animal de `rebanho()`, com `colo5` no JSON.
+
+### Aprendido no grupo 5
+
+- Copa de árvore: ramo com folhas deitadas parece agulha de pinheiro. O ramo tem de olhar para fora da copa (folhas de frente para o eixo z da peça), espalhado numa bola.
+- O que vai na frente do corpo some na silhueta do jogo (o cordeiro, o broto). O retrato precisa de algo ao lado: as ovelhas de Abel, o tronco de Sete, a enxada de Caim.
+- Peça que pende de `pisa_` (pernas) não sai no retrato: `so_coxa` e `so_canela` vão em `poeJ` (feito em `abel.cpp`, com a conta do joelho).
+- Bicho que voa em volta: fechar a volta por trás da cabeça, senão ele passa na frente do rosto.
+- Mão que aponta para uma árvore crescendo fica dentro da copa: levantar a mão antes.
+- `acoes.py` agora compara o fim da cena com 150 fotos do descanso, e não com uma só (a ovelha pastando passava do limite).
+- Cores de roupa do grupo 5: camurça caramelo e pelo creme (Adão), camurça clara e cinto verde (Eva), ferrugem e verde (Caim), branco e azul-turquesa (Abel), lilás e couro (Sete). Fundos no jogo: `#cbe6c0`, `#f7cdd3`, `#f3dcb0`, `#c5e1f5`, `#dcd3f0`.
+- Tamanho dos cinco: de 0,69 a 0,92 MB, entre 82 e 107 mil triângulos.
+
+### Para o grupo 6 (Faraó, Jetro, Jessé, Naamã e Nicodemos)
+
+- Cada um vai para um tema que já existe: Faraó e Jetro, Do Egito a Canaã; Jessé, Os Reis de Israel; Naamã, Provas de Fé; Nicodemos, Perto de Jesus. Reler, da 2ª em diante, as pistas de quem já está nesses temas.
+- Tirar dos nomes de enfeite: Jetro (Do Egito a Canaã), Jessé (Os Reis de Israel) e Nicodemos (Perto de Jesus). Naamã está nos enfeites de Os Reis de Israel, que não é o tema dele: decidir se fica.
+- Faraó: a Bíblia chama assim vários reis. A marca da lista é a do Êxodo (5:2), e as pistas não podem servir para o faraó de José nem para o de Abraão.
+- Linha do tempo: trocar pelo boneco as figuras dos fatos em que eles aparecem. A visita de Jetro não está na linha, de propósito (o texto não deixa a ordem clara).
+- Cada um é de um lugar diferente, então sobram cenários: trono do Egito, tenda em Midiã, casa em Belém com grão, pães e queijos, Jordão (as águas de `joaobatista.cpp` e de `eliseu.cpp`) e noite com lâmpada (`lia.cpp`, `samuel.cpp`).
 
 ### Aprendido no grupo 3
 

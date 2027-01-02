@@ -1,0 +1,47 @@
+#include "eden.h"
+// Abel: pastor de ovelhas (Gn 4:2), com o cordeiro nos braços (4:4)
+// Na ação ele põe o cordeiro no chão, levanta as mãos, e vem a luz: "E olhou o SENHOR com agrado a Abel" (4:4). A oferta em si e o que houve depois não aparecem; Caim também não
+// O rebanho usa as peças "ov*", como em raquel.cpp: "ovla" (lã), "ovcl" (lã da cabeça), "ovca" (cabeça), "ovol" (olhos), "ovpe" (uma perna), feitas na origem; a página monta os animais
+vector<Parte> abel(string&meta){vector<Parte>P;static Homem*h=new Homem;
+ if(h->cb.c.empty()){h->w=.96f;h->gb=1.02f;h->gp=1.02f;h->longa=false;h->hem=.480f;h->ho=.014f;h->mt=.58f;h->mr=.092f;h->mb=.096f;h->vg=.13f;h->R.jovem=.75;h->R.pele=hex(0xc68a5e);h->R.labio=hex(0xb85f4e);h->R.iris=hex(0x55702e);h->R.palp=.145;h->R.sorri=1.60;h->R.maxi=1.0;h->R.sarda=.35;h->R.olharx=.06;h->R.olhary=-.02;
+  h->H=rotm(V(-.006,1.650,.038),6,3,-5);V cD(-.400,1.070,.055),pD(-.190,1.000,.262),cE(.395,1.075,.060),pE(.190,1.040,.272);
+  h->D={V(-.212,1.288,.0),cD,pD,maoCima(pD,V(.86,.10,.34),V(.05,.90,-.35)),{.26,.32,.26,.20,.12,1.10},1};h->E={V(.212,1.288,.0),cE,pE,maoCima(pE,V(-.86,-.10,.36),V(.02,.55,-.80)),{.26,.32,.26,.20,.12,1.10},-1};
+  h->cb.c.push_back(curva({V(0,0,0),V(0,.01,0)},.01,.01,.01,2));
+  h->sob=0x3c2010;h->cil=0x2a180c;h->sg=.0145f;h->sy=.018f;h->sa=.019f;h->t0=0xdccdb0;h->t1=0xfff7e4;h->de=0x3fa0b4;h->dg=.0080f;h->fp=.9f;h->np=9;}
+ static const Mao ab{.16,.22,.16,.10,.12,1.10};peleP(P,h,0,0,false);(void)ab;rostoP(P,h,false);tunicaP(P,h);pernasP(P,h,0x7a4a28);cintoP(P,h,1,0x1f7488,0x6cc4d2);
+ static Cachos cb;if(cb.c.empty()){cachosP(cb,230,.0385f,.160f,-.135f);cb.vol=.0066f;cb.gira=125;}
+ P.push_back({"cabelog","cabelo",V(-.38,1.40,-.40),V(.38,2.04,.36),.0046,[](V p){V q=h->H.in(p);if(len(q-V(0,.03f,-.02f))>.40f)return len(q-V(0,.03f,-.02f))-.34f;float d=ell(q,V(0,.045,-.030),V(.224,.232,.234));d=smax(d,-(q.y-mix(-.13f,.196f,ss(-.10f,.18f,q.z))),.03f);return cb.d(q,d);},[](V p,V n){return mix(hex(0x4e2612),hex(0xb87442),cl(.10f+.50f*cb.tom(h->H.in(p))+.36f*n.y));}});h->cn+=",\"cabelog\"";
+ // bolsa de couro atrás do quadril e pele de ovelha num ombro
+ static Chain al=curva({V(.140,1.404,-.020),V(.090,1.380,.098),V(-.030,1.230,.170),V(-.150,1.085,.165),V(-.222,.965,.095)},.0130f,.0130f,.0130f,26),al2=curva({V(.140,1.404,-.020),V(.104,1.366,-.110),V(-.020,1.220,-.172),V(-.150,1.070,-.158),V(-.222,.965,-.020)},.0130f,.0130f,.0130f,26);
+ P.push_back({"alcag","couro",V(-.27,.94,-.22),V(.20,1.46,.23),.0036,[](V p){return correiaH(p,al,al2);},[](V p,V){return hex(0x8a5229)*(1+.20f*fbm(p*28.f));}});
+ static M MB=rotm(V(-.262f,.850f,.020f),-74,0,8);
+ P.push_back({"bolsag","couro",V(-.40,.68,-.14),V(-.13,1.0,.18),.0040,[](V p){V q=MB.in(p);float d=box(q-V(0,-.012f,0),V(.084f,.080f,.034f)+V(.010f,0,.010f)*ss(.05f,-.08f,q.y),.026f);float a=max(box(q-V(0,.030f,.006f),V(.088f,.050f,.040f),.022f),-(q.y+.014f+.9f*q.x*q.x*6));d=min(d,a);d=min(d,sph(q,V(0,-.008f,.048f),.0125f));return d*.85f;},[](V p,V n){V q=MB.in(p);if(len(q-V(0,-.008f,.048f))<.015f)return hex(0xf0dfb8);return (q.y>-.014f?hex(0x9a6030):hex(0x7a4522))*(1+.20f*fbm(p*28.f));}});
+ // ovelha na origem, virada para +z, de cara clara
+ static Cachos la;if(la.c.empty()){la.vol=.0048f;la.gira=118;la.k=.012f;for(int i=0;i<92;i++){float y=1-2*(i+.5f)/92,r=sqrtf(1-y*y),a=i*2.399963f;V n(r*cosf(a),y,r*sinf(a));la.poe(V(0,.250f,-.005f)+V(n.x*.098f,n.y*.092f,n.z*.160f),n,.0325f+.006f*hsh(i*3.f));}la.poe(V(0,.225f,-.186f),V(0,-.1,-1),.036f);la.poe(V(0,.188f,-.197f),V(0,-.4,-1),.032f);}
+ P.push_back({"ovla","la",V(-.17,.07,-.27),V(.17,.41,.21),.0042,[](V p){return la.d(p,ell(p,V(0,.250,-.005),V(.098,.092,.160))+.006f);},[](V p,V n){return mix(hex(0xe3d4b8),hex(0xfffdf4),cl(.40f+.30f*la.tom(p)+.40f*n.y));}});
+ static const V PC(0,.305f,.128f);
+ P.push_back({"ovcl","la",V(-.09,.24,.07),V(.09,.45,.24),.0036,[](V p){float d=cap(p,V(0,.285,.115),V(0,.345,.165),.058f,.050f);for(int i=0;i<18;i++){float a=i*2.4f,u=(i+.5f)/18;V n(sinf(a)*sqrtf(u),1-.5f*u,cosf(a)*sqrtf(u)-.35f);n=nor(n);V c=V(0,.362,.168)+n*.036f;d=smin(d,len(p-c)-.0215f+.002f*sinf(p.x*180+i)*sinf(p.z*170),.006f);}return d*.88f;},[](V p,V n){return mix(hex(0xe3d4b8),hex(0xfffdf4),cl(.58f+.40f*n.y));}});
+ P.push_back({"ovca","pele",V(-.15,.24,.08),V(.15,.43,.32),.0032,[](V p){V a(fabsf(p.x),p.y,p.z);float d=ell(p,V(0,.350,.200),V(.045,.047,.052));d=smin(d,cap(p,V(0,.340,.226),V(0,.316,.262),.0370f,.0280f),.020f);d=smin(d,ell(a,V(.011,.312,.276),V(.016,.014,.014)),.008f);d=smax(d,-cap(a,V(.0065,.319,.2925),V(.0125,.324,.2860),.0026f,.0018f),.003f);d=smax(d,-cap(a,V(0,.3060,.2930),V(.0150,.3100,.2800),.0018f,.0012f),.003f);V e=a-V(.044,.362,.172);V r(e.x*.86f-e.y*.50f,e.x*.50f+e.y*.86f,e.z);r=V(e.x*.92f-e.y*-.38f*-1.f,e.x*.38f+e.y*.92f,e.z);float o=ell(r,V(.036,.0,-.004),V(.042,.0120,.0200));o=smax(o,-ell(r,V(.040,.007,.008),V(.030,.0075,.0125)),.004f);return smin(d,o,.008f)*.9f;},[](V p,V n){V c=mix(hex(0xf0cdb0),hex(0xfff2e2),cl(.5f+.4f*fbm(p*30.f)+.25f*n.y));float ax=fabsf(p.x);if(p.z>.284f&&fabsf(p.y-.318f)<.012f&&ax<.018f)c=mix(c,hex(0xe88a8a),.8f);if(ax>.058f&&n.z>.1f)c=mix(c,hex(0xf2a59a),.65f);return c;}});
+ P.push_back({"ovol","olho",V(-.06,.32,.18),V(.06,.39,.25),.0018,[](V p){return ell(V(fabsf(p.x),p.y,p.z),V(.0345,.3560,.2230),V(.0145,.0175,.0150));},[](V,V){return hex(0x2a1710);}});
+ P.push_back({"ovpe","pele",V(-.04,-.20,-.04),V(.04,.045,.05),.0032,[](V p){float d=cap(p,V(0,.02,0),V(0,-.075,-.004),.0290f,.0185f);d=smin(d,cap(p,V(0,-.075,-.004),V(0,-.160,.002),.0165f,.0150f),.010f);d=smin(d,box(p-V(0,-.172f,.005f),V(.0185,.0120,.0210),.007f),.006f);return max(d,-.1845f-p.y)*.9f;},[](V p,V n){return p.y<-.158f?hex(0x6a4a3c):mix(hex(0xe8c8aa),hex(0xfff0de),cl(.5f+.6f*fbm(p*30.f)));}});
+ folhagemP(P,0x4a8a3a,0xb2d96a);florP(P);
+ const float FL[3][4]={{.585f,.130f,-.38f,1.12f},{-.610f,-.060f,.50f,1.16f},{-.440f,.520f,.95f,.98f}};
+ jardimP(P,4.4f,0x79a84a,0xcbe388,[=](float x,float z){if(fabsf(x)<.27f&&z>-.15f&&z<.50f)return true;for(auto&f:FL)if(len(V(x-f[0],0,z-f[1]))<.19f)return true;return false;},96);
+ struct Pq{V c,h;float a,s;};static vector<Pq>pq={{V(.640,.050,-.480),V(.110,.085,.090),20,3},{V(.500,.030,-.590),V(.070,.050,.060),-30,4},{V(-.800,.025,.300),V(.060,.040,.050),15,5}};
+ P.push_back({"ch_pedras","chao",V(-.90,-.05,-.72),V(.80,.18,.40),.0054,[](V p){float d=1e9;for(auto&k:pq){float l=len(p-k.c)-.17f;if(l>d)continue;d=min(d,l>.05f?l:pedraP(p,k.c,k.h,k.a,k.s));}return d*.84f;},[](V p,V n){return mix(hex(0x8f8474),hex(0xeee2ca),cl(.38f+.8f*fbm(p*12.f,4)+.32f*n.y));}});
+ // JSON: rebanho, cordeiro no colo [lugar, direção do eixo y, direção do eixo x, tamanho] e giros das pernas dele
+ const float CE=.94f;V cz=nor(V(.90,.20,.18)),cy=nor(V(-.18,1,.10)),cx;cy=nor(cy-cz*dot(cy,cz));cx=cross(cy,cz);V CO=V(-.030f,1.128f,.290f)-cy*(.250f*CE);
+ string x=",\"cena\":[\"oferece5\",\"agrado\",14.8],\"curva\":[0.93,0.115,0],\"repete\":{\"so_folhag\":[";char b[300];int n=0;auto tufo=[&](float cx,float cz,int q,float g0,float ab,float e){for(int i=0;i<q;i++){float g=g0+ab*((i+.5f)/q-.5f),s=e*(.82f+.36f*hsh(i*3.7f+cx*9));snprintf(b,200,"%s[%.3f,-0.004,%.3f,%.2f,%.2f,%.2f,%.2f]",n++?",":"",cx+.03f*sinf(g),cz+.03f*cosf(g),g,s*.62f,s,s);x+=b;}};
+ tufo(-.30f,-.66f,6,-2.9f,5.4f,.80f);tufo(.74f,-.26f,4,1.6f,3.8f,.58f);x+="]},\"rebanho\":[";for(int i=0;i<3;i++){snprintf(b,200,"%s[%.3f,%.3f,%.2f,%.2f]",i?",":"",FL[i][0],FL[i][1],FL[i][2],FL[i][3]);x+=b;}
+ snprintf(b,300,"],\"pescoco\":[0.0,%f,%f],\"patas\":[[-0.060,0.184,0.088],[0.060,0.184,0.088],[-0.060,0.184,-0.098],[0.060,0.184,-0.098]]",PC.y,PC.z);x+=b;
+ static const float GP[4]={-.55f,-.35f,.35f,.55f};x+=nJ("colo5",{CO.x,CO.y,CO.z,cy.x,cy.y,cy.z,cx.x,cx.y,cx.z,CE,GP[0],GP[1],GP[2],GP[3]});
+ vector<vector<float>>fl;for(int i=0;i<90&&fl.size()<20;i++){float a=hsh(i*2.3f+9)*6.283f,r=.38f+.48f*hsh(i*4.9f);float X=r*cosf(a),Z=r*sinf(a);bool no=Z<-.45f;for(auto&f:FL)if(len(V(X-f[0],0,Z-f[1]))<.20f)no=true;if(!no)fl.push_back({X,Z,.80f+.45f*hsh(i*6.7f)});}x+=listaJ("flores",fl);
+ auto W=[&](V p){return CO+(cx*p.x+cy*p.y+cz*p.z)*CE;};V hz=nor(V(.30,.05,.95)),hx=nor(cross(V(0,1,0),hz)),hy=cross(hz,hx);
+ // para o retrato: a cabeça vira para a frente, girando no pescoço
+ auto corpo5=[&](V y,V X,V o){return vector<float>{o.x,o.y,o.z,y.x,y.y,y.z,X.x,X.y,X.z,CE};};V pc=W(PC);V oc=pc-(hx*PC.x+hy*PC.y+hz*PC.z)*CE;vector<float>LH=corpo5(hy,hx,oc);
+ vector<pair<string,vector<float>>>po={{"ovla",corpo5(cy,cx,CO)},{"ovcl",LH},{"ovca",LH},{"ovol",LH}};static const float PT[4][3]={{-.060f,.184f,.088f},{.060f,.184f,.088f},{-.060f,.184f,-.098f},{.060f,.184f,-.098f}};for(int i=0;i<4;i++){V y=cy*cosf(GP[i])+cz*sinf(GP[i]);po.push_back({"ovpe",corpo5(y,cx,W(V(PT[i][0],PT[i][1],PT[i][2])))});}
+ // pernas do retrato (na página quem as põe no lugar é pisa_)
+ for(int i=0;i<2;i++){float k=i?1:-1;V H(k*h->hx,.630f,-.005f),A(k*.146f,.090f,i?.000f:.050f);V d=A-H;float l=len(d);V u=nor(d),f=nor(V(0,0,1)-u*u.z);V J=H+d*.5f+f*sqrtf(max(.0f,.0729f-l*l*.25f));V y1=nor(H-J),y2=nor(J-A);po.push_back({"so_coxa",{H.x,H.y,H.z,y1.x,y1.y,y1.z,1,0,0,1}});po.push_back({"so_canela",{J.x,J.y,J.z,y2.x,y2.y,y2.z,1,0,0,1}});}
+ x+=poeJ(po);x+=nJ("cabC",{hz.x,hz.y,hz.z});x+=pernasJ(h);x+=nJ("pes",{-.146f,.050f,.146f,.000f});
+ V gd=h->D.m.out(V(0,.070f,.016f)*1.10f),ge=h->E.m.out(V(0,.070f,.016f)*1.10f);x+=nJ("maos5",{gd.x,gd.y,gd.z,ge.x,ge.y,ge.z});
+ x+=rigP(h);meta=metaJ(h->R,h->H,"#55702e",x.c_str());return P;}

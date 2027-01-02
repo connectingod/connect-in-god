@@ -111,13 +111,13 @@ com:{t:'O começo',s:'Gênesis 1 a 11',E:[['luz','Deus cria a luz','*luz','gn 1:
  ['animais','Deus faz os animais da terra','*leao','gn 1:24-25'],
  ['homem','Deus cria o homem e a mulher','*casal','gn 1:26-27'],
  ['descanso','Deus descansa e abençoa o sétimo dia','*sol','gn 2:2-3'],
- ['fruto','Eva e Adão comem o fruto proibido','*fruto','gn 3:6'],
- ['tunicas','Deus veste Adão e Eva com túnicas de peles','*tunica','gn 3:21'],
+ ['fruto','Eva e Adão comem o fruto proibido','eva','gn 3:6'],
+ ['tunicas','Deus veste Adão e Eva com túnicas de peles','adao','gn 3:21'],
  ['jardim','Adão e Eva são tirados do jardim do Éden','*espada','gn 3:23-24'],
- ['ofertas','Caim e Abel levam as suas ofertas','*altar','gn 4:3-5'],
+ ['ofertas','Caim e Abel levam as suas ofertas','caim','gn 4:3-5'],
  ['abel','Caim mata Abel','*trigo','gn 4:8'],
- ['sete','Nasce Sete, irmão de Caim e Abel','*bebe','gn 4:25'],
- ['enos','Começam a invocar o nome do Senhor','*mao','gn 4:26'],
+ ['sete','Nasce Sete, irmão de Caim e Abel','sete','gn 4:25'],
+ ['enos','Começam a invocar o nome do Senhor','sete','gn 4:26'],
  ['matus','Nasce Matusalém, que viveria 969 anos','*bebe','gn 5:21-27'],
  ['enoque','Deus leva Enoque','*nuvem','gn 5:24'],
  ['noe','Nasce Noé','*bebe','gn 5:28-29'],
@@ -554,7 +554,7 @@ via:{t:'Viagens e cartas',s:'Atos 13 a 28',E:[['chipre','Barnabé e Saulo navega
  ['anjomar','Um anjo fala com Paulo na tempestade','*tempestade','at 27:23-24'],
  ['vibora','Uma víbora morde a mão de Paulo','*serpente','at 28:3-5'],
  ['alugada','Paulo recebe visitas numa casa alugada em Roma','*casa','at 28:30']]}};
-const COR={noe:'#b9dcd8',abraao:'#f3d5a4',sara:'#f5cdb8',isaque:'#d6e4a6',ismael:'#a9d6ea',rebeca:'#f6c6d2',jaco:'#f2c3c9',esau:'#bfe0b4',raquel:'#d5c4ee',lia:'#c2d4f5',ruben:'#fbd8b4',simeao:'#cfe6f2',juda:'#dfe9b4',benjamim:'#d4d9f5',jose:'#f7dc9a',ana:'#f3c9bd',samuel:'#cfe0b8',saul:'#d3d0ee',davi:'#bfe0f2',abigail:'#f8cfa6',salomao:'#f6d98c',elias:'#f7bfa0',eliseu:'#b7dfd0',joquebede:'#c9e3d6',arao:'#c6e5ea',miria:'#f7c9d4',moises:'#f3cfae',josue:'#f1d79c',raabe:'#f2b9a8',debora:'#cfe3b4',gideao:'#bcd3ee',rute:'#f6dca0',noemi:'#d3c8ea',ester:'#ecc0e0',daniel:'#b9d9e8',jonas:'#a9dbe2',maria:'#bcd6f3',isabel:'#e3d0b0',joaobatista:'#dcc59b',mateus:'#cbd8a6',marta:'#f4cfa0',madalena:'#eab8b8',lazaro:'#c5d6da',pedro:'#a8cdeb',joao:'#bfe0c4',barnabe:'#f4c6c0',estevao:'#f5d58e',filipe:'#f9d3a4',paulo:'#e6c3a3',lidia:'#d9b8ec',priscila:'#b8e0da',timoteo:'#c8d0f2'};
+const COR={adao:'#cbe6c0',eva:'#f7cdd3',caim:'#f3dcb0',abel:'#c5e1f5',sete:'#dcd3f0',noe:'#b9dcd8',abraao:'#f3d5a4',sara:'#f5cdb8',isaque:'#d6e4a6',ismael:'#a9d6ea',rebeca:'#f6c6d2',jaco:'#f2c3c9',esau:'#bfe0b4',raquel:'#d5c4ee',lia:'#c2d4f5',ruben:'#fbd8b4',simeao:'#cfe6f2',juda:'#dfe9b4',benjamim:'#d4d9f5',jose:'#f7dc9a',ana:'#f3c9bd',samuel:'#cfe0b8',saul:'#d3d0ee',davi:'#bfe0f2',abigail:'#f8cfa6',salomao:'#f6d98c',elias:'#f7bfa0',eliseu:'#b7dfd0',joquebede:'#c9e3d6',arao:'#c6e5ea',miria:'#f7c9d4',moises:'#f3cfae',josue:'#f1d79c',raabe:'#f2b9a8',debora:'#cfe3b4',gideao:'#bcd3ee',rute:'#f6dca0',noemi:'#d3c8ea',ester:'#ecc0e0',daniel:'#b9d9e8',jonas:'#a9dbe2',maria:'#bcd6f3',isabel:'#e3d0b0',joaobatista:'#dcc59b',mateus:'#cbd8a6',marta:'#f4cfa0',madalena:'#eab8b8',lazaro:'#c5d6da',pedro:'#a8cdeb',joao:'#bfe0c4',barnabe:'#f4c6c0',estevao:'#f5d58e',filipe:'#f9d3a4',paulo:'#e6c3a3',lidia:'#d9b8ec',priscila:'#b8e0da',timoteo:'#c8d0f2'};
 /* figura do fato que não tem personagem (viewBox 48): [fundo, desenho nosso]. Em T, o nome vem com asterisco */
 const SB={sol:['#ffe3a3','<path d="M24 5v6M24 37v6M5 24h6M37 24h6M10.600 10.600l4.200 4.200M33.200 33.200l4.200 4.200M37.400 10.600l-4.200 4.200M14.800 33.200l-4.200 4.200" stroke="#f08a24" stroke-width="3.400" stroke-linecap="round"/><circle cx="24" cy="24" r="9.500" fill="#ffb020"/><path d="M24 14.500a9.500 9.500 0 0 1 0 19z" fill="#f59312"/>'],
 luz:['#26377f','<path d="M24 3l3.500 14.500L42 12 30.500 22 46 24l-15.500 2L42 36l-14.500-5.500L24 45l-3.500-14.500L6 36l11.500-10L2 24l15.500-2L6 12l14.500 5.500z" fill="#ffd45e"/><circle cx="24" cy="24" r="7" fill="#fffbe8"/>'],
@@ -564,7 +564,6 @@ lua:['#26377f','<path d="M29 9a16 16 0 1 0 9 23A14 14 0 0 1 29 9z" fill="#ffe9a8
 peixe:['#bfe6ee','<path d="M33 24L45 14v20z" fill="#1f8aa8"/><path d="M3 24q9-13 21-13 9 0 14 13-5 13-14 13Q12 37 3 24z" fill="#3cb0cc"/><path d="M4 26q14 5 33 0-5 11-13 11Q12 37 4 26z" fill="#d9f3f7"/><circle cx="13" cy="21" r="2.400" fill="#17324a"/><path d="M20 15q5 9 0 18" fill="none" stroke="#1f8aa8" stroke-width="2"/>'],
 leao:['#fbe0ae','<path d="M24 4l6 4 7-1 2 7 5 5-2 7 1 7-7 3-4 6-8-1-8 1-4-6-7-3 1-7-2-7 5-5 2-7 7 1z" fill="#b8621f"/><circle cx="24" cy="25" r="13" fill="#f2b04e"/><path d="M17 23v1M31 23v1" stroke="#4a2410" stroke-width="3.400" stroke-linecap="round"/><path d="M20.500 28h7L24 32z" fill="#4a2410"/><path d="M24 32v2q-3 3-6 1M24 34q3 3 6 1" fill="none" stroke="#4a2410" stroke-width="1.800" stroke-linecap="round"/>'],
 casal:['#cfe6c2','<circle cx="16" cy="15" r="6.500" fill="#b9784d"/><circle cx="33" cy="17" r="6" fill="#c98a5c"/><path d="M9.500 15q0-8 7-8t6.500 7q-6-4-13.500 1z" fill="#3a2217"/><path d="M27 23q-2-13 6-13t6 13l-2-1V15q-5 2-8 0v7z" fill="#4a2a1a"/><path d="M4 46q0-22 12-22t12 22z" fill="#c4703c"/><path d="M23 46q0-21 10-21t11 21z" fill="#e0a25c"/>'],
-fruto:['#d5ebbf','<path d="M24 16q-1-6 3-10" stroke="#6b3a1d" stroke-width="3" stroke-linecap="round" fill="none"/><path d="M27 10q8-6 14 0-7 6-14 0z" fill="#3f9a4e"/><circle cx="24" cy="29" r="14" fill="#e06a2b"/><path d="M24 15a14 14 0 0 1 0 28q8-14 0-28z" fill="#c4501c"/><path d="M15 25q1-4 5-5" stroke="#ffc39a" stroke-width="2.600" stroke-linecap="round" fill="none"/>'],
 tunica:['#d8d0f2','<path d="M16 6l8 4 8-4 13 9-5 9-5-3 2 22H11l2-22-5 3-5-9z" fill="#d9472b"/><path d="M13 21l-.6 6h23.200L35 21zM12 32l-.500 5h25l-.500-5z" fill="#ffc83a"/><path d="M12.400 27l-.4 5h24l-.4-5z" fill="#2a8f9c"/><path d="M16 6l8 4 8-4-3 7h-10z" fill="#a8301b"/>'],
 espada:['#d6dcec','<path d="M24 3l4.500 6v20h-9V9z" fill="#f3f6fc"/><path d="M24 3l4.500 6v20H24z" fill="#a9b6cf"/><rect x="12" y="28" width="24" height="5" rx="2.500" fill="#e2a02a"/><rect x="21.500" y="33" width="5" height="9" fill="#7a3f1d"/><circle cx="24" cy="43" r="3.200" fill="#e2a02a"/>'],
 altar:['#ffdcae','<path d="M24 3q9 8 8 15-1 7-8 7t-8-7q0-5 4-8 1 4 3 4 2-5 1-11z" fill="#ff8a2a"/><path d="M24 13q4 4 3.500 7.500T24 24t-3.500-3.500Q20.500 17 24 13z" fill="#ffe08a"/><path d="M8 25h32v6H8z" fill="#b9b3c9"/><path d="M11 31h26v14H11z" fill="#8d86a8"/><path d="M11 38h26M20 31v7M30 31v7M16 38v7M25 38v7M33 38v7" stroke="#6b6488" stroke-width="1.600"/>'],

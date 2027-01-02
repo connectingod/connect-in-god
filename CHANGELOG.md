@@ -2,6 +2,15 @@
 
 Registro das mudanças já publicadas, por data. O guia de trabalho fica em `CLAUDE.md`; aqui fica o que já foi feito, para consulta. Cada nova publicação com mudança visível acrescenta uma entrada aqui e um item em `NOVIDADES` no index.html.
 
+## Atualização de 2/1/2027 (Quem sou eu?: Adão, Eva, Caim, Abel e Sete em 3D, e o tema O começo, na prévia), sem mudança no Firestore
+
+- **Pedido do Roger:** esculpir o grupo 5 e pôr no jogo sem mostrar antes. O tema O começo precisa de cinco personagens, e o grupo tinha quatro: ele escolheu trazer Sete, do grupo 17. Sem item em `NOVIDADES`: só o administrador vê. Não entraram na galeria de personagens favoritos.
+- **Adão** dá nome ao elefante, à arara e à tartaruga. **Eva** ouve a serpente, come o fruto, o jardim escurece, e depois vem a luz com Gênesis 3:20. **Caim** leva a oferta, espera, o semblante dele cai, e vem a pergunta de Gênesis 4:7; a cena para aí. **Abel** solta o cordeiro, que corre até a mãe, levanta as mãos, e vem a luz com Gênesis 4:4. **Sete** planta um broto junto a um tronco cortado, e ele vira árvore (símbolo nosso). Nenhuma violência é mostrada. Cada página traz os versículos e diz o que é imaginação ou símbolo.
+- **Jogo:** de 60 para 65 personagens, com seis pistas cada um, e o oitavo tema, O começo, com emblema e moldura. Hebreus entrou nos livros das referências.
+- **Linha do tempo:** cinco fatos ganharam o boneco: o fruto (Eva), as túnicas de peles (Adão), as ofertas (Caim), o nascimento de Sete e o começo de invocar o nome do Senhor (Sete). A figura do fruto, sem uso, saiu.
+- Os dois jogos chegam agora a 17.135 pontos, ainda no nível 14 (o 15 pede 17.850).
+- **Testado:** partida inteira do tema novo, em 390 e 320 pontos, na Bíblia Livre e na KJA, abrindo cada um em 3D pelo jogo; `jogos.py` (2.978 conferências, agora também com O começo e Os filhos de Jacó nos três modos), `linha.py` (3.063), `play.py` (355) e `jornada.py` (273) sem falhas; as cinco ações, duas vezes cada e com Reduzir movimento; os 41 favoritos abertos com o visor novo e as ações dos grupos 1 a 4. `acoes.py` passou a comparar o fim da cena com 150 fotos do descanso, porque a ovelha que pasta passava do limite sem estar fora do lugar. Falta conferir no iPhone.
+
 ## Atualização de 2/1/2027 (Bíblia na mão do avatar, instrumentos no quarto e quadrado Notas de louvor, na prévia), sem mudança no Firestore
 
 - **Pedido do Roger, com foto do iPhone dele.** Sem item em `NOVIDADES`: só o administrador vê.

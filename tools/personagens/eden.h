@@ -1,0 +1,30 @@
+#pragma once
+// peças do grupo 5, O começo (2/1/2027): túnica de peles com costuras, folhagem do jardim, flor, serpente na árvore e ovelha clara
+#include "corpo.h"
+inline float pelo5(V p){return .0095f*nz(p*V(40,24,40))+.0050f*nz(p*V(80,46,80));}
+inline C corPelo(uint32_t a,uint32_t b){return [=](V p,V n){return mix(hex(a),hex(b),cl(.42f+.55f*nz(p*V(40,26,40))+.25f*n.y));};}
+inline C corCamurca(uint32_t a,uint32_t b){return [=](V p,V n){return mix(hex(a),hex(b),cl(.46f+.75f*fbm(p*V(7,7,7),4)+.14f*nz(p*60.f)+.16f*n.y));};}
+// costura em X sobre a superfície f: desce de y0 a y1 no ângulo g (0 é a frente), meia largura la
+struct Ponto5{V a,b;};
+inline void costura5(vector<Ponto5>&L,const F&f,float y0,float y1,float g,float la=.050f,float passo=.046f,float gi=0){for(float y=y0;y>y1+passo*.5f;y-=passo){float c=g+gi*(y0-y);auto s=[&](float a,float yy){V d(sinf(a),0,cosf(a));V o(0,yy,0);return o+d*(raioH(f,o,d)+.0016f);};L.push_back({s(c-la,y),s(c+la,y-passo*.62f)});L.push_back({s(c+la,y),s(c-la,y-passo*.62f)});}}
+inline float pontos5(V p,const vector<Ponto5>&L,float r=.0052f){float d=1e9;for(auto&k:L){float l=len(p-mix(k.a,k.b,.5f))-.045f;if(l>d)continue;d=min(d,l>.03f?l:cap(p,k.a,k.b,r,r));}return d;}
+// túnica de peles de homem (Gn 3:21), depois de tunicaP com h->longa = false: camurça, pelo na barra e nos ombros, costuras de couro
+inline void peleT(vector<Parte>&P,Homem*h,uint32_t a,uint32_t b,uint32_t f0,uint32_t f1,uint32_t li,float aberto=.30f){
+ vector<Parte>Q;for(auto&q:P)if(q.nome!="debrug"&&q.nome!="jsdb"&&q.nome!="jseb")Q.push_back(q);P=Q;C ct=corCamurca(a,b);for(auto&q:P)if(q.nome=="tunicag"||q.nome=="jsdm"||q.nome=="jsem"){q.mat="chao";q.c=ct;}
+ float w=h->w;P.push_back({"pelebg","chao",V(-.43f*w,h->hem-.09f,-.42f),V(.43f*w,h->hem+.14f,.42f),.0056,[h](V p){float s=h->T.d(p),an=h->T.ang(p),e=orlaP(*h,p);if(fabsf(s)>.10f)return fabsf(s)-.05f;return (smax(fabsf(s-.006f)-.0190f,fabsf(e-.016f-.010f*sinf(an*7+1))-.046f,.018f)-pelo5(p))*.70f;},corPelo(f0,f1)});
+ P.push_back({"peleg","chao",V(-.42f*w,1.02,-.34),V(.42f*w,1.52,.36),.0056,[h,aberto](V p){float s=h->T.d(p,.030f);for(int i=-1;i<=1;i+=2)s=smin(s,sph(p,V(i*(h->E.o.x-.008f),1.304f,.0f),h->mr+.016f),.05f);if(s>.07f)return s-.03f;float an=h->T.ang(p);float b0=1.200f+.022f*sinf(an*3+1)+.016f*sinf(an*8)-.050f*ss(1.9f,3.0f,fabsf(an));V g(p.x,(p.y-1.440f)*.85f,p.z-.030f);float d=smax(s-.004f,max(b0-p.y,-(len(g)-.128f)),.022f);d=smax(d,(aberto*ss(1.36f,1.20f,p.y)+.05f-fabsf(an))*pf(p.y,h->T.rx),.018f);return (d-pelo5(p))*.70f;},corPelo(f0,f1)});
+ static vector<Ponto5>co;if(co.empty()){costura5(co,h->tun,.870f,h->hem+.075f,-.62f);costura5(co,h->tun,.870f,h->hem+.075f,.74f);costura5(co,h->tun,1.150f,1.000f,.0f,.060f);}
+ P.push_back({"costg","couro",V(-.40f*w,h->hem,-.10),V(.40f*w,1.20,.42),.0032,[](V p){return pontos5(p,co)*.9f;},[li](V,V){return hex(li);}});}
+// folha larga do jardim, na origem: sobe e se curva para +z; repetida pela página em "repete"
+inline void folhagemP(vector<Parte>&P,uint32_t a=0x2f7a34,uint32_t b=0x8ecb52){static vector<V>c;if(c.empty())for(int i=0;i<=16;i++){float u=i/16.f;c.push_back(V(0,.40f*sinf(u*2.05f),.34f*powf(u,1.45f)));}
+ static auto fo=[](V p,float&x,float&u){float m=1e9;int j=0;float h=0;for(int i=0;i<16;i++){float t;float d=capt(V(0,p.y,p.z),c[i],c[i+1],t);if(d<m){m=d;j=i;h=t;}}V t=nor(c[j+1]-c[j]),q=c[j]+(c[j+1]-c[j])*h;V n(0,-t.z,t.y);u=(j+h)/16.f;x=p.x;return dot(p-q,n);};
+ P.push_back({"so_folhag","pano",V(-.10,-.02,-.05),V(.10,.45,.40),.0050,[](V p){float x,u;float z=fo(p,x,u);float w=.006f+.070f*powf(max(sinf(3.14159f*powf(cl(u),.80f)),0.f),.8f);float k=fabsf(x)/max(w,.01f);z+=.020f*k*k-.004f*cosf(u*60)*ss(.15f,.5f,k);float d=max(fabsf(z)-.0042f,(fabsf(x)-w)*.8f);d=min(d,max(len(V(x,z-.002f,0))-.0075f*(1-.7f*u),u-.985f));V e=p-c[16];if(u>.995f)d=max(d,len(e)-.004f);if(u<.005f)d=max(d,-p.y-.01f);return d*.72f;},[a,b](V p,V n){float x,u;fo(p,x,u);return mix(hex(0xd9efa0),mix(hex(a),hex(b),cl(.30f+.35f*u+.30f*n.y+.10f*cosf(u*60))),ss(.0035f,.0085f,fabsf(x)));}});}
+// flor solta: cabo, folhinha e cinco pétalas (a cor vem da página)
+inline void florP(vector<Parte>&P){P.push_back({"so_flor","pano",V(-.05,-.01,-.05),V(.05,.13,.05),.0032,[](V p){static Chain c=curva({V(0,0,0),V(.005,.040,.002),V(0,.080,0)},.0050,.0045,.0044,6);float d=c.d(p);V q=p-V(0,.086f,0);float a=atan2f(q.z,q.x),r=len(V(q.x,0,q.z));float R=.0220f+.0150f*fabsf(cosf(a*2.5f));d=min(d,max(fabsf(q.y-.16f*r)-.0038f,(r-R)*.7f));d=min(d,ell(q,V(0,.004,0),V(.0115,.0085,.0115)));V l=p-V(.014f,.030f,0);d=min(d,ell(V(l.x*.8f+l.y*.6f,l.y*.8f-l.x*.6f,l.z),V(),V(.020,.0045,.0095)));return d*.85f;},[](V p,V n){V q=p-V(0,.086f,0);float r=len(V(q.x,0,q.z));return p.y<.078f?hex(0x6aa03c):r<.0120f?hex(0xf2b22a):hex(0xffffff);}});}
+// relva do jardim; fora(x, z) diz onde não nasce capim
+inline void jardimP(vector<Parte>&P,float fase,uint32_t g0,uint32_t g1,function<bool(float,float)>fora,int n=100){
+ P.push_back({"base","chao",V(-.98,-.22,-.98),V(.98,.08,.98),.0072,[fase](V p){return chaoH(p,.905f,fase,.180f,.003f+.007f*sinf(p.x*6+2*sinf(p.z*5+fase))+.004f*nz(p*V(12,0,12)))*.84f;},[g0,g1](V p,V n){V g=mix(hex(g0),hex(g1),cl(.48f+.8f*fbm(p*V(9,9,9))));V l=mix(hex(0x84623c),hex(0xb99162),cl(.45f+.8f*fbm(p*V(7,14,7))));return mix(l,g,ss(-.052f,-.020f,p.y+.010f*nz(p*20.f)));}});
+ static Cap ca;ca=capimP(n,fase*5,.28f,.88f,fora,V(),.042f);P.push_back({"capim","chao",V(-.94,-.02,-.94),V(.94,.20,.94),.0038,[](V p){return ca.d(p);},[g0,g1](V p,V n){return mix(hex(g0)*.72f,hex(g1),cl(.45f+.45f*nz(p*40.f)));}});}
+// números soltos para o JSON: lista de listas
+inline string listaJ(const char*k,const vector<vector<float>>&L){string s=string(",\"")+k+"\":[";char b[32];int n=0;for(auto&l:L){s+=n++?",[":"[";for(size_t j=0;j<l.size();j++){snprintf(b,32,"%s%.3f",j?",":"",l[j]);s+=b;}s+="]";}return s+"]";}
+inline void tira5(vector<Parte>&P,initializer_list<const char*>L){vector<Parte>Q;for(auto&q:P){bool f=false;for(auto k:L)if(q.nome==k)f=true;if(!f)Q.push_back(q);}P=Q;}
