@@ -15,7 +15,7 @@ G={'cena':'cena-','comp':'it-','obj':'it-'};P=[]
 for i in L:
     g=i['g'];n=i['id']
     P+=[G[g]+n] if g in G else [n] if g=='pos' else ['mi-'+n] if re.match('(tv|vg|cad|rack|est|tap|luz|par|pis)$',g) else ['ctl-'+n.rstrip('_')] if g=='ctl' else []
-P+=[f'ins-{c}-{m}' for c in Q[0] for m in Q[1]]+['q-'+x for x in Q[2]]+[a+k for k in Q[3] for a in('av-','ro-')]+[f'esc-{i}' for i in range(1,9)]+['med-ouro','med-prata','med-bronze','trofeu','podio','prateleira','barraca','it-coroa','q-bri-fita','q-bri-hex','q-bri-neon','q-bri-rack','q-bri-telao']
+P+=[f'ins-{c}-{m}' for c in Q[0] for m in Q[1]]+['q-'+x for x in Q[2]]+[a+k for k in Q[3] for a in('av-','ro-')]+[f'{e}-{i}' for e in('esc','escl') for i in range(1,9)]+['med-ouro','med-prata','med-bronze','trofeu','podio','prateleira','barraca','it-coroa','q-bri-fita','q-bri-hex','q-bri-neon','q-bri-rack','q-bri-telao']
 fa=sorted({x for x in P if x+'.webp' not in im});so=sorted(x for x in im if x[:-5] not in P and x.endswith('.webp') and not x.startswith(('q-par','q-pis')))
 if fa:print('FALTAM imagens',fa)
 if so:print('sem uso',so)
