@@ -1,5 +1,5 @@
 # trof.py: medalhas, troféu, emblemas de conquista, pódio e prateleira (Blender por código)
-import sys,math;from pecas import *
+import sys,math,os;from pecas import *
 from svgpathtools import parse_path
 import bmesh
 OURO=('#ffc733','#f08a12');PRATA=('#dfe6f2','#8d9ab5');BRONZE=('#f0a060','#a04f22')
@@ -138,7 +138,19 @@ def insignia(g,q):
     glifo(GL[g],a,.0215,(0,-.0),-.10,.045,.013);quadro(s,f'ins-{g}-{q}',300,300,2.12,(0,0,0),am=40)
 # escudo do nível: um por arena. Metal, pedra e enfeites que crescem
 ESCN=['bronze','prata','ouro','platina','esmeralda','safira','ametista','diamante']
-def escudo(i):
+def marca(larg,cen,y0,y1,m,mz):
+    """sigla CG com a cruz, em relevo: os mesmos traços de tools/logo/gen.py (C, G e CR), com o vão entre as letras"""
+    import importlib.util;from shapely.geometry import LineString;from shapely.ops import unary_union
+    e=importlib.util.spec_from_file_location('gen',os.path.join(os.path.dirname(os.path.abspath(__file__)),'../../logo/gen.py'));L=importlib.util.module_from_spec(e);e.loader.exec_module(L);k=larg/388
+    def traco(d,w):
+        R=[]
+        for sub in parse_path(d).continuous_subpaths():
+            P=[sg.point(j/n) for sg in sub for n in(1 if type(sg).__name__=='Line' else 60,) for j in range(n+1)];R.append(LineString([(p.real,p.imag) for p in P]).buffer(w/2,24))
+        return unary_union(R)
+    g=traco(L.G,44);c=traco(L.C,44).difference(traco(L.G,72));z=traco(L.CR,24)
+    for f,mt,y in((g,m,y1),(c,m,y1),(z,mz,y1)):
+        for q in(f.geoms if hasattr(f,'geoms') else [f]):prisma([((x-256)*k+cen[0],-(v-210)*k+cen[1]) for x,v in list(q.exterior.coords)[:-1]],y0,y,mt,.012,3)
+def escudo(i,logo=False):
     s=limpa();me_=[BRONZE,PRATA,OURO,('#e9fbff','#7fb9c9')]+[OURO]*3+[('#eefcff','#8fd4f2')];a=M('e1',me_[i][0],.18,.75,.5);b=M('e2',me_[i][1],.32,.6,.2)
     mi=['#8a3f1c','#55648c','#b3261c','#1d5b78','#0fae63','#2358e0','#8a35e0','#3fb6f2'][i];g=M('ge',mi,.10 if i>3 else .25,0,1,.08 if i>3 else 0)
     S=lambda k:[(x*k,z*k) for x,z in [(-.78,.74),(-.40,.80),(0,.96),(.40,.80),(.78,.74),(.80,.10),(.66,-.36),(.36,-.74),(0,-1.0),(-.36,-.74),(-.66,-.36),(-.80,.10)]]
@@ -157,7 +169,8 @@ def escudo(i):
     if i>=6: # coroa
         prisma([(-.44,.86),(0,1.00),(.44,.86),(.60,1.36),(.30,1.16),(0,1.50),(-.30,1.16),(-.60,1.36)],.06,-.06,a,.025,3)
         for x,z in((-.60,1.38),(0,1.53),(.60,1.38)):o=torno([(0,-.07)]+[(.07*math.cos(t),.07*math.sin(t)) for t in np.linspace(-1.4,1.4,10)]+[(0,.07)],g,32,'z');o.location=(x,0,z)
-    quadro(s,f'esc-{i+1}',360,360,3.1,(0,0,.20 if i>=6 else .02),am=40)
+    if logo:marca(1.12 if i<4 else 1.06,(0,.10),-.09,-.20 if i<4 else -.30,M('cgb','#fffaf2',.28,0,.6),M('cgz','#ffc83a',.25,.2,.5))
+    quadro(s,f'{"escl" if logo else "esc"}-{i+1}',360,360,3.1,(0,0,.20 if i>=6 else .02),am=40)
 def podio():
     s=limpa();T=[M('tp1','#ffcf45',.25,.5,.5),M('tp2','#dfe6f2',.25,.5,.5),M('tp3','#eb9a5c',.28,.5,.5)];F_=[M('fr1','#f04a22',.45,0,.5),M('fr2','#6d2c8e',.45,0,.5),M('fr3','#2a4fc0',.45,0,.5)]
     for i,(x,h) in enumerate(((0,1.55),(-1.92,1.12),(1.92,.86))):
@@ -184,4 +197,6 @@ if __name__=='__main__':
         for m in {**MET,**PEDRA}:insignia(sys.argv[2],m)
     if q in('esc','tudo'):
         for i in([int(x) for x in sys.argv[2:]] or range(8)):escudo(i)
+    if q in('escl','tudo'): # com a logo, para a lista de escudos das Conquistas
+        for i in([int(x) for x in sys.argv[2:]] or range(8)):escudo(i,True)
     if q in('pod','tudo'):podio();prateleira()

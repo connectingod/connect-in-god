@@ -2,6 +2,14 @@
 
 Registro das mudanças já publicadas, por data. O guia de trabalho fica em `CLAUDE.md`; aqui fica o que já foi feito, para consulta. Cada nova publicação com mudança visível acrescenta uma entrada aqui e um item em `NOVIDADES` no index.html.
 
+## Atualização de 2/1/2027 (Connect Play: barra embaixo e logo nos escudos, na prévia), sem mudança no Firestore
+
+- **Pedido do Roger**, que deixou a escolha com o Claude. Sem item em `NOVIDADES`: só o administrador vê.
+- **Barra das partes:** saiu do meio da página e ficou fixa embaixo, ao alcance do polegar, como a do app. Não sai do lugar ao rolar, e a faixa de baixo do iPhone tem a mesma cor.
+- **Prévia e cartão do nível só em Jogos:** Ranking, Conquistas, Loja e Perfil começam no alto, já no conteúdo. Antes, a pessoa tocava na aba e continuava vendo os mesmos dois cartões.
+- **Escudos das Conquistas:** os oito com a logo do app em relevo (letras brancas, cruz dourada), em cartões maiores, e os ainda não alcançados mais visíveis. No cartão do nível, no perfil e no ranking continua o escudo com o número ou liso: o número é a informação, e a logo não se lê em tamanho pequeno.
+- **Testado:** `play.py` (ampliado: barra parada, fim da página livre do rosto, escudos com a logo), `centro.py`, `jogos.py`, `linha.py`, `jornada.py` e `voltar_and.py`. O teste do painel de outra pessoa falhava também na versão anterior: tocava na linha da própria pessoa quando ela estava em 4º lugar; corrigido. Falta conferir no iPhone.
+
 ## Atualização de 2/1/2027 (nomes das visualizações anteriores), sem mudança no Firestore
 
 - **Pedido do Roger:** liberar, em Quem viu os vídeos, os nomes de quem assistiu antes de 2/1/2027, às 0h04. Até ali a privacidade dizia que o app não mostrava quem assistiu. Ele confirmou que avisa o grupo por fora do app e não quis aviso dentro. Sem item em `NOVIDADES`.
