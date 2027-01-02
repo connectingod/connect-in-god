@@ -1876,9 +1876,9 @@ function rAdRk(rows){const el=$('ad-rk');if(!rows.length){el.innerHTML='';return
 document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('[data-rkm],[data-rko],[data-rkz]');if(!t)return;const d=t.dataset;if(d.rkz)rkZ=!rkZ;else{admN.rk=ADM_P;if(d.rko)rkO=d.rko;else{const s=$('ad-m');s.value=String(Math.max(1,Math.min(12,+s.value+ +d.rkm)))}}rAdm();const f=$('ad-rk').querySelector(d.rkz?'[data-rkz]':d.rko?`[data-rko="${d.rko}"]`:`[data-rkm="${d.rkm}"]:not([disabled])`);if(f)f.focus({preventScroll:true})});
 /* ---------- quem viu cada vídeo (1º/1/2027, pedido do Roger) ----------
    Lê palavras/{id}/vistas, que já existia (uma por pessoa, no primeiro toque em assistir), só quando o administrador abre a janela: uma leitura por pessoa, guardada por 1 min.
-   Até VQ_DE, a tela de privacidade dizia que a visualização era contada "sem mostrar quem foi". Por isso as anteriores entram só no total, sem nome, até o Roger avisar o grupo;
-   depois disso, VQ_ANT passa a true (mesma regra usada com a data de nascimento, em NASC_ANT). */
-const VQ_DE=/*VQ*/1798859065159/*FIM*/,VQ_ANT=false;
+   Até VQ_DE, a tela de privacidade dizia que a visualização era contada "sem mostrar quem foi". Por isso as anteriores ficaram sem nome até o Roger confirmar,
+   em 2/1/2027, que avisa o grupo por fora do app e mandar liberar (VQ_ANT; mesma regra usada com a data de nascimento, em NASC_ANT). */
+const VQ_DE=/*VQ*/1798859065159/*FIM*/,VQ_ANT=true;
 let vqId='',vqS={},vqZ=false;
 const vqDt=p=>Date.parse(p.mes?p.mes+'-01T00:00:00-03:00':p.de),vqL=()=>[...PALAVRAS.filter(p=>p.oficial),...RECS].filter(p=>!vdPrev(p)).sort((a,b)=>vqDt(b)-vqDt(a)),vqNm=p=>p.mes?'Livros de '+MESES[+p.mes.slice(5)-1].toLowerCase():'Palavra · '+vdDia(new Date(vqDt(p)));
 async function vqAbre(id){if(!isAdm)return;const L=vqL();vqId=id||vqId||(L[0]||{}).id||'';vqZ=false;rVq();$('vq-sh').classList.add('on');$('vq-sh').scrollTop=0;await vqCarrega()}
@@ -7126,7 +7126,7 @@ $('o-list').addEventListener('click',e=>{const b=e.target.closest('button');if(!
 /* ---------- modo de teste e cópia de segurança ---------- */
 {let tx=false;try{tx=localStorage.getItem('cig-testb-x')==='1'}catch(e){}$('h-test').hidden=TI>=0||tx;$('h-test-x').onclick=()=>{$('h-test').hidden=true;try{localStorage.setItem('cig-testb-x','1')}catch(e){}}}
 /* ---------- atualização automática ---------- */
-const APP_V='20270102025706';
+const APP_V='20270102030549';
 const appOcup=()=>$('modal').classList.contains('on')||!!document.querySelector('.modal.on,.sheet.on,#tour.on')||MF.on||/INPUT|TEXTAREA/.test((document.activeElement||{}).tagName||'')||[...document.querySelectorAll('textarea')].some(t=>t.offsetParent&&t.value.trim());
 async function checkUpd(){
   if(APP_V==='dev'||!/^https?:/.test(location.protocol))return;

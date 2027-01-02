@@ -2,6 +2,10 @@
 
 Registro das mudanças já publicadas, por data. O guia de trabalho fica em `CLAUDE.md`; aqui fica o que já foi feito, para consulta. Cada nova publicação com mudança visível acrescenta uma entrada aqui e um item em `NOVIDADES` no index.html.
 
+## Atualização de 2/1/2027 (nomes das visualizações anteriores), sem mudança no Firestore
+
+- **Pedido do Roger:** liberar, em Quem viu os vídeos, os nomes de quem assistiu antes de 2/1/2027, às 0h04. Até ali a privacidade dizia que o app não mostrava quem assistiu. Ele confirmou que avisa o grupo por fora do app e não quis aviso dentro. Sem item em `NOVIDADES`.
+
 ## Atualização de 1º/1/2027 (troféu da Bíblia completa, ranking mensal no painel e quem viu os vídeos), sem mudança no Firestore
 
 - **Pedidos do Roger**, sem aviso aos usuários e sem item em `NOVIDADES`, a pedido dele.

@@ -34,7 +34,6 @@ Ler antes de sugerir ideia nova, cobrar conferência do Roger ou retomar algo pa
 
 ## Esperando o Roger (1º/1/2027)
 
-- **Nomes de quem viu os vídeos antes da mudança:** só aparecem depois que ele avisar o grupo, porque a privacidade dizia que não mostrava quem foi. Quando ele confirmar, `VQ_ANT=true` e publicar.
 - Conferir no iPhone: troféu da Bíblia completa (com o exemplo), ranking do painel e quem viu os vídeos. Publicados em 1º/1/2027, sem aviso aos usuários, a pedido dele.
 
 ## Decisões que valem daqui para a frente
