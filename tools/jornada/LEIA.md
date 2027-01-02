@@ -4,15 +4,16 @@ Ideia do Roger (27/12/2026): uma arena a cada 5 níveis, com cinco pedras até a
 
 ## No app
 
-- Cartão em destaque em `cpJorn` (aba Jogos; 28/12/2026, pedido do Roger), que chama `jgAbre('jornada')`: usa `arena-N.webp`, as pedras de `CP_PE` e as recompensas de `CP_PV` e `cpPr`, cópias de `PE`, `PV` e `premio` desta página. **Mudou aqui, mudar no index.html**; `jornada.py` compara os dois.
-- Avatar fora da Jornada (mesmo pedido): o cartão Meu avatar abre esta página com `CIGJ.quer='avatar'` (`SO`, `abreSo`, `salvaSo`, classe `so` no `html`): só o criador, sem mapa e sem baixar as arenas. Salvar refaz a figura e volta ao Connect Play; o X volta sem salvar. O botão redondo do mapa continua, com um lápis no lugar do balão.
+- Cartão da trajetória em `rJog`, de `jogos/connect-play.html` (172 px de altura desde 1º/1/2027): usa `arena-N.webp`, as nuvens na quinta pedra e as pedras de `PE`, cópia do `PE` desta página. **Mudou aqui, mudar lá**; `jornada.py` compara os dois e confere as 40 pedras.
+- Da Connect Shop, lidos em `LJ`: comemoração (`comemora`, com `gesto`, do avatar), rastro do pulo (`rasta`, com as partículas de `play/efeitos.js`) e companheiro (`#cb`, ao lado do avatar).
+- Avatar fora da Jornada (mesmo pedido): o botão Montar avatar, no perfil do Connect Play, abre esta página com `CIGJ.quer='avatar'` (`SO`, `abreSo`, `salvaSo`, classe `so` no `html`): só o criador, sem mapa e sem baixar as arenas. Salvar refaz a figura e volta ao Connect Play; o X volta sem salvar. O botão redondo do mapa continua, com um lápis no lugar do balão.
 - Nome da arena: a placa fica na emenda de baixo de cada arena. Embaixo da arena 1 há uma sobra (`#ch0`, com a nuvem `n0`), senão a placa dela para atrás do botão Jogar e não dá para rolar até ler (defeito visto pelo Roger em 28/12/2026). Mudou a altura da barra de baixo: conferir `#ch0` e a conta de `li.onclick`. O nível é o de `cpNv`, passado por `CIGJ.nivel()` (`n`, `f` pontos que faltam, `w`, `tot`, `ex`).
 - Progresso em `cig-jogos`: `jor` (de verdade) ou `jorx` (com Ver tudo liberado): `vn` último nível alcançado na tela, `moedas`, `gemas`, `tem` (peças compradas ou ganhas), `rec` (níveis já recebidos), `av` (o avatar), `salvo` e `oito` (mostrar as oito arenas). `valida` arruma dado estragado e traz o avatar antigo, em 2D; `limpa` confere as peças com o guarda-roupa. Figura do cartão em `cig-jog-fig` (e `cig-jog-figx`). Só no aparelho: antes de abrir a todos, levar para `S` e o backup (`clCobre`), junto com os outros jogos.
 - Se o nível subiu desde a última vez, `alcanca` faz o avatar pular até a pedra nova e mostra a arena. Moedas e gemas vêm só das recompensas.
 - `volta()` devolve true se fechou alguma coisa por cima do mapa: o X do app (`#jg-x`) chama antes de fechar. O canto de cima, à direita, fica livre para ele.
 - Subir, descer e moedas de teste só aparecem no exemplo (`EX`). A chave das oito arenas aparece nos dois: tirar ao abrir a todos.
 - Recompensas no caminho (28/12/2026, pedido do Roger): pequenas ao lado da pedra (`.rw`, de 11% a 13,5% da largura; recebida, 8,5% com o visto verde), com a área do toque maior que o desenho. Grandes só em `recebe` (`jornada/g-*.webp` e `avatar/p-*.webp`); ao fechar, moedas e gemas voam para o contador.
-- Imagem trocada: subir o `?v=` dela na página e, se for `mini-`, também em `cpJorn`. A pasta `avatar/` tem carimbo próprio. Nada disso passa pelo `sw.js`.
+- Imagem trocada: subir o `?v=` dela na página e, se for `arena-`, `nuvem-`, `g-` ou `i-`, também em `connect-play.html`. A pasta `avatar/` tem carimbo próprio. Nada disso passa pelo `sw.js`.
 - Testes: `tools/testes/jornada.py` (dentro do app) e `tools/jornada/testa.py` (peças, preços e toques sorteados).
 
 ## Arenas

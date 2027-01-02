@@ -2,6 +2,18 @@
 
 Registro das mudanças já publicadas, por data. O guia de trabalho fica em `CLAUDE.md`; aqui fica o que já foi feito, para consulta. Cada nova publicação com mudança visível acrescenta uma entrada aqui e um item em `NOVIDADES` no index.html.
 
+## Atualização de 1º/1/2027 (Connect Play novo: ranking do mês e do ano, conquistas, Connect Shop e quarto do jogador, na prévia), sem mudança no Firestore
+
+- **Pedido do Roger:** levar para a conta dele a página que estava só na prévia, depois de corrigir o que estava torto. Sem item em `NOVIDADES`: só o administrador vê.
+- **Área nova:** página própria, `jogos/connect-play.html`, no lugar da janela `#v-play`. Jogos, ranking do mês e do ano, perfil com o quarto, conquistas de bronze a diamante com escudo de nível, e a loja Connect Shop, com 102 itens. Nível, pontos, moedas, gemas, compras e quarto são os de verdade; as outras pessoas do ranking são inventadas. Ver exemplo mostra tudo cheio, à parte.
+- **Ranking:** o da semana saiu. O mês tem quatro partes, e o ano é a soma dos meses. A medalha só começa com o ranking de verdade.
+- **Saíram do Perfil do app** os emblemas e a moldura dos jogos, que ficam só no perfil do Connect Play (decisão dele).
+- **O que se compra funciona fora da loja:** o avatar da pessoa faz a comemoração escolhida no quarto, no pódio e no fim da partida; o som toca quando ela vence; o rastro e o companheiro aparecem na Jornada.
+- **Alinhamentos corrigidos:** o número do nível no escudo (a imagem estava 5 px para a direita), o rosto do meio das abas (estava 6 px fora do centro da tela e encostava no nome Perfil), o boneco e o número cortados na trajetória, a emenda visível no mapa, as cabeças cortadas nos rostos do ranking, os números das caixas em alturas diferentes e cinco ícones dos jogos que ainda vêm.
+- **Guia técnico dividido** por assunto em `tools/guia/`; o `CLAUDE.md` passou de 153 mil para 11 mil letras. Nada foi apagado.
+- Limpeza: saiu o anúncio do período de teste, que já tinha acabado em 30/12/2026, com a imagem dele.
+- **Testado:** `play.py` (novo), `jogos.py`, `linha.py`, `jornada.py`, `centro.py` (novo, mede o que está fora do centro), `regressao.sh` e leitor de tela. Falta conferir no iPhone.
+
 ## Atualização de 28/12/2026 (10 pontos por fato encaixado na Linha do tempo, na prévia), sem mudança no Firestore
 
 - **Aprovado pelo Roger**, para as pessoas irem mais longe nos níveis: cada fato encaixado vale 10 pontos, uma vez só, também para os já encaixados. Fato fora do lugar e fato repetido não somam. Sem item em `NOVIDADES`: só o administrador vê.

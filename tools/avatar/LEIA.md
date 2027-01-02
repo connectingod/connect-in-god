@@ -21,7 +21,7 @@ O pedido dele: avatar em 3D; mais roupas, acessórios, óculos escuros e colorid
 - `estampa.js`: tecidos que se repetem (`TEC`), desenhos da frente e das costas (`ART`) e jeans, pintados em canvas. Nada baixado, nada de marca. Texto da Bíblia exato, na Bíblia Livre.
 - `itens.js`: catálogo. `cima, sobre, baixo, int, pe, chap, ocu, pes, bri, rel, pul, cos, mao`; preço em `m()` moedas, `g()` gemas ou `nv()` prêmio de nível; sem preço, já é da pessoa. Cabelo, barba, pele e olhos são sempre grátis.
 - `boneco.js`: `FORMA` diz o que cada forma cobre e quanto afasta as peças de cima; `APERTA`, o chapéu; `MAO`, o que a mão segura; `vestir(visual)` monta tudo.
-- `vida.js`: parado, pulo, aceno e comemoração.
+- `vida.js`: parado, pulo, aceno, comemoração e os gestos da Connect Shop (`GESTOS`, `gesto(b, nome, u)`: cada um é uma volta que emenda na seguinte). `connect-play.html` tira 14 quadros de cada um; a Jornada os usa ao vivo.
 
 ## Esculpir
 
@@ -38,7 +38,7 @@ O pedido dele: avatar em 3D; mais roupas, acessórios, óculos escuros e colorid
 ## Peça nova
 
 1. Só cor ou estampa nova: uma linha em `itens.js`. Forma nova: função em `p_*.cpp`, `lista.h`, `FORMA`, e a seção dela em `SEC`, na Jornada.
-2. `cp` de `web/` para `/tmp/av/web`, `miniaturas.py` do lugar, `leva.py`.
+2. `cp` de `web/` para `/tmp/av/web`, `miniaturas.py` do lugar, `leva.py`. Mudança só de código, sem peça nova: `leva.py js`.
 3. `python3 tools/jornada/testa.py` confere arquivo, miniatura, preço e regras, com 700 toques sorteados; `tools/testes/jornada.py`, a Jornada dentro do app.
 
 ## Regras
