@@ -7126,7 +7126,7 @@ $('o-list').addEventListener('click',e=>{const b=e.target.closest('button');if(!
 /* ---------- modo de teste e cópia de segurança ---------- */
 {let tx=false;try{tx=localStorage.getItem('cig-testb-x')==='1'}catch(e){}$('h-test').hidden=TI>=0||tx;$('h-test-x').onclick=()=>{$('h-test').hidden=true;try{localStorage.setItem('cig-testb-x','1')}catch(e){}}}
 /* ---------- atualização automática ---------- */
-const APP_V='20270102035135';
+const APP_V='20270102041305';
 const appOcup=()=>$('modal').classList.contains('on')||!!document.querySelector('.modal.on,.sheet.on,#tour.on')||MF.on||/INPUT|TEXTAREA/.test((document.activeElement||{}).tagName||'')||[...document.querySelectorAll('textarea')].some(t=>t.offsetParent&&t.value.trim());
 async function checkUpd(){
   if(APP_V==='dev'||!/^https?:/.test(location.protocol))return;

@@ -2,6 +2,12 @@
 
 Registro das mudanças já publicadas, por data. O guia de trabalho fica em `CLAUDE.md`; aqui fica o que já foi feito, para consulta. Cada nova publicação com mudança visível acrescenta uma entrada aqui e um item em `NOVIDADES` no index.html.
 
+## Atualização de 2/1/2027 (Connect Play: mais quatro jogos em setembro, na prévia), sem mudança no Firestore
+
+- **Pedido do Roger:** pôr em setembro quatro jogos dos PDFs dele, com os quadradinhos iguais aos outros. Entraram Quem falou isso?, Batalha de memorização, Qual livro sou eu? e Decifre o versículo (no PDF, Código Secreto, nome de um jogo de tabuleiro vendido no Brasil). Só os quadradinhos: nenhum jogo foi começado. Sem item em `NOVIDADES`: só o administrador vê.
+- **Telas menores:** nos celulares de 360 pontos ou menos, o texto dos quadradinhos de setembro diminui um pouco, e nos de 320 o ícone vai para cima, para nenhum nome partir no meio da palavra.
+- **Testado:** `play.py` (confere também os 14 quadradinhos e se algum nome parte) e `centro.py`.
+
 ## Atualização de 2/1/2027 (Connect Play: barra embaixo e logo nos escudos, na prévia), sem mudança no Firestore
 
 - **Pedido do Roger**, que deixou a escolha com o Claude. Sem item em `NOVIDADES`: só o administrador vê.
