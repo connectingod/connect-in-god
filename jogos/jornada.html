@@ -140,7 +140,7 @@ html.so #sc,html.so .top,html.so .bx,html.so #fx{display:none}.pa p button{displ
 <script>
 const $=i=>document.getElementById(i),SC=$('sc'),APP=(()=>{try{return parent!==window&&parent.CIGJ||null}catch(e){return null}})(),NIV=APP&&APP.nivel?APP.nivel():{n:1,f:300,w:0,tot:0,ex:0},EX=!!NIV.ex,SO=!!APP&&APP.quer==='avatar',CH='cig-jogos',CK=EX?'jorx':'jor',RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
 /* ===== avatar em 3D: o motor, o guarda-roupa e as peças ficam em avatar/ e só são baixados depois que o mapa aparece. Guia: tools/avatar/LEIA.md ===== */
-const AVV=/*AVV*/'105c1ce2'/*FIM*/,TRV=6,tela=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c},copia=o=>JSON.parse(JSON.stringify(o)),lido=k=>{try{return localStorage.getItem(k+(EX?'x':''))}catch(e){return null}};
+const AVV=/*AVV*/'e5a50feb'/*FIM*/,TRV=6,tela=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c},copia=o=>JSON.parse(JSON.stringify(o)),lido=k=>{try{return localStorage.getItem(k+(EX?'x':''))}catch(e){return null}};
 const js=u=>new Promise((ok,er)=>{const e=document.createElement('script');e.src=u;e.onload=ok;e.onerror=()=>{e.remove();er(new Error('rede'))};document.head.appendChild(e)});
 let A3=null,pal=null,bon=null,vid=null,ped=null,onde='',sem3=false;
 const motor=()=>motor.p||(motor.p=(async()=>{if(!window.THREE)await js(`../3d/three-0.188.0.js?v=${TRV}`);if(!window.AVATAR)await js(`avatar/avatar.js?v=${AVV}`);const K=AVATAR;K.base('avatar/',AVV);

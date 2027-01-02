@@ -2,6 +2,11 @@
 
 Registro das mudanças já publicadas, por data. O guia de trabalho fica em `CLAUDE.md`; aqui fica o que já foi feito, para consulta. Cada nova publicação com mudança visível acrescenta uma entrada aqui e um item em `NOVIDADES` no index.html.
 
+## Atualização de 2/1/2027 (logo centralizada no Boné Connect), sem mudança no Firestore
+
+- **Aprovado pelo Roger:** a logo do Boné Connect ficava para o lado, porque vinha com o desvio da camisa, onde ela fica sobre o peito. Agora a figura de boné vai sempre no centro (`pede`, em `boneco.js`; `dx` desloca, se um dia precisar). Miniatura refeita. Sem item em `NOVIDADES`: só o administrador vê.
+- **Testado:** `tools/jornada/testa.py` sem falhas e o criador do avatar dentro do app. Falta conferir no iPhone.
+
 ## Atualização de 2/1/2027 (troféu inteiro na tela Hoje e correções no avatar), sem mudança no Firestore
 
 - **Pedido do Roger, com fotos do iPhone dele:** troféu cortado no Meu 2027, Bíblia na frente do corpo do avatar, bola cortada, braço torto na prancha e brecha entre a copa e a aba dos bonés. Sem item em `NOVIDADES`: o troféu entrou sem aviso, a pedido dele, e o avatar só o administrador vê.
