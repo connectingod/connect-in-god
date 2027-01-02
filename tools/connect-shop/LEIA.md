@@ -11,7 +11,7 @@ Página `jogos/connect-play.html`, no app desde 1º/1/2027, só na conta do admi
 - **Conquistas, desde 2/1/2027:** `receber()` monta o bloco Para receber (três itens à vista; `data-rec="*"` recebe tudo) e `cqp` guarda a divisão aberta (`ins`, `med` ou `emb`); `vai('cq','med')` abre direto numa delas. `D.novos` só zera quando Emblemas aparece.
 - **Ranking:** `foraT(L)` mostra a própria pessoa abaixo do 10º lugar.
 - **Loja:** `agora()` escolhe o melhor de cada parte que o saldo paga; `perto()`, os três mais próximos. Uma gema vale 50 moedas só para pôr em ordem (`vale`).
-- Aba Jogos: `J_A` (abertura), `J_S` (setembro) e `J_D` (sem data, título Mais para a frente).
+- Aba Jogos: `J_A` (abertura), `J_S` (setembro) e `J_D` (dezembro).
 - Partes em `DR`: `rJog`, `rRk`, `rPf`, `rCq` e `rLj`. Folha que sobe: `abre(html, nome)`. Entrega da medalha: `entrega`; no progresso de verdade é só demonstração.
 - **Avatar:** as comemorações são 14 quadros tirados do boneco em 3D da própria pessoa (`pede`, `quadros`), guardados no Cache Storage (`cig-play`) até o visual mudar. Enquanto não ficam prontos, aparece a figura parada (`.st`). `sp(gesto, 1)` desenha.
 - Medidas do quarto em `--q` (1% da largura, posto por `mede`): `cqw` não existe antes do iOS 16.

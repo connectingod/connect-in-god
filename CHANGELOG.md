@@ -7,7 +7,7 @@ Registro das mudanças já publicadas, por data. O guia de trabalho fica em `CLA
 - **Pedido do Roger, com foto do iPhone dele.** Sem item em `NOVIDADES`: só o administrador vê.
 - **Bíblia na mão:** na versão da manhã, a mão só encostava por cima da capa. Agora a palma fica atrás do livro e os dedos fecham por baixo, na borda, com a cruz inteira à vista e a Bíblia ao lado do corpo. Vale para as duas Bíblias e os dois corpos, parado e nas comemorações.
 - **Connect Shop, parte nova Instrumentos:** cajón com pandeiro (120 moedas), violão (180), violino com partitura (260), teclado (350), saxofone (400), violoncelo (450), guitarra (500), contrabaixo (550), harpa grande (6 gemas), bateria com a logo no bumbo (8) e piano de cauda (10). Nenhum de graça. Um de cada vez no quarto, à direita; com ele, o bicho passa para a esquerda. Seis das pessoas inventadas do ranking também têm um. A loja vai a 113 itens, 17.280 moedas e 146 gemas.
-- **Jogos:** quadrado Notas de louvor, em Mais para a frente, sem data. O jogo não foi começado.
+- **Jogos:** quadrado Notas de louvor. Entrou em Mais para a frente, sem data; no mesmo dia o Roger aprovou o nome, os preços dos instrumentos e a data, e o título passou a Em dezembro. O jogo não foi começado.
 - **Testado:** `play.py` (355 conferências, com as novas do instrumento e do bicho), `jornada.py` (273) e `tools/jornada/testa.py`, sem falhas; `confere.py` (os trechos citados iguais à Bíblia Livre); no olho, a Bíblia com 15 roupas, nos dois corpos e em todas as comemorações, e os onze instrumentos com quartos diferentes, em 390 e 320 pontos. Falta conferir no iPhone.
 
 ## Atualização de 2/1/2027 (Quem sou eu?: Dã, Naftali, Gade, Aser e Benjamim em 3D, na prévia), sem mudança no Firestore
