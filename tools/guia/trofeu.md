@@ -6,6 +6,8 @@ Ler antes de mexer no troféu, na estante dele, na janela dos 66 livros ou no qu
 
 - Cartão `#c-bib` em Conquistas, logo abaixo do nível (`rBib`), e janela `#bib-sh` (`rBibSh`, `bibAbre(n)`). O código fica antes de `rConq`; o estilo, no último bloco `<style>` (classes `bb-`).
 - **Antes de terminar:** o troféu aparece apagado e se enche de ouro de baixo para cima, conforme os capítulos lidos (`t.p`). A etiqueta mostra quantos dos 66 livros já foram.
+- **Tamanho (2/1/2027):** enquanto não há nenhum troféu ganho, o cartão é baixo (`.bb-c`, troféu à esquerda e texto à direita). A partir do primeiro, a estante grande (`bbLinha`).
+- **Na tela Hoje (2/1/2027, pedido do Roger):** o mesmo troféu aparece no Meu 2027 (`#k-bib`, desenhado em `kAnel` com `bbMini`), ao lado do anel dos dias. Mostra sempre o progresso de verdade (`bibItens(1)`), mesmo com o exemplo do administrador ligado, e o toque abre a janela dos 66 livros.
 - **Ao terminar:** `bibMarca`, chamada em `setReadL`, guarda o troféu, e a última janela da comemoração é a dele (com papel picado). Um troféu por leitura completa, com o número da vez na placa e a data na etiqueta. Dois por prateleira; de cinco em diante, três.
 - **Tocar no troféu:** janela com a data, os dias de leitura e os 66 selos daquela leitura, cada um com o dia em que o livro foi concluído.
 - Desmarcar uma leitura recolhe o troféu da leitura em andamento; marcar de novo devolve, com a data do dia.
@@ -24,6 +26,6 @@ Em 2027 ninguém termina antes de 31/12, porque o plano não deixa adiantar dias
 
 ## Imagens
 
-`trofeu/` na raiz: `trofeu.webp`, `trofeu-apagado.webp` e `nicho.webp` (a madeira). Feitas em 3D por `tools/trofeu/trofeu.py` (Blender por código, `pip install bpy`) e convertidas por `imagens.py`. Antes: copiar `icon.png` como `/tmp/tf/logo.png` e uma letra com serifa como `/tmp/tf/serif.ttf` (usada a Cinzel 700, do pacote npm `@fontsource/cinzel`). `python3 trofeu.py trofeu 1000 220`, `python3 trofeu.py nicho 1000 140`, `python3 imagens.py`. Ao trocar uma imagem, subir `BIB_V`. Número e data são texto por cima: as posições vêm da linha `MED` que o script mostra. Se a logo do app mudar, refazer. As imagens só são baixadas ao abrir Conquistas, e o `sw.js` guarda a cópia.
+`trofeu/` na raiz: `trofeu.webp`, `trofeu-apagado.webp` e `nicho.webp` (a madeira). Feitas em 3D por `tools/trofeu/trofeu.py` (Blender por código, `pip install bpy`) e convertidas por `imagens.py`. Antes: copiar `icon.png` como `/tmp/tf/logo.png` e uma letra com serifa como `/tmp/tf/serif.ttf` (usada a Cinzel 700, do pacote npm `@fontsource/cinzel`). `python3 trofeu.py trofeu 1000 220`, `python3 trofeu.py nicho 1000 140`, `python3 imagens.py`. Ao trocar uma imagem, subir `BIB_V`. Número e data são texto por cima: as posições vêm da linha `MED` que o script mostra. Se a logo do app mudar, refazer. As imagens grandes só são baixadas ao abrir Conquistas, e o `sw.js` guarda a cópia. A tela Hoje usa cópias menores, `trofeu-p.webp` e `trofeu-apagado-p.webp` (300 x 294) e `nicho-p.webp` (450 x 432): refazer junto, reduzindo as grandes.
 
 Teste: `tools/testes/trofeu.py`. Conferido também no motor do Safari.

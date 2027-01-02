@@ -2,6 +2,14 @@
 
 Registro das mudanças já publicadas, por data. O guia de trabalho fica em `CLAUDE.md`; aqui fica o que já foi feito, para consulta. Cada nova publicação com mudança visível acrescenta uma entrada aqui e um item em `NOVIDADES` no index.html.
 
+## Atualização de 2/1/2027 (atalhos de Conquistas em cor, troféu no Meu 2027 e cartão do troféu mais baixo), sem mudança no Firestore
+
+- **Pedido do Roger**, com fotos do iPhone: os atalhos do alto de Conquistas (Nível, Troféu, Sequência, Livros e Selos) se confundiam com os cartões ao rolar; ver o troféu também no Meu 2027; e decidir se o cartão do troféu estava grande demais (deixou a escolha com o Claude). Sem item em `NOVIDADES`: o troféu foi publicado sem aviso, a pedido dele, e um item agora o anunciaria.
+- **Atalhos:** fundo e contorno no laranja do app. O da parte que está na tela fica cheio e muda sozinho com a rolagem (antes só mudava com o toque). A barra ganhou linha e sombra quando fica presa no alto. O toque em Troféu parava com o alto do cartão escondido atrás da barra: corrigido.
+- **Meu 2027:** dois quadros do mesmo tamanho, o anel com os dias e o troféu na estante com os capítulos, enchendo de ouro. O toque abre os 66 livros. Imagens próprias, menores (`trofeu/*-p.webp`, 55 KB as três).
+- **Cartão do troféu:** de cerca de 560 para 250 pontos de altura, com o troféu à esquerda e o texto à direita. Só enquanto não é conquistado: quando a pessoa termina a Bíblia, a estante grande aparece como antes.
+- **Testado:** em 390, 375 e 320 pontos, claro e escuro: rolagem, toque em cada atalho, teclado, troféu na Hoje, Bíblia concluída, 2ª leitura, exemplo do administrador e plano ajustado. `trofeu.py` e a `regressao.sh` não foram rodados nesta conversa. Falta conferir no iPhone.
+
 ## Atualização de 2/1/2027 (Connect Play: Conquistas em três divisões, Loja mais curta e logo na barraca e nas medalhas, na prévia), sem mudança no Firestore
 
 - **Aprovado pelo Roger**, das sugestões que ele pediu. Sem item em `NOVIDADES`: só o administrador vê.
