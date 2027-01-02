@@ -30,7 +30,8 @@ Como o quarto é feito:
 
 ## Ao levar para o app
 
-- Ranking: trocar a semana (`cpSem`) pelas quatro partes do mês; o mês soma as partes, e o ano, os meses. Pede regras novas no Firestore e o botão de confirmar o resultado no painel.
+- Ranking: trocar a semana (`cpSem`) pelas quatro partes do mês; o mês soma as partes, e o ano, os meses. Pede regras novas no Firestore.
+- Medalha do mês automática (decisão do Roger, 1º/1/2027): sem servidor no plano gratuito, cada celular lê os dez primeiros do mês já encerrado, na primeira abertura depois da virada, e entrega o que for da pessoa, uma vez só. Os pontos do mês encerrado não podem mudar, e as regras devem recusar total acima do máximo possível, porque a conta é feita no celular.
 - A aba Prêmios vira Conquistas; os emblemas e as molduras de hoje entram nela. As abas passam a quatro.
 - Perfil do Connect Play: só o que é dos jogos, sem leitura, XP, sequência, nome completo ou idade. Hoje `cpPerfil` mostra os emblemas (`#pfh-cp`) e a moldura (`#pf-md`) no Perfil do app: com a decisão dele, os dois passam para o perfil novo.
 - Data de início: ninguém a guarda hoje. Gravar na primeira entrada no Connect Play aberto, uma vez só, junto com o progresso e no backup.

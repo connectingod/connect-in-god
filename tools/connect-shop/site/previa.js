@@ -37,7 +37,7 @@ function rRk(){const ano=per==='ano',L=lista(ano?'ano':mes),ab=ano||mes===3,eu=L
  <div class="sec"><h2>${ano?'O que o ano vale':`O que ${ab?'setembro':MESES[mes].toLowerCase()} vale`}</h2></div>
  <div class="pn"><ul class="pr">${(ano?PRA:PRM).map(([q,n,m,g],i)=>`<li><span class="ic">${ano?(i?I(i<3?'g-bau':'g-moedas'):I('trofeu')):q?med(q,1,40):I('g-moedas')}</span><span>${n}<small>${ano?(i?'Moedas e gemas':'Troféu com o ano gravado'):q?`Medalha de ${q}, que soma mais um`:'Conta para a conquista Entre os dez'}</small></span><span style="flex:none;display:grid;gap:3px">${grana(m,g)}</span></li>`).join('')}</ul></div>
  ${ano?`<div class="sec"><h2>Os seus meses</h2></div><div class="pn"><p class="sub">${M(soma(GENTE[2].p))} pontos desde junho, quando os jogos abriram neste exemplo.</p><div class="as" style="height:92px">${GENTE[2].p.map(v=>`<i style="height:${Math.round(v/12480*100)}%"></i>`).join('')}</div><div class="as" style="height:auto;font-size:14px;text-align:center">${GENTE[2].p.map((v,i)=>`<span style="flex:1">${MESES[i].slice(0,3)}<br><b>${M(v)}</b></span>`).join('')}</div></div>`:''}
- <details class="pn go"><summary>Como os pontos contam</summary><ul><li>O mês tem quatro partes: do dia 1 ao 7, do 8 ao 14, do 15 ao 21 e do 22 ao fim.</li><li>Em cada parte vale o seu melhor resultado de cada tema em cada jogo. Repetir a partida só ajuda se você melhorar.</li><li>O ano é a soma dos meses. Quem entra depois ainda pode ganhar qualquer mês.</li><li>Empate no primeiro lugar: os dois ganham a medalha.</li><li>Só aparece quem escolhe participar, com o @, o nível, o avatar, os pontos e o quarto.</li></ul></details>`}
+ <details class="pn go"><summary>Como os pontos contam</summary><ul><li>O mês tem quatro partes: do dia 1 ao 7, do 8 ao 14, do 15 ao 21 e do 22 ao fim.</li><li>Em cada parte vale o seu melhor resultado de cada tema em cada jogo. Repetir a partida só ajuda se você melhorar.</li><li>O ano é a soma dos meses. Quem entra depois ainda pode ganhar qualquer mês.</li><li>Empate no primeiro lugar: os dois ganham a medalha.</li><li>A medalha e os prêmios saem sozinhos quando o mês termina.</li><li>Só aparece quem escolhe participar, com o @, o nível, o avatar, os pontos e o quarto.</li></ul></details>`}
 
 /* ---------- conquistas ---------- */
 function rCq(){const T=CONQ.reduce((a,c)=>a+grau(c),0),gs=[...new Set(CONQ.map(c=>c[5]))],n=S.med.ouro+S.med.prata+S.med.bronze;
@@ -172,24 +172,20 @@ function fecha(){if(!$('fo').classList.contains('on'))return;$('fo').classList.r
 $('fx').onclick=fecha;$('vu').onclick=fecha;
 const TOT={m:LOJA.reduce((a,i)=>a+i.m,0),g:LOJA.reduce((a,i)=>a+i.ge,0),cm:CONQ.length*PRC.reduce((a,p)=>a+p[0],0),cg:CONQ.length*PRC.reduce((a,p)=>a+p[1],0)};
 const FO={como:['Como ganhar',()=>`<div class="h"><h2>Como ganhar moedas e gemas</h2></div><ul class="nq"><li>${I('g-bau')}<span>Trajetória<small>Uma recompensa a cada nível, já como é hoje</small></span></li><li>${I('ins-estrelas-ouro')}<span>Conquistas<small>De 40 a 300 moedas; gemas da prata em diante</small></span></li><li>${med('ouro',1,44)}<span>Ranking do mês<small>Para os dez primeiros</small></span></li><li>${I('trofeu')}<span>Ranking do ano<small>Para os dez primeiros</small></span></li></ul>`],
-nota:['O que falta decidir',()=>`<div class="nt"><div class="h"><h2>O que falta decidir antes de montar no app</h2></div>
-<h3>O que mudou agora, a seu pedido</h3><ul>
-<li><b>Quarto do jogador.</b> Substitui a tenda e vira o perfil do Connect Play. Todos começam com o mais simples.</li>
-<li><b>Painel de cada um.</b> Toque em qualquer pessoa do ranking.</li>
-<li><b>Metais e pedras.</b> Nas conquistas e no nível, cada um com a sua forma.</li>
-<li><b>Aba Jogos mais curta.</b> Sem loja e sem tenda; a trajetória ficou com menos da metade da altura.</li></ul>
-<h3>Perguntas para você</h3><ul>
-<li><b>Preços do quarto.</b> Os itens novos são sugestão minha. Com eles, a loja soma ${M(TOT.m)} moedas e ${TOT.g} gemas, fora as roupas.</li>
-<li><b>Prêmios das faixas novas.</b> Esmeralda, 200 moedas e 3 gemas; diamante, 300 e 4. Bronze, prata e ouro ficam como você aprovou.</li>
-<li><b>Mês em quatro partes:</b> em cada uma vale o melhor resultado de cada tema. Sem isso, quem joga muito chega ao máximo cedo e o primeiro lugar vira empate. Pode ser assim?</li>
-<li><b>Medalha só depois do seu sim:</b> os pontos são calculados no celular e podem ser burlados. No fim do mês, você confere e confirma no painel. Pode ser assim?</li></ul>
-<h3>Já decidido por você</h3><ul>
-<li>Nome Connect Shop, preços e prêmios de antes, e medalhas só no Connect Play.</li>
-<li>Todos podem abrir o painel uns dos outros.</li></ul>
-<h3>Riscos</h3><ul>
-<li><b>Menores.</b> O painel passa a ser visto por todos. Por isso mostra só o @, o avatar e os jogos: sem nome completo, idade, foto, chat ou último acesso. Nada no quarto aceita foto nem texto escrito pela pessoa.</li>
-<li><b>Quem não quer aparecer.</b> Sugiro que só entre no ranking quem escolher. Quem não entra não tem painel aberto.</li>
-<li><b>Banco de dados.</b> O quarto de cada um precisa ir para o Firestore, com regras novas. Mando o texto completo na hora de montar. Para economizar, o quarto só é buscado quando alguém toca.</li>
+nota:['Decisões',()=>`<div class="nt"><div class="h"><h2>Tudo decidido para montar no app</h2></div>
+<h3>Decidido por você em 1º de janeiro</h3><ul>
+<li><b>Loja:</b> Connect Shop, com ${M(TOT.m)} moedas e ${TOT.g} gemas em itens, fora as roupas.</li>
+<li><b>Preços e prêmios:</b> ficam como estão aqui, com as peças do quarto e as faixas de esmeralda e diamante.</li>
+<li><b>Quarto do jogador:</b> é o perfil do Connect Play, separado do Meu secreto. As medalhas aparecem só aqui.</li>
+<li><b>Metais e pedras:</b> nas conquistas e no escudo do nível.</li>
+<li><b>Painel do jogador:</b> todos podem abrir, mas só tem painel quem escolhe participar do ranking.</li>
+<li><b>Mês em quatro partes:</b> em cada uma vale o melhor resultado de cada tema.</li>
+<li><b>Medalha automática:</b> sai sozinha quando o mês termina.</li></ul>
+<h3>Antes de montar</h3><ul>
+<li><b>Personagens em 3D.</b> Primeiro os grupos novos do Quem sou eu?, como você pediu.</li>
+<li><b>Banco de dados.</b> O ranking e os quartos pedem regras novas no Firestore. Mando o texto completo na hora.</li>
+<li><b>Pontos burlados.</b> Os pontos são calculados no celular. Como a medalha é automática, as regras do banco devem recusar total impossível.</li>
+<li><b>Menores.</b> O painel mostra só o @, o avatar e os jogos: sem nome completo, idade, foto, chat ou último acesso.</li>
 <li><b>Lei 15.211/2025.</b> Sem sorteio, sem caixa surpresa, sem venda por dinheiro e sem oferta com hora para acabar.</li></ul>
 <button type="button" class="bt c l" data-zera>Recomeçar o exemplo</button><button type="button" class="bt c l" data-cheia>Encher a carteira para testar</button></div>`]};
 

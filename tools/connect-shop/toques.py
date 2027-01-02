@@ -20,7 +20,7 @@ async def m():
             # alto e jogos
             await largo('jogos');await foto('jogos');C(s+' jogos sem loja',await p.locator('#v-jog [data-aba=lj],#v-jog .qt').count()==0);C(s+' trajetória baixa',(await p.locator('.tr').bounding_box())['height']<170)
             v=await p.evaluate("[...document.querySelectorAll('#ab button')].map(b=>{const r=b.getBoundingClientRect();return [Math.round(r.left),Math.round(r.right),b.scrollWidth-b.clientWidth]})");C(s+' botões cabem',all(x[2]<=0 for x in v) and v[-1][1]<=w,v)
-            await t(p,'[data-fo=nota]');await foto('nota');x=await txt('#fc');C(s+' nota','Preços do quarto' in x and 'undefined' not in x,x);await largo('nota');await fecha()
+            await t(p,'[data-fo=nota]');await foto('nota');x=await txt('#fc');C(s+' nota','Medalha automática' in x and 'undefined' not in x,x);await largo('nota');await fecha()
             # perfil e quarto
             await t(p,'#ab [data-aba=pf]');x=await txt('#v-pf');C(s+' perfil','12.310' in x and '5 de junho de 2027' in x and 'Arena 3' in x,x);await largo('perfil');await foto('perfil')
             await t(p,'[data-exq=comeco]');C(s+' começo',await p.locator('.qt img[src*="tv-tubo"]').count()==1);await foto('comeco');await t(p,'[data-exq=cheio]');C(s+' completo',await p.locator('.qt img[src*="luz-neon"]').count()>=1);await foto('cheio');await largo('cheio');await t(p,'[data-exq=hoje]')
